@@ -115,7 +115,7 @@ $$
 | DexRemo | 带指尖力感知的手平台、观测融合与任务评测 | 力以哪个坐标系表达，怎样隔离力观测的收益？ |
 | TactileLab | 切向运动与接触深度的触觉仿真表征 | 这些信号如何与真实触觉图像对齐，误差怎样影响策略？ |
 
-原始资料依次为 [GRASP](https://arxiv.org/abs/2611.05754)、[DexSeed](https://arxiv.org/abs/2611.14092)、[RFS](https://arxiv.org/abs/2602.01789)、[AdaDexTrack](https://arxiv.org/abs/2610.33852)、[GUARD](https://arxiv.org/abs/2611.10343)、[DexRemo](https://arxiv.org/abs/2611.15981)、[TactileLab](https://arxiv.org/abs/2611.07881)。更多检索记录见 [Paper Analysis 论文库](https://github.com/Dld0621/Embodied-AI-Paper-Analysis)。
+原始资料依次为 [GRASP](https://arxiv.org/abs/2611.05754)、[DexSeed](https://arxiv.org/abs/2611.14092)、[RFS](https://arxiv.org/abs/2602.01789)、[AdaDexTrack](https://arxiv.org/abs/2610.33852)、[GUARD](https://arxiv.org/abs/2611.10343)、[DexRemo](https://arxiv.org/abs/2611.15981)、[TactileLab](https://arxiv.org/abs/2611.07881)。更多检索记录见 [Paper Analysis 论文库](https://github.com/Lgangwei/Embodied-AI-Paper-Analysis)。
 
 这些工作各自选择了不同的作用接口。复现时应抄清楚公式的对象、单位、时间索引和训练条件，再设计共同测试集上的比较。
 

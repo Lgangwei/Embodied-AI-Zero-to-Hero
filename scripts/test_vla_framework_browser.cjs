@@ -255,7 +255,7 @@ async function responsiveFollowup(browser) {
     check(await page.locator('#axis-training').count()===1&&await page.locator('#axis-actions').count()===1,'complete learning text remains available');
     await nojs.close();
     const context=await browser.newContext();await offline(context);const instant=await context.newPage();
-    await instant.route('**/sitemap.xml',async route=>{const response=await route.fetch();await route.fulfill({response,body:(await response.text()).replaceAll('https://dld0621.github.io/Embodied-AI-Zero-to-Hero',base)});});
+    await instant.route('**/sitemap.xml',async route=>{const response=await route.fetch();await route.fulfill({response,body:(await response.text()).replaceAll('https://lgangwei.github.io/Embodied-AI-Zero-to-Hero',base)});});
     await instant.goto(`${base}/31-vla-concept-map/`,{waitUntil:'networkidle'});await ready(instant);
     await instant.evaluate(()=>window.__frameworkInstantMarker=761);
     await instant.locator('.md-content a[href*="32-vla-attention-lab"]').first().click();

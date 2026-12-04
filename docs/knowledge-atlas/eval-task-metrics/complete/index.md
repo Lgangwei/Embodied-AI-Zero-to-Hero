@@ -99,7 +99,7 @@ Task metrics and failure taxonomies · 本页拆成 **4 个小知识点**。
 
 </details>
 
-**原始资料：**[MIT Manipulation：Bin Picking](https://manipulation.mit.edu/clutter.html) · [本仓库：Validation and Claim Policy](https://github.com/Dld0621/Embodied-AI-Zero-to-Hero/blob/master/docs/VALIDATION.md)
+**原始资料：**[MIT Manipulation：Bin Picking](https://manipulation.mit.edu/clutter.html) · [本仓库：Validation and Claim Policy](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/docs/VALIDATION.md)
 
 <a id="metric-stage-failures"></a>
 
@@ -170,7 +170,7 @@ Task metrics and failure taxonomies · 本页拆成 **4 个小知识点**。
 
 </details>
 
-**原始资料：**[本仓库：Validation and Claim Policy](https://github.com/Dld0621/Embodied-AI-Zero-to-Hero/blob/master/docs/VALIDATION.md) · [Henderson 等：Deep Reinforcement Learning that Matters](https://arxiv.org/abs/1709.06560)
+**原始资料：**[本仓库：Validation and Claim Policy](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/docs/VALIDATION.md) · [Henderson 等：Deep Reinforcement Learning that Matters](https://arxiv.org/abs/1709.06560)
 
 <a id="metric-success-efficiency"></a>
 

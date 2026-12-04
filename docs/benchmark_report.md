@@ -263,6 +263,6 @@ If you use this benchmark or results in your work, please link to this repositor
   author = {Gangwei Li},
   title = {Embodied AI: Zero to Hero — A Reproducible Learning and Experimentation Platform},
   year = {2026},
-  url = {https://github.com/Dld0621/Embodied-AI-Zero-to-Hero}
+  url = {https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero}
 }
 ```

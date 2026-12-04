@@ -4,7 +4,7 @@
 
 > 10 篇策略、表示与机器人学习论文 + 4 篇世界模型补充。并非每篇都是语言条件 VLA；每篇附机制、阅读重点与适用边界。
 
-> 📚 **想查看更完整的具身智能论文分类与整理？** 欢迎访问 [Embodied-AI-Paper-Analysis](https://github.com/Dld0621/Embodied-AI-Paper-Analysis) — 覆盖 VLA、强化学习、世界模型等 7 大方向的论文体系化梳理，按顶会分类、带 venue tier 标注。
+> 📚 **想查看更完整的具身智能论文分类与整理？** 欢迎访问 [Embodied-AI-Paper-Analysis](https://github.com/Lgangwei/Embodied-AI-Paper-Analysis) — 覆盖 VLA、强化学习、世界模型等 7 大方向的论文体系化梳理，按顶会分类、带 venue tier 标注。
 
 ---
 

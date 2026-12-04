@@ -2,7 +2,7 @@
 
 > **本次核对日期为 2026-11-14，Asia/Hong_Kong。** 本页补充七篇论文的教学阅读入口，并更正 DexMV 目标函数、AnyDexRT v2 名称、Kilohertz-Safe 时间单位、TopoRetarget 链接与采样率表述。旧条目仍有待逐篇核实的作者、方法与性能信息，原审查记录保留在[补充独立审查](reviews/remaining-source-review.md)。
 
-历史检索记录日期为 2026-07-22，入口为 arXiv 的 Retarget 关键词搜索。当时未保存候选导出、去重结果和可复算计数。下文保留这些阅读线索，当前论文库的增删与分类可查[带来源快照的论文索引](https://github.com/Dld0621/Embodied-AI-Paper-Analysis)。
+历史检索记录日期为 2026-07-22，入口为 arXiv 的 Retarget 关键词搜索。当时未保存候选导出、去重结果和可复算计数。下文保留这些阅读线索，当前论文库的增删与分类可查[带来源快照的论文索引](https://github.com/Lgangwei/Embodied-AI-Paper-Analysis)。
 
 ## 2026-11-14 增量阅读
 

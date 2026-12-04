@@ -113,7 +113,7 @@ hide:
 <summary>继续查阅原始资料</summary>
 
 - [MIT Manipulation：Bin Picking](https://manipulation.mit.edu/clutter.html)
-- [本仓库：Validation and Claim Policy](https://github.com/Dld0621/Embodied-AI-Zero-to-Hero/blob/master/docs/VALIDATION.md)
+- [本仓库：Validation and Claim Policy](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/docs/VALIDATION.md)
 
 </details>
 

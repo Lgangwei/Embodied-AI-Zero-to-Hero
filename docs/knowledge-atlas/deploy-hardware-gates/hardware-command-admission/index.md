@@ -112,7 +112,7 @@ hide:
 <details class="study-sources" markdown="1">
 <summary>继续查阅原始资料</summary>
 
-- [本仓库：Validation and Claim Policy](https://github.com/Dld0621/Embodied-AI-Zero-to-Hero/blob/master/docs/VALIDATION.md)
+- [本仓库：Validation and Claim Policy](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/docs/VALIDATION.md)
 
 </details>
 

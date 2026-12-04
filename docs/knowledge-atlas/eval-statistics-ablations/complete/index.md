@@ -460,7 +460,7 @@ Statistics, ablations, and negative results · 本页拆成 **6 个小知识点*
 
 </details>
 
-**原始资料：**[Henderson 等：Deep Reinforcement Learning that Matters](https://arxiv.org/abs/1709.06560) · [本仓库：Validation and Claim Policy](https://github.com/Dld0621/Embodied-AI-Zero-to-Hero/blob/master/docs/VALIDATION.md)
+**原始资料：**[Henderson 等：Deep Reinforcement Learning that Matters](https://arxiv.org/abs/1709.06560) · [本仓库：Validation and Claim Policy](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/docs/VALIDATION.md)
 
 ## 从理解走向证据
 

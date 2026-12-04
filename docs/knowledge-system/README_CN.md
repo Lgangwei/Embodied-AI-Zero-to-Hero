@@ -2,7 +2,7 @@
 
 **[逐点图解：从一个概念开始拆开学](../knowledge-atlas/index.md)**。下面的 45 个节点是依赖地图；细解把每个节点继续拆成原理、手算例子、图和自测，且链接回原课程的验收任务。
 
-[English](README.md){ .md-button } [查看机器可读知识图谱](https://github.com/Dld0621/Embodied-AI-Zero-to-Hero/blob/master/knowledge/manifest.json){ .md-button }
+[English](README.md){ .md-button } [查看机器可读知识图谱](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/knowledge/manifest.json){ .md-button }
 
 这是仓库在**知识点粒度**上的单一事实源：45 个知识节点、9 个领域、6 个阶段。每个节点都绑定前置依赖、主文档、工程 Pipeline、学习证据与验收方式。
 
@@ -15,7 +15,7 @@
 
 | 层级 | 回答的问题 | 单一事实源 |
 |---|---|---|
-| **知识节点** | 具体要懂什么，如何证明自己真的懂？ | [`knowledge/manifest.json`](https://github.com/Dld0621/Embodied-AI-Zero-to-Hero/blob/master/knowledge/manifest.json) |
+| **知识节点** | 具体要懂什么，如何证明自己真的懂？ | [`knowledge/manifest.json`](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/knowledge/manifest.json) |
 | **基础文档** | 原理、推导、示例和权威来源在哪里？ | [`docs/foundations/`](../foundations/00-roadmap.md) 与对应专题文档 |
 | **工程 Pipeline** | 多个知识点如何组成闭环产物？ | [Pipeline 目录](../pipelines/README_CN.md) |
 | **科研路线** | 哪个序列回答研究问题，何时允许晋级？ | [七条科研路线](../learning-paths/README_CN.md) |
@@ -189,7 +189,7 @@ python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation --lan
 
 新增知识点时：
 
-1. 在 [`knowledge/manifest.json`](https://github.com/Dld0621/Embodied-AI-Zero-to-Hero/blob/master/knowledge/manifest.json) 中加入一个双语节点。
+1. 在 [`knowledge/manifest.json`](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/knowledge/manifest.json) 中加入一个双语节点。
 2. 链接真实存在的主文档和至少一条已注册 Pipeline。
 3. 声明前置依赖、学习证据、学习结果与验收方式。
 4. 在[权威来源表](../SOURCES.md)中新增或更新一手来源。

@@ -120,7 +120,7 @@ async function setRange(locator, value) {
     // Make Material's production sitemap resolve through the local preview.
     await instant.route('**/sitemap.xml', async route=>{
       const response=await route.fetch();
-      await route.fulfill({response,body:(await response.text()).replaceAll('https://dld0621.github.io/Embodied-AI-Zero-to-Hero',base)});
+      await route.fulfill({response,body:(await response.text()).replaceAll('https://lgangwei.github.io/Embodied-AI-Zero-to-Hero',base)});
     });
     await instant.goto(`${base}/31-vla-concept-map/`,{waitUntil:'networkidle'});
     await instant.evaluate(()=>window.__vlaInstantMarker=321);

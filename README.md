@@ -4,14 +4,16 @@
 
 A bilingual, evidence-aware curriculum for understanding, building, and evaluating embodied intelligence—from mathematical prerequisites to closed-loop robot systems.
 
-**2026-11-16 · Action generation.** [ACT, Diffusion Policy and Flow Matching (Chinese)](docs/33-il-action-generation.md) explains their conceptual levels, training targets, sampling and execution, with a playable numerical lab and the connection to SLA / π₀.₅. [Open the dynamic lesson](https://dld0621.github.io/Embodied-AI-Zero-to-Hero/33-il-action-generation/).
+**2026-11-16 · Action generation.** [ACT, Diffusion Policy and Flow Matching (Chinese)](docs/33-il-action-generation.md) explains their conceptual levels, training targets, sampling and execution, with a playable numerical lab and the connection to SLA / π₀.₅. [Open the dynamic lesson](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/33-il-action-generation/).
 
-[![Tests](https://img.shields.io/github/actions/workflow/status/Dld0621/Embodied-AI-Zero-to-Hero/tests.yml?branch=master&label=tests)](https://github.com/Dld0621/Embodied-AI-Zero-to-Hero/actions/workflows/tests.yml)
-[![Docs](https://img.shields.io/badge/docs-online-2563eb)](https://dld0621.github.io/Embodied-AI-Zero-to-Hero/)
+[![Tests](https://img.shields.io/github/actions/workflow/status/Lgangwei/Embodied-AI-Zero-to-Hero/tests.yml?branch=master&label=tests)](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/actions/workflows/tests.yml)
+[![Docs](https://img.shields.io/badge/docs-site-2563eb)](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/)
 [![Knowledge](https://img.shields.io/badge/knowledge_nodes-45-111827)](docs/knowledge-system/README.md)
 [![Pipelines](https://img.shields.io/badge/engineering_pipelines-11-111827)](docs/pipelines/README.md)
 [![License](https://img.shields.io/badge/original%20content-MIT-64748b)](LICENSE)
 [![Third-party assets](https://img.shields.io/badge/third--party%20assets-mixed%20licenses-94a3b8)](THIRD_PARTY_NOTICES.md)
+
+The hosted labs require GitHub Pages to be enabled for this repository. To run them locally, install `requirements-docs.txt` and run `python -m mkdocs serve`.
 
 > [!IMPORTANT]
 > Running code proves execution, not task performance. This repository keeps interface checks, synthetic smoke tests, teaching benchmarks, and hardware validation visibly separate.
@@ -22,7 +24,7 @@ A bilingual, evidence-aware curriculum for understanding, building, and evaluati
 
 The website groups navigation into six learning areas, with adjustable text size, focus mode, concept filtering and a device-local manual bookmark. Bookmarks do not count as assessed progress. See the [layout review](docs/LEARNING_LAYOUT_REVIEW.md) and [independent content audit](docs/reviews/content-correctness-audit.md) for checked scope and remaining limitations.
 
-**[Open the interactive learning lab](https://dld0621.github.io/Embodied-AI-Zero-to-Hero/learning-lab/)**: adjust frames, joints, controller gains, action delays, evaluation sample sizes and pinch forces without installing a robotics environment. Export your predictions, parameters and explanations. The [worked examples and transfer exercises](docs/learning-lab.md) remain readable on GitHub; the interactive controls run on the documentation site.
+**[Open the interactive learning lab](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/learning-lab/)**: adjust frames, joints, controller gains, action delays, evaluation sample sizes and pinch forces without installing a robotics environment. Export your predictions, parameters and explanations. The [worked examples and transfer exercises](docs/learning-lab.md) remain readable on GitHub; the interactive controls run on the documentation site.
 
 **Course update, 2026-11-15.** The [nine-lesson bridge course (Chinese)](docs/learning-core/README.md) now includes [VLA systems](docs/learning-core/09-vla-systems.md), with a pipeline diagram, tensor and action contracts, training/deployment boundaries and language controls. A seventh bilingual experiment connects action normalization to execution timing. The VLA concepts, data, action representation, fine-tuning and deployment guides have been rewritten; the [research guide](docs/30-vla-research-guide.md) links 22 primary-source entries. A [CPU exercise](examples/vla_contract_lab.py) covers normalization, quantization, chunk masks and synthetic language controls.
 
@@ -51,7 +53,7 @@ This is a structured learning and engineering system. It is not a claim that eve
 ### Run a teaching Pipeline
 
 ```bash
-git clone https://github.com/Dld0621/Embodied-AI-Zero-to-Hero.git
+git clone https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero.git
 cd Embodied-AI-Zero-to-Hero
 python -m pip install numpy
 python scripts/run_pipeline.py --list

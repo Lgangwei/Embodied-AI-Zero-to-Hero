@@ -46,7 +46,7 @@
 
 ## 维护入口
 
-编辑 [`knowledge/atlas/`](https://github.com/Dld0621/Embodied-AI-Zero-to-Hero/tree/codex/github-math-rendering/knowledge/atlas) 中的作者 JSON，再运行生成器。作者契约见仓库的 `knowledge/atlas/README.md`；不直接手改生成的课页和图。
+编辑 [`knowledge/atlas/`](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/tree/master/knowledge/atlas) 中的作者 JSON，再运行生成器。作者契约见仓库的 `knowledge/atlas/README.md`；不直接手改生成的课页和图。
 
 ```bash
 python scripts/build_knowledge_atlas.py

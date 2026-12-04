@@ -8,8 +8,8 @@ authors:
     given-names: Gangwei
     alias: Steven Li
     email: Steven.LI@connect.hku.hk
-repository-code: "https://github.com/Dld0621/Embodied-AI-Zero-to-Hero"
-url: "https://github.com/Dld0621/Embodied-AI-Zero-to-Hero"
+repository-code: "https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero"
+url: "https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero"
 license: MIT
 abstract: >-
   A bilingual learning and research stack for embodied intelligence, covering

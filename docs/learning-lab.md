@@ -8,7 +8,7 @@ For smaller conceptual steps, use the [Chinese-led illustrated atlas](knowledge-
 
 Turn a formula into a prediction you can test. Seven small experiments cover coordinate frames, robot geometry, feedback, action timing, experimental evidence, two-finger contact and VLA action contracts. Change one variable at a time, predict the result, operate the controls and explain the difference before transferring the idea to code.
 
-**[Open the interactive site](https://dld0621.github.io/Embodied-AI-Zero-to-Hero/learning-lab/)**. The controls run on the documentation site; GitHub's file preview does not execute JavaScript. The worked examples, equations, and checkpoints below also work as a complete reading companion without JavaScript. No robot connection or model training is involved.
+**[Open the interactive site](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/learning-lab/)**. The controls run on the documentation site; GitHub's file preview does not execute JavaScript. The worked examples, equations, and checkpoints below also work as a complete reading companion without JavaScript. No robot connection or model training is involved.
 
 <div class="eai-labs" data-lab-lang="en" markdown="1">
 

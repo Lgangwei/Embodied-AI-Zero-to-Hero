@@ -333,7 +333,7 @@ python evaluate.py --mode closed_loop \
 
 ### 相关项目
 
-- [Embodied-AI-Paper-Analysis](https://github.com/Dld0621/Embodied-AI-Paper-Analysis) — 具身智能论文体系化梳理
+- [Embodied-AI-Paper-Analysis](https://github.com/Lgangwei/Embodied-AI-Paper-Analysis) — 具身智能论文体系化梳理
 
 ---
 

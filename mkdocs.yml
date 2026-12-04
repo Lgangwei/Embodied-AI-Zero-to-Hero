@@ -1,8 +1,8 @@
 site_name: Embodied AI · Zero to Hero
 site_description: Bilingual foundations, pipelines, runnable baselines, and evidence for embodied intelligence.
-site_url: https://dld0621.github.io/Embodied-AI-Zero-to-Hero/
-repo_url: https://github.com/Dld0621/Embodied-AI-Zero-to-Hero
-repo_name: Dld0621/Embodied-AI-Zero-to-Hero
+site_url: https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/
+repo_url: https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero
+repo_name: Lgangwei/Embodied-AI-Zero-to-Hero
 docs_dir: docs
 site_dir: site
 strict: true

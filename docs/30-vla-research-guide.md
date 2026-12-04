@@ -85,4 +85,4 @@ GR00T 2 被列入本页是为了比较 VLA 与 WAM 的设计边界：增加未�
 
 一次论文阅读的最低产物是一页证据卡：引用与版本、任务、训练输入、部署输入、动作语义、额外标注、基线和未解问题。进一步复现时再加入配置、日志、种子、权重与可回放回合。
 
-继续学习：[VLA 入门图解](learning-core/09-vla-systems.md) · [数据组织](21-vla-dataset-organization.md) · [部署与延迟](20-vla-deployment-guide.md) · [VLA 专项](specializations/vla-zero-to-one-cn.md) · [WAM 专项](specializations/wam-zero-to-one-cn.md) · [Paper Analysis 论文库](https://github.com/Dld0621/Embodied-AI-Paper-Analysis)。
+继续学习：[VLA 入门图解](learning-core/09-vla-systems.md) · [数据组织](21-vla-dataset-organization.md) · [部署与延迟](20-vla-deployment-guide.md) · [VLA 专项](specializations/vla-zero-to-one-cn.md) · [WAM 专项](specializations/wam-zero-to-one-cn.md) · [Paper Analysis 论文库](https://github.com/Lgangwei/Embodied-AI-Paper-Analysis)。

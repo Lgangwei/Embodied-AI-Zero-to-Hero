@@ -32,11 +32,14 @@ jobs:
       - name: Build documentation in strict mode
         run: python -m mkdocs build --strict --clean
       - uses: actions/configure-pages@v5
+        if: ${{ github.event.repository.has_pages }}
       - uses: actions/upload-pages-artifact@v3
+        if: ${{ github.event.repository.has_pages }}
         with:
           path: site
 
   deploy:
+    if: ${{ github.event.repository.has_pages }}
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

@@ -8,7 +8,7 @@
 
 把“看懂公式”变成“能预测结果、解释失败、迁移到代码”。七个小实验覆盖坐标、机械臂、反馈、动作时序、实验可信度、双指接触与 VLA 动作合同。每次只改变一个变量，先写预测，再操作，再解释差异。
 
-**[打开可操作的在线实验室](https://dld0621.github.io/Embodied-AI-Zero-to-Hero/learning-lab-cn/)**。滑块与图表在文档站运行；GitHub 文件预览不运行 JavaScript。没有交互界面时，仍可完整阅读下方公式、算例和自测。实验不连接机器人、不训练模型。
+**[打开可操作的在线实验室](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/learning-lab-cn/)**。滑块与图表在文档站运行；GitHub 文件预览不运行 JavaScript。没有交互界面时，仍可完整阅读下方公式、算例和自测。实验不连接机器人、不训练模型。
 
 <div class="eai-labs" data-lab-lang="zh" markdown="1">
 

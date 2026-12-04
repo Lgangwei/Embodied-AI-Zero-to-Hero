@@ -4,14 +4,16 @@
 
 一套面向具身智能学习、构建与评估的双语证据化课程体系：从数学前置知识，一直到闭环机器人系统。
 
-**2026-11-16 · 动作生成新课。** [ACT、Diffusion Policy 与 Flow Matching](docs/33-il-action-generation.md)从层级、训练目标和采样过程讲到机器人执行，配套可播放的数值动画，并连接 SLA / π₀.₅。[直接进入动态教程](https://dld0621.github.io/Embodied-AI-Zero-to-Hero/33-il-action-generation/)。
+**2026-11-16 · 动作生成新课。** [ACT、Diffusion Policy 与 Flow Matching](docs/33-il-action-generation.md)从层级、训练目标和采样过程讲到机器人执行，配套可播放的数值动画，并连接 SLA / π₀.₅。[直接进入动态教程](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/33-il-action-generation/)。
 
-[![测试](https://img.shields.io/github/actions/workflow/status/Dld0621/Embodied-AI-Zero-to-Hero/tests.yml?branch=master&label=tests)](https://github.com/Dld0621/Embodied-AI-Zero-to-Hero/actions/workflows/tests.yml)
-[![文档](https://img.shields.io/badge/docs-online-2563eb)](https://dld0621.github.io/Embodied-AI-Zero-to-Hero/)
+[![测试](https://img.shields.io/github/actions/workflow/status/Lgangwei/Embodied-AI-Zero-to-Hero/tests.yml?branch=master&label=tests)](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/actions/workflows/tests.yml)
+[![文档](https://img.shields.io/badge/docs-site-2563eb)](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/)
 [![知识体系](https://img.shields.io/badge/knowledge_nodes-45-111827)](docs/knowledge-system/README_CN.md)
 [![工程管线](https://img.shields.io/badge/engineering_pipelines-11-111827)](docs/pipelines/README_CN.md)
 [![许可](https://img.shields.io/badge/original%20content-MIT-64748b)](LICENSE)
 [![第三方资产](https://img.shields.io/badge/third--party%20assets-mixed%20licenses-94a3b8)](THIRD_PARTY_NOTICES.md)
+
+在线实验室需要此仓库启用 GitHub Pages。也可在本地安装 `requirements-docs.txt` 中的依赖并运行 `python -m mkdocs serve`。
 
 > [!IMPORTANT]
 > 代码能够运行，只能证明执行链路接通，不能证明任务性能达到可用水平。本仓库明确区分接口检查、合成 Smoke Test、教学基准与真机验证。
@@ -22,7 +24,7 @@
 
 网站按六个学习区组织导航，提供字号调整、专注阅读、知识点筛选和本浏览器手动书签；书签不是课程通过记录。查看[布局验证记录](docs/LEARNING_LAYOUT_REVIEW.md)和[独立内容审查](docs/reviews/content-correctness-audit.md)，了解已检查范围与剩余限制。
 
-**[打开交互实验室](https://dld0621.github.io/Embodied-AI-Zero-to-Hero/learning-lab-cn/)**：不用安装机器人环境，就能调节坐标、关节、控制增益、动作延迟、评估样本数与双指夹持力，观察图像变化，并导出自己的预测和解释。配套[手算推导与迁移练习](docs/learning-lab-cn.md)在 GitHub 内也可阅读；可操作界面运行在文档站。
+**[打开交互实验室](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/learning-lab-cn/)**：不用安装机器人环境，就能调节坐标、关节、控制增益、动作延迟、评估样本数与双指夹持力，观察图像变化，并导出自己的预测和解释。配套[手算推导与迁移练习](docs/learning-lab-cn.md)在 GitHub 内也可阅读；可操作界面运行在文档站。
 
 **2026-11-15 课程更新。** [九章 ML 到具身策略课程](docs/learning-core/README.md)新增 [VLA 系统课](docs/learning-core/09-vla-systems.md)，配套流程图、尺寸与动作合同、训练/部署讲解、语言对照和第七个双语交互。重写 VLA 基础、数据、动作表示、微调与部署指南，增加 [22 条一手来源研究入口](docs/30-vla-research-guide.md)。[CPU 练习](examples/vla_contract_lab.py)可复算归一化、量化、动作 mask 与语言消融。
 
@@ -51,7 +53,7 @@
 ### 运行一条教学 Pipeline
 
 ```bash
-git clone https://github.com/Dld0621/Embodied-AI-Zero-to-Hero.git
+git clone https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero.git
 cd Embodied-AI-Zero-to-Hero
 python -m pip install numpy
 python scripts/run_pipeline.py --list

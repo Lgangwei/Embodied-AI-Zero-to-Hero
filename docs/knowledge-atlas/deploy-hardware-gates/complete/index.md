@@ -82,7 +82,7 @@ Hardware evidence and operational safety · 本页拆成 **4 个小知识点**�
 
 </details>
 
-**原始资料：**[本仓库：Validation and Claim Policy](https://github.com/Dld0621/Embodied-AI-Zero-to-Hero/blob/master/docs/VALIDATION.md)
+**原始资料：**[本仓库：Validation and Claim Policy](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/docs/VALIDATION.md)
 
 <a id="hardware-command-admission"></a>
 
@@ -153,7 +153,7 @@ Hardware evidence and operational safety · 本页拆成 **4 个小知识点**�
 
 </details>
 
-**原始资料：**[本仓库：Validation and Claim Policy](https://github.com/Dld0621/Embodied-AI-Zero-to-Hero/blob/master/docs/VALIDATION.md)
+**原始资料：**[本仓库：Validation and Claim Policy](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/docs/VALIDATION.md)
 
 <a id="hardware-watchdog"></a>
 
@@ -224,7 +224,7 @@ Hardware evidence and operational safety · 本页拆成 **4 个小知识点**�
 
 </details>
 
-**原始资料：**[本仓库：Validation and Claim Policy](https://github.com/Dld0621/Embodied-AI-Zero-to-Hero/blob/master/docs/VALIDATION.md) · [Nav2：Collision Monitor Node](https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/collision_monitor/configuring_collision_monitor_node/)
+**原始资料：**[本仓库：Validation and Claim Policy](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/docs/VALIDATION.md) · [Nav2：Collision Monitor Node](https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/collision_monitor/configuring_collision_monitor_node/)
 
 <a id="hardware-change-provenance"></a>
 
@@ -284,7 +284,7 @@ Hardware evidence and operational safety · 本页拆成 **4 个小知识点**�
 
 </details>
 
-**原始资料：**[本仓库：Validation and Claim Policy](https://github.com/Dld0621/Embodied-AI-Zero-to-Hero/blob/master/docs/VALIDATION.md) · [Henderson 等：Deep Reinforcement Learning that Matters](https://arxiv.org/abs/1709.06560)
+**原始资料：**[本仓库：Validation and Claim Policy](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/docs/VALIDATION.md) · [Henderson 等：Deep Reinforcement Learning that Matters](https://arxiv.org/abs/1709.06560)
 
 ## 从理解走向证据
 
