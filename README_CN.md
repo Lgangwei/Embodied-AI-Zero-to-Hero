@@ -4,6 +4,8 @@
 
 一套面向具身智能学习、构建与评估的双语证据化课程体系：从数学前置知识，一直到闭环机器人系统。
 
+**2026-12-04 · VLA 部署新课。** [动作块如何交接](docs/34-vla-chunk-handoff.md)用可操作时间轴对照串行与异步执行，解释旧队列耗尽、过期动作和接管跳变，并结合 RT²C 阅读触觉反馈如何跨块延续。
+
 **2026-11-16 · 动作生成新课。** [ACT、Diffusion Policy 与 Flow Matching](docs/33-il-action-generation.md)从层级、训练目标和采样过程讲到机器人执行，配套可播放的数值动画，并连接 SLA / π₀.₅。[直接进入动态教程](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/33-il-action-generation/)。
 
 [![测试](https://img.shields.io/github/actions/workflow/status/Lgangwei/Embodied-AI-Zero-to-Hero/tests.yml?branch=master&label=tests)](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/actions/workflows/tests.yml)

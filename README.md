@@ -4,6 +4,8 @@
 
 A bilingual, evidence-aware curriculum for understanding, building, and evaluating embodied intelligence—from mathematical prerequisites to closed-loop robot systems.
 
+**2026-12-04 · VLA deployment.** [Handing off action chunks](docs/34-vla-chunk-handoff-en.md) adds a bilingual timeline for comparing serial and overlapped inference, trimming expired actions, and reading the tactile replay results in RT²C.
+
 **2026-11-16 · Action generation.** [ACT, Diffusion Policy and Flow Matching (Chinese)](docs/33-il-action-generation.md) explains their conceptual levels, training targets, sampling and execution, with a playable numerical lab and the connection to SLA / π₀.₅. [Open the dynamic lesson](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/33-il-action-generation/).
 
 [![Tests](https://img.shields.io/github/actions/workflow/status/Lgangwei/Embodied-AI-Zero-to-Hero/tests.yml?branch=master&label=tests)](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/actions/workflows/tests.yml)
