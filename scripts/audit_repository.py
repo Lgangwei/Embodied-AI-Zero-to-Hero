@@ -916,7 +916,7 @@ def _check_visual_system(errors: list[str], stats: dict[str, Any]) -> None:
             "dof-intro",
             "study-home",
             "study-first",
-            "study-stage",
+            "project-tree",
             "study-resume",
             "knowledge-atlas/index.md",
             "VALIDATION.md",

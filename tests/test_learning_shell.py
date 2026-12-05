@@ -7,24 +7,40 @@ import numpy as np
 import yaml
 
 from scripts import build_learning_home
+from scripts.build_knowledge_atlas import load_atoms
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_generated_homes_preserve_stages_and_defer_the_chapter_catalog():
+def test_generated_trees_cover_all_course_chapters_and_lessons():
     graph = json.loads((ROOT / "curriculum/knowledge/manifest.json").read_text(encoding="utf-8"))
+    _, atoms, _ = load_atoms()
+    chapter_paths = [f"knowledge-atlas/{node['id']}/index.md" for node in graph["nodes"]]
+    lesson_paths = [
+        f"knowledge-atlas/{atom['node_id']}/{atom['id']}/index.md" for atom in atoms
+    ]
     atlas = (ROOT / "docs/knowledge-atlas/index.md").read_text(encoding="utf-8")
     assert all(f"]({node['id']}/index.md)" in atlas for node in graph["nodes"])
-    for zh, name in ((True, "index_cn.md"), (False, "index.md")):
-        source = (ROOT / "docs" / name).read_text(encoding="utf-8")
+
+    for zh, home_name, readme_name in (
+        (True, "index_cn.md", "README_CN.md"),
+        (False, "index.md", "README.md"),
+    ):
+        source = (ROOT / "docs" / home_name).read_text(encoding="utf-8")
+        readme = (ROOT / readme_name).read_text(encoding="utf-8")
+        github_tree = build_learning_home.readme_tree(graph, zh)
         assert source == build_learning_home.home(graph, zh)
-        assert source.count('class="study-stage"') == 6
+        assert github_tree in readme
+        assert readme.count(build_learning_home.README_START) == 1
+        assert 'class="study-resume" hidden' in source
         for stage in graph["stages"]:
             assert f'id="stage-{stage["id"]}"' in source
-        assert source.count("](knowledge-atlas/index.md)") == 1
-        assert not any(f"knowledge-atlas/{node['id']}/index.md" in source for node in graph["nodes"])
-        assert 'class="study-resume" hidden' in source
-        assert "VALIDATION.md" in source
+        site_tree = source.split('class="project-tree"', maxsplit=1)[1]
+        for path in chapter_paths + lesson_paths:
+            assert site_tree.count(f"]({path})") == 1
+            assert github_tree.count(f"](docs/{path})") == 1
+        for path in ("knowledge-atlas/index.md", "VALIDATION.md"):
+            assert site_tree.count(f"]({path})") == 1
 
 
 def test_navigation_is_six_stable_learning_areas():
@@ -39,6 +55,7 @@ def test_navigation_is_six_stable_learning_areas():
         "评估与资料",
     ]
     assert config["theme"]["custom_dir"] == "docs/overrides"
+    assert "stylesheets/project-tree.css" in config["extra_css"]
     assert config["extra_css"][-1] == "stylesheets/learning-shell.css"
     assert config["extra_javascript"][-1] == "javascripts/learning-shell.js"
 

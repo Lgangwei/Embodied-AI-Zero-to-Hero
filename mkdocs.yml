@@ -49,6 +49,7 @@ extra_css:
   - stylesheets/vla-attention.css
   - stylesheets/il-action-lab.css
   - stylesheets/chunk-handoff-lab.css
+  - stylesheets/project-tree.css
   - stylesheets/learning-shell.css
 
 extra_javascript:
