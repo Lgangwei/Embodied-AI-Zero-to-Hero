@@ -21,6 +21,8 @@ hide:
 多层纯线性变换仍可以合并成一层；非线性让网络能够表达弯折和条件变化。
 </div>
 
+<a id="lesson-prerequisites"></a>
+
 <details class="study-prerequisites" markdown="1">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 
@@ -32,6 +34,8 @@ hide:
 
 <a id="nn-nonlinear-activation"></a>
 
+<a id="lesson-principle"></a>
+
 <section class="study-section " markdown="1">
 
 ## 1 · 原理拆开看
@@ -42,6 +46,8 @@ hide:
 
 </section>
 
+<a id="lesson-example"></a>
+
 <section class="study-section " markdown="1">
 
 ## 2 · 跟着例子算一遍
@@ -51,6 +57,8 @@ hide:
 3. 当z从−1变到−0.5时输出不变；从1变到1.5时输出增加0.5，显示不同区域的响应。
 
 </section>
+
+<a id="lesson-diagram"></a>
 
 <section class="study-section " markdown="1">
 
@@ -84,6 +92,8 @@ hide:
 
 </section>
 
+<a id="lesson-misconception"></a>
+
 <section class="study-section study-misconception" markdown="1">
 
 ## 4 · 避开一个误区
@@ -95,6 +105,8 @@ hide:
 **正确理解：**把激活当作模型设计，不把截断规则当作数据价值判断。
 
 </section>
+
+<a id="lesson-self-check"></a>
 
 <section class="study-section study-check" markdown="1">
 
@@ -110,6 +122,8 @@ hide:
 </details>
 
 </section>
+
+<a id="lesson-sources"></a>
 
 <details class="study-sources" markdown="1">
 <summary>继续查阅原始资料</summary>

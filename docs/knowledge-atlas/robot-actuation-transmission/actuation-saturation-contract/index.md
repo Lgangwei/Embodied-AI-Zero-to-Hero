@@ -21,6 +21,8 @@ hide:
 策略请求 3 N·m，电机只允许 2 N·m；后续轨迹按 3 N·m 预测就会系统性偏离。
 </div>
 
+<a id="lesson-prerequisites"></a>
+
 <details class="study-prerequisites" markdown="1">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 
@@ -32,6 +34,8 @@ hide:
 
 <a id="actuation-saturation-contract"></a>
 
+<a id="lesson-principle"></a>
+
 <section class="study-section " markdown="1">
 
 ## 1 · 原理拆开看
@@ -42,6 +46,8 @@ hide:
 
 </section>
 
+<a id="lesson-example"></a>
+
 <section class="study-section " markdown="1">
 
 ## 2 · 跟着例子算一遍
@@ -51,6 +57,8 @@ hide:
 3. 若惯量为 1 kg·m²且无其他力矩，最后请求对应实际加速度 2 rad/s²，而不是 3 rad/s²。
 
 </section>
+
+<a id="lesson-diagram"></a>
 
 <section class="study-section " markdown="1">
 
@@ -86,6 +94,8 @@ hide:
 
 </section>
 
+<a id="lesson-misconception"></a>
+
 <section class="study-section study-misconception" markdown="1">
 
 ## 4 · 避开一个误区
@@ -97,6 +107,8 @@ hide:
 **正确理解：**把幅值、速率、热限制和独立故障处理分别检查。
 
 </section>
+
+<a id="lesson-self-check"></a>
 
 <section class="study-section study-check" markdown="1">
 
@@ -112,6 +124,8 @@ hide:
 </details>
 
 </section>
+
+<a id="lesson-sources"></a>
 
 <details class="study-sources" markdown="1">
 <summary>继续查阅原始资料</summary>

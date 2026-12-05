@@ -21,6 +21,8 @@ hide:
 接触时不应只追求位置绝对不动；阻抗规定被推开后以怎样的力响应。
 </div>
 
+<a id="lesson-prerequisites"></a>
+
 <details class="study-prerequisites" markdown="1">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 
@@ -32,6 +34,8 @@ hide:
 
 <a id="force-impedance-spring"></a>
 
+<a id="lesson-principle"></a>
+
 <section class="study-section " markdown="1">
 
 ## 1 · 原理拆开看
@@ -42,6 +46,8 @@ hide:
 
 </section>
 
+<a id="lesson-example"></a>
+
 <section class="study-section " markdown="1">
 
 ## 2 · 跟着例子算一遍
@@ -51,6 +57,8 @@ hide:
 3. 相同0.02 m偏离若K减半，恢复力为−1 N；这说明柔顺程度改变而非定位精度得到保证。
 
 </section>
+
+<a id="lesson-diagram"></a>
 
 <section class="study-section " markdown="1">
 
@@ -87,6 +95,8 @@ hide:
 
 </section>
 
+<a id="lesson-misconception"></a>
+
 <section class="study-section study-misconception" markdown="1">
 
 ## 4 · 避开一个误区
@@ -98,6 +108,8 @@ hide:
 **正确理解：**这里只理解力位移关系，不据此选择真实机器人的参数。
 
 </section>
+
+<a id="lesson-self-check"></a>
 
 <section class="study-section study-check" markdown="1">
 
@@ -113,6 +125,8 @@ e=0而v=0.1 m/s、B=10 N·s/m时，恢复力一定为零吗？
 </details>
 
 </section>
+
+<a id="lesson-sources"></a>
 
 <details class="study-sources" markdown="1">
 <summary>继续查阅原始资料</summary>

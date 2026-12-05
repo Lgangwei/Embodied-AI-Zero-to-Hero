@@ -21,6 +21,8 @@ hide:
 没有摩擦的弹簧在仿真中越弹越高，可能是积分器在注入数值能量。
 </div>
 
+<a id="lesson-prerequisites"></a>
+
 <details class="study-prerequisites" markdown="1">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 
@@ -32,6 +34,8 @@ hide:
 
 <a id="dynamics-integration-energy"></a>
 
+<a id="lesson-principle"></a>
+
 <section class="study-section " markdown="1">
 
 ## 1 · 原理拆开看
@@ -42,6 +46,8 @@ hide:
 
 </section>
 
+<a id="lesson-example"></a>
+
 <section class="study-section " markdown="1">
 
 ## 2 · 跟着例子算一遍
@@ -51,6 +57,8 @@ hide:
 3. 半隐式得 v1=-0.1、x1=0.99，能量 0.49505 J；两者都不在该步精确守恒。
 
 </section>
+
+<a id="lesson-diagram"></a>
 
 <section class="study-section " markdown="1">
 
@@ -82,6 +90,8 @@ hide:
 
 </section>
 
+<a id="lesson-misconception"></a>
+
 <section class="study-section study-misconception" markdown="1">
 
 ## 4 · 避开一个误区
@@ -93,6 +103,8 @@ hide:
 **正确理解：**比较解析解、减半步长和长时间能量曲线，不仅比较单步方向。
 
 </section>
+
+<a id="lesson-self-check"></a>
 
 <section class="study-section study-check" markdown="1">
 
@@ -108,6 +120,8 @@ hide:
 </details>
 
 </section>
+
+<a id="lesson-sources"></a>
 
 <details class="study-sources" markdown="1">
 <summary>继续查阅原始资料</summary>

@@ -21,6 +21,8 @@ hide:
 平均计算很快也可能偶尔错过控制窗口；延迟尾部会影响闭环使用的观测年龄。
 </div>
 
+<a id="lesson-prerequisites"></a>
+
 <details class="study-prerequisites" markdown="1">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 
@@ -32,6 +34,8 @@ hide:
 
 <a id="realtime-deadline-jitter"></a>
 
+<a id="lesson-principle"></a>
+
 <section class="study-section " markdown="1">
 
 ## 1 · 原理拆开看
@@ -42,6 +46,8 @@ hide:
 
 </section>
 
+<a id="lesson-example"></a>
+
 <section class="study-section " markdown="1">
 
 ## 2 · 跟着例子算一遍
@@ -51,6 +57,8 @@ hide:
 3. 第三次仍超时4 ms；只看平均值会遗漏一次deadline miss。
 
 </section>
+
+<a id="lesson-diagram"></a>
 
 <section class="study-section " markdown="1">
 
@@ -82,6 +90,8 @@ hide:
 
 </section>
 
+<a id="lesson-misconception"></a>
+
 <section class="study-section study-misconception" markdown="1">
 
 ## 4 · 避开一个误区
@@ -93,6 +103,8 @@ hide:
 **正确理解：**报告完整时间戳、超时比例和运行条件。
 
 </section>
+
+<a id="lesson-self-check"></a>
 
 <section class="study-section study-check" markdown="1">
 
@@ -108,6 +120,8 @@ GPU推理4 ms、相机等待8 ms、传输2 ms，可直接称4 ms闭环吗？
 </details>
 
 </section>
+
+<a id="lesson-sources"></a>
 
 <details class="study-sources" markdown="1">
 <summary>继续查阅原始资料</summary>

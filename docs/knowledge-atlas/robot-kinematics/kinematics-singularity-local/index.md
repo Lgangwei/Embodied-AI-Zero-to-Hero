@@ -21,6 +21,8 @@ hide:
 机械臂完全伸直时，末端还能弯回来，但不能在那个瞬间产生任意方向的一阶速度。
 </div>
 
+<a id="lesson-prerequisites"></a>
+
 <details class="study-prerequisites" markdown="1">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 
@@ -32,6 +34,8 @@ Jacobian、秩与零空间
 
 <a id="kinematics-singularity-local"></a>
 
+<a id="lesson-principle"></a>
+
 <section class="study-section " markdown="1">
 
 ## 1 · 原理拆开看
@@ -42,6 +46,8 @@ Jacobian、秩与零空间
 
 </section>
 
+<a id="lesson-example"></a>
+
 <section class="study-section " markdown="1">
 
 ## 2 · 跟着例子算一遍
@@ -51,6 +57,8 @@ Jacobian、秩与零空间
 3. 取 q̇=(0.1,0.2) rad/s，得到 (0,0.31) m/s；而一般弯曲位形可有二维速度。
 
 </section>
+
+<a id="lesson-diagram"></a>
 
 <section class="study-section " markdown="1">
 
@@ -81,6 +89,8 @@ Jacobian、秩与零空间
 
 </section>
 
+<a id="lesson-misconception"></a>
+
 <section class="study-section study-misconception" markdown="1">
 
 ## 4 · 避开一个误区
@@ -92,6 +102,8 @@ Jacobian、秩与零空间
 **正确理解：**区分瞬时线性可控方向、有限位移和全局可达性。
 
 </section>
+
+<a id="lesson-self-check"></a>
 
 <section class="study-section study-check" markdown="1">
 
@@ -107,6 +119,8 @@ Jacobian、秩与零空间
 </details>
 
 </section>
+
+<a id="lesson-sources"></a>
 
 <details class="study-sources" markdown="1">
 <summary>继续查阅原始资料</summary>

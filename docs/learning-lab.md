@@ -55,12 +55,18 @@ R(\theta)=
 \end{bmatrix}.
 $$
 
+<a id="learn-frames-example" data-tree-en="Rotation and translation by hand" data-tree-zh="手算旋转与平移"></a>
+
 **Worked example.** With $p_S=(1,0)$ m, $\theta=90^\circ$, and $t_{WS}=(0.5,0.5)$ m, rotation gives $(0,1)$ m and translation gives $p_W=(0.5,1.5)$ m. For a fixed transform, the forward and inverse calculations describe the same physical point in different coordinates. Changing angle or translation sliders while keeping the local point fixed instead changes the physical placement of the sensor and point, so the world-space point moves.
+
+<a id="learn-frames-practice" data-tree-en="Predict, operate, explain, transfer" data-tree-zh="预测、操作、解释、迁移"></a>
 
 1. **Predict:** Which world coordinate changes if only the x translation increases by 0.5 m?
 2. **Operate:** Keep the angle and local point fixed while changing translation; then change only the angle. Watch the axes and point.
 3. **Explain:** Translation changes the origin; rotation changes the basis directions. Mixing them can send a camera-derived target to the wrong robot position.
 4. **Transfer:** Implement both mappings in NumPy. Check that <code>inverse(forward(p))</code> recovers the input within a stated numerical tolerance.
+
+<a id="learn-frames-self-check" data-tree-en="Self-check and explanation" data-tree-zh="自测及解析"></a>
 
 <details markdown="1">
 <summary>Checkpoint: why is the inverse not “rotate back, then subtract the original translation”?</summary>
@@ -84,12 +90,18 @@ x=l_1\cos q_1+l_2\cos(q_1+q_2),\qquad
 y=l_1\sin q_1+l_2\sin(q_1+q_2).
 $$
 
+<a id="learn-kinematics-example" data-tree-en="Tip coordinates and Jacobian determinant" data-tree-zh="末端坐标与雅可比行列式"></a>
+
 **Worked example.** At $q_1=0^\circ$, $q_2=90^\circ$, the tip is $(1,0.7)$ m. The position Jacobian differentiates with respect to radians and satisfies $\dot p=J(q)\dot q$. Its determinant is $\det J=l_1l_2\sin q_2=0.7$. This is not a success rate or a universal manipulability score across robots.
+
+<a id="learn-kinematics-practice" data-tree-en="Predict, operate, explain, transfer" data-tree-zh="预测、操作、解释、迁移"></a>
 
 1. **Predict:** When both links are straight, can the tip still move instantaneously in every direction?
 2. **Operate:** Move joint 2 toward $0^\circ$ and inspect the geometry and singularity indicator. Try IK with target coordinates, then verify with FK.
 3. **Explain:** The two Jacobian columns become collinear, reducing the instantaneous 2D velocity space to a line. Inverting a requested velocity in a missing direction becomes problematic.
 4. **Transfer:** Compare the analytic Jacobian against central finite differences. Use a step in radians and test both a regular and near-singular configuration.
+
+<a id="learn-kinematics-self-check" data-tree-en="Self-check and explanation" data-tree-zh="自测及解析"></a>
 
 <details markdown="1">
 <summary>Checkpoint: why is (0.2, 0) m unreachable? Does zero instantaneous x velocity at full extension mean the tip can never move inward?</summary>
@@ -121,12 +133,18 @@ m\ddot e+(b+K_d)\dot e+K_pe=0,\qquad
 \zeta=\frac{b+K_d}{2\sqrt{mK_p}}.
 $$
 
+<a id="learn-control-example" data-tree-en="Compare linear damping and force saturation" data-tree-zh="对照线性阻尼与力限幅"></a>
+
 **Worked example.** For $K_p=16$, $K_d=7.8$, the linear model has $\omega_n=4$ rad/s and $\zeta=1$. However, the initial requested force is 16 N, above the 10 N limit. The plotted initial response therefore differs from that unsaturated prediction; the label “critical damping” alone is not a guarantee about the simulation. The linear quantities follow [Modern Robotics: second-order error dynamics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-2-2-2-second-order-error-dynamics/).
+
+<a id="learn-control-practice" data-tree-en="Predict, operate, explain, transfer" data-tree-zh="预测、操作、解释、迁移"></a>
 
 1. **Predict:** With D fixed, can increasing P make recovery faster and oscillations larger at the same time?
 2. **Operate:** Compare P and D at zero delay first. Then fix the gains and increase delay. Inspect trajectory, error, and force saturation separately.
 3. **Explain:** Delayed feedback corrects past errors, and saturation separates requested force from applied force. Neither is covered by the simple damping-ratio guarantee.
 4. **Transfer:** Rebuild the model in Python and halve the integration step to check convergence. Report peak, terminal error, and saturation duration. A finite trace without divergence is not a stability proof.
+
+<a id="learn-control-self-check" data-tree-en="Self-check and explanation" data-tree-zh="自测及解析"></a>
 
 <details markdown="1">
 <summary>Checkpoint: when Kp rises from 16 to 64, which Kd preserves ideal critical damping? Does that guarantee the plotted response?</summary>
@@ -151,12 +169,18 @@ $$
 
 $\eta$ is the action-execution time fraction in this model, not GPU utilization or success rate. $A_{\mathrm{last}}$ is the age of the conditioning observation at the **start** of the last executed action; its age at that action's end is another $\Delta t$ larger.
 
+<a id="learn-timing-example" data-tree-en="Calculate timing and observation age" data-tree-zh="手算周期和观测年龄"></a>
+
 **Worked example.** For $H=16$, $K=4$, $L=100$ ms, $\Delta t=50$ ms: the cycle is 300 ms, execution duty is 66.7%, and the last action starts with a 250 ms old observation. Changing only H to 24 changes none of these values when L and K are fixed. In a real model, H may affect measured inference latency.
+
+<a id="learn-timing-practice" data-tree-en="Predict, operate, explain, transfer" data-tree-zh="预测、操作、解释、迁移"></a>
 
 1. **Predict:** Why can increasing K reduce waiting overhead but worsen reactions to changes in the scene?
 2. **Operate:** Hold L and the action interval fixed; compare K=1, 4, and 8. Inspect the timeline and observation age. Then fix K and vary H alone.
 3. **Explain:** Reusing an observation amortizes inference but reduces re-observation frequency. A smooth action chunk cannot substitute for feedback.
 4. **Transfer:** Log camera exposure, inference start/end, action dispatch, and execution timestamps. Asynchronous queues, stale-action rejection, and temporal ensembling need their own timing model.
+
+<a id="learn-timing-self-check" data-tree-en="Self-check and explanation" data-tree-zh="自测及解析"></a>
 
 <details markdown="1">
 <summary>Checkpoint: with K=8 and the other example values unchanged, what are the cycle, execution duty, and last-action observation age? Should you therefore use K=8?</summary>
@@ -183,12 +207,18 @@ $$
 
 This is a frequentist construction: over repeated sampling under the same conditions, intervals cover the true success probability approximately 95% of the time. It does not assign a 95% probability to a fixed parameter lying in this particular interval. See [NIST: confidence intervals for a proportion](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm).
 
+<a id="learn-evaluation-example" data-tree-en="Compute Wilson intervals for 8/10 and 80/100" data-tree-zh="对照 8/10 与 80/100 的 Wilson 区间"></a>
+
 **Worked comparison.** Both 8/10 and 80/100 give 80%, but their Wilson intervals are approximately 49.0%–94.3% and 71.1%–86.7%. A narrower interval reduces uncertainty under the sampling model; it does not repair leakage or establish generalization.
+
+<a id="learn-evaluation-practice" data-tree-en="Predict, operate, explain, transfer" data-tree-zh="预测、操作、解释、迁移"></a>
 
 1. **Predict:** At a fixed success proportion, what happens to interval width when trials increase tenfold?
 2. **Operate:** Compare 8/10 with 80/100, then try 10/10. Notice why all observed successes do not establish a true 100% success probability.
 3. **Explain:** Few outcomes are compatible with many true success probabilities. Selecting only the best videos or duplicating a trajectory changes the meaning of the evidence.
 4. **Transfer:** Report <code>successes / episodes</code>, interval method, tasks, seeds, failure categories, and commit. Inspect per-task and per-scene results and retain failed episodes.
+
+<a id="learn-evaluation-self-check" data-tree-en="Self-check and explanation" data-tree-zh="自测及解析"></a>
 
 <details markdown="1">
 <summary>Checkpoint: A repeats one scene 100 times; B runs 10 trials in each of 10 scenes. Both succeed 80 times. Does this chart establish equivalent evidence?</summary>
@@ -215,12 +245,18 @@ $$
 
 α ranges from zero to one. The subscript req denotes the combined request, and exec denotes execution after clipping. Blue bars show the total upward friction **capacity** of both fingers, and the orange reference shows weight mg. The actual upward friction required for static balance totals mg. The displayed margin checks vertical force balance under these assumptions. Torque balance, contact establishment, deformation, disturbances and execution errors require further analysis. See [Modern Robotics, Chapter 12](https://modernrobotics.northwestern.edu/chapters/chapter12/).
 
+<a id="learn-contact-example" data-tree-en="Compute force limits and the friction margin" data-tree-zh="手算执行力与摩擦余量"></a>
+
 **Worked example.** Defaults are m = 0.2 kg, μ = 0.5, N_base = 1.5 N, ΔN = 0.8 N, α = 1 and N_max = 3 N. Weight is 1.962 N. The baseline margin is −0.462 N. Adding the correction requests and executes 2.3 N per finger, giving total upward capacity 2.3 N and margin +0.338 N. The baseline uses the same actuator limit.
+
+<a id="learn-contact-practice" data-tree-en="Predict, operate, explain, transfer" data-tree-zh="预测、操作、解释、迁移"></a>
 
 1. **Predict.** Compare α = 0 and α = 1 using the defaults. Calculate each requested force and margin.
 2. **Operate.** Lower the per-finger limit to 1.8 N, then keep increasing the positive correction.
 3. **Explain.** Capacity is bounded by 1.8 N, leaving a vertical margin of at most −0.162 N.
 4. **Transfer.** Export the record. Specify the action interface of a real controller and the units required for a compatible correction.
+
+<a id="learn-contact-self-check" data-tree-en="Self-check and explanation" data-tree-zh="自测及解析"></a>
 
 <details markdown="1">
 <summary>What happens at zero friction, and what additional work would turn a manual correction into a learning experiment?</summary>
@@ -245,6 +281,8 @@ a&=10\ \mathrm{mm}.
 \end{aligned}
 $$
 
+<a id="learn-vla-example" data-tree-en="Compute serial timing and latency" data-tree-zh="手算串行动作间隔与延迟"></a>
+
 **Timing assumptions.** An observation is captured at time zero. Inference takes L seconds, followed by K serial action intervals of duration Δt; a new observation is then captured. H is the prediction length, with 1 ≤ K ≤ H. No new policy commands are sent during inference; the low-level servo needs its own hold/stop definition.
 
 $$
@@ -257,10 +295,14 @@ $$
 
 Defaults are 20 Hz, Δt = 50 ms, L = 100 ms, H = 16 and K = 4. A cycle takes 300 ms, averaging 13.33 commands/s and 3.33 replans/s. The observation is 250 ms old when the last command **starts**, and 300 ms old when its interval ends. Record action spacing, average command rate, model generation frequency and low-level servo frequency separately. H = 16 describes an 800 ms nominal prediction horizon; it does not mean executing the entire prediction.
 
+<a id="learn-vla-practice" data-tree-en="Predict, operate, explain, transfer" data-tree-zh="预测、操作、解释、迁移"></a>
+
 1. **Predict.** Keep u = 0.5 and change the symmetric training bounds to ±40 mm. What physical displacement results?
 2. **Operate.** Restore ±20 mm. Keep H = 16 and increase K from 4 to 8; then change only inference latency.
 3. **Explain.** With K = 8 the cycle is 500 ms, averaging 16 commands/s, but the last command starts with a 450 ms old observation. Less waiting does not imply fresher feedback.
 4. **Transfer.** Export the parameters and explanation. Write a per-channel checkpoint contract covering units, frame, absolute/delta semantics, training statistics and timestamps. These numbers are not a model benchmark.
+
+<a id="learn-vla-self-check" data-tree-en="Self-check and explanation" data-tree-zh="自测及解析"></a>
 
 <details markdown="1">
 <summary>If H increases from 16 to 32 while K and L stay fixed, does this model become faster?</summary>

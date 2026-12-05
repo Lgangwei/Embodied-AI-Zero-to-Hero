@@ -2,6 +2,8 @@
 
 **2026-11-15 · 数值图解。** 先看[十个视角的 VLA 概念地图](31-vla-concept-map.md#axis-internals)。本页只拆开其中的“网络内部”，用三位置、单注意力头的小算例理解参数、特征、打分、mask 与输出。
 
+<a id="learn-image-tokens" data-tree-en="Convert image patches to vectors"></a>
+
 ## 1. 一张图片怎样变成一串向量？
 
 以教学配置为例：224×224 的 RGB 图像分成 16×16 的不重叠 patch。一张图有 14×14 = 196 个 patch。每个 patch 含 16×16×3 = 768 个像素数值，再经线性投影得到宽度为 8 的向量。
@@ -17,6 +19,8 @@
 这里 **196 是位置数量，8 是每个位置的特征宽度**。这个投影层有 768×8+8 = 6,152 个参数，不是 196 个参数。输入图片改变，输出特征改变；推理时通常仍使用同一组 W、b。
 
 这遵循 [ViT 的 patch embedding 思路](https://arxiv.org/abs/2010.11929)，但尺寸 8 是特意缩小的教学选择。真实模型可能再加特殊 token、位置编码，进行裁剪、多相机编码、池化或 token 压缩。不能只看图片尺寸就断言最终序列一定长 196。
+
+<a id="learn-three-positions" data-tree-en="Three-position worked example"></a>
 
 ## 2. 把复杂图像缩成三个位置
 
@@ -37,6 +41,8 @@ V&=XW_V.
 $$
 
 因此 Q=K=X，而 V 的三行分别是 `[1,0]`、`[0,2]`、`[1,2]`。W 是训练学到或本例事先设定的**参数**；X、Q、K、V 是这次输入下计算的**特征/激活**。这里的相等来自刻意选用单位矩阵，真实网络的 Q、K 通常不同。
+
+<a id="learn-query-key-value" data-tree-en="Query, key, value and attention weights"></a>
 
 ## 3. 一个 Query 怎样从其他位置读信息？
 
@@ -63,6 +69,8 @@ $$
 
 注意力权重可以随输入变化，但 `W_Q/W_K/W_V` 仍保持不变。P 也不是“这个位置有物体的概率”，更不是模块贡献的因果证明。
 
+<a id="learn-experiment" data-tree-en="Attention parameter experiment"></a>
+
 ## 4. 交互：先预测，再改变一个条件
 
 <div class="vla-attention" data-vla-attention>
@@ -79,6 +87,8 @@ $$
 
 这只是注意力子运算，没有输出投影、多头拼接、残差、Norm、位置编码或完整 VLA。它不模拟机器人任务性能。默认模型不含位置信息，非因果情况下同步重排位置会相应重排输出；因果 mask 会引入不同的位置可见性。
 
+<a id="learn-mask" data-tree-en="The effect of a mask"></a>
+
 ## 5. Mask 到底阻止了什么？
 
 本例的因果 mask 只允许第 i 行读取 j≤i 的列。实现先把禁止位置排除在 softmax 外，再对允许位置归一化。**不是先把禁止打分置零**：零也可能在 softmax 后得到正权重。
@@ -94,6 +104,8 @@ $$
 
 若所有 Key 都被禁止，就没有可归一化的有效项，不能把 NaN 当作有意义结果。本例的因果 mask 始终允许当前位置，所以不会出现整行禁读。
 
+<a id="learn-concept-map" data-tree-en="Place attention in the VLA map"></a>
+
 ## 6. 把这个例子放回十个视角
 
 | 在本页看到的东西 | 它属于哪种视角？ | 不要混成什么？ |
@@ -106,6 +118,8 @@ $$
 | 本地 JavaScript | 教学实现工具 | 一种新神经网络架构 |
 
 继续理解“参数更新”：假设一个 8×8 线性权重 W 被冻结，LoRA 用 A[8,2] 和 B[2,8] 表示低秩增量。原矩阵仍有 64 个固定参数，新增 32 个可训练数值；不能说整个模型只剩 32 个参数，也不能据此断言训练显存等比例缩小。这里采用行向量右乘约定，增量为 AB；原论文常用的列向量记法写作 BA。[LoRA 原论文](https://arxiv.org/abs/2106.09685)。
+
+<a id="learn-self-check" data-tree-en="Self-check and practical acceptance"></a>
 
 ## 7. 自测与实践验收
 

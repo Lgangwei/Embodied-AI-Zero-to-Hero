@@ -4,6 +4,8 @@
 
 This module turns a new workstation into a **measurable development environment** for embodied-AI work. It covers installation decisions, isolation, smoke checks, simulator selection, ROS integration, and reproducibility. It does not treat “the command completed” as proof that training, rendering, a task, or a real robot works.
 
+<a id="learn-host"></a>
+
 ## Choose one host path
 
 | Goal | Recommended starting point | Why |
@@ -20,6 +22,8 @@ Print the reviewed teaching profile without changing the machine:
 python tools/robotdev/stack_resolver.py --host ubuntu --ubuntu 24.04
 bash tools/robotdev/check_env.sh
 ```
+
+<a id="learn-setup"></a>
 
 ## Setup pipeline
 
@@ -47,6 +51,8 @@ hardware-specific safety review (separate gate)
 | Bridge | Named messages cross ROS and simulator with timestamps. | Stable control latency or hardware safety. |
 | Task | A fixed seed and metric pass a scoped task. | Generalization or Sim-to-Real transfer. |
 
+<a id="learn-guides"></a>
+
 ## Guides
 
 | Guide | Outcome |
@@ -58,6 +64,8 @@ hardware-specific safety review (separate gate)
 | [Genesis World](genesis.md) | Install the current package and execute the official minimal scene pattern. |
 | [Python, CUDA, and WSL2](python-cuda-wsl.md) | Isolate environments and avoid driver/toolkit confusion. |
 | [Troubleshooting](troubleshooting.md) | Diagnose by layer instead of applying unsafe global fixes. |
+
+<a id="learn-reproducibility"></a>
 
 ## Reproducibility receipt
 

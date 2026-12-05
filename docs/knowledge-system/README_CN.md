@@ -11,6 +11,8 @@
 > [!IMPORTANT]
 > 知识节点是一份学习契约，不是“已经掌握”或“已经取得科研性能”的声明。能够解释、推导或跑通 smoke，不能推出 benchmark 成功，更不能推出真机安全。
 
+<a id="learn-structure"></a>
+
 ## 用四层结构理解仓库
 
 | 层级 | 回答的问题 | 单一事实源 |
@@ -22,6 +24,8 @@
 
 过去的课程、Pipeline 与科研路线分别可读，但依赖关系主要靠人工理解。新的知识图谱把三层连接变成可自动检查的契约，避免用一个“方向名称”代替实现与证据。
 
+<a id="learn-progression"></a>
+
 ## 六阶段递进
 
 | 阶段 | 目标 | 退出门槛 |
@@ -32,6 +36,8 @@
 | **L3 · 数据与学习** | 构建数据、表示、策略、预测模型与 RL 闭环。 | 保留数据/模型溯源，并区分离线与闭环结果。 |
 | **L4 · 任务智能** | 组合成操作、灵巧手、导航、运动与恢复系统。 | 按任务协议完成闭环并给出阶段级失败报告。 |
 | **L5 · 证据与部署** | 比较方法、检查泛化、决定是否提高风险。 | 不越过现有证据边界地做出晋级决策。 |
+
+<a id="learn-select-gap"></a>
 
 ## 从真实缺口开始
 
@@ -54,9 +60,13 @@ python scripts/run_knowledge_map.py --show learning-vla --lang zh
 python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation --lang zh
 ```
 
+<a id="learn-domains"></a>
+
 ## 九大知识领域
 
 <a id="computing"></a>
+<a id="learn-domain-computing"></a>
+
 ### 1. 科学计算
 
 | 节点 | 核心能力 | 主文档 | 学习证据 |
@@ -68,6 +78,8 @@ python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation --lan
 **退出问题：**另一个人能否在不依赖本机隐藏状态的情况下复现实验产物？
 
 <a id="mathematics"></a>
+<a id="learn-domain-mathematics"></a>
+
 ### 2. 数学与不确定性
 
 | 节点 | 核心能力 | 主文档 | 学习证据 |
@@ -80,6 +92,8 @@ python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation --lan
 **退出问题：**能否明确优化对象、成立假设，以及如何发现数值误差？
 
 <a id="robot-modeling"></a>
+<a id="learn-domain-robot-modeling"></a>
+
 ### 3. 机器人建模与力学
 
 | 节点 | 核心能力 | 主文档 | 学习证据 |
@@ -94,6 +108,8 @@ python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation --lan
 **退出问题：**能否把任务空间意图一直追踪到机构上的受限运动或力？
 
 <a id="sensing-control"></a>
+<a id="learn-domain-sensing-control"></a>
+
 ### 4. 感知、估计与控制
 
 | 节点 | 核心能力 | 主文档 | 学习证据 |
@@ -108,6 +124,8 @@ python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation --lan
 **退出问题：**观测或命令迟到、非法或不安全时，系统是否进入已知的受限状态？
 
 <a id="simulation-data"></a>
+<a id="learn-domain-simulation-data"></a>
+
 ### 5. 仿真与数据
 
 | 节点 | 核心能力 | 主文档 | 学习证据 |
@@ -121,6 +139,8 @@ python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation --lan
 **退出问题：**能否重建机器人看到了什么、执行了什么、为何结束，以及该 episode 属于哪个分布？
 
 <a id="robot-learning"></a>
+<a id="learn-domain-robot-learning"></a>
+
 ### 6. 机器人学习
 
 | 节点 | 核心能力 | 主文档 | 学习证据 |
@@ -136,6 +156,8 @@ python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation --lan
 **退出问题：**策略输出是否与下游控制器的语义、频率、单位、时域与安全包络一致？
 
 <a id="prediction-planning"></a>
+<a id="learn-domain-prediction-planning"></a>
+
 ### 7. 预测、规划与推理
 
 | 节点 | 核心能力 | 主文档 | 学习证据 |
@@ -149,6 +171,8 @@ python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation --lan
 **退出问题：**系统能否发现计划已不再匹配世界，并选择受限恢复动作？
 
 <a id="embodied-tasks"></a>
+<a id="learn-domain-embodied-tasks"></a>
+
 ### 8. 具身任务系统
 
 | 节点 | 核心能力 | 主文档 | 学习证据 |
@@ -161,6 +185,8 @@ python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation --lan
 **退出问题：**任务成功是否有阶段级证据，还是只有一条“看起来合理”的命令或轨迹？
 
 <a id="evaluation-deployment"></a>
+<a id="learn-domain-evaluation-deployment"></a>
+
 ### 9. 评测与部署
 
 | 节点 | 核心能力 | 主文档 | 学习证据 |
@@ -173,6 +199,8 @@ python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation --lan
 
 **退出问题：**哪些具体证据允许提高自主性或物理风险，还有哪些门禁未通过？
 
+<a id="learn-evidence"></a>
+
 ## 学习证据不等于仓库证据
 
 | 学习证据 | 必须提供 | 不能证明 |
@@ -184,6 +212,8 @@ python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation --lan
 | **部署门禁** | 通过声明的安全与运行晋级标准。 | 作用域外的普遍安全 |
 
 仓库的 smoke-tested、interface-tested、benchmark 与 hardware-dependent 标签仍由[验证政策](../VALIDATION.md)管理。两套词汇不能混用。
+
+<a id="learn-maintenance"></a>
 
 ## 维护契约
 

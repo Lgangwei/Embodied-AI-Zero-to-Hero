@@ -21,6 +21,8 @@ hide:
 原始点积随特征维数可能变大，缩放有助于控制softmax的数值尺度。
 </div>
 
+<a id="lesson-prerequisites"></a>
+
 <details class="study-prerequisites" markdown="1">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 
@@ -32,6 +34,8 @@ QKV、指数与归一化
 
 <a id="transformer-scaled-softmax"></a>
 
+<a id="lesson-principle"></a>
+
 <section class="study-section " markdown="1">
 
 ## 1 · 原理拆开看
@@ -42,6 +46,8 @@ QKV、指数与归一化
 
 </section>
 
+<a id="lesson-example"></a>
+
 <section class="study-section " markdown="1">
 
 ## 2 · 跟着例子算一遍
@@ -51,6 +57,8 @@ QKV、指数与归一化
 3. 若标量value为10和0，输出约7.311；全部特征仅为无量纲教学数。
 
 </section>
+
+<a id="lesson-diagram"></a>
 
 <section class="study-section " markdown="1">
 
@@ -81,6 +89,8 @@ QKV、指数与归一化
 
 </section>
 
+<a id="lesson-misconception"></a>
+
 <section class="study-section study-misconception" markdown="1">
 
 ## 4 · 避开一个误区
@@ -92,6 +102,8 @@ QKV、指数与归一化
 **正确理解：**解释其归一化维度与计算作用，不擅自转成成功概率。
 
 </section>
+
+<a id="lesson-self-check"></a>
 
 <section class="study-section study-check" markdown="1">
 
@@ -107,6 +119,8 @@ QKV、指数与归一化
 </details>
 
 </section>
+
+<a id="lesson-sources"></a>
 
 <details class="study-sources" markdown="1">
 <summary>继续查阅原始资料</summary>

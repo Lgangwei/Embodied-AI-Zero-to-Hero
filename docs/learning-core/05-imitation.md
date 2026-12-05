@@ -6,6 +6,8 @@
 
 ![专家数据训练策略，策略执行产生新的访问状态，专家为这些状态给出动作，再聚合数据重新训练](assets/05-imitation.svg)
 
+<a id="learn-behavior-cloning" data-tree-en="Behavior cloning and conditional actions"></a>
+
 ## 1. BC 学的是条件动作规律
 
 行为克隆（BC）把专家示教转成监督学习：输入观测或历史，预测专家动作。专家数据通常按轨迹保存，因为动作会改变下一时刻的观测。
@@ -23,11 +25,15 @@ BC 不等于“只能用 MSE 的确定性网络”。输出可以是连续值、
 | 闭环执行 | 动作改变环境，再获得新观测 |
 | 覆盖 | 训练数据是否含部署时需要处理的情况 |
 
+<a id="learn-action-averaging" data-tree-en="When action averaging fails"></a>
+
 ## 2. 均方误差为什么可能学出危险的平均？
 
 同一观测下，专家一半从左绕障（动作 −1），一半从右绕障（+1）。确定性平方损失的最佳预测是条件均值 0，因为两种误差平均后最小。但 0 可能正对障碍。
 
 这不是“模仿学习无效”，而是输出分布和决策方式不匹配。增加能区分意图的条件、预测多峰分布或使用规划约束，都是不同解决方向；生成式模型也不能保证采样动作安全。
+
+<a id="learn-distribution-shift" data-tree-en="Closed-loop errors and missing recovery data"></a>
 
 ## 3. 一个闭环反例：原数据没有教你恢复
 
@@ -39,6 +45,8 @@ BC 不等于“只能用 MSE 的确定性网络”。输出可以是连续值、
 
 ![扰动后常零策略保持偏离，聚合专家标签得到的反馈在当步恢复；纵轴是动作执行后的状态](assets/bc-recovery.svg)
 
+<a id="learn-dagger" data-tree-en="Collecting recovery labels with DAgger"></a>
+
 ## 4. DAgger 到底多了哪一步？
 
 核心是让学习者访问状态，再请专家给这些状态标注动作，并与旧数据聚合重新训练。它针对“训练时看到专家状态，部署时看到自己造成的状态”的差异。
@@ -46,6 +54,8 @@ BC 不等于“只能用 MSE 的确定性网络”。输出可以是连续值、
 完整算法涉及迭代、行为策略/专家混合安排、专家查询与学习假设。我们的单轮标量实验只是 DAgger 思想示例，不是原论文复现。真实机器人上的失败状态不应为了收集数据而无保护执行；先在安全仿真或受控条件中设计查询。
 
 原始资料：[Ross 等，DAgger / no-regret reduction](https://proceedings.mlr.press/v15/ross11a.html)。理论结论有条件，不能转述成“聚合一次数据就解决分布偏移”。
+
+<a id="learn-demonstration-audit" data-tree-en="Inspect a demonstration pipeline"></a>
 
 ## 5. 示教管线中的隐藏错误
 
@@ -70,6 +80,8 @@ BC 不等于“只能用 MSE 的确定性网络”。输出可以是连续值、
 不是。这里的监督标签来自专家对学习者访问状态的判断；把学习者自己的错误动作当专家标签，并不构成原算法。
 
 </details>
+
+<a id="learn-practice" data-tree-en="Practice and acceptance"></a>
 
 ## 6. 实践验收
 

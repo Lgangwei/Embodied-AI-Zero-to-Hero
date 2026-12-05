@@ -6,9 +6,11 @@ import json
 from collections import defaultdict
 
 if __package__:
-    from .build_knowledge_atlas import ROOT, load_atoms
+    from .build_knowledge_atlas import LESSON_PARTS, ROOT, load_atoms
+    from .project_tree_practice import expand_sections
 else:
-    from build_knowledge_atlas import ROOT, load_atoms
+    from build_knowledge_atlas import LESSON_PARTS, ROOT, load_atoms
+    from project_tree_practice import expand_sections
 
 BRIDGE_LESSONS = (
     ("机器学习与数据", "Machine learning and data", "01-machine-learning"),
@@ -71,9 +73,14 @@ def project_branches(graph: dict, *, zh: bool) -> list[dict]:
     _, atoms, _ = load_atoms()
     atoms_by_chapter = defaultdict(list)
     for atom in atoms:
+        path = f"knowledge-atlas/{atom['node_id']}/{atom['id']}/index.md"
         atoms_by_chapter[atom["node_id"]].append({
             "title": atom["title" if zh else "english"],
-            "path": f"knowledge-atlas/{atom['node_id']}/{atom['id']}/index.md",
+            "path": path,
+            "children": [
+                link(chinese, english, f"{path}#{fragment}")
+                for fragment, (chinese, english) in LESSON_PARTS.items()
+            ],
         })
 
     chapters_by_stage = defaultdict(list)
@@ -151,18 +158,21 @@ def project_branches(graph: dict, *, zh: bool) -> list[dict]:
     }
 
     return [
-        {
+        expand_sections({
+            "id": "start",
             **link("从这里开始", "Start here", "start-here-cn.md", "start-here.md"),
             "children": [
                 link("环境配置", "Environment setup", "setup/README_CN.md", "setup/README.md"),
             ],
-        },
+        }, zh=zh),
         *stages,
-        {
+        expand_sections({
+            "id": "practice",
             "title": choose("实战与科研", "Practice and research"),
             "children": [bridge, lab, pipelines, vla, wam, routes],
-        },
-        {
+        }, zh=zh),
+        expand_sections({
+            "id": "assessment",
             "title": choose("验收与资料", "Assessment and reference"),
             "children": [
                 link("课程计划与验收", "Curriculum and checkpoints", "curriculum_cn.md", "curriculum.md"),
@@ -175,5 +185,5 @@ def project_branches(graph: dict, *, zh: bool) -> list[dict]:
                 link("前置知识图谱", "Knowledge prerequisites", "knowledge-system/README_CN.md", "knowledge-system/README.md"),
                 link("课程一手来源", "Primary sources", "SOURCES.md"),
             ],
-        },
+        }, zh=zh),
     ]

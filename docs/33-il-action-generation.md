@@ -2,6 +2,8 @@
 
 **2026-11-16 · 从概念到动态算例。** 先修：[模仿学习与行为克隆](learning-core/05-imitation.md)、[动作表示与合同](24-action-representation-and-tokenization.md)。读完本页，应能说清三件事：训练时网络学什么、部署时动作从哪里来、模型内部的生成步骤怎样连接机器人执行。
 
+<a id="learn-action-setup-hierarchy" data-tree-en="Imitation learning and action-generator taxonomy"></a>
+
 ## 1. 先把名字放回正确层级
 
 **模仿学习（Imitation Learning，IL）描述学习问题：从示范中学习如何行动。** 行为克隆（Behavior Cloning，BC）是常见路线，把示范观测与专家动作组成监督训练样本。BC 的输出既可以是确定性动作，也可以是条件动作分布；不是只能用均方误差训练一个小网络。
@@ -20,6 +22,8 @@
 
 读论文时，把五个问题分开：**示范从哪来 → 条件包含什么 → 网络预测什么 → 用什么损失训练 → 怎样生成并执行动作**。换了其中一项，并不意味着另外四项都变了。
 
+<a id="learn-action-setup-example" data-tree-en="One cup-grasping sequence"></a>
+
 ## 2. 用同一段“抓杯”动作理解符号
 
 假设一个示范片段包含“接近杯子 → 对齐 → 合拢夹爪 → 抬起”。动作在数据里是一组数，可以表示关节目标、末端位置增量或其他约定；“抓杯”这个名字本身不能决定动作单位。
@@ -35,9 +39,13 @@
 
 **一个动作块里的行对应未来执行时刻；改变生成进度时，同一整块数组的数值都可以被修改。** 不能把“第 3 次去噪”理解成“机器人已执行第 3 个动作”。真实动作还需要按训练合同反归一化、检查范围，并交给匹配的控制接口。
 
+<a id="learn-action-act-intuition" data-tree-en="Predict a chunk from observations"></a>
+
 ## 3. ACT：根据观测，预测一整段动作
 
 ACT 全称 **Action Chunking with Transformers**。先记住它的推理直觉：看到当前场景后，一次输出未来一段动作，而不是从随机动作数组开始反复去噪。
+
+<a id="learn-action-act-training" data-tree-en="CVAE training and deployment latent" data-tree-zh="CVAE 训练与部署潜变量"></a>
 
 原始 ACT 的训练还包含条件变分自编码器（CVAE）：
 
@@ -53,9 +61,13 @@ ACT 全称 **Action Chunking with Transformers**。先记住它的推理直觉�
 
 损失由动作重建项和带权重的 KL 正则组成。[作者 ACTPolicy 实现](https://github.com/tonyzhaozh/act/blob/main/policy.py)使用 L1 重建损失，论文 §IV-C 与此一致，但算法 1 的简化伪码写作 MSE；复现应核对论文版本、作者代码与实验配置，不把 ACT 概括为纯 MSE 回归。
 
+<a id="learn-action-act-ensemble" data-tree-en="Temporal ensembling at one execution time" data-tree-zh="同一执行时刻的预测融合"></a>
+
 ACT 还使用时间集成（temporal ensembling）：每次查询都预测一段，因此多个动作块会对**同一个未来执行时刻**给出估计。融合的是这些对同一时刻的预测，不是把机器人相邻时刻应该执行的不同动作混成一个平均值。原论文采用指数权重，并按最旧到最新预测编号；不能不看编号约定就断言“指数权重一定更偏重新预测”。[ACT 原文 §IV 与算法 1、2](https://arxiv.org/html/2304.13705v1#S4)。
 
 “ACT 直接预测”描述其动作生成方式，不代表只有一个网络层、不需要视觉编码、没有计算延迟，或一定比其他方法快。只输出动作块的 Transformer 基线，也不自动构成包含 CVAE 等组件的完整 ACT 复现。
+
+<a id="learn-action-dp-training" data-tree-en="Training: predict the added noise"></a>
 
 ## 4. DP 训练：看带噪动作，预测加入的噪声
 
@@ -77,6 +89,8 @@ $$
 
 这个标准写法与 DP 论文的调度简写符号不同，但解释的是其常用的条件噪声预测形式。其他扩散实现还可预测干净样本或其他参数化目标；阅读时必须确认训练目标与采样器匹配。[Diffusion Policy 原文 §2](https://arxiv.org/html/2303.04137v5#S2)、[DDPM](https://arxiv.org/abs/2006.11239)。
 
+<a id="learn-action-dp-inference" data-tree-en="Inference: denoise with the scheduler"></a>
+
 ## 5. DP 推理：从噪声开始，调用预测器与采样器
 
 部署时没有 $A^\star$。先采样一个噪声动作数组，再反复调用训练好的噪声预测网络，依据噪声调度与反向更新规则得到较低噪声级的数组，最终输出动作块。
@@ -89,6 +103,8 @@ $$
 **不是每一步都把预测噪声直接原样减掉。** 实际更新涉及调度系数、训练参数化、采样器及可能的额外随机噪声。DDPM、DDIM 等采样选择也不能仅凭“有没有加新噪声”混为一谈。
 
 预测完成后，可执行动作块的一个前缀，再根据新观测重新生成。DP 的动作序列预测、视觉条件及滚动执行是原方法的重要组成部分；生成动作分布不等于已保证碰撞安全或闭环任务成功。
+
+<a id="learn-action-fm-training" data-tree-en="Training: regress the target vector"></a>
 
 ## 6. FM 训练：学习这组动作数值应该向哪里变化
 
@@ -122,6 +138,8 @@ $$
 
 这里采用起点为标准高斯噪声、终点不再含额外扰动的线性教学路径。FM 原论文允许更一般的概率路径，也讨论了非零终点噪声；线性插值不能当作所有 FM 实现唯一的公式。
 
+<a id="learn-action-fm-inference" data-tree-en="Inference: integrate the learned field"></a>
+
 ## 7. FM 推理：不提供示范答案，积分已学向量场
 
 生成从新采样的噪声开始：
@@ -144,6 +162,8 @@ $$
 
 这里的“速度”是动作数组随生成进度的变化率，不是机械臂实际运动速度。FM 通常也需要多次网络计算；一步、少步或更高速度需要具体模型、路径、求解器与测量证据。
 
+<a id="learn-action-compare-table" data-tree-en="Compare ACT, diffusion and flow matching"></a>
+
 ## 8. 把三种方式放进同一张对照表
 
 | 比较问题 | 原始 ACT | 经典噪声预测 DP | 本页线性路径 FM |
@@ -158,6 +178,8 @@ $$
 
 DP 与 FM 在数学上有紧密联系。FM 可使用扩散式概率路径，某些条件下噪声、score 与向量场参数化也能关联起来。这里用不同训练目标建立直觉，不把它们描述成互不相关的体系。
 
+<a id="learn-action-compare-time" data-tree-en="Generation time and execution time"></a>
+
 ## 9. 模型生成进度与机器人执行时间分开计数
 
 | 数量 | 问的问题 | 20 Hz 教学算例 |
@@ -171,6 +193,8 @@ DP 与 FM 在数学上有紧密联系。FM 可使用扩散式概率路径，某�
 对 DP 或 FM，机器人收到的是完成生成、解码并检查后的动作，**不会按顺序执行生成过程中的随机噪声数组**。在异步系统中，计算机可以一边生成下一块、一边执行此前可用动作；这仍不意味着中间噪声被发给机器人。
 
 接着用[动作块交接实验](34-vla-chunk-handoff.md)检查：推理尚未返回时执行哪一块，新结果在第几个执行时隙接管。
+
+<a id="learn-action-compare-sla" data-tree-en="SLA spatial supervision"></a>
 
 ## 10. 联系 SLA：改变给动作头的信息，保留动作生成机制
 
@@ -191,6 +215,8 @@ SLA 从 $\pi_{0.5}$ 初始化，其动作专家继续通过 Flow Matching 生成
 | DPT 深度探针 | 另行评估视觉特征包含的空间信息 | 不是常规动作推理必需模块 |
 
 因此 SLA 的“空间”不表示把 FM 换成另一种动作采样器，也不表示部署必须额外输入深度或相机标定。辅助对齐损失通过训练改变所学表征；推理时继续使用原策略架构。原文另有具体适配设置，不能把其记忆机制与基础空间对齐混作同一个组件。[SLA 原文 §3.2](https://arxiv.org/html/2611.08373v1#S3.SS2)。
+
+<a id="learn-action-practice-self-check" data-tree-en="Self-check and answers"></a>
 
 ## 11. 先回答，再看解释
 
@@ -222,6 +248,8 @@ SLA 从 $\pi_{0.5}$ 初始化，其动作专家继续通过 Flow Matching 生成
 
 </details>
 
+<a id="learn-action-practice-sources" data-tree-en="Original papers"></a>
+
 ## 12. 原始资料与后续阅读
 
 - [ACT：Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware](https://arxiv.org/html/2304.13705v1)，重点看 §IV、算法 1／2 与 Fig.3／4。
@@ -231,6 +259,8 @@ SLA 从 $\pi_{0.5}$ 初始化，其动作专家继续通过 Flow Matching 生成
 - [$\pi_{0.5}$](https://arxiv.org/abs/2504.16054) 与 [SLA §3.2](https://arxiv.org/html/2611.08373v1#S3.SS2)，把动作专家与表征监督放回完整 VLA。
 
 继续学习：[生成式策略与采样边界](learning-core/06-generative-policies.md) · [VLA 知识框架](31-vla-concept-map.md) · [Token 与 Attention 数值图解](32-vla-attention-lab.md)。
+
+<a id="learn-action-practice-animation" data-tree-en="Interactive generation and execution"></a>
 
 ## 13. 最后动手：先生成，再执行
 

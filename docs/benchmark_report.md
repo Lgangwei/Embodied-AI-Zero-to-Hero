@@ -4,13 +4,19 @@
 
 ---
 
+<a id="learn-abstract" data-tree-zh="实验摘要"></a>
+
 ## Abstract
 
 This report summarizes 10 teaching-method entries on a dual-cube PushCube task; two entries have not yet been evaluated in closed loop. The task requires pushing the language-selected cube into a target zone. The recorded aggregate results show non-zero success for some state-based methods and 0% for the evaluated vision-language policies. Budgets and evaluation seeds differ, and SmolVLA raw per-episode files are absent. These records establish outcomes for the reported runs, not a controlled comparison or a verified cause of failure.
 
 ---
 
+<a id="learn-setup" data-tree-zh="实验设置"></a>
+
 ## 1. Experiment Setup
+
+<a id="learn-environment" data-tree-zh="仿真环境"></a>
 
 ### 1.1 Environment
 
@@ -22,6 +28,8 @@ This report summarizes 10 teaching-method entries on a dual-cube PushCube task; 
 | Agent | Point pusher, velocity-controlled |
 | Max steps | 80 (all methods, including SmolVLA) |
 
+<a id="learn-observation-action-spaces" data-tree-zh="观测与动作空间"></a>
+
 ### 1.2 Observation & Action Spaces
 
 | Space | Dimension | Description |
@@ -31,6 +39,8 @@ This report summarizes 10 teaching-method entries on a dual-cube PushCube task; 
 | **Language** | string | "push the {red\|green} cube to the {direction}" |
 | **Action** | 2-D | `[dx, dy]` — end-effector delta, bounded by arm speed (0.08/step) |
 
+<a id="learn-metrics" data-tree-zh="指标"></a>
+
 ### 1.3 Metrics
 
 | Metric | Definition |
@@ -38,6 +48,8 @@ This report summarizes 10 teaching-method entries on a dual-cube PushCube task; 
 | **Success Rate ↑** | Fraction of episodes where the target cube enters the goal zone (within 0.15 units) |
 | **Selection Accuracy** | Fraction of episodes where the correct cube ends up closer to the goal than the wrong cube |
 | **Inference Latency** | Time per action prediction (measured for SmolVLA) |
+
+<a id="learn-evaluation-protocol" data-tree-zh="评测协议"></a>
 
 ### 1.4 Evaluation Protocol
 
@@ -56,7 +68,11 @@ This report summarizes 10 teaching-method entries on a dual-cube PushCube task; 
 
 ---
 
+<a id="learn-results" data-tree-zh="主要结果"></a>
+
 ## 2. Main Results
+
+<a id="learn-leaderboard" data-tree-zh="统一结果表"></a>
 
 ### 2.1 Unified Leaderboard
 
@@ -75,6 +91,8 @@ This report summarizes 10 teaching-method entries on a dual-cube PushCube task; 
 
 > **Note:** "N/A" means the method was trained but NOT yet evaluated for closed-loop success. Previous reports showing "0%" for Action-Chunking and Diffusion were incorrect — their `success_rate` is `null` in the raw data (`pushcube_summary.json`). This is a multi-method teaching experiment, not a strictly fair leaderboard. Source of truth: [`benchmarks/reference/benchmarks/benchmark_v2.json`](../benchmarks/reference/benchmarks/benchmark_v2.json).
 
+<a id="learn-generation-paradigm" data-tree-zh="动作生成范式对照"></a>
+
 ### 2.2 Policy Generation Paradigm Comparison
 
 | Paradigm | Representative | Success | Key Observation |
@@ -90,7 +108,11 @@ This report summarizes 10 teaching-method entries on a dual-cube PushCube task; 
 
 ---
 
+<a id="learn-smolvla" data-tree-zh="SmolVLA 实验"></a>
+
 ## 3. SmolVLA Experiment
+
+<a id="learn-training-config" data-tree-zh="训练配置"></a>
 
 ### 3.1 Training Configuration
 
@@ -109,6 +131,8 @@ This report summarizes 10 teaching-method entries on a dual-cube PushCube task; 
 | Hardware | NVIDIA RTX 3060 Laptop (6.4 GB) | Same |
 | Training time | ~15 min | 65.1 min total |
 
+<a id="learn-training-results" data-tree-zh="训练结果"></a>
+
 ### 3.2 Training Results
 
 | Metric | 500-step | 10K-step |
@@ -117,6 +141,8 @@ This report summarizes 10 teaching-method entries on a dual-cube PushCube task; 
 | Final loss | 0.103 | 0.031 |
 | Average loss | 0.069 | 0.030 |
 | Best loss | 0.028 | 0.004 |
+
+<a id="learn-language-ablation" data-tree-zh="语言消融"></a>
 
 ### 3.3 Language Ablation
 
@@ -127,6 +153,8 @@ This report summarizes 10 teaching-method entries on a dual-cube PushCube task; 
 | No language | 0% | 50% | 0% | 50% |
 
 **Evidence-bounded reading:** the aggregates do not demonstrate reliable language-dependent target selection in these runs. Around 50% is compatible with chance under a balanced two-choice baseline, but 20 episodes per mode and missing paired episode records cannot establish that the model learned no language information.
+
+<a id="learn-checkpoint-artifacts" data-tree-zh="权重与实验产物"></a>
 
 ### 3.4 Checkpoint Artifacts
 
@@ -144,7 +172,11 @@ The table describes files actually present in this repository. Evaluation values
 
 ---
 
+<a id="learn-failures" data-tree-zh="失败分析"></a>
+
 ## 4. Failure Analysis
+
+<a id="learn-state-bc-vla" data-tree-zh="状态 BC 与 VLA 结果差距"></a>
 
 ### 4.1 Why State-BC succeeds (90%) but VLA fails (0%)
 
@@ -154,6 +186,8 @@ The table describes files actually present in this repository. Evaluation values
 | **Feature engineering** | Distance-to-goal, relative cube positions | Must learn features from pixels |
 | **Observed training data** | 100 episodes in this run | 50-100 episodes, depending on the evaluated model |
 | **Contact dynamics** | State directly encodes positions | Must infer positions from pixels |
+
+<a id="learn-smolvla-hypotheses" data-tree-zh="SmolVLA 训练结果假设"></a>
 
 ### 4.2 SmolVLA (450M): hypotheses after the reported 10K-step run
 
@@ -165,6 +199,8 @@ The reported training loss decreased 3× (0.10 → 0.03) while reported closed-l
 4. **Interface correctness:** independently verify image preprocessing, state/action normalization, action decoding, control rate, and success criteria.
 5. **Method choice:** after those checks, compare DAgger, RL post-training, stronger priors, and larger datasets under matched evaluation budgets.
 
+<a id="learn-ppo" data-tree-zh="PPO 表现与待检验解释"></a>
+
 ### 4.3 PPO: observed outcome and untested explanations
 
 The aggregate reports 40% success after BC initialization and 15% after PPO updates (a reported range of 10–20%). This decrease does not isolate exploration, optimization or implementation as its cause.
@@ -172,6 +208,8 @@ The aggregate reports 40% success after BC initialization and 15% after PPO upda
 - The environment code uses **negative target distance plus a success bonus**, not a success-only sparse reward; see [`_compute_reward`](../examples/unified_pushcube_env.py).
 - The available 500-episode run does not establish a minimum data requirement or convergence guarantee.
 - Check policy loss, action likelihoods, advantage estimates, seeds and matched pre/post rollouts before attributing the decrease to PPO itself.
+
+<a id="learn-world-model-horizon" data-tree-zh="世界模型多步预测误差"></a>
 
 ### 4.4 WM-MPC: horizon error is a diagnostic, not a causal proof
 
@@ -184,7 +222,11 @@ Source: [`benchmarks/reference/benchmarks/wm_results.json`](../benchmarks/refere
 
 ---
 
+<a id="learn-discussion" data-tree-zh="结果讨论"></a>
+
 ## 5. Discussion
+
+<a id="learn-state-vision-gap" data-tree-zh="状态与视觉输入的难度差异"></a>
 
 ### 5.1 The State-Vision Difficulty Gap
 
@@ -202,9 +244,13 @@ The gap motivates:
 - **Better architectures** (3D representations, cross-embodiment pretraining)
 - **Sim-to-real transfer** (leveraging unlimited simulation data)
 
+<a id="learn-teaching-scale-limits" data-tree-zh="教学规模的局限"></a>
+
 ### 5.2 Teaching-Scale Limitations
 
 All results are at **teaching scale**. Environment and task definitions are shared, but evaluation seeds and episode counts are not fully aligned, and data, compute and model size vary. This is not a strictly controlled leaderboard. Shared task definitions alone do not make the comparison statistically matched.
+
+<a id="learn-scope" data-tree-zh="基准适用范围"></a>
 
 ### 5.3 What This Benchmark Does NOT Show
 
@@ -213,6 +259,8 @@ All results are at **teaching scale**. Environment and task definitions are shar
 - It does not control for hyperparameter tuning effort across methods
 
 ---
+
+<a id="learn-reproduction" data-tree-zh="复现命令"></a>
 
 ## 6. Reproduction
 
@@ -253,6 +301,8 @@ python closed_loop_eval.py \
 See [`docs/benchmark-protocol.md`](benchmark-protocol.md) for full reproduction commands and [`docs/28-smolvla-gpu-finetuning-runbook.md`](28-smolvla-gpu-finetuning-runbook.md) for GPU fine-tuning guide.
 
 ---
+
+<a id="learn-citation" data-tree-zh="引用"></a>
 
 ## 7. Citation
 

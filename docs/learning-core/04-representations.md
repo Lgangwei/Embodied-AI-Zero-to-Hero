@@ -6,6 +6,8 @@
 
 ![图像、关节和语言分别编码，再结合时间与位置标识，融合为用于预测动作的表征](assets/04-representations.svg)
 
+<a id="learn-representation" data-tree-en="Representations of observed data"></a>
+
 ## 1. 表征不是世界本身
 
 表征是保留任务相关信息的表达。单张图像可以看到物体位置，却不一定能判断速度、遮挡后的接触或被遮住的手指。模型再大也无法从完全相同的可见输入中确定隐藏状态；需要历史、其他传感器或对不确定性的建模。
@@ -19,6 +21,8 @@
 
 这些是归纳偏置，不是自动的性能排名。先用简单基线确认输入中有可学信号，再增加复杂度。
 
+<a id="learn-parameter-adaptation" data-tree-en="Pretraining, freezing, fine-tuning and LoRA"></a>
+
 ### 预训练、冻结、微调与 LoRA
 
 预训练提供初始化，不保证特征适合你的传感器和动作任务。冻结编码器只训练动作头，成本通常较低，但难以改变原有特征；全参数微调允许更广泛适应，也需要关注数据量、计算成本和遗忘。
@@ -27,17 +31,23 @@ LoRA 学习权重的低秩增量，例如原权重为 D×M，增量写成 D×r �
 
 视觉增强或对比学习会鼓励模型保留某些变化、忽略另一些变化；但机器人任务可能需要精确位置。不要把“对背景颜色不敏感”的合理目标错误扩展成“对物体位移也完全不敏感”。
 
+<a id="learn-attention-shapes" data-tree-en="Attention shape example"></a>
+
 ## 2. Attention 的尺寸算例
 
 有 N = 4 个 token，每个特征宽度 D = 8，单头 key 宽度 d = 2。线性映射后 Q、K 为 4×2；QKᵀ 为 4×4，表示每个查询对每个 key 的打分。除以 √d 后沿 key 轴 softmax，每行和为 1；再乘 V 得到每个 token 的加权特征。
 
 这里注意力权重不是因果解释证据，也不是接触概率。标准全局注意力的打分矩阵随 token 数平方增长；N 翻倍，矩阵元素数变为四倍，但总延迟还取决于实现、特征宽度与硬件。
 
+<a id="learn-position-mask-order" data-tree-en="Position, masks and ordering"></a>
+
 ## 3. 位置、遮罩和顺序
 
 不带位置或其他顺序信号的自注意力，对 token 的同步置换是等变的：输入重排，输出相应重排；这不等于输出整体不变。位置编码需要明确加入或由结构提供，并非所有 Transformer 都“天然知道顺序”。
 
 因果遮罩阻止一个位置看见指定的未来位置；padding 遮罩避免把填充当有效内容。动作 chunk 并行预测不必自动采用自回归因果遮罩，应根据条件信息和训练目标设计。
+
+<a id="learn-input-contract" data-tree-en="Multimodal input contract"></a>
 
 ## 4. 多模态融合前先写输入合同
 
@@ -66,6 +76,8 @@ LoRA 学习权重的低秩增量，例如原权重为 D×M，增量写成 D×r �
 没有。需要打乱、删除或替换历史的对照，并检查性能变化及信息泄漏。模型可能只依赖最后一帧或背景。
 
 </details>
+
+<a id="learn-practice" data-tree-en="Practice and acceptance"></a>
 
 ## 5. 实践验收
 

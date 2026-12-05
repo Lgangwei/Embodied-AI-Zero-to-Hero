@@ -21,6 +21,8 @@ hide:
 末端希望移动一点点，关节却被要求转得很快，往往因为 Jacobian 的某个方向非常弱。
 </div>
 
+<a id="lesson-prerequisites"></a>
+
 <details class="study-prerequisites" markdown="1">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 
@@ -32,6 +34,8 @@ SVD 与病态、正则化
 
 <a id="numerical-damped-inverse"></a>
 
+<a id="lesson-principle"></a>
+
 <section class="study-section " markdown="1">
 
 ## 1 · 原理拆开看
@@ -42,6 +46,8 @@ SVD 与病态、正则化
 
 </section>
 
+<a id="lesson-example"></a>
+
 <section class="study-section " markdown="1">
 
 ## 2 · 跟着例子算一遍
@@ -51,6 +57,8 @@ SVD 与病态、正则化
 3. 实际 v≈(0.09901,0.0009901) m/s；第二方向速度被显著牺牲，需报告残差。
 
 </section>
+
+<a id="lesson-diagram"></a>
 
 <section class="study-section " markdown="1">
 
@@ -81,6 +89,8 @@ SVD 与病态、正则化
 
 </section>
 
+<a id="lesson-misconception"></a>
+
 <section class="study-section study-misconception" markdown="1">
 
 ## 4 · 避开一个误区
@@ -92,6 +102,8 @@ SVD 与病态、正则化
 **正确理解：**监控请求与实际速度、关节限制和阻尼值，并允许重规划目标。
 
 </section>
+
+<a id="lesson-self-check"></a>
 
 <section class="study-section study-check" markdown="1">
 
@@ -107,6 +119,8 @@ SVD 与病态、正则化
 </details>
 
 </section>
+
+<a id="lesson-sources"></a>
 
 <details class="study-sources" markdown="1">
 <summary>继续查阅原始资料</summary>

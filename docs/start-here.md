@@ -4,6 +4,8 @@
 
 This is not a list of articles to read from top to bottom. Work in a loop: understand → build → break → measure → explain → review. Time estimates help scheduling; only artifacts and gates support progression.
 
+<a id="learn-first-30-minutes"></a>
+
 ## Your first 30 minutes
 
 No environment installed yet? Start with three short [learning lab](learning-lab.md) experiments: coordinate frames, feedback control, and success-rate intervals. Predict first, change one parameter, explain the result, then export the record. These build intuition; the runnable Pipeline and formal curriculum assessments below are still required.
@@ -19,6 +21,8 @@ python scripts/run_pipeline.py --run simulation-data
 
 You should obtain a validated curriculum contract, an evidence self-diagnostic, and a synthetic Pipeline result. These outputs show that the entry path executes. They do not demonstrate mastery or real task performance.
 
+<a id="learn-first-hour-challenge"></a>
+
 ## The first-hour challenge
 
 1. Locate the Pipeline inputs, stages, metrics, and output files.
@@ -28,6 +32,8 @@ You should obtain a validated curriculum contract, an evidence self-diagnostic, 
 5. Write your first [experiment card](learner/templates/experiment-card.md).
 
 If you can copy a command but cannot explain its data flow, predict a change, or isolate a failure, start at M00.
+
+<a id="learn-starting-point"></a>
 
 ## Place yourself with evidence
 
@@ -43,6 +49,8 @@ Ask one question for every module: **Can I show the required artifact and let an
 - Without evidence, use `not_started` or `in_progress`; background does not grant an automatic pass.
 - Experienced learners may skip explanations, but not assessment.
 
+<a id="learn-choose-by-background"></a>
+
 ## Choose the first emphasis for your background
 
 | Background | Likely strength | Common gap | Suggested entry |
@@ -51,6 +59,8 @@ Ask one question for every module: **Can I show the required artifact and let an
 | Mechanical/control | Kinematics, dynamics, and control intuition | Python, data contracts, learning evaluation | Diagnose M00, then focus on M05–M07 |
 | CS/ML | Programming, training, and model implementation | Frames, contact, closed-loop control, safety | M02–M04 |
 | Robotics practitioner | System integration, simulation, or hardware | Matched baselines, leakage, ablations, uncertainty | M05 and M11 |
+
+<a id="learn-generate-route"></a>
 
 ## Generate a route
 
@@ -85,6 +95,8 @@ A `passed` module requires existing evidence, a reviewer, and a review date. Aud
 python scripts/run_curriculum.py --report-progress .learner/progress.json
 ```
 
+<a id="learn-learning-loop"></a>
+
 ## The module loop
 
 1. **Diagnose:** resolve prerequisites and gaps.
@@ -94,6 +106,8 @@ python scripts/run_curriculum.py --report-progress .learner/progress.json
 5. **Measure:** retain raw metrics, configuration, logs, and failures.
 6. **Explain:** distinguish data, model, interface, control, and task-definition failures.
 7. **Review:** use the [assessment standard](assessment.md) to pass, repeat, or stop.
+
+<a id="learn-beginner-to-expert"></a>
 
 ## What beginner-to-expert means here
 
@@ -107,6 +121,8 @@ python scripts/run_curriculum.py --report-progress .learner/progress.json
 | L5 | You independently reproduce a baseline, test a falsifiable idea, run controlled comparisons, and survive independent review |
 
 Expert practice is not finishing every page or lowering a training loss. See the [three capstones](capstone.md) for graduation evidence.
+
+<a id="learn-when-stuck"></a>
 
 ## When stuck
 

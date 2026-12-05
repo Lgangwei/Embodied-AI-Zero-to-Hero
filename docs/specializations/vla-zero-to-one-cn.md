@@ -8,6 +8,8 @@
 
 按项目阶段查工具：[数据组织](../21-vla-dataset-organization.md) → [微调](../28-smolvla-gpu-finetuning-runbook.md) → [部署](../20-vla-deployment-guide.md)。[动作合同时序实验](../learning-lab-cn.md#vla)帮助复算预算，[研究导读](../30-vla-research-guide.md)提供选基线的一手来源。
 
+<a id="learn-exit-contract"></a>
+
 ## 1. 毕业合同
 
 只有能够完成以下工作，才算学完本路线：
@@ -19,6 +21,8 @@
 5. 使用安全过滤进行滚动时域闭环评估；
 6. 通过受控消融证明语言是否真正影响行为；
 7. 分别报告任务成功、失败、延迟、不确定性和分布偏移。
+
+<a id="learn-problem-formulation"></a>
 
 ## 2. 问题定义
 
@@ -69,7 +73,11 @@ $$
   </div>
 </div>
 
+<a id="learn-data-pipeline"></a>
+
 ## 3. 数据 Pipeline
+
+<a id="learn-episode-schema"></a>
 
 ### 3.1 最小 Episode Schema
 
@@ -87,6 +95,8 @@ embodiment_id, calibration_id, dataset_version
 
 记录的观测必须是动作决策时真正可见的观测，而不是更晚到达的相机帧。数据应按 episode 划分；如果要测试物体、场景、任务或本体泛化，还必须按对应实体隔离，不能随机拆分单帧。
 
+<a id="learn-normalization"></a>
+
 ### 3.2 归一化
 
 只用训练集拟合统计量，并保存正变换与逆变换。动作可以按训练集分位数或已知物理边界映射，但必须保留单位和饱和语义。执行往返检查：
@@ -98,11 +108,17 @@ $$
 
 两个机器人动作向量维度相同，不代表动作语义相同。
 
+<a id="learn-coverage-audit"></a>
+
 ### 3.3 覆盖审计
 
 分别报告任务、物体、位姿、背景、相机、轨迹长度、失败/干预和动作范围。大量同义语言描述不等于物理运动多样性；同一条 episode 的大量帧也不等于大量独立示范。
 
+<a id="learn-algorithms"></a>
+
 ## 4. 各组成部分的算法
+
+<a id="learn-vision"></a>
 
 ### 4.1 视觉表示
 
@@ -114,6 +130,8 @@ $$
 | 视频/历史编码器 | 遮挡、速度或接触阶段重要 | 时序泄漏与延迟 | 单帧 vs 历史 |
 
 从能暴露任务信号的最小表示开始。更强的语义预训练不能替代标定、深度、本体感知或力觉。
+
+<a id="learn-language"></a>
 
 ### 4.2 语言条件
 
@@ -127,6 +145,8 @@ $$
 
 如果正确指令和交换指令得到相同行为，不能声称模型完成了语言落地。
 
+<a id="learn-fusion"></a>
+
 ### 4.3 多模态融合
 
 | 融合方式 | 优点 | 局限 |
@@ -135,6 +155,8 @@ $$
 | Encoder Transformer | 跨模态 Attention 灵活 | Token 成本随长度增长 |
 | Decoder-only Token 流 | 可复用自回归语言建模 | 顺序、Mask 与解码延迟重要 |
 | 独立 VLM + Action Expert | 保留语义主干并专门建模控制 | 接口和优化更复杂 |
+
+<a id="learn-action-representation"></a>
 
 ### 4.4 动作表示
 
@@ -150,6 +172,8 @@ $$
 
 旋转必须声明具体表示和 Loss。不要直接对存在周期跳变的欧拉角使用普通 MSE。
 
+<a id="learn-direct-regression"></a>
+
 ### 4.5 直接回归与动作分块行为克隆
 
 确定性连续动作块可以使用：
@@ -163,6 +187,8 @@ $$
 
 [ACT](https://arxiv.org/abs/2304.13705) 是面向精细双臂模仿的动作分块生成策略。必须区分“预测动作块”和“完整 ACT/CVAE”：许多模型使用 Action Chunk，但不是 ACT。
 
+<a id="learn-action-tokens"></a>
+
 ### 4.6 离散动作 Token
 
 把归一化动作分箱，或使用离散码表示动作，再优化交叉熵：
@@ -173,34 +199,50 @@ $$
 
 这种方式容易接入自回归 VLM，[RT-2](https://arxiv.org/abs/2307.15818)和原始 [OpenVLA](https://arxiv.org/abs/2406.09246)属于这条路线。代价是量化误差、Token 顺序选择和串行解码延迟。必须报告 Token 解码回动作的往返误差。
 
+<a id="learn-parallel-chunks"></a>
+
 ### 4.7 连续并行动作块
 
 连续动作头并行预测整个 Action Chunk。[OpenVLA-OFT](https://arxiv.org/abs/2502.19645)说明连续动作表示、并行解码和动作分块会显著改变自回归 VLA 的微调与推理权衡。但它报告的吞吐量或基准提升不能脱离原实验直接迁移到其他实现。
+
+<a id="learn-diffusion-model"></a>
 
 ### 4.8 Diffusion 动作模型
 
 [Diffusion Policy](https://arxiv.org/abs/2303.04137)以条件去噪生成动作块。训练目标、噪声调度和采样算例见[动作生成图解第 4–5 节](../33-il-action-generation.md)。项目对照应固定观测、示范、预测与执行长度，再测迭代推理预算和闭环结果。
 
+<a id="learn-flow-matching"></a>
+
 ### 4.9 Flow Matching Action Expert
 
 流匹配学习条件向量场，推理时按约定时间方向数值积分。路径与损失的推导见[动作生成图解第 6–7 节](../33-il-action-generation.md)。[π₀](https://arxiv.org/abs/2410.24164)和 [SmolVLA](https://arxiv.org/abs/2506.01844)都使用流匹配，但应分别核对动作头实现、实际步数和端到端时延。
 
+<a id="learn-algorithm-selection"></a>
+
 ## 5. 如何选择算法
+
+<a id="learn-language-test"></a>
 
 ### 第一步：语言是否会改变正确动作？
 
 - **不会：**先建立简单的 BC、ACT 或 Diffusion Policy 基线。预训练 VLA 仍可能带来视觉或动作先验的迁移收益，但必须与语言消歧收益分开验证：保留匹配的从头训练对照，不能从固定指令任务宣称语言 Grounding。[OpenVLA 实验](https://openvla.github.io/)也表明，相对收益取决于微调任务，不能只按模型标签断言。
 - **会：**在匹配基线中加入语言，然后执行交换/缺失语言消融。
 
+<a id="learn-multimodality"></a>
+
 ### 第二步：条件动作分布是否多模态？
 
 - **较低或未知：**先使用连续动作分块回归。
 - **明确多模态：**对比 Diffusion 或 Flow Matching；同时保留多次采样和任务结果。
 
+<a id="learn-latency-contract"></a>
+
 ### 第三步：延迟合同是什么？
 
 - **硬实时预算：**优先并行回归/动作分块；联合测量预处理、模型、后处理、网络和队列。
 - **软预算：**可以尝试生成式动作头，但仍然只执行短前缀并重新观测。
+
+<a id="learn-data-and-compute"></a>
 
 ### 第四步：数据和算力是什么规模？
 
@@ -210,6 +252,8 @@ $$
 | 多任务数据、单卡 | 微调紧凑或连续 Action Chunk VLA，同时保留从头训练基线 |
 | 异构多机器人数据 | 显式本体适配器、分机器人归一化和分机器人指标 |
 | 较大算力、语言多样 | 在相同数据上对比离散、连续和 Flow 动作头 |
+
+<a id="learn-parameter-count"></a>
 
 ### 第五步：不要只按参数量选模型
 
@@ -222,6 +266,8 @@ python scripts/select_vla_wam_algorithm.py \
   --data task-specific \
   --latency soft
 ```
+
+<a id="learn-build-sequence"></a>
 
 ## 6. 从零到一构建顺序
 
@@ -247,6 +293,8 @@ python scripts/run_pipeline.py --run vla-policy
 
 仓库中的 PushCube VLA 是教学基线，不等于复现 OpenVLA、π0 或 SmolVLA 预训练。
 
+<a id="learn-training"></a>
+
 ## 7. 训练与微调协议
 
 1. 用少量样本检查 Schema、Mask 和归一化。
@@ -258,6 +306,8 @@ python scripts/run_pipeline.py --run vla-policy
 7. 使用固定 Reset、种子/试验分配和人工干预规则进行闭环评估。
 
 [LeRobot 官方 SmolVLA 指南](https://huggingface.co/docs/lerobot/smolvla)建议针对具体任务微调，并给出一个数据和训练起点。其 Episode 或训练步数只适用于相应设置，不能当作普适样本复杂度规律。
+
+<a id="learn-evaluation"></a>
 
 ## 8. 评估矩阵
 
@@ -274,6 +324,8 @@ python scripts/run_pipeline.py --run vla-policy
 
 离线动作误差下降时，任务成功可能反而下降；语言条件成功提高也可能只是因为任务和背景相关。必须报告这些失败路径，不能只给平均分。
 
+<a id="learn-failures"></a>
+
 ## 9. 失败定位
 
 | 现象 | 优先检查 |
@@ -286,6 +338,8 @@ python scripts/run_pipeline.py --run vla-policy
 | 跨机器人崩溃 | 分本体适配、单位、Mask、动作可行性和被汇总隐藏的失败 |
 | 离线优秀、偏移失败 | 数据泄漏、覆盖不足、Checkpoint 选择和未报告 OOD |
 
+<a id="learn-research"></a>
+
 ## 10. 值得研究的问题
 
 - 语言是否提供了超越视觉捷径的因果任务消歧？
@@ -296,6 +350,8 @@ python scripts/run_pipeline.py --run vla-policy
 - 不确定性能否足够提前预测失败并触发安全回退？
 
 每个问题都需要匹配基线、只改变一个因素、冻结偏移测试集，并声明什么结果会否定假设。
+
+<a id="learn-sources"></a>
 
 ## 11. 一手来源
 

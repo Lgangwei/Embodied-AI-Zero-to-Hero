@@ -21,6 +21,8 @@ hide:
 模型可以更好地记住训练数据，同时在未见数据上变差；需要独立信号选择模型。
 </div>
 
+<a id="lesson-prerequisites"></a>
+
 <details class="study-prerequisites" markdown="1">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 
@@ -32,6 +34,8 @@ group split、优化循环
 
 <a id="nn-validation-generalization"></a>
 
+<a id="lesson-principle"></a>
+
 <section class="study-section " markdown="1">
 
 ## 1 · 原理拆开看
@@ -42,6 +46,8 @@ group split、优化循环
 
 </section>
 
+<a id="lesson-example"></a>
+
 <section class="study-section " markdown="1">
 
 ## 2 · 跟着例子算一遍
@@ -51,6 +57,8 @@ group split、优化循环
 3. 若预先约定按验证损失选择，则保留第2个checkpoint，再做未参与选择的测试。
 
 </section>
+
+<a id="lesson-diagram"></a>
 
 <section class="study-section " markdown="1">
 
@@ -87,6 +95,8 @@ group split、优化循环
 
 </section>
 
+<a id="lesson-misconception"></a>
+
 <section class="study-section study-misconception" markdown="1">
 
 ## 4 · 避开一个误区
@@ -98,6 +108,8 @@ group split、优化循环
 **正确理解：**分别处理eval模式和梯度上下文，并检查数据无泄漏。
 
 </section>
+
+<a id="lesson-self-check"></a>
 
 <section class="study-section study-check" markdown="1">
 
@@ -113,6 +125,8 @@ group split、优化循环
 </details>
 
 </section>
+
+<a id="lesson-sources"></a>
 
 <details class="study-sources" markdown="1">
 <summary>继续查阅原始资料</summary>

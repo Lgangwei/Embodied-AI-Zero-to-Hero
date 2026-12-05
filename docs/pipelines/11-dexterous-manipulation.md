@@ -2,6 +2,8 @@
 
 > **逐点图解 / Concept close-ups：**[接触、摩擦与抓取稳定性](../knowledge-atlas/robot-contact-friction/index.md) · [操作与模仿学习系统](../knowledge-atlas/task-manipulation/index.md)。每个小点配原理、算例、图、自测；这是中文细解，保留英文术语。
 
+<a id="learn-english-contract" data-tree-zh="英文合同"></a>
+
 ## English contract
 
 - **Objective:** turn perception, a grasp target, and hand state into contact-rich task execution: approach → contact → secure grasp → lift → hold → optional regrasp, reorientation, tool use, or placement.
@@ -9,6 +11,8 @@
 - **Stages:** object state → grasp proposal → pre-grasp IK → collision-aware approach → contact transition → force/impedance regulation → lift/hold → disturbance test → task evaluation → guarded deployment.
 - **Acceptance:** geometry, contact, retention, task, robustness, and hardware evidence are reported separately. A valid joint trajectory or fingertip contact is not by itself a successful grasp.
 - **Evidence:** the committed smoke path uses real MuJoCo contact dynamics with an abstract four-finger hand. It validates one deterministic approach-contact-lift-hold fixture, not a learned policy, in-hand reorientation, a production hand, or real hardware.
+
+<a id="learn-scope" data-tree-en="Objective and scope"></a>
 
 ## 目标与边界
 
@@ -18,6 +22,8 @@
 
 > [!NOTE]
 > 本页仅整理公开、通用的机器人学知识，并使用从零构建的独立教学夹具。它不包含任何当前项目的算法、数据、实验协议、指标阈值、手型配置或研究结论。
+
+<a id="learn-retargeting" data-tree-en="Retargeting and fine manipulation"></a>
 
 ## 重定向与精细操作的区别
 
@@ -30,7 +36,11 @@
 | 任务成功 | 是否完成拿取、放置、旋转、装配等目标？ | 分任务成功率、耗时、恢复率 | 仅当前抓取夹具 |
 | 真机能力 | 传感、控制、安全与物理参数是否在硬件上成立？ | 真机成功率、峰值力、干预率 | 未验证 |
 
+<a id="learn-prerequisites" data-tree-en="Key knowledge"></a>
+
 ## 需要掌握的知识点
+
+<a id="learn-hand-object-geometry" data-tree-en="Hand-object geometry"></a>
 
 ### 1. 手—物体几何
 
@@ -40,6 +50,8 @@
 - **抓取表示：** 可表示为手腕 6-DoF 位姿、关节姿态、接触点/法向，以及任务相关的功能接触区域。
 
 前置章节：[SE(3)](../foundations/06-se3-and-rotation.md) · [FK/Jacobian/IK](../foundations/07-fk-jacobian-ik.md) · [概率与优化](../foundations/11-probability-and-optimization.md)
+
+<a id="learn-contact-mechanics" data-tree-en="Contact mechanics and grasp stability"></a>
 
 ### 2. 接触力学与抓取稳定性
 
@@ -104,6 +116,8 @@ $$
 
 MuJoCo 的接触包含法向、切向以及可选扭转/滚动摩擦；`contact.dist < 0` 表示穿透。详见 [MuJoCo contact computation](https://mujoco.readthedocs.io/en/stable/computation/index.html#contact)。
 
+<a id="learn-estimation" data-tree-en="Perception and state estimation"></a>
+
 ### 3. 感知与状态估计
 
 | 信号 | 用途 | 失败时的表现 |
@@ -116,6 +130,8 @@ MuJoCo 的接触包含法向、切向以及可选扭转/滚动摩擦；`contact.
 
 前置章节：[感知与传感器](../foundations/12-perception-and-sensors.md) · [感知与状态估计 Pipeline](09-perception-state-estimation.md)
 
+<a id="learn-control" data-tree-en="Control"></a>
+
 ### 4. 控制
 
 - **位置控制：** 入门最容易，但高刚度闭合可能产生过大接触力。
@@ -126,6 +142,8 @@ MuJoCo 的接触包含法向、切向以及可选扭转/滚动摩擦；`contact.
 - **安全层：** 独立限制关节、速度、力矩、接触力、工作空间和通信超时。
 
 前置章节：[控制基础](../foundations/08-control-basics.md) · [机器人系统与安全](../foundations/13-robot-systems-and-safety.md)
+
+<a id="learn-planning-learning" data-tree-en="Planning and learning"></a>
 
 ### 5. 规划与学习
 
@@ -153,21 +171,25 @@ MuJoCo 的接触包含法向、切向以及可选扭转/滚动摩擦；`contact.
   </div>
 </div>
 
+<a id="learn-task-pipeline" data-tree-en="Task-level pipeline" data-tree-zh="任务流程"></a>
+
 ## 任务级 Pipeline
 
 | 阶段 | 关键动作 | 输出 | 晋级检查 |
 |:---|:---|:---|:---|
-| 1. Task contract | 定义物体、初始分布、动作和成功条件 | task spec | 成功条件可由状态自动判断 |
-| 2. Perception | 分割、位姿/形状估计、置信度 | object state | 标定、同步和不确定性合格 |
-| 3. Grasp proposal | 选择腕位姿、手型、接触区域 | grasp candidates | 碰撞、可达性和多样性 |
-| 4. Pre-grasp IK | 求解手臂/手腕与张开手型 | feasible pre-grasp | 关节、速度与自碰约束 |
-| 5. Approach | 沿安全方向接近并监控早接触 | approach trajectory | 无意外碰撞、可安全停止 |
-| 6. Contact transition | 检测首接触并切换低刚度/力控制 | contact state | 正确接触、峰值力受限 |
-| 7. Grasp stabilization | 多指闭合、力分配、滑移抑制 | stable grasp | 接触数、滑移和穿透合格 |
-| 8. Task execution | 抬升、保持、移动、旋转或使用工具 | object trajectory | 任务状态变化达到阈值 |
-| 9. Recovery | 检测掉落/滑移并重抓或回撤 | recovery event | 不隐藏失败，记录恢复结果 |
-| 10. Evaluation | 固定种子、物体和扰动测试 | metrics + replay | 达到任务与安全门槛 |
-| 11. Deployment | HIL → 低速影子 → 受控真机 | release record | 人工授权、急停与回滚 |
+| <a id="learn-stage-task-contract" data-tree-en="Task contract" data-tree-zh="任务合同"></a> 1. Task contract | 定义物体、初始分布、动作和成功条件 | task spec | 成功条件可由状态自动判断 |
+| <a id="learn-stage-perception" data-tree-en="Perception" data-tree-zh="物体感知"></a> 2. Perception | 分割、位姿/形状估计、置信度 | object state | 标定、同步和不确定性合格 |
+| <a id="learn-stage-grasp-proposal" data-tree-en="Grasp proposal" data-tree-zh="抓取候选"></a> 3. Grasp proposal | 选择腕位姿、手型、接触区域 | grasp candidates | 碰撞、可达性和多样性 |
+| <a id="learn-stage-pre-grasp-ik" data-tree-en="Pre-grasp IK" data-tree-zh="抓取前逆运动学"></a> 4. Pre-grasp IK | 求解手臂/手腕与张开手型 | feasible pre-grasp | 关节、速度与自碰约束 |
+| <a id="learn-stage-approach" data-tree-en="Approach" data-tree-zh="接近"></a> 5. Approach | 沿安全方向接近并监控早接触 | approach trajectory | 无意外碰撞、可安全停止 |
+| <a id="learn-stage-contact-transition" data-tree-en="Contact transition" data-tree-zh="接触切换"></a> 6. Contact transition | 检测首接触并切换低刚度/力控制 | contact state | 正确接触、峰值力受限 |
+| <a id="learn-stage-grasp-stabilization" data-tree-en="Grasp stabilization" data-tree-zh="抓取稳定性"></a> 7. Grasp stabilization | 多指闭合、力分配、滑移抑制 | stable grasp | 接触数、滑移和穿透合格 |
+| <a id="learn-stage-task-execution" data-tree-en="Task execution" data-tree-zh="任务执行"></a> 8. Task execution | 抬升、保持、移动、旋转或使用工具 | object trajectory | 任务状态变化达到阈值 |
+| <a id="learn-stage-recovery" data-tree-en="Recovery" data-tree-zh="失败恢复"></a> 9. Recovery | 检测掉落/滑移并重抓或回撤 | recovery event | 不隐藏失败，记录恢复结果 |
+| <a id="learn-stage-evaluation" data-tree-en="Evaluation" data-tree-zh="评估"></a> 10. Evaluation | 固定种子、物体和扰动测试 | metrics + replay | 达到任务与安全门槛 |
+| <a id="learn-stage-deployment" data-tree-en="Deployment" data-tree-zh="部署"></a> 11. Deployment | HIL → 低速影子 → 受控真机 | release record | 人工授权、急停与回滚 |
+
+<a id="learn-fine-motions" data-tree-en="Fine manipulation skills"></a>
 
 ## 可扩展的精细动作
 
@@ -179,7 +201,11 @@ MuJoCo 的接触包含法向、切向以及可选扭转/滚动摩擦；`contact.
 
 先用抓取与抬升建立最小任务闭环，再扩展到在手旋转和工具使用。不要同时更换物体、手型、控制器和奖励，否则失败原因不可定位。
 
+<a id="learn-mujoco" data-tree-en="MuJoCo simulation loop"></a>
+
 ## MuJoCo 仿真闭环
+
+<a id="learn-mujoco-smoke" data-tree-en="Committed smoke test" data-tree-zh="仓库冒烟测试"></a>
 
 ### 已提交 smoke test
 
@@ -220,6 +246,8 @@ RETAINED or DROP / RECOVER
 | `minimum_final_finger_contacts` | `≥ 2` | 最终仍存在多指保持 |
 | `max_contact_penetration_m` | 记录，不作为成功替代项 | 监控接触数值质量 |
 
+<a id="learn-replace-hand-model" data-tree-en="Switch to a real hand model"></a>
+
 ### 换成真实手模型
 
 仓库包含 Shadow Hand、LEAP Hand、Allegro Hand 和 OrcaHand 资产，但接入某个模型时仍需逐项完成：
@@ -234,6 +262,8 @@ RETAINED or DROP / RECOVER
 
 可参考仓库中的 [MuJoCo Shadow Hand model](../../examples/robot-assets/urdf/mujoco_menagerie/shadow_hand/README.md)；模型可加载不等于抓取任务已经验证。
 
+<a id="learn-training-curriculum" data-tree-en="Training curriculum"></a>
+
 ## 训练课程建议
 
 | Stage | 环境与目标 | 何时晋级 |
@@ -246,6 +276,8 @@ RETAINED or DROP / RECOVER
 | F. Functional task | 工具、装配、交接 | 按任务条件评测，不只看姿态 |
 | G. Hardware gate | HIL、低速、限空间、人工监督 | 安全报告与授权齐备 |
 
+<a id="learn-evaluation-failures" data-tree-en="Evaluation and failure classification"></a>
+
 ## 评测与失败分类
 
 - **Geometry:** fingertip/object error, joint-limit and self-collision violations.
@@ -256,6 +288,8 @@ RETAINED or DROP / RECOVER
 - **Hardware:** reported only after a separately authorized real-robot protocol.
 
 失败应定位为：感知错误、proposal 不可达、接近碰撞、接触位置错误、摩擦不足、闭合过力、抬升后滑移、策略振荡、恢复失败或 sim-to-real 参数偏差。
+
+<a id="learn-sources" data-tree-zh="一手资料"></a>
 
 ## Primary references
 

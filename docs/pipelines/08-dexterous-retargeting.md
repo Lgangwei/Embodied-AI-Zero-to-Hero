@@ -2,6 +2,8 @@
 
 > **逐点图解 / Concept close-ups：**[灵巧操作、重定向与遥操作](../knowledge-atlas/task-dexterity-teleoperation/index.md)。每个小点配原理、算例、图、自测；这是中文细解，保留英文术语。
 
+<a id="learn-english-contract" data-tree-zh="英文合同"></a>
+
 ## English contract
 
 - **Objective:** map human landmarks or pose parameters to robot-hand joints while respecting morphology, limits, temporal continuity, latency, and task-relevant geometry.
@@ -10,9 +12,13 @@
 - **Acceptance:** report retargeting error, limit violations, temporal jitter, solver failures, and latency across seeds and morphologies; synthetic IK success is not grasp success.
 - **Evidence:** the included vector and position methods are synthetic smoke tests. Real hand tracking, contact quality, and robot execution require separate validation.
 
+<a id="learn-scope" data-tree-en="Objective and scope"></a>
+
 ## 目标与边界
 
 把人手关键点或姿态映射到机器人手关节，同时满足几何相似、关节限制、时序稳定和实时性。本仓库的统一 smoke test 使用合成关键点；真实相机、标定、接触与真机控制需要额外验证。
+
+<a id="learn-inputs" data-tree-en="Prerequisites and inputs"></a>
 
 ## 前置知识与输入
 
@@ -33,18 +39,22 @@
   </div>
 </div>
 
+<a id="learn-implementation" data-tree-zh="实现步骤"></a>
+
 ## Pipeline
 
 | 阶段 | 关键动作 | 输出/检查 |
 |---|---|---|
-| 1. Perception | 检测关键点并过滤低置信帧 | landmarks + confidence |
-| 2. Canonicalization | 相机系转手腕/掌心局部系，尺度归一 | canonical hand pose |
-| 3. Correspondence | 定义人手与机器人指尖/骨段映射 | task-space targets |
-| 4. Retargeting | rule-based、IK 或向量优化 | robot joint targets |
-| 5. Constraints | 关节限位、速度/加速度与自碰检查 | feasible command |
-| 6. Temporal filter | EMA/低通/预测补偿，处理丢帧 | smooth command stream |
-| 7. Evaluation | 几何误差、违规率、抖动和时延 | 分场景报告 |
-| 8. Deployment gate | 仿真回放 → HIL → 受控真机 | 安全与回滚记录 |
+| <a id="learn-stage-perception" data-tree-en="Perception" data-tree-zh="手部感知"></a> 1. Perception | 检测关键点并过滤低置信帧 | landmarks + confidence |
+| <a id="learn-stage-canonicalization" data-tree-en="Canonicalization" data-tree-zh="掌坐标与尺度规范"></a> 2. Canonicalization | 相机系转手腕/掌心局部系，尺度归一 | canonical hand pose |
+| <a id="learn-stage-correspondence" data-tree-en="Correspondence" data-tree-zh="指尖与骨段映射"></a> 3. Correspondence | 定义人手与机器人指尖/骨段映射 | task-space targets |
+| <a id="learn-stage-retargeting" data-tree-en="Retargeting" data-tree-zh="重定向求解"></a> 4. Retargeting | rule-based、IK 或向量优化 | robot joint targets |
+| <a id="learn-stage-constraints" data-tree-en="Constraints" data-tree-zh="关节与自碰约束"></a> 5. Constraints | 关节限位、速度/加速度与自碰检查 | feasible command |
+| <a id="learn-stage-temporal-filter" data-tree-en="Temporal filter" data-tree-zh="时序平滑与丢帧处理"></a> 6. Temporal filter | EMA/低通/预测补偿，处理丢帧 | smooth command stream |
+| <a id="learn-stage-evaluation" data-tree-en="Evaluation" data-tree-zh="指标评测"></a> 7. Evaluation | 几何误差、违规率、抖动和时延 | 分场景报告 |
+| <a id="learn-stage-deployment-gate" data-tree-en="Deployment gate" data-tree-zh="真机部署门槛"></a> 8. Deployment gate | 仿真回放 → HIL → 受控真机 | 安全与回滚记录 |
+
+<a id="learn-execution" data-tree-en="Running the pipeline and collecting artifacts"></a>
 
 ## 运行与产物
 
@@ -54,6 +64,8 @@ python scripts/run_pipeline.py --run dexterous-retargeting --full
 ```
 
 入口：[complete_retargeting_pipeline.py](../../examples/complete_retargeting_pipeline.py)。它比较 rule-based 与 vector optimization 的合成输入路径；不要把其成功率解释为真实手部数据或真实机器人结果。
+
+<a id="learn-acceptance" data-tree-en="Acceptance checks"></a>
 
 ## 验收门槛
 

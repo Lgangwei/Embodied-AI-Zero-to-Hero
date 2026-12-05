@@ -4,6 +4,8 @@
 
 World Action Model 是正在快速发展的研究方向，还不是已经收敛的标准配方。本路线按正确顺序建立能力：动力学、Rollout 评估、规划、逆动力学、未来—动作联合学习，最后才是大规模视频模型主干。
 
+<a id="learn-definitions"></a>
+
 ## 1. 术语与证据边界
 
 请严格区分：
@@ -18,6 +20,8 @@ World Action Model 是正在快速发展的研究方向，还不是已经收敛�
 
 [WorldVLA](https://arxiv.org/abs/2506.21539)提出统一图像和动作理解/生成的自回归 Action World Model。[DreamZero](https://arxiv.org/abs/2602.15922)是 2026 年发布的工作，用 WAM 描述在视频模型基础上联合预测未来视频和动作的系统。这个名称仍然较新，不同论文的概率分解和结构并不相同；不能把所有世界模型追溯性地改名为 WAM。
 
+<a id="learn-exit-contract"></a>
+
 ## 2. 毕业合同
 
 只有能够完成以下工作，才算学完本路线：
@@ -31,7 +35,11 @@ World Action Model 是正在快速发展的研究方向，还不是已经收敛�
 7. 在匹配预算下对比 WAM、策略基线和世界模型基线；
 8. 从数据、算力、延迟与安全解释为什么选择或放弃 WAM。
 
+<a id="learn-mathematics"></a>
+
 ## 3. 数学进阶
+
+<a id="learn-poms"></a>
 
 ### 3.1 Markov 与部分可观测设置
 
@@ -50,6 +58,8 @@ $$
 
 规划时模型会递归接收自己的预测，因此单步拟合正确不代表多步有效。
 
+<a id="learn-world-model-mpc"></a>
+
 ### 3.2 Action-conditioned World Model + MPC
 
 对候选动作序列 $A^{(i)}=[a_t,\ldots,a_{t+H-1}]$ 进行模型 Rollout，计算 Cost 或 Value，只执行最优序列的第一个动作，然后重新观测和规划。候选可以由 Random Shooting、CEM、梯度优化或学习到的 Proposal Policy 产生。
@@ -61,6 +71,8 @@ $$
 - Reward/Value 误差；
 - 规划/搜索误差；
 - 控制器和系统误差。
+
+<a id="learn-joint-world-action"></a>
 
 ### 3.3 联合 World Action Model
 
@@ -106,6 +118,8 @@ $$
   </div>
 </div>
 
+<a id="learn-data"></a>
+
 ## 4. 数据合同
 
 WAM 需要 VLA 的全部字段，还需要密集时序对齐：
@@ -119,15 +133,21 @@ WAM 需要 VLA 的全部字段，还需要密集时序对齐：
 Episode、Reset、干预、成功和终止边界
 ```
 
+<a id="learn-action-video-alignment"></a>
+
 ### 4.1 动作—视频对齐
 
 令图像时间戳为 $t^I_k$，命令时间戳为 $t^a_j$，测量状态时间戳为 $t^q_m$。需要明确在相机、网络、控制器和执行器延迟后，哪条命令对应哪次视觉变化。错一帧可能让逆动力学学到前一个或后一个动作，而不是因果动作。
 
 可以在仿真或安全记录环境中施加已知动作脉冲，测量状态和图像第一次响应，保留估计延迟与不确定性。
 
+<a id="learn-video-only"></a>
+
 ### 4.2 纯视频数据
 
 纯视频数据可以预训练视觉动力学或运动先验，但没有目标机器人动作标签。要用于控制，必须有逆动力学桥接、动作标注、本体适配或其他被明确验证的假设。不能把视频规模描述成机器人动作监督规模。
+
+<a id="learn-dataset-splits"></a>
 
 ### 4.3 数据划分
 
@@ -142,7 +162,11 @@ Episode、Reset、干预、成功和终止边界
 
 “Zero-shot”必须说明哪个轴未在训练中出现。未见文本但已见运动，不等于未见物理运动。
 
+<a id="learn-algorithms"></a>
+
 ## 5. 各组成部分的算法
+
+<a id="learn-future-representation"></a>
 
 ### 5.1 未来表示
 
@@ -156,6 +180,8 @@ Episode、Reset、干预、成功和终止边界
 
 选择能够保留可控任务变量的最小表示。未来图像更漂亮，不代表它是更好的规划状态。
 
+<a id="learn-dynamics"></a>
+
 ### 5.2 动力学模型
 
 | 算法族 | 核心更新 | 适用情况 | 主要风险 |
@@ -168,6 +194,8 @@ Episode、Reset、干预、成功和终止边界
 
 [TD-MPC2](https://arxiv.org/abs/2310.16828)是无解码器潜空间规划基线；[V-JEPA 2-AC](https://arxiv.org/abs/2506.09985)是动作条件潜空间预测规划示例。二者能够处理动作和预测，但不能仅因此称为 WAM。
 
+<a id="learn-planner"></a>
+
 ### 5.3 模块化基线的规划器
 
 - **Random Shooting：**最容易验证正确性的基线，但维度扩展差。
@@ -177,6 +205,8 @@ Episode、Reset、干预、成功和终止边界
 - **学习 Proposal/Value：**减少搜索，但规划器质量依赖学习先验。
 
 规划器必须与随机动作、已有 Expert/Behavior Policy，以及不使用 World Model Lookahead 的同一策略对比。
+
+<a id="learn-inverse-dynamics"></a>
 
 ### 5.4 逆动力学
 
@@ -188,6 +218,8 @@ $$
 
 它连接“未来应该是什么样”和“哪条命令可能产生它”。逆动力学通常不是唯一的：多个动作可能产生相同视觉变化，隐藏的力和接触也可能不可见。此时可能需要生成式动作分布，但真正缺失的信息也可能是力觉或状态传感，而不是模型规模。
 
+<a id="learn-autoregressive-joint"></a>
+
 ### 5.5 自回归图像—动作联合建模
 
 [WorldVLA](https://arxiv.org/abs/2506.21539)在自回归框架中统一图像理解/生成与动作生成。该算法族把图像和动作序列 Tokenize 或 Embedding，通过 Attention Mask 管理依赖，并优化 Token 预测。关键选择包括：
@@ -197,6 +229,8 @@ $$
 - 因果 Attention Mask；
 - Teacher Forcing 还是 Free Running；
 - Chunk 长度与误差传播。
+
+<a id="learn-joint-diffusion-flow"></a>
 
 ### 5.6 视频—动作联合 Diffusion/Flow
 
@@ -211,6 +245,8 @@ $$
 
 两种模态可以共享主干，同时使用不同 Embedding、Head、Noise Schedule 或 Loss Weight。[DreamZero](https://arxiv.org/abs/2602.15922)是建立在预训练视频扩散主干上、联合预测未来视频和动作的前沿例子。其规模、优化、迁移和真机结果只属于该系统，不是 WAM 算法族的通用保证。
 
+<a id="learn-closed-loop-inference"></a>
+
 ### 5.7 闭环推理
 
 1. 缓存有界历史。
@@ -221,6 +257,8 @@ $$
 6. 当偏差或不确定性超过已验证边界时，重新规划、回退或停止。
 
 开环生成视觉连贯的视频不等于机器人任务成功。
+
+<a id="learn-selection"></a>
 
 ## 6. 如何在 VLA、世界模型和 WAM 之间选择
 
@@ -251,6 +289,8 @@ python scripts/select_vla_wam_algorithm.py \
   --latency soft
 ```
 
+<a id="learn-build"></a>
+
 ## 7. 从零到一构建顺序
 
 | 阶段 | 构建内容 | 晋级门槛 |
@@ -275,6 +315,8 @@ python scripts/run_pipeline.py --run world-model-planning
 
 本地 Pipeline 是低维教学世界模型 + 规划器，是必须先完成的基线，不是 DreamZero 或 WorldVLA 复现。
 
+<a id="learn-training"></a>
+
 ## 8. 训练目标与消融清单
 
 至少对比：
@@ -289,6 +331,8 @@ python scripts/run_pipeline.py --run world-model-planning
 8. 相同推理时间预算。
 
 如果联合模型只改善视频质量，没有改善动作对齐或任务行为，WAM 假设没有通过。
+
+<a id="learn-evaluation"></a>
 
 ## 9. 评估矩阵
 
@@ -306,6 +350,8 @@ python scripts/run_pipeline.py --run world-model-planning
 
 重建或感知相似度等视频指标不能证明动作正确；Action MSE 不能证明预测未来物理一致；任务成功本身也不能证明未来模型组件产生了贡献。三个层次都需要报告。
 
+<a id="learn-failures"></a>
+
 ## 10. 失败定位
 
 | 现象 | 优先检查 |
@@ -318,6 +364,8 @@ python scripts/run_pipeline.py --run world-model-planning
 | 跨本体失败 | 相机/形态条件、本体适配、动作可行性和分机器人指标 |
 | 精细接触失败 | 力觉/触觉/状态缺失、视觉分辨率和控制器带宽 |
 
+<a id="learn-research"></a>
+
 ## 11. 值得研究的问题
 
 - 联合未来预测能否在冻结的运动偏移下改善动作泛化？
@@ -329,6 +377,8 @@ python scripts/run_pipeline.py --run world-model-planning
 - 迁移收益究竟来自运动先验，还是额外的模型和数据规模？
 
 比较时必须控制数据、尽可能匹配主干规模、动作语义、训练预算、推理预算和试验分配。
+
+<a id="learn-sources"></a>
 
 ## 12. 一手来源
 

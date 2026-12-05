@@ -1,5 +1,7 @@
 # VLA 策略 / Vision-Language-Action Policy
 
+<a id="learn-english-contract" data-tree-zh="英文合同"></a>
+
 ## English contract
 
 - **Objective:** learn image/language/state-to-action mappings and verify language use through closed-loop evaluation and controlled ablations.
@@ -10,9 +12,13 @@
 
 Canonical course: [VLA Zero to One](../specializations/vla-zero-to-one.md) · [VLA 从零到一](../specializations/vla-zero-to-one-cn.md). The specialization explains regression, chunking, discrete tokens, diffusion, flow matching, fine-tuning, selection criteria, and controlled ablations; this page remains the executable teaching contract.
 
+<a id="learn-scope" data-tree-en="Objective and scope"></a>
+
 ## 目标与边界
 
 学习从视觉、语言和机器人状态到动作或动作块的映射，并用闭环任务表现验证语言是否真正影响行为。本地示例是教学型 PushCube 基线，不代表大规模预训练 VLA 的性能。
+
+<a id="learn-inputs" data-tree-en="Prerequisites and inputs"></a>
 
 ## 前置知识与输入
 
@@ -45,16 +51,20 @@ Canonical course: [VLA Zero to One](../specializations/vla-zero-to-one.md) · [V
   </div>
 </div>
 
+<a id="learn-implementation" data-tree-zh="实现步骤"></a>
+
 ## Pipeline
 
 | 阶段 | 关键动作 | 输出/检查 |
 |---|---|---|
-| 1. Contract | 固定相机、状态、动作与语言 schema | batch 形状和 mask |
-| 2. Dataset | 划分 episode、归一化、增强 | 数据统计和无泄漏 split |
-| 3. Representation | 视觉/文本编码，动作连续化或 token 化 | 编解码往返误差 |
-| 4. Training | BC/序列建模，记录 seed 与 checkpoint | loss、梯度、验证集曲线 |
-| 5. Closed loop | 在未见初态运行策略 | 成功率、时延、安全事件 |
-| 6. Ablation | 正确/交换/置零语言，视觉或状态基线 | 语言条件差距 |
+| <a id="learn-stage-contract" data-tree-en="Contract" data-tree-zh="接口合同"></a> 1. Contract | 固定相机、状态、动作与语言 schema | batch 形状和 mask |
+| <a id="learn-stage-dataset" data-tree-en="Dataset" data-tree-zh="数据集"></a> 2. Dataset | 划分 episode、归一化、增强 | 数据统计和无泄漏 split |
+| <a id="learn-stage-representation" data-tree-en="Representation" data-tree-zh="表征编码"></a> 3. Representation | 视觉/文本编码，动作连续化或 token 化 | 编解码往返误差 |
+| <a id="learn-stage-training" data-tree-en="Training" data-tree-zh="策略训练"></a> 4. Training | BC/序列建模，记录 seed 与 checkpoint | loss、梯度、验证集曲线 |
+| <a id="learn-stage-closed-loop" data-tree-en="Closed loop" data-tree-zh="闭环评估"></a> 5. Closed loop | 在未见初态运行策略 | 成功率、时延、安全事件 |
+| <a id="learn-stage-ablation" data-tree-en="Ablation" data-tree-zh="条件消融"></a> 6. Ablation | 正确/交换/置零语言，视觉或状态基线 | 语言条件差距 |
+
+<a id="learn-execution" data-tree-en="Running the pipeline and collecting artifacts"></a>
 
 ## 运行与产物
 
@@ -65,6 +75,8 @@ python scripts/run_pipeline.py --run vla-policy --full
 
 入口：[unified_pushcube_vla.py](../../examples/unified_pushcube_vla.py)。产物位于 `results/pipelines/vla/`，包括策略权重与 `vla_results.json`。完整训练前先检查 [动作表示与 token 化](../24-action-representation-and-tokenization.md)。
 
+<a id="learn-acceptance" data-tree-en="Acceptance checks"></a>
+
 ## 验收门槛
 
 - 先用极小数据过拟合，证明目标、mask 与动作对齐正确。
@@ -73,6 +85,8 @@ python scripts/run_pipeline.py --run vla-policy --full
 - 推理时延和动作频率满足部署预算，输出经限幅和安全过滤。
 
 常见失败：图像与动作错一帧、训练/评估归一化不同、动作块执行重叠、只报告最好 seed、语言被模型忽略。
+
+<a id="learn-algorithm-selection" data-tree-en="Algorithm selection"></a>
 
 ## 算法选择入口
 

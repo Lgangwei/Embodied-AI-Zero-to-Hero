@@ -46,7 +46,7 @@ html[data-study-font="larger"] { --study-reading-size: 1.1rem; }
 .md-nav { font-size: .75rem; line-height: 1.6; }
 .md-nav__item .md-nav__link--active { font-weight: 700; }
 .md-sidebar--secondary { width: 11rem; }
-.md-content__inner:has(.study-home),
+.md-content__inner:has(.study-home) { max-width: 65rem; }
 .md-content__inner:has(.study-catalog) { max-width: 57rem; }
 .md-content__inner:has(.eai-labs) { max-width: none; }
 .md-typeset .study-toolbar[hidden], .study-filter[hidden],

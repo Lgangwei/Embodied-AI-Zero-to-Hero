@@ -4,6 +4,8 @@
 
 先读 [VLA 系统课](learning-core/09-vla-systems.md)、[数据组织](21-vla-dataset-organization.md)与 [部署测量](20-vla-deployment-guide.md)。所有本仓库路径命令从仓库根目录执行；安装 LeRobot 的命令在独立环境执行。
 
+<a id="learn-model-identities" data-tree-en="Distinguish the three model configurations"></a>
+
 ## 1. 先分清三个不同的模型/实验
 
 | 对象 | 是什么 | 能支持的结论 |
@@ -15,6 +17,8 @@
 “模型总参数 450M”“可训练参数 100M”“全部参数微调”“LoRA”是不同合同。冻结部分权重不会自动变成 LoRA；下载 450M 模型也不代表 450M 参数都参与优化。
 
 官方 [v0.4.1 SmolVLA 配置](https://github.com/huggingface/lerobot/blob/v0.4.1/src/lerobot/policies/smolvla/configuration_smolvla.py)默认冻结视觉编码器，并开启 `train_expert_only` 与 `train_state_proj`。最终以本次实例中 `requires_grad` 的参数数目、名称清单与优化器分组为准。[官方权重的固定版本配置](https://huggingface.co/lerobot/smolvla_base/blob/d560bdd24ed1230588eac43aeec23fe5beb73089/config.json)也保留这些开关。
+
+<a id="learn-software-contract" data-tree-en="Pin the software and CLI"></a>
 
 ## 2. 选择一份软件合同，避免跨版本拼教程
 
@@ -49,6 +53,8 @@ from lerobot.policies.smolvla.modeling_smolvla import SmolVLAPolicy
 
 显存取决于精度、优化器状态、冻结设置、图像数量/分辨率、动作块、batch、梯度累计和缓存。先测一个 batch 的峰值和吞吐量，再扩大训练预算；删除旧版“8 GB 必够”和“A100 30–60 分钟”的无依据保证。
 
+<a id="learn-data-semantics" data-tree-en="Verify dataset semantics"></a>
+
 ## 3. 数据关：格式正确之后还要验证语义
 
 ```text
@@ -67,6 +73,8 @@ LeRobot 包版本与数据格式版本是两个编号。v0.4.1 的 [数据实现
 
 官方 SO100/SO101 演示与本地二维 PushCube 不是同一任务。把官方数据替换成二维 `[dx, dy]` 数据，需要重新验证状态、相机、动作空间、归一化和评估器，不能只替换目录。
 
+<a id="learn-checkpoint-data-pins" data-tree-en="Pin checkpoint and dataset snapshots"></a>
+
 ## 4. 固定权重快照与训练数据
 
 Hub 的 `main` 会变化。正式实验用完整 revision 下载基础权重到本地，并保存实际解析出的配置；同样固定其依赖的视觉语言模型与 processor 资源。可使用官方 [snapshot_download 的 revision 参数](https://huggingface.co/docs/huggingface_hub/guides/download)。
@@ -84,6 +92,8 @@ snapshot_download(
 该 revision 是本页核对配置使用的可定位快照，不是“最新”保证，也未在本轮验证完整权重与目标训练栈联调。若改用其他 revision，保存新配置并重新做单 batch 验证。
 
 数据应先拆分为独立训练/验证/测试版本；直接引用整个公共数据集不能证明其中已完成留出划分。若使用 episode 子集，须确认所用版本如何聚合统计量，不能让未选中的验证/测试轨迹进入训练统计。
+
+<a id="learn-small-training-run" data-tree-en="Run a small official-CLI training job"></a>
 
 ## 5. 用官方 CLI 开始一轮小训练
 
@@ -117,9 +127,13 @@ lerobot-train \
 
 参见 [训练配置源码](https://github.com/huggingface/lerobot/blob/v0.4.1/src/lerobot/configs/train.py)、[数据配置源码](https://github.com/huggingface/lerobot/blob/v0.4.1/src/lerobot/configs/default.py)和 [策略基础配置](https://github.com/huggingface/lerobot/blob/v0.4.1/src/lerobot/configs/policies.py)。不要用无版本依据的顶层 `--lr`。本地 `finetune.py` 包装器的合同测试不能替代官方 CLI 实际解析与训练。
 
+<a id="learn-wrapper-scope" data-tree-en="Local wrapper scope"></a>
+
 ### 本仓库包装器的修正范围
 
 `examples/robot_foundation_models/smolvla/finetune.py` 已按上述版本合同修正学习率、本地 root 和输出目录处理，默认关闭模型上传。Hub 数据集需显式传 `--dataset_repo_id owner/name`；本地路径用 `--dataset_dir`，缺失目录会提前报错。新增的离线测试只验证参数和路径处理，不代表实际 GPU 训练或官方 CLI 完整解析已执行。
+
+<a id="learn-loss-evidence" data-tree-en="Interpret a falling training loss"></a>
 
 ## 6. 训练关：下降的 loss 说明了什么？
 
@@ -128,6 +142,8 @@ lerobot-train \
 随后固定训练预算，在留出 episode 上看动作误差、不同阶段误差和各通道饱和比例。flow 训练目标、MSE、L1 或 token 交叉熵的数值尺度不同，不能跨模型直接按 loss 大小排名。
 
 至少做两种消融：正确/交换/空指令，以及同样数据上的简单动作分块 BC。比较时保持观测、动作合同、训练/测试划分和评价预算一致。
+
+<a id="learn-reload" data-tree-en="Reload the saved checkpoint"></a>
 
 ## 7. 重载关：保存目录不等于可用 checkpoint
 
@@ -141,6 +157,8 @@ lerobot-train \
 
 SmolVLA 的 `select_action` 可能使用内部动作队列；调用一次不一定代表重新采样完整动作块。测延迟和重载一致性时要说明调用的是哪个接口，并按 [官方策略实现](https://github.com/huggingface/lerobot/blob/v0.4.1/src/lerobot/policies/smolvla/modeling_smolvla.py)处理 reset。
 
+<a id="learn-closed-loop" data-tree-en="Evaluate the closed loop"></a>
+
 ## 8. 闭环关：先定义成功，再运行测试
 
 每条留出 episode 保存初始条件、完整轨迹、正确指令、动作与执行时序、终止原因、干预和成功判据。语言实验用相同初始场景与随机条件对照，分开报告“选中目标”和“完成任务”。
@@ -148,6 +166,8 @@ SmolVLA 的 `select_action` 可能使用内部动作队列；调用一次不一�
 灵巧操作还需报告接触建立、抓起、搬运、放置、释放与最终稳定；拿起一次不能替代完整任务完成。模型的离线误差与闭环结果分别列出。
 
 本页不提供未经验证的硬件命令。官方 robot type、端口、相机与控制模式只有在对应机器人配置和停止流程通过验证后才有意义。部署测量参见 [部署指南](20-vla-deployment-guide.md)。
+
+<a id="learn-existing-evidence" data-tree-en="Read published experiment results"></a>
 
 ## 9. 仓库现有结果可以怎么读？
 
@@ -158,6 +178,8 @@ SmolVLA 的 `select_action` 可能使用内部动作队列；调用一次不一�
 | [历史训练配置](../examples/robot_foundation_models/smolvla/models/smolvla_pushcube_20260804_100517/checkpoints/000100/pretrained_model/train_config.json) | 某次保存的特征、参数与配置可阅读 | 目录名与配置不证明本轮训练、重载或任务成功 |
 
 不沿用旧页缺少原始证据的 A100 时长与“full 450M”表述。历史 500/10K 步报告的完整权重与逐 episode 数据不在本页验收范围，详见 [既有审查](reviews/remaining-source-review.md)。更新文档日期不会把历史实验升级成新的复现实验。
+
+<a id="learn-practice" data-tree-en="Practice and next steps"></a>
 
 ## 10. 实践验收与下一步
 

@@ -4,6 +4,8 @@
 
 本模块用于把一台新工作站配置成**可检查、可复现的具身智能开发环境**。内容覆盖版本选择、环境隔离、Smoke Test、仿真器选择、ROS 接入与实验记录；“安装命令成功”不等于训练、渲染、任务或真实机器人已经验证。
 
+<a id="learn-host"></a>
+
 ## 先选择宿主路径
 
 | 目标 | 建议起点 | 原因 |
@@ -20,6 +22,8 @@
 python tools/robotdev/stack_resolver.py --host wsl2 --ubuntu 24.04
 bash tools/robotdev/check_env.sh
 ```
+
+<a id="learn-setup"></a>
 
 ## 环境搭建 Pipeline
 
@@ -47,6 +51,8 @@ bash tools/robotdev/check_env.sh
 | 桥接 | 指定消息按时间戳跨越 ROS 与仿真器。 | 控制延迟稳定或真机安全。 |
 | 任务 | 固定种子与指标通过限定任务。 | 泛化或 Sim-to-Real 迁移。 |
 
+<a id="learn-guides"></a>
+
 ## 分项指南
 
 | 指南 | 学习结果 |
@@ -58,6 +64,8 @@ bash tools/robotdev/check_env.sh
 | [Genesis World](genesis.md#中文指南) | 安装当前软件包并执行官方最小场景模式。 |
 | [Python、CUDA 与 WSL2](python-cuda-wsl.md#中文指南) | 隔离环境，避免混淆驱动、Toolkit 与框架运行时。 |
 | [故障排查](troubleshooting.md#中文排查表) | 按层定位问题，不使用危险的全局绕过。 |
+
+<a id="learn-reproducibility"></a>
 
 ## 可复现环境回执
 

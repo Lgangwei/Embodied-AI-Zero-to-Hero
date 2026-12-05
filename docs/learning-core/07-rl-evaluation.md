@@ -6,6 +6,8 @@
 
 ![策略选择动作，环境返回新状态与奖励，价值估计辅助改进策略，冻结策略后进入独立评估](assets/07-rl-evaluation.svg)
 
+<a id="learn-rl-setting" data-tree-en="Reinforcement learning setup"></a>
+
 ## 1. 强化学习与监督学习差在哪里？
 
 RL 不必为每个观测提供正确动作，而是利用动作导致的后果来优化长期回报。奖励不是自动正确的任务定义：奖励“碰到物体”可能学会反复碰撞，却没有完成搬运。
@@ -23,6 +25,8 @@ RL 不必为每个观测提供正确动作，而是利用动作导致的后果�
 
 这些期望依赖策略、环境和回报定义；价值不是状态固有不变的分数。
 
+<a id="learn-bellman" data-tree-en="Returns, Bellman equation and bootstrapping"></a>
+
 ## 2. 回报、Bellman 关系与 bootstrap 算例
 
 奖励序列为 [1, 0, 2]，折扣 γ = 0.9，则起点回报为 1 + 0.9×0 + 0.9²×2 = 2.62。折扣改变了对远期收益的权重，也影响任务建模。
@@ -31,11 +35,15 @@ Bellman 关系把长期价值分解为即时奖励与下一状态价值的期望
 
 例：r = 1、V(next) = 2、γ = 0.9，非终止转移目标为 2.8。如果任务真正结束且没有后续回报，目标为 1。把两者混淆会系统性改变学习目标。
 
+<a id="learn-termination" data-tree-en="Termination and truncation"></a>
+
 ## 3. 终止不等于截断
 
 任务定义中的结束（如成功或不可恢复失败）与采样器因时间预算停止记录不是同一个概念。对于继续性任务的人工截断，通常仍需从正确的最终观测 bootstrap；若有限时域本就是任务定义，则应按该定义处理，并在需要时把剩余时间纳入状态。
 
 不要把自动 reset 后的新回合首帧误当上一回合的 next state。写测试覆盖正常转移、真正终止、时间截断三种情况。
+
+<a id="learn-policy-optimization" data-tree-en="Policy gradients, PPO and offline RL"></a>
 
 ## 4. 策略梯度、PPO 与离线 RL
 
@@ -45,6 +53,8 @@ PPO 的裁剪目标限制某些样本上的策略概率比对目标的影响；�
 
 离线 RL 从固定交互数据学习长期价值；它不等于 BC。对数据未覆盖动作的价值外推可能过高，算法需要处理覆盖和分布外动作问题。混合 BC 与 RL 也必须报告各阶段的数据、预算和评价方式。
 
+<a id="learn-world-model" data-tree-en="World-model error"></a>
+
 ### 世界模型为什么既有用又容易误导？
 
 世界模型预测动作之后的状态、观测、奖励或其潜在表征，可以支持规划与想象训练。但预测视频逼真不证明接触力、可执行动作或因果响应正确。
@@ -52,6 +62,8 @@ PPO 的裁剪目标限制某些样本上的策略概率比对目标的影响；�
 即使一步预测误差很小，把自己的预测连续作为下一步输入也可能使误差累积。规划器还可能利用模型的漏洞，选择真实环境中无效的动作。需要按预测步长、动作干预、未见场景与实际闭环效果分别评估，不能只用重建图像指标替代任务成功。
 
 入门原始课程：[Spinning Up 的 RL 定义](https://spinningup.openai.com/en/latest/spinningup/rl_intro.html)。
+
+<a id="learn-evidence" data-tree-en="Evaluation and evidence"></a>
 
 ## 5. 从“看起来不错”到可信证据
 
@@ -64,6 +76,8 @@ PPO 的裁剪目标限制某些样本上的策略概率比对目标的影响；�
 | 公平消融与重复试验 | 改动与结果之间的证据 | 所有场景的普适因果结论 |
 
 搬运任务应明确抓取、移动、放置、释放的完成条件；短暂抬起或一段好看的轨迹不等于完整成功。对照实验固定数据、重置、控制器、预算和测试场景，避免把额外数据收益算成方法收益。
+
+<a id="learn-practice" data-tree-en="Self-check and practice"></a>
 
 ## 6. 自测与结业实践
 

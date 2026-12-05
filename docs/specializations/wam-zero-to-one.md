@@ -4,6 +4,8 @@
 
 World Action Models are an emerging research family, not a settled recipe. This track builds the prerequisites in the correct order: dynamics, rollout evaluation, planning, inverse dynamics, joint future/action learning, and only then large video-model backbones.
 
+<a id="learn-definitions"></a>
+
 ## 1. Terminology and evidence boundary
 
 Use these terms precisely:
@@ -18,6 +20,8 @@ Use these terms precisely:
 
 [WorldVLA](https://arxiv.org/abs/2506.21539) describes an autoregressive action-world model that unifies image and action understanding/generation. [DreamZero](https://arxiv.org/abs/2602.15922), released in 2026, uses “World Action Model” for a video-model-based system that jointly predicts future video and actions. The label is recent and different papers factorize the model differently; do not retroactively rename every world model as a WAM.
 
+<a id="learn-exit-contract"></a>
+
 ## 2. Exit contract
 
 You complete this track only when you can:
@@ -31,7 +35,11 @@ You complete this track only when you can:
 7. compare WAM against matched policy and world-model baselines;
 8. explain the data, compute, latency, and safety reasons for or against WAM.
 
+<a id="learn-mathematics"></a>
+
 ## 3. Mathematical progression
+
+<a id="learn-poms"></a>
 
 ### 3.1 Markov and partially observed setup
 
@@ -50,6 +58,8 @@ $$
 
 One-step fit is not sufficient because the model is recursively evaluated on its own predictions during planning.
 
+<a id="learn-world-model-mpc"></a>
+
 ### 3.2 Action-conditioned world model + MPC
 
 Given candidate action sequences $A^{(i)}=[a_t,\ldots,a_{t+H-1}]$, roll out the model, score cost or value, execute only the first action of the best candidate, re-observe, and replan. CEM, random shooting, gradient optimization, or a learned proposal policy can produce candidates.
@@ -61,6 +71,8 @@ This modular baseline is essential because it separates:
 - reward/value error;
 - planner/search error;
 - controller and system error.
+
+<a id="learn-joint-world-action"></a>
 
 ### 3.3 Joint world-action model
 
@@ -106,6 +118,8 @@ The first term is future/world prediction. The second acts like inverse dynamics
   </div>
 </div>
 
+<a id="learn-data"></a>
+
 ## 4. Data contract
 
 A WAM needs everything required by a VLA plus dense temporal alignment:
@@ -119,15 +133,21 @@ camera calibration, frame rate, exposure and dropped-frame markers
 episode, reset, intervention, success and terminal boundaries
 ```
 
+<a id="learn-action-video-alignment"></a>
+
 ### 4.1 Action-video alignment
 
 Let image timestamps be $t^I_k$, command timestamps $t^a_j$, and measured state timestamps $t^q_m$. Define which command caused which visual transition after camera, network, controller, and actuator delay. A one-frame offset may train an inverse model to predict the previous or next action instead of the causal action.
 
 Audit alignment by applying a known action pulse in simulation or a safe recorded setup, then measuring the first observable state and image response. Retain the estimated delay and uncertainty.
 
+<a id="learn-video-only"></a>
+
 ### 4.2 Video-only data
 
 Video-only data can pretrain visual dynamics or motion priors. It does not provide target-robot action labels. Using it for control requires an inverse-dynamics bridge, action annotation, embodiment adaptation, or another explicitly validated assumption. Do not describe video volume as robot-action supervision.
+
+<a id="learn-dataset-splits"></a>
 
 ### 4.3 Dataset splits
 
@@ -142,7 +162,11 @@ Separate at least:
 
 “Zero-shot” must name which of these axes is held out. Unseen text with a seen motion is not the same as unseen physical motion.
 
+<a id="learn-algorithms"></a>
+
 ## 5. Algorithms by component
+
+<a id="learn-future-representation"></a>
 
 ### 5.1 Future representation
 
@@ -156,6 +180,8 @@ Separate at least:
 
 Choose the representation that preserves controllable task variables. A prettier future frame is not automatically a better planning state.
 
+<a id="learn-dynamics"></a>
+
 ### 5.2 Dynamics model
 
 | Family | Core update | Use when | Main risk |
@@ -168,6 +194,8 @@ Choose the representation that preserves controllable task variables. A prettier
 
 [TD-MPC2](https://arxiv.org/abs/2310.16828) is a useful decoder-free latent planning baseline. [V-JEPA 2-AC](https://arxiv.org/abs/2506.09985) is a useful example of action-conditioned latent predictive planning. Neither should be called WAM solely because it supports actions and prediction.
 
+<a id="learn-planner"></a>
+
 ### 5.3 Planner for the modular baseline
 
 - **Random shooting:** easiest correctness baseline; poor scaling.
@@ -177,6 +205,8 @@ Choose the representation that preserves controllable task variables. A prettier
 - **Learned proposal/value:** reduces search but couples planner quality to learned priors.
 
 Always compare planning against random actions, an expert/behavior policy when available, and the same policy without world-model lookahead.
+
+<a id="learn-inverse-dynamics"></a>
 
 ### 5.4 Inverse dynamics
 
@@ -188,6 +218,8 @@ $$
 
 This provides the bridge from “what the future may look like” to “which command may cause it.” Ambiguous inverse dynamics are common: multiple actions can yield similar visual change, and hidden force/contact can be invisible. A generative action distribution may be necessary, but force/state sensing may be the actual missing information.
 
+<a id="learn-autoregressive-joint"></a>
+
 ### 5.5 Autoregressive joint image-action modeling
 
 [WorldVLA](https://arxiv.org/abs/2506.21539) unifies image understanding/generation and action generation in an autoregressive framework. This family tokenizes or embeds image and action sequences, uses attention masks to control dependencies, and optimizes token prediction. Key design choices are:
@@ -197,6 +229,8 @@ This provides the bridge from “what the future may look like” to “which co
 - causal attention mask;
 - teacher forcing versus free-running training;
 - chunk length and error propagation.
+
+<a id="learn-joint-diffusion-flow"></a>
 
 ### 5.6 Joint video-action diffusion or flow
 
@@ -211,6 +245,8 @@ $$
 
 The two modalities may share a backbone while using different embeddings, heads, noise schedules, or loss weights. [DreamZero](https://arxiv.org/abs/2602.15922) is a frontier example built on a pretrained video diffusion backbone and trained to predict future video and actions. Its reported scale, optimization, transfer, and robot results are properties of that system, not guarantees of the WAM family.
 
+<a id="learn-closed-loop-inference"></a>
+
 ### 5.7 Closed-loop inference
 
 1. Buffer a bounded history.
@@ -221,6 +257,8 @@ The two modalities may share a backbone while using different embeddings, heads,
 6. Replan, fall back, or stop when disagreement/uncertainty exceeds a validated boundary.
 
 Open-loop generation of a visually coherent video is not robot task success.
+
+<a id="learn-selection"></a>
 
 ## 6. How to choose between VLA, world model, and WAM
 
@@ -251,6 +289,8 @@ python scripts/select_vla_wam_algorithm.py \
   --latency soft
 ```
 
+<a id="learn-build"></a>
+
 ## 7. Zero-to-one build sequence
 
 | Stage | Build | Promotion gate |
@@ -275,6 +315,8 @@ python scripts/run_pipeline.py --run world-model-planning
 
 The local pipeline is a low-dimensional teaching world model + planner. It is a prerequisite baseline, not a DreamZero or WorldVLA reproduction.
 
+<a id="learn-training"></a>
+
 ## 8. Training objective and ablation checklist
 
 At minimum compare:
@@ -289,6 +331,8 @@ At minimum compare:
 8. equal inference-time budget.
 
 If the joint model improves only video quality but not action alignment or task behavior, the WAM hypothesis has not passed.
+
+<a id="learn-evaluation"></a>
 
 ## 9. Evaluation matrix
 
@@ -306,6 +350,8 @@ If the joint model improves only video quality but not action alignment or task 
 
 Video metrics such as reconstruction or perceptual similarity cannot establish action correctness. Action MSE cannot establish that the predicted future is physically consistent. Task success cannot by itself reveal whether the future-model component helped. Report all three layers.
 
+<a id="learn-failures"></a>
+
 ## 10. Failure localization
 
 | Symptom | Likely checks |
@@ -318,6 +364,8 @@ Video metrics such as reconstruction or perceptual similarity cannot establish a
 | Cross-embodiment failure | Camera/morphology conditioning, adapter, action feasibility, per-robot metrics |
 | Precision contact failure | Missing force/tactile/state feedback, visual resolution, controller bandwidth |
 
+<a id="learn-research"></a>
+
 ## 11. Research questions worth testing
 
 - Does joint future prediction improve action generalization under a frozen motion shift?
@@ -329,6 +377,8 @@ Video metrics such as reconstruction or perceptual similarity cannot establish a
 - Which transfer gains come from motion priors versus extra model/data scale?
 
 Every comparison must control data, backbone scale where possible, action semantics, training budget, inference budget, and trial allocation.
+
+<a id="learn-sources"></a>
 
 ## 12. Primary sources
 

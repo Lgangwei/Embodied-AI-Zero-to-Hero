@@ -1,5 +1,7 @@
 # Sim-to-Real 部署 / Simulation-to-Real Deployment
 
+<a id="learn-english-contract" data-tree-zh="英文合同"></a>
+
 ## English contract
 
 - **Objective:** transfer a frozen policy through progressively higher-risk gates without treating simulation as authorization for physical motion.
@@ -8,9 +10,13 @@
 - **Acceptance:** record distribution gaps, latency, jitter, dropped/stale observations, task success, intervention, safety-filter activation, emergency stops, configuration, and incidents.
 - **Evidence:** this repository documents the gates but claims no locally reproduced hardware result. Physical execution requires separate site-specific approval and safety review.
 
+<a id="learn-scope" data-tree-en="Objective and scope"></a>
+
 ## 目标与边界
 
 把仿真中通过的策略按风险递增顺序迁移到真实系统。此路线故意没有“一键真机”命令：硬件、急停、场地、负载和操作者确认不能被本地 smoke test 代替。
+
+<a id="learn-inputs" data-tree-en="Prerequisites and inputs"></a>
 
 ## 前置知识与输入
 
@@ -32,17 +38,19 @@
   </div>
 </div>
 
+<a id="learn-implementation" data-tree-en="Pipeline and stage gates" data-tree-zh="实现步骤与门禁"></a>
+
 ## Pipeline 与门禁
 
 | 阶段 | 必做检查 | 晋级条件 |
 |---|---|---|
-| 1. Simulation | 随机化动力学、观测噪声、延迟和初态 | 多 seed 与最坏场景达标 |
-| 2. Replay | 真实日志离线回放，不发命令 | schema、单位、时间戳一致 |
-| 3. HIL | 控制器和传感器接入，执行器隔离或低风险 | watchdog/急停/限幅有效 |
-| 4. Shadow mode | 策略只建议动作，与人工/基线对比 | 时延和偏差在阈值内 |
-| 5. Guarded rollout | 空载、低速、单任务、单次运行 | 无越界和异常状态 |
-| 6. Expansion | 逐步增加速度、负载和场景 | 每级都有回归报告 |
-| 7. Rollback | 异常立即停止并恢复已知安全版本 | 事件可追踪、可复盘 |
+| <a id="learn-stage-simulation" data-tree-en="Simulation" data-tree-zh="仿真"></a> 1. Simulation | 随机化动力学、观测噪声、延迟和初态 | 多 seed 与最坏场景达标 |
+| <a id="learn-stage-replay" data-tree-en="Replay" data-tree-zh="回放"></a> 2. Replay | 真实日志离线回放，不发命令 | schema、单位、时间戳一致 |
+| <a id="learn-stage-hil" data-tree-en="HIL" data-tree-zh="硬件在环"></a> 3. HIL | 控制器和传感器接入，执行器隔离或低风险 | watchdog/急停/限幅有效 |
+| <a id="learn-stage-shadow-mode" data-tree-en="Shadow mode" data-tree-zh="影子模式"></a> 4. Shadow mode | 策略只建议动作，与人工/基线对比 | 时延和偏差在阈值内 |
+| <a id="learn-stage-guarded-rollout" data-tree-en="Guarded rollout" data-tree-zh="受控部署"></a> 5. Guarded rollout | 空载、低速、单任务、单次运行 | 无越界和异常状态 |
+| <a id="learn-stage-expansion" data-tree-en="Expansion" data-tree-zh="扩大范围"></a> 6. Expansion | 逐步增加速度、负载和场景 | 每级都有回归报告 |
+| <a id="learn-stage-rollback" data-tree-en="Rollback" data-tree-zh="回滚"></a> 7. Rollback | 异常立即停止并恢复已知安全版本 | 事件可追踪、可复盘 |
 
 <div class="dof-concept" role="group" aria-label="从仿真到现实的风险递增门禁">
   <span class="dof-concept__eyebrow">Risk increases · evidence must increase with it</span>
@@ -56,12 +64,16 @@
   </div>
 </div>
 
+<a id="learn-metrics" data-tree-en="Acceptance metrics"></a>
+
 ## 验收指标
 
 - sim/real 观测与动作分布差距，按传感器和关节分别报告。
 - 端到端控制延迟、抖动、丢帧率、陈旧观测率。
 - 任务成功率、人工接管率、安全过滤触发率、急停次数。
 - 版本、校准、环境、操作者和异常事件完整记录。
+
+<a id="learn-failure-modes" data-tree-en="Failure modes"></a>
 
 ## 失败模式
 

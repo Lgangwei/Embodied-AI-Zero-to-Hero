@@ -2,63 +2,89 @@
 
 This registry anchors the foundations, knowledge graph, and environment layers to primary papers, official documentation, or author-maintained textbooks. The foundational registry was reviewed on **2026-08-22**; the VLA addendum below was checked on **2026-11-15**. External APIs and software versions can change; the repository lock files and recorded experiment environment remain the source of truth for reproduced runs.
 
+<a id="learn-numerical-computing" data-tree-zh="Python 与数值计算"></a>
+
 ## 01 Python and numerical computing
 
 - [Python Tutorial](https://docs.python.org/3/tutorial/) — Python Software Foundation.
 - [NumPy user guide](https://numpy.org/doc/stable/user/index.html) — NumPy project.
+
+<a id="learn-linear-algebra" data-tree-zh="线性代数"></a>
 
 ## 02 Linear algebra
 
 - [Introduction to Applied Linear Algebra](https://web.stanford.edu/~boyd/vmls/) — Stephen Boyd and Lieven Vandenberghe.
 - [NumPy linear algebra reference](https://numpy.org/doc/stable/reference/routines.linalg.html) — NumPy project.
 
+<a id="learn-deep-learning" data-tree-zh="深度学习"></a>
+
 ## 03 Deep learning
 
 - [PyTorch: Learn the Basics](https://docs.pytorch.org/tutorials/beginner/basics/intro.html) — PyTorch project.
 - [Deep Learning](https://www.deeplearningbook.org/) — Goodfellow, Bengio, and Courville.
+
+<a id="learn-transformers" data-tree-zh="Transformer"></a>
 
 ## 04 Transformers
 
 - [Attention Is All You Need](https://arxiv.org/abs/1706.03762) — Vaswani et al.
 - [PyTorch Transformer documentation](https://docs.pytorch.org/docs/stable/nn.html#transformer-layers) — PyTorch project.
 
+<a id="learn-frames" data-tree-zh="坐标变换"></a>
+
 ## 05 Coordinate transforms
 
 - [Modern Robotics, rigid-body motions](https://modernrobotics.northwestern.edu/nu-gm-book-resource/) — Lynch and Park, Chapters 2–3.
+
+<a id="learn-rotations" data-tree-zh="SO(3) 与 SE(3)"></a>
 
 ## 06 SO3 and SE3
 
 - [Modern Robotics, Chapter 3](https://modernrobotics.northwestern.edu/nu-gm-book-resource/) — rotation matrices, exponential coordinates, and homogeneous transforms.
 - [SciPy Rotation reference](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.Rotation.html) — SciPy project.
 
+<a id="learn-kinematics" data-tree-zh="运动学、雅可比与 IK"></a>
+
 ## 07 Kinematics, Jacobians, and IK
 
 - [Modern Robotics, Chapters 4–6](https://modernrobotics.northwestern.edu/nu-gm-book-resource/) — forward kinematics, Jacobians, and numerical IK.
+
+<a id="learn-control" data-tree-zh="控制"></a>
 
 ## 08 Control
 
 - [Underactuated Robotics](https://underactuated.csail.mit.edu/) — Russ Tedrake, MIT.
 - [Modern Robotics, Chapter 11](https://modernrobotics.northwestern.edu/nu-gm-book-resource/) — robot motion and force control.
 
+<a id="learn-mujoco" data-tree-zh="MuJoCo"></a>
+
 ## 09 MuJoCo
 
 - [MuJoCo documentation](https://mujoco.readthedocs.io/en/stable/) — MuJoCo project.
 - [MuJoCo Menagerie](https://github.com/google-deepmind/mujoco_menagerie) — model collection and per-model licenses.
+
+<a id="learn-data-training" data-tree-zh="数据集与训练"></a>
 
 ## 10 Datasets and training
 
 - [LeRobot documentation](https://huggingface.co/docs/lerobot/index) — Hugging Face.
 - [RLDS specification and tools](https://github.com/google-research/rlds) — Google Research.
 
+<a id="learn-probability-optimization" data-tree-zh="概率与优化"></a>
+
 ## 11 Probability and optimization
 
 - [Convex Optimization](https://web.stanford.edu/~boyd/cvxbook/) — Boyd and Vandenberghe.
 - [SciPy optimization reference](https://docs.scipy.org/doc/scipy/reference/optimize.html) — SciPy project.
 
+<a id="learn-perception-sensors" data-tree-zh="感知与传感器"></a>
+
 ## 12 Perception and sensors
 
 - [OpenCV camera calibration and 3D reconstruction](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html) — OpenCV project.
 - [ROS REP 103: Standard Units of Measure and Coordinate Conventions](https://www.ros.org/reps/rep-0103.html) — ROS community standard.
+
+<a id="learn-robot-safety" data-tree-zh="机器人系统与安全"></a>
 
 ## 13 Robot systems and safety
 
@@ -67,10 +93,14 @@ This registry anchors the foundations, knowledge graph, and environment layers t
 
 These software references do not certify a physical robot. Applicable laws, standards, robot-manufacturer limits, site rules, and a qualified safety review remain mandatory for hardware use.
 
+<a id="learn-reproducibility" data-tree-zh="评估与可复现性"></a>
+
 ## 14 Evaluation and reproducibility
 
 - [ACM Artifact Review and Badging](https://www.acm.org/publications/policies/artifact-review-and-badging-current) — Association for Computing Machinery.
 - [DoF benchmark source of truth](../benchmarks/reference/benchmarks/benchmark_v2.json) — machine-readable repository evidence.
+
+<a id="learn-multimodal-state-estimation" data-tree-zh="多模态感知与状态估计"></a>
 
 ## 15 Multimodal perception and state estimation
 
@@ -78,11 +108,15 @@ These software references do not certify a physical robot. Applicable laws, stan
 - [ROS 2 message_filters](https://docs.ros.org/en/ros2_packages/rolling/api/message_filters/message_filters.html) — timestamp-based exact and approximate synchronization.
 - [robot_localization](https://docs.ros.org/en/noetic/api/robot_localization/html/index.html) — EKF/UKF sensor fusion and state-estimation interfaces.
 
+<a id="learn-navigation-locomotion" data-tree-zh="导航与运动控制"></a>
+
 ## 16 Navigation and locomotion
 
 - [Nav2 Concepts](https://docs.nav2.org/concepts/) — behavior trees, planners, controllers, smoothers, routes, and recovery servers.
 - [ROS REP 105: Coordinate Frames for Mobile Platforms](https://www.ros.org/reps/rep-0105.html) — `map`, `odom`, and `base_link` frame semantics.
 - [Isaac Lab environments](https://isaac-sim.github.io/IsaacLab/develop/source/overview/environments.html) — maintained navigation and legged-locomotion environment registry.
+
+<a id="learn-environment-setup" data-tree-zh="机器人开发环境"></a>
 
 ## 17 Robot development environment
 
@@ -94,17 +128,23 @@ These software references do not certify a physical robot. Applicable laws, stan
 - [Python `venv`](https://docs.python.org/3/library/venv.html), [pip repeatable installs](https://pip.pypa.io/en/stable/topics/repeatable-installs/), and [PyTorch local selector](https://pytorch.org/get-started/locally/) — isolation and framework-wheel selection.
 - [CUDA Linux installation](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/), [CUDA on WSL](https://docs.nvidia.com/cuda/wsl-user-guide/), and [Microsoft WSL installation](https://learn.microsoft.com/en-us/windows/wsl/install) — driver, toolkit, and WSL boundaries.
 
+<a id="learn-dynamics-contact" data-tree-zh="刚体动力学与接触"></a>
+
 ## 18 Rigid-body dynamics and contact
 
 - [Modern Robotics, dynamics chapters](https://modernrobotics.northwestern.edu/nu-gm-book-resource/) — rigid-body dynamics, inverse dynamics, and trajectory generation.
 - [MuJoCo computation](https://mujoco.readthedocs.io/en/stable/computation/) — equations of motion, actuation, constraints, contact frames, friction, and solver semantics.
 - [MuJoCo modeling](https://mujoco.readthedocs.io/en/stable/modeling.html) — model parameters, contact parameter combination, and modeling guidance.
 
+<a id="learn-estimation-planning" data-tree-zh="状态估计与运动规划"></a>
+
 ## 19 State estimation and motion planning
 
 - [Underactuated Robotics: State Estimation](https://underactuated.mit.edu/state_estimation.html) — observers, Kalman filtering, recursive Bayesian filtering, and smoothing roadmap.
 - [Underactuated Robotics: Sampling-based Motion Planning](https://underactuated.mit.edu/planning.html) — graph search, PRM, RRT, feasibility, and dynamic constraints.
 - [Nav2 concepts](https://docs.nav2.org/concepts/index.html) — maintained planner, controller, behavior-tree, recovery, and navigation-system boundaries.
+
+<a id="learn-il-vla-cross-embodiment" data-tree-zh="模仿学习、VLA 与跨本体"></a>
 
 ## 20 Imitation learning, VLA, and cross-embodiment
 
@@ -118,10 +158,14 @@ These software references do not certify a physical robot. Applicable laws, stan
 - [SmolVLA](https://arxiv.org/abs/2506.01844) and [official LeRobot guide](https://huggingface.co/docs/lerobot/smolvla) — original model report and maintained usage boundary.
 - [LeRobot documentation](https://huggingface.co/docs/lerobot/index) — maintained policy, dataset, simulation, evaluation, and hardware interfaces; pin a release or commit for reproduction.
 
+<a id="learn-rl-post-training" data-tree-zh="强化学习与后训练"></a>
+
 ## 21 Reinforcement learning and post-training
 
 - [Reinforcement Learning: An Introduction](http://incompleteideas.net/book/the-book-2nd.html) — Sutton and Barto's author-maintained textbook.
 - [Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347) — original PPO objective and experiments.
+
+<a id="learn-world-model-mpc" data-tree-zh="世界模型与预测控制"></a>
 
 ## 22 World models and predictive control
 
@@ -133,11 +177,15 @@ These software references do not certify a physical robot. Applicable laws, stan
 - [DreamZero](https://arxiv.org/abs/2602.15922) — 2026 preprint on a video-diffusion-based World Action Model jointly predicting future video and actions.
 - [Action Images](https://arxiv.org/abs/2604.06168) — emerging 2026 preprint on action-grounded video generation; treat publication status and conclusions as preprint evidence.
 
+<a id="learn-dexterity-locomotion" data-tree-zh="操作、灵巧性与运动系统"></a>
+
 ## 23 Manipulation, dexterity, and locomotion systems
 
 - [Modern Robotics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/) — kinematics, dynamics, motion planning, control, and manipulation foundations.
 - [Underactuated Robotics](https://underactuated.mit.edu/) — dynamics, trajectory optimization, state estimation, control, and locomotion notes.
 - [MuJoCo contact computation](https://mujoco.readthedocs.io/en/stable/computation/) — point-contact frames, friction dimensions, margins, gaps, and constraint-force semantics used by the simulation guides.
+
+<a id="learn-sim-to-real" data-tree-zh="仿真到现实与部署证据"></a>
 
 ## 24 Sim-to-Real and deployment evidence
 
@@ -145,12 +193,16 @@ These software references do not certify a physical robot. Applicable laws, stan
 - [Isaac Lab manager-based environment tutorial](https://isaac-sim.github.io/IsaacLab/main/source/tutorials/03_envs/create_manager_base_env.html) — maintained `EventManager` interface used to schedule startup, reset, interval, and other environment events, including randomization; verify the installed Isaac Lab version before use.
 - [DoF validation policy](VALIDATION.md) — repository-local evidence ladder separating synthetic input, simulation, benchmark, HIL/shadow, and hardware claims.
 
+<a id="learn-citation-policy" data-tree-zh="引用规则"></a>
+
 ## Citation policy
 
 - Prefer the original paper or official project documentation over secondary summaries.
 - Record the accessed version/date when an external interface can drift.
 - Treat a URL check as availability evidence only; it does not prove that every local interpretation is semantically correct.
 - Open a correction issue when a source and repository statement disagree.
+
+<a id="learn-vla-update" data-tree-en="VLA sources update" data-tree-zh="VLA 增补"></a>
 
 ## VLA update / VLA 增补 · 2026-11-15
 

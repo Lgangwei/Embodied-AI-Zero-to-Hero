@@ -1,5 +1,7 @@
 # 世界模型与规划 / World Model and Planning
 
+<a id="learn-english-contract" data-tree-zh="英文合同"></a>
+
 ## English contract
 
 - **Objective:** learn transition dynamics, measure compounding rollout error, and evaluate whether planning improves closed-loop task success.
@@ -10,9 +12,13 @@
 
 Canonical advanced course: [WAM Zero to One](../specializations/wam-zero-to-one.md) · [WAM 从零到一](../specializations/wam-zero-to-one-cn.md). This local Pipeline is an action-conditioned world-model plus planner baseline. It is deliberately **not** labeled a WAM: predicting under candidate actions with a separate MPC controller does not by itself establish joint world-action modeling.
 
+<a id="learn-scope" data-tree-en="Objective and scope"></a>
+
 ## 目标与边界
 
 学习环境转移 `p(s_{t+1}, r_t | s_t, a_t)`，再把短期预测用于候选动作评估或 MPC。预测误差低不自动等于控制成功；模型学习与规划器必须分别验证。
+
+<a id="learn-inputs" data-tree-en="Prerequisites and inputs"></a>
 
 ## 前置知识与输入
 
@@ -32,16 +38,20 @@ Canonical advanced course: [WAM Zero to One](../specializations/wam-zero-to-one.
   </div>
 </div>
 
+<a id="learn-implementation" data-tree-zh="实现步骤"></a>
+
 ## Pipeline
 
 | 阶段 | 关键动作 | 输出/检查 |
 |---|---|---|
-| 1. Transition data | 保留 episode 边界并覆盖策略会访问的状态 | train/val/test transition |
-| 2. Dynamics model | 预测下一状态、奖励或潜变量 | 单步误差与校准 |
-| 3. Rollout audit | 自回归多步 rollout | 误差随 horizon 曲线 |
-| 4. Planner | random shooting/CEM/MPC 搜索动作序列 | 候选成本和首动作 |
-| 5. Closed loop | 执行首动作、重新观测、再规划 | 任务成功率与规划时延 |
-| 6. Shift audit | 在未见初态和动作分布测试 | OOD 退化与不确定性 |
+| <a id="learn-stage-transition-data" data-tree-en="Transition data" data-tree-zh="状态转移数据"></a> 1. Transition data | 保留 episode 边界并覆盖策略会访问的状态 | train/val/test transition |
+| <a id="learn-stage-dynamics-model" data-tree-en="Dynamics model" data-tree-zh="动力学模型"></a> 2. Dynamics model | 预测下一状态、奖励或潜变量 | 单步误差与校准 |
+| <a id="learn-stage-rollout-audit" data-tree-en="Rollout audit" data-tree-zh="多步轨迹审核"></a> 3. Rollout audit | 自回归多步 rollout | 误差随 horizon 曲线 |
+| <a id="learn-stage-planner" data-tree-en="Planner" data-tree-zh="规划器"></a> 4. Planner | random shooting/CEM/MPC 搜索动作序列 | 候选成本和首动作 |
+| <a id="learn-stage-closed-loop" data-tree-en="Closed loop" data-tree-zh="闭环执行"></a> 5. Closed loop | 执行首动作、重新观测、再规划 | 任务成功率与规划时延 |
+| <a id="learn-stage-shift-audit" data-tree-en="Shift audit" data-tree-zh="分布偏移审核"></a> 6. Shift audit | 在未见初态和动作分布测试 | OOD 退化与不确定性 |
+
+<a id="learn-execution" data-tree-en="Running the pipeline and collecting artifacts"></a>
 
 ## 运行与产物
 
@@ -52,6 +62,8 @@ python scripts/run_pipeline.py --run world-model-planning --full
 
 模型入口：[unified_pushcube_wm.py](../../examples/unified_pushcube_wm.py)；MPC 入口：[unified_pushcube_wm_mpc.py](../../examples/unified_pushcube_wm_mpc.py)。先训练得到 `pushcube_wm.pt` 和 `wm_results.json`，再显式把 checkpoint 交给规划器。
 
+<a id="learn-acceptance" data-tree-en="Acceptance checks"></a>
+
 ## 验收门槛
 
 - 同时报告单步与多步误差，不能只用训练 loss。
@@ -60,6 +72,8 @@ python scripts/run_pipeline.py --run world-model-planning --full
 - 当不确定性或预测偏差超阈值时缩短 horizon、切换保守策略或停止。
 
 常见失败：transition 穿越 episode 边界、只收专家数据导致规划分布外、长 rollout 漂移、planner 利用模型漏洞。
+
+<a id="learn-wam" data-tree-en="When to try WAM"></a>
 
 ## 何时从世界模型基线进入 WAM
 

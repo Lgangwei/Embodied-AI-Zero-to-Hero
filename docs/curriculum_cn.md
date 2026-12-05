@@ -15,6 +15,8 @@ python scripts/run_curriculum.py --plan full-stack-expert --hours-per-week 8 --l
 
 模块如何评分见[统一评估](assessment-cn.md)，专家毕业要求见[三级 Capstone](capstone-cn.md)。
 
+<a id="learn-working-mode"></a>
+
 ## 选择工作模式
 
 | 模式 | 首要目标 | 最低保留产物 | 推荐入口 |
@@ -23,7 +25,11 @@ python scripts/run_curriculum.py --plan full-stack-expert --hours-per-week 8 --l
 | **工程者** | 让一套闭环系统可复现、可诊断 | 环境回执、配置、日志、指标和失败报告 | L0 → L2 → 一条 Pipeline |
 | **科研者** | 用受控基线检验研究假设 | 冻结协议、基线、消融、不确定性和结论 | 补齐缺失节点，再进入 L3 → L5 |
 
+<a id="learn-six-stages"></a>
+
 ## 六阶段进阶
+
+<a id="learn-stage-0"></a>
 
 ### L0 · 计算工具与实验纪律
 
@@ -46,6 +52,8 @@ python scripts/run_curriculum.py --plan full-stack-expert --hours-per-week 8 --l
 
 主课程：[机器人 Python](foundations/01-python-for-robotics.md) · [评估与可复现性](foundations/14-evaluation-and-reproducibility.md)
 
+<a id="learn-stage-1"></a>
+
 ### L1 · 物理系统的数学语言
 
 **学习内容**
@@ -66,6 +74,8 @@ python scripts/run_curriculum.py --plan full-stack-expert --hours-per-week 8 --l
 - 数值结果与独立检查在声明容差内一致。
 
 主课程：[线性代数](foundations/02-linear-algebra.md) · [坐标变换](foundations/05-coordinate-transform.md) · [SO(3) 与 SE(3)](foundations/06-se3-and-rotation.md) · [概率与优化](foundations/11-probability-and-optimization.md)
+
+<a id="learn-stage-2"></a>
 
 ### L2 · 机器人建模、感知、控制与仿真
 
@@ -89,6 +99,8 @@ python scripts/run_curriculum.py --plan full-stack-expert --hours-per-week 8 --l
 - 报告能够区分模型误差、控制误差、传感器误差和任务定义误差。
 
 主课程：[FK、Jacobian 与 IK](foundations/07-fk-jacobian-ik.md) · [控制基础](foundations/08-control-basics.md) · [MuJoCo](foundations/09-mujoco-basics.md) · [感知与传感器](foundations/12-perception-and-sensors.md) · [机器人系统与安全](foundations/13-robot-systems-and-safety.md)
+
+<a id="learn-stage-3"></a>
 
 ### L3 · 数据、策略、预测与规划
 
@@ -114,6 +126,8 @@ python scripts/run_curriculum.py --plan full-stack-expert --hours-per-week 8 --l
 
 **VLA/WAM 专项：**通过 L3 的数据与基线检查点后，使用[专项总览](specializations/README_CN.md)选择路线。[VLA 从零到一](specializations/vla-zero-to-one-cn.md)讲解多模态策略和动作生成算法族；[WAM 从零到一](specializations/wam-zero-to-one-cn.md)先建立世界模型规划基线，再进入视频—动作联合学习。匹配预算的策略与模型基线尚未完成时，不应直接从大规模联合模型开始。
 
+<a id="learn-stage-4"></a>
+
 ### L4 · 任务级具身系统
 
 选择一类任务并完成完整闭环。
@@ -131,6 +145,8 @@ python scripts/run_curriculum.py --plan full-stack-expert --hours-per-week 8 --l
 - 失败能够定位到具体阶段，且恢复或停止行为可观察。
 
 主入口：[科研路线地图](learning-paths/README_CN.md) · [Pipeline 目录](pipelines/README_CN.md)
+
+<a id="learn-stage-5"></a>
 
 ### L5 · 证据、泛化与部署决策
 
@@ -154,6 +170,8 @@ python scripts/run_curriculum.py --plan full-stack-expert --hours-per-week 8 --l
 
 主参考：[验证规范](VALIDATION.md) · [真实性审查](CLAIM_REVIEW.md) · [基准合同](benchmark-protocol.md) · [Sim-to-Real Pipeline](pipelines/07-sim-to-real.md)
 
+<a id="learn-twelve-block-sequence"></a>
+
 ## 十二个学习单元的建议顺序
 
 这是一份排期模板。任何学习单元都可以重复或拆分，直到检查点通过。这些排期单元与正式模块 M00–M11 并非一一对应；验收和进度记录仍以[课程合同](../curriculum/manifest.json)中的正式模块 ID 为准。
@@ -172,6 +190,8 @@ python scripts/run_curriculum.py --plan full-stack-expert --hours-per-week 8 --l
 | 10 | 任务级 Pipeline | 完整的操作、灵巧手、导航或运动控制闭环 |
 | 11 | 鲁棒性与泛化 | 声明过的偏移测试，以及置信区间或重复试验 |
 | 12 | 科研与部署决定 | 可复现实验、消融、证据等级和晋级/停止决定 |
+
+<a id="learn-study-procedure"></a>
 
 ## 每个知识点的统一操作流程
 

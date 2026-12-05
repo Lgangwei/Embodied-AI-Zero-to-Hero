@@ -55,12 +55,18 @@ R(\theta)=
 \end{bmatrix}.
 $$
 
+<a id="learn-frames-example" data-tree-en="Rotation and translation by hand" data-tree-zh="手算旋转与平移"></a>
+
 **手算一个可检查的例子。** 设 $p_S=(1,0)$ m， $\theta=90^\circ$， $t_{WS}=(0.5,0.5)$ m。先旋转得到 $(0,1)$ m，再平移得到 $p_W=(0.5,1.5)$ m。在变换固定时，正向或逆向计算只是用不同坐标描述同一个物理点。若保持局部点不变、拖动角度或平移滑块，则是在改变传感器和该点的物理摆放，世界坐标中的点会随之移动。
+
+<a id="learn-frames-practice" data-tree-en="Predict, operate, explain, transfer" data-tree-zh="预测、操作、解释、迁移"></a>
 
 1. **预测：** 只把平移的 x 分量增加 0.5 m，世界坐标哪一项改变？
 2. **操作：** 保持角度与局部点不变，只改平移；再单独改角度。观察坐标轴与点的变化。
 3. **解释：** 平移改变原点；旋转改变基向量。混淆两者，会让相机目标被送到错误的机器人位置。
 4. **迁移：** 用 NumPy 实现正向与逆向变换，并测试 <code>inverse(forward(p))</code> 恢复点的原始局部坐标（不是返回坐标原点），误差小于你的数值容差。
+
+<a id="learn-frames-self-check" data-tree-en="Self-check and explanation" data-tree-zh="自测及解析"></a>
 
 <details markdown="1">
 <summary>自测：为什么不能把逆变换写成“转回去，再减原平移”？</summary>
@@ -84,12 +90,18 @@ x=l_1\cos q_1+l_2\cos(q_1+q_2),\qquad
 y=l_1\sin q_1+l_2\sin(q_1+q_2).
 $$
 
+<a id="learn-kinematics-example" data-tree-en="Tip coordinates and Jacobian determinant" data-tree-zh="末端坐标与雅可比行列式"></a>
+
 **手算一个可检查的例子。** 当 $q_1=0^\circ$、 $q_2=90^\circ$，末端为 $(1,0.7)$ m。位置 Jacobian 对弧度求导，满足 $\dot p=J(q)\dot q$；其行列式为 $\det J=l_1l_2\sin q_2=0.7$。这不是成功率，也不是所有机械臂通用的可操作度分数。
+
+<a id="learn-kinematics-practice" data-tree-en="Predict, operate, explain, transfer" data-tree-zh="预测、操作、解释、迁移"></a>
 
 1. **预测：** 两根连杆完全伸直时，瞬时末端速度还能指向任意方向吗？
 2. **操作：** 把第二关节靠近 $0^\circ$，观察机械臂形状与奇异性指标；用目标坐标尝试 IK，再改关节角核对 FK。
 3. **解释：** 伸直时 Jacobian 的两列共线，二维速度空间缩成一条线。要求沿另一方向产生速度，会使逆解变得困难。
 4. **迁移：** 用中心差分核对解析 Jacobian。差分步长用弧度，并分别在正常位形和接近奇异点的位形检查误差。
+
+<a id="learn-kinematics-self-check" data-tree-en="Self-check and explanation" data-tree-zh="自测及解析"></a>
 
 <details markdown="1">
 <summary>自测：目标 (0.2, 0) m 为什么无解？伸直时不能沿 x 瞬时运动，是否意味着永远不能向内移动？</summary>
@@ -121,12 +133,18 @@ m\ddot e+(b+K_d)\dot e+K_pe=0,\qquad
 \zeta=\frac{b+K_d}{2\sqrt{mK_p}}.
 $$
 
+<a id="learn-control-example" data-tree-en="Compare linear damping and force saturation" data-tree-zh="对照线性阻尼与力限幅"></a>
+
 **手算一个可检查的例子。** $K_p=16$、 $K_d=7.8$ 时，线性模型有 $\omega_n=4$ rad/s、 $\zeta=1$。但初始请求力为 16 N，超过 10 N 限制，所以实际图中的初段不服从这个无饱和线性预测；不能只看“临界阻尼”标签就保证无超调。[Modern Robotics：二阶误差动力学](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-2-2-2-second-order-error-dynamics/)给出了这些线性参数的来源。
+
+<a id="learn-control-practice" data-tree-en="Predict, operate, explain, transfer" data-tree-zh="预测、操作、解释、迁移"></a>
 
 1. **预测：** 保持 D 不变，把 P 加大，恢复更快还是振荡更大？为什么两者可能同时出现？
 2. **操作：** 先用零延迟对比 P 与 D；固定增益后再增加延迟。比较轨迹、误差与力饱和，勿同时改多个参数。
 3. **解释：** 延迟使控制器纠正过去的误差；饱和使“请求的力”不等于“执行的力”。两者都超出简单阻尼比的保证范围。
 4. **迁移：** 在 Python 中重建模型，并把积分步长减半检查曲线是否收敛。报告峰值、终点误差与饱和时间，不把有限时长内未发散当作稳定性证明。
+
+<a id="learn-control-self-check" data-tree-en="Self-check and explanation" data-tree-zh="自测及解析"></a>
 
 <details markdown="1">
 <summary>自测：把 Kp 从 16 增至 64，如何保持无延迟、无饱和模型的临界阻尼？这是否足够保证图中响应？</summary>
@@ -151,12 +169,18 @@ $$
 
 $\eta$ 是本模型中执行动作的时间占比，不是 GPU 利用率，也不是成功率。 $A_{\mathrm{last}}$ 是最后一个执行动作**开始时**，所依据观测的年龄；该动作结束时再增加 $\Delta t$。
 
+<a id="learn-timing-example" data-tree-en="Calculate timing and observation age" data-tree-zh="手算周期和观测年龄"></a>
+
 **手算一个可检查的例子。** $H=16$、 $K=4$、 $L=100$ ms、 $\Delta t=50$ ms：周期 300 ms，执行占比 66.7%，最后动作开始时观测已有 250 ms 历史。仅把 H 改成 24，在本模型固定 L 和 K 的前提下，这三个数都不变。实际模型中更长 H 可能影响推理耗时，需测量。
+
+<a id="learn-timing-practice" data-tree-en="Predict, operate, explain, transfer" data-tree-zh="预测、操作、解释、迁移"></a>
 
 1. **预测：** 增大 K 为什么既能减少等待占比，又可能损害对外界变化的反应？
 2. **操作：** 固定 L 与动作间隔，对比 K=1、4、8；观察观测年龄及时间线。再固定 K，仅改变 H。
 3. **解释：** 更多动作复用同一观测，分摊推理成本，但重新感知变少。动作块的平滑性不能替代反馈。
 4. **迁移：** 为真实策略记录相机曝光、推理起止、动作发送和执行时间戳。异步队列、丢弃旧动作与时间集成需要另建时序模型。
+
+<a id="learn-timing-self-check" data-tree-en="Self-check and explanation" data-tree-zh="自测及解析"></a>
 
 <details markdown="1">
 <summary>自测：K=8、其余保持上例，新的周期、执行占比和最后动作开始时观测年龄是多少？是否就应该采用 K=8？</summary>
@@ -183,12 +207,18 @@ $$
 
 这是一种频率学区间构造方法：在相同抽样条件下反复取样，区间覆盖真实成功概率的比例约为 95%；不是“这个固定真实参数有 95% 概率落在本区间里”。参见 [NIST：比例的置信区间](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm)。
 
+<a id="learn-evaluation-example" data-tree-en="Compute Wilson intervals for 8/10 and 80/100" data-tree-zh="对照 8/10 与 80/100 的 Wilson 区间"></a>
+
 **手算与核对。** 8/10 和 80/100 都是 80%，但 Wilson 区间分别约为 49.0%–94.3% 与 71.1%–86.7%。更窄反映该抽样模型中的不确定性减少，不能修复测试集泄漏或证明跨场景泛化。
+
+<a id="learn-evaluation-practice" data-tree-en="Predict, operate, explain, transfer" data-tree-zh="预测、操作、解释、迁移"></a>
 
 1. **预测：** 保持成功比例不变，将回合数扩大十倍，区间会变宽还是变窄？
 2. **操作：** 比较 8/10、80/100，再试 10/10。观察为什么“全部成功”仍不等于真实成功率为 100%。
 3. **解释：** 少量结果与许多真实成功概率都相容。筛选最好视频或重复相同片段，会破坏证据含义。
 4. **迁移：** 报告 <code>successes / episodes</code>、区间方法、任务集合、seed、失败分类和 commit。按任务及场景分层查看，保留完整失败回合。
+
+<a id="learn-evaluation-self-check" data-tree-en="Self-check and explanation" data-tree-zh="自测及解析"></a>
 
 <details markdown="1">
 <summary>自测：A 在同一场景重复 100 次，B 在 10 个场景各运行 10 次；两者都成功 80 次，能否仅凭本图宣布证据等价？</summary>
@@ -215,12 +245,18 @@ $$
 
 α 在 0 到 1 之间。下标 req 表示相加后的请求，exec 表示限幅后的执行。图中蓝色柱为双指向上静摩擦的**能力上限**，橙色参考线为重量 mg。静止时所需的实际向上摩擦总量是 mg。这里检查竖直力平衡，额外还需验证力矩、接触建立、形变、动态扰动和执行误差。摩擦与接触力的基础见 [Modern Robotics 第 12 章](https://modernrobotics.northwestern.edu/chapters/chapter12/)。
 
+<a id="learn-contact-example" data-tree-en="Compute force limits and the friction margin" data-tree-zh="手算执行力与摩擦余量"></a>
+
 **手算与核对。** 默认 m = 0.2 kg、μ = 0.5、N_base = 1.5 N、ΔN = 0.8 N、α = 1、N_max = 3 N。重量为 1.962 N，基础摩擦余量为 −0.462 N。修正后的每指执行力为 2.3 N，双指能力为 2.3 N，余量为 +0.338 N。基线也按同一执行器上限限幅。
+
+<a id="learn-contact-practice" data-tree-en="Predict, operate, explain, transfer" data-tree-zh="预测、操作、解释、迁移"></a>
 
 1. **预测。** 先把 α 改为零，再恢复到一，写出两种配置的请求力与余量。
 2. **操作。** 将单指上限改成 1.8 N，继续增加正修正量，观察请求力与执行力。
 3. **解释。** 上限 1.8 N 时双指能力至多为 1.8 N，竖直余量至多为 −0.162 N。
 4. **迁移。** 导出记录，标出实际机器人接口采用的是关节位置、力矩还是力命令，并说明修正量的相容单位。
+
+<a id="learn-contact-self-check" data-tree-en="Self-check and explanation" data-tree-zh="自测及解析"></a>
 
 <details markdown="1">
 <summary>自测：零摩擦时怎样显示所需法向力？为什么这里手调残差还需要后续学习实验？</summary>
@@ -245,6 +281,8 @@ a&=10\ \mathrm{mm}.
 \end{aligned}
 $$
 
+<a id="learn-vla-example" data-tree-en="Compute serial timing and latency" data-tree-zh="手算串行动作间隔与延迟"></a>
+
 **再算时间。** 假设动作块内采样间隔为 Δt，观测时刻为零，推理用 L 秒；随后串行执行前 K 步，每步持续 Δt，再重新观测。H 是总预测步数，满足 1 ≤ K ≤ H。推理等待阶段不发新策略命令；低层伺服的保持/停止行为需另行定义。
 
 $$
@@ -257,10 +295,14 @@ $$
 
 默认 20 Hz、Δt = 50 ms、L = 100 ms、H = 16、K = 4。一个周期 300 ms，有效命令发送率约 13.33 Hz，重规划约 3.33 Hz；末步**开始**时观测年龄为 250 ms，结束时为 300 ms。块内动作间隔、完整周期命令发送率、模型生成频率和低层伺服频率分别记录。H = 16 的标称预测时域为 800 ms，并不表示整块执行了 800 ms。
 
+<a id="learn-vla-practice" data-tree-en="Predict, operate, explain, transfer" data-tree-zh="预测、操作、解释、迁移"></a>
+
 1. **预测。** 保持 u = 0.5，把对称训练范围改成 ±40 mm。物理增量变成多少？
 2. **操作。** 恢复 ±20 mm；保持 H = 16，把 K 从 4 改为 8，再只改变推理耗时。
 3. **解释。** K = 8 时周期 500 ms、平均命令发送 16 Hz，但末步开始时观测已老化到 450 ms。等待占比减少，不等于反馈更及时。
 4. **迁移。** 导出参数与解释，为自己的 checkpoint 写出逐通道单位、参考系、绝对/增量、训练统计与时间戳合同。不要把本例数字当成模型测速结果。
+
+<a id="learn-vla-self-check" data-tree-en="Self-check and explanation" data-tree-zh="自测及解析"></a>
 
 <details markdown="1">
 <summary>自测：把 H 从 16 改成 32，保持 K 与 L 不变，会自动让本模型更快吗？</summary>

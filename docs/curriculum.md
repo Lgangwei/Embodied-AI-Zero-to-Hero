@@ -15,6 +15,8 @@ python scripts/run_curriculum.py --plan full-stack-expert --hours-per-week 8
 
 See the [assessment standard](assessment.md) for module scoring and [capstones](capstone.md) for expert-graduation evidence.
 
+<a id="learn-working-mode"></a>
+
 ## Choose a working mode
 
 | Mode | Primary objective | Minimum retained artifact | Recommended entry |
@@ -23,7 +25,11 @@ See the [assessment standard](assessment.md) for module scoring and [capstones](
 | **Engineer** | Make one closed-loop system reproducible and diagnosable | Environment receipt, configuration, logs, metrics, and failure report | L0 → L2 → one Pipeline |
 | **Researcher** | Compare a hypothesis against a controlled baseline | Frozen protocol, baseline, ablation, uncertainty, and decision | Resolve missing nodes, then L3 → L5 |
 
+<a id="learn-six-stages"></a>
+
 ## Six-stage progression
+
+<a id="learn-stage-0"></a>
 
 ### L0 · Computing and experiment discipline
 
@@ -46,6 +52,8 @@ See the [assessment standard](assessment.md) for module scoring and [capstones](
 
 Primary lessons: [Python for robotics](foundations/01-python-for-robotics.md) · [Evaluation and reproducibility](foundations/14-evaluation-and-reproducibility.md)
 
+<a id="learn-stage-1"></a>
+
 ### L1 · Mathematical language for physical systems
 
 **Learn**
@@ -66,6 +74,8 @@ Primary lessons: [Python for robotics](foundations/01-python-for-robotics.md) ·
 - The numerical result agrees with an independently computed check within a declared tolerance.
 
 Primary lessons: [Linear algebra](foundations/02-linear-algebra.md) · [Coordinate transforms](foundations/05-coordinate-transform.md) · [SO(3) and SE(3)](foundations/06-se3-and-rotation.md) · [Probability and optimization](foundations/11-probability-and-optimization.md)
+
+<a id="learn-stage-2"></a>
 
 ### L2 · Robot modeling, sensing, control, and simulation
 
@@ -89,6 +99,8 @@ Primary lessons: [Linear algebra](foundations/02-linear-algebra.md) · [Coordina
 - The report distinguishes model error, controller error, sensor error, and task-definition error.
 
 Primary lessons: [FK, Jacobian, and IK](foundations/07-fk-jacobian-ik.md) · [Control](foundations/08-control-basics.md) · [MuJoCo](foundations/09-mujoco-basics.md) · [Perception and sensors](foundations/12-perception-and-sensors.md) · [Robot systems and safety](foundations/13-robot-systems-and-safety.md)
+
+<a id="learn-stage-3"></a>
 
 ### L3 · Data, policies, prediction, and planning
 
@@ -114,6 +126,8 @@ Primary lessons: [Dataset and training](foundations/10-dataset-and-training.md) 
 
 **VLA/WAM specialization:** after the L3 dataset and baseline checkpoint passes, use the [specialization overview](specializations/README.md) to choose a track. [VLA Zero to One](specializations/vla-zero-to-one.md) covers multimodal policy and action-generation families; [WAM Zero to One](specializations/wam-zero-to-one.md) first establishes world-model planning baselines, then introduces joint video-action learning. Do not start with a large joint model before the matched policy and model-based baselines are measured.
 
+<a id="learn-stage-4"></a>
+
 ### L4 · Task-level embodied systems
 
 Choose one task family and complete its full loop.
@@ -131,6 +145,8 @@ Choose one task family and complete its full loop.
 - Failures are localized to a stage and the recovery or stop behavior is observable.
 
 Primary routes: [Research-route map](learning-paths/README.md) · [Pipeline catalog](pipelines/README.md)
+
+<a id="learn-stage-5"></a>
 
 ### L5 · Evidence, generalization, and deployment decisions
 
@@ -154,6 +170,8 @@ Primary routes: [Research-route map](learning-paths/README.md) · [Pipeline cata
 
 Primary references: [Validation policy](VALIDATION.md) · [Claim review](CLAIM_REVIEW.md) · [Benchmark contract](benchmark-protocol.md) · [Sim-to-Real Pipeline](pipelines/07-sim-to-real.md)
 
+<a id="learn-twelve-block-sequence"></a>
+
 ## Suggested twelve-block sequence
 
 This sequence is a planning template. Repeat or split blocks until their checkpoints pass. These scheduling blocks do not map one-to-one to the formal modules M00–M11; record assessment and progress using the module IDs in the [curriculum manifest](../curriculum/manifest.json).
@@ -172,6 +190,8 @@ This sequence is a planning template. Repeat or split blocks until their checkpo
 | 10 | Task-level Pipeline | Complete manipulation, dexterity, navigation, or locomotion loop |
 | 11 | Robustness and generalization | Declared shift suite with confidence intervals or repeated trials |
 | 12 | Research and deployment decision | Reproducible report, ablation, evidence grade, promotion/stop decision |
+
+<a id="learn-study-procedure"></a>
 
 ## Operating procedure for every topic
 

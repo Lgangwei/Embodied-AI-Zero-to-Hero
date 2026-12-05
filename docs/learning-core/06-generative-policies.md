@@ -6,6 +6,8 @@
 
 ![观测条件进入策略，生成未来 H 个动作，仅执行前 K 个，再重新观察；扩散内部还有独立的 S 次去噪步骤](assets/06-generative-policies.svg)
 
+<a id="learn-time-scales" data-tree-en="Three time scales"></a>
+
 ## 1. 三种时间尺度必须分开
 
 | 符号 | 指什么 | 算例 |
@@ -18,13 +20,19 @@
 
 逐步重新查询并对重叠 chunk 做 temporal ensembling 时，动作分块不意味着查询频率下降。开放执行更长 K 可以减少查询，却也增加期间无法响应新观测的风险。
 
+<a id="learn-act" data-tree-en="ACT and action chunks"></a>
+
 ## 2. ACT 不等于任意 Transformer 动作块
 
 [动作生成图解第 3 节](../33-il-action-generation.md)把 ACT 的 CVAE 训练和部署分开。做预算时要另外问：每一控制步都查询策略并融合重叠预测，还是每执行 K 步才查询一次？同样是动作块输出，这两种做法的推理负担不同。[ACT 作者项目](https://tonyzhaozh.github.io/aloha/)。
 
+<a id="learn-diffusion" data-tree-en="Diffusion Policy training target"></a>
+
 ## 3. 扩散策略在学习什么？
 
 先在[动作生成图解第 4–5 节](../33-il-action-generation.md)手算一次加噪，再读反向采样。回到本课时，把噪声级、求解步数和实际动作时钟写在不同栏里。[Diffusion Policy 作者项目](https://diffusion-policy.cs.columbia.edu/)。
+
+<a id="learn-variance" data-tree-en="Variance and deterministic sampling"></a>
 
 ## 4. 方差、确定性与实现边界
 
@@ -37,6 +45,8 @@ DDPM 常见反向均值采用预测噪声修正 x(t)。若选择前向过程的�
 原始资料：[DDPM](https://arxiv.org/abs/2006.11239)、[Diffusion Policy 作者项目](https://diffusion-policy.cs.columbia.edu/)。这里解释原理，不提供未经验证的机器人采样器。
 
 ![左右两个专家动作都在抽象可行区域，均值却位于中央障碍；表达多峰是动机而非安全保证](assets/multimodal-actions.svg)
+
+<a id="learn-flow-token" data-tree-en="Flow Matching and action tokens"></a>
 
 ## 5. Flow 与 token 策略放在哪？
 
@@ -57,6 +67,8 @@ DDPM 常见反向均值采用预测噪声修正 x(t)。若选择前向过程的�
 不是。表达能力与训练质量、条件信息、约束满足是不同问题。必须评估生成动作及闭环行为，必要时采用独立的约束检查。
 
 </details>
+
+<a id="learn-practice" data-tree-en="Practice and acceptance"></a>
 
 ## 6. 实践验收
 

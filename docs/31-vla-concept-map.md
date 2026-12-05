@@ -25,6 +25,8 @@ hide:
 
 **更新与来源核对：2026-11-15。** 下方保留每个分支的解释、算例、误区和自测。先用图建立结构，再按需要深入。
 
+<a id="learn-reading-questions" data-tree-en="Choose a reading question"></a>
+
 ## 先选一个问题，沿十个视角定位
 
 | 视角 | 先问一句 | 常见名词 |
@@ -45,6 +47,8 @@ hide:
 第一次学习可先读 ①②⑤，建立整机概念；再读 ③④，理解结构图；最后用 ⑥⑦⑧⑨⑩ 把训练和实验串起来。不要一次记住全部缩写。
 
 <a id="axis-role"></a>
+
+<a id="learn-role" data-tree-en="Model category and role"></a>
 
 ## ① 类别与职责：它在解决什么问题？
 
@@ -69,6 +73,8 @@ RT-2 在 2023 年已明确使用 VLA 名称，OpenVLA 是后来的代表工作�
 继续：[VLA 核心概念](01-what-is-vla.md) · [世界模型课程](07-world-models-for-vla.md)。
 
 <a id="axis-modules"></a>
+
+<a id="learn-modules" data-tree-en="Functional modules"></a>
 
 ## ② 功能模块：这块在流水线里负责什么？
 
@@ -100,6 +106,8 @@ RT-2 在 2023 年已明确使用 VLA 名称，OpenVLA 是后来的代表工作�
 
 <a id="axis-architecture"></a>
 
+<a id="learn-architecture" data-tree-en="Network architectures"></a>
+
 ## ③ 网络结构：这些功能怎样实现？
 
 | 结构 | 核心计算直觉 | 在机器人系统中可能出现哪里？ |
@@ -121,9 +129,13 @@ RT-2 在 2023 年已明确使用 VLA 名称，OpenVLA 是后来的代表工作�
 
 <a id="axis-internals"></a>
 
+<a id="learn-internals" data-tree-en="Representations, parameters and operations"></a>
+
 ## ④ 网络内部：表示、参数和运算分别是什么？
 
 ![从输入张量到token向量、Q/K/V、注意力、残差与FFN的示意；训练参数与当前激活分开标识](assets/vla-token-attention.svg)
+
+<a id="learn-tensor-token-embedding" data-tree-en="Tensor, shape, patch, token and embedding"></a>
 
 ### 4.1 Tensor、shape、patch、token 与 embedding
 
@@ -139,6 +151,8 @@ RT-2 在 2023 年已明确使用 VLA 名称，OpenVLA 是后来的代表工作�
 
 一个词可能被拆成多个文本 token；一个视觉 token 也不保证是一个物体。图片尺寸、patch、特殊 token、空间重采样和相机数共同影响视觉序列长度，不能从“有一个杯子”推断“有一个视觉 token”。
 
+<a id="learn-parameters-features" data-tree-en="Parameters and runtime features"></a>
+
 ### 4.2 参数是保存下来的数，特征是这次输入算出来的数
 
 采用行向量写法，最简单的线性变换为：
@@ -150,6 +164,8 @@ $$
 教学形状：X 为 `[2,3,4]`，表示 2 个样本、每个 3 个位置、每位置 4 个特征；W 为 `[4,2]`，b 为 `[2]`，输出 Y 为 `[2,3,2]`。共享的 W、b 共 4×2+2=10 个可训练数，**不是每个样本各保存一套参数**。PyTorch `Linear` 将权重存为 `[out,in]` 并使用转置，不能把这个数学约定与库的存储约定混读。[官方 Linear 文档](https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html)。
 
 在通常不做在线学习的推理中，W、b 固定；换一张图，X 和 Y 都会变。冻结参数也不表示中间特征不再变化。
+
+<a id="learn-attention" data-tree-en="Attention and weighted retrieval"></a>
 
 ### 4.3 Attention：先匹配，再加权读取
 
@@ -177,6 +193,8 @@ $$
 
 **数字例子：**若一行权重是 `[0.2,0.3,0.5]`，对应单通道 V 为 `[1,2,4]`，输出就是 0.2×1+0.3×2+0.5×4=2.8。这里只展示加权读取，不表示这些位置分别对应一个物体，也不能用高权重直接证明模型“理解了红杯”。进入[注意力数值实验](32-vla-attention-lab.md)看参数固定时输入如何改变 Q/K/V 和权重。
 
+<a id="learn-masks" data-tree-en="Four types of masks"></a>
+
 ### 4.4 四种 mask 不要混用
 
 | mask | 解决什么问题？ | 不等于什么？ |
@@ -187,6 +205,8 @@ $$
 | Segmentation mask | 标出图像的像素区域或物体区域 | 不是 Transformer 的注意力连接矩阵 |
 
 不同 API 中布尔 `True` 可能表示“屏蔽”也可能表示“允许”，必须查调用接口；不要跨库复制 mask 后仅凭名字判定正确。原始 Transformer、π₀.₅ 等模型还采用各自的分块/前缀可见性设计，不能对所有 VLA 一律画成纯下三角。[PyTorch 注意力接口](https://docs.pytorch.org/docs/stable/generated/torch.nn.MultiheadAttention.html)。
+
+<a id="learn-block" data-tree-en="Operations inside a Transformer block"></a>
 
 ### 4.5 Block 内部还有什么？
 
@@ -200,6 +220,8 @@ $$
 | Position encoding / RoPE | 提供位置/相对位置信息的实现 | 不会自动赋予机器人基座坐标系或物理米制语义 |
 
 不同模型采用 pre-norm、post-norm、门控 MLP 等变体。读结构图时应查 Norm、注意力、残差和 FFN 的实际顺序，而不把一张教学框图当全部实现。
+
+<a id="learn-dimensions" data-tree-en="Six quantities and their meanings"></a>
 
 ### 4.6 六个数量，分别回答六个问题
 
@@ -217,6 +239,8 @@ $$
 继续：[张量形状](knowledge-atlas/learning-transformers-multimodal/transformer-tensor-shapes/index.md) · [Q/K/V](knowledge-atlas/learning-transformers-multimodal/transformer-query-key-value/index.md) · [反向传播](learning-core/02-gradients.md)。
 
 <a id="axis-components"></a>
+
+<a id="learn-components" data-tree-en="Concrete pretrained components"></a>
 
 ## ⑤ 具体组件：论文究竟选了哪一个模型？
 
@@ -240,7 +264,11 @@ OmniVGGT 可以接收可用的几何模态，但它作为某篇 VLA 的训练教
 
 <a id="axis-data"></a>
 
+<a id="learn-data" data-tree-en="Inputs and training data"></a>
+
 ## ⑥ 输入与数据：可见信息与参考答案分开记录
+
+<a id="learn-modalities" data-tree-en="Modalities and observations"></a>
 
 ### 模态决定“有什么信息”
 
@@ -255,6 +283,8 @@ OmniVGGT 可以接收可用的几何模态，但它作为某篇 VLA 的训练教
 | Force / tactile | 力、力矩与触觉测量 | 接触、载荷与滑移相关反馈 |
 
 相机数量、时间窗口、深度和触觉不是 VLA 的统一硬性配置。尤其要区分“训练教师有深度”“策略部署有深度”和“策略自己预测深度”。
+
+<a id="learn-dataset-organization" data-tree-en="Organize training samples"></a>
 
 ### 数据组织决定“怎样配成学习样本”
 
@@ -276,7 +306,11 @@ OmniVGGT 可以接收可用的几何模态，但它作为某篇 VLA 的训练教
 
 <a id="axis-actions"></a>
 
+<a id="learn-actions" data-tree-en="Action semantics and generation"></a>
+
 ## ⑦ 动作表示与生成：先问“是什么”，再问“怎么算”
+
+<a id="learn-physical-action" data-tree-en="Physical action representation"></a>
 
 ### A. 物理表示描述输出含义
 
@@ -288,6 +322,8 @@ OmniVGGT 可以接收可用的几何模态，但它作为某篇 VLA 的训练教
 | Absolute / delta | 到达 x=0.1m / 向+x移动0.01m | 相对当前实测还是旧目标，在哪个采样间隔应用 |
 | Rotation representation | 欧拉角、四元数、旋转向量等 | 顺序、归一化、周期与损失定义 |
 | Action chunk | `[H,D]` 的未来动作序列 | 预测 H、执行前缀 K、时间间隔和 mask |
+
+<a id="learn-generation-methods" data-tree-en="Action generation methods"></a>
 
 ### B. 生成方法描述如何计算这些输出
 
@@ -304,6 +340,8 @@ OmniVGGT 可以接收可用的几何模态，但它作为某篇 VLA 的训练教
 
 <a id="axis-training"></a>
 
+<a id="learn-training" data-tree-en="Training and supervision"></a>
+
 ## ⑧ 训练与监督：把四条轴分别填完
 
 ![训练的阶段、学习信号、参数更新范围、优化过程四条轴独立记录，教师和参考数据来源另行标注](assets/vla-training-axes.svg)
@@ -317,11 +355,15 @@ OmniVGGT 可以接收可用的几何模态，但它作为某篇 VLA 的训练教
 | 参数范围 | 哪些参数会更新？ | 全量、冻结某些模块、仅动作头、LoRA |
 | 优化过程 | 怎样形成损失、算梯度、更新？ | batch、mask、loss、反传、AdamW、学习率 |
 
+<a id="learn-training-stage" data-tree-en="Training stages"></a>
+
 ### 8.1 阶段不限定学习方法
 
 预训练建立较广泛能力；持续预训练从已有权重继续利用新数据；后训练进一步适配目标用途。Fine-tuning 是从已有权重继续训练的常见方式，可以发生在不同适配阶段。不同论文命名边界并不完全相同，应抄下其数据、目标与初始化定义。
 
 网络结构可以保持不变而权重改变。后训练可以使用监督、纠正数据或 RL；“后训练”不是“强化学习”的同义词。
+
+<a id="learn-learning-signal" data-tree-en="Learning signals and trainable parameters"></a>
 
 ### 8.2 学习信号不等于参数更新策略
 
@@ -336,6 +378,8 @@ OmniVGGT 可以接收可用的几何模态，但它作为某篇 VLA 的训练教
 
 它们可能组合。行为克隆也可用 token 交叉熵、L1、扩散或流目标；“是 BC”不能推断具体动作头。蒸馏也不要求教师与学生使用同一结构。
 
+<a id="learn-lora" data-tree-en="Freezing, PEFT and LoRA"></a>
+
 ### 8.3 Freeze、PEFT、LoRA 分别冻结/训练谁？
 
 冻结是指定参数保持不变；全量微调通常更新整个模型中计划训练的参数；PEFT 是减少可训练参数的方法类别。LoRA 为选定权重增加低秩更新，所选原权重保持冻结，其他动作头、归一化或模块是否训练取决于配置。
@@ -345,6 +389,8 @@ W'=W+AB.
 $$
 
 若 W 为 `[1000,1000]`，低秩 r=4，A 为 `[1000,4]`、B 为 `[4,1000]`，额外参数共 8,000，而 W 有 1,000,000。这里与[注意力实验](32-vla-attention-lab.md)统一采用行向量变换的约定，AB 与原 W 形状一致。省略缩放系数，**只计算这一矩阵**；激活、其他模块、梯度与优化器仍耗资源，不能把 8,000/1,000,000 当作整模型显存比例。参见 [LoRA 原论文](https://arxiv.org/abs/2106.09685)。
+
+<a id="learn-backpropagation" data-tree-en="Loss, backpropagation and optimizer"></a>
 
 ### 8.4 损失、反向传播与优化器是不同步骤
 
@@ -363,6 +409,8 @@ Batch 是共同处理的一组样本；microbatch 可以因梯度累计分多次
 
 L1、MSE、token 交叉熵和 flow 目标并非同一量纲；跨方法比较 loss 数值，不能直接判断谁的机器人能力更好。继续：[梯度](learning-core/02-gradients.md)、[训练工程](learning-core/03-training.md)、[模仿学习](learning-core/05-imitation.md)与[微调手册](28-smolvla-gpu-finetuning-runbook.md)。
 
+<a id="learn-teacher-label" data-tree-en="Teacher features and ground truth"></a>
+
 ### 8.5 Teacher 是角色，GT 必须追问来源
 
 | 参考信息 | 来源 | 应写明的限制 |
@@ -376,6 +424,8 @@ L1、MSE、token 交叉熵和 flow 目标并非同一量纲；跨方法比较 lo
 论文里的 GT 可能指其任务约定的参考标签，并不自动代表无噪声测量。记录“谁产生、训练时是否可见、部署时是否可得”，比只抄 GT 三个字更重要。
 
 <a id="axis-execution"></a>
+
+<a id="learn-execution" data-tree-en="From implementation to robot execution"></a>
 
 ## ⑨ 软件与机器人执行：结构图怎样落到代码？
 
@@ -399,6 +449,8 @@ PyTorch 不是 Transformer 的一种，openpi 也不是与 π₀.₅ 并列的�
 
 <a id="axis-evaluation"></a>
 
+<a id="learn-evaluation" data-tree-en="Evaluation and generalization"></a>
+
 ## ⑩ 评测与泛化：改善结论成立到哪里？
 
 | 名词 | 它回答什么？ | 常见误读 |
@@ -421,9 +473,13 @@ PyTorch 不是 Transformer 的一种，openpi 也不是与 π₀.₅ 并列的�
 
 <a id="three-models"></a>
 
+<a id="learn-model-cases" data-tree-en="OpenVLA, π₀.₅ and SLA compared"></a>
+
 ## 三个例子：把十个视角连接起来
 
 下面是来源核对过的简化路径，用来定位名词，不代替完整架构或复现实验。每条路径后都要继续核对 checkpoint、数据与控制器。
+
+<a id="learn-openvla" data-tree-en="Original OpenVLA"></a>
 
 ### 原始 OpenVLA：组件、模块与生成方式同时出现
 
@@ -441,6 +497,8 @@ PyTorch 不是 Transformer 的一种，openpi 也不是与 π₀.₅ 并列的�
 | 训练/执行 | 机器人动作 token 的交叉熵训练；执行前核对末端动作合同 |
 
 “DINOv2”与“视觉编码器”分别给出具体选型和功能；“自回归”说明动作生成。“7B”是参数量，不能用来解释动作维度。来源：[OpenVLA 第 3 节](https://arxiv.org/html/2406.09246v3)。
+
+<a id="learn-pi05" data-tree-en="π₀.₅"></a>
 
 ### π₀.₅：VLM 组件内部已经包含视觉与语言分支
 
@@ -462,6 +520,8 @@ PyTorch 不是 Transformer 的一种，openpi 也不是与 π₀.₅ 并列的�
 
 原论文架构与附录 A-E、公开仓库分别核对：[π₀.₅ v1](https://arxiv.org/html/2504.16054v1) · [openpi 模型列表](https://github.com/Physical-Intelligence/openpi)。
 
+<a id="learn-sla" data-tree-en="SLA and spatial supervision"></a>
+
 ### SLA：改训练监督，不等于部署新增一套三维传感器
 
 ```text
@@ -478,6 +538,8 @@ PyTorch 不是 Transformer 的一种，openpi 也不是与 π₀.₅ 并列的�
 教师使用可用的深度、相机内外参与 RGB；产生的空间特征是模型监督目标，不能称为直接测得的三维真值。对齐发生在中间视觉特征，动作标签仍有自己的来源和目标。冻结教师不代表学生被冻结；保留原推理架构也不代表训练后的权重没有变化。
 
 SLA 属于已有 VLA 的持续预训练/后训练设计与所得策略；其空间教师是具体组件、层门控是训练时模块、辅助对齐是学习目标，三者可以同时定位。[SLA 方法 §3.2](https://arxiv.org/html/2611.08373v1)。
+
+<a id="learn-self-check" data-tree-en="Self-check"></a>
 
 ## 自测：把一句话拆成不同层次
 
@@ -501,6 +563,8 @@ PyTorch 属于软件框架；Transformer 是网络结构；视觉塔是功能模
 不能。先查训练/部署信息路径。SLA 的辅助教师、投影与门控仅训练使用，原论文保留原 VLA 推理架构。还应分别记录教师输入、学生输入、动作标签和空间目标来源；教师预测不自动等于物理 GT。
 
 </details>
+
+<a id="learn-research-card" data-tree-en="Research reading card"></a>
 
 ## 学习验收：给新论文填写一页十维卡
 

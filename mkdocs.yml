@@ -8,6 +8,7 @@ site_dir: site
 strict: true
 exclude_docs: |
   /README.md
+  /github-map/
   /learner/progress.json
   /learner/evidence/
 

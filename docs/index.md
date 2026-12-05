@@ -33,7 +33,7 @@ Work through six stages or open the experiment, project, or research route you n
 <div class="project-tree__canvas" markdown="block">
 <div class="project-tree__root">Embodied AI</div>
 <ul class="project-tree__branches" markdown="block">
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="start" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Start here</span>
@@ -48,11 +48,115 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Environment setup</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Environment setup](setup/README.md)
+[Read this section](setup/README.md)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Choose one host path](setup/README.md#learn-host)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Setup pipeline](setup/README.md#learn-setup)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Guides](setup/README.md#learn-guides)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Reproducibility receipt](setup/README.md#learn-reproducibility)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Section-by-section reading</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Your first 30 minutes](start-here.md#learn-first-30-minutes)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[The first-hour challenge](start-here.md#learn-first-hour-challenge)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Place yourself with evidence](start-here.md#learn-starting-point)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Choose the first emphasis for your background](start-here.md#learn-choose-by-background)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Generate a route](start-here.md#learn-generate-route)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[The module loop](start-here.md#learn-learning-loop)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[What beginner-to-expert means here](start-here.md#learn-beginner-to-expert)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[When stuck](start-here.md#learn-when-stuck)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -79,32 +183,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Tensor axis semantics</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Tensor axis semantics](knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md)
+[Read this section](knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Broadcasting](knowledge-atlas/computing-python-numpy/numpy-broadcast-alignment/index.md)
+[Prerequisites](knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Data type and units](knowledge-atlas/computing-python-numpy/numpy-dtype-physical-unit/index.md)
+[Principle](knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Copies and views](knowledge-atlas/computing-python-numpy/numpy-copy-aliasing/index.md)
+[Worked example](knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Broadcasting</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/computing-python-numpy/numpy-broadcast-alignment/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/computing-python-numpy/numpy-broadcast-alignment/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/computing-python-numpy/numpy-broadcast-alignment/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/computing-python-numpy/numpy-broadcast-alignment/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/computing-python-numpy/numpy-broadcast-alignment/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/computing-python-numpy/numpy-broadcast-alignment/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/computing-python-numpy/numpy-broadcast-alignment/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/computing-python-numpy/numpy-broadcast-alignment/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Data type and units</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/computing-python-numpy/numpy-dtype-physical-unit/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/computing-python-numpy/numpy-dtype-physical-unit/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/computing-python-numpy/numpy-dtype-physical-unit/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/computing-python-numpy/numpy-dtype-physical-unit/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/computing-python-numpy/numpy-dtype-physical-unit/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/computing-python-numpy/numpy-dtype-physical-unit/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/computing-python-numpy/numpy-dtype-physical-unit/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/computing-python-numpy/numpy-dtype-physical-unit/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Copies and views</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/computing-python-numpy/numpy-copy-aliasing/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/computing-python-numpy/numpy-copy-aliasing/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/computing-python-numpy/numpy-copy-aliasing/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/computing-python-numpy/numpy-copy-aliasing/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/computing-python-numpy/numpy-copy-aliasing/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/computing-python-numpy/numpy-copy-aliasing/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/computing-python-numpy/numpy-copy-aliasing/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/computing-python-numpy/numpy-copy-aliasing/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -124,32 +464,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Schema validation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Schema validation](knowledge-atlas/computing-software-contracts/contract-required-fields/index.md)
+[Read this section](knowledge-atlas/computing-software-contracts/contract-required-fields/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Action semantics and rate](knowledge-atlas/computing-software-contracts/contract-action-rate/index.md)
+[Prerequisites](knowledge-atlas/computing-software-contracts/contract-required-fields/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Resolved configuration](knowledge-atlas/computing-software-contracts/contract-config-resolution/index.md)
+[Principle](knowledge-atlas/computing-software-contracts/contract-required-fields/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Boundary and negative tests](knowledge-atlas/computing-software-contracts/contract-boundary-tests/index.md)
+[Worked example](knowledge-atlas/computing-software-contracts/contract-required-fields/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/computing-software-contracts/contract-required-fields/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/computing-software-contracts/contract-required-fields/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/computing-software-contracts/contract-required-fields/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/computing-software-contracts/contract-required-fields/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Action semantics and rate</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/computing-software-contracts/contract-action-rate/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/computing-software-contracts/contract-action-rate/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/computing-software-contracts/contract-action-rate/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/computing-software-contracts/contract-action-rate/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/computing-software-contracts/contract-action-rate/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/computing-software-contracts/contract-action-rate/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/computing-software-contracts/contract-action-rate/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/computing-software-contracts/contract-action-rate/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Resolved configuration</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/computing-software-contracts/contract-config-resolution/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/computing-software-contracts/contract-config-resolution/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/computing-software-contracts/contract-config-resolution/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/computing-software-contracts/contract-config-resolution/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/computing-software-contracts/contract-config-resolution/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/computing-software-contracts/contract-config-resolution/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/computing-software-contracts/contract-config-resolution/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/computing-software-contracts/contract-config-resolution/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Boundary and negative tests</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/computing-software-contracts/contract-boundary-tests/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/computing-software-contracts/contract-boundary-tests/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/computing-software-contracts/contract-boundary-tests/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/computing-software-contracts/contract-boundary-tests/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/computing-software-contracts/contract-boundary-tests/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/computing-software-contracts/contract-boundary-tests/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/computing-software-contracts/contract-boundary-tests/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/computing-software-contracts/contract-boundary-tests/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -169,32 +745,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Experiment provenance</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Experiment provenance](knowledge-atlas/computing-experiment-workflow/workflow-run-receipt/index.md)
+[Read this section](knowledge-atlas/computing-experiment-workflow/workflow-run-receipt/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Random streams and reproducibility](knowledge-atlas/computing-experiment-workflow/workflow-random-stream/index.md)
+[Prerequisites](knowledge-atlas/computing-experiment-workflow/workflow-run-receipt/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Content hashes](knowledge-atlas/computing-experiment-workflow/workflow-content-identity/index.md)
+[Principle](knowledge-atlas/computing-experiment-workflow/workflow-run-receipt/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Numerical reproducibility tolerance](knowledge-atlas/computing-experiment-workflow/workflow-numerical-tolerance/index.md)
+[Worked example](knowledge-atlas/computing-experiment-workflow/workflow-run-receipt/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/computing-experiment-workflow/workflow-run-receipt/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/computing-experiment-workflow/workflow-run-receipt/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/computing-experiment-workflow/workflow-run-receipt/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/computing-experiment-workflow/workflow-run-receipt/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Random streams and reproducibility</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/computing-experiment-workflow/workflow-random-stream/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/computing-experiment-workflow/workflow-random-stream/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/computing-experiment-workflow/workflow-random-stream/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/computing-experiment-workflow/workflow-random-stream/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/computing-experiment-workflow/workflow-random-stream/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/computing-experiment-workflow/workflow-random-stream/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/computing-experiment-workflow/workflow-random-stream/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/computing-experiment-workflow/workflow-random-stream/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Content hashes</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/computing-experiment-workflow/workflow-content-identity/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/computing-experiment-workflow/workflow-content-identity/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/computing-experiment-workflow/workflow-content-identity/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/computing-experiment-workflow/workflow-content-identity/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/computing-experiment-workflow/workflow-content-identity/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/computing-experiment-workflow/workflow-content-identity/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/computing-experiment-workflow/workflow-content-identity/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/computing-experiment-workflow/workflow-content-identity/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Numerical reproducibility tolerance</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/computing-experiment-workflow/workflow-numerical-tolerance/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/computing-experiment-workflow/workflow-numerical-tolerance/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/computing-experiment-workflow/workflow-numerical-tolerance/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/computing-experiment-workflow/workflow-numerical-tolerance/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/computing-experiment-workflow/workflow-numerical-tolerance/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/computing-experiment-workflow/workflow-numerical-tolerance/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/computing-experiment-workflow/workflow-numerical-tolerance/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/computing-experiment-workflow/workflow-numerical-tolerance/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -224,60 +1036,532 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Vectors and norms</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Vectors and norms](knowledge-atlas/math-linear-algebra/linear-vector-magnitude/index.md)
+[Read this section](knowledge-atlas/math-linear-algebra/linear-vector-magnitude/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Matrix product and shape](knowledge-atlas/math-linear-algebra/linear-matrix-shape/index.md)
+[Prerequisites](knowledge-atlas/math-linear-algebra/linear-vector-magnitude/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Dot product and projection](knowledge-atlas/math-linear-algebra/linear-dot-projection/index.md)
+[Principle](knowledge-atlas/math-linear-algebra/linear-vector-magnitude/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Cross product and torque](knowledge-atlas/math-linear-algebra/linear-cross-torque/index.md)
+[Worked example](knowledge-atlas/math-linear-algebra/linear-vector-magnitude/index.md#lesson-example)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Linear maps and basis vectors](knowledge-atlas/math-linear-algebra/linear-map-basis/index.md)
+[Diagram](knowledge-atlas/math-linear-algebra/linear-vector-magnitude/index.md#lesson-diagram)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Rank and null space](knowledge-atlas/math-linear-algebra/linear-rank-nullspace/index.md)
+[Misconception](knowledge-atlas/math-linear-algebra/linear-vector-magnitude/index.md#lesson-misconception)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Least squares and residuals](knowledge-atlas/math-linear-algebra/linear-least-squares-residual/index.md)
+[Self-check](knowledge-atlas/math-linear-algebra/linear-vector-magnitude/index.md#lesson-self-check)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Singular values and conditioning](knowledge-atlas/math-linear-algebra/linear-svd-conditioning/index.md)
+[Primary sources](knowledge-atlas/math-linear-algebra/linear-vector-magnitude/index.md#lesson-sources)
 
 </div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Matrix product and shape</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/math-linear-algebra/linear-matrix-shape/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/math-linear-algebra/linear-matrix-shape/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/math-linear-algebra/linear-matrix-shape/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/math-linear-algebra/linear-matrix-shape/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/math-linear-algebra/linear-matrix-shape/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/math-linear-algebra/linear-matrix-shape/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/math-linear-algebra/linear-matrix-shape/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/math-linear-algebra/linear-matrix-shape/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Dot product and projection</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/math-linear-algebra/linear-dot-projection/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/math-linear-algebra/linear-dot-projection/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/math-linear-algebra/linear-dot-projection/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/math-linear-algebra/linear-dot-projection/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/math-linear-algebra/linear-dot-projection/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/math-linear-algebra/linear-dot-projection/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/math-linear-algebra/linear-dot-projection/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/math-linear-algebra/linear-dot-projection/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Cross product and torque</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/math-linear-algebra/linear-cross-torque/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/math-linear-algebra/linear-cross-torque/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/math-linear-algebra/linear-cross-torque/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/math-linear-algebra/linear-cross-torque/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/math-linear-algebra/linear-cross-torque/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/math-linear-algebra/linear-cross-torque/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/math-linear-algebra/linear-cross-torque/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/math-linear-algebra/linear-cross-torque/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Linear maps and basis vectors</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/math-linear-algebra/linear-map-basis/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/math-linear-algebra/linear-map-basis/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/math-linear-algebra/linear-map-basis/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/math-linear-algebra/linear-map-basis/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/math-linear-algebra/linear-map-basis/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/math-linear-algebra/linear-map-basis/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/math-linear-algebra/linear-map-basis/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/math-linear-algebra/linear-map-basis/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Rank and null space</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/math-linear-algebra/linear-rank-nullspace/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/math-linear-algebra/linear-rank-nullspace/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/math-linear-algebra/linear-rank-nullspace/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/math-linear-algebra/linear-rank-nullspace/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/math-linear-algebra/linear-rank-nullspace/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/math-linear-algebra/linear-rank-nullspace/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/math-linear-algebra/linear-rank-nullspace/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/math-linear-algebra/linear-rank-nullspace/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Least squares and residuals</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/math-linear-algebra/linear-least-squares-residual/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/math-linear-algebra/linear-least-squares-residual/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/math-linear-algebra/linear-least-squares-residual/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/math-linear-algebra/linear-least-squares-residual/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/math-linear-algebra/linear-least-squares-residual/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/math-linear-algebra/linear-least-squares-residual/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/math-linear-algebra/linear-least-squares-residual/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/math-linear-algebra/linear-least-squares-residual/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Singular values and conditioning</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/math-linear-algebra/linear-svd-conditioning/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/math-linear-algebra/linear-svd-conditioning/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/math-linear-algebra/linear-svd-conditioning/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/math-linear-algebra/linear-svd-conditioning/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/math-linear-algebra/linear-svd-conditioning/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/math-linear-algebra/linear-svd-conditioning/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/math-linear-algebra/linear-svd-conditioning/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/math-linear-algebra/linear-svd-conditioning/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -297,32 +1581,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Random variables, expectation and variance</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Random variables, expectation and variance](knowledge-atlas/math-probability-statistics/probability-mean-variance/index.md)
+[Read this section](knowledge-atlas/math-probability-statistics/probability-mean-variance/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Conditional probability and Bayes rule](knowledge-atlas/math-probability-statistics/probability-bayes-base-rate/index.md)
+[Prerequisites](knowledge-atlas/math-probability-statistics/probability-mean-variance/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Covariance and correlated errors](knowledge-atlas/math-probability-statistics/probability-covariance-direction/index.md)
+[Principle](knowledge-atlas/math-probability-statistics/probability-mean-variance/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Binomial confidence intervals](knowledge-atlas/math-probability-statistics/probability-confidence-denominator/index.md)
+[Worked example](knowledge-atlas/math-probability-statistics/probability-mean-variance/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/math-probability-statistics/probability-mean-variance/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/math-probability-statistics/probability-mean-variance/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/math-probability-statistics/probability-mean-variance/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/math-probability-statistics/probability-mean-variance/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Conditional probability and Bayes rule</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/math-probability-statistics/probability-bayes-base-rate/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/math-probability-statistics/probability-bayes-base-rate/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/math-probability-statistics/probability-bayes-base-rate/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/math-probability-statistics/probability-bayes-base-rate/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/math-probability-statistics/probability-bayes-base-rate/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/math-probability-statistics/probability-bayes-base-rate/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/math-probability-statistics/probability-bayes-base-rate/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/math-probability-statistics/probability-bayes-base-rate/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Covariance and correlated errors</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/math-probability-statistics/probability-covariance-direction/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/math-probability-statistics/probability-covariance-direction/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/math-probability-statistics/probability-covariance-direction/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/math-probability-statistics/probability-covariance-direction/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/math-probability-statistics/probability-covariance-direction/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/math-probability-statistics/probability-covariance-direction/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/math-probability-statistics/probability-covariance-direction/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/math-probability-statistics/probability-covariance-direction/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Binomial confidence intervals</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/math-probability-statistics/probability-confidence-denominator/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/math-probability-statistics/probability-confidence-denominator/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/math-probability-statistics/probability-confidence-denominator/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/math-probability-statistics/probability-confidence-denominator/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/math-probability-statistics/probability-confidence-denominator/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/math-probability-statistics/probability-confidence-denominator/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/math-probability-statistics/probability-confidence-denominator/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/math-probability-statistics/probability-confidence-denominator/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -342,32 +1862,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Gradient descent</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Gradient descent](knowledge-atlas/math-optimization/optimization-gradient-step/index.md)
+[Read this section](knowledge-atlas/math-optimization/optimization-gradient-step/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Constrained optimization](knowledge-atlas/math-optimization/optimization-hard-constraints/index.md)
+[Prerequisites](knowledge-atlas/math-optimization/optimization-gradient-step/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Regularization](knowledge-atlas/math-optimization/optimization-regularization-tradeoff/index.md)
+[Principle](knowledge-atlas/math-optimization/optimization-gradient-step/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Stationarity and termination criteria](knowledge-atlas/math-optimization/optimization-termination-evidence/index.md)
+[Worked example](knowledge-atlas/math-optimization/optimization-gradient-step/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/math-optimization/optimization-gradient-step/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/math-optimization/optimization-gradient-step/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/math-optimization/optimization-gradient-step/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/math-optimization/optimization-gradient-step/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Constrained optimization</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/math-optimization/optimization-hard-constraints/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/math-optimization/optimization-hard-constraints/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/math-optimization/optimization-hard-constraints/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/math-optimization/optimization-hard-constraints/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/math-optimization/optimization-hard-constraints/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/math-optimization/optimization-hard-constraints/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/math-optimization/optimization-hard-constraints/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/math-optimization/optimization-hard-constraints/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Regularization</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/math-optimization/optimization-regularization-tradeoff/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/math-optimization/optimization-regularization-tradeoff/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/math-optimization/optimization-regularization-tradeoff/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/math-optimization/optimization-regularization-tradeoff/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/math-optimization/optimization-regularization-tradeoff/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/math-optimization/optimization-regularization-tradeoff/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/math-optimization/optimization-regularization-tradeoff/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/math-optimization/optimization-regularization-tradeoff/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Stationarity and termination criteria</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/math-optimization/optimization-termination-evidence/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/math-optimization/optimization-termination-evidence/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/math-optimization/optimization-termination-evidence/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/math-optimization/optimization-termination-evidence/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/math-optimization/optimization-termination-evidence/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/math-optimization/optimization-termination-evidence/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/math-optimization/optimization-termination-evidence/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/math-optimization/optimization-termination-evidence/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -387,32 +2143,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Floating-point cancellation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Floating-point cancellation](knowledge-atlas/math-numerical-stability/numerical-cancellation/index.md)
+[Read this section](knowledge-atlas/math-numerical-stability/numerical-cancellation/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Finite differences](knowledge-atlas/math-numerical-stability/numerical-finite-difference-step/index.md)
+[Prerequisites](knowledge-atlas/math-numerical-stability/numerical-cancellation/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Explicit Euler stability](knowledge-atlas/math-numerical-stability/numerical-euler-stability/index.md)
+[Principle](knowledge-atlas/math-numerical-stability/numerical-cancellation/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Damped least-squares inverse](knowledge-atlas/math-numerical-stability/numerical-damped-inverse/index.md)
+[Worked example](knowledge-atlas/math-numerical-stability/numerical-cancellation/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/math-numerical-stability/numerical-cancellation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/math-numerical-stability/numerical-cancellation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/math-numerical-stability/numerical-cancellation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/math-numerical-stability/numerical-cancellation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Finite differences</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/math-numerical-stability/numerical-finite-difference-step/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/math-numerical-stability/numerical-finite-difference-step/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/math-numerical-stability/numerical-finite-difference-step/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/math-numerical-stability/numerical-finite-difference-step/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/math-numerical-stability/numerical-finite-difference-step/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/math-numerical-stability/numerical-finite-difference-step/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/math-numerical-stability/numerical-finite-difference-step/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/math-numerical-stability/numerical-finite-difference-step/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Explicit Euler stability</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/math-numerical-stability/numerical-euler-stability/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/math-numerical-stability/numerical-euler-stability/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/math-numerical-stability/numerical-euler-stability/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/math-numerical-stability/numerical-euler-stability/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/math-numerical-stability/numerical-euler-stability/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/math-numerical-stability/numerical-euler-stability/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/math-numerical-stability/numerical-euler-stability/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/math-numerical-stability/numerical-euler-stability/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Damped least-squares inverse</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/math-numerical-stability/numerical-damped-inverse/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/math-numerical-stability/numerical-damped-inverse/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/math-numerical-stability/numerical-damped-inverse/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/math-numerical-stability/numerical-damped-inverse/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/math-numerical-stability/numerical-damped-inverse/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/math-numerical-stability/numerical-damped-inverse/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/math-numerical-stability/numerical-damped-inverse/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/math-numerical-stability/numerical-damped-inverse/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -432,32 +2424,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Transform direction</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Transform direction](knowledge-atlas/robot-coordinate-frames/frames-direction-contract/index.md)
+[Read this section](knowledge-atlas/robot-coordinate-frames/frames-direction-contract/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Inverse rigid transform](knowledge-atlas/robot-coordinate-frames/frames-inverse-translation/index.md)
+[Prerequisites](knowledge-atlas/robot-coordinate-frames/frames-direction-contract/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Transform composition](knowledge-atlas/robot-coordinate-frames/frames-chain-order/index.md)
+[Principle](knowledge-atlas/robot-coordinate-frames/frames-direction-contract/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Points and free vectors](knowledge-atlas/robot-coordinate-frames/frames-point-versus-vector/index.md)
+[Worked example](knowledge-atlas/robot-coordinate-frames/frames-direction-contract/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/robot-coordinate-frames/frames-direction-contract/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/robot-coordinate-frames/frames-direction-contract/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/robot-coordinate-frames/frames-direction-contract/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/robot-coordinate-frames/frames-direction-contract/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Inverse rigid transform</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/robot-coordinate-frames/frames-inverse-translation/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/robot-coordinate-frames/frames-inverse-translation/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/robot-coordinate-frames/frames-inverse-translation/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/robot-coordinate-frames/frames-inverse-translation/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/robot-coordinate-frames/frames-inverse-translation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/robot-coordinate-frames/frames-inverse-translation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/robot-coordinate-frames/frames-inverse-translation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/robot-coordinate-frames/frames-inverse-translation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Transform composition</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/robot-coordinate-frames/frames-chain-order/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/robot-coordinate-frames/frames-chain-order/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/robot-coordinate-frames/frames-chain-order/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/robot-coordinate-frames/frames-chain-order/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/robot-coordinate-frames/frames-chain-order/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/robot-coordinate-frames/frames-chain-order/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/robot-coordinate-frames/frames-chain-order/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/robot-coordinate-frames/frames-chain-order/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Points and free vectors</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/robot-coordinate-frames/frames-point-versus-vector/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/robot-coordinate-frames/frames-point-versus-vector/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/robot-coordinate-frames/frames-point-versus-vector/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/robot-coordinate-frames/frames-point-versus-vector/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/robot-coordinate-frames/frames-point-versus-vector/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/robot-coordinate-frames/frames-point-versus-vector/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/robot-coordinate-frames/frames-point-versus-vector/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/robot-coordinate-frames/frames-point-versus-vector/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -477,39 +2705,334 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">SO(3) invariants</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[SO(3) invariants](knowledge-atlas/robot-so3-se3/rotation-so3-invariants/index.md)
+[Read this section](knowledge-atlas/robot-so3-se3/rotation-so3-invariants/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Euler angles and noncommutativity](knowledge-atlas/robot-so3-se3/rotation-euler-order/index.md)
+[Prerequisites](knowledge-atlas/robot-so3-se3/rotation-so3-invariants/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Quaternion conventions and double cover](knowledge-atlas/robot-so3-se3/rotation-quaternion-cover/index.md)
+[Principle](knowledge-atlas/robot-so3-se3/rotation-so3-invariants/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Rotation vectors and small-angle approximation](knowledge-atlas/robot-so3-se3/rotation-axis-angle-local/index.md)
+[Worked example](knowledge-atlas/robot-so3-se3/rotation-so3-invariants/index.md#lesson-example)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Spherical linear interpolation](knowledge-atlas/robot-so3-se3/rotation-slerp-path/index.md)
+[Diagram](knowledge-atlas/robot-so3-se3/rotation-so3-invariants/index.md#lesson-diagram)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/robot-so3-se3/rotation-so3-invariants/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/robot-so3-se3/rotation-so3-invariants/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/robot-so3-se3/rotation-so3-invariants/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Euler angles and noncommutativity</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/robot-so3-se3/rotation-euler-order/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/robot-so3-se3/rotation-euler-order/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/robot-so3-se3/rotation-euler-order/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/robot-so3-se3/rotation-euler-order/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/robot-so3-se3/rotation-euler-order/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/robot-so3-se3/rotation-euler-order/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/robot-so3-se3/rotation-euler-order/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/robot-so3-se3/rotation-euler-order/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Quaternion conventions and double cover</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/robot-so3-se3/rotation-quaternion-cover/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/robot-so3-se3/rotation-quaternion-cover/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/robot-so3-se3/rotation-quaternion-cover/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/robot-so3-se3/rotation-quaternion-cover/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/robot-so3-se3/rotation-quaternion-cover/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/robot-so3-se3/rotation-quaternion-cover/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/robot-so3-se3/rotation-quaternion-cover/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/robot-so3-se3/rotation-quaternion-cover/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Rotation vectors and small-angle approximation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/robot-so3-se3/rotation-axis-angle-local/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/robot-so3-se3/rotation-axis-angle-local/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/robot-so3-se3/rotation-axis-angle-local/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/robot-so3-se3/rotation-axis-angle-local/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/robot-so3-se3/rotation-axis-angle-local/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/robot-so3-se3/rotation-axis-angle-local/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/robot-so3-se3/rotation-axis-angle-local/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/robot-so3-se3/rotation-axis-angle-local/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Spherical linear interpolation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/robot-so3-se3/rotation-slerp-path/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/robot-so3-se3/rotation-slerp-path/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/robot-so3-se3/rotation-slerp-path/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/robot-so3-se3/rotation-slerp-path/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/robot-so3-se3/rotation-slerp-path/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/robot-so3-se3/rotation-slerp-path/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/robot-so3-se3/rotation-slerp-path/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/robot-so3-se3/rotation-slerp-path/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -539,32 +3062,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Forward kinematics of a planar arm</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Forward kinematics of a planar arm](knowledge-atlas/robot-kinematics/kinematics-planar-fk/index.md)
+[Read this section](knowledge-atlas/robot-kinematics/kinematics-planar-fk/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Velocity Jacobian](knowledge-atlas/robot-kinematics/kinematics-jacobian-columns/index.md)
+[Prerequisites](knowledge-atlas/robot-kinematics/kinematics-planar-fk/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Inverse kinematics and reachability](knowledge-atlas/robot-kinematics/kinematics-ik-reachability/index.md)
+[Principle](knowledge-atlas/robot-kinematics/kinematics-planar-fk/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Kinematic singularity](knowledge-atlas/robot-kinematics/kinematics-singularity-local/index.md)
+[Worked example](knowledge-atlas/robot-kinematics/kinematics-planar-fk/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/robot-kinematics/kinematics-planar-fk/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/robot-kinematics/kinematics-planar-fk/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/robot-kinematics/kinematics-planar-fk/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/robot-kinematics/kinematics-planar-fk/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Velocity Jacobian</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/robot-kinematics/kinematics-jacobian-columns/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/robot-kinematics/kinematics-jacobian-columns/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/robot-kinematics/kinematics-jacobian-columns/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/robot-kinematics/kinematics-jacobian-columns/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/robot-kinematics/kinematics-jacobian-columns/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/robot-kinematics/kinematics-jacobian-columns/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/robot-kinematics/kinematics-jacobian-columns/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/robot-kinematics/kinematics-jacobian-columns/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Inverse kinematics and reachability</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/robot-kinematics/kinematics-ik-reachability/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/robot-kinematics/kinematics-ik-reachability/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/robot-kinematics/kinematics-ik-reachability/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/robot-kinematics/kinematics-ik-reachability/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/robot-kinematics/kinematics-ik-reachability/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/robot-kinematics/kinematics-ik-reachability/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/robot-kinematics/kinematics-ik-reachability/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/robot-kinematics/kinematics-ik-reachability/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Kinematic singularity</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/robot-kinematics/kinematics-singularity-local/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/robot-kinematics/kinematics-singularity-local/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/robot-kinematics/kinematics-singularity-local/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/robot-kinematics/kinematics-singularity-local/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/robot-kinematics/kinematics-singularity-local/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/robot-kinematics/kinematics-singularity-local/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/robot-kinematics/kinematics-singularity-local/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/robot-kinematics/kinematics-singularity-local/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -584,32 +3343,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Force, acceleration and state</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Force, acceleration and state](knowledge-atlas/robot-rigid-body-dynamics/dynamics-force-acceleration/index.md)
+[Read this section](knowledge-atlas/robot-rigid-body-dynamics/dynamics-force-acceleration/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Mass matrix coupling](knowledge-atlas/robot-rigid-body-dynamics/dynamics-mass-matrix-coupling/index.md)
+[Prerequisites](knowledge-atlas/robot-rigid-body-dynamics/dynamics-force-acceleration/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Integration and energy diagnostics](knowledge-atlas/robot-rigid-body-dynamics/dynamics-integration-energy/index.md)
+[Principle](knowledge-atlas/robot-rigid-body-dynamics/dynamics-force-acceleration/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Inverse dynamics and gravity compensation](knowledge-atlas/robot-rigid-body-dynamics/dynamics-inverse-gravity/index.md)
+[Worked example](knowledge-atlas/robot-rigid-body-dynamics/dynamics-force-acceleration/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/robot-rigid-body-dynamics/dynamics-force-acceleration/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/robot-rigid-body-dynamics/dynamics-force-acceleration/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/robot-rigid-body-dynamics/dynamics-force-acceleration/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/robot-rigid-body-dynamics/dynamics-force-acceleration/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Mass matrix coupling</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/robot-rigid-body-dynamics/dynamics-mass-matrix-coupling/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/robot-rigid-body-dynamics/dynamics-mass-matrix-coupling/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/robot-rigid-body-dynamics/dynamics-mass-matrix-coupling/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/robot-rigid-body-dynamics/dynamics-mass-matrix-coupling/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/robot-rigid-body-dynamics/dynamics-mass-matrix-coupling/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/robot-rigid-body-dynamics/dynamics-mass-matrix-coupling/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/robot-rigid-body-dynamics/dynamics-mass-matrix-coupling/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/robot-rigid-body-dynamics/dynamics-mass-matrix-coupling/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Integration and energy diagnostics</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/robot-rigid-body-dynamics/dynamics-integration-energy/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/robot-rigid-body-dynamics/dynamics-integration-energy/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/robot-rigid-body-dynamics/dynamics-integration-energy/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/robot-rigid-body-dynamics/dynamics-integration-energy/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/robot-rigid-body-dynamics/dynamics-integration-energy/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/robot-rigid-body-dynamics/dynamics-integration-energy/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/robot-rigid-body-dynamics/dynamics-integration-energy/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/robot-rigid-body-dynamics/dynamics-integration-energy/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Inverse dynamics and gravity compensation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/robot-rigid-body-dynamics/dynamics-inverse-gravity/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/robot-rigid-body-dynamics/dynamics-inverse-gravity/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/robot-rigid-body-dynamics/dynamics-inverse-gravity/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/robot-rigid-body-dynamics/dynamics-inverse-gravity/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/robot-rigid-body-dynamics/dynamics-inverse-gravity/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/robot-rigid-body-dynamics/dynamics-inverse-gravity/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/robot-rigid-body-dynamics/dynamics-inverse-gravity/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/robot-rigid-body-dynamics/dynamics-inverse-gravity/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -629,32 +3624,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Unilateral contact and complementarity</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Unilateral contact and complementarity](knowledge-atlas/robot-contact-friction/contact-unilateral-constraint/index.md)
+[Read this section](knowledge-atlas/robot-contact-friction/contact-unilateral-constraint/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Coulomb friction cone](knowledge-atlas/robot-contact-friction/contact-friction-cone/index.md)
+[Prerequisites](knowledge-atlas/robot-contact-friction/contact-unilateral-constraint/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Grasp force balance](knowledge-atlas/robot-contact-friction/contact-pinch-force-balance/index.md)
+[Principle](knowledge-atlas/robot-contact-friction/contact-unilateral-constraint/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Contact, lift and retention evidence](knowledge-atlas/robot-contact-friction/contact-retention-evidence/index.md)
+[Worked example](knowledge-atlas/robot-contact-friction/contact-unilateral-constraint/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/robot-contact-friction/contact-unilateral-constraint/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/robot-contact-friction/contact-unilateral-constraint/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/robot-contact-friction/contact-unilateral-constraint/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/robot-contact-friction/contact-unilateral-constraint/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Coulomb friction cone</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/robot-contact-friction/contact-friction-cone/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/robot-contact-friction/contact-friction-cone/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/robot-contact-friction/contact-friction-cone/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/robot-contact-friction/contact-friction-cone/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/robot-contact-friction/contact-friction-cone/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/robot-contact-friction/contact-friction-cone/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/robot-contact-friction/contact-friction-cone/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/robot-contact-friction/contact-friction-cone/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Grasp force balance</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/robot-contact-friction/contact-pinch-force-balance/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/robot-contact-friction/contact-pinch-force-balance/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/robot-contact-friction/contact-pinch-force-balance/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/robot-contact-friction/contact-pinch-force-balance/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/robot-contact-friction/contact-pinch-force-balance/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/robot-contact-friction/contact-pinch-force-balance/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/robot-contact-friction/contact-pinch-force-balance/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/robot-contact-friction/contact-pinch-force-balance/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Contact, lift and retention evidence</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/robot-contact-friction/contact-retention-evidence/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/robot-contact-friction/contact-retention-evidence/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/robot-contact-friction/contact-retention-evidence/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/robot-contact-friction/contact-retention-evidence/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/robot-contact-friction/contact-retention-evidence/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/robot-contact-friction/contact-retention-evidence/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/robot-contact-friction/contact-retention-evidence/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/robot-contact-friction/contact-retention-evidence/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -674,32 +3905,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Gearing and power</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Gearing and power](knowledge-atlas/robot-actuation-transmission/actuation-gear-power/index.md)
+[Read this section](knowledge-atlas/robot-actuation-transmission/actuation-gear-power/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Reflected rotor inertia](knowledge-atlas/robot-actuation-transmission/actuation-reflected-inertia/index.md)
+[Prerequisites](knowledge-atlas/robot-actuation-transmission/actuation-gear-power/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Tendon moment arms and underactuation](knowledge-atlas/robot-actuation-transmission/actuation-tendon-moment-arm/index.md)
+[Principle](knowledge-atlas/robot-actuation-transmission/actuation-gear-power/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Actuator saturation](knowledge-atlas/robot-actuation-transmission/actuation-saturation-contract/index.md)
+[Worked example](knowledge-atlas/robot-actuation-transmission/actuation-gear-power/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/robot-actuation-transmission/actuation-gear-power/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/robot-actuation-transmission/actuation-gear-power/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/robot-actuation-transmission/actuation-gear-power/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/robot-actuation-transmission/actuation-gear-power/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Reflected rotor inertia</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/robot-actuation-transmission/actuation-reflected-inertia/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/robot-actuation-transmission/actuation-reflected-inertia/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/robot-actuation-transmission/actuation-reflected-inertia/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/robot-actuation-transmission/actuation-reflected-inertia/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/robot-actuation-transmission/actuation-reflected-inertia/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/robot-actuation-transmission/actuation-reflected-inertia/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/robot-actuation-transmission/actuation-reflected-inertia/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/robot-actuation-transmission/actuation-reflected-inertia/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Tendon moment arms and underactuation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/robot-actuation-transmission/actuation-tendon-moment-arm/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/robot-actuation-transmission/actuation-tendon-moment-arm/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/robot-actuation-transmission/actuation-tendon-moment-arm/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/robot-actuation-transmission/actuation-tendon-moment-arm/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/robot-actuation-transmission/actuation-tendon-moment-arm/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/robot-actuation-transmission/actuation-tendon-moment-arm/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/robot-actuation-transmission/actuation-tendon-moment-arm/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/robot-actuation-transmission/actuation-tendon-moment-arm/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Actuator saturation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/robot-actuation-transmission/actuation-saturation-contract/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/robot-actuation-transmission/actuation-saturation-contract/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/robot-actuation-transmission/actuation-saturation-contract/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/robot-actuation-transmission/actuation-saturation-contract/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/robot-actuation-transmission/actuation-saturation-contract/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/robot-actuation-transmission/actuation-saturation-contract/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/robot-actuation-transmission/actuation-saturation-contract/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/robot-actuation-transmission/actuation-saturation-contract/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -719,32 +4186,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Pinhole camera projection</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Pinhole camera projection](knowledge-atlas/system-sensor-models/sensor-pinhole-projection/index.md)
+[Read this section](knowledge-atlas/system-sensor-models/sensor-pinhole-projection/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Depth versus range](knowledge-atlas/system-sensor-models/sensor-depth-versus-range/index.md)
+[Prerequisites](knowledge-atlas/system-sensor-models/sensor-pinhole-projection/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Bias and measurement noise](knowledge-atlas/system-sensor-models/sensor-bias-noise/index.md)
+[Principle](knowledge-atlas/system-sensor-models/sensor-pinhole-projection/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Sampling and aliasing](knowledge-atlas/system-sensor-models/sensor-sampling-aliasing/index.md)
+[Worked example](knowledge-atlas/system-sensor-models/sensor-pinhole-projection/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/system-sensor-models/sensor-pinhole-projection/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/system-sensor-models/sensor-pinhole-projection/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/system-sensor-models/sensor-pinhole-projection/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/system-sensor-models/sensor-pinhole-projection/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Depth versus range</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/system-sensor-models/sensor-depth-versus-range/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/system-sensor-models/sensor-depth-versus-range/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/system-sensor-models/sensor-depth-versus-range/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/system-sensor-models/sensor-depth-versus-range/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/system-sensor-models/sensor-depth-versus-range/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/system-sensor-models/sensor-depth-versus-range/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/system-sensor-models/sensor-depth-versus-range/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/system-sensor-models/sensor-depth-versus-range/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Bias and measurement noise</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/system-sensor-models/sensor-bias-noise/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/system-sensor-models/sensor-bias-noise/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/system-sensor-models/sensor-bias-noise/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/system-sensor-models/sensor-bias-noise/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/system-sensor-models/sensor-bias-noise/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/system-sensor-models/sensor-bias-noise/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/system-sensor-models/sensor-bias-noise/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/system-sensor-models/sensor-bias-noise/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Sampling and aliasing</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/system-sensor-models/sensor-sampling-aliasing/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/system-sensor-models/sensor-sampling-aliasing/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/system-sensor-models/sensor-sampling-aliasing/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/system-sensor-models/sensor-sampling-aliasing/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/system-sensor-models/sensor-sampling-aliasing/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/system-sensor-models/sensor-sampling-aliasing/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/system-sensor-models/sensor-sampling-aliasing/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/system-sensor-models/sensor-sampling-aliasing/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -764,32 +4467,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Intrinsic calibration and image resizing</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Intrinsic calibration and image resizing](knowledge-atlas/system-calibration-synchronization/calibration-intrinsics-resize/index.md)
+[Read this section](knowledge-atlas/system-calibration-synchronization/calibration-intrinsics-resize/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Extrinsic calibration and observability](knowledge-atlas/system-calibration-synchronization/calibration-extrinsic-observability/index.md)
+[Prerequisites](knowledge-atlas/system-calibration-synchronization/calibration-intrinsics-resize/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Acquisition time and synchronization](knowledge-atlas/system-calibration-synchronization/calibration-timestamp-alignment/index.md)
+[Principle](knowledge-atlas/system-calibration-synchronization/calibration-intrinsics-resize/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Reprojection error and held-out validation](knowledge-atlas/system-calibration-synchronization/calibration-reprojection-validation/index.md)
+[Worked example](knowledge-atlas/system-calibration-synchronization/calibration-intrinsics-resize/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/system-calibration-synchronization/calibration-intrinsics-resize/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/system-calibration-synchronization/calibration-intrinsics-resize/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/system-calibration-synchronization/calibration-intrinsics-resize/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/system-calibration-synchronization/calibration-intrinsics-resize/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Extrinsic calibration and observability</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/system-calibration-synchronization/calibration-extrinsic-observability/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/system-calibration-synchronization/calibration-extrinsic-observability/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/system-calibration-synchronization/calibration-extrinsic-observability/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/system-calibration-synchronization/calibration-extrinsic-observability/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/system-calibration-synchronization/calibration-extrinsic-observability/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/system-calibration-synchronization/calibration-extrinsic-observability/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/system-calibration-synchronization/calibration-extrinsic-observability/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/system-calibration-synchronization/calibration-extrinsic-observability/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Acquisition time and synchronization</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/system-calibration-synchronization/calibration-timestamp-alignment/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/system-calibration-synchronization/calibration-timestamp-alignment/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/system-calibration-synchronization/calibration-timestamp-alignment/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/system-calibration-synchronization/calibration-timestamp-alignment/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/system-calibration-synchronization/calibration-timestamp-alignment/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/system-calibration-synchronization/calibration-timestamp-alignment/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/system-calibration-synchronization/calibration-timestamp-alignment/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/system-calibration-synchronization/calibration-timestamp-alignment/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Reprojection error and held-out validation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/system-calibration-synchronization/calibration-reprojection-validation/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/system-calibration-synchronization/calibration-reprojection-validation/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/system-calibration-synchronization/calibration-reprojection-validation/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/system-calibration-synchronization/calibration-reprojection-validation/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/system-calibration-synchronization/calibration-reprojection-validation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/system-calibration-synchronization/calibration-reprojection-validation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/system-calibration-synchronization/calibration-reprojection-validation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/system-calibration-synchronization/calibration-reprojection-validation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -809,32 +4748,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Motion prediction</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Motion prediction](knowledge-atlas/system-state-estimation/estimate-motion-prediction/index.md)
+[Read this section](knowledge-atlas/system-state-estimation/estimate-motion-prediction/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Innovation and residual](knowledge-atlas/system-state-estimation/estimate-innovation/index.md)
+[Prerequisites](knowledge-atlas/system-state-estimation/estimate-motion-prediction/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Scalar Kalman gain](knowledge-atlas/system-state-estimation/estimate-kalman-gain/index.md)
+[Principle](knowledge-atlas/system-state-estimation/estimate-motion-prediction/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Observability](knowledge-atlas/system-state-estimation/estimate-observability/index.md)
+[Worked example](knowledge-atlas/system-state-estimation/estimate-motion-prediction/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/system-state-estimation/estimate-motion-prediction/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/system-state-estimation/estimate-motion-prediction/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/system-state-estimation/estimate-motion-prediction/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/system-state-estimation/estimate-motion-prediction/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Innovation and residual</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/system-state-estimation/estimate-innovation/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/system-state-estimation/estimate-innovation/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/system-state-estimation/estimate-innovation/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/system-state-estimation/estimate-innovation/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/system-state-estimation/estimate-innovation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/system-state-estimation/estimate-innovation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/system-state-estimation/estimate-innovation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/system-state-estimation/estimate-innovation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Scalar Kalman gain</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/system-state-estimation/estimate-kalman-gain/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/system-state-estimation/estimate-kalman-gain/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/system-state-estimation/estimate-kalman-gain/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/system-state-estimation/estimate-kalman-gain/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/system-state-estimation/estimate-kalman-gain/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/system-state-estimation/estimate-kalman-gain/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/system-state-estimation/estimate-kalman-gain/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/system-state-estimation/estimate-kalman-gain/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Observability</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/system-state-estimation/estimate-observability/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/system-state-estimation/estimate-observability/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/system-state-estimation/estimate-observability/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/system-state-estimation/estimate-observability/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/system-state-estimation/estimate-observability/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/system-state-estimation/estimate-observability/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/system-state-estimation/estimate-observability/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/system-state-estimation/estimate-observability/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -854,32 +5029,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Negative feedback</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Negative feedback](knowledge-atlas/system-feedback-control/control-negative-feedback/index.md)
+[Read this section](knowledge-atlas/system-feedback-control/control-negative-feedback/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Proportional derivative control](knowledge-atlas/system-feedback-control/control-pd-damping/index.md)
+[Prerequisites](knowledge-atlas/system-feedback-control/control-negative-feedback/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Actuator saturation](knowledge-atlas/system-feedback-control/control-actuator-saturation/index.md)
+[Principle](knowledge-atlas/system-feedback-control/control-negative-feedback/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Trajectory time scaling](knowledge-atlas/system-feedback-control/control-trajectory-time-scaling/index.md)
+[Worked example](knowledge-atlas/system-feedback-control/control-negative-feedback/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/system-feedback-control/control-negative-feedback/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/system-feedback-control/control-negative-feedback/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/system-feedback-control/control-negative-feedback/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/system-feedback-control/control-negative-feedback/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Proportional derivative control</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/system-feedback-control/control-pd-damping/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/system-feedback-control/control-pd-damping/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/system-feedback-control/control-pd-damping/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/system-feedback-control/control-pd-damping/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/system-feedback-control/control-pd-damping/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/system-feedback-control/control-pd-damping/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/system-feedback-control/control-pd-damping/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/system-feedback-control/control-pd-damping/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Actuator saturation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/system-feedback-control/control-actuator-saturation/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/system-feedback-control/control-actuator-saturation/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/system-feedback-control/control-actuator-saturation/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/system-feedback-control/control-actuator-saturation/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/system-feedback-control/control-actuator-saturation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/system-feedback-control/control-actuator-saturation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/system-feedback-control/control-actuator-saturation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/system-feedback-control/control-actuator-saturation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Trajectory time scaling</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/system-feedback-control/control-trajectory-time-scaling/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/system-feedback-control/control-trajectory-time-scaling/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/system-feedback-control/control-trajectory-time-scaling/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/system-feedback-control/control-trajectory-time-scaling/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/system-feedback-control/control-trajectory-time-scaling/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/system-feedback-control/control-trajectory-time-scaling/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/system-feedback-control/control-trajectory-time-scaling/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/system-feedback-control/control-trajectory-time-scaling/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -899,32 +5310,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Impedance control</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Impedance control](knowledge-atlas/system-force-compliance/force-impedance-spring/index.md)
+[Read this section](knowledge-atlas/system-force-compliance/force-impedance-spring/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Admittance control](knowledge-atlas/system-force-compliance/force-admittance-motion/index.md)
+[Prerequisites](knowledge-atlas/system-force-compliance/force-impedance-spring/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Hybrid motion-force control](knowledge-atlas/system-force-compliance/force-hybrid-directions/index.md)
+[Principle](knowledge-atlas/system-force-compliance/force-impedance-spring/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Force frames and bias compensation](knowledge-atlas/system-force-compliance/force-frame-and-bias/index.md)
+[Worked example](knowledge-atlas/system-force-compliance/force-impedance-spring/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/system-force-compliance/force-impedance-spring/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/system-force-compliance/force-impedance-spring/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/system-force-compliance/force-impedance-spring/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/system-force-compliance/force-impedance-spring/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Admittance control</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/system-force-compliance/force-admittance-motion/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/system-force-compliance/force-admittance-motion/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/system-force-compliance/force-admittance-motion/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/system-force-compliance/force-admittance-motion/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/system-force-compliance/force-admittance-motion/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/system-force-compliance/force-admittance-motion/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/system-force-compliance/force-admittance-motion/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/system-force-compliance/force-admittance-motion/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Hybrid motion-force control</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/system-force-compliance/force-hybrid-directions/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/system-force-compliance/force-hybrid-directions/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/system-force-compliance/force-hybrid-directions/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/system-force-compliance/force-hybrid-directions/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/system-force-compliance/force-hybrid-directions/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/system-force-compliance/force-hybrid-directions/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/system-force-compliance/force-hybrid-directions/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/system-force-compliance/force-hybrid-directions/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Force frames and bias compensation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/system-force-compliance/force-frame-and-bias/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/system-force-compliance/force-frame-and-bias/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/system-force-compliance/force-frame-and-bias/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/system-force-compliance/force-frame-and-bias/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/system-force-compliance/force-frame-and-bias/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/system-force-compliance/force-frame-and-bias/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/system-force-compliance/force-frame-and-bias/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/system-force-compliance/force-frame-and-bias/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -944,32 +5591,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Deadlines and jitter</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Deadlines and jitter](knowledge-atlas/system-realtime-safety/realtime-deadline-jitter/index.md)
+[Read this section](knowledge-atlas/system-realtime-safety/realtime-deadline-jitter/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Watchdog and command freshness](knowledge-atlas/system-realtime-safety/realtime-watchdog-freshness/index.md)
+[Prerequisites](knowledge-atlas/system-realtime-safety/realtime-deadline-jitter/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Safety-oriented state machine](knowledge-atlas/system-realtime-safety/realtime-state-machine/index.md)
+[Principle](knowledge-atlas/system-realtime-safety/realtime-deadline-jitter/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Latency and stopping distance](knowledge-atlas/system-realtime-safety/realtime-stop-distance/index.md)
+[Worked example](knowledge-atlas/system-realtime-safety/realtime-deadline-jitter/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/system-realtime-safety/realtime-deadline-jitter/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/system-realtime-safety/realtime-deadline-jitter/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/system-realtime-safety/realtime-deadline-jitter/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/system-realtime-safety/realtime-deadline-jitter/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Watchdog and command freshness</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/system-realtime-safety/realtime-watchdog-freshness/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/system-realtime-safety/realtime-watchdog-freshness/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/system-realtime-safety/realtime-watchdog-freshness/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/system-realtime-safety/realtime-watchdog-freshness/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/system-realtime-safety/realtime-watchdog-freshness/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/system-realtime-safety/realtime-watchdog-freshness/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/system-realtime-safety/realtime-watchdog-freshness/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/system-realtime-safety/realtime-watchdog-freshness/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Safety-oriented state machine</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/system-realtime-safety/realtime-state-machine/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/system-realtime-safety/realtime-state-machine/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/system-realtime-safety/realtime-state-machine/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/system-realtime-safety/realtime-state-machine/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/system-realtime-safety/realtime-state-machine/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/system-realtime-safety/realtime-state-machine/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/system-realtime-safety/realtime-state-machine/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/system-realtime-safety/realtime-state-machine/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Latency and stopping distance</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/system-realtime-safety/realtime-stop-distance/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/system-realtime-safety/realtime-stop-distance/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/system-realtime-safety/realtime-stop-distance/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/system-realtime-safety/realtime-stop-distance/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/system-realtime-safety/realtime-stop-distance/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/system-realtime-safety/realtime-stop-distance/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/system-realtime-safety/realtime-stop-distance/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/system-realtime-safety/realtime-stop-distance/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -989,32 +5872,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Bodies, links and joints</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Bodies, links and joints](knowledge-atlas/sim-model-formats/model-body-joint-tree/index.md)
+[Read this section](knowledge-atlas/sim-model-formats/model-body-joint-tree/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Mass and rotational inertia](knowledge-atlas/sim-model-formats/model-inertial-properties/index.md)
+[Prerequisites](knowledge-atlas/sim-model-formats/model-body-joint-tree/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Visual and collision geometry](knowledge-atlas/sim-model-formats/model-visual-collision/index.md)
+[Principle](knowledge-atlas/sim-model-formats/model-body-joint-tree/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Asset provenance and model conversion](knowledge-atlas/sim-model-formats/model-assets-provenance/index.md)
+[Worked example](knowledge-atlas/sim-model-formats/model-body-joint-tree/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/sim-model-formats/model-body-joint-tree/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/sim-model-formats/model-body-joint-tree/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/sim-model-formats/model-body-joint-tree/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/sim-model-formats/model-body-joint-tree/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Mass and rotational inertia</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/sim-model-formats/model-inertial-properties/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/sim-model-formats/model-inertial-properties/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/sim-model-formats/model-inertial-properties/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/sim-model-formats/model-inertial-properties/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/sim-model-formats/model-inertial-properties/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/sim-model-formats/model-inertial-properties/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/sim-model-formats/model-inertial-properties/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/sim-model-formats/model-inertial-properties/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Visual and collision geometry</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/sim-model-formats/model-visual-collision/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/sim-model-formats/model-visual-collision/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/sim-model-formats/model-visual-collision/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/sim-model-formats/model-visual-collision/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/sim-model-formats/model-visual-collision/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/sim-model-formats/model-visual-collision/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/sim-model-formats/model-visual-collision/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/sim-model-formats/model-visual-collision/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Asset provenance and model conversion</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/sim-model-formats/model-assets-provenance/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/sim-model-formats/model-assets-provenance/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/sim-model-formats/model-assets-provenance/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/sim-model-formats/model-assets-provenance/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/sim-model-formats/model-assets-provenance/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/sim-model-formats/model-assets-provenance/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/sim-model-formats/model-assets-provenance/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/sim-model-formats/model-assets-provenance/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1034,32 +6153,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Numerical integration</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Numerical integration](knowledge-atlas/sim-scene-dynamics/sim-integration-step/index.md)
+[Read this section](knowledge-atlas/sim-scene-dynamics/sim-integration-step/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Contact and friction constraints](knowledge-atlas/sim-scene-dynamics/sim-contact-friction-cone/index.md)
+[Prerequisites](knowledge-atlas/sim-scene-dynamics/sim-integration-step/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Simulator state versus observations](knowledge-atlas/sim-scene-dynamics/sim-ground-truth-observation/index.md)
+[Principle](knowledge-atlas/sim-scene-dynamics/sim-integration-step/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Physics steps and control decimation](knowledge-atlas/sim-scene-dynamics/sim-substeps-control-rate/index.md)
+[Worked example](knowledge-atlas/sim-scene-dynamics/sim-integration-step/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/sim-scene-dynamics/sim-integration-step/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/sim-scene-dynamics/sim-integration-step/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/sim-scene-dynamics/sim-integration-step/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/sim-scene-dynamics/sim-integration-step/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Contact and friction constraints</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/sim-scene-dynamics/sim-contact-friction-cone/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/sim-scene-dynamics/sim-contact-friction-cone/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/sim-scene-dynamics/sim-contact-friction-cone/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/sim-scene-dynamics/sim-contact-friction-cone/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/sim-scene-dynamics/sim-contact-friction-cone/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/sim-scene-dynamics/sim-contact-friction-cone/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/sim-scene-dynamics/sim-contact-friction-cone/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/sim-scene-dynamics/sim-contact-friction-cone/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Simulator state versus observations</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/sim-scene-dynamics/sim-ground-truth-observation/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/sim-scene-dynamics/sim-ground-truth-observation/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/sim-scene-dynamics/sim-ground-truth-observation/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/sim-scene-dynamics/sim-ground-truth-observation/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/sim-scene-dynamics/sim-ground-truth-observation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/sim-scene-dynamics/sim-ground-truth-observation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/sim-scene-dynamics/sim-ground-truth-observation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/sim-scene-dynamics/sim-ground-truth-observation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Physics steps and control decimation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/sim-scene-dynamics/sim-substeps-control-rate/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/sim-scene-dynamics/sim-substeps-control-rate/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/sim-scene-dynamics/sim-substeps-control-rate/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/sim-scene-dynamics/sim-substeps-control-rate/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/sim-scene-dynamics/sim-substeps-control-rate/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/sim-scene-dynamics/sim-substeps-control-rate/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/sim-scene-dynamics/sim-substeps-control-rate/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/sim-scene-dynamics/sim-substeps-control-rate/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1089,32 +6444,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Reset distribution</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Reset distribution](knowledge-atlas/sim-task-randomization/task-reset-distribution/index.md)
+[Read this section](knowledge-atlas/sim-task-randomization/task-reset-distribution/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Success predicates](knowledge-atlas/sim-task-randomization/task-success-predicate/index.md)
+[Prerequisites](knowledge-atlas/sim-task-randomization/task-reset-distribution/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Domain randomization](knowledge-atlas/sim-task-randomization/task-domain-randomization/index.md)
+[Principle](knowledge-atlas/sim-task-randomization/task-reset-distribution/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Seeds and reproducibility](knowledge-atlas/sim-task-randomization/task-seed-reproducibility/index.md)
+[Worked example](knowledge-atlas/sim-task-randomization/task-reset-distribution/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/sim-task-randomization/task-reset-distribution/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/sim-task-randomization/task-reset-distribution/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/sim-task-randomization/task-reset-distribution/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/sim-task-randomization/task-reset-distribution/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Success predicates</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/sim-task-randomization/task-success-predicate/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/sim-task-randomization/task-success-predicate/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/sim-task-randomization/task-success-predicate/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/sim-task-randomization/task-success-predicate/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/sim-task-randomization/task-success-predicate/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/sim-task-randomization/task-success-predicate/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/sim-task-randomization/task-success-predicate/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/sim-task-randomization/task-success-predicate/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Domain randomization</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/sim-task-randomization/task-domain-randomization/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/sim-task-randomization/task-domain-randomization/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/sim-task-randomization/task-domain-randomization/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/sim-task-randomization/task-domain-randomization/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/sim-task-randomization/task-domain-randomization/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/sim-task-randomization/task-domain-randomization/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/sim-task-randomization/task-domain-randomization/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/sim-task-randomization/task-domain-randomization/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Seeds and reproducibility</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/sim-task-randomization/task-seed-reproducibility/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/sim-task-randomization/task-seed-reproducibility/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/sim-task-randomization/task-seed-reproducibility/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/sim-task-randomization/task-seed-reproducibility/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/sim-task-randomization/task-seed-reproducibility/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/sim-task-randomization/task-seed-reproducibility/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/sim-task-randomization/task-seed-reproducibility/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/sim-task-randomization/task-seed-reproducibility/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1134,32 +6725,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Transition schema</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Transition schema](knowledge-atlas/data-episode-schema/episode-transition-schema/index.md)
+[Read this section](knowledge-atlas/data-episode-schema/episode-transition-schema/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Multimodal timestamp alignment](knowledge-atlas/data-episode-schema/episode-timestamp-alignment/index.md)
+[Prerequisites](knowledge-atlas/data-episode-schema/episode-transition-schema/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Causal observation alignment](knowledge-atlas/data-episode-schema/episode-causal-alignment/index.md)
+[Principle](knowledge-atlas/data-episode-schema/episode-transition-schema/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Termination versus truncation](knowledge-atlas/data-episode-schema/episode-termination-truncation/index.md)
+[Worked example](knowledge-atlas/data-episode-schema/episode-transition-schema/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/data-episode-schema/episode-transition-schema/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/data-episode-schema/episode-transition-schema/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/data-episode-schema/episode-transition-schema/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/data-episode-schema/episode-transition-schema/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Multimodal timestamp alignment</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/data-episode-schema/episode-timestamp-alignment/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/data-episode-schema/episode-timestamp-alignment/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/data-episode-schema/episode-timestamp-alignment/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/data-episode-schema/episode-timestamp-alignment/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/data-episode-schema/episode-timestamp-alignment/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/data-episode-schema/episode-timestamp-alignment/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/data-episode-schema/episode-timestamp-alignment/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/data-episode-schema/episode-timestamp-alignment/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Causal observation alignment</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/data-episode-schema/episode-causal-alignment/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/data-episode-schema/episode-causal-alignment/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/data-episode-schema/episode-causal-alignment/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/data-episode-schema/episode-causal-alignment/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/data-episode-schema/episode-causal-alignment/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/data-episode-schema/episode-causal-alignment/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/data-episode-schema/episode-causal-alignment/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/data-episode-schema/episode-causal-alignment/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Termination versus truncation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/data-episode-schema/episode-termination-truncation/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/data-episode-schema/episode-termination-truncation/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/data-episode-schema/episode-termination-truncation/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/data-episode-schema/episode-termination-truncation/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/data-episode-schema/episode-termination-truncation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/data-episode-schema/episode-termination-truncation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/data-episode-schema/episode-termination-truncation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/data-episode-schema/episode-termination-truncation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1179,32 +7006,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Grouped data splits</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Grouped data splits](knowledge-atlas/data-quality-splits/data-grouped-splits/index.md)
+[Read this section](knowledge-atlas/data-quality-splits/data-grouped-splits/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Train-only normalization](knowledge-atlas/data-quality-splits/data-train-only-normalization/index.md)
+[Prerequisites](knowledge-atlas/data-quality-splits/data-grouped-splits/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Coverage versus sample count](knowledge-atlas/data-quality-splits/data-coverage-versus-count/index.md)
+[Principle](knowledge-atlas/data-quality-splits/data-grouped-splits/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Data validation and anomaly review](knowledge-atlas/data-quality-splits/data-quality-validation/index.md)
+[Worked example](knowledge-atlas/data-quality-splits/data-grouped-splits/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/data-quality-splits/data-grouped-splits/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/data-quality-splits/data-grouped-splits/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/data-quality-splits/data-grouped-splits/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/data-quality-splits/data-grouped-splits/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Train-only normalization</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/data-quality-splits/data-train-only-normalization/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/data-quality-splits/data-train-only-normalization/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/data-quality-splits/data-train-only-normalization/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/data-quality-splits/data-train-only-normalization/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/data-quality-splits/data-train-only-normalization/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/data-quality-splits/data-train-only-normalization/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/data-quality-splits/data-train-only-normalization/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/data-quality-splits/data-train-only-normalization/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Coverage versus sample count</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/data-quality-splits/data-coverage-versus-count/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/data-quality-splits/data-coverage-versus-count/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/data-quality-splits/data-coverage-versus-count/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/data-quality-splits/data-coverage-versus-count/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/data-quality-splits/data-coverage-versus-count/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/data-quality-splits/data-coverage-versus-count/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/data-quality-splits/data-coverage-versus-count/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/data-quality-splits/data-coverage-versus-count/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Data validation and anomaly review</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/data-quality-splits/data-quality-validation/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/data-quality-splits/data-quality-validation/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/data-quality-splits/data-quality-validation/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/data-quality-splits/data-quality-validation/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/data-quality-splits/data-quality-validation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/data-quality-splits/data-quality-validation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/data-quality-splits/data-quality-validation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/data-quality-splits/data-quality-validation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1224,53 +7287,466 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Affine linear layer</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Affine linear layer](knowledge-atlas/learning-neural-networks/nn-linear-layer/index.md)
+[Read this section](knowledge-atlas/learning-neural-networks/nn-linear-layer/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Nonlinear activation](knowledge-atlas/learning-neural-networks/nn-nonlinear-activation/index.md)
+[Prerequisites](knowledge-atlas/learning-neural-networks/nn-linear-layer/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Loss function](knowledge-atlas/learning-neural-networks/nn-loss-function/index.md)
+[Principle](knowledge-atlas/learning-neural-networks/nn-linear-layer/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Chain rule](knowledge-atlas/learning-neural-networks/nn-chain-rule/index.md)
+[Worked example](knowledge-atlas/learning-neural-networks/nn-linear-layer/index.md#lesson-example)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Backpropagation and gradient accumulation](knowledge-atlas/learning-neural-networks/nn-backprop-accumulation/index.md)
+[Diagram](knowledge-atlas/learning-neural-networks/nn-linear-layer/index.md#lesson-diagram)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Optimizer and learning rate](knowledge-atlas/learning-neural-networks/nn-optimizer-learning-rate/index.md)
+[Misconception](knowledge-atlas/learning-neural-networks/nn-linear-layer/index.md#lesson-misconception)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Validation and generalization](knowledge-atlas/learning-neural-networks/nn-validation-generalization/index.md)
+[Self-check](knowledge-atlas/learning-neural-networks/nn-linear-layer/index.md#lesson-self-check)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-neural-networks/nn-linear-layer/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Nonlinear activation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/learning-neural-networks/nn-nonlinear-activation/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/learning-neural-networks/nn-nonlinear-activation/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/learning-neural-networks/nn-nonlinear-activation/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/learning-neural-networks/nn-nonlinear-activation/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/learning-neural-networks/nn-nonlinear-activation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/learning-neural-networks/nn-nonlinear-activation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-neural-networks/nn-nonlinear-activation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-neural-networks/nn-nonlinear-activation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Loss function</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/learning-neural-networks/nn-loss-function/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/learning-neural-networks/nn-loss-function/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/learning-neural-networks/nn-loss-function/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/learning-neural-networks/nn-loss-function/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/learning-neural-networks/nn-loss-function/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/learning-neural-networks/nn-loss-function/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-neural-networks/nn-loss-function/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-neural-networks/nn-loss-function/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Chain rule</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/learning-neural-networks/nn-chain-rule/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/learning-neural-networks/nn-chain-rule/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/learning-neural-networks/nn-chain-rule/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/learning-neural-networks/nn-chain-rule/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/learning-neural-networks/nn-chain-rule/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/learning-neural-networks/nn-chain-rule/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-neural-networks/nn-chain-rule/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-neural-networks/nn-chain-rule/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Backpropagation and gradient accumulation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/learning-neural-networks/nn-backprop-accumulation/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/learning-neural-networks/nn-backprop-accumulation/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/learning-neural-networks/nn-backprop-accumulation/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/learning-neural-networks/nn-backprop-accumulation/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/learning-neural-networks/nn-backprop-accumulation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/learning-neural-networks/nn-backprop-accumulation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-neural-networks/nn-backprop-accumulation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-neural-networks/nn-backprop-accumulation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Optimizer and learning rate</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/learning-neural-networks/nn-optimizer-learning-rate/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/learning-neural-networks/nn-optimizer-learning-rate/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/learning-neural-networks/nn-optimizer-learning-rate/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/learning-neural-networks/nn-optimizer-learning-rate/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/learning-neural-networks/nn-optimizer-learning-rate/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/learning-neural-networks/nn-optimizer-learning-rate/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-neural-networks/nn-optimizer-learning-rate/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-neural-networks/nn-optimizer-learning-rate/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Validation and generalization</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/learning-neural-networks/nn-validation-generalization/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/learning-neural-networks/nn-validation-generalization/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/learning-neural-networks/nn-validation-generalization/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/learning-neural-networks/nn-validation-generalization/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/learning-neural-networks/nn-validation-generalization/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/learning-neural-networks/nn-validation-generalization/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-neural-networks/nn-validation-generalization/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-neural-networks/nn-validation-generalization/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1290,53 +7766,466 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Tokenization and embeddings</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Tokenization and embeddings](knowledge-atlas/learning-transformers-multimodal/transformer-token-embedding/index.md)
+[Read this section](knowledge-atlas/learning-transformers-multimodal/transformer-token-embedding/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Attention tensor shapes](knowledge-atlas/learning-transformers-multimodal/transformer-tensor-shapes/index.md)
+[Prerequisites](knowledge-atlas/learning-transformers-multimodal/transformer-token-embedding/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Query, key and value projections](knowledge-atlas/learning-transformers-multimodal/transformer-query-key-value/index.md)
+[Principle](knowledge-atlas/learning-transformers-multimodal/transformer-token-embedding/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Scaled dot-product attention](knowledge-atlas/learning-transformers-multimodal/transformer-scaled-softmax/index.md)
+[Worked example](knowledge-atlas/learning-transformers-multimodal/transformer-token-embedding/index.md#lesson-example)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Causal and padding masks](knowledge-atlas/learning-transformers-multimodal/transformer-causal-mask/index.md)
+[Diagram](knowledge-atlas/learning-transformers-multimodal/transformer-token-embedding/index.md#lesson-diagram)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Positional information](knowledge-atlas/learning-transformers-multimodal/transformer-position-information/index.md)
+[Misconception](knowledge-atlas/learning-transformers-multimodal/transformer-token-embedding/index.md#lesson-misconception)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Multimodal projection and fusion](knowledge-atlas/learning-transformers-multimodal/transformer-multimodal-projection/index.md)
+[Self-check](knowledge-atlas/learning-transformers-multimodal/transformer-token-embedding/index.md#lesson-self-check)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-transformers-multimodal/transformer-token-embedding/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Attention tensor shapes</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/learning-transformers-multimodal/transformer-tensor-shapes/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/learning-transformers-multimodal/transformer-tensor-shapes/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/learning-transformers-multimodal/transformer-tensor-shapes/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/learning-transformers-multimodal/transformer-tensor-shapes/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/learning-transformers-multimodal/transformer-tensor-shapes/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/learning-transformers-multimodal/transformer-tensor-shapes/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-transformers-multimodal/transformer-tensor-shapes/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-transformers-multimodal/transformer-tensor-shapes/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Query, key and value projections</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/learning-transformers-multimodal/transformer-query-key-value/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/learning-transformers-multimodal/transformer-query-key-value/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/learning-transformers-multimodal/transformer-query-key-value/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/learning-transformers-multimodal/transformer-query-key-value/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/learning-transformers-multimodal/transformer-query-key-value/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/learning-transformers-multimodal/transformer-query-key-value/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-transformers-multimodal/transformer-query-key-value/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-transformers-multimodal/transformer-query-key-value/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Scaled dot-product attention</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/learning-transformers-multimodal/transformer-scaled-softmax/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/learning-transformers-multimodal/transformer-scaled-softmax/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/learning-transformers-multimodal/transformer-scaled-softmax/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/learning-transformers-multimodal/transformer-scaled-softmax/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/learning-transformers-multimodal/transformer-scaled-softmax/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/learning-transformers-multimodal/transformer-scaled-softmax/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-transformers-multimodal/transformer-scaled-softmax/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-transformers-multimodal/transformer-scaled-softmax/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Causal and padding masks</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/learning-transformers-multimodal/transformer-causal-mask/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/learning-transformers-multimodal/transformer-causal-mask/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/learning-transformers-multimodal/transformer-causal-mask/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/learning-transformers-multimodal/transformer-causal-mask/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/learning-transformers-multimodal/transformer-causal-mask/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/learning-transformers-multimodal/transformer-causal-mask/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-transformers-multimodal/transformer-causal-mask/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-transformers-multimodal/transformer-causal-mask/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Positional information</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/learning-transformers-multimodal/transformer-position-information/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/learning-transformers-multimodal/transformer-position-information/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/learning-transformers-multimodal/transformer-position-information/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/learning-transformers-multimodal/transformer-position-information/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/learning-transformers-multimodal/transformer-position-information/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/learning-transformers-multimodal/transformer-position-information/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-transformers-multimodal/transformer-position-information/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-transformers-multimodal/transformer-position-information/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Multimodal projection and fusion</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/learning-transformers-multimodal/transformer-multimodal-projection/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/learning-transformers-multimodal/transformer-multimodal-projection/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/learning-transformers-multimodal/transformer-multimodal-projection/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/learning-transformers-multimodal/transformer-multimodal-projection/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/learning-transformers-multimodal/transformer-multimodal-projection/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/learning-transformers-multimodal/transformer-multimodal-projection/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-transformers-multimodal/transformer-multimodal-projection/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-transformers-multimodal/transformer-multimodal-projection/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1356,32 +8245,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Behavior cloning objective</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Behavior cloning objective](knowledge-atlas/learning-behavior-cloning/bc-supervised-policy/index.md)
+[Read this section](knowledge-atlas/learning-behavior-cloning/bc-supervised-policy/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Multimodal action distributions](knowledge-atlas/learning-behavior-cloning/bc-multimodal-actions/index.md)
+[Prerequisites](knowledge-atlas/learning-behavior-cloning/bc-supervised-policy/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Covariate shift in imitation learning](knowledge-atlas/learning-behavior-cloning/bc-covariate-shift/index.md)
+[Principle](knowledge-atlas/learning-behavior-cloning/bc-supervised-policy/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Dataset Aggregation](knowledge-atlas/learning-behavior-cloning/bc-dagger-corrections/index.md)
+[Worked example](knowledge-atlas/learning-behavior-cloning/bc-supervised-policy/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/learning-behavior-cloning/bc-supervised-policy/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/learning-behavior-cloning/bc-supervised-policy/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-behavior-cloning/bc-supervised-policy/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-behavior-cloning/bc-supervised-policy/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Multimodal action distributions</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/learning-behavior-cloning/bc-multimodal-actions/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/learning-behavior-cloning/bc-multimodal-actions/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/learning-behavior-cloning/bc-multimodal-actions/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/learning-behavior-cloning/bc-multimodal-actions/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/learning-behavior-cloning/bc-multimodal-actions/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/learning-behavior-cloning/bc-multimodal-actions/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-behavior-cloning/bc-multimodal-actions/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-behavior-cloning/bc-multimodal-actions/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Covariate shift in imitation learning</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/learning-behavior-cloning/bc-covariate-shift/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/learning-behavior-cloning/bc-covariate-shift/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/learning-behavior-cloning/bc-covariate-shift/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/learning-behavior-cloning/bc-covariate-shift/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/learning-behavior-cloning/bc-covariate-shift/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/learning-behavior-cloning/bc-covariate-shift/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-behavior-cloning/bc-covariate-shift/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-behavior-cloning/bc-covariate-shift/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Dataset Aggregation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/learning-behavior-cloning/bc-dagger-corrections/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/learning-behavior-cloning/bc-dagger-corrections/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/learning-behavior-cloning/bc-dagger-corrections/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/learning-behavior-cloning/bc-dagger-corrections/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/learning-behavior-cloning/bc-dagger-corrections/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/learning-behavior-cloning/bc-dagger-corrections/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-behavior-cloning/bc-dagger-corrections/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-behavior-cloning/bc-dagger-corrections/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1401,32 +8526,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Absolute and delta action conventions</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Absolute and delta action conventions](knowledge-atlas/learning-action-representations/action-absolute-delta-frame/index.md)
+[Read this section](knowledge-atlas/learning-action-representations/action-absolute-delta-frame/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Action chunks and execution horizon](knowledge-atlas/learning-action-representations/action-chunk-horizon/index.md)
+[Prerequisites](knowledge-atlas/learning-action-representations/action-absolute-delta-frame/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Action quantization and tokenization](knowledge-atlas/learning-action-representations/action-quantization/index.md)
+[Principle](knowledge-atlas/learning-action-representations/action-absolute-delta-frame/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Diffusion action generation](knowledge-atlas/learning-action-representations/action-diffusion-denoising/index.md)
+[Worked example](knowledge-atlas/learning-action-representations/action-absolute-delta-frame/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/learning-action-representations/action-absolute-delta-frame/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/learning-action-representations/action-absolute-delta-frame/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-action-representations/action-absolute-delta-frame/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-action-representations/action-absolute-delta-frame/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Action chunks and execution horizon</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/learning-action-representations/action-chunk-horizon/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/learning-action-representations/action-chunk-horizon/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/learning-action-representations/action-chunk-horizon/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/learning-action-representations/action-chunk-horizon/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/learning-action-representations/action-chunk-horizon/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/learning-action-representations/action-chunk-horizon/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-action-representations/action-chunk-horizon/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-action-representations/action-chunk-horizon/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Action quantization and tokenization</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/learning-action-representations/action-quantization/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/learning-action-representations/action-quantization/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/learning-action-representations/action-quantization/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/learning-action-representations/action-quantization/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/learning-action-representations/action-quantization/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/learning-action-representations/action-quantization/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-action-representations/action-quantization/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-action-representations/action-quantization/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Diffusion action generation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/learning-action-representations/action-diffusion-denoising/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/learning-action-representations/action-diffusion-denoising/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/learning-action-representations/action-diffusion-denoising/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/learning-action-representations/action-diffusion-denoising/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/learning-action-representations/action-diffusion-denoising/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/learning-action-representations/action-diffusion-denoising/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-action-representations/action-diffusion-denoising/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-action-representations/action-diffusion-denoising/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1446,32 +8807,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Language-conditioned visuomotor policy</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Language-conditioned visuomotor policy](knowledge-atlas/learning-vla/vla-language-conditioning/index.md)
+[Read this section](knowledge-atlas/learning-vla/vla-language-conditioning/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Action decoding and embodiment contracts](knowledge-atlas/learning-vla/vla-action-decoding-contract/index.md)
+[Prerequisites](knowledge-atlas/learning-vla/vla-language-conditioning/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Policy and low-level control loops](knowledge-atlas/learning-vla/vla-hierarchical-closed-loop/index.md)
+[Principle](knowledge-atlas/learning-vla/vla-language-conditioning/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[VLA adaptation and evidence boundaries](knowledge-atlas/learning-vla/vla-adaptation-evaluation/index.md)
+[Worked example](knowledge-atlas/learning-vla/vla-language-conditioning/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/learning-vla/vla-language-conditioning/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/learning-vla/vla-language-conditioning/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-vla/vla-language-conditioning/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-vla/vla-language-conditioning/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Action decoding and embodiment contracts</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/learning-vla/vla-action-decoding-contract/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/learning-vla/vla-action-decoding-contract/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/learning-vla/vla-action-decoding-contract/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/learning-vla/vla-action-decoding-contract/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/learning-vla/vla-action-decoding-contract/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/learning-vla/vla-action-decoding-contract/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-vla/vla-action-decoding-contract/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-vla/vla-action-decoding-contract/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Policy and low-level control loops</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/learning-vla/vla-hierarchical-closed-loop/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/learning-vla/vla-hierarchical-closed-loop/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/learning-vla/vla-hierarchical-closed-loop/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/learning-vla/vla-hierarchical-closed-loop/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/learning-vla/vla-hierarchical-closed-loop/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/learning-vla/vla-hierarchical-closed-loop/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-vla/vla-hierarchical-closed-loop/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-vla/vla-hierarchical-closed-loop/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">VLA adaptation and evidence boundaries</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/learning-vla/vla-adaptation-evaluation/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/learning-vla/vla-adaptation-evaluation/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/learning-vla/vla-adaptation-evaluation/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/learning-vla/vla-adaptation-evaluation/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/learning-vla/vla-adaptation-evaluation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/learning-vla/vla-adaptation-evaluation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-vla/vla-adaptation-evaluation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-vla/vla-adaptation-evaluation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1491,46 +9088,400 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Markov decision process</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Markov decision process](knowledge-atlas/learning-reinforcement-learning/rl-mdp-transition/index.md)
+[Read this section](knowledge-atlas/learning-reinforcement-learning/rl-mdp-transition/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Discounted return](knowledge-atlas/learning-reinforcement-learning/rl-discounted-return/index.md)
+[Prerequisites](knowledge-atlas/learning-reinforcement-learning/rl-mdp-transition/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Bellman targets and bootstrapping](knowledge-atlas/learning-reinforcement-learning/rl-bellman-bootstrap/index.md)
+[Principle](knowledge-atlas/learning-reinforcement-learning/rl-mdp-transition/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[On-policy and off-policy learning](knowledge-atlas/learning-reinforcement-learning/rl-on-policy-off-policy/index.md)
+[Worked example](knowledge-atlas/learning-reinforcement-learning/rl-mdp-transition/index.md#lesson-example)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Policy gradient and advantage](knowledge-atlas/learning-reinforcement-learning/rl-policy-gradient-advantage/index.md)
+[Diagram](knowledge-atlas/learning-reinforcement-learning/rl-mdp-transition/index.md#lesson-diagram)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[PPO clipped surrogate objective](knowledge-atlas/learning-reinforcement-learning/rl-ppo-clipping/index.md)
+[Misconception](knowledge-atlas/learning-reinforcement-learning/rl-mdp-transition/index.md#lesson-misconception)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-reinforcement-learning/rl-mdp-transition/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-reinforcement-learning/rl-mdp-transition/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Discounted return</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/learning-reinforcement-learning/rl-discounted-return/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/learning-reinforcement-learning/rl-discounted-return/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/learning-reinforcement-learning/rl-discounted-return/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/learning-reinforcement-learning/rl-discounted-return/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/learning-reinforcement-learning/rl-discounted-return/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/learning-reinforcement-learning/rl-discounted-return/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-reinforcement-learning/rl-discounted-return/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-reinforcement-learning/rl-discounted-return/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Bellman targets and bootstrapping</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/learning-reinforcement-learning/rl-bellman-bootstrap/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/learning-reinforcement-learning/rl-bellman-bootstrap/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/learning-reinforcement-learning/rl-bellman-bootstrap/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/learning-reinforcement-learning/rl-bellman-bootstrap/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/learning-reinforcement-learning/rl-bellman-bootstrap/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/learning-reinforcement-learning/rl-bellman-bootstrap/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-reinforcement-learning/rl-bellman-bootstrap/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-reinforcement-learning/rl-bellman-bootstrap/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">On-policy and off-policy learning</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/learning-reinforcement-learning/rl-on-policy-off-policy/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/learning-reinforcement-learning/rl-on-policy-off-policy/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/learning-reinforcement-learning/rl-on-policy-off-policy/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/learning-reinforcement-learning/rl-on-policy-off-policy/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/learning-reinforcement-learning/rl-on-policy-off-policy/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/learning-reinforcement-learning/rl-on-policy-off-policy/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-reinforcement-learning/rl-on-policy-off-policy/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-reinforcement-learning/rl-on-policy-off-policy/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Policy gradient and advantage</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/learning-reinforcement-learning/rl-policy-gradient-advantage/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/learning-reinforcement-learning/rl-policy-gradient-advantage/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/learning-reinforcement-learning/rl-policy-gradient-advantage/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/learning-reinforcement-learning/rl-policy-gradient-advantage/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/learning-reinforcement-learning/rl-policy-gradient-advantage/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/learning-reinforcement-learning/rl-policy-gradient-advantage/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-reinforcement-learning/rl-policy-gradient-advantage/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-reinforcement-learning/rl-policy-gradient-advantage/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">PPO clipped surrogate objective</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/learning-reinforcement-learning/rl-ppo-clipping/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/learning-reinforcement-learning/rl-ppo-clipping/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/learning-reinforcement-learning/rl-ppo-clipping/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/learning-reinforcement-learning/rl-ppo-clipping/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/learning-reinforcement-learning/rl-ppo-clipping/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/learning-reinforcement-learning/rl-ppo-clipping/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-reinforcement-learning/rl-ppo-clipping/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-reinforcement-learning/rl-ppo-clipping/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1550,32 +9501,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Markov state</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Markov state](knowledge-atlas/planning-mdp-pomdp/mdp-state-sufficiency/index.md)
+[Read this section](knowledge-atlas/planning-mdp-pomdp/mdp-state-sufficiency/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Belief update](knowledge-atlas/planning-mdp-pomdp/pomdp-belief-update/index.md)
+[Prerequisites](knowledge-atlas/planning-mdp-pomdp/mdp-state-sufficiency/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Reward and return](knowledge-atlas/planning-mdp-pomdp/mdp-reward-return/index.md)
+[Principle](knowledge-atlas/planning-mdp-pomdp/mdp-state-sufficiency/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Termination versus truncation](knowledge-atlas/planning-mdp-pomdp/mdp-termination-truncation/index.md)
+[Worked example](knowledge-atlas/planning-mdp-pomdp/mdp-state-sufficiency/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/planning-mdp-pomdp/mdp-state-sufficiency/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/planning-mdp-pomdp/mdp-state-sufficiency/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/planning-mdp-pomdp/mdp-state-sufficiency/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/planning-mdp-pomdp/mdp-state-sufficiency/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Belief update</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/planning-mdp-pomdp/pomdp-belief-update/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/planning-mdp-pomdp/pomdp-belief-update/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/planning-mdp-pomdp/pomdp-belief-update/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/planning-mdp-pomdp/pomdp-belief-update/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/planning-mdp-pomdp/pomdp-belief-update/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/planning-mdp-pomdp/pomdp-belief-update/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/planning-mdp-pomdp/pomdp-belief-update/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/planning-mdp-pomdp/pomdp-belief-update/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Reward and return</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/planning-mdp-pomdp/mdp-reward-return/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/planning-mdp-pomdp/mdp-reward-return/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/planning-mdp-pomdp/mdp-reward-return/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/planning-mdp-pomdp/mdp-reward-return/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/planning-mdp-pomdp/mdp-reward-return/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/planning-mdp-pomdp/mdp-reward-return/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/planning-mdp-pomdp/mdp-reward-return/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/planning-mdp-pomdp/mdp-reward-return/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Termination versus truncation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/planning-mdp-pomdp/mdp-termination-truncation/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/planning-mdp-pomdp/mdp-termination-truncation/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/planning-mdp-pomdp/mdp-termination-truncation/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/planning-mdp-pomdp/mdp-termination-truncation/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/planning-mdp-pomdp/mdp-termination-truncation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/planning-mdp-pomdp/mdp-termination-truncation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/planning-mdp-pomdp/mdp-termination-truncation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/planning-mdp-pomdp/mdp-termination-truncation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1595,32 +9782,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Path versus trajectory</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Path versus trajectory](knowledge-atlas/planning-motion-trajectory/planning-path-timing/index.md)
+[Read this section](knowledge-atlas/planning-motion-trajectory/planning-path-timing/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Configuration-space collision](knowledge-atlas/planning-motion-trajectory/planning-configuration-obstacles/index.md)
+[Prerequisites](knowledge-atlas/planning-motion-trajectory/planning-path-timing/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Cost versus feasibility](knowledge-atlas/planning-motion-trajectory/planning-cost-constraints/index.md)
+[Principle](knowledge-atlas/planning-motion-trajectory/planning-path-timing/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Local minima and initialization](knowledge-atlas/planning-motion-trajectory/planning-local-minima/index.md)
+[Worked example](knowledge-atlas/planning-motion-trajectory/planning-path-timing/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/planning-motion-trajectory/planning-path-timing/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/planning-motion-trajectory/planning-path-timing/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/planning-motion-trajectory/planning-path-timing/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/planning-motion-trajectory/planning-path-timing/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Configuration-space collision</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/planning-motion-trajectory/planning-configuration-obstacles/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/planning-motion-trajectory/planning-configuration-obstacles/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/planning-motion-trajectory/planning-configuration-obstacles/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/planning-motion-trajectory/planning-configuration-obstacles/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/planning-motion-trajectory/planning-configuration-obstacles/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/planning-motion-trajectory/planning-configuration-obstacles/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/planning-motion-trajectory/planning-configuration-obstacles/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/planning-motion-trajectory/planning-configuration-obstacles/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Cost versus feasibility</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/planning-motion-trajectory/planning-cost-constraints/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/planning-motion-trajectory/planning-cost-constraints/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/planning-motion-trajectory/planning-cost-constraints/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/planning-motion-trajectory/planning-cost-constraints/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/planning-motion-trajectory/planning-cost-constraints/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/planning-motion-trajectory/planning-cost-constraints/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/planning-motion-trajectory/planning-cost-constraints/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/planning-motion-trajectory/planning-cost-constraints/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Local minima and initialization</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/planning-motion-trajectory/planning-local-minima/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/planning-motion-trajectory/planning-local-minima/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/planning-motion-trajectory/planning-local-minima/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/planning-motion-trajectory/planning-local-minima/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/planning-motion-trajectory/planning-local-minima/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/planning-motion-trajectory/planning-local-minima/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/planning-motion-trajectory/planning-local-minima/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/planning-motion-trajectory/planning-local-minima/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1640,60 +10063,532 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Predictive state representation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Predictive state representation](knowledge-atlas/planning-world-models/world-state-representation/index.md)
+[Read this section](knowledge-atlas/planning-world-models/world-state-representation/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Action-conditioned prediction](knowledge-atlas/planning-world-models/world-action-conditioning/index.md)
+[Prerequisites](knowledge-atlas/planning-world-models/world-state-representation/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[One-step error versus rollout error](knowledge-atlas/planning-world-models/world-one-step-rollout/index.md)
+[Principle](knowledge-atlas/planning-world-models/world-state-representation/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Open-loop and closed-loop evaluation](knowledge-atlas/planning-world-models/world-open-closed-evaluation/index.md)
+[Worked example](knowledge-atlas/planning-world-models/world-state-representation/index.md#lesson-example)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Aleatoric and epistemic uncertainty](knowledge-atlas/planning-world-models/world-uncertainty-types/index.md)
+[Diagram](knowledge-atlas/planning-world-models/world-state-representation/index.md#lesson-diagram)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Model exploitation](knowledge-atlas/planning-world-models/world-model-exploitation/index.md)
+[Misconception](knowledge-atlas/planning-world-models/world-state-representation/index.md#lesson-misconception)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Model predictive control](knowledge-atlas/planning-world-models/world-mpc/index.md)
+[Self-check](knowledge-atlas/planning-world-models/world-state-representation/index.md#lesson-self-check)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[World model versus world-action model](knowledge-atlas/planning-world-models/world-wam-contract/index.md)
+[Primary sources](knowledge-atlas/planning-world-models/world-state-representation/index.md#lesson-sources)
 
 </div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Action-conditioned prediction</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/planning-world-models/world-action-conditioning/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/planning-world-models/world-action-conditioning/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/planning-world-models/world-action-conditioning/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/planning-world-models/world-action-conditioning/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/planning-world-models/world-action-conditioning/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/planning-world-models/world-action-conditioning/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/planning-world-models/world-action-conditioning/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/planning-world-models/world-action-conditioning/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">One-step error versus rollout error</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/planning-world-models/world-one-step-rollout/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/planning-world-models/world-one-step-rollout/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/planning-world-models/world-one-step-rollout/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/planning-world-models/world-one-step-rollout/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/planning-world-models/world-one-step-rollout/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/planning-world-models/world-one-step-rollout/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/planning-world-models/world-one-step-rollout/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/planning-world-models/world-one-step-rollout/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Open-loop and closed-loop evaluation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/planning-world-models/world-open-closed-evaluation/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/planning-world-models/world-open-closed-evaluation/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/planning-world-models/world-open-closed-evaluation/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/planning-world-models/world-open-closed-evaluation/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/planning-world-models/world-open-closed-evaluation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/planning-world-models/world-open-closed-evaluation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/planning-world-models/world-open-closed-evaluation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/planning-world-models/world-open-closed-evaluation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Aleatoric and epistemic uncertainty</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/planning-world-models/world-uncertainty-types/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/planning-world-models/world-uncertainty-types/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/planning-world-models/world-uncertainty-types/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/planning-world-models/world-uncertainty-types/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/planning-world-models/world-uncertainty-types/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/planning-world-models/world-uncertainty-types/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/planning-world-models/world-uncertainty-types/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/planning-world-models/world-uncertainty-types/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Model exploitation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/planning-world-models/world-model-exploitation/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/planning-world-models/world-model-exploitation/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/planning-world-models/world-model-exploitation/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/planning-world-models/world-model-exploitation/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/planning-world-models/world-model-exploitation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/planning-world-models/world-model-exploitation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/planning-world-models/world-model-exploitation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/planning-world-models/world-model-exploitation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Model predictive control</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/planning-world-models/world-mpc/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/planning-world-models/world-mpc/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/planning-world-models/world-mpc/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/planning-world-models/world-mpc/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/planning-world-models/world-mpc/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/planning-world-models/world-mpc/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/planning-world-models/world-mpc/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/planning-world-models/world-mpc/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">World model versus world-action model</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/planning-world-models/world-wam-contract/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/planning-world-models/world-wam-contract/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/planning-world-models/world-wam-contract/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/planning-world-models/world-wam-contract/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/planning-world-models/world-wam-contract/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/planning-world-models/world-wam-contract/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/planning-world-models/world-wam-contract/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/planning-world-models/world-wam-contract/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1723,32 +10618,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Action semantics</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Action semantics](knowledge-atlas/learning-cross-embodiment/cross-action-semantics/index.md)
+[Read this section](knowledge-atlas/learning-cross-embodiment/cross-action-semantics/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Missing-modality mask](knowledge-atlas/learning-cross-embodiment/cross-observation-mask/index.md)
+[Prerequisites](knowledge-atlas/learning-cross-embodiment/cross-action-semantics/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Temporal alignment](knowledge-atlas/learning-cross-embodiment/cross-rate-resampling/index.md)
+[Principle](knowledge-atlas/learning-cross-embodiment/cross-action-semantics/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Normalization and embodiment limits](knowledge-atlas/learning-cross-embodiment/cross-normalize-feasibility/index.md)
+[Worked example](knowledge-atlas/learning-cross-embodiment/cross-action-semantics/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/learning-cross-embodiment/cross-action-semantics/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/learning-cross-embodiment/cross-action-semantics/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-cross-embodiment/cross-action-semantics/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-cross-embodiment/cross-action-semantics/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Missing-modality mask</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/learning-cross-embodiment/cross-observation-mask/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/learning-cross-embodiment/cross-observation-mask/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/learning-cross-embodiment/cross-observation-mask/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/learning-cross-embodiment/cross-observation-mask/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/learning-cross-embodiment/cross-observation-mask/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/learning-cross-embodiment/cross-observation-mask/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-cross-embodiment/cross-observation-mask/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-cross-embodiment/cross-observation-mask/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Temporal alignment</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/learning-cross-embodiment/cross-rate-resampling/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/learning-cross-embodiment/cross-rate-resampling/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/learning-cross-embodiment/cross-rate-resampling/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/learning-cross-embodiment/cross-rate-resampling/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/learning-cross-embodiment/cross-rate-resampling/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/learning-cross-embodiment/cross-rate-resampling/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-cross-embodiment/cross-rate-resampling/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-cross-embodiment/cross-rate-resampling/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Normalization and embodiment limits</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/learning-cross-embodiment/cross-normalize-feasibility/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/learning-cross-embodiment/cross-normalize-feasibility/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/learning-cross-embodiment/cross-normalize-feasibility/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/learning-cross-embodiment/cross-normalize-feasibility/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/learning-cross-embodiment/cross-normalize-feasibility/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/learning-cross-embodiment/cross-normalize-feasibility/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/learning-cross-embodiment/cross-normalize-feasibility/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/learning-cross-embodiment/cross-normalize-feasibility/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1768,32 +10899,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Preconditions and effects</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Preconditions and effects](knowledge-atlas/planning-task-and-motion/tamp-precondition-effect/index.md)
+[Read this section](knowledge-atlas/planning-task-and-motion/tamp-precondition-effect/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Geometric grounding](knowledge-atlas/planning-task-and-motion/tamp-geometric-binding/index.md)
+[Prerequisites](knowledge-atlas/planning-task-and-motion/tamp-precondition-effect/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Affordance-weighted skill selection](knowledge-atlas/planning-task-and-motion/tamp-affordance-ranking/index.md)
+[Principle](knowledge-atlas/planning-task-and-motion/tamp-precondition-effect/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Task-motion coupling](knowledge-atlas/planning-task-and-motion/tamp-blocker-reordering/index.md)
+[Worked example](knowledge-atlas/planning-task-and-motion/tamp-precondition-effect/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/planning-task-and-motion/tamp-precondition-effect/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/planning-task-and-motion/tamp-precondition-effect/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/planning-task-and-motion/tamp-precondition-effect/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/planning-task-and-motion/tamp-precondition-effect/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Geometric grounding</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/planning-task-and-motion/tamp-geometric-binding/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/planning-task-and-motion/tamp-geometric-binding/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/planning-task-and-motion/tamp-geometric-binding/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/planning-task-and-motion/tamp-geometric-binding/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/planning-task-and-motion/tamp-geometric-binding/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/planning-task-and-motion/tamp-geometric-binding/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/planning-task-and-motion/tamp-geometric-binding/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/planning-task-and-motion/tamp-geometric-binding/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Affordance-weighted skill selection</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/planning-task-and-motion/tamp-affordance-ranking/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/planning-task-and-motion/tamp-affordance-ranking/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/planning-task-and-motion/tamp-affordance-ranking/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/planning-task-and-motion/tamp-affordance-ranking/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/planning-task-and-motion/tamp-affordance-ranking/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/planning-task-and-motion/tamp-affordance-ranking/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/planning-task-and-motion/tamp-affordance-ranking/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/planning-task-and-motion/tamp-affordance-ranking/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Task-motion coupling</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/planning-task-and-motion/tamp-blocker-reordering/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/planning-task-and-motion/tamp-blocker-reordering/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/planning-task-and-motion/tamp-blocker-reordering/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/planning-task-and-motion/tamp-blocker-reordering/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/planning-task-and-motion/tamp-blocker-reordering/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/planning-task-and-motion/tamp-blocker-reordering/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/planning-task-and-motion/tamp-blocker-reordering/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/planning-task-and-motion/tamp-blocker-reordering/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1813,32 +11180,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Grounded state and freshness</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Grounded state and freshness](knowledge-atlas/planning-reasoning-recovery/recovery-state-grounding/index.md)
+[Read this section](knowledge-atlas/planning-reasoning-recovery/recovery-state-grounding/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Persistence and hysteresis](knowledge-atlas/planning-reasoning-recovery/recovery-monitor-hysteresis/index.md)
+[Prerequisites](knowledge-atlas/planning-reasoning-recovery/recovery-state-grounding/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Bounded recovery](knowledge-atlas/planning-reasoning-recovery/recovery-bounded-retries/index.md)
+[Principle](knowledge-atlas/planning-reasoning-recovery/recovery-state-grounding/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Failure localization](knowledge-atlas/planning-reasoning-recovery/recovery-causal-diagnosis/index.md)
+[Worked example](knowledge-atlas/planning-reasoning-recovery/recovery-state-grounding/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/planning-reasoning-recovery/recovery-state-grounding/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/planning-reasoning-recovery/recovery-state-grounding/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/planning-reasoning-recovery/recovery-state-grounding/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/planning-reasoning-recovery/recovery-state-grounding/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Persistence and hysteresis</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/planning-reasoning-recovery/recovery-monitor-hysteresis/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/planning-reasoning-recovery/recovery-monitor-hysteresis/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/planning-reasoning-recovery/recovery-monitor-hysteresis/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/planning-reasoning-recovery/recovery-monitor-hysteresis/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/planning-reasoning-recovery/recovery-monitor-hysteresis/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/planning-reasoning-recovery/recovery-monitor-hysteresis/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/planning-reasoning-recovery/recovery-monitor-hysteresis/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/planning-reasoning-recovery/recovery-monitor-hysteresis/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Bounded recovery</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/planning-reasoning-recovery/recovery-bounded-retries/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/planning-reasoning-recovery/recovery-bounded-retries/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/planning-reasoning-recovery/recovery-bounded-retries/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/planning-reasoning-recovery/recovery-bounded-retries/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/planning-reasoning-recovery/recovery-bounded-retries/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/planning-reasoning-recovery/recovery-bounded-retries/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/planning-reasoning-recovery/recovery-bounded-retries/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/planning-reasoning-recovery/recovery-bounded-retries/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Failure localization</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/planning-reasoning-recovery/recovery-causal-diagnosis/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/planning-reasoning-recovery/recovery-causal-diagnosis/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/planning-reasoning-recovery/recovery-causal-diagnosis/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/planning-reasoning-recovery/recovery-causal-diagnosis/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/planning-reasoning-recovery/recovery-causal-diagnosis/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/planning-reasoning-recovery/recovery-causal-diagnosis/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/planning-reasoning-recovery/recovery-causal-diagnosis/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/planning-reasoning-recovery/recovery-causal-diagnosis/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1858,32 +11461,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Pre-grasp approach</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Pre-grasp approach](knowledge-atlas/task-manipulation/manipulation-pregrasp/index.md)
+[Read this section](knowledge-atlas/task-manipulation/manipulation-pregrasp/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Frictional grasp support](knowledge-atlas/task-manipulation/manipulation-friction-grasp/index.md)
+[Prerequisites](knowledge-atlas/task-manipulation/manipulation-pregrasp/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Compliance and impedance](knowledge-atlas/task-manipulation/manipulation-compliance/index.md)
+[Principle](knowledge-atlas/task-manipulation/manipulation-pregrasp/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Placement and release verification](knowledge-atlas/task-manipulation/manipulation-release-verification/index.md)
+[Worked example](knowledge-atlas/task-manipulation/manipulation-pregrasp/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/task-manipulation/manipulation-pregrasp/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/task-manipulation/manipulation-pregrasp/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/task-manipulation/manipulation-pregrasp/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/task-manipulation/manipulation-pregrasp/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Frictional grasp support</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/task-manipulation/manipulation-friction-grasp/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/task-manipulation/manipulation-friction-grasp/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/task-manipulation/manipulation-friction-grasp/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/task-manipulation/manipulation-friction-grasp/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/task-manipulation/manipulation-friction-grasp/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/task-manipulation/manipulation-friction-grasp/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/task-manipulation/manipulation-friction-grasp/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/task-manipulation/manipulation-friction-grasp/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Compliance and impedance</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/task-manipulation/manipulation-compliance/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/task-manipulation/manipulation-compliance/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/task-manipulation/manipulation-compliance/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/task-manipulation/manipulation-compliance/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/task-manipulation/manipulation-compliance/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/task-manipulation/manipulation-compliance/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/task-manipulation/manipulation-compliance/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/task-manipulation/manipulation-compliance/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Placement and release verification</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/task-manipulation/manipulation-release-verification/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/task-manipulation/manipulation-release-verification/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/task-manipulation/manipulation-release-verification/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/task-manipulation/manipulation-release-verification/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/task-manipulation/manipulation-release-verification/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/task-manipulation/manipulation-release-verification/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/task-manipulation/manipulation-release-verification/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/task-manipulation/manipulation-release-verification/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1903,32 +11742,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Kinematic retargeting objective</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Kinematic retargeting objective](knowledge-atlas/task-dexterity-teleoperation/dex-retarget-objective/index.md)
+[Read this section](knowledge-atlas/task-dexterity-teleoperation/dex-retarget-objective/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Joint and self-collision feasibility](knowledge-atlas/task-dexterity-teleoperation/dex-constraint-projection/index.md)
+[Prerequisites](knowledge-atlas/task-dexterity-teleoperation/dex-retarget-objective/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Smoothing versus lag](knowledge-atlas/task-dexterity-teleoperation/dex-filter-lag/index.md)
+[Principle](knowledge-atlas/task-dexterity-teleoperation/dex-retarget-objective/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[End-to-end teleoperation latency](knowledge-atlas/task-dexterity-teleoperation/dex-end-to-end-latency/index.md)
+[Worked example](knowledge-atlas/task-dexterity-teleoperation/dex-retarget-objective/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/task-dexterity-teleoperation/dex-retarget-objective/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/task-dexterity-teleoperation/dex-retarget-objective/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/task-dexterity-teleoperation/dex-retarget-objective/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/task-dexterity-teleoperation/dex-retarget-objective/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Joint and self-collision feasibility</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/task-dexterity-teleoperation/dex-constraint-projection/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/task-dexterity-teleoperation/dex-constraint-projection/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/task-dexterity-teleoperation/dex-constraint-projection/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/task-dexterity-teleoperation/dex-constraint-projection/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/task-dexterity-teleoperation/dex-constraint-projection/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/task-dexterity-teleoperation/dex-constraint-projection/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/task-dexterity-teleoperation/dex-constraint-projection/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/task-dexterity-teleoperation/dex-constraint-projection/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Smoothing versus lag</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/task-dexterity-teleoperation/dex-filter-lag/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/task-dexterity-teleoperation/dex-filter-lag/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/task-dexterity-teleoperation/dex-filter-lag/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/task-dexterity-teleoperation/dex-filter-lag/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/task-dexterity-teleoperation/dex-filter-lag/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/task-dexterity-teleoperation/dex-filter-lag/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/task-dexterity-teleoperation/dex-filter-lag/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/task-dexterity-teleoperation/dex-filter-lag/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">End-to-end teleoperation latency</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/task-dexterity-teleoperation/dex-end-to-end-latency/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/task-dexterity-teleoperation/dex-end-to-end-latency/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/task-dexterity-teleoperation/dex-end-to-end-latency/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/task-dexterity-teleoperation/dex-end-to-end-latency/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/task-dexterity-teleoperation/dex-end-to-end-latency/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/task-dexterity-teleoperation/dex-end-to-end-latency/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/task-dexterity-teleoperation/dex-end-to-end-latency/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/task-dexterity-teleoperation/dex-end-to-end-latency/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1948,39 +12023,334 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Occupancy and unknown space</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Occupancy and unknown space](knowledge-atlas/task-navigation/navigation-occupancy-unknown/index.md)
+[Read this section](knowledge-atlas/task-navigation/navigation-occupancy-unknown/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Odometry drift and localization](knowledge-atlas/task-navigation/navigation-odometry-drift/index.md)
+[Prerequisites](knowledge-atlas/task-navigation/navigation-occupancy-unknown/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Footprint and clearance](knowledge-atlas/task-navigation/navigation-footprint-inflation/index.md)
+[Principle](knowledge-atlas/task-navigation/navigation-occupancy-unknown/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Global planning and local control](knowledge-atlas/task-navigation/navigation-global-local/index.md)
+[Worked example](knowledge-atlas/task-navigation/navigation-occupancy-unknown/index.md#lesson-example)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Reaction and braking distance](knowledge-atlas/task-navigation/navigation-stopping-distance/index.md)
+[Diagram](knowledge-atlas/task-navigation/navigation-occupancy-unknown/index.md#lesson-diagram)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/task-navigation/navigation-occupancy-unknown/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/task-navigation/navigation-occupancy-unknown/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/task-navigation/navigation-occupancy-unknown/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Odometry drift and localization</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/task-navigation/navigation-odometry-drift/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/task-navigation/navigation-odometry-drift/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/task-navigation/navigation-odometry-drift/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/task-navigation/navigation-odometry-drift/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/task-navigation/navigation-odometry-drift/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/task-navigation/navigation-odometry-drift/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/task-navigation/navigation-odometry-drift/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/task-navigation/navigation-odometry-drift/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Footprint and clearance</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/task-navigation/navigation-footprint-inflation/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/task-navigation/navigation-footprint-inflation/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/task-navigation/navigation-footprint-inflation/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/task-navigation/navigation-footprint-inflation/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/task-navigation/navigation-footprint-inflation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/task-navigation/navigation-footprint-inflation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/task-navigation/navigation-footprint-inflation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/task-navigation/navigation-footprint-inflation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Global planning and local control</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/task-navigation/navigation-global-local/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/task-navigation/navigation-global-local/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/task-navigation/navigation-global-local/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/task-navigation/navigation-global-local/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/task-navigation/navigation-global-local/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/task-navigation/navigation-global-local/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/task-navigation/navigation-global-local/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/task-navigation/navigation-global-local/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Reaction and braking distance</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/task-navigation/navigation-stopping-distance/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/task-navigation/navigation-stopping-distance/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/task-navigation/navigation-stopping-distance/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/task-navigation/navigation-stopping-distance/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/task-navigation/navigation-stopping-distance/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/task-navigation/navigation-stopping-distance/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/task-navigation/navigation-stopping-distance/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/task-navigation/navigation-stopping-distance/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -2000,39 +12370,334 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Static support polygon</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Static support polygon](knowledge-atlas/task-locomotion-humanoids/locomotion-support-polygon/index.md)
+[Read this section](knowledge-atlas/task-locomotion-humanoids/locomotion-support-polygon/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Capture point in the LIP model](knowledge-atlas/task-locomotion-humanoids/locomotion-capture-point/index.md)
+[Prerequisites](knowledge-atlas/task-locomotion-humanoids/locomotion-support-polygon/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Friction cone](knowledge-atlas/task-locomotion-humanoids/locomotion-friction-cone/index.md)
+[Principle](knowledge-atlas/task-locomotion-humanoids/locomotion-support-polygon/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Hybrid contact phases](knowledge-atlas/task-locomotion-humanoids/locomotion-contact-schedule/index.md)
+[Worked example](knowledge-atlas/task-locomotion-humanoids/locomotion-support-polygon/index.md#lesson-example)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Actuator saturation and tracking](knowledge-atlas/task-locomotion-humanoids/locomotion-actuator-limits/index.md)
+[Diagram](knowledge-atlas/task-locomotion-humanoids/locomotion-support-polygon/index.md#lesson-diagram)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/task-locomotion-humanoids/locomotion-support-polygon/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/task-locomotion-humanoids/locomotion-support-polygon/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/task-locomotion-humanoids/locomotion-support-polygon/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Capture point in the LIP model</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/task-locomotion-humanoids/locomotion-capture-point/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/task-locomotion-humanoids/locomotion-capture-point/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/task-locomotion-humanoids/locomotion-capture-point/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/task-locomotion-humanoids/locomotion-capture-point/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/task-locomotion-humanoids/locomotion-capture-point/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/task-locomotion-humanoids/locomotion-capture-point/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/task-locomotion-humanoids/locomotion-capture-point/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/task-locomotion-humanoids/locomotion-capture-point/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Friction cone</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/task-locomotion-humanoids/locomotion-friction-cone/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/task-locomotion-humanoids/locomotion-friction-cone/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/task-locomotion-humanoids/locomotion-friction-cone/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/task-locomotion-humanoids/locomotion-friction-cone/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/task-locomotion-humanoids/locomotion-friction-cone/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/task-locomotion-humanoids/locomotion-friction-cone/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/task-locomotion-humanoids/locomotion-friction-cone/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/task-locomotion-humanoids/locomotion-friction-cone/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Hybrid contact phases</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/task-locomotion-humanoids/locomotion-contact-schedule/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/task-locomotion-humanoids/locomotion-contact-schedule/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/task-locomotion-humanoids/locomotion-contact-schedule/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/task-locomotion-humanoids/locomotion-contact-schedule/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/task-locomotion-humanoids/locomotion-contact-schedule/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/task-locomotion-humanoids/locomotion-contact-schedule/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/task-locomotion-humanoids/locomotion-contact-schedule/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/task-locomotion-humanoids/locomotion-contact-schedule/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Actuator saturation and tracking</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/task-locomotion-humanoids/locomotion-actuator-limits/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/task-locomotion-humanoids/locomotion-actuator-limits/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/task-locomotion-humanoids/locomotion-actuator-limits/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/task-locomotion-humanoids/locomotion-actuator-limits/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/task-locomotion-humanoids/locomotion-actuator-limits/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/task-locomotion-humanoids/locomotion-actuator-limits/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/task-locomotion-humanoids/locomotion-actuator-limits/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/task-locomotion-humanoids/locomotion-actuator-limits/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -2062,32 +12727,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Operational success criterion</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Operational success criterion](knowledge-atlas/eval-task-metrics/metric-success-definition/index.md)
+[Read this section](knowledge-atlas/eval-task-metrics/metric-success-definition/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Failure taxonomy](knowledge-atlas/eval-task-metrics/metric-stage-failures/index.md)
+[Prerequisites](knowledge-atlas/eval-task-metrics/metric-success-definition/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Success weighted by path length](knowledge-atlas/eval-task-metrics/metric-success-efficiency/index.md)
+[Principle](knowledge-atlas/eval-task-metrics/metric-success-definition/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Tail latency and deadlines](knowledge-atlas/eval-task-metrics/metric-tail-latency/index.md)
+[Worked example](knowledge-atlas/eval-task-metrics/metric-success-definition/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/eval-task-metrics/metric-success-definition/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/eval-task-metrics/metric-success-definition/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/eval-task-metrics/metric-success-definition/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/eval-task-metrics/metric-success-definition/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Failure taxonomy</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/eval-task-metrics/metric-stage-failures/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/eval-task-metrics/metric-stage-failures/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/eval-task-metrics/metric-stage-failures/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/eval-task-metrics/metric-stage-failures/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/eval-task-metrics/metric-stage-failures/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/eval-task-metrics/metric-stage-failures/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/eval-task-metrics/metric-stage-failures/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/eval-task-metrics/metric-stage-failures/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Success weighted by path length</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/eval-task-metrics/metric-success-efficiency/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/eval-task-metrics/metric-success-efficiency/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/eval-task-metrics/metric-success-efficiency/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/eval-task-metrics/metric-success-efficiency/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/eval-task-metrics/metric-success-efficiency/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/eval-task-metrics/metric-success-efficiency/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/eval-task-metrics/metric-success-efficiency/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/eval-task-metrics/metric-success-efficiency/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Tail latency and deadlines</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/eval-task-metrics/metric-tail-latency/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/eval-task-metrics/metric-tail-latency/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/eval-task-metrics/metric-tail-latency/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/eval-task-metrics/metric-tail-latency/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/eval-task-metrics/metric-tail-latency/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/eval-task-metrics/metric-tail-latency/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/eval-task-metrics/metric-tail-latency/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/eval-task-metrics/metric-tail-latency/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -2107,32 +13008,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Holdout factors</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Holdout factors](knowledge-atlas/eval-generalization-robustness/generalization-holdout-axis/index.md)
+[Read this section](knowledge-atlas/eval-generalization-robustness/generalization-holdout-axis/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Interpolation versus extrapolation](knowledge-atlas/eval-generalization-robustness/generalization-interpolation-ood/index.md)
+[Prerequisites](knowledge-atlas/eval-generalization-robustness/generalization-holdout-axis/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Perturbation response](knowledge-atlas/eval-generalization-robustness/generalization-robustness-curve/index.md)
+[Principle](knowledge-atlas/eval-generalization-robustness/generalization-holdout-axis/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Episode-level data leakage](knowledge-atlas/eval-generalization-robustness/generalization-leakage/index.md)
+[Worked example](knowledge-atlas/eval-generalization-robustness/generalization-holdout-axis/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/eval-generalization-robustness/generalization-holdout-axis/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/eval-generalization-robustness/generalization-holdout-axis/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/eval-generalization-robustness/generalization-holdout-axis/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/eval-generalization-robustness/generalization-holdout-axis/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Interpolation versus extrapolation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/eval-generalization-robustness/generalization-interpolation-ood/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/eval-generalization-robustness/generalization-interpolation-ood/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/eval-generalization-robustness/generalization-interpolation-ood/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/eval-generalization-robustness/generalization-interpolation-ood/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/eval-generalization-robustness/generalization-interpolation-ood/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/eval-generalization-robustness/generalization-interpolation-ood/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/eval-generalization-robustness/generalization-interpolation-ood/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/eval-generalization-robustness/generalization-interpolation-ood/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Perturbation response</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/eval-generalization-robustness/generalization-robustness-curve/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/eval-generalization-robustness/generalization-robustness-curve/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/eval-generalization-robustness/generalization-robustness-curve/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/eval-generalization-robustness/generalization-robustness-curve/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/eval-generalization-robustness/generalization-robustness-curve/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/eval-generalization-robustness/generalization-robustness-curve/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/eval-generalization-robustness/generalization-robustness-curve/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/eval-generalization-robustness/generalization-robustness-curve/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Episode-level data leakage</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/eval-generalization-robustness/generalization-leakage/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/eval-generalization-robustness/generalization-leakage/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/eval-generalization-robustness/generalization-leakage/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/eval-generalization-robustness/generalization-leakage/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/eval-generalization-robustness/generalization-leakage/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/eval-generalization-robustness/generalization-leakage/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/eval-generalization-robustness/generalization-leakage/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/eval-generalization-robustness/generalization-leakage/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -2152,46 +13289,400 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Unit of analysis</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Unit of analysis](knowledge-atlas/eval-statistics-ablations/statistics-denominator-unit/index.md)
+[Read this section](knowledge-atlas/eval-statistics-ablations/statistics-denominator-unit/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Binomial uncertainty and Wilson interval](knowledge-atlas/eval-statistics-ablations/statistics-wilson-interval/index.md)
+[Prerequisites](knowledge-atlas/eval-statistics-ablations/statistics-denominator-unit/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Paired evaluation](knowledge-atlas/eval-statistics-ablations/statistics-paired-seeds/index.md)
+[Principle](knowledge-atlas/eval-statistics-ablations/statistics-denominator-unit/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Factorial ablation and interaction](knowledge-atlas/eval-statistics-ablations/statistics-factorial-ablation/index.md)
+[Worked example](knowledge-atlas/eval-statistics-ablations/statistics-denominator-unit/index.md#lesson-example)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Multiple comparisons](knowledge-atlas/eval-statistics-ablations/statistics-multiple-testing/index.md)
+[Diagram](knowledge-atlas/eval-statistics-ablations/statistics-denominator-unit/index.md#lesson-diagram)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Negative results and survivor bias](knowledge-atlas/eval-statistics-ablations/statistics-negative-runs/index.md)
+[Misconception](knowledge-atlas/eval-statistics-ablations/statistics-denominator-unit/index.md#lesson-misconception)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/eval-statistics-ablations/statistics-denominator-unit/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/eval-statistics-ablations/statistics-denominator-unit/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Binomial uncertainty and Wilson interval</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/eval-statistics-ablations/statistics-wilson-interval/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/eval-statistics-ablations/statistics-wilson-interval/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/eval-statistics-ablations/statistics-wilson-interval/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/eval-statistics-ablations/statistics-wilson-interval/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/eval-statistics-ablations/statistics-wilson-interval/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/eval-statistics-ablations/statistics-wilson-interval/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/eval-statistics-ablations/statistics-wilson-interval/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/eval-statistics-ablations/statistics-wilson-interval/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Paired evaluation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/eval-statistics-ablations/statistics-paired-seeds/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/eval-statistics-ablations/statistics-paired-seeds/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/eval-statistics-ablations/statistics-paired-seeds/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/eval-statistics-ablations/statistics-paired-seeds/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/eval-statistics-ablations/statistics-paired-seeds/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/eval-statistics-ablations/statistics-paired-seeds/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/eval-statistics-ablations/statistics-paired-seeds/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/eval-statistics-ablations/statistics-paired-seeds/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Factorial ablation and interaction</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/eval-statistics-ablations/statistics-factorial-ablation/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/eval-statistics-ablations/statistics-factorial-ablation/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/eval-statistics-ablations/statistics-factorial-ablation/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/eval-statistics-ablations/statistics-factorial-ablation/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/eval-statistics-ablations/statistics-factorial-ablation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/eval-statistics-ablations/statistics-factorial-ablation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/eval-statistics-ablations/statistics-factorial-ablation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/eval-statistics-ablations/statistics-factorial-ablation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Multiple comparisons</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/eval-statistics-ablations/statistics-multiple-testing/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/eval-statistics-ablations/statistics-multiple-testing/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/eval-statistics-ablations/statistics-multiple-testing/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/eval-statistics-ablations/statistics-multiple-testing/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/eval-statistics-ablations/statistics-multiple-testing/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/eval-statistics-ablations/statistics-multiple-testing/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/eval-statistics-ablations/statistics-multiple-testing/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/eval-statistics-ablations/statistics-multiple-testing/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Negative results and survivor bias</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/eval-statistics-ablations/statistics-negative-runs/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/eval-statistics-ablations/statistics-negative-runs/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/eval-statistics-ablations/statistics-negative-runs/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/eval-statistics-ablations/statistics-negative-runs/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/eval-statistics-ablations/statistics-negative-runs/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/eval-statistics-ablations/statistics-negative-runs/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/eval-statistics-ablations/statistics-negative-runs/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/eval-statistics-ablations/statistics-negative-runs/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -2211,32 +13702,268 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">System identification</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[System identification](knowledge-atlas/deploy-sim-to-real/simreal-identification/index.md)
+[Read this section](knowledge-atlas/deploy-sim-to-real/simreal-identification/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Delay identification](knowledge-atlas/deploy-sim-to-real/simreal-delay-identification/index.md)
+[Prerequisites](knowledge-atlas/deploy-sim-to-real/simreal-identification/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Domain randomization](knowledge-atlas/deploy-sim-to-real/simreal-domain-randomization/index.md)
+[Principle](knowledge-atlas/deploy-sim-to-real/simreal-identification/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Held-out sim-to-real residuals](knowledge-atlas/deploy-sim-to-real/simreal-residual-validation/index.md)
+[Worked example](knowledge-atlas/deploy-sim-to-real/simreal-identification/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/deploy-sim-to-real/simreal-identification/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/deploy-sim-to-real/simreal-identification/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/deploy-sim-to-real/simreal-identification/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/deploy-sim-to-real/simreal-identification/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Delay identification</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/deploy-sim-to-real/simreal-delay-identification/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/deploy-sim-to-real/simreal-delay-identification/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/deploy-sim-to-real/simreal-delay-identification/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/deploy-sim-to-real/simreal-delay-identification/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/deploy-sim-to-real/simreal-delay-identification/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/deploy-sim-to-real/simreal-delay-identification/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/deploy-sim-to-real/simreal-delay-identification/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/deploy-sim-to-real/simreal-delay-identification/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Domain randomization</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/deploy-sim-to-real/simreal-domain-randomization/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/deploy-sim-to-real/simreal-domain-randomization/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/deploy-sim-to-real/simreal-domain-randomization/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/deploy-sim-to-real/simreal-domain-randomization/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/deploy-sim-to-real/simreal-domain-randomization/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/deploy-sim-to-real/simreal-domain-randomization/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/deploy-sim-to-real/simreal-domain-randomization/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/deploy-sim-to-real/simreal-domain-randomization/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Held-out sim-to-real residuals</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/deploy-sim-to-real/simreal-residual-validation/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/deploy-sim-to-real/simreal-residual-validation/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/deploy-sim-to-real/simreal-residual-validation/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/deploy-sim-to-real/simreal-residual-validation/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/deploy-sim-to-real/simreal-residual-validation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/deploy-sim-to-real/simreal-residual-validation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/deploy-sim-to-real/simreal-residual-validation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/deploy-sim-to-real/simreal-residual-validation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -2256,30 +13983,263 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Evidence level and execution environment</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Evidence level and execution environment](knowledge-atlas/deploy-hardware-gates/hardware-evidence-axes/index.md)
+[Read this section](knowledge-atlas/deploy-hardware-gates/hardware-evidence-axes/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Command admission](knowledge-atlas/deploy-hardware-gates/hardware-command-admission/index.md)
+[Prerequisites](knowledge-atlas/deploy-hardware-gates/hardware-evidence-axes/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Watchdog and fail-safe transition](knowledge-atlas/deploy-hardware-gates/hardware-watchdog/index.md)
+[Principle](knowledge-atlas/deploy-hardware-gates/hardware-evidence-axes/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Change control and evidence provenance](knowledge-atlas/deploy-hardware-gates/hardware-change-provenance/index.md)
+[Worked example](knowledge-atlas/deploy-hardware-gates/hardware-evidence-axes/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/deploy-hardware-gates/hardware-evidence-axes/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/deploy-hardware-gates/hardware-evidence-axes/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/deploy-hardware-gates/hardware-evidence-axes/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/deploy-hardware-gates/hardware-evidence-axes/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Command admission</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/deploy-hardware-gates/hardware-command-admission/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/deploy-hardware-gates/hardware-command-admission/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/deploy-hardware-gates/hardware-command-admission/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/deploy-hardware-gates/hardware-command-admission/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/deploy-hardware-gates/hardware-command-admission/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/deploy-hardware-gates/hardware-command-admission/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/deploy-hardware-gates/hardware-command-admission/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/deploy-hardware-gates/hardware-command-admission/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Watchdog and fail-safe transition</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/deploy-hardware-gates/hardware-watchdog/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/deploy-hardware-gates/hardware-watchdog/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/deploy-hardware-gates/hardware-watchdog/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/deploy-hardware-gates/hardware-watchdog/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/deploy-hardware-gates/hardware-watchdog/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/deploy-hardware-gates/hardware-watchdog/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/deploy-hardware-gates/hardware-watchdog/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/deploy-hardware-gates/hardware-watchdog/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Change control and evidence provenance</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/deploy-hardware-gates/hardware-change-provenance/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/deploy-hardware-gates/hardware-change-provenance/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/deploy-hardware-gates/hardware-change-provenance/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/deploy-hardware-gates/hardware-change-provenance/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/deploy-hardware-gates/hardware-change-provenance/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/deploy-hardware-gates/hardware-change-provenance/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/deploy-hardware-gates/hardware-change-provenance/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/deploy-hardware-gates/hardware-change-provenance/index.md#lesson-sources)
 
 </div>
 </li>
@@ -2289,7 +14249,10 @@ Work through six stages or open the experiment, project, or research route you n
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+</ul>
+</details>
+</li>
+<li class="project-tree__node" id="practice" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Practice and research</span>
@@ -2311,67 +14274,631 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Machine learning and data</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Machine learning and data](learning-core/01-machine-learning.md)
+[Read this section](learning-core/01-machine-learning.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Learning from samples</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](learning-core/01-machine-learning.md#learn-learning-loop)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Gradients and backpropagation](learning-core/02-gradients.md)
+[Supervised, self-supervised, unsupervised and reinforcement learning](learning-core/01-machine-learning.md#learn-learning-settings)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Loss and empirical risk](learning-core/01-machine-learning.md#learn-loss-risk)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Training engineering](learning-core/03-training.md)
+[Dataset splitting](learning-core/01-machine-learning.md#learn-dataset-splits)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Underfitting, overfitting and distribution shift</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](learning-core/01-machine-learning.md#learn-generalization)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Representations and models](learning-core/04-representations.md)
+[Class imbalance](learning-core/01-machine-learning.md#learn-imbalance)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check and answers](learning-core/01-machine-learning.md#learn-self-check)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Imitation learning](learning-core/05-imitation.md)
+[Practice and acceptance](learning-core/01-machine-learning.md#learn-practice)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Gradients and backpropagation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](learning-core/02-gradients.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Generative policies](learning-core/06-generative-policies.md)
+[Loss, gradient, optimizer and update](learning-core/02-gradients.md#learn-loss-gradient-optimizer)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Reinforcement learning and evaluation](learning-core/07-rl-evaluation.md)
+[Compute one parameter update](learning-core/02-gradients.md#learn-manual-update)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Contact, retargeting, and residuals](learning-core/08-contact-retargeting.md)
+[Two-layer network and shape checks](learning-core/02-gradients.md#learn-two-layer-network)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[VLA systems and evaluation](learning-core/09-vla-systems.md)
+[Logits and probabilities](learning-core/02-gradients.md#learn-logits-probability)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Verify gradients by finite differences](learning-core/02-gradients.md#learn-finite-difference)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Practice and acceptance](learning-core/02-gradients.md#learn-practice)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Training engineering</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](learning-core/03-training.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Batch, step, epoch and accumulation](learning-core/03-training.md#learn-batch-step-epoch)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Training-loop requirements](learning-core/03-training.md#learn-training-loop)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Optimizers and regularization](learning-core/03-training.md#learn-optimizer-regularization)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read a learning curve](learning-core/03-training.md#learn-learning-curves)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Localize training failures](learning-core/03-training.md#learn-failure-localization)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Practice and acceptance](learning-core/03-training.md#learn-practice)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Representations and models</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](learning-core/04-representations.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Representations of observed data</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](learning-core/04-representations.md#learn-representation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Pretraining, freezing, fine-tuning and LoRA](learning-core/04-representations.md#learn-parameter-adaptation)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Attention shape example](learning-core/04-representations.md#learn-attention-shapes)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Position, masks and ordering](learning-core/04-representations.md#learn-position-mask-order)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Multimodal input contract](learning-core/04-representations.md#learn-input-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Practice and acceptance](learning-core/04-representations.md#learn-practice)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Imitation learning</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](learning-core/05-imitation.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Behavior cloning and conditional actions](learning-core/05-imitation.md#learn-behavior-cloning)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[When action averaging fails](learning-core/05-imitation.md#learn-action-averaging)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Closed-loop errors and missing recovery data](learning-core/05-imitation.md#learn-distribution-shift)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Collecting recovery labels with DAgger](learning-core/05-imitation.md#learn-dagger)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Inspect a demonstration pipeline](learning-core/05-imitation.md#learn-demonstration-audit)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Practice and acceptance](learning-core/05-imitation.md#learn-practice)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Generative policies</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](learning-core/06-generative-policies.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Three time scales](learning-core/06-generative-policies.md#learn-time-scales)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[ACT and action chunks](learning-core/06-generative-policies.md#learn-act)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diffusion Policy training target](learning-core/06-generative-policies.md#learn-diffusion)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Variance and deterministic sampling](learning-core/06-generative-policies.md#learn-variance)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Flow Matching and action tokens](learning-core/06-generative-policies.md#learn-flow-token)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Practice and acceptance](learning-core/06-generative-policies.md#learn-practice)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Reinforcement learning and evaluation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](learning-core/07-rl-evaluation.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Reinforcement learning setup](learning-core/07-rl-evaluation.md#learn-rl-setting)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Returns, Bellman equation and bootstrapping](learning-core/07-rl-evaluation.md#learn-bellman)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Termination and truncation](learning-core/07-rl-evaluation.md#learn-termination)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Policy gradients, PPO and offline RL</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](learning-core/07-rl-evaluation.md#learn-policy-optimization)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[World-model error](learning-core/07-rl-evaluation.md#learn-world-model)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Evaluation and evidence](learning-core/07-rl-evaluation.md#learn-evidence)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check and practice](learning-core/07-rl-evaluation.md#learn-practice)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Contact, retargeting, and residuals</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](learning-core/08-contact-retargeting.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Four layers of a hand demonstration](learning-core/08-contact-retargeting.md#learn-demonstration-layers)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Normal and tangential contact forces](learning-core/08-contact-retargeting.md#learn-contact-force)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Two-finger holding calculation](learning-core/08-contact-retargeting.md#learn-two-finger-balance)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Residual correction and action units](learning-core/08-contact-retargeting.md#learn-residual-correction)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Compare papers by method and evidence](learning-core/08-contact-retargeting.md#learn-reading-map)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Practice and acceptance](learning-core/08-contact-retargeting.md#learn-practice)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">VLA systems and evaluation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](learning-core/09-vla-systems.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Red-cup task](learning-core/09-vla-systems.md#learn-cup-task)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Observation and action shapes](learning-core/09-vla-systems.md#learn-observation-action-shapes)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Images and text through the action head](learning-core/09-vla-systems.md#learn-multimodal-fusion)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Four action generation methods](learning-core/09-vla-systems.md#learn-generation-methods)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Source of training labels](learning-core/09-vla-systems.md#learn-training-target)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Pretraining, fine-tuning, LoRA and RL](learning-core/09-vla-systems.md#learn-adaptation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Decode a normalized action by hand](learning-core/09-vla-systems.md#learn-physical-units)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prediction, execution and observation](learning-core/09-vla-systems.md#learn-chunk-timing)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Test language dependence](learning-core/09-vla-systems.md#learn-language-ablation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Move from a gripper to a dexterous hand](learning-core/09-vla-systems.md#learn-dexterous-hand)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Practice and acceptance](learning-core/09-vla-systems.md#learn-practice)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -2391,74 +14918,619 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Coordinate frames</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Coordinate frames](learning-lab.md#frames-guide)
+[Read this section](learning-lab.md#frames-guide)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Arm kinematics](learning-lab.md#kinematics-guide)
+[Open interactive experiment](learning-lab.md#frames)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Feedback control](learning-lab.md#control-guide)
+[Rotation and translation by hand](learning-lab.md#learn-frames-example)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Action timing](learning-lab.md#timing-guide)
+[Predict, operate, explain, transfer](learning-lab.md#learn-frames-practice)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Statistical evaluation](learning-lab.md#evaluation-guide)
+[Self-check and explanation](learning-lab.md#learn-frames-self-check)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Arm kinematics</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](learning-lab.md#kinematics-guide)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Contact and residual correction](learning-lab.md#contact-guide)
+[Open interactive experiment](learning-lab.md#kinematics)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[VLA action contract and timing](learning-lab.md#vla-guide)
+[Tip coordinates and Jacobian determinant](learning-lab.md#learn-kinematics-example)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Token and attention (Chinese)](32-vla-attention-lab.md)
+[Predict, operate, explain, transfer](learning-lab.md#learn-kinematics-practice)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[ACT, diffusion and flow matching (Chinese)](33-il-action-generation.md)
+[Self-check and explanation](learning-lab.md#learn-kinematics-self-check)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Feedback control</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](learning-lab.md#control-guide)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[VLA chunk handoff](34-vla-chunk-handoff-en.md)
+[Open interactive experiment](learning-lab.md#control)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Compare linear damping and force saturation](learning-lab.md#learn-control-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Predict, operate, explain, transfer](learning-lab.md#learn-control-practice)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check and explanation](learning-lab.md#learn-control-self-check)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Action timing</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](learning-lab.md#timing-guide)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Open interactive experiment](learning-lab.md#timing)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Calculate timing and observation age](learning-lab.md#learn-timing-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Predict, operate, explain, transfer](learning-lab.md#learn-timing-practice)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check and explanation](learning-lab.md#learn-timing-self-check)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Statistical evaluation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](learning-lab.md#evaluation-guide)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Open interactive experiment](learning-lab.md#evaluation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Compute Wilson intervals for 8/10 and 80/100](learning-lab.md#learn-evaluation-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Predict, operate, explain, transfer](learning-lab.md#learn-evaluation-practice)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check and explanation](learning-lab.md#learn-evaluation-self-check)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Contact and residual correction</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](learning-lab.md#contact-guide)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Open interactive experiment](learning-lab.md#contact)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Compute force limits and the friction margin](learning-lab.md#learn-contact-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Predict, operate, explain, transfer](learning-lab.md#learn-contact-practice)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check and explanation](learning-lab.md#learn-contact-self-check)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">VLA action contract and timing</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](learning-lab.md#vla-guide)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Open interactive experiment](learning-lab.md#vla)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Compute serial timing and latency](learning-lab.md#learn-vla-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Predict, operate, explain, transfer](learning-lab.md#learn-vla-practice)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check and explanation](learning-lab.md#learn-vla-self-check)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Token and attention (Chinese)</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](32-vla-attention-lab.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Convert image patches to vectors](32-vla-attention-lab.md#learn-image-tokens)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Three-position worked example](32-vla-attention-lab.md#learn-three-positions)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Query, key, value and attention weights](32-vla-attention-lab.md#learn-query-key-value)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Attention parameter experiment](32-vla-attention-lab.md#learn-experiment)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[The effect of a mask](32-vla-attention-lab.md#learn-mask)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Place attention in the VLA map](32-vla-attention-lab.md#learn-concept-map)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check and practical acceptance](32-vla-attention-lab.md#learn-self-check)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">ACT, diffusion and flow matching (Chinese)</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](33-il-action-generation.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Setup and worked example</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Imitation learning and action-generator taxonomy](33-il-action-generation.md#learn-action-setup-hierarchy)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[One cup-grasping sequence](33-il-action-generation.md#learn-action-setup-example)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">ACT</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Predict a chunk from observations](33-il-action-generation.md#learn-action-act-intuition)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[CVAE training and deployment latent](33-il-action-generation.md#learn-action-act-training)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Temporal ensembling at one execution time](33-il-action-generation.md#learn-action-act-ensemble)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Diffusion Policy</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Training: predict the added noise](33-il-action-generation.md#learn-action-dp-training)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Inference: denoise with the scheduler](33-il-action-generation.md#learn-action-dp-inference)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Flow Matching</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Training: regress the target vector](33-il-action-generation.md#learn-action-fm-training)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Inference: integrate the learned field](33-il-action-generation.md#learn-action-fm-inference)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Method comparison and execution</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Compare ACT, diffusion and flow matching](33-il-action-generation.md#learn-action-compare-table)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Generation time and execution time](33-il-action-generation.md#learn-action-compare-time)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[SLA spatial supervision](33-il-action-generation.md#learn-action-compare-sla)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Interactive practice and self-check</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check and answers](33-il-action-generation.md#learn-action-practice-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Original papers](33-il-action-generation.md#learn-action-practice-sources)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Interactive generation and execution](33-il-action-generation.md#learn-action-practice-animation)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">VLA chunk handoff</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](34-vla-chunk-handoff-en.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[From observation to a control slot](34-vla-chunk-handoff-en.md#learn-observation-to-slot)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Compare two handoffs](34-vla-chunk-handoff-en.md#learn-handoff-experiment)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Timing and continuity](34-vla-chunk-handoff-en.md#learn-continuity)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Reading example: carrying tactile feedback across chunks](34-vla-chunk-handoff-en.md#learn-tactile-replay)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Compare the same fields in a run log](34-vla-chunk-handoff-en.md#learn-run-log)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -2478,81 +15550,1455 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Simulation and Data Generation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Simulation and Data Generation](pipelines/01-simulation-data.md)
+[Read this section](pipelines/01-simulation-data.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Vision-Language-Action Policy](pipelines/02-vla-policy.md)
+[English contract](pipelines/01-simulation-data.md#learn-english-contract)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[World Model and Model-Predictive Planning](pipelines/03-world-model-planning.md)
+[Objective and scope](pipelines/01-simulation-data.md#learn-scope)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Reinforcement Learning and Post-training](pipelines/04-rl-post-training.md)
+[Prerequisites and inputs](pipelines/01-simulation-data.md#learn-inputs)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Pipeline</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](pipelines/01-simulation-data.md#learn-implementation)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Robot Foundation Models and Cross-embodiment Adaptation](pipelines/05-rfm-cross-embodiment.md)
+[Task spec](pipelines/01-simulation-data.md#learn-stage-task-spec)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Embodied Reasoning and Task Planning](pipelines/06-embodied-reasoning.md)
+[Simulator](pipelines/01-simulation-data.md#learn-stage-simulator)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Simulation-to-Real Deployment](pipelines/07-sim-to-real.md)
+[Expert/teleop](pipelines/01-simulation-data.md#learn-stage-expert-teleop)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Dexterous Hand Retargeting](pipelines/08-dexterous-retargeting.md)
+[Episode writer](pipelines/01-simulation-data.md#learn-stage-episode-writer)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Multimodal Perception and State Estimation](pipelines/09-perception-state-estimation.md)
+[Dataset QA](pipelines/01-simulation-data.md#learn-stage-dataset-qa)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Navigation and Locomotion](pipelines/10-navigation-locomotion.md)
+[Consumer test](pipelines/01-simulation-data.md#learn-stage-consumer-test)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Running the pipeline and collecting artifacts](pipelines/01-simulation-data.md#learn-execution)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Dexterous Grasping and Fine Manipulation](pipelines/11-dexterous-manipulation.md)
+[Acceptance checks](pipelines/01-simulation-data.md#learn-acceptance)
 
 </div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Vision-Language-Action Policy</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](pipelines/02-vla-policy.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[English contract](pipelines/02-vla-policy.md#learn-english-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Objective and scope](pipelines/02-vla-policy.md#learn-scope)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites and inputs](pipelines/02-vla-policy.md#learn-inputs)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Pipeline</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](pipelines/02-vla-policy.md#learn-implementation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Contract](pipelines/02-vla-policy.md#learn-stage-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Dataset](pipelines/02-vla-policy.md#learn-stage-dataset)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Representation](pipelines/02-vla-policy.md#learn-stage-representation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Training](pipelines/02-vla-policy.md#learn-stage-training)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Closed loop](pipelines/02-vla-policy.md#learn-stage-closed-loop)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Ablation](pipelines/02-vla-policy.md#learn-stage-ablation)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Running the pipeline and collecting artifacts](pipelines/02-vla-policy.md#learn-execution)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Acceptance checks](pipelines/02-vla-policy.md#learn-acceptance)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Algorithm selection](pipelines/02-vla-policy.md#learn-algorithm-selection)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">World Model and Model-Predictive Planning</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](pipelines/03-world-model-planning.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[English contract](pipelines/03-world-model-planning.md#learn-english-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Objective and scope](pipelines/03-world-model-planning.md#learn-scope)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites and inputs](pipelines/03-world-model-planning.md#learn-inputs)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Pipeline</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](pipelines/03-world-model-planning.md#learn-implementation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Transition data](pipelines/03-world-model-planning.md#learn-stage-transition-data)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Dynamics model](pipelines/03-world-model-planning.md#learn-stage-dynamics-model)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Rollout audit](pipelines/03-world-model-planning.md#learn-stage-rollout-audit)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Planner](pipelines/03-world-model-planning.md#learn-stage-planner)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Closed loop](pipelines/03-world-model-planning.md#learn-stage-closed-loop)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Shift audit](pipelines/03-world-model-planning.md#learn-stage-shift-audit)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Running the pipeline and collecting artifacts](pipelines/03-world-model-planning.md#learn-execution)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Acceptance checks](pipelines/03-world-model-planning.md#learn-acceptance)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[When to try WAM](pipelines/03-world-model-planning.md#learn-wam)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Reinforcement Learning and Post-training</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](pipelines/04-rl-post-training.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[English contract](pipelines/04-rl-post-training.md#learn-english-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Objective and scope](pipelines/04-rl-post-training.md#learn-scope)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites and inputs](pipelines/04-rl-post-training.md#learn-inputs)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Pipeline</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](pipelines/04-rl-post-training.md#learn-implementation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[MDP audit](pipelines/04-rl-post-training.md#learn-stage-mdp-audit)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Reward design](pipelines/04-rl-post-training.md#learn-stage-reward-design)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Baselines](pipelines/04-rl-post-training.md#learn-stage-baselines)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Rollout](pipelines/04-rl-post-training.md#learn-stage-rollout)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[PPO update](pipelines/04-rl-post-training.md#learn-stage-ppo-update)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Evaluation](pipelines/04-rl-post-training.md#learn-stage-evaluation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Regression](pipelines/04-rl-post-training.md#learn-stage-regression)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Running the pipeline and collecting artifacts](pipelines/04-rl-post-training.md#learn-execution)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Acceptance checks](pipelines/04-rl-post-training.md#learn-acceptance)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Robot Foundation Models and Cross-embodiment Adaptation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](pipelines/05-rfm-cross-embodiment.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[English contract](pipelines/05-rfm-cross-embodiment.md#learn-english-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Objective and scope](pipelines/05-rfm-cross-embodiment.md#learn-scope)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites and inputs](pipelines/05-rfm-cross-embodiment.md#learn-inputs)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Pipeline</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](pipelines/05-rfm-cross-embodiment.md#learn-implementation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Observation schema](pipelines/05-rfm-cross-embodiment.md#learn-stage-observation-schema)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Preprocess](pipelines/05-rfm-cross-embodiment.md#learn-stage-preprocess)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Model adapter](pipelines/05-rfm-cross-embodiment.md#learn-stage-model-adapter)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Embodiment adapter](pipelines/05-rfm-cross-embodiment.md#learn-stage-embodiment-adapter)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Safety filter](pipelines/05-rfm-cross-embodiment.md#learn-stage-safety-filter)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Closed loop](pipelines/05-rfm-cross-embodiment.md#learn-stage-closed-loop)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Cross-robot eval](pipelines/05-rfm-cross-embodiment.md#learn-stage-cross-robot-eval)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Running the pipeline and collecting artifacts](pipelines/05-rfm-cross-embodiment.md#learn-execution)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Acceptance checks](pipelines/05-rfm-cross-embodiment.md#learn-acceptance)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Embodied Reasoning and Task Planning</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](pipelines/06-embodied-reasoning.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[English contract](pipelines/06-embodied-reasoning.md#learn-english-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Objective and scope](pipelines/06-embodied-reasoning.md#learn-scope)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites and inputs](pipelines/06-embodied-reasoning.md#learn-inputs)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Pipeline</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](pipelines/06-embodied-reasoning.md#learn-implementation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Grounding](pipelines/06-embodied-reasoning.md#learn-stage-grounding)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Task planning](pipelines/06-embodied-reasoning.md#learn-stage-task-planning)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Validation](pipelines/06-embodied-reasoning.md#learn-stage-validation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Skill execution](pipelines/06-embodied-reasoning.md#learn-stage-skill-execution)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Monitoring](pipelines/06-embodied-reasoning.md#learn-stage-monitoring)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Replanning](pipelines/06-embodied-reasoning.md#learn-stage-replanning)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Audit](pipelines/06-embodied-reasoning.md#learn-stage-audit)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Running the pipeline and collecting artifacts](pipelines/06-embodied-reasoning.md#learn-execution)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Acceptance checks](pipelines/06-embodied-reasoning.md#learn-acceptance)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Simulation-to-Real Deployment</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](pipelines/07-sim-to-real.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[English contract](pipelines/07-sim-to-real.md#learn-english-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Objective and scope](pipelines/07-sim-to-real.md#learn-scope)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites and inputs](pipelines/07-sim-to-real.md#learn-inputs)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Pipeline and stage gates</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](pipelines/07-sim-to-real.md#learn-implementation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Simulation](pipelines/07-sim-to-real.md#learn-stage-simulation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Replay](pipelines/07-sim-to-real.md#learn-stage-replay)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[HIL](pipelines/07-sim-to-real.md#learn-stage-hil)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Shadow mode](pipelines/07-sim-to-real.md#learn-stage-shadow-mode)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Guarded rollout](pipelines/07-sim-to-real.md#learn-stage-guarded-rollout)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Expansion](pipelines/07-sim-to-real.md#learn-stage-expansion)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Rollback](pipelines/07-sim-to-real.md#learn-stage-rollback)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Acceptance metrics](pipelines/07-sim-to-real.md#learn-metrics)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Failure modes](pipelines/07-sim-to-real.md#learn-failure-modes)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Dexterous Hand Retargeting</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](pipelines/08-dexterous-retargeting.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[English contract](pipelines/08-dexterous-retargeting.md#learn-english-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Objective and scope](pipelines/08-dexterous-retargeting.md#learn-scope)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites and inputs](pipelines/08-dexterous-retargeting.md#learn-inputs)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Pipeline</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](pipelines/08-dexterous-retargeting.md#learn-implementation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Perception](pipelines/08-dexterous-retargeting.md#learn-stage-perception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Canonicalization](pipelines/08-dexterous-retargeting.md#learn-stage-canonicalization)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Correspondence](pipelines/08-dexterous-retargeting.md#learn-stage-correspondence)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Retargeting](pipelines/08-dexterous-retargeting.md#learn-stage-retargeting)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Constraints](pipelines/08-dexterous-retargeting.md#learn-stage-constraints)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Temporal filter](pipelines/08-dexterous-retargeting.md#learn-stage-temporal-filter)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Evaluation](pipelines/08-dexterous-retargeting.md#learn-stage-evaluation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Deployment gate](pipelines/08-dexterous-retargeting.md#learn-stage-deployment-gate)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Running the pipeline and collecting artifacts](pipelines/08-dexterous-retargeting.md#learn-execution)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Acceptance checks](pipelines/08-dexterous-retargeting.md#learn-acceptance)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Multimodal Perception and State Estimation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](pipelines/09-perception-state-estimation.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[English contract](pipelines/09-perception-state-estimation.md#learn-english-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Objective and scope](pipelines/09-perception-state-estimation.md#learn-scope)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Quick smoke test](pipelines/09-perception-state-estimation.md#learn-smoke)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites and inputs](pipelines/09-perception-state-estimation.md#learn-inputs)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Pipeline</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](pipelines/09-perception-state-estimation.md#learn-implementation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Sensor health](pipelines/09-perception-state-estimation.md#learn-stage-sensor-health)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Calibration](pipelines/09-perception-state-estimation.md#learn-stage-calibration)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Synchronization](pipelines/09-perception-state-estimation.md#learn-stage-synchronization)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Preprocessing](pipelines/09-perception-state-estimation.md#learn-stage-preprocessing)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Representation](pipelines/09-perception-state-estimation.md#learn-stage-representation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Fusion / estimation](pipelines/09-perception-state-estimation.md#learn-stage-fusion-estimation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Task interface](pipelines/09-perception-state-estimation.md#learn-stage-task-interface)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Validation](pipelines/09-perception-state-estimation.md#learn-stage-validation)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Acceptance checks](pipelines/09-perception-state-estimation.md#learn-acceptance)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Major failure modes](pipelines/09-perception-state-estimation.md#learn-failure-modes)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Navigation and Locomotion</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](pipelines/10-navigation-locomotion.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[English contract](pipelines/10-navigation-locomotion.md#learn-english-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Objective and scope](pipelines/10-navigation-locomotion.md#learn-scope)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Quick smoke test](pipelines/10-navigation-locomotion.md#learn-smoke)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Two execution modes](pipelines/10-navigation-locomotion.md#learn-execution-modes)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites and inputs](pipelines/10-navigation-locomotion.md#learn-inputs)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Pipeline and stage gates</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](pipelines/10-navigation-locomotion.md#learn-implementation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Frames &amp; state](pipelines/10-navigation-locomotion.md#learn-stage-frames-state)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[World model](pipelines/10-navigation-locomotion.md#learn-stage-world-model)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Global objective](pipelines/10-navigation-locomotion.md#learn-stage-global-objective)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Local motion](pipelines/10-navigation-locomotion.md#learn-stage-local-motion)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Low-level control](pipelines/10-navigation-locomotion.md#learn-stage-low-level-control)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Recovery](pipelines/10-navigation-locomotion.md#learn-stage-recovery)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Evaluation](pipelines/10-navigation-locomotion.md#learn-stage-evaluation)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Acceptance checks](pipelines/10-navigation-locomotion.md#learn-acceptance)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Major failure modes](pipelines/10-navigation-locomotion.md#learn-failure-modes)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Dexterous Grasping and Fine Manipulation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](pipelines/11-dexterous-manipulation.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[English contract](pipelines/11-dexterous-manipulation.md#learn-english-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Objective and scope](pipelines/11-dexterous-manipulation.md#learn-scope)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Retargeting and fine manipulation](pipelines/11-dexterous-manipulation.md#learn-retargeting)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Key knowledge</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](pipelines/11-dexterous-manipulation.md#learn-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Hand-object geometry](pipelines/11-dexterous-manipulation.md#learn-hand-object-geometry)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Contact mechanics and grasp stability](pipelines/11-dexterous-manipulation.md#learn-contact-mechanics)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Perception and state estimation](pipelines/11-dexterous-manipulation.md#learn-estimation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Control](pipelines/11-dexterous-manipulation.md#learn-control)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Planning and learning](pipelines/11-dexterous-manipulation.md#learn-planning-learning)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Task-level pipeline</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](pipelines/11-dexterous-manipulation.md#learn-task-pipeline)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Task contract](pipelines/11-dexterous-manipulation.md#learn-stage-task-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Perception](pipelines/11-dexterous-manipulation.md#learn-stage-perception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Grasp proposal](pipelines/11-dexterous-manipulation.md#learn-stage-grasp-proposal)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Pre-grasp IK](pipelines/11-dexterous-manipulation.md#learn-stage-pre-grasp-ik)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Approach](pipelines/11-dexterous-manipulation.md#learn-stage-approach)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Contact transition](pipelines/11-dexterous-manipulation.md#learn-stage-contact-transition)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Grasp stabilization](pipelines/11-dexterous-manipulation.md#learn-stage-grasp-stabilization)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Task execution](pipelines/11-dexterous-manipulation.md#learn-stage-task-execution)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Recovery](pipelines/11-dexterous-manipulation.md#learn-stage-recovery)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Evaluation](pipelines/11-dexterous-manipulation.md#learn-stage-evaluation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Deployment](pipelines/11-dexterous-manipulation.md#learn-stage-deployment)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Fine manipulation skills](pipelines/11-dexterous-manipulation.md#learn-fine-motions)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">MuJoCo simulation loop</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](pipelines/11-dexterous-manipulation.md#learn-mujoco)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Committed smoke test](pipelines/11-dexterous-manipulation.md#learn-mujoco-smoke)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Switch to a real hand model](pipelines/11-dexterous-manipulation.md#learn-replace-hand-model)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Training curriculum](pipelines/11-dexterous-manipulation.md#learn-training-curriculum)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Evaluation and failure classification](pipelines/11-dexterous-manipulation.md#learn-evaluation-failures)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary references](pipelines/11-dexterous-manipulation.md#learn-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -2572,58 +17018,131 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">VLA introduction</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[VLA introduction](01-what-is-vla.md)
+[Read this section](01-what-is-vla.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[VLA concept map](31-vla-concept-map.md)
+[Choose a VLA learning route](01-what-is-vla.md#learn-choose-next)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Action representation and tokenization](24-action-representation-and-tokenization.md)
+[Compare real VLA action heads](01-what-is-vla.md#learn-model-comparison)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">VLA concept map</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](31-vla-concept-map.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[VLA dataset organization](21-vla-dataset-organization.md)
+[Choose a reading question](31-vla-concept-map.md#learn-reading-questions)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Fine-tuning SmolVLA](28-smolvla-gpu-finetuning-runbook.md)
+[Model category and role](31-vla-concept-map.md#learn-role)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Robot foundation model interfaces](23-robot-foundation-models.md)
+[Functional modules](31-vla-concept-map.md#learn-modules)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[VLA deployment and latency](20-vla-deployment-guide.md)
+[Network architectures](31-vla-concept-map.md#learn-architecture)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Representations, parameters and operations</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](31-vla-concept-map.md#learn-internals)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[VLA research reading guide](30-vla-research-guide.md)
+[Tensor, shape, patch, token and embedding](31-vla-concept-map.md#learn-tensor-token-embedding)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Parameters and runtime features](31-vla-concept-map.md#learn-parameters-features)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Attention and weighted retrieval](31-vla-concept-map.md#learn-attention)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Four types of masks](31-vla-concept-map.md#learn-masks)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Operations inside a Transformer block](31-vla-concept-map.md#learn-block)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Six quantities and their meanings](31-vla-concept-map.md#learn-dimensions)
 
 </div>
 </li>
@@ -2633,9 +17152,1205 @@ Work through six stages or open the experiment, project, or research route you n
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[WAM specialization](specializations/wam-zero-to-one.md)
+[Concrete pretrained components](31-vla-concept-map.md#learn-components)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Inputs and training data</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](31-vla-concept-map.md#learn-data)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Modalities and observations](31-vla-concept-map.md#learn-modalities)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Organize training samples](31-vla-concept-map.md#learn-dataset-organization)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Action semantics and generation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](31-vla-concept-map.md#learn-actions)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Physical action representation](31-vla-concept-map.md#learn-physical-action)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Action generation methods](31-vla-concept-map.md#learn-generation-methods)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Training and supervision</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](31-vla-concept-map.md#learn-training)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Training stages](31-vla-concept-map.md#learn-training-stage)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Learning signals and trainable parameters](31-vla-concept-map.md#learn-learning-signal)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Freezing, PEFT and LoRA](31-vla-concept-map.md#learn-lora)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Loss, backpropagation and optimizer](31-vla-concept-map.md#learn-backpropagation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Teacher features and ground truth](31-vla-concept-map.md#learn-teacher-label)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[From implementation to robot execution](31-vla-concept-map.md#learn-execution)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Evaluation and generalization](31-vla-concept-map.md#learn-evaluation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">OpenVLA, π₀.₅ and SLA compared</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](31-vla-concept-map.md#learn-model-cases)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Original OpenVLA](31-vla-concept-map.md#learn-openvla)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[π₀.₅](31-vla-concept-map.md#learn-pi05)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[SLA and spatial supervision](31-vla-concept-map.md#learn-sla)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](31-vla-concept-map.md#learn-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Research reading card](31-vla-concept-map.md#learn-research-card)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Action representation and tokenization</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](24-action-representation-and-tokenization.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Action semantics, representation and generator](24-action-representation-and-tokenization.md#learn-independent-axes)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Six kinds of action labels](24-action-representation-and-tokenization.md#learn-action-labels)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Decode the normalized value 0.5](24-action-representation-and-tokenization.md#learn-unit-decoding)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Chunks, execution prefix and temporal ensemble](24-action-representation-and-tokenization.md#learn-chunk-execution)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Compare four action generators</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](24-action-representation-and-tokenization.md#learn-generators)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Discrete action tokens](24-action-representation-and-tokenization.md#learn-token-actions)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Continuous actions and ACT](24-action-representation-and-tokenization.md#learn-act)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Flow Matching time direction](24-action-representation-and-tokenization.md#learn-flow-matching)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diffusion sampling](24-action-representation-and-tokenization.md#learn-diffusion)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Checks after decoding](24-action-representation-and-tokenization.md#learn-pre-execution-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[CPU practice and acceptance](24-action-representation-and-tokenization.md#learn-practice)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">VLA dataset organization</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](21-vla-dataset-organization.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Dissect one demonstration](21-vla-dataset-organization.md#learn-one-demonstration)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Storage, model and controller contracts](21-vla-dataset-organization.md#learn-three-contracts)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Episode schema](21-vla-dataset-organization.md#learn-episode-schema)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Step schema](21-vla-dataset-organization.md#learn-step-schema)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Causal timestamp alignment](21-vla-dataset-organization.md#learn-timestamp-alignment)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Split before fitting statistics](21-vla-dataset-organization.md#learn-dataset-split)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Reversible per-channel normalization](21-vla-dataset-organization.md#learn-normalization)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[HWC and CHW image layouts](21-vla-dataset-organization.md#learn-image-layout)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Action windows and loss masks](21-vla-dataset-organization.md#learn-action-window)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Convert human motion to robot demonstrations](21-vla-dataset-organization.md#learn-human-to-robot)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Check RLDS and LeRobot conversion](21-vla-dataset-organization.md#learn-conversion-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Inspect a data package](21-vla-dataset-organization.md#learn-dataset-receipt)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Fine-tuning SmolVLA</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](28-smolvla-gpu-finetuning-runbook.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Distinguish the three model configurations](28-smolvla-gpu-finetuning-runbook.md#learn-model-identities)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Pin the software and CLI](28-smolvla-gpu-finetuning-runbook.md#learn-software-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Verify dataset semantics](28-smolvla-gpu-finetuning-runbook.md#learn-data-semantics)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Pin checkpoint and dataset snapshots](28-smolvla-gpu-finetuning-runbook.md#learn-checkpoint-data-pins)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Run a small official-CLI training job</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](28-smolvla-gpu-finetuning-runbook.md#learn-small-training-run)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Local wrapper scope](28-smolvla-gpu-finetuning-runbook.md#learn-wrapper-scope)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Interpret a falling training loss](28-smolvla-gpu-finetuning-runbook.md#learn-loss-evidence)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Reload the saved checkpoint](28-smolvla-gpu-finetuning-runbook.md#learn-reload)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Evaluate the closed loop](28-smolvla-gpu-finetuning-runbook.md#learn-closed-loop)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read published experiment results](28-smolvla-gpu-finetuning-runbook.md#learn-existing-evidence)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Practice and next steps](28-smolvla-gpu-finetuning-runbook.md#learn-practice)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Robot foundation model interfaces</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](23-robot-foundation-models.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[From loading weights to running a policy](23-robot-foundation-models.md#learn-loading-vs-running)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Supported interfaces](23-robot-foundation-models.md#learn-model-interfaces)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read the integration evidence](23-robot-foundation-models.md#learn-integration-evidence)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Five integration contracts</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](23-robot-foundation-models.md#learn-five-contracts)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Observation contract](23-robot-foundation-models.md#learn-observation-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Action contract](23-robot-foundation-models.md#learn-action-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Timing contract](23-robot-foundation-models.md#learn-timing-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Execution contract](23-robot-foundation-models.md#learn-execution-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Evaluation contract](23-robot-foundation-models.md#learn-evaluation-contract)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[From CPU exercises to fine-tuning](23-robot-foundation-models.md#learn-practice-progression)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Known execution issues](23-robot-foundation-models.md#learn-known-issues)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Dexterous hand integration](23-robot-foundation-models.md#learn-dexterous-hand)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">VLA deployment and latency</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](20-vla-deployment-guide.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Trace a deployment failure](20-vla-deployment-guide.md#learn-deployment-failure)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Write an action contract](20-vla-deployment-guide.md#learn-action-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Policy, action and servo frequencies](20-vla-deployment-guide.md#learn-frequencies)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Synchronous execution, overlap and RTC](20-vla-deployment-guide.md#learn-serial-async-rtc)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Measure delay on one timeline](20-vla-deployment-guide.md#learn-latency-measurement)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Change one factor at a time](20-vla-deployment-guide.md#learn-optimization-order)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Fallback by action semantics](20-vla-deployment-guide.md#learn-fallback)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Dexterous hand deployment](20-vla-deployment-guide.md#learn-dexterous-hand)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Deployment evidence and report](20-vla-deployment-guide.md#learn-deployment-report)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">VLA research reading guide</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](30-vla-research-guide.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read a model in five fields](30-vla-research-guide.md#learn-model-reading-card)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Foundation models and action output](30-vla-research-guide.md#learn-action-heads)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Training, memory and execution](30-vla-research-guide.md#learn-learning-memory-execution)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Spatial, tactile, data and latency preprints](30-vla-research-guide.md#learn-preprints)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Choose a research experiment](30-vla-research-guide.md#learn-experiment-choice)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Section-by-section reading</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Exit contract](specializations/vla-zero-to-one.md#learn-exit-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Problem formulation](specializations/vla-zero-to-one.md#learn-problem-formulation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Data pipeline</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](specializations/vla-zero-to-one.md#learn-data-pipeline)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Minimum episode schema](specializations/vla-zero-to-one.md#learn-episode-schema)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Normalization](specializations/vla-zero-to-one.md#learn-normalization)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Coverage audit](specializations/vla-zero-to-one.md#learn-coverage-audit)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Algorithms by component</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](specializations/vla-zero-to-one.md#learn-algorithms)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Visual representation](specializations/vla-zero-to-one.md#learn-vision)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Language conditioning](specializations/vla-zero-to-one.md#learn-language)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Multimodal fusion](specializations/vla-zero-to-one.md#learn-fusion)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Action representation](specializations/vla-zero-to-one.md#learn-action-representation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Direct regression and chunked behavior cloning](specializations/vla-zero-to-one.md#learn-direct-regression)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Discrete action tokens](specializations/vla-zero-to-one.md#learn-action-tokens)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Continuous parallel action chunks](specializations/vla-zero-to-one.md#learn-parallel-chunks)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diffusion action model](specializations/vla-zero-to-one.md#learn-diffusion-model)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Flow matching action expert](specializations/vla-zero-to-one.md#learn-flow-matching)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">How to choose an algorithm</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](specializations/vla-zero-to-one.md#learn-algorithm-selection)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Step 1 · Does language change the required action?](specializations/vla-zero-to-one.md#learn-language-test)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Step 2 · Is the conditional action distribution multimodal?](specializations/vla-zero-to-one.md#learn-multimodality)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Step 3 · What is the latency contract?](specializations/vla-zero-to-one.md#learn-latency-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Step 4 · What data and compute exist?](specializations/vla-zero-to-one.md#learn-data-and-compute)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Step 5 · Do not select by parameter count alone](specializations/vla-zero-to-one.md#learn-parameter-count)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Zero-to-one build sequence](specializations/vla-zero-to-one.md#learn-build-sequence)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Training and fine-tuning protocol](specializations/vla-zero-to-one.md#learn-training)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Evaluation matrix](specializations/vla-zero-to-one.md#learn-evaluation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Failure localization](specializations/vla-zero-to-one.md#learn-failures)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Research questions worth testing](specializations/vla-zero-to-one.md#learn-research)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](specializations/vla-zero-to-one.md#learn-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">WAM specialization</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](specializations/wam-zero-to-one.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Terminology and evidence boundary](specializations/wam-zero-to-one.md#learn-definitions)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Exit contract](specializations/wam-zero-to-one.md#learn-exit-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Mathematical progression</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](specializations/wam-zero-to-one.md#learn-mathematics)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Markov and partially observed setup](specializations/wam-zero-to-one.md#learn-poms)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Action-conditioned world model + MPC](specializations/wam-zero-to-one.md#learn-world-model-mpc)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Joint world-action model](specializations/wam-zero-to-one.md#learn-joint-world-action)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Data contract</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](specializations/wam-zero-to-one.md#learn-data)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Action-video alignment](specializations/wam-zero-to-one.md#learn-action-video-alignment)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Video-only data](specializations/wam-zero-to-one.md#learn-video-only)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Dataset splits](specializations/wam-zero-to-one.md#learn-dataset-splits)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Algorithms by component</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](specializations/wam-zero-to-one.md#learn-algorithms)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Future representation](specializations/wam-zero-to-one.md#learn-future-representation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Dynamics model](specializations/wam-zero-to-one.md#learn-dynamics)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Planner for the modular baseline](specializations/wam-zero-to-one.md#learn-planner)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Inverse dynamics](specializations/wam-zero-to-one.md#learn-inverse-dynamics)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Autoregressive joint image-action modeling](specializations/wam-zero-to-one.md#learn-autoregressive-joint)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Joint video-action diffusion or flow](specializations/wam-zero-to-one.md#learn-joint-diffusion-flow)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Closed-loop inference](specializations/wam-zero-to-one.md#learn-closed-loop-inference)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[How to choose between VLA, world model, and WAM](specializations/wam-zero-to-one.md#learn-selection)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Zero-to-one build sequence](specializations/wam-zero-to-one.md#learn-build)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Training objective and ablation checklist](specializations/wam-zero-to-one.md#learn-training)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Evaluation matrix](specializations/wam-zero-to-one.md#learn-evaluation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Failure localization](specializations/wam-zero-to-one.md#learn-failures)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Research questions worth testing](specializations/wam-zero-to-one.md#learn-research)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](specializations/wam-zero-to-one.md#learn-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 <li class="project-tree__node" markdown="block">
 <details class="project-tree__branch" markdown="block">
@@ -2652,56 +18367,60 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Foundation Models and VLA</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Foundation Models and VLA](learning-paths/README.md#foundation-models-vla)
+[Read this section](learning-paths/README.md#foundation-models-vla)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Manipulation and Imitation Learning](learning-paths/README.md#manipulation-imitation)
+[Prerequisite lessons](learning-paths/README.md#learn-foundation-models-vla-courses)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Dexterity, Retargeting, and Teleoperation](learning-paths/README.md#dexterity-teleoperation)
+[Pipeline progression](learning-paths/README.md#learn-foundation-models-vla-pipelines)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Navigation and Embodied Agents](learning-paths/README.md#navigation-embodied-agents)
+[Deliverables](learning-paths/README.md#learn-foundation-models-vla-deliverables)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Humanoids and Locomotion](learning-paths/README.md#humanoids-locomotion)
+[Metrics](learning-paths/README.md#learn-foundation-models-vla-metrics)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Perception and World Models](learning-paths/README.md#perception-world-models)
+[Acceptance gate](learning-paths/README.md#learn-foundation-models-vla-gate)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Simulation, Data, and Evaluation](learning-paths/README.md#simulation-data-evaluation)
+[Evidence boundary](learning-paths/README.md#learn-foundation-models-vla-evidence)
 
 </div>
-</li>
-</ul>
-</details>
 </li>
 </ul>
 </details>
@@ -2709,51 +18428,978 @@ Work through six stages or open the experiment, project, or research route you n
 <li class="project-tree__node" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
-<span class="project-tree__title">Assessment and reference</span>
+<span class="project-tree__title">Manipulation and Imitation Learning</span>
 <span class="project-tree__toggle" aria-hidden="true"></span>
 </summary>
 <ul class="project-tree__children" markdown="block">
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Curriculum and checkpoints](curriculum.md)
+[Read this section](learning-paths/README.md#manipulation-imitation)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Assessment standard](assessment.md)
+[Prerequisite lessons](learning-paths/README.md#learn-manipulation-imitation-courses)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Capstone projects](capstone.md)
+[Pipeline progression](learning-paths/README.md#learn-manipulation-imitation-pipelines)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Validation policy](VALIDATION.md)
+[Deliverables](learning-paths/README.md#learn-manipulation-imitation-deliverables)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Benchmark reports](benchmark_report.md)
+[Metrics](learning-paths/README.md#learn-manipulation-imitation-metrics)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Field map](field-map.md)
+[Acceptance gate](learning-paths/README.md#learn-manipulation-imitation-gate)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Evidence boundary](learning-paths/README.md#learn-manipulation-imitation-evidence)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Dexterity, Retargeting, and Teleoperation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](learning-paths/README.md#dexterity-teleoperation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisite lessons](learning-paths/README.md#learn-dexterity-teleoperation-courses)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Pipeline progression](learning-paths/README.md#learn-dexterity-teleoperation-pipelines)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Deliverables](learning-paths/README.md#learn-dexterity-teleoperation-deliverables)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Metrics](learning-paths/README.md#learn-dexterity-teleoperation-metrics)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Acceptance gate](learning-paths/README.md#learn-dexterity-teleoperation-gate)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Evidence boundary](learning-paths/README.md#learn-dexterity-teleoperation-evidence)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Navigation and Embodied Agents</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](learning-paths/README.md#navigation-embodied-agents)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisite lessons](learning-paths/README.md#learn-navigation-embodied-agents-courses)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Pipeline progression](learning-paths/README.md#learn-navigation-embodied-agents-pipelines)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Deliverables](learning-paths/README.md#learn-navigation-embodied-agents-deliverables)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Metrics](learning-paths/README.md#learn-navigation-embodied-agents-metrics)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Acceptance gate](learning-paths/README.md#learn-navigation-embodied-agents-gate)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Evidence boundary](learning-paths/README.md#learn-navigation-embodied-agents-evidence)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Humanoids and Locomotion</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](learning-paths/README.md#humanoids-locomotion)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisite lessons](learning-paths/README.md#learn-humanoids-locomotion-courses)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Pipeline progression](learning-paths/README.md#learn-humanoids-locomotion-pipelines)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Deliverables](learning-paths/README.md#learn-humanoids-locomotion-deliverables)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Metrics](learning-paths/README.md#learn-humanoids-locomotion-metrics)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Acceptance gate](learning-paths/README.md#learn-humanoids-locomotion-gate)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Evidence boundary](learning-paths/README.md#learn-humanoids-locomotion-evidence)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Perception and World Models</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](learning-paths/README.md#perception-world-models)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisite lessons](learning-paths/README.md#learn-perception-world-models-courses)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Pipeline progression](learning-paths/README.md#learn-perception-world-models-pipelines)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Deliverables](learning-paths/README.md#learn-perception-world-models-deliverables)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Metrics](learning-paths/README.md#learn-perception-world-models-metrics)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Acceptance gate](learning-paths/README.md#learn-perception-world-models-gate)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Evidence boundary](learning-paths/README.md#learn-perception-world-models-evidence)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Simulation, Data, and Evaluation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](learning-paths/README.md#simulation-data-evaluation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisite lessons](learning-paths/README.md#learn-simulation-data-evaluation-courses)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Pipeline progression](learning-paths/README.md#learn-simulation-data-evaluation-pipelines)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Deliverables](learning-paths/README.md#learn-simulation-data-evaluation-deliverables)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Metrics](learning-paths/README.md#learn-simulation-data-evaluation-metrics)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Acceptance gate](learning-paths/README.md#learn-simulation-data-evaluation-gate)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Evidence boundary](learning-paths/README.md#learn-simulation-data-evaluation-evidence)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+</ul>
+</details>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" id="assessment" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Assessment and reference</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Curriculum and checkpoints</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](curriculum.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Choose a working mode](curriculum.md#learn-working-mode)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Six-stage progression</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](curriculum.md#learn-six-stages)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[L0 · Computing and experiment discipline](curriculum.md#learn-stage-0)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[L1 · Mathematical language for physical systems](curriculum.md#learn-stage-1)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[L2 · Robot modeling, sensing, control, and simulation](curriculum.md#learn-stage-2)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[L3 · Data, policies, prediction, and planning](curriculum.md#learn-stage-3)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[L4 · Task-level embodied systems](curriculum.md#learn-stage-4)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[L5 · Evidence, generalization, and deployment decisions](curriculum.md#learn-stage-5)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Suggested twelve-block sequence](curriculum.md#learn-twelve-block-sequence)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Operating procedure for every topic](curriculum.md#learn-study-procedure)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Assessment standard</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](assessment.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Module score (100 points)](assessment.md#learn-module-score)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Critical failures: any one means no pass](assessment.md#learn-critical-failures)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Minimum evidence package](assessment.md#learn-evidence-package)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Review workflow](assessment.md#learn-review)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Six-level promotion rule](assessment.md#learn-promotion)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Required counterfactuals by specialization](assessment.md#learn-counterfactuals)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[A progress record is not a certificate](assessment.md#learn-progress-record)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Capstone projects</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](capstone.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[C0 · Robot-loop diagnosis](capstone.md#learn-robot-loop)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[C1 · Closed-loop learning system](capstone.md#learn-closed-loop-learning)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[C2 · Independent reproduction and research extension](capstone.md#learn-independent-reproduction)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Common capstone score (100 points)](capstone.md#learn-score)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Example C2 questions](capstone.md#learn-examples)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Review and revision](capstone.md#learn-review)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Hardware boundary](capstone.md#learn-hardware)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Validation policy</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](VALIDATION.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Evidence ladder</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](VALIDATION.md#learn-evidence-ladder)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Smoke-test qualifiers](VALIDATION.md#learn-smoke-qualifiers)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Sources of truth](VALIDATION.md#learn-source-of-truth)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Accuracy audit</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](VALIDATION.md#learn-accuracy-audit)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Formula display](VALIDATION.md#learn-formula-display)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Benchmark rules](VALIDATION.md#learn-benchmark-rules)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Hardware rules](VALIDATION.md#learn-hardware-rules)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Correction process](VALIDATION.md#learn-correction)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Benchmark reports</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](benchmark_report.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Abstract](benchmark_report.md#learn-abstract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Experiment Setup</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](benchmark_report.md#learn-setup)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Environment](benchmark_report.md#learn-environment)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Observation &amp; Action Spaces](benchmark_report.md#learn-observation-action-spaces)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Metrics](benchmark_report.md#learn-metrics)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Evaluation Protocol](benchmark_report.md#learn-evaluation-protocol)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Main Results</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](benchmark_report.md#learn-results)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Unified Leaderboard](benchmark_report.md#learn-leaderboard)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Policy Generation Paradigm Comparison](benchmark_report.md#learn-generation-paradigm)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">SmolVLA Experiment</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](benchmark_report.md#learn-smolvla)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Training Configuration](benchmark_report.md#learn-training-config)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Training Results](benchmark_report.md#learn-training-results)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Language Ablation](benchmark_report.md#learn-language-ablation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Checkpoint Artifacts](benchmark_report.md#learn-checkpoint-artifacts)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Failure Analysis</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](benchmark_report.md#learn-failures)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Why State-BC succeeds (90%) but VLA fails (0%)](benchmark_report.md#learn-state-bc-vla)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[SmolVLA (450M): hypotheses after the reported 10K-step run](benchmark_report.md#learn-smolvla-hypotheses)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[PPO: observed outcome and untested explanations](benchmark_report.md#learn-ppo)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[WM-MPC: horizon error is a diagnostic, not a causal proof](benchmark_report.md#learn-world-model-horizon)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Discussion</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](benchmark_report.md#learn-discussion)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[The State-Vision Difficulty Gap](benchmark_report.md#learn-state-vision-gap)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Teaching-Scale Limitations](benchmark_report.md#learn-teaching-scale-limits)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[What This Benchmark Does NOT Show](benchmark_report.md#learn-scope)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Reproduction](benchmark_report.md#learn-reproduction)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Citation](benchmark_report.md#learn-citation)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Field map</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](field-map.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Capability stack](field-map.md#learn-capability-stack)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Evidence today](field-map.md#learn-evidence)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Choose by research goal](field-map.md#learn-research-goal)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Deliberate non-claims](field-map.md#learn-evidence-boundary)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
@@ -2763,18 +19409,335 @@ Work through six stages or open the experiment, project, or research route you n
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Knowledge prerequisites</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Knowledge prerequisites](knowledge-system/README.md)
+[Read this section](knowledge-system/README.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Primary sources](SOURCES.md)
+[Read the system in four layers](knowledge-system/README.md#learn-structure)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Six-stage progression](knowledge-system/README.md#learn-progression)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Start from the gap you actually have](knowledge-system/README.md#learn-select-gap)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Nine knowledge domains</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-system/README.md#learn-domains)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Scientific computing](knowledge-system/README.md#learn-domain-computing)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Mathematics and uncertainty](knowledge-system/README.md#learn-domain-mathematics)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Robot modeling and mechanics](knowledge-system/README.md#learn-domain-robot-modeling)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Sensing, estimation, and control](knowledge-system/README.md#learn-domain-sensing-control)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Simulation and data](knowledge-system/README.md#learn-domain-simulation-data)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Robot learning](knowledge-system/README.md#learn-domain-robot-learning)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prediction, planning, and reasoning](knowledge-system/README.md#learn-domain-prediction-planning)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Embodied task systems](knowledge-system/README.md#learn-domain-embodied-tasks)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Evaluation and deployment](knowledge-system/README.md#learn-domain-evaluation-deployment)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Learner evidence is not repository evidence](knowledge-system/README.md#learn-evidence)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Maintenance contract](knowledge-system/README.md#learn-maintenance)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Primary sources</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](SOURCES.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Python and numerical computing](SOURCES.md#learn-numerical-computing)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Linear algebra](SOURCES.md#learn-linear-algebra)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Deep learning](SOURCES.md#learn-deep-learning)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Transformers](SOURCES.md#learn-transformers)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Coordinate transforms](SOURCES.md#learn-frames)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[SO3 and SE3](SOURCES.md#learn-rotations)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Kinematics, Jacobians, and IK](SOURCES.md#learn-kinematics)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Control](SOURCES.md#learn-control)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[MuJoCo](SOURCES.md#learn-mujoco)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Datasets and training](SOURCES.md#learn-data-training)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Probability and optimization](SOURCES.md#learn-probability-optimization)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Perception and sensors](SOURCES.md#learn-perception-sensors)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Robot systems and safety](SOURCES.md#learn-robot-safety)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Evaluation and reproducibility](SOURCES.md#learn-reproducibility)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Multimodal perception and state estimation](SOURCES.md#learn-multimodal-state-estimation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Navigation and locomotion](SOURCES.md#learn-navigation-locomotion)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Robot development environment](SOURCES.md#learn-environment-setup)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Rigid-body dynamics and contact](SOURCES.md#learn-dynamics-contact)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[State estimation and motion planning](SOURCES.md#learn-estimation-planning)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Imitation learning, VLA, and cross-embodiment](SOURCES.md#learn-il-vla-cross-embodiment)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Reinforcement learning and post-training](SOURCES.md#learn-rl-post-training)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[World models and predictive control](SOURCES.md#learn-world-model-mpc)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Manipulation, dexterity, and locomotion systems](SOURCES.md#learn-dexterity-locomotion)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Sim-to-Real and deployment evidence](SOURCES.md#learn-sim-to-real)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Citation policy](SOURCES.md#learn-citation-policy)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[VLA sources update](SOURCES.md#learn-vla-update)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>

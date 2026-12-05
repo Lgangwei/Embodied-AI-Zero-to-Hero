@@ -4,6 +4,8 @@
 
 这次打开了下列原论文摘要、指定方法页、作者仓库与机构研究说明。表中的方法概括用于定位阅读，未复算论文指标、训练模型或复现实物实验。2026 年 11 月新论文按 arXiv 预印本记录；机构发布说明单独标注，不能据此推定同行评审、完整训练数据或权重已经开放。
 
+<a id="learn-model-reading-card" data-tree-en="Read a model in five fields"></a>
+
 ## 1. 先画五格，再选论文
 
 阅读任意工作，填出：**当前可见输入 → 条件表征 → 动作生成 → 控制接口 → 验证协议**。另外用不同颜色标记只在训练时使用的教师、深度、未来帧和动作标签。模型自己预测的未来与真实未来观测必须分开。
@@ -19,6 +21,8 @@
 | 空间与触觉怎样帮助策略？ | SLA → DexForesight → LingBot-Touch | 教师/传感器在训练和部署时是否存在 |
 
 这是一条教学阅读顺序。ACT、Diffusion Policy、视觉 BC 等也应作为对照，不能在没有语言歧义或跨任务需求的任务里预设 VLA 一定更好。[生成式策略基础](learning-core/06-generative-policies.md)。
+
+<a id="learn-action-heads" data-tree-en="Foundation models and action output"></a>
 
 ## 2. 基础模型与动作输出路线
 
@@ -37,6 +41,8 @@
 
 截至本次核对，openpi README 明确列出 π₀、π₀-FAST、π₀.₅ 三类模型，并注明公开实现中 π₀.₅ 的训练与推理支持流匹配头。后续研究模型的新闻不能自动变成这个仓库的 checkpoint。[作者仓库模型列表](https://github.com/Physical-Intelligence/openpi)。
 
+<a id="learn-learning-memory-execution" data-tree-en="Training, memory and execution"></a>
+
 ## 3. 训练、记忆、执行与通用模型的新进展
 
 这些条目回答不同系统问题。对外发布新模型、公布技术报告、开放推理权重和发布完整训练代码是四种不同事件。
@@ -54,6 +60,8 @@
 
 GR00T 2 被列入本页是为了比较 VLA 与 WAM 的设计边界：增加未来视频预测改变了学习目标与计算需求，不能仅凭名称认定所有 VLA 都必须有一个世界模型。Gemini Robotics-ER 的空间推理/工具调用接口也不等于可直接输出低层电机动作的公开 VLA 接口。
 
+<a id="learn-preprints" data-tree-en="Spatial, tactile, data and latency preprints"></a>
+
 ## 4. 本月预印本：空间、触觉、数据与延迟
 
 下面六篇按**首次 arXiv 提交时间**记录。SLA 与 DexForesight 的辅助空间监督只在训练中使用；BAT-WAM 的特定未来触觉任务需要目标时刻 RGB；这些信息可用性边界影响方法能否用于你的场景。
@@ -70,6 +78,8 @@ GR00T 2 被列入本页是为了比较 VLA 与 WAM 的设计边界：增加未�
 阅读 SLA 时先问“老师的空间信号从哪里来，学生哪些特征与之对齐”；阅读 DexForesight 时先画“世界模型训练 → 冻结 → 策略表征对齐 → 仅策略部署”。两种训练信号的存在都不代表目标机器人在推理时拥有相同的深度或未来标签。
 
 阅读 DexSeed 时，把姿态恢复误差、重定向误差、接触执行失败、成功筛选和训练集覆盖分别记录。数据生成管线产生更多帧，不直接等于更多独立、可靠的演示。[接触与残差课程](learning-core/08-contact-retargeting.md)。
+
+<a id="learn-experiment-choice" data-tree-en="Choose a research experiment"></a>
 
 ## 5. 不依赖排行榜的实验选择
 

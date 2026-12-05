@@ -4,6 +4,8 @@
 
 先修：[VLA 系统课程](learning-core/09-vla-systems.md)、[动作表示](24-action-representation-and-tokenization.md)、[数据组织](21-vla-dataset-organization.md)。训练入口见 [SmolVLA 微调记录方法](28-smolvla-gpu-finetuning-runbook.md)。
 
+<a id="learn-deployment-failure" data-tree-en="Trace a deployment failure"></a>
+
 ## 1. 一个杯子任务为什么会部署失败？
 
 模型输出 `[0.01, 0, 0]`，不能仅凭三个数字发给机器人。它可能表示“沿基座 x 轴移动 1 cm”，也可能是归一化值、速度或关节增量。与此同时，模型看到的杯子可能已经是 200 ms 前的位置。
@@ -21,6 +23,8 @@
 
 VLA 的输出只是控制系统的一个输入。状态估计、执行器控制、接触判断和停止处理需要各自明确的实现与测量。
 
+<a id="learn-action-contract" data-tree-en="Write an action contract"></a>
+
 ## 2. 先写动作合同，再选择加速方案
 
 | 必须记录的字段 | 杯子任务的教学示例 | 检查方法 |
@@ -37,6 +41,8 @@ VLA 的输出只是控制系统的一个输入。状态估计、执行器控制�
 这张表描述一个具体实现，不是所有 VLA 的公共动作空间。相同的七维向量可以有完全不同的意义。
 
 原始 OpenVLA 的官方路径使用 `predict_action(..., unnorm_key=...)`，不能用普通文本 `generate()` 的耗时冒充已解码动作延迟。选择哪个 `unnorm_key` 由训练数据及权重决定；它不会自动把末端动作转换成关节位置。参见 [OpenVLA 官方实现](https://github.com/openvla/openvla)。
+
+<a id="learn-frequencies" data-tree-en="Policy, action and servo frequencies"></a>
 
 ## 3. 三个“频率”必须分开
 
@@ -57,6 +63,8 @@ $$
 
 不存在对所有任务通用的“低于 100 ms 就稳定”规则。稳定性与闭环动力学、增益、观测延迟、控制语义及接触有关；模型吞吐量不能替代这些验证。
 
+<a id="learn-serial-async-rtc" data-tree-en="Synchronous execution, overlap and RTC"></a>
+
 ## 4. 同步、异步与 RTC 分别解决什么？
 
 用[动作块交接实验](34-vla-chunk-handoff.md)逐步对照执行时钟上的索引和队列，再回到真实部署需要测量的事件。
@@ -75,6 +83,8 @@ $$
 ```
 
 异步只是并行调度方式。把新数组覆盖旧数组并不自动得到连续动作。原始 [RTC 论文](https://arxiv.org/abs/2506.07339)针对扩散/流策略，在生成下一块时约束已经承诺的前缀；[作者说明及后续工作入口](https://www.pi.website/research/real_time_chunking)区分推理时版本与后续训练时条件化版本。它们都不等同于简单插值，也不为任意回归头提供自动正确的适配。
+
+<a id="learn-latency-measurement" data-tree-en="Measure delay on one timeline"></a>
 
 ## 5. 用同一条时间轴测延迟
 
@@ -102,6 +112,8 @@ $$
 
 GPU 调用可能异步返回。测整条调用路径时，需要按所用后端完成同步；CUDA events 测得的设备时间与包含 CPU、相机、网络的端到端时间应分列。参考 [PyTorch CUDA 同步接口](https://docs.pytorch.org/docs/stable/generated/torch.cuda.synchronize.html)与 [NVIDIA 性能测量工作流](https://docs.nvidia.com/deeplearning/tensorrt/latest/performance/best-practices.html)。
 
+<a id="learn-optimization-order" data-tree-en="Change one factor at a time"></a>
+
 ## 6. 优化顺序：每次只改一个因素
 
 | 候选改动 | 可能减少什么 | 重新验证什么 |
@@ -118,6 +130,8 @@ GPU 调用可能异步返回。测整条调用路径时，需要按所用后端�
 
 不要把通用语言模型的 AWQ/GPTQ 脚本直接应用到任意 VLA 包装器。视觉塔、主干、动作专家和自定义算子分别需要支持；INT4 权重内存缩小也不等于端到端延迟按同一比例下降。导出成功之后仍需检查动作输出、处理器、逆变换及完整闭环。
 
+<a id="learn-fallback" data-tree-en="Fallback by action semantics"></a>
+
 ## 7. 错误处理必须区分动作语义
 
 **绝对位置的全零向量可能是“移动到零位”，不是停止。** 速度零、保持当前目标位置、减速停止、断开驱动具有不同含义，需要由机器人控制模式决定。
@@ -128,11 +142,15 @@ GPU 调用可能异步返回。测整条调用路径时，需要按所用后端�
 
 本仓库执行适配器与过滤器仍有独立审查项；本页重写不等于修复执行源码。接线前应对照 [F002/F003 及后续状态](reviews/content-audit-handoff.md)。
 
+<a id="learn-dexterous-hand" data-tree-en="Dexterous hand deployment"></a>
+
 ## 8. 灵巧手部署还需加哪一层？
 
 VLA 选择“拿起杯子”后，还要将手指关节、腕部、物体状态与接触反馈接入控制回路。需要记录：关节顺序与耦合、腕手坐标变换、触觉校准、接触建立/丢失、跟踪误差、执行饱和与滑移判断。
 
 几何重定向损失很小，仍可能因为摩擦不足、接触位置或动态执行失败。残差必须声明作用对象：目标关节、轨迹、力或动作块不能混用。参见 [接触与残差课程](learning-core/08-contact-retargeting.md)。
+
+<a id="learn-deployment-report" data-tree-en="Deployment evidence and report"></a>
 
 ## 9. 交付一份可以复核的部署报告
 

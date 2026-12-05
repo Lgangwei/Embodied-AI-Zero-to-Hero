@@ -1,5 +1,7 @@
 # 机器人基础模型与跨本体 / Robot Foundation Models and Cross-embodiment
 
+<a id="learn-english-contract" data-tree-zh="英文合同"></a>
+
 ## English contract
 
 - **Objective:** connect VLA/RFM implementations to one canonical observation/action protocol, then adapt camera, joint, action-semantic, scale, and rate differences across robots.
@@ -8,9 +10,13 @@
 - **Acceptance:** validate shape, dtype, range, joint order, action semantics, rate, reset behavior, stale-observation handling, and safe failure for every adapter.
 - **Evidence:** local paths validate interfaces; mock inference is not weight-level or hardware evidence. Apply the [validation policy](../VALIDATION.md).
 
+<a id="learn-scope" data-tree-en="Objective and scope"></a>
+
 ## 目标与边界
 
 用统一观测与动作协议接入不同 VLA/RFM，再通过 embodiment adapter 处理相机、关节、动作语义和控制频率差异。本地 SmolVLA 路径默认是 mock 接口测试，不包含真实大模型权重。
+
+<a id="learn-inputs" data-tree-en="Prerequisites and inputs"></a>
 
 ## 前置知识与输入
 
@@ -29,17 +35,21 @@
   </div>
 </div>
 
+<a id="learn-implementation" data-tree-zh="实现步骤"></a>
+
 ## Pipeline
 
 | 阶段 | 关键动作 | 输出/检查 |
 |---|---|---|
-| 1. Observation schema | 统一 image/state/language/timestamp | `RobotObservation` |
-| 2. Preprocess | 相机映射、resize、归一化、状态编码 | 模型 batch |
-| 3. Model adapter | 加载或 mock 推理，隔离框架差异 | canonical action chunk |
-| 4. Embodiment adapter | 动作维度、语义、尺度、频率转换 | robot-native command |
-| 5. Safety filter | 限幅、速度/加速度约束、watchdog | safe command/status |
-| 6. Closed loop | 执行、观测、缓存、异常恢复 | rollout 与事件日志 |
-| 7. Cross-robot eval | 相同任务协议比较不同本体 | 分机器人结果表 |
+| <a id="learn-stage-observation-schema" data-tree-en="Observation schema" data-tree-zh="观测架构"></a> 1. Observation schema | 统一 image/state/language/timestamp | `RobotObservation` |
+| <a id="learn-stage-preprocess" data-tree-en="Preprocess" data-tree-zh="输入预处理"></a> 2. Preprocess | 相机映射、resize、归一化、状态编码 | 模型 batch |
+| <a id="learn-stage-model-adapter" data-tree-en="Model adapter" data-tree-zh="模型适配器"></a> 3. Model adapter | 加载或 mock 推理，隔离框架差异 | canonical action chunk |
+| <a id="learn-stage-embodiment-adapter" data-tree-en="Embodiment adapter" data-tree-zh="本体适配器"></a> 4. Embodiment adapter | 动作维度、语义、尺度、频率转换 | robot-native command |
+| <a id="learn-stage-safety-filter" data-tree-en="Safety filter" data-tree-zh="安全过滤"></a> 5. Safety filter | 限幅、速度/加速度约束、watchdog | safe command/status |
+| <a id="learn-stage-closed-loop" data-tree-en="Closed loop" data-tree-zh="闭环执行"></a> 6. Closed loop | 执行、观测、缓存、异常恢复 | rollout 与事件日志 |
+| <a id="learn-stage-cross-robot-eval" data-tree-en="Cross-robot eval" data-tree-zh="跨机器人评测"></a> 7. Cross-robot eval | 相同任务协议比较不同本体 | 分机器人结果表 |
+
+<a id="learn-execution" data-tree-en="Running the pipeline and collecting artifacts"></a>
 
 ## 运行与产物
 
@@ -48,6 +58,8 @@ python scripts/run_pipeline.py --run rfm-cross-embodiment
 ```
 
 入口：[SmolVLA adapter](../../examples/robot_foundation_models/smolvla/inference.py)，公共协议位于 [`common/`](../../examples/robot_foundation_models/common/)。真实权重部署参考 [SmolVLA GPU runbook](../28-smolvla-gpu-finetuning-runbook.md)，不能把 mock 输出当模型效果。
+
+<a id="learn-acceptance" data-tree-en="Acceptance checks"></a>
 
 ## 验收门槛
 

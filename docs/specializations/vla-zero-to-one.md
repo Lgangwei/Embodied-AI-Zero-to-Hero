@@ -8,6 +8,8 @@ Use this project guide to build a matched policy baseline and decide what eviden
 
 The engineering references cover [data](../21-vla-dataset-organization.md), [fine-tuning](../28-smolvla-gpu-finetuning-runbook.md), and [deployment](../20-vla-deployment-guide.md). Use the [bilingual action-contract experiment](../learning-lab.md#vla) to check timing and the [primary-source reading guide](../30-vla-research-guide.md) to choose baselines.
 
+<a id="learn-exit-contract"></a>
+
 ## 1. Exit contract
 
 You complete this track only when you can:
@@ -19,6 +21,8 @@ You complete this track only when you can:
 5. run receding-horizon closed-loop evaluation with safety filters;
 6. prove whether language affects behavior through controlled ablations;
 7. report task success, failures, latency, uncertainty, and distribution shifts separately.
+
+<a id="learn-problem-formulation"></a>
 
 ## 2. Problem formulation
 
@@ -69,7 +73,11 @@ If these are not explicit, training loss cannot be interpreted.
   </div>
 </div>
 
+<a id="learn-data-pipeline"></a>
+
 ## 3. Data pipeline
+
+<a id="learn-episode-schema"></a>
 
 ### 3.1 Minimum episode schema
 
@@ -87,6 +95,8 @@ embodiment_id, calibration_id, dataset_version
 
 Store the observation that was available when the action was chosen, not a later camera frame. Split by episode—and by object/scene/task/embodiment when testing that shift—rather than randomly splitting individual frames.
 
+<a id="learn-normalization"></a>
+
 ### 3.2 Normalization
 
 Fit statistics on the training split only. Record the transform and its inverse. For an action dimension $j$, a robust bounded mapping may use dataset quantiles or known physical limits, but the choice must preserve units and saturation behavior. Verify a round trip:
@@ -98,11 +108,17 @@ $$
 
 Never assume two robot datasets share action semantics because their vectors have the same length.
 
+<a id="learn-coverage-audit"></a>
+
 ### 3.3 Coverage audit
 
 Report task, object, pose, background, camera, trajectory length, failure/intervention, and action-range coverage. Language diversity is not demonstrated by many paraphrases of identical motions; physical diversity is not demonstrated by many frames from one episode.
 
+<a id="learn-algorithms"></a>
+
 ## 4. Algorithms by component
+
+<a id="learn-vision"></a>
 
 ### 4.1 Visual representation
 
@@ -114,6 +130,8 @@ Report task, object, pose, background, camera, trajectory length, failure/interv
 | Video/history encoder | Occlusion, velocity, or contact phase matters | Temporal leakage and latency | Single-frame vs history |
 
 Start with the smallest representation that exposes the task signal. More semantic pretraining does not replace calibration, depth, proprioception, or force sensing.
+
+<a id="learn-language"></a>
 
 ### 4.2 Language conditioning
 
@@ -127,6 +145,8 @@ Common mechanisms are token concatenation with attention, cross-attention, FiLM-
 
 If correct and swapped instructions behave the same, do not claim language grounding.
 
+<a id="learn-fusion"></a>
+
 ### 4.3 Multimodal fusion
 
 | Fusion | Strength | Limitation |
@@ -135,6 +155,8 @@ If correct and swapped instructions behave the same, do not claim language groun
 | Encoder Transformer | Flexible cross-modal attention | Quadratic token cost |
 | Decoder-only token stream | Reuses autoregressive language modeling | Ordering, masks, and decoding latency matter |
 | Separate VLM + action expert | Preserves semantic backbone while specializing control | Interface and optimization become more complex |
+
+<a id="learn-action-representation"></a>
 
 ### 4.4 Action representation
 
@@ -150,6 +172,8 @@ Choose semantics before choosing a neural head.
 
 Rotation requires an explicit representation and loss. Do not apply Euclidean MSE to wrapped Euler angles without handling discontinuities.
 
+<a id="learn-direct-regression"></a>
+
 ### 4.5 Direct regression and chunked behavior cloning
 
 For a deterministic continuous chunk:
@@ -163,6 +187,8 @@ or MSE. This is a useful first baseline because it is cheap, diagnosable, and la
 
 [ACT](https://arxiv.org/abs/2304.13705) is an action-chunking generative policy developed for fine-grained bimanual imitation. Treat “chunking” and “ACT” separately: many models predict chunks without using ACT’s full CVAE formulation.
 
+<a id="learn-action-tokens"></a>
+
 ### 4.6 Discrete action tokens
 
 Quantize each normalized action dimension or encode action vectors into discrete codes, then minimize token cross-entropy:
@@ -173,34 +199,50 @@ $$
 
 This integrates naturally with autoregressive VLM training, as in [RT-2](https://arxiv.org/abs/2307.15818) and the original [OpenVLA](https://arxiv.org/abs/2406.09246). The costs are quantization error, token ordering choices, and sequential decoding latency. Always report decode-to-action round-trip error.
 
+<a id="learn-parallel-chunks"></a>
+
 ### 4.7 Continuous parallel action chunks
 
 A continuous head predicts the whole chunk in parallel. [OpenVLA-OFT](https://arxiv.org/abs/2502.19645) is evidence that a continuous action representation, parallel decoding, and action chunking can materially change the fine-tuning and inference trade-off of an autoregressive VLA. Do not transfer its reported throughput or benchmark gain to another implementation without reproducing its setup.
+
+<a id="learn-diffusion-model"></a>
 
 ### 4.8 Diffusion action model
 
 [Diffusion Policy](https://arxiv.org/abs/2303.04137) uses conditional denoising to generate an action chunk. The [action-generation lesson, sections 4–5](../33-il-action-generation.md), works through the noise target and sampling steps in Chinese. Compare iterative inference with other heads at fixed observations, demonstrations, prediction horizon, and execution budget.
 
+<a id="learn-flow-matching"></a>
+
 ### 4.9 Flow matching action expert
 
 Flow matching learns a conditional vector field. Inference integrates it numerically using the model's time convention. See the [action-generation lesson, sections 6–7](../33-il-action-generation.md), for the worked derivation. Compare [π₀](https://arxiv.org/abs/2410.24164) and [SmolVLA](https://arxiv.org/abs/2506.01844) using their own action-head implementations, step counts, and measured end-to-end latency.
 
+<a id="learn-algorithm-selection"></a>
+
 ## 5. How to choose an algorithm
+
+<a id="learn-language-test"></a>
 
 ### Step 1 · Does language change the required action?
 
 - **No:** start with a simple BC, ACT, or Diffusion Policy baseline. A pretrained VLA may still offer transferable visual or action priors, but that benefit must be measured separately from language disambiguation. Compare against matched from-scratch training; do not claim language grounding from a fixed-instruction task. The [OpenVLA study](https://openvla.github.io/) illustrates that the relative benefit depends on the fine-tuning task, not the model label alone.
 - **Yes:** add language to the matched baseline, then test swapped/absent instructions.
 
+<a id="learn-multimodality"></a>
+
 ### Step 2 · Is the conditional action distribution multimodal?
 
 - **Low or unknown:** continuous chunk regression first.
 - **Clearly multimodal:** compare diffusion or flow matching against regression; retain multiple samples and task outcomes.
 
+<a id="learn-latency-contract"></a>
+
 ### Step 3 · What is the latency contract?
 
 - **Hard real-time budget:** prefer parallel regression/chunking initially; measure preprocessing, model, postprocessing, network, and queueing together.
 - **Soft budget:** generative heads are candidates, but still use receding-horizon execution.
+
+<a id="learn-data-and-compute"></a>
 
 ### Step 4 · What data and compute exist?
 
@@ -210,6 +252,8 @@ Flow matching learns a conditional vector field. Inference integrates it numeric
 | Multi-task data, one GPU | Fine-tune a compact/continuous-chunk VLA and keep a from-scratch baseline |
 | Heterogeneous multi-robot data | Explicit embodiment adapters, per-robot normalization, and per-robot metrics |
 | Large compute and strong language diversity | Compare discrete, continuous, and flow heads under matched data |
+
+<a id="learn-parameter-count"></a>
 
 ### Step 5 · Do not select by parameter count alone
 
@@ -222,6 +266,8 @@ python scripts/select_vla_wam_algorithm.py \
   --data task-specific \
   --latency soft
 ```
+
+<a id="learn-build-sequence"></a>
 
 ## 6. Zero-to-one build sequence
 
@@ -247,6 +293,8 @@ python scripts/run_pipeline.py --run vla-policy
 
 The included PushCube VLA is a teaching baseline. It does not reproduce OpenVLA, π0, or SmolVLA pretraining.
 
+<a id="learn-training"></a>
+
 ## 7. Training and fine-tuning protocol
 
 1. Validate schema and normalization on a few samples.
@@ -258,6 +306,8 @@ The included PushCube VLA is a teaching baseline. It does not reproduce OpenVLA,
 7. Evaluate closed loop with fixed resets, seeds or trial allocation, and intervention rules.
 
 The [official LeRobot SmolVLA guide](https://huggingface.co/docs/lerobot/smolvla) recommends task-specific fine-tuning and gives one dataset/training starting point. Treat its episode and step counts as framework guidance for that setup, not a universal sample-complexity law.
+
+<a id="learn-evaluation"></a>
 
 ## 8. Evaluation matrix
 
@@ -274,6 +324,8 @@ The [official LeRobot SmolVLA guide](https://huggingface.co/docs/lerobot/smolvla
 
 Offline action error can improve while task success worsens. Language-conditioned success can improve because tasks correlate with backgrounds. Report these failure paths rather than hiding them in a mean.
 
+<a id="learn-failures"></a>
+
 ## 9. Failure localization
 
 | Symptom | First checks |
@@ -286,6 +338,8 @@ Offline action error can improve while task success worsens. Language-conditione
 | Cross-robot collapse | Per-embodiment adapters, units, masks, action feasibility, pooled metrics |
 | Great offline result, weak shift result | Leakage, narrow coverage, checkpoint selection, unreported OOD |
 
+<a id="learn-research"></a>
+
 ## 10. Research questions worth testing
 
 - Does language provide causal task disambiguation beyond visual shortcuts?
@@ -296,6 +350,8 @@ Offline action error can improve while task success worsens. Language-conditione
 - Can uncertainty predict failure early enough for a safe fallback?
 
 For each question, define a matched baseline, one changed factor, a frozen shift suite, and a result that would reject the hypothesis.
+
+<a id="learn-sources"></a>
 
 ## 11. Primary sources
 

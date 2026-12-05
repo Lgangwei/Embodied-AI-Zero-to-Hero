@@ -2,6 +2,8 @@
 
 > **逐点图解 / Concept close-ups：**[任务定义、复位、扰动与随机化](../knowledge-atlas/sim-task-randomization/index.md)。每个小点配原理、算例、图、自测；这是中文细解，保留英文术语。
 
+<a id="learn-english-contract" data-tree-zh="英文合同"></a>
+
 ## English contract
 
 - **Objective:** turn a fixed task contract into deterministic simulation episodes with synchronized observations, actions, rewards, termination flags, and provenance.
@@ -10,9 +12,13 @@
 - **Acceptance:** the expert reaches its declared threshold across fixed seeds; shapes, timestamps, ranges, resets, and split boundaries pass checks; rendering produces the documented observation.
 - **Evidence:** the local entry point is smoke-tested. It proves the data path runs, not that a learned policy succeeds. Apply the [validation policy](../VALIDATION.md).
 
+<a id="learn-scope" data-tree-en="Objective and scope"></a>
+
 ## 目标与边界
 
 把一个机器人任务变成可重复的数据生成系统：任务定义明确、状态与动作可追踪、专家策略可复跑、失败轨迹不被静默丢弃。本仓库以二维 PushCube 教学环境验证接口；它不等同于高保真动力学或真实机器人数据。
+
+<a id="learn-inputs" data-tree-en="Prerequisites and inputs"></a>
 
 ## 前置知识与输入
 
@@ -34,16 +40,20 @@
   </div>
 </div>
 
+<a id="learn-implementation" data-tree-zh="实现步骤"></a>
+
 ## Pipeline
 
 | 阶段 | 关键动作 | 输出/检查 |
 |---|---|---|
-| 1. Task spec | 定义 observation、action、reward、termination | 维度、单位、坐标系、时间戳契约 |
-| 2. Simulator | 建立 reset/step/render 和确定性种子 | 相同 seed 可重放 |
-| 3. Expert/teleop | 生成成功与失败示范 | 行为分布和覆盖范围 |
-| 4. Episode writer | 保存 transition、metadata、版本 | 无越界值、无错位帧 |
-| 5. Dataset QA | 统计成功率、长度、缺失率、分布 | 数据卡与异常清单 |
-| 6. Consumer test | 用训练 dataloader 读取一个 batch | shape、dtype、归一化一致 |
+| <a id="learn-stage-task-spec" data-tree-en="Task spec" data-tree-zh="任务规格"></a> 1. Task spec | 定义 observation、action、reward、termination | 维度、单位、坐标系、时间戳契约 |
+| <a id="learn-stage-simulator" data-tree-en="Simulator" data-tree-zh="模拟器"></a> 2. Simulator | 建立 reset/step/render 和确定性种子 | 相同 seed 可重放 |
+| <a id="learn-stage-expert-teleop" data-tree-en="Expert/teleop" data-tree-zh="专家与遥操作"></a> 3. Expert/teleop | 生成成功与失败示范 | 行为分布和覆盖范围 |
+| <a id="learn-stage-episode-writer" data-tree-en="Episode writer" data-tree-zh="Episode写入"></a> 4. Episode writer | 保存 transition、metadata、版本 | 无越界值、无错位帧 |
+| <a id="learn-stage-dataset-qa" data-tree-en="Dataset QA" data-tree-zh="数据质量"></a> 5. Dataset QA | 统计成功率、长度、缺失率、分布 | 数据卡与异常清单 |
+| <a id="learn-stage-consumer-test" data-tree-en="Consumer test" data-tree-zh="审核训练读取"></a> 6. Consumer test | 用训练 dataloader 读取一个 batch | shape、dtype、归一化一致 |
+
+<a id="learn-execution" data-tree-en="Running the pipeline and collecting artifacts"></a>
 
 ## 运行与产物
 
@@ -52,6 +62,8 @@ python scripts/run_pipeline.py --run simulation-data
 ```
 
 入口：[unified_pushcube_env.py](../../examples/unified_pushcube_env.py)。当前 smoke test 输出专家成功率、观测维度和 RGB 渲染形状。生产数据还应保存 `episode_id`、seed、环境/代码版本、校准参数、成功标签和终止原因。
+
+<a id="learn-acceptance" data-tree-en="Acceptance checks"></a>
 
 ## 验收门槛
 

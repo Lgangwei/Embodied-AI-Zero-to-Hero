@@ -2,6 +2,8 @@
 
 > **逐点图解 / Concept close-ups：**[导航与移动具身智能体](../knowledge-atlas/task-navigation/index.md) · [运动控制、平衡与人形系统](../knowledge-atlas/task-locomotion-humanoids/index.md)。每个小点配原理、算例、图、自测；这是中文细解，保留英文术语。
 
+<a id="learn-english-contract" data-tree-zh="英文合同"></a>
+
 ## English contract
 
 - **Objective:** move a mobile or legged embodiment toward a task goal while preserving state-estimation, collision, stability, and recovery constraints.
@@ -10,11 +12,15 @@
 - **Acceptance:** report localization/state error, path or velocity tracking, goal success, collision/fall rate, intervention, latency, energy where relevant, and recovery success across held-out environments.
 - **Evidence:** the repository includes a deterministic grid-navigation smoke test with A* planning, tracking metrics, obstacle interception, and replanning recovery. Continuous dynamics, base navigation, and legged locomotion still require separate protocols.
 
+<a id="learn-scope" data-tree-en="Objective and scope"></a>
+
 ## 目标与边界
 
 把任务目标转化为可执行的移动行为，同时显式处理定位漂移、动态障碍、接触稳定性、控制限幅和失败恢复。这里将移动底盘导航与足式运动放在同一系统接口下，但不把两者的物理指标混为一谈。
 
 当前状态为 **smoke-tested（栅格导航）**。仓库提供固定地图与固定种子的 A* 教学脚本，检查目标到达、跟踪误差、动态障碍安全拦截和重规划恢复；它不等于 Nav2/SLAM 复现，也不覆盖连续动力学、足式运动或真机安全。
+
+<a id="learn-smoke" data-tree-en="Quick smoke test" data-tree-zh="快速验证"></a>
 
 ## Quick smoke / 快速验证
 
@@ -28,12 +34,16 @@ python scripts/run_pipeline.py --run navigation-locomotion
 |---|---|
 | A*、轨迹执行、指标聚合、安全拦截、恢复记录和 JSON 产物连通 | 连续控制稳定性、动态避障性能、Nav2/SLAM 复现、足式策略质量或真机无碰撞 |
 
+<a id="learn-execution-modes" data-tree-en="Two execution modes"></a>
+
 ## 两类执行模式
 
 | 模式 | 核心输出 | 关键风险 | 必报指标 |
 |---|---|---|---|
 | Mobile navigation | global path、local velocity command | 定位漂移、障碍、卡死、局部最优 | goal success、collision、path efficiency、recovery |
 | Legged locomotion | base velocity / pose target、joint command | 滑移、失稳、跌倒、接触冲击 | tracking error、fall rate、energy、terrain generalization |
+
+<a id="learn-inputs" data-tree-en="Prerequisites and inputs"></a>
 
 ## 前置知识与输入
 
@@ -51,17 +61,21 @@ python scripts/run_pipeline.py --run navigation-locomotion
   </div>
 </div>
 
+<a id="learn-implementation" data-tree-en="Pipeline and stage gates" data-tree-zh="实现步骤与门禁"></a>
+
 ## Pipeline 与门禁
 
 | 阶段 | 关键动作 | 晋级条件 |
 |---|---|---|
-| 1. Frames & state | 建立 `map/odom/base` 或机身/足端 frame，估计 pose/velocity | frame 连续、状态延迟与漂移受控 |
-| 2. World model | 构建地图、代价地图或地形/接触表示 | 障碍膨胀、未知区域和动态更新可解释 |
-| 3. Global objective | 生成路线、覆盖计划或期望机身速度 | 目标可达、约束与终止条件明确 |
-| 4. Local motion | 路径跟踪、避障或步态/策略输出 | 命令连续、限幅、满足局部安全约束 |
-| 5. Low-level control | 速度、位置或力矩闭环 | 频率、饱和、watchdog 和停止状态通过 |
-| 6. Recovery | 重规划、脱困、稳定恢复或安全停机 | 失败可检测，恢复次数和结果有记录 |
-| 7. Evaluation | 多地图/地形、扰动、延迟和传感器退化 | 分场景报告成功、碰撞/跌倒和最坏情况 |
+| <a id="learn-stage-frames-state" data-tree-en="Frames &amp; state" data-tree-zh="坐标系与状态"></a> 1. Frames & state | 建立 `map/odom/base` 或机身/足端 frame，估计 pose/velocity | frame 连续、状态延迟与漂移受控 |
+| <a id="learn-stage-world-model" data-tree-en="World model" data-tree-zh="世界模型"></a> 2. World model | 构建地图、代价地图或地形/接触表示 | 障碍膨胀、未知区域和动态更新可解释 |
+| <a id="learn-stage-global-objective" data-tree-en="Global objective" data-tree-zh="全局目标"></a> 3. Global objective | 生成路线、覆盖计划或期望机身速度 | 目标可达、约束与终止条件明确 |
+| <a id="learn-stage-local-motion" data-tree-en="Local motion" data-tree-zh="局部运动"></a> 4. Local motion | 路径跟踪、避障或步态/策略输出 | 命令连续、限幅、满足局部安全约束 |
+| <a id="learn-stage-low-level-control" data-tree-en="Low-level control" data-tree-zh="低层控制"></a> 5. Low-level control | 速度、位置或力矩闭环 | 频率、饱和、watchdog 和停止状态通过 |
+| <a id="learn-stage-recovery" data-tree-en="Recovery" data-tree-zh="失败恢复"></a> 6. Recovery | 重规划、脱困、稳定恢复或安全停机 | 失败可检测，恢复次数和结果有记录 |
+| <a id="learn-stage-evaluation" data-tree-en="Evaluation" data-tree-zh="评估"></a> 7. Evaluation | 多地图/地形、扰动、延迟和传感器退化 | 分场景报告成功、碰撞/跌倒和最坏情况 |
+
+<a id="learn-acceptance" data-tree-en="Acceptance checks"></a>
 
 ## 验收门槛
 
@@ -69,6 +83,8 @@ python scripts/run_pipeline.py --run navigation-locomotion
 - 路径成功不能掩盖碰撞；速度跟踪不能掩盖跌倒或高能耗。
 - 地图、初始位姿、地形、随机种子和传感器配置必须保留。
 - 仿真结果只支持仿真结论；HIL、影子模式和真机部署继续遵循 [Sim-to-Real 管线](07-sim-to-real.md)。
+
+<a id="learn-failure-modes" data-tree-en="Major failure modes"></a>
 
 ## 主要失败模式
 

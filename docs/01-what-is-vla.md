@@ -6,6 +6,8 @@ VLA（视觉、语言、动作）把图像和指令等条件变成机器人动�
 
 **第一次学 VLA**：从[第 09 课的红蓝杯算例](learning-core/09-vla-systems.md)顺着观测、动作、训练与闭环评测走一遍。还没学过张量与模仿学习，可先读[九章桥梁课](learning-core/README.md)的第 01–06 课。
 
+<a id="learn-choose-next" data-tree-en="Choose a VLA learning route"></a>
+
 ## 按当前问题继续
 
 | 我想弄清 | 直接读 | 读完做什么 |
@@ -16,6 +18,8 @@ VLA（视觉、语言、动作）把图像和指令等条件变成机器人动�
 | <a id="7" name="7-从监督学习到可评估策略"></a> 示范怎样变成训练样本，微调后怎样评估 | [数据组织](21-vla-dataset-organization.md) · [SmolVLA 微调手册](28-smolvla-gpu-finetuning-runbook.md) · [第 09 课语言对照](learning-core/09-vla-systems.md) | 按 episode 切分数据，在同一初态交换指令检验行为变化。 |
 | <a id="6" name="6-三种时间尺度亲手算一次"></a> 推理返回前执行哪一步 | [动作块交接实验](34-vla-chunk-handoff.md) · [部署与时延测量](20-vla-deployment-guide.md) | 区分预测步数和实际执行步数，用时间戳找出过期动作与空队列。 |
 | <a id="8" name="8-下一步做什么"></a> 想搭一个项目或选论文对照 | [VLA 专项项目手册](specializations/vla-zero-to-one-cn.md) · [一手来源研究导读](30-vla-research-guide.md) | 先做匹配预算的简单策略，再用训练与部署证据解释选型。 |
+
+<a id="learn-model-comparison" data-tree-en="Compare real VLA action heads"></a>
 
 ## 对照一个真实模型
 

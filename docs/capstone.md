@@ -4,6 +4,8 @@
 
 A capstone integrates knowledge, engineering, evaluation, and communication into reviewable work. It is not a demo video or a collection of connected repositories. Any “expert” conclusion remains bounded to the reviewed task and evidence.
 
+<a id="learn-robot-loop"></a>
+
 ## C0 · Robot-loop diagnosis
 
 - **Prerequisites:** M00–M04.
@@ -13,6 +15,8 @@ A capstone integrates knowledge, engineering, evaluation, and communication into
 - **Pass:** 80/100 and at least one independent reviewer.
 
 C0 demonstrates robot-loop engineering, not learned-policy quality.
+
+<a id="learn-closed-loop-learning"></a>
 
 ## C1 · Closed-loop learning system
 
@@ -24,6 +28,8 @@ C0 demonstrates robot-loop engineering, not learned-policy quality.
 - **Pass:** 85/100 and at least one independent reviewer.
 
 C1 demonstrates a controlled robot-learning system, not general embodied intelligence.
+
+<a id="learn-independent-reproduction"></a>
 
 ## C2 · Independent reproduction and research extension
 
@@ -37,6 +43,8 @@ C1 demonstrates a controlled robot-learning system, not general embodied intelli
 - **Pass:** 90/100 and at least two independent reviewers.
 
 A successful reproduction alone cannot pass C2; a new method without a credible baseline cannot pass either.
+
+<a id="learn-score"></a>
 
 ## Common capstone score (100 points)
 
@@ -55,6 +63,8 @@ A successful reproduction alone cannot pass C2; a new method without a credible 
 
 Any [critical failure](assessment.md#critical-failures-any-one-means-no-pass) overrides the total score.
 
+<a id="learn-examples"></a>
+
 ## Example C2 questions
 
 | Direction | Falsifiable question | Required baseline and ablation |
@@ -64,6 +74,8 @@ Any [critical failure](assessment.md#critical-failures-any-one-means-no-pass) ov
 | Dexterity | Does a retargeting/contact representation improve task retention rather than only geometry? | IK/optimization baseline; geometry, contact, lift, and retention stages |
 | Navigation/agents | Does recovery/replanning improve perturbed-task success without more collisions? | Planner without recovery; perturbation and recovery-component ablations |
 | Sim-to-Real | Which identification or randomization factor reduces a declared transfer gap? | No-adaptation policy; single-factor randomization, HIL, shadow mode |
+
+<a id="learn-review"></a>
 
 ## Review and revision
 
@@ -75,6 +87,8 @@ Use the [capstone review form](learner/templates/capstone-review.md). A reviewer
 4. a `pass`, `revision_required`, or `blocked` decision.
 
 Revision must preserve earlier results. A new experiment card records the reason and the single changed variable.
+
+<a id="learn-hardware"></a>
 
 ## Hardware boundary
 

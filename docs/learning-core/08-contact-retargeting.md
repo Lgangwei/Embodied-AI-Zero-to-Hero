@@ -8,6 +8,8 @@
 
 ![双指接触的力平衡与基础命令、残差、限幅的计算顺序](assets/08-contact-retargeting.svg)
 
+<a id="learn-demonstration-layers" data-tree-en="Four layers of a hand demonstration"></a>
+
 ## 1. 把一条人手示范拆成四层
 
 想象人手拿起一个杯子。你从视频恢复了手指关键点，随后让机器人指尖尽量靠近这些位置。接下来还要检查接触位置、机器人可施加的力，以及执行后物体的运动。
@@ -23,6 +25,8 @@
 
 人手与机器人手的指长不同，需要明确目标点如何缩放、怎样对齐掌坐标，以及哪些手指互相对应。最小化原始指尖距离的优化器只会解决你实际写入的目标和约束。[回到坐标与 IK 图解](../knowledge-atlas/robot-kinematics/index.md)。
 
+<a id="learn-contact-force" data-tree-en="Normal and tangential contact forces"></a>
+
 ## 2. 接触力先从法向与切向分量学起
 
 法向力沿接触面法线压入物体，切向力沿接触面抵抗相对滑动。采用理想库仑静摩擦时，接触的切向力大小受法向力约束。
@@ -34,6 +38,8 @@ $$
 这里 N 是法向力，单位为牛顿；μ 是无量纲静摩擦系数。等号给出摩擦边界，实际静摩擦力由平衡需求决定。若一个接触可以提供 2 N 切向力，而当前只需 1 N 来平衡，实际需要的就是 1 N。
 
 三维中的允许接触力形成摩擦锥。再把接触点到物体质心的力臂考虑进去，力还会产生力矩。抓持评估因此需要接触位置、力方向和物体所受外力共同参与。[Modern Robotics 接触与操作课程](https://modernrobotics.northwestern.edu/chapters/chapter12/)。
+
+<a id="learn-two-finger-balance" data-tree-en="Two-finger holding calculation"></a>
 
 ## 3. 手算双指静态持物
 
@@ -76,6 +82,8 @@ M = 0 表示刚好位于摩擦边界。M > 0 给出模型内的竖直力余量�
 
 </details>
 
+<a id="learn-residual-correction" data-tree-en="Residual correction and action units"></a>
+
 ## 4. 残差的作用对象与单位
 
 残差修正需要一个基础输出和一个定义明确的修正量。若基础动作采用关节位置，修正量应采用相容的关节位置单位。若基础输出为关节力矩，修正量应采用相同力矩单位。本课的修正对象是**单指法向力命令**。
@@ -100,6 +108,8 @@ $$
 最后一行中继续增大正残差，执行力仍受 1.8 N 上限约束。负残差会降低请求力，请求低于零时执行力为零。真实系统还需检查物体允许的压力、关节力矩、控制带宽和延迟。
 
 经典残差强化学习把传统控制输出与学习得到的修正相加。本交互中的 ΔN 由学习者手动设定，便于隔离加法与限幅的数值作用。[Residual Reinforcement Learning for Robot Control](https://arxiv.org/abs/1812.03201)。
+
+<a id="learn-reading-map" data-tree-en="Compare papers by method and evidence"></a>
 
 ## 5. 把新论文放回同一条学习链路
 
@@ -127,6 +137,8 @@ $$
 遇到潜在变量修正或 Q 梯度引导时，要写出对应的潜在空间或生成过程接口，随后检查它怎样产生最终电机命令。
 
 </details>
+
+<a id="learn-practice" data-tree-en="Practice and acceptance"></a>
 
 ## 6. 实践验收
 

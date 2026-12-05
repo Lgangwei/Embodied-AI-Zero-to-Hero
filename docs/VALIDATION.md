@@ -4,6 +4,8 @@
 
 DoF does not equate code execution with research success. Every public claim must identify its evidence level, source artifact, and known boundary.
 
+<a id="learn-evidence-ladder" data-tree-zh="证据等级"></a>
+
 ## Evidence ladder
 
 | Level | Required evidence | Allowed claim | Disallowed inference |
@@ -14,6 +16,8 @@ DoF does not equate code execution with research success. Every public claim mus
 | Benchmark | Frozen protocol, artifact, seeds, and metrics are recorded | Result holds for that protocol | Transfer to another task or robot |
 | Hardware | Robot, calibration, operator, safety gates, and incidents are recorded | Result holds for that physical setup | Certification or universal safety |
 
+<a id="learn-smoke-qualifiers" data-tree-en="Smoke-test qualifiers" data-tree-zh="冒烟测试的限定条件"></a>
+
 ### Smoke qualifiers / Smoke 限定词
 
 - **synthetic-smoke** means a fixed, generated fixture exercises the pipeline and its metrics. It does not add a new evidence level or imply performance on captured sensor data.
@@ -22,6 +26,8 @@ DoF does not equate code execution with research success. Every public claim mus
 - Every smoke artifact must state both what it supports and what it cannot support; those boundaries travel with the metric JSON.
 
 `synthetic-smoke` 表示固定的合成夹具能够执行管线与指标记录；它不是新的证据等级，也不能推出真实传感器数据上的性能。`synthetic-contact-dynamics` 表示仿真器确实求解了手—物体接触，但只能支持该夹具内的接触、抬升与保持检查，不能证明策略质量、生产级手型迁移或真机性能。所有 smoke 产物都必须同时记录“可支持的结论”和“不能支持的结论”。
+
+<a id="learn-source-of-truth" data-tree-zh="原始证据来源"></a>
 
 ## Sources of truth
 
@@ -40,6 +46,8 @@ DoF does not equate code execution with research success. Every public claim mus
 
 Narrative documents summarize these sources and must not override them.
 
+<a id="learn-accuracy-audit" data-tree-zh="准确性审查"></a>
+
 ## Accuracy audit
 
 Run before every release or major documentation change:
@@ -57,6 +65,8 @@ python -m pytest tests/ -q
 
 The automated audit verifies repository-local links, GitHub-compatible math delimiters, required governance files, knowledge-graph structure, Pipeline and research-route contracts, benchmark consistency, bilingual entry points, source pointers, and declared artifacts. Graph validation proves that identifiers, prerequisites, stages, documents, and coverage are internally consistent; it does not prove learner mastery. The audit also cannot prove the truth of an unexecuted physical experiment or every semantic interpretation of an external source.
 
+<a id="learn-formula-display" data-tree-en="Formula display" data-tree-zh="公式显示"></a>
+
 ### Formula display / 公式显示
 
 Encoding checks alone cannot establish readable mathematics. Run the build and inspect its actual formula output:
@@ -72,6 +82,8 @@ Browser acceptance additionally runs `node scripts/test_learning_lab_browser.cjs
 
 乱码验收分为三层：文件编码与美元价格检查、生成网页中的静态公式检查、浏览器实际显示检查。前两层通过不代表第三层已经通过；交互按钮可用也不能证明公式已经渲染。
 
+<a id="learn-benchmark-rules" data-tree-zh="基准评测规则"></a>
+
 ## Benchmark rules
 
 - Never replace `null` or “not evaluated” with zero.
@@ -80,11 +92,15 @@ Browser acceptance additionally runs `node scripts/test_learning_lab_browser.cjs
 - Report failed and negative results using the same protocol as successful results.
 - Regenerate or manually update narrative tables only after changing the machine-readable source.
 
+<a id="learn-hardware-rules" data-tree-zh="硬件执行规则"></a>
+
 ## Hardware rules
 
 - Local simulation does not authorize robot motion.
 - A real deployment requires calibration, limit checks, watchdog, emergency stop, low-risk commissioning, rollback, and an identified operator.
 - “Available model” means an asset exists; “adapter” means interface code exists; neither implies real-robot validation.
+
+<a id="learn-correction" data-tree-zh="勘误流程"></a>
 
 ## Correction process
 

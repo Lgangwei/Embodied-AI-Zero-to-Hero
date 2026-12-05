@@ -6,6 +6,8 @@ Embodied AI is a closed-loop systems field, not a single model family. This map 
 
 For prerequisite-level navigation, use the [45-node Knowledge System](knowledge-system/README.md). The field map answers **what capabilities exist**; the knowledge graph answers **what must be learned first and how it is assessed**; Pipelines answer **how capabilities become a runnable system**.
 
+<a id="learn-capability-stack"></a>
+
 ## Capability stack
 
 | Capability | Engineering question | Best foundation | Pipeline contract |
@@ -22,6 +24,8 @@ For prerequisite-level navigation, use the [45-node Knowledge System](knowledge-
 | Navigation & locomotion | How does an embodiment move while remaining localized and stable? | [Control](foundations/08-control-basics.md) · [Systems and safety](foundations/13-robot-systems-and-safety.md) | [Navigation & locomotion](pipelines/10-navigation-locomotion.md) |
 | Transfer & deployment | What must pass before risk is increased? | [Evaluation and reproducibility](foundations/14-evaluation-and-reproducibility.md) | [Sim-to-Real](pipelines/07-sim-to-real.md) |
 
+<a id="learn-evidence"></a>
+
 ## Evidence today
 
 | Level | Tracks | Meaning |
@@ -29,6 +33,8 @@ For prerequisite-level navigation, use the [45-node Knowledge System](knowledge-
 | **Smoke-tested** | Simulation/data, VLA, world model, RL, dexterous retargeting, dexterous manipulation, perception/state, navigation | A lightweight repository path completes; synthetic wiring and performance claims remain separate. |
 | **Interface-tested** | RFM/cross-embodiment, embodied reasoning | Local schemas, adapters, or planners connect without proving real weights or hardware. |
 | **Documented** | Sim-to-Real | The engineering contract and gates exist; hardware deployment cannot be represented by a universal local command. |
+
+<a id="learn-research-goal"></a>
 
 ## Choose by research goal
 
@@ -42,6 +48,8 @@ For a complete question → prerequisites → Pipelines → deliverable → metr
 | Work across robot bodies | [RFM pipeline](pipelines/05-rfm-cross-embodiment.md) | Action semantics, adapter coverage, and per-embodiment results. |
 | Study dexterous hands | [Retargeting pipeline](pipelines/08-dexterous-retargeting.md) → [grasping pipeline](pipelines/11-dexterous-manipulation.md) | Geometry, temporal quality, contact, retention, task, and hardware evidence separately. |
 | Build mobile or legged systems | [Navigation/locomotion contract](pipelines/10-navigation-locomotion.md) | Localization, tracking, collision/fall, recovery, and transfer evidence. |
+
+<a id="learn-evidence-boundary"></a>
 
 ## Deliberate non-claims
 

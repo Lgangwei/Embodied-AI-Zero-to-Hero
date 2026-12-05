@@ -33,7 +33,7 @@ hide:
 <div class="project-tree__canvas" markdown="block">
 <div class="project-tree__root">具身智能</div>
 <ul class="project-tree__branches" markdown="block">
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="start" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">从这里开始</span>
@@ -48,11 +48,115 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">环境配置</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[环境配置](setup/README_CN.md)
+[阅读本节](setup/README_CN.md)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[先选择宿主路径](setup/README_CN.md#learn-host)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[环境搭建 Pipeline](setup/README_CN.md#learn-setup)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[分项指南](setup/README_CN.md#learn-guides)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[可复现环境回执](setup/README_CN.md#learn-reproducibility)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">分节阅读</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[第一个 30 分钟](start-here-cn.md#learn-first-30-minutes)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[第一个 60 分钟挑战](start-here-cn.md#learn-first-hour-challenge)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[用证据定位起点](start-here-cn.md#learn-starting-point)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[按背景选择第一重点](start-here-cn.md#learn-choose-by-background)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[生成你的路线](start-here-cn.md#learn-generate-route)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[每个模块的工作循环](start-here-cn.md#learn-learning-loop)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[从“小白”到“专家”意味着什么](start-here-cn.md#learn-beginner-to-expert)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[卡住时怎么做](start-here-cn.md#learn-when-stuck)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -79,32 +183,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">先给每根轴命名，再看 shape</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[先给每根轴命名，再看 shape](knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md)
+[阅读本节](knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[广播是对齐轴，不是猜测意图](knowledge-atlas/computing-python-numpy/numpy-broadcast-alignment/index.md)
+[前置知识](knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[dtype 和物理单位是两份合同](knowledge-atlas/computing-python-numpy/numpy-dtype-physical-unit/index.md)
+[原理](knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[切片可能仍共享原始观测](knowledge-atlas/computing-python-numpy/numpy-copy-aliasing/index.md)
+[算例](knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">广播是对齐轴，不是猜测意图</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/computing-python-numpy/numpy-broadcast-alignment/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/computing-python-numpy/numpy-broadcast-alignment/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/computing-python-numpy/numpy-broadcast-alignment/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/computing-python-numpy/numpy-broadcast-alignment/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/computing-python-numpy/numpy-broadcast-alignment/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/computing-python-numpy/numpy-broadcast-alignment/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/computing-python-numpy/numpy-broadcast-alignment/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/computing-python-numpy/numpy-broadcast-alignment/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">dtype 和物理单位是两份合同</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/computing-python-numpy/numpy-dtype-physical-unit/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/computing-python-numpy/numpy-dtype-physical-unit/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/computing-python-numpy/numpy-dtype-physical-unit/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/computing-python-numpy/numpy-dtype-physical-unit/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/computing-python-numpy/numpy-dtype-physical-unit/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/computing-python-numpy/numpy-dtype-physical-unit/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/computing-python-numpy/numpy-dtype-physical-unit/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/computing-python-numpy/numpy-dtype-physical-unit/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">切片可能仍共享原始观测</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/computing-python-numpy/numpy-copy-aliasing/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/computing-python-numpy/numpy-copy-aliasing/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/computing-python-numpy/numpy-copy-aliasing/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/computing-python-numpy/numpy-copy-aliasing/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/computing-python-numpy/numpy-copy-aliasing/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/computing-python-numpy/numpy-copy-aliasing/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/computing-python-numpy/numpy-copy-aliasing/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/computing-python-numpy/numpy-copy-aliasing/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -124,32 +464,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">接口要拒绝缺字段，而非静默猜值</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[接口要拒绝缺字段，而非静默猜值](knowledge-atlas/computing-software-contracts/contract-required-fields/index.md)
+[阅读本节](knowledge-atlas/computing-software-contracts/contract-required-fields/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[动作是位置、增量还是速度](knowledge-atlas/computing-software-contracts/contract-action-rate/index.md)
+[前置知识](knowledge-atlas/computing-software-contracts/contract-required-fields/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[保存最终配置，不只保存配置文件](knowledge-atlas/computing-software-contracts/contract-config-resolution/index.md)
+[原理](knowledge-atlas/computing-software-contracts/contract-required-fields/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[边界测试要证明错误被挡住](knowledge-atlas/computing-software-contracts/contract-boundary-tests/index.md)
+[算例](knowledge-atlas/computing-software-contracts/contract-required-fields/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/computing-software-contracts/contract-required-fields/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/computing-software-contracts/contract-required-fields/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/computing-software-contracts/contract-required-fields/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/computing-software-contracts/contract-required-fields/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">动作是位置、增量还是速度</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/computing-software-contracts/contract-action-rate/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/computing-software-contracts/contract-action-rate/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/computing-software-contracts/contract-action-rate/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/computing-software-contracts/contract-action-rate/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/computing-software-contracts/contract-action-rate/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/computing-software-contracts/contract-action-rate/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/computing-software-contracts/contract-action-rate/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/computing-software-contracts/contract-action-rate/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">保存最终配置，不只保存配置文件</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/computing-software-contracts/contract-config-resolution/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/computing-software-contracts/contract-config-resolution/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/computing-software-contracts/contract-config-resolution/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/computing-software-contracts/contract-config-resolution/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/computing-software-contracts/contract-config-resolution/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/computing-software-contracts/contract-config-resolution/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/computing-software-contracts/contract-config-resolution/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/computing-software-contracts/contract-config-resolution/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">边界测试要证明错误被挡住</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/computing-software-contracts/contract-boundary-tests/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/computing-software-contracts/contract-boundary-tests/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/computing-software-contracts/contract-boundary-tests/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/computing-software-contracts/contract-boundary-tests/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/computing-software-contracts/contract-boundary-tests/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/computing-software-contracts/contract-boundary-tests/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/computing-software-contracts/contract-boundary-tests/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/computing-software-contracts/contract-boundary-tests/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -169,32 +745,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">实验回执把结果连回产生它的条件</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[实验回执把结果连回产生它的条件](knowledge-atlas/computing-experiment-workflow/workflow-run-receipt/index.md)
+[阅读本节](knowledge-atlas/computing-experiment-workflow/workflow-run-receipt/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[随机种子固定的是生成过程的一部分](knowledge-atlas/computing-experiment-workflow/workflow-random-stream/index.md)
+[前置知识](knowledge-atlas/computing-experiment-workflow/workflow-run-receipt/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[同名文件不等于同一份数据](knowledge-atlas/computing-experiment-workflow/workflow-content-identity/index.md)
+[原理](knowledge-atlas/computing-experiment-workflow/workflow-run-receipt/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[复现要先声明比较什么误差](knowledge-atlas/computing-experiment-workflow/workflow-numerical-tolerance/index.md)
+[算例](knowledge-atlas/computing-experiment-workflow/workflow-run-receipt/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/computing-experiment-workflow/workflow-run-receipt/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/computing-experiment-workflow/workflow-run-receipt/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/computing-experiment-workflow/workflow-run-receipt/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/computing-experiment-workflow/workflow-run-receipt/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">随机种子固定的是生成过程的一部分</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/computing-experiment-workflow/workflow-random-stream/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/computing-experiment-workflow/workflow-random-stream/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/computing-experiment-workflow/workflow-random-stream/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/computing-experiment-workflow/workflow-random-stream/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/computing-experiment-workflow/workflow-random-stream/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/computing-experiment-workflow/workflow-random-stream/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/computing-experiment-workflow/workflow-random-stream/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/computing-experiment-workflow/workflow-random-stream/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">同名文件不等于同一份数据</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/computing-experiment-workflow/workflow-content-identity/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/computing-experiment-workflow/workflow-content-identity/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/computing-experiment-workflow/workflow-content-identity/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/computing-experiment-workflow/workflow-content-identity/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/computing-experiment-workflow/workflow-content-identity/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/computing-experiment-workflow/workflow-content-identity/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/computing-experiment-workflow/workflow-content-identity/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/computing-experiment-workflow/workflow-content-identity/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">复现要先声明比较什么误差</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/computing-experiment-workflow/workflow-numerical-tolerance/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/computing-experiment-workflow/workflow-numerical-tolerance/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/computing-experiment-workflow/workflow-numerical-tolerance/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/computing-experiment-workflow/workflow-numerical-tolerance/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/computing-experiment-workflow/workflow-numerical-tolerance/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/computing-experiment-workflow/workflow-numerical-tolerance/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/computing-experiment-workflow/workflow-numerical-tolerance/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/computing-experiment-workflow/workflow-numerical-tolerance/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -224,60 +1036,532 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">向量把方向与大小放在一起</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[向量把方向与大小放在一起](knowledge-atlas/math-linear-algebra/linear-vector-magnitude/index.md)
+[阅读本节](knowledge-atlas/math-linear-algebra/linear-vector-magnitude/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[矩阵乘法的内维为什么必须相同](knowledge-atlas/math-linear-algebra/linear-matrix-shape/index.md)
+[前置知识](knowledge-atlas/math-linear-algebra/linear-vector-magnitude/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[点乘读出沿指定方向的分量](knowledge-atlas/math-linear-algebra/linear-dot-projection/index.md)
+[原理](knowledge-atlas/math-linear-algebra/linear-vector-magnitude/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[叉乘把力臂和力变成力矩](knowledge-atlas/math-linear-algebra/linear-cross-torque/index.md)
+[算例](knowledge-atlas/math-linear-algebra/linear-vector-magnitude/index.md#lesson-example)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[矩阵的列告诉你基向量去了哪里](knowledge-atlas/math-linear-algebra/linear-map-basis/index.md)
+[图解](knowledge-atlas/math-linear-algebra/linear-vector-magnitude/index.md#lesson-diagram)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[秩是保留下来的方向，零空间是看不见的变化](knowledge-atlas/math-linear-algebra/linear-rank-nullspace/index.md)
+[误区](knowledge-atlas/math-linear-algebra/linear-vector-magnitude/index.md#lesson-misconception)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[最小二乘是在不能全满足时选择折中](knowledge-atlas/math-linear-algebra/linear-least-squares-residual/index.md)
+[自测](knowledge-atlas/math-linear-algebra/linear-vector-magnitude/index.md#lesson-self-check)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[SVD 揭示哪些方向会放大误差](knowledge-atlas/math-linear-algebra/linear-svd-conditioning/index.md)
+[一手来源](knowledge-atlas/math-linear-algebra/linear-vector-magnitude/index.md#lesson-sources)
 
 </div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">矩阵乘法的内维为什么必须相同</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/math-linear-algebra/linear-matrix-shape/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/math-linear-algebra/linear-matrix-shape/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/math-linear-algebra/linear-matrix-shape/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/math-linear-algebra/linear-matrix-shape/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/math-linear-algebra/linear-matrix-shape/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/math-linear-algebra/linear-matrix-shape/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/math-linear-algebra/linear-matrix-shape/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/math-linear-algebra/linear-matrix-shape/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">点乘读出沿指定方向的分量</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/math-linear-algebra/linear-dot-projection/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/math-linear-algebra/linear-dot-projection/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/math-linear-algebra/linear-dot-projection/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/math-linear-algebra/linear-dot-projection/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/math-linear-algebra/linear-dot-projection/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/math-linear-algebra/linear-dot-projection/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/math-linear-algebra/linear-dot-projection/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/math-linear-algebra/linear-dot-projection/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">叉乘把力臂和力变成力矩</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/math-linear-algebra/linear-cross-torque/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/math-linear-algebra/linear-cross-torque/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/math-linear-algebra/linear-cross-torque/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/math-linear-algebra/linear-cross-torque/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/math-linear-algebra/linear-cross-torque/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/math-linear-algebra/linear-cross-torque/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/math-linear-algebra/linear-cross-torque/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/math-linear-algebra/linear-cross-torque/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">矩阵的列告诉你基向量去了哪里</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/math-linear-algebra/linear-map-basis/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/math-linear-algebra/linear-map-basis/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/math-linear-algebra/linear-map-basis/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/math-linear-algebra/linear-map-basis/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/math-linear-algebra/linear-map-basis/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/math-linear-algebra/linear-map-basis/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/math-linear-algebra/linear-map-basis/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/math-linear-algebra/linear-map-basis/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">秩是保留下来的方向，零空间是看不见的变化</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/math-linear-algebra/linear-rank-nullspace/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/math-linear-algebra/linear-rank-nullspace/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/math-linear-algebra/linear-rank-nullspace/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/math-linear-algebra/linear-rank-nullspace/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/math-linear-algebra/linear-rank-nullspace/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/math-linear-algebra/linear-rank-nullspace/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/math-linear-algebra/linear-rank-nullspace/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/math-linear-algebra/linear-rank-nullspace/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">最小二乘是在不能全满足时选择折中</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/math-linear-algebra/linear-least-squares-residual/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/math-linear-algebra/linear-least-squares-residual/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/math-linear-algebra/linear-least-squares-residual/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/math-linear-algebra/linear-least-squares-residual/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/math-linear-algebra/linear-least-squares-residual/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/math-linear-algebra/linear-least-squares-residual/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/math-linear-algebra/linear-least-squares-residual/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/math-linear-algebra/linear-least-squares-residual/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">SVD 揭示哪些方向会放大误差</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/math-linear-algebra/linear-svd-conditioning/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/math-linear-algebra/linear-svd-conditioning/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/math-linear-algebra/linear-svd-conditioning/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/math-linear-algebra/linear-svd-conditioning/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/math-linear-algebra/linear-svd-conditioning/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/math-linear-algebra/linear-svd-conditioning/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/math-linear-algebra/linear-svd-conditioning/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/math-linear-algebra/linear-svd-conditioning/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -297,32 +1581,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">均值说明中心，方差说明散布</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[均值说明中心，方差说明散布](knowledge-atlas/math-probability-statistics/probability-mean-variance/index.md)
+[阅读本节](knowledge-atlas/math-probability-statistics/probability-mean-variance/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[报警之后的概率取决于基础发生率](knowledge-atlas/math-probability-statistics/probability-bayes-base-rate/index.md)
+[前置知识](knowledge-atlas/math-probability-statistics/probability-mean-variance/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[协方差告诉你两个误差是否一起变化](knowledge-atlas/math-probability-statistics/probability-covariance-direction/index.md)
+[原理](knowledge-atlas/math-probability-statistics/probability-mean-variance/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[成功率区间为什么必须看分母](knowledge-atlas/math-probability-statistics/probability-confidence-denominator/index.md)
+[算例](knowledge-atlas/math-probability-statistics/probability-mean-variance/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/math-probability-statistics/probability-mean-variance/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/math-probability-statistics/probability-mean-variance/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/math-probability-statistics/probability-mean-variance/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/math-probability-statistics/probability-mean-variance/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">报警之后的概率取决于基础发生率</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/math-probability-statistics/probability-bayes-base-rate/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/math-probability-statistics/probability-bayes-base-rate/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/math-probability-statistics/probability-bayes-base-rate/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/math-probability-statistics/probability-bayes-base-rate/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/math-probability-statistics/probability-bayes-base-rate/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/math-probability-statistics/probability-bayes-base-rate/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/math-probability-statistics/probability-bayes-base-rate/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/math-probability-statistics/probability-bayes-base-rate/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">协方差告诉你两个误差是否一起变化</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/math-probability-statistics/probability-covariance-direction/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/math-probability-statistics/probability-covariance-direction/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/math-probability-statistics/probability-covariance-direction/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/math-probability-statistics/probability-covariance-direction/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/math-probability-statistics/probability-covariance-direction/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/math-probability-statistics/probability-covariance-direction/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/math-probability-statistics/probability-covariance-direction/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/math-probability-statistics/probability-covariance-direction/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">成功率区间为什么必须看分母</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/math-probability-statistics/probability-confidence-denominator/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/math-probability-statistics/probability-confidence-denominator/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/math-probability-statistics/probability-confidence-denominator/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/math-probability-statistics/probability-confidence-denominator/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/math-probability-statistics/probability-confidence-denominator/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/math-probability-statistics/probability-confidence-denominator/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/math-probability-statistics/probability-confidence-denominator/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/math-probability-statistics/probability-confidence-denominator/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -342,32 +1862,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">梯度给方向，步长决定走多远</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[梯度给方向，步长决定走多远](knowledge-atlas/math-optimization/optimization-gradient-step/index.md)
+[阅读本节](knowledge-atlas/math-optimization/optimization-gradient-step/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[可行域改变最优解，而不是事后备注](knowledge-atlas/math-optimization/optimization-hard-constraints/index.md)
+[前置知识](knowledge-atlas/math-optimization/optimization-gradient-step/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[正则化用偏差换取受控的解](knowledge-atlas/math-optimization/optimization-regularization-tradeoff/index.md)
+[原理](knowledge-atlas/math-optimization/optimization-gradient-step/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[求解器停止不等于任务成功](knowledge-atlas/math-optimization/optimization-termination-evidence/index.md)
+[算例](knowledge-atlas/math-optimization/optimization-gradient-step/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/math-optimization/optimization-gradient-step/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/math-optimization/optimization-gradient-step/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/math-optimization/optimization-gradient-step/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/math-optimization/optimization-gradient-step/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">可行域改变最优解，而不是事后备注</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/math-optimization/optimization-hard-constraints/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/math-optimization/optimization-hard-constraints/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/math-optimization/optimization-hard-constraints/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/math-optimization/optimization-hard-constraints/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/math-optimization/optimization-hard-constraints/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/math-optimization/optimization-hard-constraints/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/math-optimization/optimization-hard-constraints/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/math-optimization/optimization-hard-constraints/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">正则化用偏差换取受控的解</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/math-optimization/optimization-regularization-tradeoff/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/math-optimization/optimization-regularization-tradeoff/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/math-optimization/optimization-regularization-tradeoff/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/math-optimization/optimization-regularization-tradeoff/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/math-optimization/optimization-regularization-tradeoff/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/math-optimization/optimization-regularization-tradeoff/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/math-optimization/optimization-regularization-tradeoff/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/math-optimization/optimization-regularization-tradeoff/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">求解器停止不等于任务成功</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/math-optimization/optimization-termination-evidence/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/math-optimization/optimization-termination-evidence/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/math-optimization/optimization-termination-evidence/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/math-optimization/optimization-termination-evidence/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/math-optimization/optimization-termination-evidence/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/math-optimization/optimization-termination-evidence/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/math-optimization/optimization-termination-evidence/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/math-optimization/optimization-termination-evidence/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -387,32 +2143,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">数学等价的运算顺序，浮点结果可能不同</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[数学等价的运算顺序，浮点结果可能不同](knowledge-atlas/math-numerical-stability/numerical-cancellation/index.md)
+[阅读本节](knowledge-atlas/math-numerical-stability/numerical-cancellation/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[差分步长要平衡截断与舍入](knowledge-atlas/math-numerical-stability/numerical-finite-difference-step/index.md)
+[前置知识](knowledge-atlas/math-numerical-stability/numerical-cancellation/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[连续稳定不保证离散更新稳定](knowledge-atlas/math-numerical-stability/numerical-euler-stability/index.md)
+[原理](knowledge-atlas/math-numerical-stability/numerical-cancellation/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[阻尼逆解如何压住弱方向的速度](knowledge-atlas/math-numerical-stability/numerical-damped-inverse/index.md)
+[算例](knowledge-atlas/math-numerical-stability/numerical-cancellation/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/math-numerical-stability/numerical-cancellation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/math-numerical-stability/numerical-cancellation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/math-numerical-stability/numerical-cancellation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/math-numerical-stability/numerical-cancellation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">差分步长要平衡截断与舍入</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/math-numerical-stability/numerical-finite-difference-step/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/math-numerical-stability/numerical-finite-difference-step/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/math-numerical-stability/numerical-finite-difference-step/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/math-numerical-stability/numerical-finite-difference-step/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/math-numerical-stability/numerical-finite-difference-step/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/math-numerical-stability/numerical-finite-difference-step/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/math-numerical-stability/numerical-finite-difference-step/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/math-numerical-stability/numerical-finite-difference-step/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">连续稳定不保证离散更新稳定</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/math-numerical-stability/numerical-euler-stability/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/math-numerical-stability/numerical-euler-stability/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/math-numerical-stability/numerical-euler-stability/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/math-numerical-stability/numerical-euler-stability/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/math-numerical-stability/numerical-euler-stability/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/math-numerical-stability/numerical-euler-stability/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/math-numerical-stability/numerical-euler-stability/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/math-numerical-stability/numerical-euler-stability/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">阻尼逆解如何压住弱方向的速度</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/math-numerical-stability/numerical-damped-inverse/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/math-numerical-stability/numerical-damped-inverse/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/math-numerical-stability/numerical-damped-inverse/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/math-numerical-stability/numerical-damped-inverse/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/math-numerical-stability/numerical-damped-inverse/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/math-numerical-stability/numerical-damped-inverse/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/math-numerical-stability/numerical-damped-inverse/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/math-numerical-stability/numerical-damped-inverse/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -432,32 +2424,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">下标要说明坐标从哪里变到哪里</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[下标要说明坐标从哪里变到哪里](knowledge-atlas/robot-coordinate-frames/frames-direction-contract/index.md)
+[阅读本节](knowledge-atlas/robot-coordinate-frames/frames-direction-contract/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[逆变换要先减平移，再转回去](knowledge-atlas/robot-coordinate-frames/frames-inverse-translation/index.md)
+[前置知识](knowledge-atlas/robot-coordinate-frames/frames-direction-contract/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[变换链的中间 frame 必须接得上](knowledge-atlas/robot-coordinate-frames/frames-chain-order/index.md)
+[原理](knowledge-atlas/robot-coordinate-frames/frames-direction-contract/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[点要加平移，自由向量不加](knowledge-atlas/robot-coordinate-frames/frames-point-versus-vector/index.md)
+[算例](knowledge-atlas/robot-coordinate-frames/frames-direction-contract/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/robot-coordinate-frames/frames-direction-contract/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/robot-coordinate-frames/frames-direction-contract/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/robot-coordinate-frames/frames-direction-contract/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/robot-coordinate-frames/frames-direction-contract/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">逆变换要先减平移，再转回去</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/robot-coordinate-frames/frames-inverse-translation/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/robot-coordinate-frames/frames-inverse-translation/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/robot-coordinate-frames/frames-inverse-translation/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/robot-coordinate-frames/frames-inverse-translation/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/robot-coordinate-frames/frames-inverse-translation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/robot-coordinate-frames/frames-inverse-translation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/robot-coordinate-frames/frames-inverse-translation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/robot-coordinate-frames/frames-inverse-translation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">变换链的中间 frame 必须接得上</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/robot-coordinate-frames/frames-chain-order/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/robot-coordinate-frames/frames-chain-order/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/robot-coordinate-frames/frames-chain-order/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/robot-coordinate-frames/frames-chain-order/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/robot-coordinate-frames/frames-chain-order/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/robot-coordinate-frames/frames-chain-order/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/robot-coordinate-frames/frames-chain-order/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/robot-coordinate-frames/frames-chain-order/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">点要加平移，自由向量不加</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/robot-coordinate-frames/frames-point-versus-vector/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/robot-coordinate-frames/frames-point-versus-vector/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/robot-coordinate-frames/frames-point-versus-vector/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/robot-coordinate-frames/frames-point-versus-vector/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/robot-coordinate-frames/frames-point-versus-vector/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/robot-coordinate-frames/frames-point-versus-vector/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/robot-coordinate-frames/frames-point-versus-vector/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/robot-coordinate-frames/frames-point-versus-vector/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -477,39 +2705,334 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">旋转矩阵必须保长度并保持右手性</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[旋转矩阵必须保长度并保持右手性](knowledge-atlas/robot-so3-se3/rotation-so3-invariants/index.md)
+[阅读本节](knowledge-atlas/robot-so3-se3/rotation-so3-invariants/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[欧拉角必须同时声明旋转顺序](knowledge-atlas/robot-so3-se3/rotation-euler-order/index.md)
+[前置知识](knowledge-atlas/robot-so3-se3/rotation-so3-invariants/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[四元数先核对分量顺序，再处理正负等价](knowledge-atlas/robot-so3-se3/rotation-quaternion-cover/index.md)
+[原理](knowledge-atlas/robot-so3-se3/rotation-so3-invariants/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[小角度向量是局部近似，不是全局加法坐标](knowledge-atlas/robot-so3-se3/rotation-axis-angle-local/index.md)
+[算例](knowledge-atlas/robot-so3-se3/rotation-so3-invariants/index.md#lesson-example)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[姿态插值要沿旋转空间行走](knowledge-atlas/robot-so3-se3/rotation-slerp-path/index.md)
+[图解](knowledge-atlas/robot-so3-se3/rotation-so3-invariants/index.md#lesson-diagram)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/robot-so3-se3/rotation-so3-invariants/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/robot-so3-se3/rotation-so3-invariants/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/robot-so3-se3/rotation-so3-invariants/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">欧拉角必须同时声明旋转顺序</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/robot-so3-se3/rotation-euler-order/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/robot-so3-se3/rotation-euler-order/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/robot-so3-se3/rotation-euler-order/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/robot-so3-se3/rotation-euler-order/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/robot-so3-se3/rotation-euler-order/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/robot-so3-se3/rotation-euler-order/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/robot-so3-se3/rotation-euler-order/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/robot-so3-se3/rotation-euler-order/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">四元数先核对分量顺序，再处理正负等价</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/robot-so3-se3/rotation-quaternion-cover/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/robot-so3-se3/rotation-quaternion-cover/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/robot-so3-se3/rotation-quaternion-cover/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/robot-so3-se3/rotation-quaternion-cover/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/robot-so3-se3/rotation-quaternion-cover/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/robot-so3-se3/rotation-quaternion-cover/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/robot-so3-se3/rotation-quaternion-cover/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/robot-so3-se3/rotation-quaternion-cover/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">小角度向量是局部近似，不是全局加法坐标</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/robot-so3-se3/rotation-axis-angle-local/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/robot-so3-se3/rotation-axis-angle-local/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/robot-so3-se3/rotation-axis-angle-local/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/robot-so3-se3/rotation-axis-angle-local/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/robot-so3-se3/rotation-axis-angle-local/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/robot-so3-se3/rotation-axis-angle-local/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/robot-so3-se3/rotation-axis-angle-local/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/robot-so3-se3/rotation-axis-angle-local/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">姿态插值要沿旋转空间行走</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/robot-so3-se3/rotation-slerp-path/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/robot-so3-se3/rotation-slerp-path/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/robot-so3-se3/rotation-slerp-path/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/robot-so3-se3/rotation-slerp-path/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/robot-so3-se3/rotation-slerp-path/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/robot-so3-se3/rotation-slerp-path/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/robot-so3-se3/rotation-slerp-path/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/robot-so3-se3/rotation-slerp-path/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -539,32 +3062,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">正运动学要累加连杆的全局方向</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[正运动学要累加连杆的全局方向](knowledge-atlas/robot-kinematics/kinematics-planar-fk/index.md)
+[阅读本节](knowledge-atlas/robot-kinematics/kinematics-planar-fk/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Jacobian 每列是一个关节的局部影响](knowledge-atlas/robot-kinematics/kinematics-jacobian-columns/index.md)
+[前置知识](knowledge-atlas/robot-kinematics/kinematics-planar-fk/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[IK 先问可达，再问选择哪一个解](knowledge-atlas/robot-kinematics/kinematics-ik-reachability/index.md)
+[原理](knowledge-atlas/robot-kinematics/kinematics-planar-fk/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[奇异点丢失的是局部速度方向](knowledge-atlas/robot-kinematics/kinematics-singularity-local/index.md)
+[算例](knowledge-atlas/robot-kinematics/kinematics-planar-fk/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/robot-kinematics/kinematics-planar-fk/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/robot-kinematics/kinematics-planar-fk/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/robot-kinematics/kinematics-planar-fk/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/robot-kinematics/kinematics-planar-fk/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Jacobian 每列是一个关节的局部影响</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/robot-kinematics/kinematics-jacobian-columns/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/robot-kinematics/kinematics-jacobian-columns/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/robot-kinematics/kinematics-jacobian-columns/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/robot-kinematics/kinematics-jacobian-columns/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/robot-kinematics/kinematics-jacobian-columns/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/robot-kinematics/kinematics-jacobian-columns/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/robot-kinematics/kinematics-jacobian-columns/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/robot-kinematics/kinematics-jacobian-columns/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">IK 先问可达，再问选择哪一个解</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/robot-kinematics/kinematics-ik-reachability/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/robot-kinematics/kinematics-ik-reachability/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/robot-kinematics/kinematics-ik-reachability/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/robot-kinematics/kinematics-ik-reachability/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/robot-kinematics/kinematics-ik-reachability/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/robot-kinematics/kinematics-ik-reachability/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/robot-kinematics/kinematics-ik-reachability/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/robot-kinematics/kinematics-ik-reachability/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">奇异点丢失的是局部速度方向</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/robot-kinematics/kinematics-singularity-local/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/robot-kinematics/kinematics-singularity-local/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/robot-kinematics/kinematics-singularity-local/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/robot-kinematics/kinematics-singularity-local/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/robot-kinematics/kinematics-singularity-local/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/robot-kinematics/kinematics-singularity-local/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/robot-kinematics/kinematics-singularity-local/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/robot-kinematics/kinematics-singularity-local/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -584,32 +3343,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">净力决定加速度，不直接决定位置</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[净力决定加速度，不直接决定位置](knowledge-atlas/robot-rigid-body-dynamics/dynamics-force-acceleration/index.md)
+[阅读本节](knowledge-atlas/robot-rigid-body-dynamics/dynamics-force-acceleration/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[质量矩阵说明关节加速为什么互相影响](knowledge-atlas/robot-rigid-body-dynamics/dynamics-mass-matrix-coupling/index.md)
+[前置知识](knowledge-atlas/robot-rigid-body-dynamics/dynamics-force-acceleration/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[积分器会改变离散能量表现](knowledge-atlas/robot-rigid-body-dynamics/dynamics-integration-energy/index.md)
+[原理](knowledge-atlas/robot-rigid-body-dynamics/dynamics-force-acceleration/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[逆动力学先问需要什么力，再核对能否提供](knowledge-atlas/robot-rigid-body-dynamics/dynamics-inverse-gravity/index.md)
+[算例](knowledge-atlas/robot-rigid-body-dynamics/dynamics-force-acceleration/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/robot-rigid-body-dynamics/dynamics-force-acceleration/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/robot-rigid-body-dynamics/dynamics-force-acceleration/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/robot-rigid-body-dynamics/dynamics-force-acceleration/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/robot-rigid-body-dynamics/dynamics-force-acceleration/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">质量矩阵说明关节加速为什么互相影响</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/robot-rigid-body-dynamics/dynamics-mass-matrix-coupling/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/robot-rigid-body-dynamics/dynamics-mass-matrix-coupling/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/robot-rigid-body-dynamics/dynamics-mass-matrix-coupling/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/robot-rigid-body-dynamics/dynamics-mass-matrix-coupling/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/robot-rigid-body-dynamics/dynamics-mass-matrix-coupling/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/robot-rigid-body-dynamics/dynamics-mass-matrix-coupling/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/robot-rigid-body-dynamics/dynamics-mass-matrix-coupling/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/robot-rigid-body-dynamics/dynamics-mass-matrix-coupling/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">积分器会改变离散能量表现</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/robot-rigid-body-dynamics/dynamics-integration-energy/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/robot-rigid-body-dynamics/dynamics-integration-energy/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/robot-rigid-body-dynamics/dynamics-integration-energy/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/robot-rigid-body-dynamics/dynamics-integration-energy/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/robot-rigid-body-dynamics/dynamics-integration-energy/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/robot-rigid-body-dynamics/dynamics-integration-energy/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/robot-rigid-body-dynamics/dynamics-integration-energy/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/robot-rigid-body-dynamics/dynamics-integration-energy/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">逆动力学先问需要什么力，再核对能否提供</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/robot-rigid-body-dynamics/dynamics-inverse-gravity/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/robot-rigid-body-dynamics/dynamics-inverse-gravity/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/robot-rigid-body-dynamics/dynamics-inverse-gravity/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/robot-rigid-body-dynamics/dynamics-inverse-gravity/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/robot-rigid-body-dynamics/dynamics-inverse-gravity/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/robot-rigid-body-dynamics/dynamics-inverse-gravity/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/robot-rigid-body-dynamics/dynamics-inverse-gravity/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/robot-rigid-body-dynamics/dynamics-inverse-gravity/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -629,32 +3624,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">普通接触可以推，不能凭空拉</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[普通接触可以推，不能凭空拉](knowledge-atlas/robot-contact-friction/contact-unilateral-constraint/index.md)
+[阅读本节](knowledge-atlas/robot-contact-friction/contact-unilateral-constraint/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[静摩擦上限不是每时每刻的摩擦力](knowledge-atlas/robot-contact-friction/contact-friction-cone/index.md)
+[前置知识](knowledge-atlas/robot-contact-friction/contact-unilateral-constraint/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[夹住与能托住重量是两项条件](knowledge-atlas/robot-contact-friction/contact-pinch-force-balance/index.md)
+[原理](knowledge-atlas/robot-contact-friction/contact-unilateral-constraint/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[接触、抬升、保持必须分别记录](knowledge-atlas/robot-contact-friction/contact-retention-evidence/index.md)
+[算例](knowledge-atlas/robot-contact-friction/contact-unilateral-constraint/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/robot-contact-friction/contact-unilateral-constraint/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/robot-contact-friction/contact-unilateral-constraint/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/robot-contact-friction/contact-unilateral-constraint/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/robot-contact-friction/contact-unilateral-constraint/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">静摩擦上限不是每时每刻的摩擦力</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/robot-contact-friction/contact-friction-cone/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/robot-contact-friction/contact-friction-cone/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/robot-contact-friction/contact-friction-cone/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/robot-contact-friction/contact-friction-cone/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/robot-contact-friction/contact-friction-cone/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/robot-contact-friction/contact-friction-cone/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/robot-contact-friction/contact-friction-cone/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/robot-contact-friction/contact-friction-cone/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">夹住与能托住重量是两项条件</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/robot-contact-friction/contact-pinch-force-balance/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/robot-contact-friction/contact-pinch-force-balance/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/robot-contact-friction/contact-pinch-force-balance/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/robot-contact-friction/contact-pinch-force-balance/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/robot-contact-friction/contact-pinch-force-balance/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/robot-contact-friction/contact-pinch-force-balance/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/robot-contact-friction/contact-pinch-force-balance/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/robot-contact-friction/contact-pinch-force-balance/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">接触、抬升、保持必须分别记录</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/robot-contact-friction/contact-retention-evidence/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/robot-contact-friction/contact-retention-evidence/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/robot-contact-friction/contact-retention-evidence/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/robot-contact-friction/contact-retention-evidence/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/robot-contact-friction/contact-retention-evidence/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/robot-contact-friction/contact-retention-evidence/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/robot-contact-friction/contact-retention-evidence/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/robot-contact-friction/contact-retention-evidence/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -674,32 +3905,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">减速器放大力矩，同时降低转速</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[减速器放大力矩，同时降低转速](knowledge-atlas/robot-actuation-transmission/actuation-gear-power/index.md)
+[阅读本节](knowledge-atlas/robot-actuation-transmission/actuation-gear-power/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[高减速比还会放大电机反射惯量](knowledge-atlas/robot-actuation-transmission/actuation-reflected-inertia/index.md)
+[前置知识](knowledge-atlas/robot-actuation-transmission/actuation-gear-power/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[一根腱绳可能同时驱动多个关节](knowledge-atlas/robot-actuation-transmission/actuation-tendon-moment-arm/index.md)
+[原理](knowledge-atlas/robot-actuation-transmission/actuation-gear-power/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[请求力矩与实际可提供力矩分开记](knowledge-atlas/robot-actuation-transmission/actuation-saturation-contract/index.md)
+[算例](knowledge-atlas/robot-actuation-transmission/actuation-gear-power/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/robot-actuation-transmission/actuation-gear-power/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/robot-actuation-transmission/actuation-gear-power/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/robot-actuation-transmission/actuation-gear-power/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/robot-actuation-transmission/actuation-gear-power/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">高减速比还会放大电机反射惯量</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/robot-actuation-transmission/actuation-reflected-inertia/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/robot-actuation-transmission/actuation-reflected-inertia/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/robot-actuation-transmission/actuation-reflected-inertia/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/robot-actuation-transmission/actuation-reflected-inertia/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/robot-actuation-transmission/actuation-reflected-inertia/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/robot-actuation-transmission/actuation-reflected-inertia/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/robot-actuation-transmission/actuation-reflected-inertia/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/robot-actuation-transmission/actuation-reflected-inertia/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">一根腱绳可能同时驱动多个关节</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/robot-actuation-transmission/actuation-tendon-moment-arm/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/robot-actuation-transmission/actuation-tendon-moment-arm/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/robot-actuation-transmission/actuation-tendon-moment-arm/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/robot-actuation-transmission/actuation-tendon-moment-arm/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/robot-actuation-transmission/actuation-tendon-moment-arm/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/robot-actuation-transmission/actuation-tendon-moment-arm/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/robot-actuation-transmission/actuation-tendon-moment-arm/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/robot-actuation-transmission/actuation-tendon-moment-arm/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">请求力矩与实际可提供力矩分开记</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/robot-actuation-transmission/actuation-saturation-contract/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/robot-actuation-transmission/actuation-saturation-contract/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/robot-actuation-transmission/actuation-saturation-contract/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/robot-actuation-transmission/actuation-saturation-contract/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/robot-actuation-transmission/actuation-saturation-contract/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/robot-actuation-transmission/actuation-saturation-contract/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/robot-actuation-transmission/actuation-saturation-contract/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/robot-actuation-transmission/actuation-saturation-contract/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -719,32 +4186,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">像素位置来自横向距离除以深度</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[像素位置来自横向距离除以深度](knowledge-atlas/system-sensor-models/sensor-pinhole-projection/index.md)
+[阅读本节](knowledge-atlas/system-sensor-models/sensor-pinhole-projection/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[轴向深度与射线距离不能混用](knowledge-atlas/system-sensor-models/sensor-depth-versus-range/index.md)
+[前置知识](knowledge-atlas/system-sensor-models/sensor-pinhole-projection/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[平均能减噪，却不能自动去偏差](knowledge-atlas/system-sensor-models/sensor-bias-noise/index.md)
+[原理](knowledge-atlas/system-sensor-models/sensor-pinhole-projection/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[采样太慢会把真实振荡看成静止](knowledge-atlas/system-sensor-models/sensor-sampling-aliasing/index.md)
+[算例](knowledge-atlas/system-sensor-models/sensor-pinhole-projection/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/system-sensor-models/sensor-pinhole-projection/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/system-sensor-models/sensor-pinhole-projection/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/system-sensor-models/sensor-pinhole-projection/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/system-sensor-models/sensor-pinhole-projection/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">轴向深度与射线距离不能混用</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/system-sensor-models/sensor-depth-versus-range/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/system-sensor-models/sensor-depth-versus-range/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/system-sensor-models/sensor-depth-versus-range/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/system-sensor-models/sensor-depth-versus-range/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/system-sensor-models/sensor-depth-versus-range/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/system-sensor-models/sensor-depth-versus-range/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/system-sensor-models/sensor-depth-versus-range/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/system-sensor-models/sensor-depth-versus-range/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">平均能减噪，却不能自动去偏差</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/system-sensor-models/sensor-bias-noise/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/system-sensor-models/sensor-bias-noise/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/system-sensor-models/sensor-bias-noise/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/system-sensor-models/sensor-bias-noise/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/system-sensor-models/sensor-bias-noise/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/system-sensor-models/sensor-bias-noise/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/system-sensor-models/sensor-bias-noise/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/system-sensor-models/sensor-bias-noise/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">采样太慢会把真实振荡看成静止</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/system-sensor-models/sensor-sampling-aliasing/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/system-sensor-models/sensor-sampling-aliasing/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/system-sensor-models/sensor-sampling-aliasing/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/system-sensor-models/sensor-sampling-aliasing/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/system-sensor-models/sensor-sampling-aliasing/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/system-sensor-models/sensor-sampling-aliasing/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/system-sensor-models/sensor-sampling-aliasing/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/system-sensor-models/sensor-sampling-aliasing/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -764,32 +4467,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">图像缩放后，像素内参也必须缩放</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[图像缩放后，像素内参也必须缩放](knowledge-atlas/system-calibration-synchronization/calibration-intrinsics-resize/index.md)
+[阅读本节](knowledge-atlas/system-calibration-synchronization/calibration-intrinsics-resize/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[外参拟合先问数据能约束哪些自由度](knowledge-atlas/system-calibration-synchronization/calibration-extrinsic-observability/index.md)
+[前置知识](knowledge-atlas/system-calibration-synchronization/calibration-intrinsics-resize/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[消息同时到达，不代表同时采集](knowledge-atlas/system-calibration-synchronization/calibration-timestamp-alignment/index.md)
+[原理](knowledge-atlas/system-calibration-synchronization/calibration-intrinsics-resize/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[重投影误差低，也要验证尺度和未见姿态](knowledge-atlas/system-calibration-synchronization/calibration-reprojection-validation/index.md)
+[算例](knowledge-atlas/system-calibration-synchronization/calibration-intrinsics-resize/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/system-calibration-synchronization/calibration-intrinsics-resize/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/system-calibration-synchronization/calibration-intrinsics-resize/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/system-calibration-synchronization/calibration-intrinsics-resize/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/system-calibration-synchronization/calibration-intrinsics-resize/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">外参拟合先问数据能约束哪些自由度</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/system-calibration-synchronization/calibration-extrinsic-observability/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/system-calibration-synchronization/calibration-extrinsic-observability/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/system-calibration-synchronization/calibration-extrinsic-observability/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/system-calibration-synchronization/calibration-extrinsic-observability/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/system-calibration-synchronization/calibration-extrinsic-observability/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/system-calibration-synchronization/calibration-extrinsic-observability/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/system-calibration-synchronization/calibration-extrinsic-observability/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/system-calibration-synchronization/calibration-extrinsic-observability/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">消息同时到达，不代表同时采集</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/system-calibration-synchronization/calibration-timestamp-alignment/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/system-calibration-synchronization/calibration-timestamp-alignment/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/system-calibration-synchronization/calibration-timestamp-alignment/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/system-calibration-synchronization/calibration-timestamp-alignment/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/system-calibration-synchronization/calibration-timestamp-alignment/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/system-calibration-synchronization/calibration-timestamp-alignment/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/system-calibration-synchronization/calibration-timestamp-alignment/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/system-calibration-synchronization/calibration-timestamp-alignment/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">重投影误差低，也要验证尺度和未见姿态</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/system-calibration-synchronization/calibration-reprojection-validation/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/system-calibration-synchronization/calibration-reprojection-validation/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/system-calibration-synchronization/calibration-reprojection-validation/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/system-calibration-synchronization/calibration-reprojection-validation/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/system-calibration-synchronization/calibration-reprojection-validation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/system-calibration-synchronization/calibration-reprojection-validation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/system-calibration-synchronization/calibration-reprojection-validation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/system-calibration-synchronization/calibration-reprojection-validation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -809,32 +4748,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">预测步骤：两次测量之间发生了什么</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[预测步骤：两次测量之间发生了什么](knowledge-atlas/system-state-estimation/estimate-motion-prediction/index.md)
+[阅读本节](knowledge-atlas/system-state-estimation/estimate-motion-prediction/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[创新量：新读数与预测差多少](knowledge-atlas/system-state-estimation/estimate-innovation/index.md)
+[前置知识](knowledge-atlas/system-state-estimation/estimate-motion-prediction/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[卡尔曼增益：该信测量多少](knowledge-atlas/system-state-estimation/estimate-kalman-gain/index.md)
+[原理](knowledge-atlas/system-state-estimation/estimate-motion-prediction/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[可观测性：看不到的量能否推出来](knowledge-atlas/system-state-estimation/estimate-observability/index.md)
+[算例](knowledge-atlas/system-state-estimation/estimate-motion-prediction/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/system-state-estimation/estimate-motion-prediction/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/system-state-estimation/estimate-motion-prediction/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/system-state-estimation/estimate-motion-prediction/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/system-state-estimation/estimate-motion-prediction/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">创新量：新读数与预测差多少</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/system-state-estimation/estimate-innovation/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/system-state-estimation/estimate-innovation/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/system-state-estimation/estimate-innovation/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/system-state-estimation/estimate-innovation/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/system-state-estimation/estimate-innovation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/system-state-estimation/estimate-innovation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/system-state-estimation/estimate-innovation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/system-state-estimation/estimate-innovation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">卡尔曼增益：该信测量多少</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/system-state-estimation/estimate-kalman-gain/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/system-state-estimation/estimate-kalman-gain/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/system-state-estimation/estimate-kalman-gain/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/system-state-estimation/estimate-kalman-gain/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/system-state-estimation/estimate-kalman-gain/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/system-state-estimation/estimate-kalman-gain/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/system-state-estimation/estimate-kalman-gain/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/system-state-estimation/estimate-kalman-gain/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">可观测性：看不到的量能否推出来</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/system-state-estimation/estimate-observability/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/system-state-estimation/estimate-observability/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/system-state-estimation/estimate-observability/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/system-state-estimation/estimate-observability/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/system-state-estimation/estimate-observability/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/system-state-estimation/estimate-observability/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/system-state-estimation/estimate-observability/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/system-state-estimation/estimate-observability/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -854,32 +5029,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">负反馈：为什么要减去实际状态</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[负反馈：为什么要减去实际状态](knowledge-atlas/system-feedback-control/control-negative-feedback/index.md)
+[阅读本节](knowledge-atlas/system-feedback-control/control-negative-feedback/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[P与D：拉回目标和抑制运动](knowledge-atlas/system-feedback-control/control-pd-damping/index.md)
+[前置知识](knowledge-atlas/system-feedback-control/control-negative-feedback/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[饱和：请求的动作不是执行的动作](knowledge-atlas/system-feedback-control/control-actuator-saturation/index.md)
+[原理](knowledge-atlas/system-feedback-control/control-negative-feedback/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[轨迹不是终点：给路径加上时间](knowledge-atlas/system-feedback-control/control-trajectory-time-scaling/index.md)
+[算例](knowledge-atlas/system-feedback-control/control-negative-feedback/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/system-feedback-control/control-negative-feedback/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/system-feedback-control/control-negative-feedback/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/system-feedback-control/control-negative-feedback/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/system-feedback-control/control-negative-feedback/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">P与D：拉回目标和抑制运动</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/system-feedback-control/control-pd-damping/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/system-feedback-control/control-pd-damping/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/system-feedback-control/control-pd-damping/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/system-feedback-control/control-pd-damping/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/system-feedback-control/control-pd-damping/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/system-feedback-control/control-pd-damping/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/system-feedback-control/control-pd-damping/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/system-feedback-control/control-pd-damping/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">饱和：请求的动作不是执行的动作</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/system-feedback-control/control-actuator-saturation/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/system-feedback-control/control-actuator-saturation/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/system-feedback-control/control-actuator-saturation/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/system-feedback-control/control-actuator-saturation/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/system-feedback-control/control-actuator-saturation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/system-feedback-control/control-actuator-saturation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/system-feedback-control/control-actuator-saturation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/system-feedback-control/control-actuator-saturation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">轨迹不是终点：给路径加上时间</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/system-feedback-control/control-trajectory-time-scaling/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/system-feedback-control/control-trajectory-time-scaling/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/system-feedback-control/control-trajectory-time-scaling/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/system-feedback-control/control-trajectory-time-scaling/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/system-feedback-control/control-trajectory-time-scaling/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/system-feedback-control/control-trajectory-time-scaling/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/system-feedback-control/control-trajectory-time-scaling/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/system-feedback-control/control-trajectory-time-scaling/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -899,32 +5310,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">阻抗：把偏离变成弹簧与阻尼力</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[阻抗：把偏离变成弹簧与阻尼力](knowledge-atlas/system-force-compliance/force-impedance-spring/index.md)
+[阅读本节](knowledge-atlas/system-force-compliance/force-impedance-spring/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[导纳：把外力变成运动参考](knowledge-atlas/system-force-compliance/force-admittance-motion/index.md)
+[前置知识](knowledge-atlas/system-force-compliance/force-impedance-spring/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[混合力位控制：不同方向做不同事情](knowledge-atlas/system-force-compliance/force-hybrid-directions/index.md)
+[原理](knowledge-atlas/system-force-compliance/force-impedance-spring/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[读力之前：坐标系、偏置与重力](knowledge-atlas/system-force-compliance/force-frame-and-bias/index.md)
+[算例](knowledge-atlas/system-force-compliance/force-impedance-spring/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/system-force-compliance/force-impedance-spring/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/system-force-compliance/force-impedance-spring/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/system-force-compliance/force-impedance-spring/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/system-force-compliance/force-impedance-spring/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">导纳：把外力变成运动参考</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/system-force-compliance/force-admittance-motion/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/system-force-compliance/force-admittance-motion/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/system-force-compliance/force-admittance-motion/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/system-force-compliance/force-admittance-motion/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/system-force-compliance/force-admittance-motion/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/system-force-compliance/force-admittance-motion/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/system-force-compliance/force-admittance-motion/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/system-force-compliance/force-admittance-motion/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">混合力位控制：不同方向做不同事情</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/system-force-compliance/force-hybrid-directions/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/system-force-compliance/force-hybrid-directions/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/system-force-compliance/force-hybrid-directions/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/system-force-compliance/force-hybrid-directions/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/system-force-compliance/force-hybrid-directions/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/system-force-compliance/force-hybrid-directions/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/system-force-compliance/force-hybrid-directions/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/system-force-compliance/force-hybrid-directions/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">读力之前：坐标系、偏置与重力</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/system-force-compliance/force-frame-and-bias/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/system-force-compliance/force-frame-and-bias/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/system-force-compliance/force-frame-and-bias/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/system-force-compliance/force-frame-and-bias/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/system-force-compliance/force-frame-and-bias/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/system-force-compliance/force-frame-and-bias/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/system-force-compliance/force-frame-and-bias/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/system-force-compliance/force-frame-and-bias/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -944,32 +5591,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">实时性：看截止时间，不只看平均速度</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[实时性：看截止时间，不只看平均速度](knowledge-atlas/system-realtime-safety/realtime-deadline-jitter/index.md)
+[阅读本节](knowledge-atlas/system-realtime-safety/realtime-deadline-jitter/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[看门狗：不把旧命令当成新命令](knowledge-atlas/system-realtime-safety/realtime-watchdog-freshness/index.md)
+[前置知识](knowledge-atlas/system-realtime-safety/realtime-deadline-jitter/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[状态机：什么时候允许动作](knowledge-atlas/system-realtime-safety/realtime-state-machine/index.md)
+[原理](knowledge-atlas/system-realtime-safety/realtime-deadline-jitter/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[停止有过程：延迟距离与制动距离](knowledge-atlas/system-realtime-safety/realtime-stop-distance/index.md)
+[算例](knowledge-atlas/system-realtime-safety/realtime-deadline-jitter/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/system-realtime-safety/realtime-deadline-jitter/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/system-realtime-safety/realtime-deadline-jitter/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/system-realtime-safety/realtime-deadline-jitter/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/system-realtime-safety/realtime-deadline-jitter/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">看门狗：不把旧命令当成新命令</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/system-realtime-safety/realtime-watchdog-freshness/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/system-realtime-safety/realtime-watchdog-freshness/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/system-realtime-safety/realtime-watchdog-freshness/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/system-realtime-safety/realtime-watchdog-freshness/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/system-realtime-safety/realtime-watchdog-freshness/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/system-realtime-safety/realtime-watchdog-freshness/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/system-realtime-safety/realtime-watchdog-freshness/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/system-realtime-safety/realtime-watchdog-freshness/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">状态机：什么时候允许动作</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/system-realtime-safety/realtime-state-machine/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/system-realtime-safety/realtime-state-machine/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/system-realtime-safety/realtime-state-machine/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/system-realtime-safety/realtime-state-machine/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/system-realtime-safety/realtime-state-machine/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/system-realtime-safety/realtime-state-machine/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/system-realtime-safety/realtime-state-machine/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/system-realtime-safety/realtime-state-machine/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">停止有过程：延迟距离与制动距离</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/system-realtime-safety/realtime-stop-distance/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/system-realtime-safety/realtime-stop-distance/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/system-realtime-safety/realtime-stop-distance/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/system-realtime-safety/realtime-stop-distance/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/system-realtime-safety/realtime-stop-distance/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/system-realtime-safety/realtime-stop-distance/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/system-realtime-safety/realtime-stop-distance/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/system-realtime-safety/realtime-stop-distance/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -989,32 +5872,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">连杆与关节：模型首先是一张结构图</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[连杆与关节：模型首先是一张结构图](knowledge-atlas/sim-model-formats/model-body-joint-tree/index.md)
+[阅读本节](knowledge-atlas/sim-model-formats/model-body-joint-tree/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[质量与惯量：外观相同不代表动力学相同](knowledge-atlas/sim-model-formats/model-inertial-properties/index.md)
+[前置知识](knowledge-atlas/sim-model-formats/model-body-joint-tree/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[视觉网格与碰撞几何：两个不同接口](knowledge-atlas/sim-model-formats/model-visual-collision/index.md)
+[原理](knowledge-atlas/sim-model-formats/model-body-joint-tree/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[资源溯源：场景文件不等于完整模型](knowledge-atlas/sim-model-formats/model-assets-provenance/index.md)
+[算例](knowledge-atlas/sim-model-formats/model-body-joint-tree/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/sim-model-formats/model-body-joint-tree/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/sim-model-formats/model-body-joint-tree/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/sim-model-formats/model-body-joint-tree/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/sim-model-formats/model-body-joint-tree/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">质量与惯量：外观相同不代表动力学相同</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/sim-model-formats/model-inertial-properties/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/sim-model-formats/model-inertial-properties/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/sim-model-formats/model-inertial-properties/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/sim-model-formats/model-inertial-properties/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/sim-model-formats/model-inertial-properties/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/sim-model-formats/model-inertial-properties/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/sim-model-formats/model-inertial-properties/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/sim-model-formats/model-inertial-properties/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">视觉网格与碰撞几何：两个不同接口</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/sim-model-formats/model-visual-collision/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/sim-model-formats/model-visual-collision/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/sim-model-formats/model-visual-collision/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/sim-model-formats/model-visual-collision/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/sim-model-formats/model-visual-collision/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/sim-model-formats/model-visual-collision/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/sim-model-formats/model-visual-collision/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/sim-model-formats/model-visual-collision/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">资源溯源：场景文件不等于完整模型</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/sim-model-formats/model-assets-provenance/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/sim-model-formats/model-assets-provenance/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/sim-model-formats/model-assets-provenance/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/sim-model-formats/model-assets-provenance/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/sim-model-formats/model-assets-provenance/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/sim-model-formats/model-assets-provenance/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/sim-model-formats/model-assets-provenance/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/sim-model-formats/model-assets-provenance/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1034,32 +6153,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">积分步长：连续动力学如何变成下一帧</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[积分步长：连续动力学如何变成下一帧](knowledge-atlas/sim-scene-dynamics/sim-integration-step/index.md)
+[阅读本节](knowledge-atlas/sim-scene-dynamics/sim-integration-step/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[接触与摩擦：不是任意方向都能施力](knowledge-atlas/sim-scene-dynamics/sim-contact-friction-cone/index.md)
+[前置知识](knowledge-atlas/sim-scene-dynamics/sim-integration-step/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[真值与观测：策略究竟看见了什么](knowledge-atlas/sim-scene-dynamics/sim-ground-truth-observation/index.md)
+[原理](knowledge-atlas/sim-scene-dynamics/sim-integration-step/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[物理步与策略步：一条动作保持多久](knowledge-atlas/sim-scene-dynamics/sim-substeps-control-rate/index.md)
+[算例](knowledge-atlas/sim-scene-dynamics/sim-integration-step/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/sim-scene-dynamics/sim-integration-step/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/sim-scene-dynamics/sim-integration-step/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/sim-scene-dynamics/sim-integration-step/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/sim-scene-dynamics/sim-integration-step/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">接触与摩擦：不是任意方向都能施力</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/sim-scene-dynamics/sim-contact-friction-cone/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/sim-scene-dynamics/sim-contact-friction-cone/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/sim-scene-dynamics/sim-contact-friction-cone/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/sim-scene-dynamics/sim-contact-friction-cone/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/sim-scene-dynamics/sim-contact-friction-cone/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/sim-scene-dynamics/sim-contact-friction-cone/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/sim-scene-dynamics/sim-contact-friction-cone/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/sim-scene-dynamics/sim-contact-friction-cone/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">真值与观测：策略究竟看见了什么</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/sim-scene-dynamics/sim-ground-truth-observation/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/sim-scene-dynamics/sim-ground-truth-observation/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/sim-scene-dynamics/sim-ground-truth-observation/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/sim-scene-dynamics/sim-ground-truth-observation/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/sim-scene-dynamics/sim-ground-truth-observation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/sim-scene-dynamics/sim-ground-truth-observation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/sim-scene-dynamics/sim-ground-truth-observation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/sim-scene-dynamics/sim-ground-truth-observation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">物理步与策略步：一条动作保持多久</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/sim-scene-dynamics/sim-substeps-control-rate/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/sim-scene-dynamics/sim-substeps-control-rate/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/sim-scene-dynamics/sim-substeps-control-rate/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/sim-scene-dynamics/sim-substeps-control-rate/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/sim-scene-dynamics/sim-substeps-control-rate/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/sim-scene-dynamics/sim-substeps-control-rate/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/sim-scene-dynamics/sim-substeps-control-rate/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/sim-scene-dynamics/sim-substeps-control-rate/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1089,32 +6444,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">复位：每回合从哪个分布开始</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[复位：每回合从哪个分布开始](knowledge-atlas/sim-task-randomization/task-reset-distribution/index.md)
+[阅读本节](knowledge-atlas/sim-task-randomization/task-reset-distribution/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[成功条件：把看起来完成变成可检查规则](knowledge-atlas/sim-task-randomization/task-success-predicate/index.md)
+[前置知识](knowledge-atlas/sim-task-randomization/task-reset-distribution/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[域随机化：覆盖可能变化的因素](knowledge-atlas/sim-task-randomization/task-domain-randomization/index.md)
+[原理](knowledge-atlas/sim-task-randomization/task-reset-distribution/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[种子：复现采样不等于复现整个系统](knowledge-atlas/sim-task-randomization/task-seed-reproducibility/index.md)
+[算例](knowledge-atlas/sim-task-randomization/task-reset-distribution/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/sim-task-randomization/task-reset-distribution/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/sim-task-randomization/task-reset-distribution/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/sim-task-randomization/task-reset-distribution/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/sim-task-randomization/task-reset-distribution/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">成功条件：把看起来完成变成可检查规则</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/sim-task-randomization/task-success-predicate/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/sim-task-randomization/task-success-predicate/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/sim-task-randomization/task-success-predicate/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/sim-task-randomization/task-success-predicate/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/sim-task-randomization/task-success-predicate/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/sim-task-randomization/task-success-predicate/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/sim-task-randomization/task-success-predicate/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/sim-task-randomization/task-success-predicate/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">域随机化：覆盖可能变化的因素</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/sim-task-randomization/task-domain-randomization/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/sim-task-randomization/task-domain-randomization/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/sim-task-randomization/task-domain-randomization/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/sim-task-randomization/task-domain-randomization/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/sim-task-randomization/task-domain-randomization/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/sim-task-randomization/task-domain-randomization/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/sim-task-randomization/task-domain-randomization/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/sim-task-randomization/task-domain-randomization/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">种子：复现采样不等于复现整个系统</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/sim-task-randomization/task-seed-reproducibility/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/sim-task-randomization/task-seed-reproducibility/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/sim-task-randomization/task-seed-reproducibility/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/sim-task-randomization/task-seed-reproducibility/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/sim-task-randomization/task-seed-reproducibility/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/sim-task-randomization/task-seed-reproducibility/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/sim-task-randomization/task-seed-reproducibility/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/sim-task-randomization/task-seed-reproducibility/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1134,32 +6725,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">转移记录：动作作用在哪两个状态之间</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[转移记录：动作作用在哪两个状态之间](knowledge-atlas/data-episode-schema/episode-transition-schema/index.md)
+[阅读本节](knowledge-atlas/data-episode-schema/episode-transition-schema/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[多模态对齐：对的是采样时刻而非文件序号](knowledge-atlas/data-episode-schema/episode-timestamp-alignment/index.md)
+[前置知识](knowledge-atlas/data-episode-schema/episode-transition-schema/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[因果对齐：训练时也不能偷看未来](knowledge-atlas/data-episode-schema/episode-causal-alignment/index.md)
+[原理](knowledge-atlas/data-episode-schema/episode-transition-schema/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[终止与截断：回合结束为什么不同](knowledge-atlas/data-episode-schema/episode-termination-truncation/index.md)
+[算例](knowledge-atlas/data-episode-schema/episode-transition-schema/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/data-episode-schema/episode-transition-schema/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/data-episode-schema/episode-transition-schema/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/data-episode-schema/episode-transition-schema/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/data-episode-schema/episode-transition-schema/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">多模态对齐：对的是采样时刻而非文件序号</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/data-episode-schema/episode-timestamp-alignment/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/data-episode-schema/episode-timestamp-alignment/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/data-episode-schema/episode-timestamp-alignment/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/data-episode-schema/episode-timestamp-alignment/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/data-episode-schema/episode-timestamp-alignment/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/data-episode-schema/episode-timestamp-alignment/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/data-episode-schema/episode-timestamp-alignment/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/data-episode-schema/episode-timestamp-alignment/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">因果对齐：训练时也不能偷看未来</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/data-episode-schema/episode-causal-alignment/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/data-episode-schema/episode-causal-alignment/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/data-episode-schema/episode-causal-alignment/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/data-episode-schema/episode-causal-alignment/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/data-episode-schema/episode-causal-alignment/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/data-episode-schema/episode-causal-alignment/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/data-episode-schema/episode-causal-alignment/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/data-episode-schema/episode-causal-alignment/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">终止与截断：回合结束为什么不同</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/data-episode-schema/episode-termination-truncation/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/data-episode-schema/episode-termination-truncation/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/data-episode-schema/episode-termination-truncation/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/data-episode-schema/episode-termination-truncation/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/data-episode-schema/episode-termination-truncation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/data-episode-schema/episode-termination-truncation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/data-episode-schema/episode-termination-truncation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/data-episode-schema/episode-termination-truncation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1179,32 +7006,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">切分单位：相邻帧不能伪装成独立测试</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[切分单位：相邻帧不能伪装成独立测试](knowledge-atlas/data-quality-splits/data-grouped-splits/index.md)
+[阅读本节](knowledge-atlas/data-quality-splits/data-grouped-splits/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[归一化统计：只能从训练集学习](knowledge-atlas/data-quality-splits/data-train-only-normalization/index.md)
+[前置知识](knowledge-atlas/data-quality-splits/data-grouped-splits/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[覆盖与数量：一千段相似视频缺少什么](knowledge-atlas/data-quality-splits/data-coverage-versus-count/index.md)
+[原理](knowledge-atlas/data-quality-splits/data-grouped-splits/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[质量门槛：异常不应静默混入训练](knowledge-atlas/data-quality-splits/data-quality-validation/index.md)
+[算例](knowledge-atlas/data-quality-splits/data-grouped-splits/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/data-quality-splits/data-grouped-splits/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/data-quality-splits/data-grouped-splits/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/data-quality-splits/data-grouped-splits/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/data-quality-splits/data-grouped-splits/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">归一化统计：只能从训练集学习</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/data-quality-splits/data-train-only-normalization/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/data-quality-splits/data-train-only-normalization/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/data-quality-splits/data-train-only-normalization/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/data-quality-splits/data-train-only-normalization/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/data-quality-splits/data-train-only-normalization/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/data-quality-splits/data-train-only-normalization/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/data-quality-splits/data-train-only-normalization/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/data-quality-splits/data-train-only-normalization/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">覆盖与数量：一千段相似视频缺少什么</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/data-quality-splits/data-coverage-versus-count/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/data-quality-splits/data-coverage-versus-count/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/data-quality-splits/data-coverage-versus-count/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/data-quality-splits/data-coverage-versus-count/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/data-quality-splits/data-coverage-versus-count/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/data-quality-splits/data-coverage-versus-count/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/data-quality-splits/data-coverage-versus-count/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/data-quality-splits/data-coverage-versus-count/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">质量门槛：异常不应静默混入训练</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/data-quality-splits/data-quality-validation/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/data-quality-splits/data-quality-validation/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/data-quality-splits/data-quality-validation/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/data-quality-splits/data-quality-validation/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/data-quality-splits/data-quality-validation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/data-quality-splits/data-quality-validation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/data-quality-splits/data-quality-validation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/data-quality-splits/data-quality-validation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1224,53 +7287,466 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">线性层：每个输出是输入的加权组合</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[线性层：每个输出是输入的加权组合](knowledge-atlas/learning-neural-networks/nn-linear-layer/index.md)
+[阅读本节](knowledge-atlas/learning-neural-networks/nn-linear-layer/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[非线性：为什么堆线性层还不够](knowledge-atlas/learning-neural-networks/nn-nonlinear-activation/index.md)
+[前置知识](knowledge-atlas/learning-neural-networks/nn-linear-layer/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[损失：把预测差异变成优化目标](knowledge-atlas/learning-neural-networks/nn-loss-function/index.md)
+[原理](knowledge-atlas/learning-neural-networks/nn-linear-layer/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[链式法则：参数怎样影响最终损失](knowledge-atlas/learning-neural-networks/nn-chain-rule/index.md)
+[算例](knowledge-atlas/learning-neural-networks/nn-linear-layer/index.md#lesson-example)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[反向传播：分支梯度要相加](knowledge-atlas/learning-neural-networks/nn-backprop-accumulation/index.md)
+[图解](knowledge-atlas/learning-neural-networks/nn-linear-layer/index.md#lesson-diagram)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[优化器：沿梯度走多大一步](knowledge-atlas/learning-neural-networks/nn-optimizer-learning-rate/index.md)
+[误区](knowledge-atlas/learning-neural-networks/nn-linear-layer/index.md#lesson-misconception)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[验证：训练损失下降之后还要问什么](knowledge-atlas/learning-neural-networks/nn-validation-generalization/index.md)
+[自测](knowledge-atlas/learning-neural-networks/nn-linear-layer/index.md#lesson-self-check)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-neural-networks/nn-linear-layer/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">非线性：为什么堆线性层还不够</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/learning-neural-networks/nn-nonlinear-activation/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/learning-neural-networks/nn-nonlinear-activation/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/learning-neural-networks/nn-nonlinear-activation/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/learning-neural-networks/nn-nonlinear-activation/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/learning-neural-networks/nn-nonlinear-activation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/learning-neural-networks/nn-nonlinear-activation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-neural-networks/nn-nonlinear-activation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-neural-networks/nn-nonlinear-activation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">损失：把预测差异变成优化目标</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/learning-neural-networks/nn-loss-function/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/learning-neural-networks/nn-loss-function/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/learning-neural-networks/nn-loss-function/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/learning-neural-networks/nn-loss-function/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/learning-neural-networks/nn-loss-function/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/learning-neural-networks/nn-loss-function/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-neural-networks/nn-loss-function/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-neural-networks/nn-loss-function/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">链式法则：参数怎样影响最终损失</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/learning-neural-networks/nn-chain-rule/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/learning-neural-networks/nn-chain-rule/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/learning-neural-networks/nn-chain-rule/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/learning-neural-networks/nn-chain-rule/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/learning-neural-networks/nn-chain-rule/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/learning-neural-networks/nn-chain-rule/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-neural-networks/nn-chain-rule/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-neural-networks/nn-chain-rule/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">反向传播：分支梯度要相加</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/learning-neural-networks/nn-backprop-accumulation/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/learning-neural-networks/nn-backprop-accumulation/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/learning-neural-networks/nn-backprop-accumulation/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/learning-neural-networks/nn-backprop-accumulation/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/learning-neural-networks/nn-backprop-accumulation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/learning-neural-networks/nn-backprop-accumulation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-neural-networks/nn-backprop-accumulation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-neural-networks/nn-backprop-accumulation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">优化器：沿梯度走多大一步</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/learning-neural-networks/nn-optimizer-learning-rate/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/learning-neural-networks/nn-optimizer-learning-rate/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/learning-neural-networks/nn-optimizer-learning-rate/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/learning-neural-networks/nn-optimizer-learning-rate/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/learning-neural-networks/nn-optimizer-learning-rate/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/learning-neural-networks/nn-optimizer-learning-rate/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-neural-networks/nn-optimizer-learning-rate/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-neural-networks/nn-optimizer-learning-rate/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">验证：训练损失下降之后还要问什么</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/learning-neural-networks/nn-validation-generalization/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/learning-neural-networks/nn-validation-generalization/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/learning-neural-networks/nn-validation-generalization/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/learning-neural-networks/nn-validation-generalization/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/learning-neural-networks/nn-validation-generalization/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/learning-neural-networks/nn-validation-generalization/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-neural-networks/nn-validation-generalization/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-neural-networks/nn-validation-generalization/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1290,53 +7766,466 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Token与Embedding：编号不等于语义距离</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Token与Embedding：编号不等于语义距离](knowledge-atlas/learning-transformers-multimodal/transformer-token-embedding/index.md)
+[阅读本节](knowledge-atlas/learning-transformers-multimodal/transformer-token-embedding/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[形状追踪：注意力在哪个维度混合](knowledge-atlas/learning-transformers-multimodal/transformer-tensor-shapes/index.md)
+[前置知识](knowledge-atlas/learning-transformers-multimodal/transformer-token-embedding/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Q、K、V：怎样匹配与取回信息](knowledge-atlas/learning-transformers-multimodal/transformer-query-key-value/index.md)
+[原理](knowledge-atlas/learning-transformers-multimodal/transformer-token-embedding/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[缩放点积：从分数到加权输出](knowledge-atlas/learning-transformers-multimodal/transformer-scaled-softmax/index.md)
+[算例](knowledge-atlas/learning-transformers-multimodal/transformer-token-embedding/index.md#lesson-example)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Mask：哪些信息此刻不允许看](knowledge-atlas/learning-transformers-multimodal/transformer-causal-mask/index.md)
+[图解](knowledge-atlas/learning-transformers-multimodal/transformer-token-embedding/index.md#lesson-diagram)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[位置信息：交换顺序为什么不该无所谓](knowledge-atlas/learning-transformers-multimodal/transformer-position-information/index.md)
+[误区](knowledge-atlas/learning-transformers-multimodal/transformer-token-embedding/index.md#lesson-misconception)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[多模态：维度对齐之后还要语义对齐](knowledge-atlas/learning-transformers-multimodal/transformer-multimodal-projection/index.md)
+[自测](knowledge-atlas/learning-transformers-multimodal/transformer-token-embedding/index.md#lesson-self-check)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-transformers-multimodal/transformer-token-embedding/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">形状追踪：注意力在哪个维度混合</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/learning-transformers-multimodal/transformer-tensor-shapes/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/learning-transformers-multimodal/transformer-tensor-shapes/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/learning-transformers-multimodal/transformer-tensor-shapes/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/learning-transformers-multimodal/transformer-tensor-shapes/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/learning-transformers-multimodal/transformer-tensor-shapes/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/learning-transformers-multimodal/transformer-tensor-shapes/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-transformers-multimodal/transformer-tensor-shapes/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-transformers-multimodal/transformer-tensor-shapes/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Q、K、V：怎样匹配与取回信息</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/learning-transformers-multimodal/transformer-query-key-value/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/learning-transformers-multimodal/transformer-query-key-value/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/learning-transformers-multimodal/transformer-query-key-value/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/learning-transformers-multimodal/transformer-query-key-value/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/learning-transformers-multimodal/transformer-query-key-value/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/learning-transformers-multimodal/transformer-query-key-value/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-transformers-multimodal/transformer-query-key-value/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-transformers-multimodal/transformer-query-key-value/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">缩放点积：从分数到加权输出</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/learning-transformers-multimodal/transformer-scaled-softmax/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/learning-transformers-multimodal/transformer-scaled-softmax/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/learning-transformers-multimodal/transformer-scaled-softmax/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/learning-transformers-multimodal/transformer-scaled-softmax/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/learning-transformers-multimodal/transformer-scaled-softmax/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/learning-transformers-multimodal/transformer-scaled-softmax/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-transformers-multimodal/transformer-scaled-softmax/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-transformers-multimodal/transformer-scaled-softmax/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Mask：哪些信息此刻不允许看</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/learning-transformers-multimodal/transformer-causal-mask/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/learning-transformers-multimodal/transformer-causal-mask/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/learning-transformers-multimodal/transformer-causal-mask/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/learning-transformers-multimodal/transformer-causal-mask/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/learning-transformers-multimodal/transformer-causal-mask/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/learning-transformers-multimodal/transformer-causal-mask/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-transformers-multimodal/transformer-causal-mask/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-transformers-multimodal/transformer-causal-mask/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">位置信息：交换顺序为什么不该无所谓</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/learning-transformers-multimodal/transformer-position-information/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/learning-transformers-multimodal/transformer-position-information/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/learning-transformers-multimodal/transformer-position-information/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/learning-transformers-multimodal/transformer-position-information/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/learning-transformers-multimodal/transformer-position-information/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/learning-transformers-multimodal/transformer-position-information/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-transformers-multimodal/transformer-position-information/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-transformers-multimodal/transformer-position-information/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">多模态：维度对齐之后还要语义对齐</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/learning-transformers-multimodal/transformer-multimodal-projection/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/learning-transformers-multimodal/transformer-multimodal-projection/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/learning-transformers-multimodal/transformer-multimodal-projection/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/learning-transformers-multimodal/transformer-multimodal-projection/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/learning-transformers-multimodal/transformer-multimodal-projection/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/learning-transformers-multimodal/transformer-multimodal-projection/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-transformers-multimodal/transformer-multimodal-projection/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-transformers-multimodal/transformer-multimodal-projection/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1356,32 +8245,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">行为克隆：把演示动作当作监督目标</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[行为克隆：把演示动作当作监督目标](knowledge-atlas/learning-behavior-cloning/bc-supervised-policy/index.md)
+[阅读本节](knowledge-atlas/learning-behavior-cloning/bc-supervised-policy/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[多解动作：平均两条好路线可能走向障碍](knowledge-atlas/learning-behavior-cloning/bc-multimodal-actions/index.md)
+[前置知识](knowledge-atlas/learning-behavior-cloning/bc-supervised-policy/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[协变量偏移：自己的错误会改变后续输入](knowledge-atlas/learning-behavior-cloning/bc-covariate-shift/index.md)
+[原理](knowledge-atlas/learning-behavior-cloning/bc-supervised-policy/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[DAgger：在学习者会到达的状态补标注](knowledge-atlas/learning-behavior-cloning/bc-dagger-corrections/index.md)
+[算例](knowledge-atlas/learning-behavior-cloning/bc-supervised-policy/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/learning-behavior-cloning/bc-supervised-policy/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/learning-behavior-cloning/bc-supervised-policy/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-behavior-cloning/bc-supervised-policy/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-behavior-cloning/bc-supervised-policy/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">多解动作：平均两条好路线可能走向障碍</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/learning-behavior-cloning/bc-multimodal-actions/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/learning-behavior-cloning/bc-multimodal-actions/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/learning-behavior-cloning/bc-multimodal-actions/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/learning-behavior-cloning/bc-multimodal-actions/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/learning-behavior-cloning/bc-multimodal-actions/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/learning-behavior-cloning/bc-multimodal-actions/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-behavior-cloning/bc-multimodal-actions/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-behavior-cloning/bc-multimodal-actions/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">协变量偏移：自己的错误会改变后续输入</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/learning-behavior-cloning/bc-covariate-shift/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/learning-behavior-cloning/bc-covariate-shift/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/learning-behavior-cloning/bc-covariate-shift/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/learning-behavior-cloning/bc-covariate-shift/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/learning-behavior-cloning/bc-covariate-shift/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/learning-behavior-cloning/bc-covariate-shift/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-behavior-cloning/bc-covariate-shift/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-behavior-cloning/bc-covariate-shift/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">DAgger：在学习者会到达的状态补标注</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/learning-behavior-cloning/bc-dagger-corrections/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/learning-behavior-cloning/bc-dagger-corrections/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/learning-behavior-cloning/bc-dagger-corrections/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/learning-behavior-cloning/bc-dagger-corrections/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/learning-behavior-cloning/bc-dagger-corrections/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/learning-behavior-cloning/bc-dagger-corrections/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-behavior-cloning/bc-dagger-corrections/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-behavior-cloning/bc-dagger-corrections/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1401,32 +8526,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">绝对动作与增量动作：同一个数可能去向不同</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[绝对动作与增量动作：同一个数可能去向不同](knowledge-atlas/learning-action-representations/action-absolute-delta-frame/index.md)
+[阅读本节](knowledge-atlas/learning-action-representations/action-absolute-delta-frame/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[动作分块：预测长度与执行长度分开](knowledge-atlas/learning-action-representations/action-chunk-horizon/index.md)
+[前置知识](knowledge-atlas/learning-action-representations/action-absolute-delta-frame/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[动作Token：离散编号如何还原连续量](knowledge-atlas/learning-action-representations/action-quantization/index.md)
+[原理](knowledge-atlas/learning-action-representations/action-absolute-delta-frame/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[扩散动作：逐步去噪得到一个动作序列](knowledge-atlas/learning-action-representations/action-diffusion-denoising/index.md)
+[算例](knowledge-atlas/learning-action-representations/action-absolute-delta-frame/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/learning-action-representations/action-absolute-delta-frame/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/learning-action-representations/action-absolute-delta-frame/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-action-representations/action-absolute-delta-frame/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-action-representations/action-absolute-delta-frame/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">动作分块：预测长度与执行长度分开</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/learning-action-representations/action-chunk-horizon/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/learning-action-representations/action-chunk-horizon/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/learning-action-representations/action-chunk-horizon/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/learning-action-representations/action-chunk-horizon/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/learning-action-representations/action-chunk-horizon/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/learning-action-representations/action-chunk-horizon/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-action-representations/action-chunk-horizon/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-action-representations/action-chunk-horizon/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">动作Token：离散编号如何还原连续量</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/learning-action-representations/action-quantization/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/learning-action-representations/action-quantization/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/learning-action-representations/action-quantization/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/learning-action-representations/action-quantization/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/learning-action-representations/action-quantization/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/learning-action-representations/action-quantization/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-action-representations/action-quantization/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-action-representations/action-quantization/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">扩散动作：逐步去噪得到一个动作序列</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/learning-action-representations/action-diffusion-denoising/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/learning-action-representations/action-diffusion-denoising/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/learning-action-representations/action-diffusion-denoising/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/learning-action-representations/action-diffusion-denoising/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/learning-action-representations/action-diffusion-denoising/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/learning-action-representations/action-diffusion-denoising/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-action-representations/action-diffusion-denoising/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-action-representations/action-diffusion-denoising/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1446,32 +8807,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">指令条件：同一画面为什么选择不同动作</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[指令条件：同一画面为什么选择不同动作](knowledge-atlas/learning-vla/vla-language-conditioning/index.md)
+[阅读本节](knowledge-atlas/learning-vla/vla-language-conditioning/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[动作解码：模型输出到机器人接口之间](knowledge-atlas/learning-vla/vla-action-decoding-contract/index.md)
+[前置知识](knowledge-atlas/learning-vla/vla-language-conditioning/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[闭环层级：VLA不是全部控制系统](knowledge-atlas/learning-vla/vla-hierarchical-closed-loop/index.md)
+[原理](knowledge-atlas/learning-vla/vla-language-conditioning/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[适配与评估：预训练能力不能直接当成本机证据](knowledge-atlas/learning-vla/vla-adaptation-evaluation/index.md)
+[算例](knowledge-atlas/learning-vla/vla-language-conditioning/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/learning-vla/vla-language-conditioning/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/learning-vla/vla-language-conditioning/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-vla/vla-language-conditioning/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-vla/vla-language-conditioning/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">动作解码：模型输出到机器人接口之间</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/learning-vla/vla-action-decoding-contract/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/learning-vla/vla-action-decoding-contract/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/learning-vla/vla-action-decoding-contract/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/learning-vla/vla-action-decoding-contract/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/learning-vla/vla-action-decoding-contract/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/learning-vla/vla-action-decoding-contract/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-vla/vla-action-decoding-contract/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-vla/vla-action-decoding-contract/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">闭环层级：VLA不是全部控制系统</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/learning-vla/vla-hierarchical-closed-loop/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/learning-vla/vla-hierarchical-closed-loop/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/learning-vla/vla-hierarchical-closed-loop/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/learning-vla/vla-hierarchical-closed-loop/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/learning-vla/vla-hierarchical-closed-loop/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/learning-vla/vla-hierarchical-closed-loop/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-vla/vla-hierarchical-closed-loop/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-vla/vla-hierarchical-closed-loop/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">适配与评估：预训练能力不能直接当成本机证据</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/learning-vla/vla-adaptation-evaluation/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/learning-vla/vla-adaptation-evaluation/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/learning-vla/vla-adaptation-evaluation/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/learning-vla/vla-adaptation-evaluation/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/learning-vla/vla-adaptation-evaluation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/learning-vla/vla-adaptation-evaluation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-vla/vla-adaptation-evaluation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-vla/vla-adaptation-evaluation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1491,46 +9088,400 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">MDP：动作改变状态，再得到奖励</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[MDP：动作改变状态，再得到奖励](knowledge-atlas/learning-reinforcement-learning/rl-mdp-transition/index.md)
+[阅读本节](knowledge-atlas/learning-reinforcement-learning/rl-mdp-transition/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[回报与折扣：不只看眼前奖励](knowledge-atlas/learning-reinforcement-learning/rl-discounted-return/index.md)
+[前置知识](knowledge-atlas/learning-reinforcement-learning/rl-mdp-transition/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Bellman目标：一步经验如何连接长期价值](knowledge-atlas/learning-reinforcement-learning/rl-bellman-bootstrap/index.md)
+[原理](knowledge-atlas/learning-reinforcement-learning/rl-mdp-transition/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[同策略与异策略：数据是谁采来的](knowledge-atlas/learning-reinforcement-learning/rl-on-policy-off-policy/index.md)
+[算例](knowledge-atlas/learning-reinforcement-learning/rl-mdp-transition/index.md#lesson-example)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[策略梯度：提高比预期更好的动作概率](knowledge-atlas/learning-reinforcement-learning/rl-policy-gradient-advantage/index.md)
+[图解](knowledge-atlas/learning-reinforcement-learning/rl-mdp-transition/index.md#lesson-diagram)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[PPO裁剪：限制目标的更新激励](knowledge-atlas/learning-reinforcement-learning/rl-ppo-clipping/index.md)
+[误区](knowledge-atlas/learning-reinforcement-learning/rl-mdp-transition/index.md#lesson-misconception)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-reinforcement-learning/rl-mdp-transition/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-reinforcement-learning/rl-mdp-transition/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">回报与折扣：不只看眼前奖励</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/learning-reinforcement-learning/rl-discounted-return/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/learning-reinforcement-learning/rl-discounted-return/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/learning-reinforcement-learning/rl-discounted-return/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/learning-reinforcement-learning/rl-discounted-return/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/learning-reinforcement-learning/rl-discounted-return/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/learning-reinforcement-learning/rl-discounted-return/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-reinforcement-learning/rl-discounted-return/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-reinforcement-learning/rl-discounted-return/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Bellman目标：一步经验如何连接长期价值</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/learning-reinforcement-learning/rl-bellman-bootstrap/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/learning-reinforcement-learning/rl-bellman-bootstrap/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/learning-reinforcement-learning/rl-bellman-bootstrap/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/learning-reinforcement-learning/rl-bellman-bootstrap/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/learning-reinforcement-learning/rl-bellman-bootstrap/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/learning-reinforcement-learning/rl-bellman-bootstrap/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-reinforcement-learning/rl-bellman-bootstrap/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-reinforcement-learning/rl-bellman-bootstrap/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">同策略与异策略：数据是谁采来的</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/learning-reinforcement-learning/rl-on-policy-off-policy/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/learning-reinforcement-learning/rl-on-policy-off-policy/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/learning-reinforcement-learning/rl-on-policy-off-policy/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/learning-reinforcement-learning/rl-on-policy-off-policy/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/learning-reinforcement-learning/rl-on-policy-off-policy/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/learning-reinforcement-learning/rl-on-policy-off-policy/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-reinforcement-learning/rl-on-policy-off-policy/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-reinforcement-learning/rl-on-policy-off-policy/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">策略梯度：提高比预期更好的动作概率</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/learning-reinforcement-learning/rl-policy-gradient-advantage/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/learning-reinforcement-learning/rl-policy-gradient-advantage/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/learning-reinforcement-learning/rl-policy-gradient-advantage/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/learning-reinforcement-learning/rl-policy-gradient-advantage/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/learning-reinforcement-learning/rl-policy-gradient-advantage/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/learning-reinforcement-learning/rl-policy-gradient-advantage/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-reinforcement-learning/rl-policy-gradient-advantage/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-reinforcement-learning/rl-policy-gradient-advantage/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">PPO裁剪：限制目标的更新激励</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/learning-reinforcement-learning/rl-ppo-clipping/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/learning-reinforcement-learning/rl-ppo-clipping/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/learning-reinforcement-learning/rl-ppo-clipping/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/learning-reinforcement-learning/rl-ppo-clipping/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/learning-reinforcement-learning/rl-ppo-clipping/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/learning-reinforcement-learning/rl-ppo-clipping/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-reinforcement-learning/rl-ppo-clipping/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-reinforcement-learning/rl-ppo-clipping/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1550,32 +9501,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">状态必须保留预测下一步需要的信息</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[状态必须保留预测下一步需要的信息](knowledge-atlas/planning-mdp-pomdp/mdp-state-sufficiency/index.md)
+[阅读本节](knowledge-atlas/planning-mdp-pomdp/mdp-state-sufficiency/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[信念是对隐藏状态的概率，而不是猜测标签](knowledge-atlas/planning-mdp-pomdp/pomdp-belief-update/index.md)
+[前置知识](knowledge-atlas/planning-mdp-pomdp/mdp-state-sufficiency/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[即时奖励与长期回报可能给出相反选择](knowledge-atlas/planning-mdp-pomdp/mdp-reward-return/index.md)
+[原理](knowledge-atlas/planning-mdp-pomdp/mdp-state-sufficiency/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[结束任务与结束采样不是同一件事](knowledge-atlas/planning-mdp-pomdp/mdp-termination-truncation/index.md)
+[算例](knowledge-atlas/planning-mdp-pomdp/mdp-state-sufficiency/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/planning-mdp-pomdp/mdp-state-sufficiency/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/planning-mdp-pomdp/mdp-state-sufficiency/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/planning-mdp-pomdp/mdp-state-sufficiency/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/planning-mdp-pomdp/mdp-state-sufficiency/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">信念是对隐藏状态的概率，而不是猜测标签</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/planning-mdp-pomdp/pomdp-belief-update/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/planning-mdp-pomdp/pomdp-belief-update/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/planning-mdp-pomdp/pomdp-belief-update/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/planning-mdp-pomdp/pomdp-belief-update/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/planning-mdp-pomdp/pomdp-belief-update/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/planning-mdp-pomdp/pomdp-belief-update/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/planning-mdp-pomdp/pomdp-belief-update/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/planning-mdp-pomdp/pomdp-belief-update/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">即时奖励与长期回报可能给出相反选择</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/planning-mdp-pomdp/mdp-reward-return/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/planning-mdp-pomdp/mdp-reward-return/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/planning-mdp-pomdp/mdp-reward-return/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/planning-mdp-pomdp/mdp-reward-return/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/planning-mdp-pomdp/mdp-reward-return/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/planning-mdp-pomdp/mdp-reward-return/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/planning-mdp-pomdp/mdp-reward-return/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/planning-mdp-pomdp/mdp-reward-return/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">结束任务与结束采样不是同一件事</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/planning-mdp-pomdp/mdp-termination-truncation/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/planning-mdp-pomdp/mdp-termination-truncation/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/planning-mdp-pomdp/mdp-termination-truncation/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/planning-mdp-pomdp/mdp-termination-truncation/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/planning-mdp-pomdp/mdp-termination-truncation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/planning-mdp-pomdp/mdp-termination-truncation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/planning-mdp-pomdp/mdp-termination-truncation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/planning-mdp-pomdp/mdp-termination-truncation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1595,32 +9782,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">路径规定去哪，轨迹还规定何时到</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[路径规定去哪，轨迹还规定何时到](knowledge-atlas/planning-motion-trajectory/planning-path-timing/index.md)
+[阅读本节](knowledge-atlas/planning-motion-trajectory/planning-path-timing/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[机器人有体积，障碍要在构型空间检查](knowledge-atlas/planning-motion-trajectory/planning-configuration-obstacles/index.md)
+[前置知识](knowledge-atlas/planning-motion-trajectory/planning-path-timing/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[软代价不能代替硬约束](knowledge-atlas/planning-motion-trajectory/planning-cost-constraints/index.md)
+[原理](knowledge-atlas/planning-motion-trajectory/planning-path-timing/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[局部优化与全局搜索解决不同困难](knowledge-atlas/planning-motion-trajectory/planning-local-minima/index.md)
+[算例](knowledge-atlas/planning-motion-trajectory/planning-path-timing/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/planning-motion-trajectory/planning-path-timing/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/planning-motion-trajectory/planning-path-timing/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/planning-motion-trajectory/planning-path-timing/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/planning-motion-trajectory/planning-path-timing/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">机器人有体积，障碍要在构型空间检查</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/planning-motion-trajectory/planning-configuration-obstacles/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/planning-motion-trajectory/planning-configuration-obstacles/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/planning-motion-trajectory/planning-configuration-obstacles/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/planning-motion-trajectory/planning-configuration-obstacles/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/planning-motion-trajectory/planning-configuration-obstacles/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/planning-motion-trajectory/planning-configuration-obstacles/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/planning-motion-trajectory/planning-configuration-obstacles/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/planning-motion-trajectory/planning-configuration-obstacles/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">软代价不能代替硬约束</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/planning-motion-trajectory/planning-cost-constraints/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/planning-motion-trajectory/planning-cost-constraints/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/planning-motion-trajectory/planning-cost-constraints/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/planning-motion-trajectory/planning-cost-constraints/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/planning-motion-trajectory/planning-cost-constraints/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/planning-motion-trajectory/planning-cost-constraints/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/planning-motion-trajectory/planning-cost-constraints/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/planning-motion-trajectory/planning-cost-constraints/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">局部优化与全局搜索解决不同困难</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/planning-motion-trajectory/planning-local-minima/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/planning-motion-trajectory/planning-local-minima/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/planning-motion-trajectory/planning-local-minima/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/planning-motion-trajectory/planning-local-minima/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/planning-motion-trajectory/planning-local-minima/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/planning-motion-trajectory/planning-local-minima/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/planning-motion-trajectory/planning-local-minima/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/planning-motion-trajectory/planning-local-minima/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1640,60 +10063,532 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">预测状态要保留与动作后果有关的信息</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[预测状态要保留与动作后果有关的信息](knowledge-atlas/planning-world-models/world-state-representation/index.md)
+[阅读本节](knowledge-atlas/planning-world-models/world-state-representation/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[没有动作条件，就不能可靠比较行动后果](knowledge-atlas/planning-world-models/world-action-conditioning/index.md)
+[前置知识](knowledge-atlas/planning-world-models/world-state-representation/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[一步误差很小，也可能多步漂移](knowledge-atlas/planning-world-models/world-one-step-rollout/index.md)
+[原理](knowledge-atlas/planning-world-models/world-state-representation/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[开放预测与真实闭环评测回答不同问题](knowledge-atlas/planning-world-models/world-open-closed-evaluation/index.md)
+[算例](knowledge-atlas/planning-world-models/world-state-representation/index.md#lesson-example)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[区分环境随机性与模型不知道](knowledge-atlas/planning-world-models/world-uncertainty-types/index.md)
+[图解](knowledge-atlas/planning-world-models/world-state-representation/index.md#lesson-diagram)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[优化器会利用模型的错误](knowledge-atlas/planning-world-models/world-model-exploitation/index.md)
+[误区](knowledge-atlas/planning-world-models/world-state-representation/index.md#lesson-misconception)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[MPC只执行当前一步，再用新状态重算](knowledge-atlas/planning-world-models/world-mpc/index.md)
+[自测](knowledge-atlas/planning-world-models/world-state-representation/index.md#lesson-self-check)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[世界模型与WAM先看输入输出合同](knowledge-atlas/planning-world-models/world-wam-contract/index.md)
+[一手来源](knowledge-atlas/planning-world-models/world-state-representation/index.md#lesson-sources)
 
 </div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">没有动作条件，就不能可靠比较行动后果</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/planning-world-models/world-action-conditioning/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/planning-world-models/world-action-conditioning/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/planning-world-models/world-action-conditioning/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/planning-world-models/world-action-conditioning/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/planning-world-models/world-action-conditioning/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/planning-world-models/world-action-conditioning/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/planning-world-models/world-action-conditioning/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/planning-world-models/world-action-conditioning/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">一步误差很小，也可能多步漂移</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/planning-world-models/world-one-step-rollout/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/planning-world-models/world-one-step-rollout/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/planning-world-models/world-one-step-rollout/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/planning-world-models/world-one-step-rollout/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/planning-world-models/world-one-step-rollout/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/planning-world-models/world-one-step-rollout/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/planning-world-models/world-one-step-rollout/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/planning-world-models/world-one-step-rollout/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">开放预测与真实闭环评测回答不同问题</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/planning-world-models/world-open-closed-evaluation/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/planning-world-models/world-open-closed-evaluation/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/planning-world-models/world-open-closed-evaluation/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/planning-world-models/world-open-closed-evaluation/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/planning-world-models/world-open-closed-evaluation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/planning-world-models/world-open-closed-evaluation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/planning-world-models/world-open-closed-evaluation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/planning-world-models/world-open-closed-evaluation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">区分环境随机性与模型不知道</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/planning-world-models/world-uncertainty-types/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/planning-world-models/world-uncertainty-types/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/planning-world-models/world-uncertainty-types/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/planning-world-models/world-uncertainty-types/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/planning-world-models/world-uncertainty-types/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/planning-world-models/world-uncertainty-types/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/planning-world-models/world-uncertainty-types/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/planning-world-models/world-uncertainty-types/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">优化器会利用模型的错误</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/planning-world-models/world-model-exploitation/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/planning-world-models/world-model-exploitation/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/planning-world-models/world-model-exploitation/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/planning-world-models/world-model-exploitation/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/planning-world-models/world-model-exploitation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/planning-world-models/world-model-exploitation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/planning-world-models/world-model-exploitation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/planning-world-models/world-model-exploitation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">MPC只执行当前一步，再用新状态重算</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/planning-world-models/world-mpc/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/planning-world-models/world-mpc/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/planning-world-models/world-mpc/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/planning-world-models/world-mpc/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/planning-world-models/world-mpc/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/planning-world-models/world-mpc/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/planning-world-models/world-mpc/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/planning-world-models/world-mpc/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">世界模型与WAM先看输入输出合同</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/planning-world-models/world-wam-contract/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/planning-world-models/world-wam-contract/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/planning-world-models/world-wam-contract/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/planning-world-models/world-wam-contract/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/planning-world-models/world-wam-contract/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/planning-world-models/world-wam-contract/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/planning-world-models/world-wam-contract/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/planning-world-models/world-wam-contract/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1723,32 +10618,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">动作向量相同，不代表动作含义相同</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[动作向量相同，不代表动作含义相同](knowledge-atlas/learning-cross-embodiment/cross-action-semantics/index.md)
+[阅读本节](knowledge-atlas/learning-cross-embodiment/cross-action-semantics/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[缺失模态必须与真实零值区分](knowledge-atlas/learning-cross-embodiment/cross-observation-mask/index.md)
+[前置知识](knowledge-atlas/learning-cross-embodiment/cross-action-semantics/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[跨机器人采样率不能靠复制帧对齐](knowledge-atlas/learning-cross-embodiment/cross-rate-resampling/index.md)
+[原理](knowledge-atlas/learning-cross-embodiment/cross-action-semantics/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[归一化动作仍需检查本体可行域](knowledge-atlas/learning-cross-embodiment/cross-normalize-feasibility/index.md)
+[算例](knowledge-atlas/learning-cross-embodiment/cross-action-semantics/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/learning-cross-embodiment/cross-action-semantics/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/learning-cross-embodiment/cross-action-semantics/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-cross-embodiment/cross-action-semantics/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-cross-embodiment/cross-action-semantics/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">缺失模态必须与真实零值区分</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/learning-cross-embodiment/cross-observation-mask/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/learning-cross-embodiment/cross-observation-mask/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/learning-cross-embodiment/cross-observation-mask/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/learning-cross-embodiment/cross-observation-mask/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/learning-cross-embodiment/cross-observation-mask/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/learning-cross-embodiment/cross-observation-mask/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-cross-embodiment/cross-observation-mask/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-cross-embodiment/cross-observation-mask/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">跨机器人采样率不能靠复制帧对齐</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/learning-cross-embodiment/cross-rate-resampling/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/learning-cross-embodiment/cross-rate-resampling/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/learning-cross-embodiment/cross-rate-resampling/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/learning-cross-embodiment/cross-rate-resampling/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/learning-cross-embodiment/cross-rate-resampling/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/learning-cross-embodiment/cross-rate-resampling/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-cross-embodiment/cross-rate-resampling/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-cross-embodiment/cross-rate-resampling/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">归一化动作仍需检查本体可行域</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/learning-cross-embodiment/cross-normalize-feasibility/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/learning-cross-embodiment/cross-normalize-feasibility/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/learning-cross-embodiment/cross-normalize-feasibility/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/learning-cross-embodiment/cross-normalize-feasibility/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/learning-cross-embodiment/cross-normalize-feasibility/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/learning-cross-embodiment/cross-normalize-feasibility/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/learning-cross-embodiment/cross-normalize-feasibility/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/learning-cross-embodiment/cross-normalize-feasibility/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1768,32 +10899,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">技能先检查前置条件，再验证实际效果</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[技能先检查前置条件，再验证实际效果](knowledge-atlas/planning-task-and-motion/tamp-precondition-effect/index.md)
+[阅读本节](knowledge-atlas/planning-task-and-motion/tamp-precondition-effect/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[符号计划必须绑定真实抓取位姿](knowledge-atlas/planning-task-and-motion/tamp-geometric-binding/index.md)
+[前置知识](knowledge-atlas/planning-task-and-motion/tamp-precondition-effect/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[有用的技能还必须在当前状态可做](knowledge-atlas/planning-task-and-motion/tamp-affordance-ranking/index.md)
+[原理](knowledge-atlas/planning-task-and-motion/tamp-precondition-effect/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[几何阻挡会迫使任务顺序改变](knowledge-atlas/planning-task-and-motion/tamp-blocker-reordering/index.md)
+[算例](knowledge-atlas/planning-task-and-motion/tamp-precondition-effect/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/planning-task-and-motion/tamp-precondition-effect/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/planning-task-and-motion/tamp-precondition-effect/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/planning-task-and-motion/tamp-precondition-effect/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/planning-task-and-motion/tamp-precondition-effect/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">符号计划必须绑定真实抓取位姿</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/planning-task-and-motion/tamp-geometric-binding/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/planning-task-and-motion/tamp-geometric-binding/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/planning-task-and-motion/tamp-geometric-binding/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/planning-task-and-motion/tamp-geometric-binding/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/planning-task-and-motion/tamp-geometric-binding/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/planning-task-and-motion/tamp-geometric-binding/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/planning-task-and-motion/tamp-geometric-binding/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/planning-task-and-motion/tamp-geometric-binding/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">有用的技能还必须在当前状态可做</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/planning-task-and-motion/tamp-affordance-ranking/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/planning-task-and-motion/tamp-affordance-ranking/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/planning-task-and-motion/tamp-affordance-ranking/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/planning-task-and-motion/tamp-affordance-ranking/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/planning-task-and-motion/tamp-affordance-ranking/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/planning-task-and-motion/tamp-affordance-ranking/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/planning-task-and-motion/tamp-affordance-ranking/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/planning-task-and-motion/tamp-affordance-ranking/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">几何阻挡会迫使任务顺序改变</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/planning-task-and-motion/tamp-blocker-reordering/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/planning-task-and-motion/tamp-blocker-reordering/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/planning-task-and-motion/tamp-blocker-reordering/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/planning-task-and-motion/tamp-blocker-reordering/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/planning-task-and-motion/tamp-blocker-reordering/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/planning-task-and-motion/tamp-blocker-reordering/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/planning-task-and-motion/tamp-blocker-reordering/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/planning-task-and-motion/tamp-blocker-reordering/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1813,32 +11180,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">计划应引用带时间戳的当前证据</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[计划应引用带时间戳的当前证据](knowledge-atlas/planning-reasoning-recovery/recovery-state-grounding/index.md)
+[阅读本节](knowledge-atlas/planning-reasoning-recovery/recovery-state-grounding/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[成功监控需要持续条件，避免瞬间抖动](knowledge-atlas/planning-reasoning-recovery/recovery-monitor-hysteresis/index.md)
+[前置知识](knowledge-atlas/planning-reasoning-recovery/recovery-state-grounding/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[恢复要有预算和退出状态](knowledge-atlas/planning-reasoning-recovery/recovery-bounded-retries/index.md)
+[原理](knowledge-atlas/planning-reasoning-recovery/recovery-state-grounding/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[先找到首次失效环节，再选择恢复](knowledge-atlas/planning-reasoning-recovery/recovery-causal-diagnosis/index.md)
+[算例](knowledge-atlas/planning-reasoning-recovery/recovery-state-grounding/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/planning-reasoning-recovery/recovery-state-grounding/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/planning-reasoning-recovery/recovery-state-grounding/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/planning-reasoning-recovery/recovery-state-grounding/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/planning-reasoning-recovery/recovery-state-grounding/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">成功监控需要持续条件，避免瞬间抖动</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/planning-reasoning-recovery/recovery-monitor-hysteresis/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/planning-reasoning-recovery/recovery-monitor-hysteresis/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/planning-reasoning-recovery/recovery-monitor-hysteresis/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/planning-reasoning-recovery/recovery-monitor-hysteresis/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/planning-reasoning-recovery/recovery-monitor-hysteresis/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/planning-reasoning-recovery/recovery-monitor-hysteresis/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/planning-reasoning-recovery/recovery-monitor-hysteresis/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/planning-reasoning-recovery/recovery-monitor-hysteresis/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">恢复要有预算和退出状态</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/planning-reasoning-recovery/recovery-bounded-retries/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/planning-reasoning-recovery/recovery-bounded-retries/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/planning-reasoning-recovery/recovery-bounded-retries/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/planning-reasoning-recovery/recovery-bounded-retries/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/planning-reasoning-recovery/recovery-bounded-retries/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/planning-reasoning-recovery/recovery-bounded-retries/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/planning-reasoning-recovery/recovery-bounded-retries/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/planning-reasoning-recovery/recovery-bounded-retries/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">先找到首次失效环节，再选择恢复</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/planning-reasoning-recovery/recovery-causal-diagnosis/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/planning-reasoning-recovery/recovery-causal-diagnosis/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/planning-reasoning-recovery/recovery-causal-diagnosis/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/planning-reasoning-recovery/recovery-causal-diagnosis/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/planning-reasoning-recovery/recovery-causal-diagnosis/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/planning-reasoning-recovery/recovery-causal-diagnosis/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/planning-reasoning-recovery/recovery-causal-diagnosis/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/planning-reasoning-recovery/recovery-causal-diagnosis/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1858,32 +11461,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">抓取位姿与接近路径必须一起设计</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[抓取位姿与接近路径必须一起设计](knowledge-atlas/task-manipulation/manipulation-pregrasp/index.md)
+[阅读本节](knowledge-atlas/task-manipulation/manipulation-pregrasp/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[夹持是否防滑取决于摩擦与负载](knowledge-atlas/task-manipulation/manipulation-friction-grasp/index.md)
+[前置知识](knowledge-atlas/task-manipulation/manipulation-pregrasp/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[接触时位置误差会通过刚度变成力](knowledge-atlas/task-manipulation/manipulation-compliance/index.md)
+[原理](knowledge-atlas/task-manipulation/manipulation-pregrasp/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[放到目标附近与完成放置不同](knowledge-atlas/task-manipulation/manipulation-release-verification/index.md)
+[算例](knowledge-atlas/task-manipulation/manipulation-pregrasp/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/task-manipulation/manipulation-pregrasp/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/task-manipulation/manipulation-pregrasp/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/task-manipulation/manipulation-pregrasp/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/task-manipulation/manipulation-pregrasp/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">夹持是否防滑取决于摩擦与负载</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/task-manipulation/manipulation-friction-grasp/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/task-manipulation/manipulation-friction-grasp/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/task-manipulation/manipulation-friction-grasp/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/task-manipulation/manipulation-friction-grasp/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/task-manipulation/manipulation-friction-grasp/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/task-manipulation/manipulation-friction-grasp/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/task-manipulation/manipulation-friction-grasp/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/task-manipulation/manipulation-friction-grasp/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">接触时位置误差会通过刚度变成力</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/task-manipulation/manipulation-compliance/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/task-manipulation/manipulation-compliance/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/task-manipulation/manipulation-compliance/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/task-manipulation/manipulation-compliance/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/task-manipulation/manipulation-compliance/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/task-manipulation/manipulation-compliance/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/task-manipulation/manipulation-compliance/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/task-manipulation/manipulation-compliance/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">放到目标附近与完成放置不同</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/task-manipulation/manipulation-release-verification/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/task-manipulation/manipulation-release-verification/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/task-manipulation/manipulation-release-verification/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/task-manipulation/manipulation-release-verification/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/task-manipulation/manipulation-release-verification/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/task-manipulation/manipulation-release-verification/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/task-manipulation/manipulation-release-verification/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/task-manipulation/manipulation-release-verification/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1903,32 +11742,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">重定向不是复制人手关节角</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[重定向不是复制人手关节角](knowledge-atlas/task-dexterity-teleoperation/dex-retarget-objective/index.md)
+[阅读本节](knowledge-atlas/task-dexterity-teleoperation/dex-retarget-objective/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[可实现性要先于外观相似](knowledge-atlas/task-dexterity-teleoperation/dex-constraint-projection/index.md)
+[前置知识](knowledge-atlas/task-dexterity-teleoperation/dex-retarget-objective/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[滤波降低抖动，同时引入跟随滞后](knowledge-atlas/task-dexterity-teleoperation/dex-filter-lag/index.md)
+[原理](knowledge-atlas/task-dexterity-teleoperation/dex-retarget-objective/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[求解器耗时不是端到端延迟](knowledge-atlas/task-dexterity-teleoperation/dex-end-to-end-latency/index.md)
+[算例](knowledge-atlas/task-dexterity-teleoperation/dex-retarget-objective/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/task-dexterity-teleoperation/dex-retarget-objective/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/task-dexterity-teleoperation/dex-retarget-objective/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/task-dexterity-teleoperation/dex-retarget-objective/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/task-dexterity-teleoperation/dex-retarget-objective/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">可实现性要先于外观相似</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/task-dexterity-teleoperation/dex-constraint-projection/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/task-dexterity-teleoperation/dex-constraint-projection/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/task-dexterity-teleoperation/dex-constraint-projection/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/task-dexterity-teleoperation/dex-constraint-projection/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/task-dexterity-teleoperation/dex-constraint-projection/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/task-dexterity-teleoperation/dex-constraint-projection/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/task-dexterity-teleoperation/dex-constraint-projection/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/task-dexterity-teleoperation/dex-constraint-projection/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">滤波降低抖动，同时引入跟随滞后</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/task-dexterity-teleoperation/dex-filter-lag/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/task-dexterity-teleoperation/dex-filter-lag/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/task-dexterity-teleoperation/dex-filter-lag/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/task-dexterity-teleoperation/dex-filter-lag/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/task-dexterity-teleoperation/dex-filter-lag/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/task-dexterity-teleoperation/dex-filter-lag/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/task-dexterity-teleoperation/dex-filter-lag/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/task-dexterity-teleoperation/dex-filter-lag/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">求解器耗时不是端到端延迟</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/task-dexterity-teleoperation/dex-end-to-end-latency/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/task-dexterity-teleoperation/dex-end-to-end-latency/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/task-dexterity-teleoperation/dex-end-to-end-latency/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/task-dexterity-teleoperation/dex-end-to-end-latency/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/task-dexterity-teleoperation/dex-end-to-end-latency/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/task-dexterity-teleoperation/dex-end-to-end-latency/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/task-dexterity-teleoperation/dex-end-to-end-latency/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/task-dexterity-teleoperation/dex-end-to-end-latency/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -1948,39 +12023,334 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">未知栅格不是空闲栅格</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[未知栅格不是空闲栅格](knowledge-atlas/task-navigation/navigation-occupancy-unknown/index.md)
+[阅读本节](knowledge-atlas/task-navigation/navigation-occupancy-unknown/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[里程计连续不等于全局位置准确](knowledge-atlas/task-navigation/navigation-odometry-drift/index.md)
+[前置知识](knowledge-atlas/task-navigation/navigation-occupancy-unknown/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[膨胀半径要反映车体和定位误差](knowledge-atlas/task-navigation/navigation-footprint-inflation/index.md)
+[原理](knowledge-atlas/task-navigation/navigation-occupancy-unknown/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[全局路线与局部避障分别处理不同尺度](knowledge-atlas/task-navigation/navigation-global-local/index.md)
+[算例](knowledge-atlas/task-navigation/navigation-occupancy-unknown/index.md#lesson-example)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[反应延迟会直接增加停车距离](knowledge-atlas/task-navigation/navigation-stopping-distance/index.md)
+[图解](knowledge-atlas/task-navigation/navigation-occupancy-unknown/index.md#lesson-diagram)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/task-navigation/navigation-occupancy-unknown/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/task-navigation/navigation-occupancy-unknown/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/task-navigation/navigation-occupancy-unknown/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">里程计连续不等于全局位置准确</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/task-navigation/navigation-odometry-drift/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/task-navigation/navigation-odometry-drift/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/task-navigation/navigation-odometry-drift/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/task-navigation/navigation-odometry-drift/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/task-navigation/navigation-odometry-drift/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/task-navigation/navigation-odometry-drift/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/task-navigation/navigation-odometry-drift/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/task-navigation/navigation-odometry-drift/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">膨胀半径要反映车体和定位误差</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/task-navigation/navigation-footprint-inflation/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/task-navigation/navigation-footprint-inflation/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/task-navigation/navigation-footprint-inflation/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/task-navigation/navigation-footprint-inflation/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/task-navigation/navigation-footprint-inflation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/task-navigation/navigation-footprint-inflation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/task-navigation/navigation-footprint-inflation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/task-navigation/navigation-footprint-inflation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">全局路线与局部避障分别处理不同尺度</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/task-navigation/navigation-global-local/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/task-navigation/navigation-global-local/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/task-navigation/navigation-global-local/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/task-navigation/navigation-global-local/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/task-navigation/navigation-global-local/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/task-navigation/navigation-global-local/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/task-navigation/navigation-global-local/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/task-navigation/navigation-global-local/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">反应延迟会直接增加停车距离</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/task-navigation/navigation-stopping-distance/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/task-navigation/navigation-stopping-distance/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/task-navigation/navigation-stopping-distance/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/task-navigation/navigation-stopping-distance/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/task-navigation/navigation-stopping-distance/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/task-navigation/navigation-stopping-distance/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/task-navigation/navigation-stopping-distance/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/task-navigation/navigation-stopping-distance/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -2000,39 +12370,334 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">静态支撑多边形只回答静态问题</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[静态支撑多边形只回答静态问题](knowledge-atlas/task-locomotion-humanoids/locomotion-support-polygon/index.md)
+[阅读本节](knowledge-atlas/task-locomotion-humanoids/locomotion-support-polygon/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[捕获点把重心速度也纳入平衡判断](knowledge-atlas/task-locomotion-humanoids/locomotion-capture-point/index.md)
+[前置知识](knowledge-atlas/task-locomotion-humanoids/locomotion-support-polygon/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[足底接触力不能任意指向](knowledge-atlas/task-locomotion-humanoids/locomotion-friction-cone/index.md)
+[原理](knowledge-atlas/task-locomotion-humanoids/locomotion-support-polygon/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[摆动相与支撑相遵守不同约束](knowledge-atlas/task-locomotion-humanoids/locomotion-contact-schedule/index.md)
+[算例](knowledge-atlas/task-locomotion-humanoids/locomotion-support-polygon/index.md#lesson-example)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[关节跟踪与电机可实现性是两道门](knowledge-atlas/task-locomotion-humanoids/locomotion-actuator-limits/index.md)
+[图解](knowledge-atlas/task-locomotion-humanoids/locomotion-support-polygon/index.md#lesson-diagram)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/task-locomotion-humanoids/locomotion-support-polygon/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/task-locomotion-humanoids/locomotion-support-polygon/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/task-locomotion-humanoids/locomotion-support-polygon/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">捕获点把重心速度也纳入平衡判断</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/task-locomotion-humanoids/locomotion-capture-point/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/task-locomotion-humanoids/locomotion-capture-point/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/task-locomotion-humanoids/locomotion-capture-point/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/task-locomotion-humanoids/locomotion-capture-point/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/task-locomotion-humanoids/locomotion-capture-point/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/task-locomotion-humanoids/locomotion-capture-point/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/task-locomotion-humanoids/locomotion-capture-point/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/task-locomotion-humanoids/locomotion-capture-point/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">足底接触力不能任意指向</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/task-locomotion-humanoids/locomotion-friction-cone/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/task-locomotion-humanoids/locomotion-friction-cone/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/task-locomotion-humanoids/locomotion-friction-cone/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/task-locomotion-humanoids/locomotion-friction-cone/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/task-locomotion-humanoids/locomotion-friction-cone/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/task-locomotion-humanoids/locomotion-friction-cone/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/task-locomotion-humanoids/locomotion-friction-cone/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/task-locomotion-humanoids/locomotion-friction-cone/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">摆动相与支撑相遵守不同约束</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/task-locomotion-humanoids/locomotion-contact-schedule/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/task-locomotion-humanoids/locomotion-contact-schedule/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/task-locomotion-humanoids/locomotion-contact-schedule/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/task-locomotion-humanoids/locomotion-contact-schedule/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/task-locomotion-humanoids/locomotion-contact-schedule/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/task-locomotion-humanoids/locomotion-contact-schedule/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/task-locomotion-humanoids/locomotion-contact-schedule/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/task-locomotion-humanoids/locomotion-contact-schedule/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">关节跟踪与电机可实现性是两道门</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/task-locomotion-humanoids/locomotion-actuator-limits/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/task-locomotion-humanoids/locomotion-actuator-limits/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/task-locomotion-humanoids/locomotion-actuator-limits/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/task-locomotion-humanoids/locomotion-actuator-limits/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/task-locomotion-humanoids/locomotion-actuator-limits/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/task-locomotion-humanoids/locomotion-actuator-limits/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/task-locomotion-humanoids/locomotion-actuator-limits/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/task-locomotion-humanoids/locomotion-actuator-limits/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -2062,32 +12727,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">成功标准要在看结果之前固定</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[成功标准要在看结果之前固定](knowledge-atlas/eval-task-metrics/metric-success-definition/index.md)
+[阅读本节](knowledge-atlas/eval-task-metrics/metric-success-definition/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[失败分类要说明是否互斥](knowledge-atlas/eval-task-metrics/metric-stage-failures/index.md)
+[前置知识](knowledge-atlas/eval-task-metrics/metric-success-definition/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[成功率与路径效率要联合解释](knowledge-atlas/eval-task-metrics/metric-success-efficiency/index.md)
+[原理](knowledge-atlas/eval-task-metrics/metric-success-definition/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[平均延迟会掩盖少量严重卡顿](knowledge-atlas/eval-task-metrics/metric-tail-latency/index.md)
+[算例](knowledge-atlas/eval-task-metrics/metric-success-definition/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/eval-task-metrics/metric-success-definition/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/eval-task-metrics/metric-success-definition/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/eval-task-metrics/metric-success-definition/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/eval-task-metrics/metric-success-definition/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">失败分类要说明是否互斥</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/eval-task-metrics/metric-stage-failures/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/eval-task-metrics/metric-stage-failures/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/eval-task-metrics/metric-stage-failures/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/eval-task-metrics/metric-stage-failures/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/eval-task-metrics/metric-stage-failures/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/eval-task-metrics/metric-stage-failures/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/eval-task-metrics/metric-stage-failures/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/eval-task-metrics/metric-stage-failures/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">成功率与路径效率要联合解释</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/eval-task-metrics/metric-success-efficiency/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/eval-task-metrics/metric-success-efficiency/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/eval-task-metrics/metric-success-efficiency/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/eval-task-metrics/metric-success-efficiency/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/eval-task-metrics/metric-success-efficiency/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/eval-task-metrics/metric-success-efficiency/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/eval-task-metrics/metric-success-efficiency/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/eval-task-metrics/metric-success-efficiency/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">平均延迟会掩盖少量严重卡顿</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/eval-task-metrics/metric-tail-latency/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/eval-task-metrics/metric-tail-latency/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/eval-task-metrics/metric-tail-latency/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/eval-task-metrics/metric-tail-latency/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/eval-task-metrics/metric-tail-latency/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/eval-task-metrics/metric-tail-latency/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/eval-task-metrics/metric-tail-latency/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/eval-task-metrics/metric-tail-latency/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -2107,32 +13008,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">泛化必须说明留出的到底是什么</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[泛化必须说明留出的到底是什么](knowledge-atlas/eval-generalization-robustness/generalization-holdout-axis/index.md)
+[阅读本节](knowledge-atlas/eval-generalization-robustness/generalization-holdout-axis/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[范围内插值与范围外外推分开报告](knowledge-atlas/eval-generalization-robustness/generalization-interpolation-ood/index.md)
+[前置知识](knowledge-atlas/eval-generalization-robustness/generalization-holdout-axis/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[鲁棒性需要随扰动强度的曲线](knowledge-atlas/eval-generalization-robustness/generalization-robustness-curve/index.md)
+[原理](knowledge-atlas/eval-generalization-robustness/generalization-holdout-axis/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[相邻帧拆分会把记忆误当泛化](knowledge-atlas/eval-generalization-robustness/generalization-leakage/index.md)
+[算例](knowledge-atlas/eval-generalization-robustness/generalization-holdout-axis/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/eval-generalization-robustness/generalization-holdout-axis/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/eval-generalization-robustness/generalization-holdout-axis/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/eval-generalization-robustness/generalization-holdout-axis/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/eval-generalization-robustness/generalization-holdout-axis/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">范围内插值与范围外外推分开报告</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/eval-generalization-robustness/generalization-interpolation-ood/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/eval-generalization-robustness/generalization-interpolation-ood/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/eval-generalization-robustness/generalization-interpolation-ood/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/eval-generalization-robustness/generalization-interpolation-ood/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/eval-generalization-robustness/generalization-interpolation-ood/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/eval-generalization-robustness/generalization-interpolation-ood/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/eval-generalization-robustness/generalization-interpolation-ood/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/eval-generalization-robustness/generalization-interpolation-ood/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">鲁棒性需要随扰动强度的曲线</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/eval-generalization-robustness/generalization-robustness-curve/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/eval-generalization-robustness/generalization-robustness-curve/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/eval-generalization-robustness/generalization-robustness-curve/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/eval-generalization-robustness/generalization-robustness-curve/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/eval-generalization-robustness/generalization-robustness-curve/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/eval-generalization-robustness/generalization-robustness-curve/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/eval-generalization-robustness/generalization-robustness-curve/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/eval-generalization-robustness/generalization-robustness-curve/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">相邻帧拆分会把记忆误当泛化</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/eval-generalization-robustness/generalization-leakage/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/eval-generalization-robustness/generalization-leakage/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/eval-generalization-robustness/generalization-leakage/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/eval-generalization-robustness/generalization-leakage/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/eval-generalization-robustness/generalization-leakage/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/eval-generalization-robustness/generalization-leakage/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/eval-generalization-robustness/generalization-leakage/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/eval-generalization-robustness/generalization-leakage/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -2152,46 +13289,400 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">成功率分母应是独立任务回合，而不是视频帧</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[成功率分母应是独立任务回合，而不是视频帧](knowledge-atlas/eval-statistics-ablations/statistics-denominator-unit/index.md)
+[阅读本节](knowledge-atlas/eval-statistics-ablations/statistics-denominator-unit/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[有限成功次数要配不确定性区间](knowledge-atlas/eval-statistics-ablations/statistics-wilson-interval/index.md)
+[前置知识](knowledge-atlas/eval-statistics-ablations/statistics-denominator-unit/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[比较方法时保留同初始条件的配对关系](knowledge-atlas/eval-statistics-ablations/statistics-paired-seeds/index.md)
+[原理](knowledge-atlas/eval-statistics-ablations/statistics-denominator-unit/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[消融要分清单独贡献与交互作用](knowledge-atlas/eval-statistics-ablations/statistics-factorial-ablation/index.md)
+[算例](knowledge-atlas/eval-statistics-ablations/statistics-denominator-unit/index.md#lesson-example)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[试得越多，偶然显著越容易出现](knowledge-atlas/eval-statistics-ablations/statistics-multiple-testing/index.md)
+[图解](knowledge-atlas/eval-statistics-ablations/statistics-denominator-unit/index.md#lesson-diagram)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[失败运行和计算预算不能从报告中消失](knowledge-atlas/eval-statistics-ablations/statistics-negative-runs/index.md)
+[误区](knowledge-atlas/eval-statistics-ablations/statistics-denominator-unit/index.md#lesson-misconception)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/eval-statistics-ablations/statistics-denominator-unit/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/eval-statistics-ablations/statistics-denominator-unit/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">有限成功次数要配不确定性区间</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/eval-statistics-ablations/statistics-wilson-interval/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/eval-statistics-ablations/statistics-wilson-interval/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/eval-statistics-ablations/statistics-wilson-interval/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/eval-statistics-ablations/statistics-wilson-interval/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/eval-statistics-ablations/statistics-wilson-interval/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/eval-statistics-ablations/statistics-wilson-interval/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/eval-statistics-ablations/statistics-wilson-interval/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/eval-statistics-ablations/statistics-wilson-interval/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">比较方法时保留同初始条件的配对关系</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/eval-statistics-ablations/statistics-paired-seeds/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/eval-statistics-ablations/statistics-paired-seeds/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/eval-statistics-ablations/statistics-paired-seeds/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/eval-statistics-ablations/statistics-paired-seeds/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/eval-statistics-ablations/statistics-paired-seeds/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/eval-statistics-ablations/statistics-paired-seeds/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/eval-statistics-ablations/statistics-paired-seeds/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/eval-statistics-ablations/statistics-paired-seeds/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">消融要分清单独贡献与交互作用</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/eval-statistics-ablations/statistics-factorial-ablation/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/eval-statistics-ablations/statistics-factorial-ablation/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/eval-statistics-ablations/statistics-factorial-ablation/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/eval-statistics-ablations/statistics-factorial-ablation/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/eval-statistics-ablations/statistics-factorial-ablation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/eval-statistics-ablations/statistics-factorial-ablation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/eval-statistics-ablations/statistics-factorial-ablation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/eval-statistics-ablations/statistics-factorial-ablation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">试得越多，偶然显著越容易出现</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/eval-statistics-ablations/statistics-multiple-testing/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/eval-statistics-ablations/statistics-multiple-testing/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/eval-statistics-ablations/statistics-multiple-testing/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/eval-statistics-ablations/statistics-multiple-testing/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/eval-statistics-ablations/statistics-multiple-testing/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/eval-statistics-ablations/statistics-multiple-testing/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/eval-statistics-ablations/statistics-multiple-testing/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/eval-statistics-ablations/statistics-multiple-testing/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">失败运行和计算预算不能从报告中消失</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/eval-statistics-ablations/statistics-negative-runs/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/eval-statistics-ablations/statistics-negative-runs/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/eval-statistics-ablations/statistics-negative-runs/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/eval-statistics-ablations/statistics-negative-runs/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/eval-statistics-ablations/statistics-negative-runs/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/eval-statistics-ablations/statistics-negative-runs/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/eval-statistics-ablations/statistics-negative-runs/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/eval-statistics-ablations/statistics-negative-runs/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -2211,32 +13702,268 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">先估计能解释观测的参数，再调策略</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[先估计能解释观测的参数，再调策略](knowledge-atlas/deploy-sim-to-real/simreal-identification/index.md)
+[阅读本节](knowledge-atlas/deploy-sim-to-real/simreal-identification/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[把延迟当动力学参数纳入模型](knowledge-atlas/deploy-sim-to-real/simreal-delay-identification/index.md)
+[前置知识](knowledge-atlas/deploy-sim-to-real/simreal-identification/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[域随机化是训练分布设计，不是任意加噪](knowledge-atlas/deploy-sim-to-real/simreal-domain-randomization/index.md)
+[原理](knowledge-atlas/deploy-sim-to-real/simreal-identification/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[校准改善要用未参与调参的数据验证](knowledge-atlas/deploy-sim-to-real/simreal-residual-validation/index.md)
+[算例](knowledge-atlas/deploy-sim-to-real/simreal-identification/index.md#lesson-example)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/deploy-sim-to-real/simreal-identification/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/deploy-sim-to-real/simreal-identification/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/deploy-sim-to-real/simreal-identification/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/deploy-sim-to-real/simreal-identification/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">把延迟当动力学参数纳入模型</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/deploy-sim-to-real/simreal-delay-identification/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/deploy-sim-to-real/simreal-delay-identification/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/deploy-sim-to-real/simreal-delay-identification/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/deploy-sim-to-real/simreal-delay-identification/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/deploy-sim-to-real/simreal-delay-identification/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/deploy-sim-to-real/simreal-delay-identification/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/deploy-sim-to-real/simreal-delay-identification/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/deploy-sim-to-real/simreal-delay-identification/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">域随机化是训练分布设计，不是任意加噪</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/deploy-sim-to-real/simreal-domain-randomization/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/deploy-sim-to-real/simreal-domain-randomization/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/deploy-sim-to-real/simreal-domain-randomization/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/deploy-sim-to-real/simreal-domain-randomization/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/deploy-sim-to-real/simreal-domain-randomization/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/deploy-sim-to-real/simreal-domain-randomization/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/deploy-sim-to-real/simreal-domain-randomization/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/deploy-sim-to-real/simreal-domain-randomization/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">校准改善要用未参与调参的数据验证</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/deploy-sim-to-real/simreal-residual-validation/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/deploy-sim-to-real/simreal-residual-validation/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/deploy-sim-to-real/simreal-residual-validation/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/deploy-sim-to-real/simreal-residual-validation/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/deploy-sim-to-real/simreal-residual-validation/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/deploy-sim-to-real/simreal-residual-validation/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/deploy-sim-to-real/simreal-residual-validation/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/deploy-sim-to-real/simreal-residual-validation/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -2256,30 +13983,263 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">运行环境与证据等级不能混成一个标签</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[运行环境与证据等级不能混成一个标签](knowledge-atlas/deploy-hardware-gates/hardware-evidence-axes/index.md)
+[阅读本节](knowledge-atlas/deploy-hardware-gates/hardware-evidence-axes/index.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[预测命令必须经过独立准入检查](knowledge-atlas/deploy-hardware-gates/hardware-command-admission/index.md)
+[前置知识](knowledge-atlas/deploy-hardware-gates/hardware-evidence-axes/index.md#lesson-prerequisites)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[看门狗处理的是控制链失联，而不是任务失败](knowledge-atlas/deploy-hardware-gates/hardware-watchdog/index.md)
+[原理](knowledge-atlas/deploy-hardware-gates/hardware-evidence-axes/index.md#lesson-principle)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[模型或标定改变后，旧证据不能自动沿用](knowledge-atlas/deploy-hardware-gates/hardware-change-provenance/index.md)
+[算例](knowledge-atlas/deploy-hardware-gates/hardware-evidence-axes/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/deploy-hardware-gates/hardware-evidence-axes/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/deploy-hardware-gates/hardware-evidence-axes/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/deploy-hardware-gates/hardware-evidence-axes/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/deploy-hardware-gates/hardware-evidence-axes/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">预测命令必须经过独立准入检查</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/deploy-hardware-gates/hardware-command-admission/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/deploy-hardware-gates/hardware-command-admission/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/deploy-hardware-gates/hardware-command-admission/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/deploy-hardware-gates/hardware-command-admission/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/deploy-hardware-gates/hardware-command-admission/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/deploy-hardware-gates/hardware-command-admission/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/deploy-hardware-gates/hardware-command-admission/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/deploy-hardware-gates/hardware-command-admission/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">看门狗处理的是控制链失联，而不是任务失败</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/deploy-hardware-gates/hardware-watchdog/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/deploy-hardware-gates/hardware-watchdog/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/deploy-hardware-gates/hardware-watchdog/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/deploy-hardware-gates/hardware-watchdog/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/deploy-hardware-gates/hardware-watchdog/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/deploy-hardware-gates/hardware-watchdog/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/deploy-hardware-gates/hardware-watchdog/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/deploy-hardware-gates/hardware-watchdog/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">模型或标定改变后，旧证据不能自动沿用</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-atlas/deploy-hardware-gates/hardware-change-provenance/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识](knowledge-atlas/deploy-hardware-gates/hardware-change-provenance/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原理](knowledge-atlas/deploy-hardware-gates/hardware-change-provenance/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算例](knowledge-atlas/deploy-hardware-gates/hardware-change-provenance/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图解](knowledge-atlas/deploy-hardware-gates/hardware-change-provenance/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[误区](knowledge-atlas/deploy-hardware-gates/hardware-change-provenance/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测](knowledge-atlas/deploy-hardware-gates/hardware-change-provenance/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](knowledge-atlas/deploy-hardware-gates/hardware-change-provenance/index.md#lesson-sources)
 
 </div>
 </li>
@@ -2289,7 +14249,10 @@ hide:
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+</ul>
+</details>
+</li>
+<li class="project-tree__node" id="practice" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">实战与科研</span>
@@ -2311,67 +14274,631 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">机器学习与数据</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[机器学习与数据](learning-core/01-machine-learning.md)
+[阅读本节](learning-core/01-machine-learning.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">先看整个过程</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](learning-core/01-machine-learning.md#learn-learning-loop)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[梯度与反传](learning-core/02-gradients.md)
+[监督、自监督、无监督与强化学习](learning-core/01-machine-learning.md#learn-learning-settings)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[损失、经验风险与真实目标](learning-core/01-machine-learning.md#learn-loss-risk)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[训练工程](learning-core/03-training.md)
+[数据划分为什么比换模型更早？](learning-core/01-machine-learning.md#learn-dataset-splits)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">欠拟合、过拟合与偏移不是一回事</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](learning-core/01-machine-learning.md#learn-generalization)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[表征与模型](learning-core/04-representations.md)
+[类别不平衡：准确率为什么会骗人？](learning-core/01-machine-learning.md#learn-imbalance)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测与答案](learning-core/01-machine-learning.md#learn-self-check)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[模仿学习](learning-core/05-imitation.md)
+[实践验收](learning-core/01-machine-learning.md#learn-practice)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">梯度与反传</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](learning-core/02-gradients.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[生成式策略](learning-core/06-generative-policies.md)
+[把四件事分开](learning-core/02-gradients.md#learn-loss-gradient-optimizer)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[强化学习与评估](learning-core/07-rl-evaluation.md)
+[一次可手算的更新](learning-core/02-gradients.md#learn-manual-update)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[接触、重定向与残差](learning-core/08-contact-retargeting.md)
+[两层网络与尺寸检查](learning-core/02-gradients.md#learn-two-layer-network)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[VLA 系统与评测](learning-core/09-vla-systems.md)
+[分类为什么要区分 logits 与概率？](learning-core/02-gradients.md#learn-logits-probability)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[有限差分：为反传做一次体检](learning-core/02-gradients.md#learn-finite-difference)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[实践验收](learning-core/02-gradients.md#learn-practice)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">训练工程</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](learning-core/03-training.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Batch、step、epoch 与梯度累积](learning-core/03-training.md#learn-batch-step-epoch)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[训练循环的必要条件](learning-core/03-training.md#learn-training-loop)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[优化器与正则化：不要靠默认值理解](learning-core/03-training.md#learn-optimizer-regularization)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一个学习曲线算例](learning-core/03-training.md#learn-learning-curves)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[从最便宜的故障开始查](learning-core/03-training.md#learn-failure-localization)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[实践验收](learning-core/03-training.md#learn-practice)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">表征与模型</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](learning-core/04-representations.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">表征不是世界本身</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](learning-core/04-representations.md#learn-representation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[预训练、冻结、微调与 LoRA](learning-core/04-representations.md#learn-parameter-adaptation)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Attention 的尺寸算例](learning-core/04-representations.md#learn-attention-shapes)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[位置、遮罩和顺序](learning-core/04-representations.md#learn-position-mask-order)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[多模态融合前先写输入合同](learning-core/04-representations.md#learn-input-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[实践验收](learning-core/04-representations.md#learn-practice)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">模仿学习</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](learning-core/05-imitation.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[BC 学的是条件动作规律](learning-core/05-imitation.md#learn-behavior-cloning)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[均方误差为什么可能学出危险的平均？](learning-core/05-imitation.md#learn-action-averaging)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一个闭环反例：原数据没有教你恢复](learning-core/05-imitation.md#learn-distribution-shift)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[DAgger 到底多了哪一步？](learning-core/05-imitation.md#learn-dagger)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[示教管线中的隐藏错误](learning-core/05-imitation.md#learn-demonstration-audit)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[实践验收](learning-core/05-imitation.md#learn-practice)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">生成式策略</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](learning-core/06-generative-policies.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[三种时间尺度必须分开](learning-core/06-generative-policies.md#learn-time-scales)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[ACT 不等于任意 Transformer 动作块](learning-core/06-generative-policies.md#learn-act)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[扩散策略在学习什么？](learning-core/06-generative-policies.md#learn-diffusion)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[方差、确定性与实现边界](learning-core/06-generative-policies.md#learn-variance)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Flow 与 token 策略放在哪？](learning-core/06-generative-policies.md#learn-flow-token)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[实践验收](learning-core/06-generative-policies.md#learn-practice)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">强化学习与评估</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](learning-core/07-rl-evaluation.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[强化学习与监督学习差在哪里？](learning-core/07-rl-evaluation.md#learn-rl-setting)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[回报、Bellman 关系与 bootstrap 算例](learning-core/07-rl-evaluation.md#learn-bellman)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[终止不等于截断](learning-core/07-rl-evaluation.md#learn-termination)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">策略梯度、PPO 与离线 RL</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](learning-core/07-rl-evaluation.md#learn-policy-optimization)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[世界模型为什么既有用又容易误导？](learning-core/07-rl-evaluation.md#learn-world-model)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[从“看起来不错”到可信证据](learning-core/07-rl-evaluation.md#learn-evidence)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测与结业实践](learning-core/07-rl-evaluation.md#learn-practice)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">接触、重定向与残差</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](learning-core/08-contact-retargeting.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[把一条人手示范拆成四层](learning-core/08-contact-retargeting.md#learn-demonstration-layers)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[接触力先从法向与切向分量学起](learning-core/08-contact-retargeting.md#learn-contact-force)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[手算双指静态持物](learning-core/08-contact-retargeting.md#learn-two-finger-balance)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[残差的作用对象与单位](learning-core/08-contact-retargeting.md#learn-residual-correction)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[把新论文放回同一条学习链路](learning-core/08-contact-retargeting.md#learn-reading-map)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[实践验收](learning-core/08-contact-retargeting.md#learn-practice)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">VLA 系统与评测</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](learning-core/09-vla-systems.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[先做一个任务：把红杯放到左侧托盘](learning-core/09-vla-systems.md#learn-cup-task)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[五个输入输出，逐个说明尺寸](learning-core/09-vla-systems.md#learn-observation-action-shapes)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图像与文字如何进入动作头？](learning-core/09-vla-systems.md#learn-multimodal-fusion)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[四类动作生成方法分别学什么？](learning-core/09-vla-systems.md#learn-generation-methods)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[训练中的“答案”从哪里来？](learning-core/09-vla-systems.md#learn-training-target)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[预训练、微调、LoRA 与强化学习各改什么？](learning-core/09-vla-systems.md#learn-adaptation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[手算：归一化数字怎样变成一厘米？](learning-core/09-vla-systems.md#learn-physical-units)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[三个时间尺度：预测、执行与重新观测](learning-core/09-vla-systems.md#learn-chunk-timing)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[评测：先证明模型在依照指令做事](learning-core/09-vla-systems.md#learn-language-ablation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[接上灵巧手：高维动作还需要接触知识](learning-core/09-vla-systems.md#learn-dexterous-hand)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[实践验收](learning-core/09-vla-systems.md#learn-practice)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -2391,74 +14918,619 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">坐标系</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[坐标系](learning-lab-cn.md#frames-guide)
+[阅读本节](learning-lab-cn.md#frames-guide)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[机械臂运动学](learning-lab-cn.md#kinematics-guide)
+[运行交互实验](learning-lab-cn.md#frames)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[反馈控制](learning-lab-cn.md#control-guide)
+[手算旋转与平移](learning-lab-cn.md#learn-frames-example)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[动作时序](learning-lab-cn.md#timing-guide)
+[预测、操作、解释、迁移](learning-lab-cn.md#learn-frames-practice)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[统计评估](learning-lab-cn.md#evaluation-guide)
+[自测及解析](learning-lab-cn.md#learn-frames-self-check)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">机械臂运动学</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](learning-lab-cn.md#kinematics-guide)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[接触与残差修正](learning-lab-cn.md#contact-guide)
+[运行交互实验](learning-lab-cn.md#kinematics)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[VLA 动作合同与时序](learning-lab-cn.md#vla-guide)
+[末端坐标与雅可比行列式](learning-lab-cn.md#learn-kinematics-example)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[Token 与 Attention](32-vla-attention-lab.md)
+[预测、操作、解释、迁移](learning-lab-cn.md#learn-kinematics-practice)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[ACT、扩散与 Flow Matching](33-il-action-generation.md)
+[自测及解析](learning-lab-cn.md#learn-kinematics-self-check)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">反馈控制</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](learning-lab-cn.md#control-guide)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[VLA 动作块交接](34-vla-chunk-handoff.md)
+[运行交互实验](learning-lab-cn.md#control)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[对照线性阻尼与力限幅](learning-lab-cn.md#learn-control-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[预测、操作、解释、迁移](learning-lab-cn.md#learn-control-practice)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测及解析](learning-lab-cn.md#learn-control-self-check)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">动作时序</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](learning-lab-cn.md#timing-guide)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[运行交互实验](learning-lab-cn.md#timing)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[手算周期和观测年龄](learning-lab-cn.md#learn-timing-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[预测、操作、解释、迁移](learning-lab-cn.md#learn-timing-practice)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测及解析](learning-lab-cn.md#learn-timing-self-check)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">统计评估</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](learning-lab-cn.md#evaluation-guide)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[运行交互实验](learning-lab-cn.md#evaluation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[对照 8/10 与 80/100 的 Wilson 区间](learning-lab-cn.md#learn-evaluation-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[预测、操作、解释、迁移](learning-lab-cn.md#learn-evaluation-practice)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测及解析](learning-lab-cn.md#learn-evaluation-self-check)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">接触与残差修正</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](learning-lab-cn.md#contact-guide)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[运行交互实验](learning-lab-cn.md#contact)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[手算执行力与摩擦余量](learning-lab-cn.md#learn-contact-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[预测、操作、解释、迁移](learning-lab-cn.md#learn-contact-practice)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测及解析](learning-lab-cn.md#learn-contact-self-check)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">VLA 动作合同与时序</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](learning-lab-cn.md#vla-guide)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[运行交互实验](learning-lab-cn.md#vla)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[手算串行动作间隔与延迟](learning-lab-cn.md#learn-vla-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[预测、操作、解释、迁移](learning-lab-cn.md#learn-vla-practice)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测及解析](learning-lab-cn.md#learn-vla-self-check)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Token 与 Attention</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](32-vla-attention-lab.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一张图片怎样变成一串向量？](32-vla-attention-lab.md#learn-image-tokens)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[把复杂图像缩成三个位置](32-vla-attention-lab.md#learn-three-positions)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一个 Query 怎样从其他位置读信息？](32-vla-attention-lab.md#learn-query-key-value)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[交互：先预测，再改变一个条件](32-vla-attention-lab.md#learn-experiment)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Mask 到底阻止了什么？](32-vla-attention-lab.md#learn-mask)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[把这个例子放回十个视角](32-vla-attention-lab.md#learn-concept-map)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测与实践验收](32-vla-attention-lab.md#learn-self-check)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">ACT、扩散与 Flow Matching</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](33-il-action-generation.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">概念与算例</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[先把名字放回正确层级](33-il-action-generation.md#learn-action-setup-hierarchy)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[用同一段“抓杯”动作理解符号](33-il-action-generation.md#learn-action-setup-example)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">ACT</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[ACT：根据观测，预测一整段动作](33-il-action-generation.md#learn-action-act-intuition)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[CVAE 训练与部署潜变量](33-il-action-generation.md#learn-action-act-training)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[同一执行时刻的预测融合](33-il-action-generation.md#learn-action-act-ensemble)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Diffusion Policy</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[DP 训练：看带噪动作，预测加入的噪声](33-il-action-generation.md#learn-action-dp-training)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[DP 推理：从噪声开始，调用预测器与采样器](33-il-action-generation.md#learn-action-dp-inference)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Flow Matching</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[FM 训练：学习这组动作数值应该向哪里变化](33-il-action-generation.md#learn-action-fm-training)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[FM 推理：不提供示范答案，积分已学向量场](33-il-action-generation.md#learn-action-fm-inference)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">方法对照与部署</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[把三种方式放进同一张对照表](33-il-action-generation.md#learn-action-compare-table)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[模型生成进度与机器人执行时间分开计数](33-il-action-generation.md#learn-action-compare-time)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[联系 SLA：改变给动作头的信息，保留动作生成机制](33-il-action-generation.md#learn-action-compare-sla)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">演示与自测</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[先回答，再看解释](33-il-action-generation.md#learn-action-practice-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原始资料与后续阅读](33-il-action-generation.md#learn-action-practice-sources)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[最后动手：先生成，再执行](33-il-action-generation.md#learn-action-practice-animation)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">VLA 动作块交接</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](34-vla-chunk-handoff.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[从观测到下一次可执行控制步](34-vla-chunk-handoff.md#learn-observation-to-slot)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[交接实验](34-vla-chunk-handoff.md#learn-handoff-experiment)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[对齐之后，动作还需要连续](34-vla-chunk-handoff.md#learn-continuity)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读例：触觉校正也要跨块延续](34-vla-chunk-handoff.md#learn-tactile-replay)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[把这张时间轴带到日志](34-vla-chunk-handoff.md#learn-run-log)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -2478,81 +15550,1455 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">仿真与数据</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[仿真与数据](pipelines/01-simulation-data.md)
+[阅读本节](pipelines/01-simulation-data.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[VLA 策略](pipelines/02-vla-policy.md)
+[英文合同](pipelines/01-simulation-data.md#learn-english-contract)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[世界模型与规划](pipelines/03-world-model-planning.md)
+[目标与边界](pipelines/01-simulation-data.md#learn-scope)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[强化学习与后训练](pipelines/04-rl-post-training.md)
+[前置知识与输入](pipelines/01-simulation-data.md#learn-inputs)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">实现步骤</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](pipelines/01-simulation-data.md#learn-implementation)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[机器人基础模型与跨本体适配](pipelines/05-rfm-cross-embodiment.md)
+[任务规格](pipelines/01-simulation-data.md#learn-stage-task-spec)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[具身推理与任务规划](pipelines/06-embodied-reasoning.md)
+[模拟器](pipelines/01-simulation-data.md#learn-stage-simulator)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[仿真到现实部署](pipelines/07-sim-to-real.md)
+[专家与遥操作](pipelines/01-simulation-data.md#learn-stage-expert-teleop)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[灵巧手重定向](pipelines/08-dexterous-retargeting.md)
+[Episode写入](pipelines/01-simulation-data.md#learn-stage-episode-writer)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[感知与状态估计](pipelines/09-perception-state-estimation.md)
+[数据质量](pipelines/01-simulation-data.md#learn-stage-dataset-qa)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[导航与运动控制](pipelines/10-navigation-locomotion.md)
+[审核训练读取](pipelines/01-simulation-data.md#learn-stage-consumer-test)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[运行与产物](pipelines/01-simulation-data.md#learn-execution)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[灵巧抓取与精细操作](pipelines/11-dexterous-manipulation.md)
+[验收门槛](pipelines/01-simulation-data.md#learn-acceptance)
 
 </div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">VLA 策略</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](pipelines/02-vla-policy.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[英文合同](pipelines/02-vla-policy.md#learn-english-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[目标与边界](pipelines/02-vla-policy.md#learn-scope)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识与输入](pipelines/02-vla-policy.md#learn-inputs)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">实现步骤</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](pipelines/02-vla-policy.md#learn-implementation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[接口合同](pipelines/02-vla-policy.md#learn-stage-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[数据集](pipelines/02-vla-policy.md#learn-stage-dataset)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[表征编码](pipelines/02-vla-policy.md#learn-stage-representation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[策略训练](pipelines/02-vla-policy.md#learn-stage-training)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[闭环评估](pipelines/02-vla-policy.md#learn-stage-closed-loop)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[条件消融](pipelines/02-vla-policy.md#learn-stage-ablation)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[运行与产物](pipelines/02-vla-policy.md#learn-execution)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[验收门槛](pipelines/02-vla-policy.md#learn-acceptance)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[算法选择入口](pipelines/02-vla-policy.md#learn-algorithm-selection)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">世界模型与规划</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](pipelines/03-world-model-planning.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[英文合同](pipelines/03-world-model-planning.md#learn-english-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[目标与边界](pipelines/03-world-model-planning.md#learn-scope)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识与输入](pipelines/03-world-model-planning.md#learn-inputs)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">实现步骤</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](pipelines/03-world-model-planning.md#learn-implementation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[状态转移数据](pipelines/03-world-model-planning.md#learn-stage-transition-data)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[动力学模型](pipelines/03-world-model-planning.md#learn-stage-dynamics-model)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[多步轨迹审核](pipelines/03-world-model-planning.md#learn-stage-rollout-audit)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[规划器](pipelines/03-world-model-planning.md#learn-stage-planner)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[闭环执行](pipelines/03-world-model-planning.md#learn-stage-closed-loop)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[分布偏移审核](pipelines/03-world-model-planning.md#learn-stage-shift-audit)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[运行与产物](pipelines/03-world-model-planning.md#learn-execution)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[验收门槛](pipelines/03-world-model-planning.md#learn-acceptance)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[何时从世界模型基线进入 WAM](pipelines/03-world-model-planning.md#learn-wam)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">强化学习与后训练</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](pipelines/04-rl-post-training.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[英文合同](pipelines/04-rl-post-training.md#learn-english-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[目标与边界](pipelines/04-rl-post-training.md#learn-scope)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识与输入](pipelines/04-rl-post-training.md#learn-inputs)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">实现步骤</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](pipelines/04-rl-post-training.md#learn-implementation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[MDP审核](pipelines/04-rl-post-training.md#learn-stage-mdp-audit)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[奖励设计](pipelines/04-rl-post-training.md#learn-stage-reward-design)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[基线](pipelines/04-rl-post-training.md#learn-stage-baselines)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[采样轨迹](pipelines/04-rl-post-training.md#learn-stage-rollout)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[PPO更新](pipelines/04-rl-post-training.md#learn-stage-ppo-update)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[策略评测](pipelines/04-rl-post-training.md#learn-stage-evaluation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[回归测试](pipelines/04-rl-post-training.md#learn-stage-regression)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[运行与产物](pipelines/04-rl-post-training.md#learn-execution)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[验收门槛](pipelines/04-rl-post-training.md#learn-acceptance)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">机器人基础模型与跨本体适配</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](pipelines/05-rfm-cross-embodiment.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[英文合同](pipelines/05-rfm-cross-embodiment.md#learn-english-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[目标与边界](pipelines/05-rfm-cross-embodiment.md#learn-scope)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识与输入](pipelines/05-rfm-cross-embodiment.md#learn-inputs)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">实现步骤</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](pipelines/05-rfm-cross-embodiment.md#learn-implementation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[观测架构](pipelines/05-rfm-cross-embodiment.md#learn-stage-observation-schema)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[输入预处理](pipelines/05-rfm-cross-embodiment.md#learn-stage-preprocess)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[模型适配器](pipelines/05-rfm-cross-embodiment.md#learn-stage-model-adapter)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[本体适配器](pipelines/05-rfm-cross-embodiment.md#learn-stage-embodiment-adapter)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[安全过滤](pipelines/05-rfm-cross-embodiment.md#learn-stage-safety-filter)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[闭环执行](pipelines/05-rfm-cross-embodiment.md#learn-stage-closed-loop)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[跨机器人评测](pipelines/05-rfm-cross-embodiment.md#learn-stage-cross-robot-eval)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[运行与产物](pipelines/05-rfm-cross-embodiment.md#learn-execution)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[验收门槛](pipelines/05-rfm-cross-embodiment.md#learn-acceptance)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">具身推理与任务规划</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](pipelines/06-embodied-reasoning.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[英文合同](pipelines/06-embodied-reasoning.md#learn-english-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[目标与边界](pipelines/06-embodied-reasoning.md#learn-scope)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识与输入](pipelines/06-embodied-reasoning.md#learn-inputs)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">实现步骤</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](pipelines/06-embodied-reasoning.md#learn-implementation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[场景绑定](pipelines/06-embodied-reasoning.md#learn-stage-grounding)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[任务规划](pipelines/06-embodied-reasoning.md#learn-stage-task-planning)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[计划检查](pipelines/06-embodied-reasoning.md#learn-stage-validation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[技能执行](pipelines/06-embodied-reasoning.md#learn-stage-skill-execution)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[状态监测](pipelines/06-embodied-reasoning.md#learn-stage-monitoring)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[重规划](pipelines/06-embodied-reasoning.md#learn-stage-replanning)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[日志审查](pipelines/06-embodied-reasoning.md#learn-stage-audit)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[运行与产物](pipelines/06-embodied-reasoning.md#learn-execution)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[验收门槛](pipelines/06-embodied-reasoning.md#learn-acceptance)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">仿真到现实部署</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](pipelines/07-sim-to-real.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[英文合同](pipelines/07-sim-to-real.md#learn-english-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[目标与边界](pipelines/07-sim-to-real.md#learn-scope)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识与输入](pipelines/07-sim-to-real.md#learn-inputs)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">实现步骤与门禁</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](pipelines/07-sim-to-real.md#learn-implementation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[仿真](pipelines/07-sim-to-real.md#learn-stage-simulation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[回放](pipelines/07-sim-to-real.md#learn-stage-replay)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[硬件在环](pipelines/07-sim-to-real.md#learn-stage-hil)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[影子模式](pipelines/07-sim-to-real.md#learn-stage-shadow-mode)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[受控部署](pipelines/07-sim-to-real.md#learn-stage-guarded-rollout)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[扩大范围](pipelines/07-sim-to-real.md#learn-stage-expansion)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[回滚](pipelines/07-sim-to-real.md#learn-stage-rollback)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[验收指标](pipelines/07-sim-to-real.md#learn-metrics)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[失败模式](pipelines/07-sim-to-real.md#learn-failure-modes)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">灵巧手重定向</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](pipelines/08-dexterous-retargeting.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[英文合同](pipelines/08-dexterous-retargeting.md#learn-english-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[目标与边界](pipelines/08-dexterous-retargeting.md#learn-scope)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识与输入](pipelines/08-dexterous-retargeting.md#learn-inputs)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">实现步骤</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](pipelines/08-dexterous-retargeting.md#learn-implementation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[手部感知](pipelines/08-dexterous-retargeting.md#learn-stage-perception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[掌坐标与尺度规范](pipelines/08-dexterous-retargeting.md#learn-stage-canonicalization)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[指尖与骨段映射](pipelines/08-dexterous-retargeting.md#learn-stage-correspondence)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[重定向求解](pipelines/08-dexterous-retargeting.md#learn-stage-retargeting)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[关节与自碰约束](pipelines/08-dexterous-retargeting.md#learn-stage-constraints)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[时序平滑与丢帧处理](pipelines/08-dexterous-retargeting.md#learn-stage-temporal-filter)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[指标评测](pipelines/08-dexterous-retargeting.md#learn-stage-evaluation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[真机部署门槛](pipelines/08-dexterous-retargeting.md#learn-stage-deployment-gate)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[运行与产物](pipelines/08-dexterous-retargeting.md#learn-execution)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[验收门槛](pipelines/08-dexterous-retargeting.md#learn-acceptance)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">感知与状态估计</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](pipelines/09-perception-state-estimation.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[英文合同](pipelines/09-perception-state-estimation.md#learn-english-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[目标与边界](pipelines/09-perception-state-estimation.md#learn-scope)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[快速验证](pipelines/09-perception-state-estimation.md#learn-smoke)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识与输入](pipelines/09-perception-state-estimation.md#learn-inputs)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">实现步骤</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](pipelines/09-perception-state-estimation.md#learn-implementation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[传感器健康检查](pipelines/09-perception-state-estimation.md#learn-stage-sensor-health)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[标定](pipelines/09-perception-state-estimation.md#learn-stage-calibration)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[时间同步](pipelines/09-perception-state-estimation.md#learn-stage-synchronization)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[预处理](pipelines/09-perception-state-estimation.md#learn-stage-preprocessing)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[特征表示](pipelines/09-perception-state-estimation.md#learn-stage-representation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[融合与估计](pipelines/09-perception-state-estimation.md#learn-stage-fusion-estimation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[任务接口](pipelines/09-perception-state-estimation.md#learn-stage-task-interface)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[验证](pipelines/09-perception-state-estimation.md#learn-stage-validation)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[验收门槛](pipelines/09-perception-state-estimation.md#learn-acceptance)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[主要失败模式](pipelines/09-perception-state-estimation.md#learn-failure-modes)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">导航与运动控制</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](pipelines/10-navigation-locomotion.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[英文合同](pipelines/10-navigation-locomotion.md#learn-english-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[目标与边界](pipelines/10-navigation-locomotion.md#learn-scope)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[快速验证](pipelines/10-navigation-locomotion.md#learn-smoke)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[两类执行模式](pipelines/10-navigation-locomotion.md#learn-execution-modes)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[前置知识与输入](pipelines/10-navigation-locomotion.md#learn-inputs)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">实现步骤与门禁</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](pipelines/10-navigation-locomotion.md#learn-implementation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[坐标系与状态](pipelines/10-navigation-locomotion.md#learn-stage-frames-state)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[世界模型](pipelines/10-navigation-locomotion.md#learn-stage-world-model)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[全局目标](pipelines/10-navigation-locomotion.md#learn-stage-global-objective)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[局部运动](pipelines/10-navigation-locomotion.md#learn-stage-local-motion)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[低层控制](pipelines/10-navigation-locomotion.md#learn-stage-low-level-control)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[失败恢复](pipelines/10-navigation-locomotion.md#learn-stage-recovery)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[评估](pipelines/10-navigation-locomotion.md#learn-stage-evaluation)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[验收门槛](pipelines/10-navigation-locomotion.md#learn-acceptance)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[主要失败模式](pipelines/10-navigation-locomotion.md#learn-failure-modes)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">灵巧抓取与精细操作</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](pipelines/11-dexterous-manipulation.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[英文合同](pipelines/11-dexterous-manipulation.md#learn-english-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[目标与边界](pipelines/11-dexterous-manipulation.md#learn-scope)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[重定向与精细操作的区别](pipelines/11-dexterous-manipulation.md#learn-retargeting)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">需要掌握的知识点</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](pipelines/11-dexterous-manipulation.md#learn-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[手—物体几何](pipelines/11-dexterous-manipulation.md#learn-hand-object-geometry)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[接触力学与抓取稳定性](pipelines/11-dexterous-manipulation.md#learn-contact-mechanics)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[感知与状态估计](pipelines/11-dexterous-manipulation.md#learn-estimation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[控制](pipelines/11-dexterous-manipulation.md#learn-control)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[规划与学习](pipelines/11-dexterous-manipulation.md#learn-planning-learning)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">任务流程</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](pipelines/11-dexterous-manipulation.md#learn-task-pipeline)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[任务合同](pipelines/11-dexterous-manipulation.md#learn-stage-task-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[物体感知](pipelines/11-dexterous-manipulation.md#learn-stage-perception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[抓取候选](pipelines/11-dexterous-manipulation.md#learn-stage-grasp-proposal)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[抓取前逆运动学](pipelines/11-dexterous-manipulation.md#learn-stage-pre-grasp-ik)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[接近](pipelines/11-dexterous-manipulation.md#learn-stage-approach)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[接触切换](pipelines/11-dexterous-manipulation.md#learn-stage-contact-transition)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[抓取稳定性](pipelines/11-dexterous-manipulation.md#learn-stage-grasp-stabilization)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[任务执行](pipelines/11-dexterous-manipulation.md#learn-stage-task-execution)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[失败恢复](pipelines/11-dexterous-manipulation.md#learn-stage-recovery)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[评估](pipelines/11-dexterous-manipulation.md#learn-stage-evaluation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[部署](pipelines/11-dexterous-manipulation.md#learn-stage-deployment)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[可扩展的精细动作](pipelines/11-dexterous-manipulation.md#learn-fine-motions)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">MuJoCo 仿真闭环</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](pipelines/11-dexterous-manipulation.md#learn-mujoco)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[仓库冒烟测试](pipelines/11-dexterous-manipulation.md#learn-mujoco-smoke)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[换成真实手模型](pipelines/11-dexterous-manipulation.md#learn-replace-hand-model)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[训练课程建议](pipelines/11-dexterous-manipulation.md#learn-training-curriculum)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[评测与失败分类](pipelines/11-dexterous-manipulation.md#learn-evaluation-failures)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手资料](pipelines/11-dexterous-manipulation.md#learn-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>
@@ -2572,58 +17018,131 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">VLA 入门</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[VLA 入门](01-what-is-vla.md)
+[阅读本节](01-what-is-vla.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[VLA 知识框架图](31-vla-concept-map.md)
+[按当前问题继续](01-what-is-vla.md#learn-choose-next)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[动作表示与 Tokenization](24-action-representation-and-tokenization.md)
+[对照一个真实模型](01-what-is-vla.md#learn-model-comparison)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">VLA 知识框架图</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](31-vla-concept-map.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[VLA 数据组织](21-vla-dataset-organization.md)
+[先选一个问题，沿十个视角定位](31-vla-concept-map.md#learn-reading-questions)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[SmolVLA 微调](28-smolvla-gpu-finetuning-runbook.md)
+[类别与职责：它在解决什么问题？](31-vla-concept-map.md#learn-role)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[机器人基础模型接口](23-robot-foundation-models.md)
+[功能模块：这块在流水线里负责什么？](31-vla-concept-map.md#learn-modules)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[VLA 部署与时延](20-vla-deployment-guide.md)
+[网络结构：这些功能怎样实现？](31-vla-concept-map.md#learn-architecture)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">网络内部：表示、参数和运算分别是什么？</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](31-vla-concept-map.md#learn-internals)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[VLA 研究导读](30-vla-research-guide.md)
+[Tensor、shape、patch、token 与 embedding](31-vla-concept-map.md#learn-tensor-token-embedding)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[参数是保存下来的数，特征是这次输入算出来的数](31-vla-concept-map.md#learn-parameters-features)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Attention：先匹配，再加权读取](31-vla-concept-map.md#learn-attention)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[四种 mask 不要混用](31-vla-concept-map.md#learn-masks)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Block 内部还有什么？](31-vla-concept-map.md#learn-block)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[六个数量，分别回答六个问题](31-vla-concept-map.md#learn-dimensions)
 
 </div>
 </li>
@@ -2633,9 +17152,1205 @@ hide:
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[WAM 专项](specializations/wam-zero-to-one-cn.md)
+[具体组件：论文究竟选了哪一个模型？](31-vla-concept-map.md#learn-components)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">输入与数据：可见信息与参考答案分开记录</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](31-vla-concept-map.md#learn-data)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[模态决定“有什么信息”](31-vla-concept-map.md#learn-modalities)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[数据组织决定“怎样配成学习样本”](31-vla-concept-map.md#learn-dataset-organization)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">动作表示与生成：先问“是什么”，再问“怎么算”</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](31-vla-concept-map.md#learn-actions)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[A. 物理表示描述输出含义](31-vla-concept-map.md#learn-physical-action)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[B. 生成方法描述如何计算这些输出](31-vla-concept-map.md#learn-generation-methods)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">训练与监督：把四条轴分别填完</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](31-vla-concept-map.md#learn-training)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阶段不限定学习方法](31-vla-concept-map.md#learn-training-stage)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[学习信号不等于参数更新策略](31-vla-concept-map.md#learn-learning-signal)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Freeze、PEFT、LoRA 分别冻结/训练谁？](31-vla-concept-map.md#learn-lora)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[损失、反向传播与优化器是不同步骤](31-vla-concept-map.md#learn-backpropagation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Teacher 是角色，GT 必须追问来源](31-vla-concept-map.md#learn-teacher-label)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[软件与机器人执行：结构图怎样落到代码？](31-vla-concept-map.md#learn-execution)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[评测与泛化：改善结论成立到哪里？](31-vla-concept-map.md#learn-evaluation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">三个例子：把十个视角连接起来</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](31-vla-concept-map.md#learn-model-cases)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原始 OpenVLA：组件、模块与生成方式同时出现](31-vla-concept-map.md#learn-openvla)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[π₀.₅：VLM 组件内部已经包含视觉与语言分支](31-vla-concept-map.md#learn-pi05)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[SLA：改训练监督，不等于部署新增一套三维传感器](31-vla-concept-map.md#learn-sla)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自测：把一句话拆成不同层次](31-vla-concept-map.md#learn-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[学习验收：给新论文填写一页十维卡](31-vla-concept-map.md#learn-research-card)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">动作表示与 Tokenization</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](24-action-representation-and-tokenization.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[分清三个独立问题](24-action-representation-and-tokenization.md#learn-independent-axes)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[本仓库的六类动作标签](24-action-representation-and-tokenization.md#learn-action-labels)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[归一化：0.5 究竟是多少？](24-action-representation-and-tokenization.md#learn-unit-decoding)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[动作块、执行前缀与时间集成](24-action-representation-and-tokenization.md#learn-chunk-execution)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">四种生成方法如何比较？</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](24-action-representation-and-tokenization.md#learn-generators)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[离散 token：通道数不等于关节自由度](24-action-representation-and-tokenization.md#learn-token-actions)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[连续动作与 ACT：结构和输出类型分开](24-action-representation-and-tokenization.md#learn-act)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[流匹配：写清时间方向](24-action-representation-and-tokenization.md#learn-flow-matching)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[扩散：不是简单地“减去预测噪声”](24-action-representation-and-tokenization.md#learn-diffusion)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[解码之后，执行之前](24-action-representation-and-tokenization.md#learn-pre-execution-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[无 GPU 复算与学习验收](24-action-representation-and-tokenization.md#learn-practice)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">VLA 数据组织</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](21-vla-dataset-organization.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[从“红杯子放到左边”拆开一条样本](21-vla-dataset-organization.md#learn-one-demonstration)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[三层合同：存储、模型与控制器](21-vla-dataset-organization.md#learn-three-contracts)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[每个 episode 至少保留哪些信息？](21-vla-dataset-organization.md#learn-episode-schema)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[每个 step 至少保留哪些信息？](21-vla-dataset-organization.md#learn-step-schema)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[时间对齐：不要从未来挑一张更近的图](21-vla-dataset-organization.md#learn-timestamp-alignment)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[划分数据要先于拟合任何统计量](21-vla-dataset-organization.md#learn-dataset-split)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[归一化必须逐维、可逆且有 mask](21-vla-dataset-organization.md#learn-normalization)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[图像 HWC 与 CHW 怎么走？](21-vla-dataset-organization.md#learn-image-layout)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[动作块如何取窗和计算 loss？](21-vla-dataset-organization.md#learn-action-window)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[从人手数据到机器人示教要补什么？](21-vla-dataset-organization.md#learn-human-to-robot)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[转换成 RLDS/LeRobot 前后分别验什么？](21-vla-dataset-organization.md#learn-conversion-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[实践验收：交付一个可检查的数据包](21-vla-dataset-organization.md#learn-dataset-receipt)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">SmolVLA 微调</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](28-smolvla-gpu-finetuning-runbook.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[先分清三个不同的模型/实验](28-smolvla-gpu-finetuning-runbook.md#learn-model-identities)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[选择一份软件合同，避免跨版本拼教程](28-smolvla-gpu-finetuning-runbook.md#learn-software-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[数据关：格式正确之后还要验证语义](28-smolvla-gpu-finetuning-runbook.md#learn-data-semantics)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[固定权重快照与训练数据](28-smolvla-gpu-finetuning-runbook.md#learn-checkpoint-data-pins)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">用官方 CLI 开始一轮小训练</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](28-smolvla-gpu-finetuning-runbook.md#learn-small-training-run)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[本仓库包装器的修正范围](28-smolvla-gpu-finetuning-runbook.md#learn-wrapper-scope)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[训练关：下降的 loss 说明了什么？](28-smolvla-gpu-finetuning-runbook.md#learn-loss-evidence)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[重载关：保存目录不等于可用 checkpoint](28-smolvla-gpu-finetuning-runbook.md#learn-reload)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[闭环关：先定义成功，再运行测试](28-smolvla-gpu-finetuning-runbook.md#learn-closed-loop)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[仓库现有结果可以怎么读？](28-smolvla-gpu-finetuning-runbook.md#learn-existing-evidence)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[实践验收与下一步](28-smolvla-gpu-finetuning-runbook.md#learn-practice)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">机器人基础模型接口</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](23-robot-foundation-models.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[为什么“加载模型”只完成一小步？](23-robot-foundation-models.md#learn-loading-vs-running)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[仓库中有哪些真实的接口？](23-robot-foundation-models.md#learn-model-interfaces)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[模型能力与本仓库集成状态分开看](23-robot-foundation-models.md#learn-integration-evidence)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">“统一接口”应该验证的五个合同</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](23-robot-foundation-models.md#learn-five-contracts)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[观测合同](23-robot-foundation-models.md#learn-observation-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[动作合同](23-robot-foundation-models.md#learn-action-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[时间合同](23-robot-foundation-models.md#learn-timing-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[执行合同](23-robot-foundation-models.md#learn-execution-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[评测合同](23-robot-foundation-models.md#learn-evaluation-contract)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[从无 GPU 练习到模型微调](23-robot-foundation-models.md#learn-practice-progression)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[已知执行问题保留可见](23-robot-foundation-models.md#learn-known-issues)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[迁移到灵巧手时，多了什么？](23-robot-foundation-models.md#learn-dexterous-hand)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">VLA 部署与时延</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](20-vla-deployment-guide.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一个杯子任务为什么会部署失败？](20-vla-deployment-guide.md#learn-deployment-failure)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[先写动作合同，再选择加速方案](20-vla-deployment-guide.md#learn-action-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[三个“频率”必须分开](20-vla-deployment-guide.md#learn-frequencies)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[同步、异步与 RTC 分别解决什么？](20-vla-deployment-guide.md#learn-serial-async-rtc)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[用同一条时间轴测延迟](20-vla-deployment-guide.md#learn-latency-measurement)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[优化顺序：每次只改一个因素](20-vla-deployment-guide.md#learn-optimization-order)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[错误处理必须区分动作语义](20-vla-deployment-guide.md#learn-fallback)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[灵巧手部署还需加哪一层？](20-vla-deployment-guide.md#learn-dexterous-hand)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[交付一份可以复核的部署报告](20-vla-deployment-guide.md#learn-deployment-report)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">VLA 研究导读</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](30-vla-research-guide.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[先画五格，再选论文](30-vla-research-guide.md#learn-model-reading-card)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[基础模型与动作输出路线](30-vla-research-guide.md#learn-action-heads)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[训练、记忆、执行与通用模型的新进展](30-vla-research-guide.md#learn-learning-memory-execution)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[本月预印本：空间、触觉、数据与延迟](30-vla-research-guide.md#learn-preprints)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[不依赖排行榜的实验选择](30-vla-research-guide.md#learn-experiment-choice)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">分节阅读</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[毕业合同](specializations/vla-zero-to-one-cn.md#learn-exit-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[问题定义](specializations/vla-zero-to-one-cn.md#learn-problem-formulation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">数据 Pipeline</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](specializations/vla-zero-to-one-cn.md#learn-data-pipeline)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[最小 Episode Schema](specializations/vla-zero-to-one-cn.md#learn-episode-schema)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[归一化](specializations/vla-zero-to-one-cn.md#learn-normalization)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[覆盖审计](specializations/vla-zero-to-one-cn.md#learn-coverage-audit)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">各组成部分的算法</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](specializations/vla-zero-to-one-cn.md#learn-algorithms)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[视觉表示](specializations/vla-zero-to-one-cn.md#learn-vision)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[语言条件](specializations/vla-zero-to-one-cn.md#learn-language)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[多模态融合](specializations/vla-zero-to-one-cn.md#learn-fusion)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[动作表示](specializations/vla-zero-to-one-cn.md#learn-action-representation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[直接回归与动作分块行为克隆](specializations/vla-zero-to-one-cn.md#learn-direct-regression)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[离散动作 Token](specializations/vla-zero-to-one-cn.md#learn-action-tokens)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[连续并行动作块](specializations/vla-zero-to-one-cn.md#learn-parallel-chunks)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diffusion 动作模型](specializations/vla-zero-to-one-cn.md#learn-diffusion-model)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Flow Matching Action Expert](specializations/vla-zero-to-one-cn.md#learn-flow-matching)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">如何选择算法</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](specializations/vla-zero-to-one-cn.md#learn-algorithm-selection)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[第一步：语言是否会改变正确动作？](specializations/vla-zero-to-one-cn.md#learn-language-test)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[第二步：条件动作分布是否多模态？](specializations/vla-zero-to-one-cn.md#learn-multimodality)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[第三步：延迟合同是什么？](specializations/vla-zero-to-one-cn.md#learn-latency-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[第四步：数据和算力是什么规模？](specializations/vla-zero-to-one-cn.md#learn-data-and-compute)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[第五步：不要只按参数量选模型](specializations/vla-zero-to-one-cn.md#learn-parameter-count)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[从零到一构建顺序](specializations/vla-zero-to-one-cn.md#learn-build-sequence)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[训练与微调协议](specializations/vla-zero-to-one-cn.md#learn-training)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[评估矩阵](specializations/vla-zero-to-one-cn.md#learn-evaluation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[失败定位](specializations/vla-zero-to-one-cn.md#learn-failures)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[值得研究的问题](specializations/vla-zero-to-one-cn.md#learn-research)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](specializations/vla-zero-to-one-cn.md#learn-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">WAM 专项</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](specializations/wam-zero-to-one-cn.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[术语与证据边界](specializations/wam-zero-to-one-cn.md#learn-definitions)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[毕业合同](specializations/wam-zero-to-one-cn.md#learn-exit-contract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">数学进阶</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](specializations/wam-zero-to-one-cn.md#learn-mathematics)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Markov 与部分可观测设置](specializations/wam-zero-to-one-cn.md#learn-poms)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Action-conditioned World Model + MPC](specializations/wam-zero-to-one-cn.md#learn-world-model-mpc)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[联合 World Action Model](specializations/wam-zero-to-one-cn.md#learn-joint-world-action)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">数据合同</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](specializations/wam-zero-to-one-cn.md#learn-data)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[动作—视频对齐](specializations/wam-zero-to-one-cn.md#learn-action-video-alignment)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[纯视频数据](specializations/wam-zero-to-one-cn.md#learn-video-only)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[数据划分](specializations/wam-zero-to-one-cn.md#learn-dataset-splits)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">各组成部分的算法</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](specializations/wam-zero-to-one-cn.md#learn-algorithms)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[未来表示](specializations/wam-zero-to-one-cn.md#learn-future-representation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[动力学模型](specializations/wam-zero-to-one-cn.md#learn-dynamics)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[模块化基线的规划器](specializations/wam-zero-to-one-cn.md#learn-planner)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[逆动力学](specializations/wam-zero-to-one-cn.md#learn-inverse-dynamics)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[自回归图像—动作联合建模](specializations/wam-zero-to-one-cn.md#learn-autoregressive-joint)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[视频—动作联合 Diffusion/Flow](specializations/wam-zero-to-one-cn.md#learn-joint-diffusion-flow)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[闭环推理](specializations/wam-zero-to-one-cn.md#learn-closed-loop-inference)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[如何在 VLA、世界模型和 WAM 之间选择](specializations/wam-zero-to-one-cn.md#learn-selection)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[从零到一构建顺序](specializations/wam-zero-to-one-cn.md#learn-build)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[训练目标与消融清单](specializations/wam-zero-to-one-cn.md#learn-training)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[评估矩阵](specializations/wam-zero-to-one-cn.md#learn-evaluation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[失败定位](specializations/wam-zero-to-one-cn.md#learn-failures)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[值得研究的问题](specializations/wam-zero-to-one-cn.md#learn-research)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[一手来源](specializations/wam-zero-to-one-cn.md#learn-sources)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 <li class="project-tree__node" markdown="block">
 <details class="project-tree__branch" markdown="block">
@@ -2652,56 +18367,60 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">基础模型与 VLA</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[基础模型与 VLA](learning-paths/README_CN.md#foundation-models-vla)
+[阅读本节](learning-paths/README_CN.md#foundation-models-vla)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[操作与模仿学习](learning-paths/README_CN.md#manipulation-imitation)
+[基础课程](learning-paths/README_CN.md#learn-foundation-models-vla-courses)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[灵巧操作、重定向与遥操作](learning-paths/README_CN.md#dexterity-teleoperation)
+[管线顺序](learning-paths/README_CN.md#learn-foundation-models-vla-pipelines)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[导航与具身智能体](learning-paths/README_CN.md#navigation-embodied-agents)
+[实验交付物](learning-paths/README_CN.md#learn-foundation-models-vla-deliverables)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[人形机器人与运动控制](learning-paths/README_CN.md#humanoids-locomotion)
+[核心实验指标](learning-paths/README_CN.md#learn-foundation-models-vla-metrics)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[感知与世界模型](learning-paths/README_CN.md#perception-world-models)
+[验收门槛](learning-paths/README_CN.md#learn-foundation-models-vla-gate)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[仿真、数据与评测](learning-paths/README_CN.md#simulation-data-evaluation)
+[证据边界](learning-paths/README_CN.md#learn-foundation-models-vla-evidence)
 
 </div>
-</li>
-</ul>
-</details>
 </li>
 </ul>
 </details>
@@ -2709,51 +18428,978 @@ hide:
 <li class="project-tree__node" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
-<span class="project-tree__title">验收与资料</span>
+<span class="project-tree__title">操作与模仿学习</span>
 <span class="project-tree__toggle" aria-hidden="true"></span>
 </summary>
 <ul class="project-tree__children" markdown="block">
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[课程计划与验收](curriculum_cn.md)
+[阅读本节](learning-paths/README_CN.md#manipulation-imitation)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[学习验收标准](assessment-cn.md)
+[基础课程](learning-paths/README_CN.md#learn-manipulation-imitation-courses)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[三级毕业项目](capstone-cn.md)
+[管线顺序](learning-paths/README_CN.md#learn-manipulation-imitation-pipelines)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[验证规范](VALIDATION.md)
+[实验交付物](learning-paths/README_CN.md#learn-manipulation-imitation-deliverables)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[基准实验记录](benchmark_report.md)
+[核心实验指标](learning-paths/README_CN.md#learn-manipulation-imitation-metrics)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[领域全景](field-map-cn.md)
+[验收门槛](learning-paths/README_CN.md#learn-manipulation-imitation-gate)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[证据边界](learning-paths/README_CN.md#learn-manipulation-imitation-evidence)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">灵巧操作、重定向与遥操作</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](learning-paths/README_CN.md#dexterity-teleoperation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[基础课程](learning-paths/README_CN.md#learn-dexterity-teleoperation-courses)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[管线顺序](learning-paths/README_CN.md#learn-dexterity-teleoperation-pipelines)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[实验交付物](learning-paths/README_CN.md#learn-dexterity-teleoperation-deliverables)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[核心实验指标](learning-paths/README_CN.md#learn-dexterity-teleoperation-metrics)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[验收门槛](learning-paths/README_CN.md#learn-dexterity-teleoperation-gate)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[证据边界](learning-paths/README_CN.md#learn-dexterity-teleoperation-evidence)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">导航与具身智能体</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](learning-paths/README_CN.md#navigation-embodied-agents)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[基础课程](learning-paths/README_CN.md#learn-navigation-embodied-agents-courses)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[管线顺序](learning-paths/README_CN.md#learn-navigation-embodied-agents-pipelines)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[实验交付物](learning-paths/README_CN.md#learn-navigation-embodied-agents-deliverables)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[核心实验指标](learning-paths/README_CN.md#learn-navigation-embodied-agents-metrics)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[验收门槛](learning-paths/README_CN.md#learn-navigation-embodied-agents-gate)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[证据边界](learning-paths/README_CN.md#learn-navigation-embodied-agents-evidence)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">人形机器人与运动控制</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](learning-paths/README_CN.md#humanoids-locomotion)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[基础课程](learning-paths/README_CN.md#learn-humanoids-locomotion-courses)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[管线顺序](learning-paths/README_CN.md#learn-humanoids-locomotion-pipelines)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[实验交付物](learning-paths/README_CN.md#learn-humanoids-locomotion-deliverables)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[核心实验指标](learning-paths/README_CN.md#learn-humanoids-locomotion-metrics)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[验收门槛](learning-paths/README_CN.md#learn-humanoids-locomotion-gate)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[证据边界](learning-paths/README_CN.md#learn-humanoids-locomotion-evidence)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">感知与世界模型</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](learning-paths/README_CN.md#perception-world-models)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[基础课程](learning-paths/README_CN.md#learn-perception-world-models-courses)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[管线顺序](learning-paths/README_CN.md#learn-perception-world-models-pipelines)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[实验交付物](learning-paths/README_CN.md#learn-perception-world-models-deliverables)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[核心实验指标](learning-paths/README_CN.md#learn-perception-world-models-metrics)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[验收门槛](learning-paths/README_CN.md#learn-perception-world-models-gate)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[证据边界](learning-paths/README_CN.md#learn-perception-world-models-evidence)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">仿真、数据与评测</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](learning-paths/README_CN.md#simulation-data-evaluation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[基础课程](learning-paths/README_CN.md#learn-simulation-data-evaluation-courses)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[管线顺序](learning-paths/README_CN.md#learn-simulation-data-evaluation-pipelines)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[实验交付物](learning-paths/README_CN.md#learn-simulation-data-evaluation-deliverables)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[核心实验指标](learning-paths/README_CN.md#learn-simulation-data-evaluation-metrics)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[验收门槛](learning-paths/README_CN.md#learn-simulation-data-evaluation-gate)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[证据边界](learning-paths/README_CN.md#learn-simulation-data-evaluation-evidence)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+</ul>
+</details>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" id="assessment" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">验收与资料</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">课程计划与验收</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](curriculum_cn.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[选择工作模式](curriculum_cn.md#learn-working-mode)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">六阶段进阶</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](curriculum_cn.md#learn-six-stages)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[L0 · 计算工具与实验纪律](curriculum_cn.md#learn-stage-0)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[L1 · 物理系统的数学语言](curriculum_cn.md#learn-stage-1)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[L2 · 机器人建模、感知、控制与仿真](curriculum_cn.md#learn-stage-2)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[L3 · 数据、策略、预测与规划](curriculum_cn.md#learn-stage-3)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[L4 · 任务级具身系统](curriculum_cn.md#learn-stage-4)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[L5 · 证据、泛化与部署决策](curriculum_cn.md#learn-stage-5)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[十二个学习单元的建议顺序](curriculum_cn.md#learn-twelve-block-sequence)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[每个知识点的统一操作流程](curriculum_cn.md#learn-study-procedure)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">学习验收标准</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](assessment-cn.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[模块评分（100 分）](assessment-cn.md#learn-module-score)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[关键失败：出现任意一项即不通过](assessment-cn.md#learn-critical-failures)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[证据包最小结构](assessment-cn.md#learn-evidence-package)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[评审流程](assessment-cn.md#learn-review)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[六级晋级规则](assessment-cn.md#learn-promotion)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[专项必须增加的反事实检查](assessment-cn.md#learn-counterfactuals)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[进度记录不是证书](assessment-cn.md#learn-progress-record)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">三级毕业项目</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](capstone-cn.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[C0 · 机器人闭环诊断](capstone-cn.md#learn-robot-loop)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[C1 · 闭环学习系统](capstone-cn.md#learn-closed-loop-learning)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[C2 · 独立复现与研究扩展](capstone-cn.md#learn-independent-reproduction)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[统一 Capstone 评分（100 分）](capstone-cn.md#learn-score)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[不同方向的 C2 例题](capstone-cn.md#learn-examples)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[评审与重做](capstone-cn.md#learn-review)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[真机边界](capstone-cn.md#learn-hardware)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">验证规范</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](VALIDATION.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">证据等级</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](VALIDATION.md#learn-evidence-ladder)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[冒烟测试的限定条件](VALIDATION.md#learn-smoke-qualifiers)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[原始证据来源](VALIDATION.md#learn-source-of-truth)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">准确性审查</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](VALIDATION.md#learn-accuracy-audit)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[公式显示](VALIDATION.md#learn-formula-display)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[基准评测规则](VALIDATION.md#learn-benchmark-rules)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[硬件执行规则](VALIDATION.md#learn-hardware-rules)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[勘误流程](VALIDATION.md#learn-correction)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">基准实验记录</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](benchmark_report.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[实验摘要](benchmark_report.md#learn-abstract)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">实验设置</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](benchmark_report.md#learn-setup)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[仿真环境](benchmark_report.md#learn-environment)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[观测与动作空间](benchmark_report.md#learn-observation-action-spaces)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[指标](benchmark_report.md#learn-metrics)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[评测协议](benchmark_report.md#learn-evaluation-protocol)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">主要结果</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](benchmark_report.md#learn-results)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[统一结果表](benchmark_report.md#learn-leaderboard)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[动作生成范式对照](benchmark_report.md#learn-generation-paradigm)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">SmolVLA 实验</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](benchmark_report.md#learn-smolvla)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[训练配置](benchmark_report.md#learn-training-config)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[训练结果](benchmark_report.md#learn-training-results)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[语言消融](benchmark_report.md#learn-language-ablation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[权重与实验产物](benchmark_report.md#learn-checkpoint-artifacts)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">失败分析</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](benchmark_report.md#learn-failures)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[状态 BC 与 VLA 结果差距](benchmark_report.md#learn-state-bc-vla)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[SmolVLA 训练结果假设](benchmark_report.md#learn-smolvla-hypotheses)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[PPO 表现与待检验解释](benchmark_report.md#learn-ppo)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[世界模型多步预测误差](benchmark_report.md#learn-world-model-horizon)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">结果讨论</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](benchmark_report.md#learn-discussion)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[状态与视觉输入的难度差异](benchmark_report.md#learn-state-vision-gap)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[教学规模的局限](benchmark_report.md#learn-teaching-scale-limits)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[基准适用范围](benchmark_report.md#learn-scope)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[复现命令](benchmark_report.md#learn-reproduction)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[引用](benchmark_report.md#learn-citation)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">领域全景</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](field-map-cn.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[能力栈](field-map-cn.md#learn-capability-stack)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[当前证据](field-map-cn.md#learn-evidence)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[按研究目标选择](field-map-cn.md#learn-research-goal)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[明确不声称的内容](field-map-cn.md#learn-evidence-boundary)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
@@ -2763,18 +19409,335 @@ hide:
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">前置知识图谱</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[前置知识图谱](knowledge-system/README_CN.md)
+[阅读本节](knowledge-system/README_CN.md)
 
 </div>
 </li>
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
-[课程一手来源](SOURCES.md)
+[用四层结构理解仓库](knowledge-system/README_CN.md#learn-structure)
 
 </div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[六阶段递进](knowledge-system/README_CN.md#learn-progression)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[从真实缺口开始](knowledge-system/README_CN.md#learn-select-gap)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">九大知识领域</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](knowledge-system/README_CN.md#learn-domains)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[科学计算](knowledge-system/README_CN.md#learn-domain-computing)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[数学与不确定性](knowledge-system/README_CN.md#learn-domain-mathematics)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[机器人建模与力学](knowledge-system/README_CN.md#learn-domain-robot-modeling)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[感知、估计与控制](knowledge-system/README_CN.md#learn-domain-sensing-control)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[仿真与数据](knowledge-system/README_CN.md#learn-domain-simulation-data)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[机器人学习](knowledge-system/README_CN.md#learn-domain-robot-learning)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[预测、规划与推理](knowledge-system/README_CN.md#learn-domain-prediction-planning)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[具身任务系统](knowledge-system/README_CN.md#learn-domain-embodied-tasks)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[评测与部署](knowledge-system/README_CN.md#learn-domain-evaluation-deployment)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[学习证据不等于仓库证据](knowledge-system/README_CN.md#learn-evidence)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[维护契约](knowledge-system/README_CN.md#learn-maintenance)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">课程一手来源</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[阅读本节](SOURCES.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Python 与数值计算](SOURCES.md#learn-numerical-computing)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[线性代数](SOURCES.md#learn-linear-algebra)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[深度学习](SOURCES.md#learn-deep-learning)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Transformer](SOURCES.md#learn-transformers)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[坐标变换](SOURCES.md#learn-frames)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[SO(3) 与 SE(3)](SOURCES.md#learn-rotations)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[运动学、雅可比与 IK](SOURCES.md#learn-kinematics)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[控制](SOURCES.md#learn-control)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[MuJoCo](SOURCES.md#learn-mujoco)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[数据集与训练](SOURCES.md#learn-data-training)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[概率与优化](SOURCES.md#learn-probability-optimization)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[感知与传感器](SOURCES.md#learn-perception-sensors)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[机器人系统与安全](SOURCES.md#learn-robot-safety)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[评估与可复现性](SOURCES.md#learn-reproducibility)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[多模态感知与状态估计](SOURCES.md#learn-multimodal-state-estimation)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[导航与运动控制](SOURCES.md#learn-navigation-locomotion)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[机器人开发环境](SOURCES.md#learn-environment-setup)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[刚体动力学与接触](SOURCES.md#learn-dynamics-contact)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[状态估计与运动规划](SOURCES.md#learn-estimation-planning)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[模仿学习、VLA 与跨本体](SOURCES.md#learn-il-vla-cross-embodiment)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[强化学习与后训练](SOURCES.md#learn-rl-post-training)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[世界模型与预测控制](SOURCES.md#learn-world-model-mpc)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[操作、灵巧性与运动系统](SOURCES.md#learn-dexterity-locomotion)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[仿真到现实与部署证据](SOURCES.md#learn-sim-to-real)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[引用规则](SOURCES.md#learn-citation-policy)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[VLA 增补](SOURCES.md#learn-vla-update)
+
+</div>
+</li>
+</ul>
+</details>
 </li>
 </ul>
 </details>

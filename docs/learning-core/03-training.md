@@ -6,6 +6,8 @@
 
 ![先做小数据过拟合检查，再进行完整训练，依据验证集选模型，最后冻结配置评估测试集](assets/03-training.svg)
 
+<a id="learn-batch-step-epoch" data-tree-en="Batch, step, epoch and accumulation"></a>
+
 ## 1. Batch、step、epoch 与梯度累积
 
 Batch 是一次送入网络的样本集合；优化 step 是一次参数更新；epoch 是遍历一次训练数据。它们不是同义词。
@@ -13,6 +15,8 @@ Batch 是一次送入网络的样本集合；优化 step 是一次参数更新�
 例：1,000 个样本、batch 100、不丢弃样本、无累积，每个 epoch 有 10 次更新。如果累积 2 个 batch 再更新，则有 5 次更新。改变 batch 后，“训练 50 epoch”不保证与原来有相同更新次数。
 
 记录学习率计划按 step 还是 epoch 推进。多设备或累积训练中，要明确有效 batch 和损失归一化，而不是只报每张卡的 batch。
+
+<a id="learn-training-loop" data-tree-en="Training-loop requirements"></a>
 
 ## 2. 训练循环的必要条件
 
@@ -25,6 +29,8 @@ Batch 是一次送入网络的样本集合；优化 step 是一次参数更新�
 ```
 
 关闭梯度记录与切换评估模式是两件事：前者减少求导开销，后者影响 Dropout、BatchNorm 等层的行为。恢复训练前记得切回训练模式。
+
+<a id="learn-optimizer-regularization" data-tree-en="Optimizers and regularization"></a>
 
 ## 3. 优化器与正则化：不要靠默认值理解
 
@@ -39,11 +45,15 @@ Batch 是一次送入网络的样本集合；优化 step 是一次参数更新�
 
 在普通 SGD 的特定系数约定下，L2 惩罚与乘性权重衰减可以对应；自适应优化器中的缩放改变了这种对应关系。查阅 [AdamW 原论文](https://arxiv.org/abs/1711.05101)，不要将结论推广成“所有网络都必须用 AdamW”。
 
+<a id="learn-learning-curves" data-tree-en="Read a learning curve"></a>
+
 ## 4. 一个学习曲线算例
 
 假设连续三次验证时，训练 loss 为 0.8、0.3、0.1；验证 loss 为 0.9、0.5、0.7。按验证 loss 选第二次 checkpoint，而不是最后一次。
 
 但若最终目标是成功率，还应同时检查闭环指标：动作 MSE 不一定与成功率单调一致。不能在看到测试成功率后重新选择“最优”checkpoint，再把同一测试集叫作独立测试。
+
+<a id="learn-failure-localization" data-tree-en="Localize training failures"></a>
 
 ## 5. 从最便宜的故障开始查
 
@@ -69,6 +79,8 @@ Batch 是一次送入网络的样本集合；优化 step 是一次参数更新�
 若要求继续同一训练轨迹，通常还需要优化器、学习率计划、随机数状态、训练进度与数据迭代状态。只读权重可以继续学习，但不应声称精确续跑。
 
 </details>
+
+<a id="learn-practice" data-tree-en="Practice and acceptance"></a>
 
 ## 6. 实践验收
 

@@ -4,6 +4,8 @@
 
 先修：[机器学习与数据划分](learning-core/01-machine-learning.md)、[模仿学习](learning-core/05-imitation.md)。后续：[VLA 系统课](learning-core/09-vla-systems.md)、[SmolVLA 微调](28-smolvla-gpu-finetuning-runbook.md)。
 
+<a id="learn-one-demonstration" data-tree-en="Dissect one demonstration"></a>
+
 ## 1. 从“红杯子放到左边”拆开一条样本
 
 训练不是把一段视频和一句话交给模型就结束。模型必须知道：**在什么时刻，看到了什么、当时机器人处于什么状态、接下来应该发送什么动作。**
@@ -20,6 +22,8 @@
 
 相邻帧很相似。随机拆分帧，会让同一次尝试同时进入训练和测试；即使从未出现同名文件，测试也可能泄漏。
 
+<a id="learn-three-contracts" data-tree-en="Storage, model and controller contracts"></a>
+
 ## 2. 三层合同：存储、模型与控制器
 
 | 层 | 需要回答的问题 | 例子 |
@@ -29,6 +33,8 @@
 | 控制器 | 数字如何让机器人运动？ | m/rad、基座系、末端增量、20 ms 周期 |
 
 **RLDS 或 LeRobot 格式不决定绝对关节角、末端增量或力矩语义。** 两个数据集动作维度相同，也不能因此合并。原始 [RLDS 规范](https://github.com/google-research/rlds)定义 episode/step 结构；[LeRobotDataset 文档](https://huggingface.co/docs/lerobot/main/lerobot-dataset-v3)说明存储与数据接口。控制语义还需数据作者和 checkpoint 的合同。
+
+<a id="learn-episode-schema" data-tree-en="Episode schema"></a>
 
 ## 3. 每个 episode 至少保留哪些信息？
 
@@ -45,6 +51,8 @@
 
 RLDS 的 `is_last` 与 `is_terminal` 不相同；末观察处可能没有有效动作监督。映射到其他框架时，要检查实际奖励/动作对齐约定，不能把每个末帧都当成有效的训练目标。[RLDS 格式与时序说明](https://github.com/google-research/rlds/blob/main/README.md)。
 
+<a id="learn-step-schema" data-tree-en="Step schema"></a>
+
 ## 4. 每个 step 至少保留哪些信息？
 
 | 类别 | 字段与维度示意 | 不能省略的说明 |
@@ -58,6 +66,8 @@ RLDS 的 `is_last` 与 `is_terminal` 不相同；末观察处可能没有有效�
 | 有效性 | 图像、状态、动作、各维度 mask | 缺失不等于零；padding 不等于静止 |
 
 原始传感器时间尽量保留在可追溯的旁表中。固定帧率格式生成的 `frame_index / fps` 不能恢复真实曝光时间与抖动；导出时不要默默删除这些证据。
+
+<a id="learn-timestamp-alignment" data-tree-en="Causal timestamp alignment"></a>
 
 ## 5. 时间对齐：不要从未来挑一张更近的图
 
@@ -83,6 +93,8 @@ $$
 
 监督目标可以是未来动作；**未来动作作为标签**与**未来图像泄漏进输入**是两回事。训练窗口的输入可见性必须与部署一致。
 
+<a id="learn-dataset-split" data-tree-en="Split before fitting statistics"></a>
+
 ## 6. 划分数据要先于拟合任何统计量
 
 最低要求是按 episode 划分。研究泛化还要根据问题隔离物体、场景、操作者或任务组合。同一次原始录制剪出的重叠片段、不同相机视角和语言改写应保持在同一分组。
@@ -96,6 +108,8 @@ $$
 | 跨本体迁移 | 明确的机器人与适配设置 | 同维动作可直接互换 |
 
 只在训练分组拟合归一化、词表或数据驱动变换。验证集用于选择配置，测试集用于冻结后的最终报告。切分清单和随机种子应与权重一起保存。
+
+<a id="learn-normalization" data-tree-en="Reversible per-channel normalization"></a>
 
 ## 7. 归一化必须逐维、可逆且有 mask
 
@@ -121,6 +135,8 @@ $$
 
 不要对已经标准化的动作再次标准化。预处理与模型内部各做一次，会破坏往返合同。
 
+<a id="learn-image-layout" data-tree-en="HWC and CHW image layouts"></a>
+
 ## 8. 图像 HWC 与 CHW 怎么走？
 
 ```text
@@ -133,6 +149,8 @@ $$
 不能仅凭“使用 LeRobot”断言所有阶段都是 HWC 或 CHW。特征声明、写入 API 和 loader 输出可能采用不同约定；随机抽帧做“存储 → 读取 → 可视化”对照，再检查 batch 的 shape、dtype 与像素范围。v0.4.1 的实际数据接口可核对 [LeRobotDataset 源码](https://github.com/huggingface/lerobot/blob/v0.4.1/src/lerobot/datasets/lerobot_dataset.py)。
 
 缩放和裁剪要兼顾手指、夹爪和接触区域。镜像增强若改变左右语义、动作坐标或相机外参，需要同步变换；不能只翻图不改标签。
+
+<a id="learn-action-window" data-tree-en="Action windows and loss masks"></a>
 
 ## 9. 动作块如何取窗和计算 loss？
 
@@ -149,6 +167,8 @@ padding 的动作值可能是零或重复末动作，但是否计入 loss 由有
 
 当所有元素都无效时，跳过样本并记录原因，不能用除以零或伪造零损失掩盖坏窗口。
 
+<a id="learn-human-to-robot" data-tree-en="Convert human motion to robot demonstrations"></a>
+
 ## 10. 从人手数据到机器人示教要补什么？
 
 人手轨迹、人体参数或手物位姿，不自动是机器人可执行动作标签。
@@ -164,6 +184,8 @@ padding 的动作值可能是零或重复末动作，但是否计入 loss 由有
 
 训练前按原始人物、物体和序列分组；后续再生成的机器人版本必须继承这些分组，避免同一个人类演示经过不同重定向后泄漏进测试。
 
+<a id="learn-conversion-check" data-tree-en="Check RLDS and LeRobot conversion"></a>
+
 ## 11. 转换成 RLDS/LeRobot 前后分别验什么？
 
 | 关卡 | 验收证据 |
@@ -177,6 +199,8 @@ padding 的动作值可能是零或重复末动作，但是否计入 loss 由有
 | 闭环 | 保存逐 episode 成功/失败、干预、接触阶段与连续执行证据 |
 
 仓库 [PushCube 数据说明](../examples/robot_foundation_models/smolvla/datasets/README.md)区分 canonical、mock 与真实格式。转换器现已拒绝覆盖已有输出，并在官方依赖缺失时明确报错；只有显式 `mock=True` 才写教学格式。写入器关闭、路径保护与错误传播已有离线回归，官方 v3 loader 往返仍须在所选环境验证。手写 Parquet、NPZ 或仅有 `meta/info.json` 都不是兼容性回执。
+
+<a id="learn-dataset-receipt" data-tree-en="Inspect a data package"></a>
 
 ## 12. 实践验收：交付一个可检查的数据包
 

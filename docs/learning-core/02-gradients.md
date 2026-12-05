@@ -6,11 +6,15 @@
 
 ![前向计算依次得到预测和损失，反向传播逆向传递局部导数，优化器最后更新参数](assets/02-gradients.svg)
 
+<a id="learn-loss-gradient-optimizer" data-tree-en="Loss, gradient, optimizer and update"></a>
+
 ## 1. 把四件事分开
 
 **前向传播**计算预测；**损失函数**比较预测与目标；**反向传播**用链式法则计算导数；**优化器**根据导数更新参数。调用 backward 本身并不更新权重。
 
 梯度是当前点的局部变化率，不是全局最优方向保证。学习率过大时，沿负梯度走也可能让损失上升。
+
+<a id="learn-manual-update" data-tree-en="Compute one parameter update"></a>
 
 ## 2. 一次可手算的更新
 
@@ -23,6 +27,8 @@
 5. 新预测为 3.5，新损失为 1.125，确实下降。
 
 注意：这里损失含 1/2；不含 1/2 的平方损失会多一个系数 2。比较梯度前先对齐损失定义和平均维度。
+
+<a id="learn-two-layer-network" data-tree-en="Two-layer network and shape checks"></a>
 
 ## 3. 两层网络与尺寸检查
 
@@ -39,11 +45,15 @@
 
 这里 ⊙ 是逐元素相乘，不能写成矩阵乘法。参数梯度必须与对应参数同形状。自动求导省掉手工计算，但不会替你发现标签顺序错了。
 
+<a id="learn-logits-probability" data-tree-en="Logits and probabilities"></a>
+
 ## 4. 分类为什么要区分 logits 与概率？
 
 Logits 是任意实数打分；softmax 将它们转换为和为 1 的概率。正确类别概率为 0.8 时，负对数似然约为 0.223；概率为 0.2 时约为 1.609（自然对数）。
 
 稳定的实现通常把 log-softmax 与负对数似然合并。如果接口要求 logits，就不要先做 softmax 再传入同一个接口；否则计算的不是你以为的损失。标签类型、类别轴和忽略填充位置也必须与接口一致。
+
+<a id="learn-finite-difference" data-tree-en="Verify gradients by finite differences"></a>
 
 ## 5. 有限差分：为反传做一次体检
 
@@ -64,6 +74,8 @@ Logits 是任意实数打分；softmax 将它们转换为和为 1 的概率。�
 常见自动求导系统会累加梯度。若不是有意做梯度累积，就会把先前 batch 的贡献再次用于更新。有意累积时还要对齐损失缩放和更新频率。
 
 </details>
+
+<a id="learn-practice" data-tree-en="Practice and acceptance"></a>
 
 ## 6. 实践验收
 

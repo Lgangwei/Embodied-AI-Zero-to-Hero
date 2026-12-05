@@ -1,13 +1,14 @@
 """Source-level learning-layout checks; no claim of browser or usability acceptance."""
 
 import json
+import re
 from pathlib import Path
 
 import numpy as np
 import yaml
 
 from scripts import build_learning_home
-from scripts.build_knowledge_atlas import load_atoms
+from scripts.build_knowledge_atlas import LESSON_PARTS, load_atoms
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -16,9 +17,8 @@ def test_generated_trees_cover_all_course_chapters_and_lessons():
     graph = json.loads((ROOT / "curriculum/knowledge/manifest.json").read_text(encoding="utf-8"))
     _, atoms, _ = load_atoms()
     chapter_paths = [f"knowledge-atlas/{node['id']}/index.md" for node in graph["nodes"]]
-    lesson_paths = [
-        f"knowledge-atlas/{atom['node_id']}/{atom['id']}/index.md" for atom in atoms
-    ]
+    lesson_paths = [f"knowledge-atlas/{atom['node_id']}/{atom['id']}/index.md" for atom in atoms]
+    lesson_sections = [f"{path}#{section}" for path in lesson_paths for section in LESSON_PARTS]
     atlas = (ROOT / "docs/knowledge-atlas/index.md").read_text(encoding="utf-8")
     assert all(f"]({node['id']}/index.md)" in atlas for node in graph["nodes"])
 
@@ -29,16 +29,26 @@ def test_generated_trees_cover_all_course_chapters_and_lessons():
         source = (ROOT / "docs" / home_name).read_text(encoding="utf-8")
         readme = (ROOT / readme_name).read_text(encoding="utf-8")
         github_tree = build_learning_home.readme_tree(graph, zh)
+        github_guides = build_learning_home.github_guides(graph, zh)
+        assert len(github_guides) == 9
         assert source == build_learning_home.home(graph, zh)
         assert github_tree in readme
         assert readme.count(build_learning_home.README_START) == 1
+        assert build_learning_home.pages_url(zh) in github_tree
+        for path, guide in github_guides.items():
+            assert (ROOT / path).read_text(encoding="utf-8") == guide
+            ids = re.findall(r'<a id="(section-[^"]+)"></a>', guide)
+            assert len(ids) == len(set(ids))
+            for section_id in ids:
+                assert f"]({path.as_posix()}#{section_id})" in github_tree
         assert 'class="study-resume" hidden' in source
         for stage in graph["stages"]:
             assert f'id="stage-{stage["id"]}"' in source
         site_tree = source.split('class="project-tree"', maxsplit=1)[1]
-        for path in chapter_paths + lesson_paths:
+        github_parts = "\n".join(github_guides.values())
+        for path in chapter_paths + lesson_paths + lesson_sections:
             assert site_tree.count(f"]({path})") == 1
-            assert github_tree.count(f"](docs/{path})") == 1
+            assert github_parts.count(f"](../{path})") == 1
         for path in ("knowledge-atlas/index.md", "VALIDATION.md"):
             assert site_tree.count(f"]({path})") == 1
 
@@ -55,6 +65,7 @@ def test_navigation_is_six_stable_learning_areas():
         "评估与资料",
     ]
     assert config["theme"]["custom_dir"] == "docs/overrides"
+    assert config["site_url"] == build_learning_home.PAGES_URL
     assert "stylesheets/project-tree.css" in config["extra_css"]
     assert config["extra_css"][-1] == "stylesheets/learning-shell.css"
     assert config["extra_javascript"][-1] == "javascripts/learning-shell.js"

@@ -21,6 +21,8 @@ hide:
 VLA输出不是可以无条件直连电机的命令；它必须经过训练数据对应的动作解释。
 </div>
 
+<a id="lesson-prerequisites"></a>
+
 <details class="study-prerequisites" markdown="1">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 
@@ -32,6 +34,8 @@ VLA输出不是可以无条件直连电机的命令；它必须经过训练数�
 
 <a id="vla-action-decoding-contract"></a>
 
+<a id="lesson-principle"></a>
+
 <section class="study-section " markdown="1">
 
 ## 1 · 原理拆开看
@@ -42,6 +46,8 @@ VLA输出不是可以无条件直连电机的命令；它必须经过训练数�
 
 </section>
 
+<a id="lesson-example"></a>
+
 <section class="study-section " markdown="1">
 
 ## 2 · 跟着例子算一遍
@@ -51,6 +57,8 @@ VLA输出不是可以无条件直连电机的命令；它必须经过训练数�
 3. 若错误使用[−0.5,0.5] m统计，会变成0.25 m，放大十倍；此例不是某OpenVLA检查点的真实统计。
 
 </section>
+
+<a id="lesson-diagram"></a>
 
 <section class="study-section " markdown="1">
 
@@ -71,6 +79,8 @@ VLA输出不是可以无条件直连电机的命令；它必须经过训练数�
 
 </section>
 
+<a id="lesson-misconception"></a>
+
 <section class="study-section study-misconception" markdown="1">
 
 ## 4 · 避开一个误区
@@ -82,6 +92,8 @@ VLA输出不是可以无条件直连电机的命令；它必须经过训练数�
 **正确理解：**建立明确adapter契约，先在无风险验证环境检查每个转换。
 
 </section>
+
+<a id="lesson-self-check"></a>
 
 <section class="study-section study-check" markdown="1">
 
@@ -97,6 +109,8 @@ VLA输出不是可以无条件直连电机的命令；它必须经过训练数�
 </details>
 
 </section>
+
+<a id="lesson-sources"></a>
 
 <details class="study-sources" markdown="1">
 <summary>继续查阅原始资料</summary>

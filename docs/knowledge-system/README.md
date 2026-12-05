@@ -11,6 +11,8 @@ This is the repository's **knowledge-point-level source of truth**. It connects 
 > [!IMPORTANT]
 > A node is a learning contract, not a claim of mastery or research performance. Completing an explanation, derivation, or smoke path does not imply benchmark or hardware success.
 
+<a id="learn-structure"></a>
+
 ## Read the system in four layers
 
 | Layer | Question | Source of truth |
@@ -22,6 +24,8 @@ This is the repository's **knowledge-point-level source of truth**. It connects 
 
 The previous curriculum listed lessons, Pipelines, and routes separately. The new graph makes their dependencies machine-checkable and prevents a topic label from silently standing in for implementation or evidence.
 
+<a id="learn-progression"></a>
+
 ## Six-stage progression
 
 | Stage | Purpose | Exit gate |
@@ -32,6 +36,8 @@ The previous curriculum listed lessons, Pipelines, and routes separately. The ne
 | **L3 · Data and learning** | Build datasets, representations, policies, predictive models, and RL loops. | Retain data/model provenance and separate offline from closed-loop results. |
 | **L4 · Task intelligence** | Compose skills into manipulation, dexterity, navigation, locomotion, and recovery. | Complete a task protocol with a stage-resolved failure report. |
 | **L5 · Evidence and deployment** | Compare methods, test generalization, and decide whether risk may increase. | Make a promotion decision without crossing the available evidence boundary. |
+
+<a id="learn-select-gap"></a>
 
 ## Start from the gap you actually have
 
@@ -54,9 +60,13 @@ python scripts/run_knowledge_map.py --show learning-vla
 python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation
 ```
 
+<a id="learn-domains"></a>
+
 ## Nine knowledge domains
 
 <a id="computing"></a>
+<a id="learn-domain-computing"></a>
+
 ### 1. Scientific computing
 
 | Node | Core capability | Primary document | Learner evidence |
@@ -68,6 +78,8 @@ python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation
 **Exit question:** Can another person reproduce the artifact without relying on hidden machine state?
 
 <a id="mathematics"></a>
+<a id="learn-domain-mathematics"></a>
+
 ### 2. Mathematics and uncertainty
 
 | Node | Core capability | Primary document | Learner evidence |
@@ -80,6 +92,8 @@ python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation
 **Exit question:** Can you state what is optimized, under which assumptions, and how numerical error is detected?
 
 <a id="robot-modeling"></a>
+<a id="learn-domain-robot-modeling"></a>
+
 ### 3. Robot modeling and mechanics
 
 | Node | Core capability | Primary document | Learner evidence |
@@ -94,6 +108,8 @@ python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation
 **Exit question:** Can you trace a command from task-space intent to bounded force or motion at the mechanism?
 
 <a id="sensing-control"></a>
+<a id="learn-domain-sensing-control"></a>
+
 ### 4. Sensing, estimation, and control
 
 | Node | Core capability | Primary document | Learner evidence |
@@ -108,6 +124,8 @@ python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation
 **Exit question:** When an observation or command becomes late, invalid, or unsafe, does the system fail into a known bounded state?
 
 <a id="simulation-data"></a>
+<a id="learn-domain-simulation-data"></a>
+
 ### 5. Simulation and data
 
 | Node | Core capability | Primary document | Learner evidence |
@@ -121,6 +139,8 @@ python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation
 **Exit question:** Can you reconstruct what the robot observed, what was commanded, why the episode ended, and which distribution it belongs to?
 
 <a id="robot-learning"></a>
+<a id="learn-domain-robot-learning"></a>
+
 ### 6. Robot learning
 
 | Node | Core capability | Primary document | Learner evidence |
@@ -136,6 +156,8 @@ python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation
 **Exit question:** Does the policy output match the downstream controller's semantics, rate, units, horizon, and safety envelope?
 
 <a id="prediction-planning"></a>
+<a id="learn-domain-prediction-planning"></a>
+
 ### 7. Prediction, planning, and reasoning
 
 | Node | Core capability | Primary document | Learner evidence |
@@ -149,6 +171,8 @@ python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation
 **Exit question:** Can the system detect when its plan no longer matches the world and select a bounded recovery action?
 
 <a id="embodied-tasks"></a>
+<a id="learn-domain-embodied-tasks"></a>
+
 ### 8. Embodied task systems
 
 | Node | Core capability | Primary document | Learner evidence |
@@ -161,6 +185,8 @@ python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation
 **Exit question:** Is task success supported by stage-level evidence, or only by a plausible command or trajectory?
 
 <a id="evaluation-deployment"></a>
+<a id="learn-domain-evaluation-deployment"></a>
+
 ### 9. Evaluation and deployment
 
 | Node | Core capability | Primary document | Learner evidence |
@@ -173,6 +199,8 @@ python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation
 
 **Exit question:** What exact evidence justifies the next increase in autonomy or physical risk—and what still blocks it?
 
+<a id="learn-evidence"></a>
+
 ## Learner evidence is not repository evidence
 
 | Learner evidence | Required proof | It does not establish |
@@ -184,6 +212,8 @@ python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation
 | **Deployment gate** | Pass the declared safety and operational promotion criteria. | Universal safety outside that scope |
 
 Repository evidence labels—smoke-tested, interface-tested, benchmark, and hardware-dependent—remain governed by the [validation policy](../VALIDATION.md). The two vocabularies must not be conflated.
+
+<a id="learn-maintenance"></a>
 
 ## Maintenance contract
 

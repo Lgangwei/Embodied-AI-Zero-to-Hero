@@ -2,6 +2,8 @@
 
 > **逐点图解 / Concept close-ups：**[标定与时间同步](../knowledge-atlas/system-calibration-synchronization/index.md) · [滤波、融合与状态估计](../knowledge-atlas/system-state-estimation/index.md)。每个小点配原理、算例、图、自测；这是中文细解，保留英文术语。
 
+<a id="learn-english-contract" data-tree-zh="英文合同"></a>
+
 ## English contract
 
 - **Objective:** convert calibrated, timestamped sensor streams into a task-relevant state estimate with uncertainty and health signals.
@@ -10,11 +12,15 @@
 - **Acceptance:** report calibration error, inter-sensor skew, missing/stale data, estimation error, uncertainty calibration, latency, and behavior under sensor dropout.
 - **Evidence:** the repository includes a deterministic synthetic smoke test for reprojection, timestamp health, scalar sensor fusion, and uncertainty coverage. It does not claim a reproduced camera, SLAM, task-level, or real-robot benchmark.
 
+<a id="learn-scope" data-tree-en="Objective and scope"></a>
+
 ## 目标与边界
 
 将多源传感器数据变成带时间戳、坐标系、置信度和健康状态的任务级观测。目标不是“模型能输出一个框”，而是下游策略能够判断这份状态是否足够新、足够准、可以安全使用。
 
 当前状态为 **smoke-tested（合成数据）**：固定种子的教学脚本检查小型针孔投影夹具、消息延迟/同步、标量 Kalman 融合与 `2σ` 覆盖率，并写出机器可读 JSON。它不代表真实相机、SLAM、任务级感知或真机性能。
+
+<a id="learn-smoke" data-tree-en="Quick smoke test" data-tree-zh="快速验证"></a>
 
 ## Quick smoke / 快速验证
 
@@ -27,6 +33,8 @@ python scripts/run_pipeline.py --run perception-state-estimation
 | 本地 smoke 能证明 | 不能据此声称 |
 |---|---|
 | 标定 sanity check、时间戳健康、融合更新、uncertainty 字段和 JSON 产物连通 | 真实标定质量、3D 检测/跟踪精度、SLAM 漂移、闭环任务成功或真机安全 |
+
+<a id="learn-inputs" data-tree-en="Prerequisites and inputs"></a>
 
 ## 前置知识与输入
 
@@ -47,18 +55,22 @@ python scripts/run_pipeline.py --run perception-state-estimation
   </div>
 </div>
 
+<a id="learn-implementation" data-tree-zh="实现步骤"></a>
+
 ## Pipeline
 
 | 阶段 | 关键动作 | 产物 / 门禁 |
 |---|---|---|
-| 1. Sensor health | 检查频率、时间戳、范围、饱和与丢包 | 每传感器健康报告 |
-| 2. Calibration | 求相机内参、传感器外参和坐标系链 | 标定文件与重投影/对齐误差 |
-| 3. Synchronization | 按消息时间而非到达时间对齐 | skew、drop 与 stale 统计 |
-| 4. Preprocessing | 去畸变、滤波、归一化和无效值处理 | 可复现预处理配置 |
-| 5. Representation | 形成 image/depth/point/state/contact token | 显式 shape、dtype、frame、unit |
-| 6. Fusion / estimation | 融合观测并估计 pose、velocity、object/contact state | 状态与 covariance / confidence |
-| 7. Task interface | 转成策略或规划器需要的 canonical observation | schema 与 freshness 检查 |
-| 8. Validation | 留出场景、遮挡、延迟和传感器失效测试 | 误差、延迟、置信度与失败报告 |
+| <a id="learn-stage-sensor-health" data-tree-en="Sensor health" data-tree-zh="传感器健康检查"></a> 1. Sensor health | 检查频率、时间戳、范围、饱和与丢包 | 每传感器健康报告 |
+| <a id="learn-stage-calibration" data-tree-en="Calibration" data-tree-zh="标定"></a> 2. Calibration | 求相机内参、传感器外参和坐标系链 | 标定文件与重投影/对齐误差 |
+| <a id="learn-stage-synchronization" data-tree-en="Synchronization" data-tree-zh="时间同步"></a> 3. Synchronization | 按消息时间而非到达时间对齐 | skew、drop 与 stale 统计 |
+| <a id="learn-stage-preprocessing" data-tree-en="Preprocessing" data-tree-zh="预处理"></a> 4. Preprocessing | 去畸变、滤波、归一化和无效值处理 | 可复现预处理配置 |
+| <a id="learn-stage-representation" data-tree-en="Representation" data-tree-zh="特征表示"></a> 5. Representation | 形成 image/depth/point/state/contact token | 显式 shape、dtype、frame、unit |
+| <a id="learn-stage-fusion-estimation" data-tree-en="Fusion / estimation" data-tree-zh="融合与估计"></a> 6. Fusion / estimation | 融合观测并估计 pose、velocity、object/contact state | 状态与 covariance / confidence |
+| <a id="learn-stage-task-interface" data-tree-en="Task interface" data-tree-zh="任务接口"></a> 7. Task interface | 转成策略或规划器需要的 canonical observation | schema 与 freshness 检查 |
+| <a id="learn-stage-validation" data-tree-en="Validation" data-tree-zh="验证"></a> 8. Validation | 留出场景、遮挡、延迟和传感器失效测试 | 误差、延迟、置信度与失败报告 |
+
+<a id="learn-acceptance" data-tree-en="Acceptance checks"></a>
 
 ## 验收门槛
 
@@ -67,6 +79,8 @@ python scripts/run_pipeline.py --run perception-state-estimation
 - 误差按传感器、场景和状态变量分别报告，同时保留均值、分位数和最坏情况。
 - 置信度或 covariance 必须接受校准检查；低置信度要触发降级、保持或停止策略。
 - 通过离线感知指标不等于闭环任务成功，二者必须分别验证。
+
+<a id="learn-failure-modes" data-tree-en="Major failure modes"></a>
 
 ## 主要失败模式
 

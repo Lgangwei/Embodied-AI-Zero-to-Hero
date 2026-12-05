@@ -4,6 +4,8 @@
 
 This standard separates exposure from independent capability. Passing a module means the learner supplied reviewable evidence under a declared environment and task boundary. It is not universal expert certification, a state-of-the-art result, or hardware authorization.
 
+<a id="learn-module-score"></a>
+
 ## Module score (100 points)
 
 | Dimension | Points | Passing evidence |
@@ -18,6 +20,8 @@ This standard separates exposure from independent capability. Passing a module m
 
 The module pass mark is **80/100**, with no critical failure below. A weak dimension requires revision; unrelated points cannot cancel it.
 
+<a id="learn-critical-failures"></a>
+
 ## Critical failures: any one means no pass
 
 - No raw evidence; only a screenshot-like conclusion or manually entered success number.
@@ -27,6 +31,8 @@ The module pass mark is **80/100**, with no critical failure below. A weak dimen
 - Data, training, evaluation, or execution budgets differ while the result claims algorithm superiority.
 - Negative results are removed, or the protocol/success definition changes after seeing the test result.
 - A hardware task lacks explicit authorization, bounded commands, stop paths, and site-specific risk review.
+
+<a id="learn-evidence-package"></a>
 
 ## Minimum evidence package
 
@@ -43,6 +49,8 @@ evidence/Mxx/
 
 Exact names may differ, but equivalent information must remain traceable. The [experiment card](learner/templates/experiment-card.md) and [failure report](learner/templates/failure-report.md) reduce omissions.
 
+<a id="learn-review"></a>
+
 ## Review workflow
 
 1. The learner self-scores every dimension and links raw evidence.
@@ -52,6 +60,8 @@ Exact names may differ, but equivalent information must remain traceable. The [e
 5. A pass is recorded with evidence paths, reviewer, and date in progress JSON.
 
 Reviewers should not inspect only the best episode. They should examine aggregate metrics, stage-resolved error, at least one representative failure, and uncertainty.
+
+<a id="learn-promotion"></a>
 
 ## Six-level promotion rule
 
@@ -66,6 +76,8 @@ Reviewers should not inspect only the best episode. They should examine aggregat
 
 Time spent cannot replace a gate. When evidence does not pass, retain `in_progress` or `blocked` and name the next experiment that could change the decision.
 
+<a id="learn-counterfactuals"></a>
+
 ## Required counterfactuals by specialization
 
 - **VLA:** correct, shuffled, and missing language; visual perturbation; unseen initial state; action/chunk interface checks.
@@ -73,6 +85,8 @@ Time spent cannot replace a gate. When evidence does not pass, retain `in_progre
 - **Dexterity:** score geometry, collision, contact, lift, retention, slip, and recovery separately.
 - **Navigation/locomotion:** score goal completion, collision/fall, perturbation, recovery, replanning, and stopping separately.
 - **Sim-to-Real:** separate system identification, latency, sensor shift, HIL, shadow mode, and authorized hardware gates.
+
+<a id="learn-progress-record"></a>
 
 ## A progress record is not a certificate
 

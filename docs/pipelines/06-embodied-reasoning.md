@@ -2,6 +2,8 @@
 
 > **逐点图解 / Concept close-ups：**[具身推理、监控与恢复](../knowledge-atlas/planning-reasoning-recovery/index.md)。每个小点配原理、算例、图、自测；这是中文细解，保留英文术语。
 
+<a id="learn-english-contract" data-tree-zh="英文合同"></a>
+
 ## English contract
 
 - **Objective:** convert an instruction and world state into a typed, inspectable plan that can execute skills, observe outcomes, and replan after failure.
@@ -10,9 +12,13 @@
 - **Acceptance:** measure parse validity, grounding accuracy, subgoal completion, replan count, constraint violations, and final task success on held-out scenarios.
 - **Evidence:** the included rule-based path is interface-tested; it does not validate general language-model reasoning. Apply the [validation policy](../VALIDATION.md).
 
+<a id="learn-scope" data-tree-en="Objective and scope"></a>
+
 ## 目标与边界
 
 把自然语言目标转成可执行、可监控、可重规划的技能序列。规划器只负责决定“做什么”；技能控制器、世界状态估计和安全监督决定“是否能安全做到”。
+
+<a id="learn-inputs" data-tree-en="Prerequisites and inputs"></a>
 
 ## 前置知识与输入
 
@@ -33,17 +39,21 @@
   </div>
 </div>
 
+<a id="learn-implementation" data-tree-zh="实现步骤"></a>
+
 ## Pipeline
 
 | 阶段 | 关键动作 | 输出/检查 |
 |---|---|---|
-| 1. Grounding | 解析实体、关系和约束 | grounded goal |
-| 2. Task planning | 分解 locate/approach/grasp/move/place | typed `TaskPlan` |
-| 3. Validation | 检查技能存在、参数合法、前置条件 | executable plan |
-| 4. Skill execution | 调用感知与控制技能 | skill status/telemetry |
-| 5. Monitoring | 判断完成、失败、超时和安全事件 | structured feedback |
-| 6. Replanning | 更新世界状态并恢复或重规划 | revised plan |
-| 7. Audit | 保存输入、计划、工具调用与结果 | trace 与错误分类 |
+| <a id="learn-stage-grounding" data-tree-en="Grounding" data-tree-zh="场景绑定"></a> 1. Grounding | 解析实体、关系和约束 | grounded goal |
+| <a id="learn-stage-task-planning" data-tree-en="Task planning" data-tree-zh="任务规划"></a> 2. Task planning | 分解 locate/approach/grasp/move/place | typed `TaskPlan` |
+| <a id="learn-stage-validation" data-tree-en="Validation" data-tree-zh="计划检查"></a> 3. Validation | 检查技能存在、参数合法、前置条件 | executable plan |
+| <a id="learn-stage-skill-execution" data-tree-en="Skill execution" data-tree-zh="技能执行"></a> 4. Skill execution | 调用感知与控制技能 | skill status/telemetry |
+| <a id="learn-stage-monitoring" data-tree-en="Monitoring" data-tree-zh="状态监测"></a> 5. Monitoring | 判断完成、失败、超时和安全事件 | structured feedback |
+| <a id="learn-stage-replanning" data-tree-en="Replanning" data-tree-zh="重规划"></a> 6. Replanning | 更新世界状态并恢复或重规划 | revised plan |
+| <a id="learn-stage-audit" data-tree-en="Audit" data-tree-zh="日志审查"></a> 7. Audit | 保存输入、计划、工具调用与结果 | trace 与错误分类 |
+
+<a id="learn-execution" data-tree-en="Running the pipeline and collecting artifacts"></a>
 
 ## 运行与产物
 
@@ -52,6 +62,8 @@ python scripts/run_pipeline.py --run embodied-reasoning
 ```
 
 入口：[rule_based_planner.py](../../examples/robot_foundation_models/planners/rule_based_planner.py)。当前示例验证语言到 `TaskPlan/SubGoal` 的结构化接口；它不执行机器人技能。
+
+<a id="learn-acceptance" data-tree-en="Acceptance checks"></a>
 
 ## 验收门槛
 

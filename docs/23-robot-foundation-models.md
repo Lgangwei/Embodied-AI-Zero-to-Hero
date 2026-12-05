@@ -2,6 +2,8 @@
 
 **更新：2026-11-15。** 本页说明可复用模型如何接入完整机器人系统。模型家族与最新发布见[研究导读](30-vla-research-guide.md)，逐步课程见[第 09 课](learning-core/09-vla-systems.md)。
 
+<a id="learn-loading-vs-running" data-tree-en="From loading weights to running a policy"></a>
+
 ## 1. 为什么“加载模型”只完成一小步？
 
 一个机器人基础模型可以在不同任务或机器人数据上预训练，再适配目标任务。它不必具备语言输入，也不必预测视频。VLA 强调视觉、语言到动作的条件策略；世界模型强调结果或状态预测；规划器、奖励模型和低层控制器承担不同职责。
@@ -20,6 +22,8 @@
 
 这是系统职责图。每一条箭头都需要实现和测试。统一 Python 接口能够复用日志与调度代码，不能消除相机要求、动作空间和控制器差异。
 
+<a id="learn-model-interfaces" data-tree-en="Supported interfaces"></a>
+
 ## 2. 仓库中有哪些真实的接口？
 
 | 层 | 仓库入口 | 阅读时核对 |
@@ -32,6 +36,8 @@
 | 教学环境 | [unified_pushcube_env.py](../examples/unified_pushcube_env.py) | 平面推块合同和成功判据 |
 
 容器中相同维度的 `actions` 可能表示关节目标、末端位姿或增量。`action_type` 是需要验证的标签，不是转换算法。`control_frequency` 是元数据，只有实际调度循环遵守它才有执行意义。一个未经校准的 `confidence` 浮点数也不是安全保证。
+
+<a id="learn-integration-evidence" data-tree-en="Read the integration evidence"></a>
 
 ## 3. 模型能力与本仓库集成状态分开看
 
@@ -46,27 +52,41 @@
 
 模型规模不是选择顺序。先问：数据提供哪种动作、是否真正需要语言、目标平台允许多大观测年龄、能否建立匹配预算的基线。使用[算法选择器](../scripts/select_vla_wam_algorithm.py)整理条件，随后回到实际数据做验证。
 
+<a id="learn-five-contracts" data-tree-en="Five integration contracts"></a>
+
 ## 4. “统一接口”应该验证的五个合同
+
+<a id="learn-observation-contract" data-tree-en="Observation contract"></a>
 
 ### 观测合同
 
 相机名、RGB/BGR、图像尺寸、裁剪/缩放、本体状态顺序、缺失输入 mask 和时间戳都要记录。多相机合并不是简单地拼字典；各帧必须满足定义的同步容差。
 
+<a id="learn-action-contract" data-tree-en="Action contract"></a>
+
 ### 动作合同
 
 逐通道记录物理量、单位、坐标系、绝对/增量、旋转表示和夹爪极性。反归一化必须使用训练所对应的统计、mask 和数据集 key。详见[动作表示](24-action-representation-and-tokenization.md)。
+
+<a id="learn-timing-contract" data-tree-en="Timing contract"></a>
 
 ### 时间合同
 
 模型输出 H 步不代表全部执行。写清 K、动作间隔、推理期间保持行为、过期块的处理、重置时缓存清除。`select_action()` 可能从内部动作队列取一步，调用次数未必等于完整模型前向次数。
 
+<a id="learn-execution-contract" data-tree-en="Execution contract"></a>
+
 ### 执行合同
 
 验证无穷/NaN、维度、限位、逐步速度、碰撞和停止处理。绝对位置命令全零可能让所有关节移动到零位；速度命令全零也不意味着所有系统都会安全制动。必须按控制器和驱动器定义验证。
 
+<a id="learn-evaluation-contract" data-tree-en="Evaluation contract"></a>
+
 ### 评测合同
 
 记录模型/数据版本、初态分布、种子、试验数、成功/失败/超时/干预和耗时。把“模型返回浮点数组”“仿真任务成功”“真机完成任务”作为不同证据层。
+
+<a id="learn-practice-progression" data-tree-en="From CPU exercises to fine-tuning"></a>
 
 ## 5. 从无 GPU 练习到模型微调
 
@@ -77,9 +97,13 @@
 
 已有 PushCube 汇总见[验证政策](VALIDATION.md)和[基准报告](benchmark_report.md)。本次文档与教学交互更新不构成新的官方模型 GPU 训练或真机成功记录。
 
+<a id="learn-known-issues" data-tree-en="Known execution issues"></a>
+
 ## 6. 已知执行问题保留可见
 
 [历史独立审查](reviews/content-audit-handoff.md)中的 F002/F003 涉及 OpenVLA 适配器动作语义与 SafetyFilter 检查/停止逻辑。本页重写不等于修复这些控制实现。接入工作的验收必须覆盖开放项的回归测试与目标控制模式，不能因接口测试通过就跳过它们。
+
+<a id="learn-dexterous-hand" data-tree-en="Dexterous hand integration"></a>
 
 ## 7. 迁移到灵巧手时，多了什么？
 

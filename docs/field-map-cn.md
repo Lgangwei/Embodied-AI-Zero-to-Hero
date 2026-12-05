@@ -6,6 +6,8 @@
 
 如需知识点级导航，请进入 [45 节点知识体系](knowledge-system/README_CN.md)。领域地图回答“有哪些能力”，知识图谱回答“先学什么、如何验收”，Pipeline 回答“能力如何组成可运行系统”。
 
+<a id="learn-capability-stack"></a>
+
 ## 能力栈
 
 | 能力 | 工程问题 | 基础章节 | 管线契约 |
@@ -22,6 +24,8 @@
 | 导航与运动 | 本体如何在定位和稳定约束下移动？ | [控制基础](foundations/08-control-basics.md) · [系统与安全](foundations/13-robot-systems-and-safety.md) | [导航与运动控制](pipelines/10-navigation-locomotion.md) |
 | 迁移与部署 | 提高风险前必须通过哪些门禁？ | [评估与复现](foundations/14-evaluation-and-reproducibility.md) | [Sim-to-Real](pipelines/07-sim-to-real.md) |
 
+<a id="learn-evidence"></a>
+
 ## 当前证据
 
 | 等级 | 方向 | 含义 |
@@ -29,6 +33,8 @@
 | **Smoke-tested** | 仿真/数据、VLA、世界模型、RL、灵巧手重定向、灵巧抓取、感知/状态、导航 | 仓库内轻量路径可完成；合成连通性与性能结论仍需分开。 |
 | **Interface-tested** | 机器人基础模型/跨本体、具身推理 | 本地协议、适配器或规划器已接通；不代表真实权重或硬件通过。 |
 | **Documented** | Sim-to-Real | 已定义工程契约与门禁；硬件部署不能由一条通用本地命令代表。 |
+
+<a id="learn-research-goal"></a>
 
 ## 按研究目标选择
 
@@ -42,6 +48,8 @@
 | 跨机器人本体研究 | [RFM 管线](pipelines/05-rfm-cross-embodiment.md) | 动作语义、适配覆盖率和分本体结果。 |
 | 研究灵巧手 | [重定向管线](pipelines/08-dexterous-retargeting.md) → [抓取管线](pipelines/11-dexterous-manipulation.md) | 分开验证几何、时序、接触、保持、任务和硬件证据。 |
 | 构建移动或足式系统 | [导航/运动契约](pipelines/10-navigation-locomotion.md) | 定位、跟踪、碰撞/跌倒、恢复与迁移证据。 |
+
+<a id="learn-evidence-boundary"></a>
 
 ## 明确不声称的内容
 

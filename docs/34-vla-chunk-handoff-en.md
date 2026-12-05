@@ -4,6 +4,8 @@
 
 The [action generation lesson](33-il-action-generation.md) explains how policies predict a sequence. Here we hold the action interface fixed. **If the next chunk is ready 200 ms after capture, what does the robot do in the meantime, and which action starts the new chunk?**
 
+<a id="learn-observation-to-slot"></a>
+
 ## From observation to a control slot
 
 ```text
@@ -24,6 +26,8 @@ d = ceil(L / Δt)
 
 This lab assumes an **observation-indexed** chunk where `a[0]` is due at capture. At arrival, `a[0], …, a[d-1]` are stale. If `d<H`, start at `a[d]` with `H-d` targets left. If `d ≥ H`, the candidate has expired. Some policies index the first target at the next tick or predict a relative sequence from a planned handoff. Read the policy's timing contract before applying a slice.
 
+<a id="learn-handoff-experiment"></a>
+
 ## Compare two handoffs
 
 <div data-chunk-handoff-lab data-lang="en"></div>
@@ -39,17 +43,23 @@ Each square is **50 ms**. Scrub the time slider, or play the two execution lanes
 
 In the default case **both first new actions use a 200 ms old observation**. Overlap removes empty slots without shortening the inference path. With variable latency, track when the result became usable, when each action was applied, and its observation age. A buffer sized to the mean can run out on a slow request.
 
+<a id="learn-continuity"></a>
+
 ## Timing and continuity
 
 Index alignment puts each proposed action in its intended slot. A proposed target can still jump away from the executed trajectory or current robot state even with no gap.
 
 [Original RTC](https://arxiv.org/html/2506.07339v1#S4) conditions generation of the incoming chunk on old actions already committed for execution, with soft constraints on later overlap. Timing is an execution concern. Prefix conditioning changes what the generator proposes. For a real deployment, check the specific implementation's action interval, request threshold, latency and stale-action handling. [LeRobot RTC documentation](https://huggingface.co/docs/lerobot/rtc).
 
+<a id="learn-tactile-replay"></a>
+
 ## Reading example: carrying tactile feedback across chunks
 
 [RT²C, 2026-11-27 preprint, Figures 2–3](https://arxiv.org/html/2611.38170v1#S3) adds a faster tactile module (RTM) alongside a frozen planner. The planner generates clean chunks asynchronously. RTM denoises upcoming actions with cached vision-language context and live tactile and proprioceptive feedback. While the planner runs, the current sequence accumulates corrections that the incoming plan could not see at request time. **Feedback Replay** processes logged observations in order to update the incoming sequence before takeover. A live update then generates the first command for execution. Replay outputs stay inside the computation.
 
 Table 3 measures transitions in five selected successful rollouts each for Blueberry and Card. Compared with **the same RTM without replay**, replay reduces the reported jump ratio by 10.9% and 5.4%, respectively. The separate RTC async baseline has a lower jump ratio on these samples. This ablation measures how replay changes transitions within RTM on those tasks. [RT²C §4.4, Table 3](https://arxiv.org/html/2611.38170v1#S4.SS4).
+
+<a id="learn-run-log"></a>
 
 ## Compare the same fields in a run log
 

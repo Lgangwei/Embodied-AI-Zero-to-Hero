@@ -4,6 +4,8 @@
 
 先分清生成器：[ACT、Diffusion Policy 与 Flow Matching 从训练到执行](33-il-action-generation.md)用同一动作块解释三者的层级、学习目标、内部生成进度与机器人执行时间，并提供可播放的动态算例。
 
+<a id="learn-independent-axes" data-tree-en="Action semantics, representation and generator"></a>
+
 ## 1. 分清三个独立问题
 
 - **物理语义：**关节角、末端位姿、速度或力矩？绝对目标还是增量？
@@ -11,6 +13,8 @@
 - **生成方法：**连续回归、离散 token、扩散或流匹配？
 
 连续输出可以表示关节角，也可以表示末端增量；离散 token 最终也要还原成有单位的连续量。不能从“flow 模型”推断它输出哪种动作。
+
+<a id="learn-action-labels" data-tree-en="Six kinds of action labels"></a>
 
 ## 2. 本仓库的六类动作标签
 
@@ -28,6 +32,8 @@
 夹爪可能是独立的绝对开度、二元开闭或增量；必须单独定义。绝对命令避免了某些增量积分问题，但不保证没有跟踪误差或对初态鲁棒。增量在变换坐标系后也要旋转，不能说“不依赖坐标系”。
 
 **重要合同：**[vanilla OpenVLA](https://arxiv.org/abs/2406.09246) 的末端控制输出不能直接贴上绝对关节角标签。本仓库适配器仍有[开放审查项 F002](reviews/content-correctness-audit.md)。[SmolVLA 基础配置](https://huggingface.co/lerobot/smolvla_base/blob/main/config.json)也不能替代本地任务的动作定义。
+
+<a id="learn-unit-decoding" data-tree-en="Decode the normalized value 0.5"></a>
 
 ## 3. 归一化：0.5 究竟是多少？
 
@@ -52,6 +58,8 @@ $$
 
 OpenVLA 的 `unnorm_key` 必须匹配 checkpoint 的数据统计；存在多个数据集统计时不能随意留空。把机器人 A 的输出用于 B，不能只换统计文件：必须先解决动作语义和运动学差异。
 
+<a id="learn-chunk-execution" data-tree-en="Chunks, execution prefix and temporal ensemble"></a>
+
 ## 4. 动作块、执行前缀与时间集成
 
 动作张量 `[B,H,D]` 表示 B 个样本、H 个未来采样位置、D 个通道。H、执行前缀 K 和动作间隔是不同参数，满足 `1 <= K <= H`。每个训练动作窗口必须留在同一 episode 内；尾部不足 H 步时要明确 padding 和损失 mask。
@@ -67,6 +75,8 @@ OpenVLA 的 `unnorm_key` 必须匹配 checkpoint 的数据统计；存在多个�
 
 各模型的 H、K 和频率应从所用 checkpoint、数据采样率和实际执行循环读取，不能用“SmolVLA 永远 10 步、OpenVLA 永远 5 Hz”这样的表代替配置。[SmolVLA `select_action`](https://github.com/huggingface/lerobot/blob/v0.4.1/src/lerobot/policies/smolvla/modeling_smolvla.py)可能从内部队列返回一步，不等于每次调用都重新生成整块。
 
+<a id="learn-generators" data-tree-en="Compare four action generators"></a>
+
 ## 5. 四种生成方法如何比较？
 
 | 路线 | 训练信号 | 推理路径 | 核查重点 |
@@ -76,15 +86,21 @@ OpenVLA 的 `unnorm_key` 必须匹配 checkpoint 的数据统计；存在多个�
 | 扩散 | 按噪声参数化定义的去噪目标 | 按采样器多步生成 | 预测噪声/样本/速度的区别、步数与质量 |
 | 流匹配 | 沿给定概率路径拟合速度场 | 从噪声积分到动作 | 路径、时间方向、目标和求解器一致 |
 
+<a id="learn-token-actions" data-tree-en="Discrete action tokens"></a>
+
 ### 离散 token：通道数不等于关节自由度
 
 原始 [OpenVLA](https://arxiv.org/abs/2406.09246) 使用每通道 256-bin 动作编码。7 个动作通道可以是位置3、旋转3和夹爪1，不意味着控制七个关节。均匀中心量化的教学例子中，区间 [-1,1] 分成 256 箱，每箱宽度为 2/256，最大中心量化误差为 1/256；真实 OpenVLA 还要核对分位数归一化、夹爪处理和 token 索引映射。
 
 [FAST](https://arxiv.org/abs/2501.09747)利用动作序列压缩构造 token，不能用“每通道一个 bin token”的数量公式代替它。两条路线都需测量编码误差和实际生成成本。
 
+<a id="learn-act" data-tree-en="Continuous actions and ACT"></a>
+
 ### 连续动作与 ACT：结构和输出类型分开
 
 [OpenVLA-OFT](https://arxiv.org/abs/2502.19645)研究并行解码、连续动作、动作块等微调设计。ACT 则包含 CVAE 训练结构与时间集成设计，不应在“确定性 MLP 回归”栏里当作同一种算法。论文中的延迟和成功率只能在其配置下引用，不能作为本仓库测量值。
+
+<a id="learn-flow-matching" data-tree-en="Flow Matching time direction"></a>
 
 ### 流匹配：写清时间方向
 
@@ -100,9 +116,13 @@ $$
 
 真实 [π0](https://arxiv.org/abs/2410.24164)或[SmolVLA](https://arxiv.org/abs/2506.01844)实现可能采用相反时间方向；必须同时修改路径、目标与积分符号。不能把不同论文的公式和代码各取一半。ODE 并不自动保证更快、更平滑或成功率更高；速度取决于专家网络、采样步数、硬件和调度。
 
+<a id="learn-diffusion" data-tree-en="Diffusion sampling"></a>
+
 ### 扩散：不是简单地“减去预测噪声”
 
 [Diffusion Policy](https://arxiv.org/abs/2303.04137)和[Octo](https://arxiv.org/abs/2405.12213)通过条件去噪生成动作。更新式由训练噪声计划和推理采样器决定；直接反复执行 `action -= predicted_noise` 不是完整采样算法。
+
+<a id="learn-pre-execution-check" data-tree-en="Checks after decoding"></a>
 
 ## 6. 解码之后，执行之前
 
@@ -113,6 +133,8 @@ $$
 5. **验证：**串联输入有效性、限位、速率、碰撞和停止检查，记录真实执行响应。
 
 本仓库 `ActionChunk` 提供容器，完整执行链路仍须逐项实现。[历史控制审查 F002/F003](reviews/content-audit-handoff.md)仍有开放项。详见[部署指南](20-vla-deployment-guide.md)。
+
+<a id="learn-practice" data-tree-en="CPU practice and acceptance"></a>
 
 ## 7. 无 GPU 复算与学习验收
 

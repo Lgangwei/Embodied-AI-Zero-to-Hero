@@ -4,6 +4,8 @@
 
 这不是一份“把所有文章从头读到尾”的清单。你要循环完成：理解 → 构建 → 破坏 → 测量 → 解释 → 评审。学习时间只是排期参考，只有产物和门禁决定是否晋级。
 
+<a id="learn-first-30-minutes"></a>
+
 ## 第一个 30 分钟
 
 如果连“向量、误差、采样、策略”还讲不清，先打开[逐点图解](knowledge-atlas/index.md)，一次只学一个小点：读直觉 → 手算 → 对照图 → 独立回答自测。每页都注明前置知识；不要把展开答案当作通过验收。
@@ -21,6 +23,8 @@ python scripts/run_pipeline.py --run simulation-data
 
 你应该得到一份课程合同验证结果、一组证据自测问题和一次合成 Pipeline 输出。它们只能证明入口可执行，不能证明你已经掌握课程或模型具有真实任务能力。
 
+<a id="learn-first-hour-challenge"></a>
+
 ## 第一个 60 分钟挑战
 
 1. 找到 Pipeline 的输入、阶段、指标和输出文件。
@@ -30,6 +34,8 @@ python scripts/run_pipeline.py --run simulation-data
 5. 用[实验卡模板](learner/templates/experiment-card.md)写出第一张实验卡。
 
 如果你只会复制命令，却不能解释输入输出、预测改变或定位失败，请从 M00 开始。
+
+<a id="learn-starting-point"></a>
 
 ## 用证据定位起点
 
@@ -45,6 +51,8 @@ python scripts/run_curriculum.py --diagnose --lang zh
 - 没有证据时标记 `not_started` 或 `in_progress`，不要凭背景自动跳级。
 - 已有经验的人可以跳过学习材料，但不能跳过验收。
 
+<a id="learn-choose-by-background"></a>
+
 ## 按背景选择第一重点
 
 | 背景 | 先保留的能力 | 最容易漏掉的部分 | 建议起点 |
@@ -53,6 +61,8 @@ python scripts/run_curriculum.py --diagnose --lang zh
 | 机械/控制 | 运动学、动力学、控制直觉 | Python、数据契约、学习评估 | M00 诊断后进入 M05–M07 |
 | CS/ML | 编程、训练与模型实现 | 坐标系、接触、闭环控制、安全 | M02–M04 |
 | 机器人研发 | 系统集成、仿真或真机经验 | 匹配基线、泄漏、消融和不确定性 | M05、M11 |
+
+<a id="learn-generate-route"></a>
 
 ## 生成你的路线
 
@@ -98,6 +108,8 @@ python scripts/run_curriculum.py \
   --lang zh
 ```
 
+<a id="learn-learning-loop"></a>
+
 ## 每个模块的工作循环
 
 1. **诊断：**确认前置节点与已知缺口。
@@ -107,6 +119,8 @@ python scripts/run_curriculum.py \
 5. **测量：**保存原始指标、配置、日志与失败案例。
 6. **解释：**区分模型、数据、接口、控制与任务定义问题。
 7. **评审：**按[统一评估规范](assessment-cn.md)决定通过、返工或停止。
+
+<a id="learn-beginner-to-expert"></a>
 
 ## 从“小白”到“专家”意味着什么
 
@@ -120,6 +134,8 @@ python scripts/run_curriculum.py \
 | L5 | 你能独立复现基线、提出可证伪假设、完成受控对比并通过独立评审 |
 
 专家不是“读完全部文档”，也不是“训练 Loss 下降”。专家级毕业要求见[三级 Capstone](capstone-cn.md)。
+
+<a id="learn-when-stuck"></a>
 
 ## 卡住时怎么做
 
