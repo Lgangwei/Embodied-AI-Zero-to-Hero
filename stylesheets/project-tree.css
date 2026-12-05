@@ -1,0 +1,230 @@
+.md-typeset .project-tree__instructions {
+  color: var(--md-default-fg-color--light);
+  font-size: .75rem;
+  margin-block: .6rem .45rem;
+}
+
+.project-tree {
+  --tree-surface: #f8fafe;
+  --tree-card: #f1f5fd;
+  --tree-card-border: #c7d6eb;
+  --tree-branch: #e6edfc;
+  --tree-branch-border: #91afe1;
+  --tree-text: #233c58;
+  --tree-branch-text: #193d78;
+  --tree-root: #294f97;
+  --tree-root-text: #fff;
+  --tree-line: #7795c7;
+  --tree-focus: #285aa7;
+  --tree-gap: clamp(.85rem, 3vw, 1.6rem);
+  --tree-column: clamp(8rem, 21vw, 11.15rem);
+  --tree-line-width: 2px;
+
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  background: var(--tree-surface);
+  border: 1px solid var(--tree-card-border);
+  border-radius: .6rem;
+  scrollbar-color: var(--tree-line) var(--tree-surface);
+  scroll-padding-inline: .65rem;
+}
+
+[data-md-color-scheme="slate"] .project-tree {
+  --tree-surface: #141c2c;
+  --tree-card: #1b2840;
+  --tree-card-border: #405575;
+  --tree-branch: #243b63;
+  --tree-branch-border: #5775a7;
+  --tree-text: #e1eafb;
+  --tree-branch-text: #f1f5ff;
+  --tree-root: #4267af;
+  --tree-line: #708fbe;
+  --tree-focus: #aac6ff;
+}
+
+.project-tree__canvas {
+  display: flex;
+  align-items: center;
+  inline-size: max-content;
+  min-inline-size: 100%;
+  padding: .75rem clamp(.6rem, 2vw, 1rem);
+}
+
+.md-typeset .project-tree :is(.project-tree__branches, .project-tree__children) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.md-typeset .project-tree .project-tree__node {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding-block: .17rem;
+  padding-inline: var(--tree-gap) 0;
+}
+
+/* Each sibling contributes a segment of the shared vertical connector. */
+.project-tree__node::before,
+.project-tree__node::after,
+.project-tree__root::after,
+.project-tree__branch[open] > .project-tree__summary::after {
+  position: absolute;
+  content: "";
+  pointer-events: none;
+}
+
+.project-tree__node::before {
+  inset-block: 0;
+  inset-inline-start: calc(var(--tree-gap) / 2);
+  border-inline-start: var(--tree-line-width) solid var(--tree-line);
+}
+
+.project-tree__node:first-child::before {
+  inset-block-start: 50%;
+}
+
+.project-tree__node:last-child::before {
+  inset-block-end: 50%;
+}
+
+.project-tree__node::after,
+.project-tree__root::after,
+.project-tree__branch[open] > .project-tree__summary::after {
+  inset-block-start: 50%;
+  inline-size: calc(var(--tree-gap) / 2 + var(--tree-line-width));
+  block-size: var(--tree-line-width);
+  background: var(--tree-line);
+  transform: translateY(-50%);
+}
+
+.project-tree__node::after {
+  inset-inline-start: calc(var(--tree-gap) / 2);
+}
+
+.project-tree__root::after,
+.project-tree__branch[open] > .project-tree__summary::after {
+  inset-inline-start: 100%;
+}
+
+.project-tree__root,
+.md-typeset .project-tree .project-tree__branch > .project-tree__summary,
+.project-tree__link > p > a,
+.project-tree__label {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-block-size: 2.05rem;
+  inline-size: var(--tree-column);
+  padding: .32rem .58rem;
+  border: 1px solid var(--tree-card-border);
+  border-radius: .32rem;
+  background: var(--tree-card);
+  color: var(--tree-text);
+  font-size: .73rem;
+  font-weight: 650;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.project-tree__root {
+  inline-size: clamp(4.5rem, 16vw, 7.55rem);
+  min-block-size: 2.45rem;
+  justify-content: center;
+  background: var(--tree-root);
+  border-color: var(--tree-root);
+  color: var(--tree-root-text);
+  font-size: .79rem;
+  text-align: center;
+}
+
+.md-typeset .project-tree .project-tree__branch {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.md-typeset .project-tree .project-tree__branch > .project-tree__summary {
+  justify-content: space-between;
+  gap: .36rem;
+  margin: 0;
+  list-style: none;
+  overflow: visible;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.md-typeset .project-tree .project-tree__summary::marker {
+  content: "";
+}
+
+.md-typeset .project-tree .project-tree__summary::-webkit-details-marker {
+  display: none;
+}
+
+.md-typeset .project-tree .project-tree__summary::before,
+.md-typeset .project-tree .project-tree__summary::after {
+  content: none;
+}
+
+.md-typeset .project-tree .project-tree__branch[open] > .project-tree__summary::after {
+  content: "";
+  inset: auto;
+  inset-block-start: 50%;
+  inset-inline-start: 100%;
+  transform: translateY(-50%);
+  mask-image: none;
+  transition: none;
+}
+
+.md-typeset .project-tree__branches > .project-tree__node > .project-tree__branch > .project-tree__summary {
+  background: var(--tree-branch);
+  border-color: var(--tree-branch-border);
+  color: var(--tree-branch-text);
+}
+
+.project-tree__toggle {
+  flex: 0 0 .75rem;
+  font-size: .85rem;
+  text-align: center;
+}
+
+.project-tree__toggle::before {
+  content: "+";
+}
+
+.project-tree__branch[open] > .project-tree__summary > .project-tree__toggle::before {
+  content: "−";
+}
+
+.md-typeset .project-tree .project-tree__link > p {
+  margin: 0;
+}
+
+.md-typeset .project-tree .project-tree__link a {
+  color: var(--tree-text);
+  text-decoration: underline;
+  text-decoration-color: var(--tree-line);
+  text-underline-offset: .13em;
+}
+
+.md-typeset .project-tree .project-tree__link a:hover,
+.md-typeset .project-tree .project-tree__summary:hover {
+  border-color: var(--tree-focus);
+}
+
+.md-typeset .project-tree:focus-visible,
+.md-typeset .project-tree :is(.project-tree__summary, a):focus-visible {
+  z-index: 1;
+  outline: 2px solid var(--tree-focus);
+  outline-offset: 2px;
+}

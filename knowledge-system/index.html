@@ -1,0 +1,4628 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Bilingual foundations, pipelines, runnable baselines, and evidence for embodied intelligence.">
+      
+      
+      
+        <link rel="canonical" href="https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/knowledge-system/">
+      
+      
+        <link rel="prev" href="README_CN/">
+      
+      
+        <link rel="next" href="../field-map-cn/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Knowledge prerequisites - Embodied AI · Zero to Hero</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../stylesheets/learning-lab.css">
+    
+      <link rel="stylesheet" href="../stylesheets/knowledge-atlas.css">
+    
+      <link rel="stylesheet" href="../stylesheets/vla-concepts.css">
+    
+      <link rel="stylesheet" href="../stylesheets/vla-framework.css">
+    
+      <link rel="stylesheet" href="../stylesheets/vla-attention.css">
+    
+      <link rel="stylesheet" href="../stylesheets/il-action-lab.css">
+    
+      <link rel="stylesheet" href="../stylesheets/chunk-handoff-lab.css">
+    
+      <link rel="stylesheet" href="../stylesheets/project-tree.css">
+    
+      <link rel="stylesheet" href="../stylesheets/learning-shell.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#embodied-ai-knowledge-system" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href=".." title="Embodied AI · Zero to Hero" class="md-header__button md-logo" aria-label="Embodied AI · Zero to Hero" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Embodied AI · Zero to Hero
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Knowledge prerequisites
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="搜索" placeholder="搜索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="查找">
+        
+        <button type="reset" class="md-search__icon md-icon" title="清空当前内容" aria-label="清空当前内容" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            正在初始化搜索引擎
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Lgangwei/Embodied-AI-Zero-to-Hero
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../index_cn/" class="md-tabs__link">
+          
+  
+  
+  学习中心
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../learning-core/" class="md-tabs__link">
+          
+  
+  
+  基础与图解
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../learning-lab-cn/" class="md-tabs__link">
+          
+  
+  
+  交互实验
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../pipelines/README_CN/" class="md-tabs__link">
+          
+  
+  
+  工程实践
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../01-what-is-vla/" class="md-tabs__link">
+          
+  
+  
+  专项与科研
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../assessment-cn/" class="md-tabs__link">
+          
+  
+  
+  评估与资料
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Embodied AI · Zero to Hero" class="md-nav__button md-logo" aria-label="Embodied AI · Zero to Hero" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Embodied AI · Zero to Hero
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero" title="前往仓库" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    Lgangwei/Embodied-AI-Zero-to-Hero
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习中心
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    学习中心
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../index_cn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    English home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start-here-cn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    从这里开始
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../start-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Start here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    课程计划与验收
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    课程计划与验收
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../curriculum_cn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    简体中文
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../curriculum/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    English
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    基础与图解
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    基础与图解
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_1" id="__nav_2_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    机器学习到具身策略
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    机器学习到具身策略
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learning-core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九章学习路线
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learning-core/01-machine-learning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    01 机器学习与数据
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learning-core/02-gradients/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    02 梯度与反传
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learning-core/03-training/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    03 训练工程
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learning-core/04-representations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    04 表征与模型
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learning-core/05-imitation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    05 模仿学习
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learning-core/06-generative-policies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    06 生成式策略
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learning-core/07-rl-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    07 强化学习与评估
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learning-core/08-contact-retargeting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    08 接触、重定向与残差
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learning-core/09-vla-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    09 VLA 系统与评测
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../knowledge-atlas/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    逐点图解索引
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    基础课程索引
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    基础课程索引
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../foundations/00-roadmap/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    中文路线图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../foundations/README_EN/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    English overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    交互实验
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    交互实验
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learning-lab-cn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    交互实验室
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learning-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interactive experiments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VLA 动作与时序
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    VLA 动作与时序
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../32-vla-attention-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Token 与 Attention 数值图解
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../33-il-action-generation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ACT、DP 与 Flow 动作生成
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../34-vla-chunk-handoff/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VLA 动作块交接
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../34-vla-chunk-handoff-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VLA chunk handoff
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    工程实践
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    工程实践
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_1" id="__nav_4_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    工程 Pipeline 索引
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    工程 Pipeline 索引
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pipelines/README_CN/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    中文总览
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pipelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    English catalog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_2" id="__nav_4_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    环境配置索引
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    环境配置索引
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../setup/README_CN/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    中文总览
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../setup/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    English overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    专项与科研
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    专项与科研
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VLA
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    VLA
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-what-is-vla/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VLA 入门：从观测到动作
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1_2" id="__nav_5_1_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    概念与动作接口
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    概念与动作接口
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../31-vla-concept-map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VLA 知识框架图
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../24-action-representation-and-tokenization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VLA 动作表示
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1_3" id="__nav_5_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    数据、训练与部署
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    数据、训练与部署
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../21-vla-dataset-organization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VLA 数据组织
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../28-smolvla-gpu-finetuning-runbook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SmolVLA 微调手册
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../23-robot-foundation-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    机器人基础模型接口
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../20-vla-deployment-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VLA 部署与时延
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1_4" id="__nav_5_1_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    专项课程与文献
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_5_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    专项课程与文献
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../specializations/vla-zero-to-one-cn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VLA 从零到一
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../specializations/vla-zero-to-one/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VLA Zero to One
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../30-vla-research-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VLA 研究导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_2" id="__nav_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WAM
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    WAM
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../specializations/wam-zero-to-one-cn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WAM 从零到一
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../specializations/wam-zero-to-one/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WAM Zero to One
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_3" id="__nav_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    专项与科研路线
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    专项与科研路线
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../specializations/README_CN/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VLA 与 WAM 专项总览
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../specializations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Specialization overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learning-paths/README_CN/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    七条科研路线
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../learning-paths/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Research routes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    评估与资料
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    评估与资料
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../assessment-cn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    统一评估
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../assessment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assessment
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../capstone-cn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    三级毕业项目
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../capstone/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Capstones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_6_5" id="__nav_6_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    参考索引
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_6_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    参考索引
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="README_CN/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    前置知识图谱
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knowledge prerequisites
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Knowledge prerequisites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#read-the-system-in-four-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Read the system in four layers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#six-stage-progression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Six-stage progression
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#start-from-the-gap-you-actually-have" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start from the gap you actually have
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nine-knowledge-domains" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nine knowledge domains
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Nine knowledge domains">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-scientific-computing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Scientific computing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-mathematics-and-uncertainty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Mathematics and uncertainty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-robot-modeling-and-mechanics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Robot modeling and mechanics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-sensing-estimation-and-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Sensing, estimation, and control
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-simulation-and-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Simulation and data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-robot-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Robot learning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-prediction-planning-and-reasoning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Prediction, planning, and reasoning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-embodied-task-systems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Embodied task systems
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-evaluation-and-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Evaluation and deployment
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#learner-evidence-is-not-repository-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Learner evidence is not repository evidence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#maintenance-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Maintenance contract
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../field-map-cn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    领域全景
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../field-map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Field map
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_6" id="__nav_6_6_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    证据与来源
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    证据与来源
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmark_report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmark
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../VALIDATION/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CLAIM_REVIEW/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Accuracy gate
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SOURCES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Primary sources
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_7" id="__nav_6_7_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    课程质量记录
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    课程质量记录
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CURRICULUM_AUDIT/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    100-point audit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CURRICULUM_AUDIT_CN/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    100 分课程审查
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../KNOWLEDGE_ATLAS_REVIEW/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    图解验证记录
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../LEARNING_LAYOUT_REVIEW/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    学习布局验证
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../reviews/content-correctness-audit/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    独立内容审查
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../RELEASE_CHECKLIST/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    发布清单
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#read-the-system-in-four-layers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Read the system in four layers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#six-stage-progression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Six-stage progression
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#start-from-the-gap-you-actually-have" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Start from the gap you actually have
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nine-knowledge-domains" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Nine knowledge domains
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Nine knowledge domains">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#1-scientific-computing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Scientific computing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#2-mathematics-and-uncertainty" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Mathematics and uncertainty
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#3-robot-modeling-and-mechanics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Robot modeling and mechanics
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#4-sensing-estimation-and-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Sensing, estimation, and control
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#5-simulation-and-data" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Simulation and data
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#6-robot-learning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Robot learning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#7-prediction-planning-and-reasoning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Prediction, planning, and reasoning
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#8-embodied-task-systems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Embodied task systems
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#9-evaluation-and-deployment" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Evaluation and deployment
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#learner-evidence-is-not-repository-evidence" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Learner evidence is not repository evidence
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#maintenance-contract" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Maintenance contract
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+<div class="study-toolbar" hidden data-search-exclude>
+  <span class="study-toolbar-label">阅读设置</span>
+  <label class="study-font-label">字号
+    <select data-study-font aria-label="正文字号">
+      <option value="standard">标准</option>
+      <option value="large">大字</option>
+      <option value="larger">更大</option>
+    </select>
+  </label>
+  <button type="button" data-study-focus aria-pressed="false">专注阅读</button>
+  <button type="button" data-study-bookmark hidden>记住本节</button>
+  <span class="study-toolbar-status" role="status" aria-live="polite"></span>
+</div>
+
+                  
+
+
+  
+  
+
+
+<h1 id="embodied-ai-knowledge-system">Embodied AI Knowledge System<a class="headerlink" href="#embodied-ai-knowledge-system" title="Permanent link">&para;</a></h1>
+<p>The <a href="../knowledge-atlas/">Chinese-led illustrated atlas</a> expands each of these 45 prerequisite nodes into smaller explanations, worked examples, diagrams and reasoned self-checks. It supplements, rather than replaces, the original lessons and evidence requirements.</p>
+<p><a class="md-button" href="README_CN/">中文</a> <a class="md-button" href="https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/curriculum/knowledge/manifest.json">Inspect the graph</a></p>
+<p>This is the repository's <strong>knowledge-point-level source of truth</strong>. It connects 45 knowledge nodes across 9 domains and 6 stages to prerequisite nodes, primary documents, engineering Pipelines, learner evidence, and explicit assessments.</p>
+<p><img alt="Embodied AI knowledge system" src="../assets/knowledge-system.svg" /></p>
+<blockquote>
+<p>[!IMPORTANT]
+A node is a learning contract, not a claim of mastery or research performance. Completing an explanation, derivation, or smoke path does not imply benchmark or hardware success.</p>
+</blockquote>
+<h2 id="read-the-system-in-four-layers">Read the system in four layers<a class="headerlink" href="#read-the-system-in-four-layers" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Question</th>
+<th>Source of truth</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Knowledge node</strong></td>
+<td>What must I understand and how do I prove it?</td>
+<td><a href="https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/curriculum/knowledge/manifest.json"><code>curriculum/knowledge/manifest.json</code></a></td>
+</tr>
+<tr>
+<td><strong>Foundation document</strong></td>
+<td>Where are the concept, derivation, example, and references?</td>
+<td><a href="../foundations/README_EN/"><code>docs/foundations/</code></a> and the linked deep dives</td>
+</tr>
+<tr>
+<td><strong>Engineering Pipeline</strong></td>
+<td>How do multiple nodes become a closed-loop artifact?</td>
+<td><a href="../pipelines/">Pipeline catalog</a></td>
+</tr>
+<tr>
+<td><strong>Research route</strong></td>
+<td>Which sequence answers a research question, and what is the promotion gate?</td>
+<td><a href="../learning-paths/">Seven research routes</a></td>
+</tr>
+</tbody>
+</table>
+<p>The previous curriculum listed lessons, Pipelines, and routes separately. The new graph makes their dependencies machine-checkable and prevents a topic label from silently standing in for implementation or evidence.</p>
+<h2 id="six-stage-progression">Six-stage progression<a class="headerlink" href="#six-stage-progression" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Stage</th>
+<th>Purpose</th>
+<th>Exit gate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;"><strong>L0 · Orientation and tools</strong></td>
+<td>Run code, inspect interfaces, and retain provenance.</td>
+<td>Re-run a deterministic task from its receipt.</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>L1 · Mathematical models</strong></td>
+<td>State assumptions and reason about geometry, uncertainty, and optimization.</td>
+<td>Derive a result and verify it numerically.</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>L2 · Robot closed loop</strong></td>
+<td>Connect body, dynamics, sensing, state, control, and safety.</td>
+<td>Inject a perturbation and show bounded behavior.</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>L3 · Data and learning</strong></td>
+<td>Build datasets, representations, policies, predictive models, and RL loops.</td>
+<td>Retain data/model provenance and separate offline from closed-loop results.</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>L4 · Task intelligence</strong></td>
+<td>Compose skills into manipulation, dexterity, navigation, locomotion, and recovery.</td>
+<td>Complete a task protocol with a stage-resolved failure report.</td>
+</tr>
+<tr>
+<td style="text-align: right;"><strong>L5 · Evidence and deployment</strong></td>
+<td>Compare methods, test generalization, and decide whether risk may increase.</td>
+<td>Make a promotion decision without crossing the available evidence boundary.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="start-from-the-gap-you-actually-have">Start from the gap you actually have<a class="headerlink" href="#start-from-the-gap-you-actually-have" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>If you can already…</th>
+<th>Start at</th>
+<th>Do not skip</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Write Python but not reason about robot frames</td>
+<td><code>robot-coordinate-frames</code></td>
+<td>Units, transform direction, round-trip checks</td>
+</tr>
+<tr>
+<td>Train image models but not execute robot commands</td>
+<td><code>learning-action-representations</code></td>
+<td>Control rate, units, bounds, and actuator semantics</td>
+</tr>
+<tr>
+<td>Build mechanisms but not train policies</td>
+<td><code>learning-neural-networks</code></td>
+<td>Data splits, validation, and closed-loop distribution shift</td>
+</tr>
+<tr>
+<td>Run a simulator but not trust its results</td>
+<td><code>sim-scene-dynamics</code></td>
+<td>Contact model, sensor semantics, reset distribution, and evidence boundary</td>
+</tr>
+<tr>
+<td>Read VLA papers but lack a reproducible baseline</td>
+<td><code>learning-vla</code></td>
+<td>Dataset provenance, ablations, task success, and latency</td>
+</tr>
+<tr>
+<td>Retarget hand pose but need task-level dexterity</td>
+<td><code>task-dexterity-teleoperation</code></td>
+<td>Realizability, command admission, contact, retention, and task evidence</td>
+</tr>
+<tr>
+<td>Have a policy ready for a robot</td>
+<td><code>deploy-sim-to-real</code></td>
+<td>HIL, shadow mode, stop paths, supervision, and rollback</td>
+</tr>
+</tbody>
+</table>
+<p>Resolve the exact prerequisite order instead of guessing:</p>
+<pre><code class="language-bash">python scripts/run_knowledge_map.py --validate
+python scripts/run_knowledge_map.py --stats
+python scripts/run_knowledge_map.py --show learning-vla
+python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation
+</code></pre>
+<h2 id="nine-knowledge-domains">Nine knowledge domains<a class="headerlink" href="#nine-knowledge-domains" title="Permanent link">&para;</a></h2>
+<p><a id="computing"></a></p>
+<h3 id="1-scientific-computing">1. Scientific computing<a class="headerlink" href="#1-scientific-computing" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Core capability</th>
+<th>Primary document</th>
+<th>Learner evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>computing-python-numpy</code></td>
+<td>Python, NumPy, tensor shape, dtype, unit, and data-flow discipline</td>
+<td><a href="../foundations/01-python-for-robotics/">Python for robotics</a></td>
+<td>Execute</td>
+</tr>
+<tr>
+<td><code>computing-software-contracts</code></td>
+<td>Explicit observation/action schemas, configuration, tests, and invalid-input rejection</td>
+<td><a href="../foundations/13-robot-systems-and-safety/">Robot systems and safety</a></td>
+<td>Execute</td>
+</tr>
+<tr>
+<td><code>computing-experiment-workflow</code></td>
+<td>Commit, environment, seed, data, checkpoint, metric, and artifact provenance</td>
+<td><a href="../foundations/14-evaluation-and-reproducibility/">Evaluation and reproducibility</a></td>
+<td>Evaluate</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exit question:</strong> Can another person reproduce the artifact without relying on hidden machine state?</p>
+<p><a id="mathematics"></a></p>
+<h3 id="2-mathematics-and-uncertainty">2. Mathematics and uncertainty<a class="headerlink" href="#2-mathematics-and-uncertainty" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Core capability</th>
+<th>Primary document</th>
+<th>Learner evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>math-linear-algebra</code></td>
+<td>Vectors, matrices, projections, decompositions, least squares, and conditioning</td>
+<td><a href="../foundations/02-linear-algebra/">Linear algebra</a></td>
+<td>Derive</td>
+</tr>
+<tr>
+<td><code>math-probability-statistics</code></td>
+<td>Random variables, estimation, uncertainty, confidence, and calibration</td>
+<td><a href="../foundations/11-probability-and-optimization/">Probability and optimization</a></td>
+<td>Derive</td>
+</tr>
+<tr>
+<td><code>math-optimization</code></td>
+<td>Objectives, constraints, regularization, infeasibility, and termination</td>
+<td><a href="../foundations/11-probability-and-optimization/">Probability and optimization</a></td>
+<td>Derive</td>
+</tr>
+<tr>
+<td><code>math-numerical-stability</code></td>
+<td>Discretization, singularity, damping, scaling, and solver sensitivity</td>
+<td><a href="../foundations/07-fk-jacobian-ik/">FK, Jacobian, and IK</a></td>
+<td>Execute</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exit question:</strong> Can you state what is optimized, under which assumptions, and how numerical error is detected?</p>
+<p><a id="robot-modeling"></a></p>
+<h3 id="3-robot-modeling-and-mechanics">3. Robot modeling and mechanics<a class="headerlink" href="#3-robot-modeling-and-mechanics" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Core capability</th>
+<th>Primary document</th>
+<th>Learner evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>robot-coordinate-frames</code></td>
+<td>Frames, units, transform direction, and composition order</td>
+<td><a href="../foundations/05-coordinate-transform/">Coordinate transforms</a></td>
+<td>Derive</td>
+</tr>
+<tr>
+<td><code>robot-so3-se3</code></td>
+<td>SO(3), SE(3), rotation representations, conversion, and interpolation</td>
+<td><a href="../foundations/06-se3-and-rotation/">SO(3) and SE(3)</a></td>
+<td>Derive</td>
+</tr>
+<tr>
+<td><code>robot-kinematics</code></td>
+<td>FK, Jacobians, numerical IK, limits, and singularity handling</td>
+<td><a href="../foundations/07-fk-jacobian-ik/">FK, Jacobian, and IK</a></td>
+<td>Execute</td>
+</tr>
+<tr>
+<td><code>robot-rigid-body-dynamics</code></td>
+<td>Force, acceleration, state integration, timestep, and energy/tracking behavior</td>
+<td><a href="../foundations/08-control-basics/">Control basics</a></td>
+<td>Derive</td>
+</tr>
+<tr>
+<td><code>robot-contact-friction</code></td>
+<td>Collision, contact constraints, friction, slip, retention, and grasp stability</td>
+<td><a href="../pipelines/11-dexterous-manipulation/">Dexterous manipulation</a></td>
+<td>Evaluate</td>
+</tr>
+<tr>
+<td><code>robot-actuation-transmission</code></td>
+<td>Actuators, transmissions, tendons, executable coordinates, and limits</td>
+<td><a href="../00-concepts-encyclopedia/">Concept encyclopedia</a></td>
+<td>Explain</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exit question:</strong> Can you trace a command from task-space intent to bounded force or motion at the mechanism?</p>
+<p><a id="sensing-control"></a></p>
+<h3 id="4-sensing-estimation-and-control">4. Sensing, estimation, and control<a class="headerlink" href="#4-sensing-estimation-and-control" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Core capability</th>
+<th>Primary document</th>
+<th>Learner evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>system-sensor-models</code></td>
+<td>Modality, frame, unit, rate, latency, noise, and missing-data semantics</td>
+<td><a href="../foundations/12-perception-and-sensors/">Perception and sensors</a></td>
+<td>Explain</td>
+</tr>
+<tr>
+<td><code>system-calibration-synchronization</code></td>
+<td>Spatial calibration, clocks, timestamp alignment, and measured residuals</td>
+<td><a href="../pipelines/09-perception-state-estimation/">Perception and state estimation</a></td>
+<td>Evaluate</td>
+</tr>
+<tr>
+<td><code>system-state-estimation</code></td>
+<td>Filtering, fusion, uncertainty, stale-data handling, and state validity</td>
+<td><a href="../pipelines/09-perception-state-estimation/">Perception and state estimation</a></td>
+<td>Execute</td>
+</tr>
+<tr>
+<td><code>system-feedback-control</code></td>
+<td>Feedback, trajectories, rate, saturation, anti-windup, and tracking</td>
+<td><a href="../foundations/08-control-basics/">Control basics</a></td>
+<td>Execute</td>
+</tr>
+<tr>
+<td><code>system-force-compliance</code></td>
+<td>Force, impedance, compliance, and bounded contact interaction</td>
+<td><a href="../foundations/08-control-basics/">Control basics</a></td>
+<td>Evaluate</td>
+</tr>
+<tr>
+<td><code>system-realtime-safety</code></td>
+<td>Watchdogs, limits, state machines, stop paths, logging, and human authority</td>
+<td><a href="../foundations/13-robot-systems-and-safety/">Robot systems and safety</a></td>
+<td>Deployment gate</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exit question:</strong> When an observation or command becomes late, invalid, or unsafe, does the system fail into a known bounded state?</p>
+<p><a id="simulation-data"></a></p>
+<h3 id="5-simulation-and-data">5. Simulation and data<a class="headerlink" href="#5-simulation-and-data" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Core capability</th>
+<th>Primary document</th>
+<th>Learner evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sim-model-formats</code></td>
+<td>URDF/MJCF structure, assets, units, inertials, actuators, sensors, and provenance</td>
+<td><a href="../tutorials/mujoco-scene-building/">MuJoCo scene building</a></td>
+<td>Execute</td>
+</tr>
+<tr>
+<td><code>sim-scene-dynamics</code></td>
+<td>Scene dynamics, contacts, sensors, control inputs, logging, and deterministic stepping</td>
+<td><a href="../foundations/09-mujoco-basics/">MuJoCo basics</a></td>
+<td>Execute</td>
+</tr>
+<tr>
+<td><code>sim-task-randomization</code></td>
+<td>Task/reset definitions, perturbations, domain randomization, and coverage</td>
+<td><a href="../pipelines/01-simulation-data/">Simulation and data Pipeline</a></td>
+<td>Evaluate</td>
+</tr>
+<tr>
+<td><code>data-episode-schema</code></td>
+<td>Synchronized observation, action, language, timestamp, task, and terminal fields</td>
+<td><a href="../foundations/10-dataset-and-training/">Dataset and training</a></td>
+<td>Execute</td>
+</tr>
+<tr>
+<td><code>data-quality-splits</code></td>
+<td>Integrity, coverage, distribution shift, leakage-free splits, and datasheets</td>
+<td><a href="../foundations/10-dataset-and-training/">Dataset and training</a></td>
+<td>Evaluate</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exit question:</strong> Can you reconstruct what the robot observed, what was commanded, why the episode ended, and which distribution it belongs to?</p>
+<p><a id="robot-learning"></a></p>
+<h3 id="6-robot-learning">6. Robot learning<a class="headerlink" href="#6-robot-learning" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Core capability</th>
+<th>Primary document</th>
+<th>Learner evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>learning-neural-networks</code></td>
+<td>Forward pass, loss, gradients, optimization, validation, and overfitting</td>
+<td><a href="../foundations/03-deep-learning-basics/">Deep learning</a></td>
+<td>Execute</td>
+</tr>
+<tr>
+<td><code>learning-transformers-multimodal</code></td>
+<td>Tokens, images, state, masks, time, and attention shape tracing</td>
+<td><a href="../foundations/04-transformer-basics/">Transformers</a></td>
+<td>Derive</td>
+</tr>
+<tr>
+<td><code>learning-behavior-cloning</code></td>
+<td>Supervised imitation, covariate shift, closed-loop drift, and recovery limits</td>
+<td><a href="../22-act-vs-diffusion-policy/">ACT vs Diffusion Policy</a></td>
+<td>Evaluate</td>
+</tr>
+<tr>
+<td><code>learning-action-representations</code></td>
+<td>Joint/task actions, deltas, chunks, tokens, diffusion, rate, and bounds</td>
+<td><a href="../24-action-representation-and-tokenization/">Action representation</a></td>
+<td>Derive</td>
+</tr>
+<tr>
+<td><code>learning-vla</code></td>
+<td>Vision-language grounding, action prediction, temporal validity, and ablation</td>
+<td><a href="../specializations/vla-zero-to-one/">VLA zero to one</a></td>
+<td>Evaluate</td>
+</tr>
+<tr>
+<td><code>learning-reinforcement-learning</code></td>
+<td>State, action, reward, termination, exploration, post-training, and safety</td>
+<td><a href="../14-rl-zero-to-one/">RL zero to one</a></td>
+<td>Evaluate</td>
+</tr>
+<tr>
+<td><code>learning-cross-embodiment</code></td>
+<td>Canonical schemas, adapters, embodiment semantics, and per-robot results</td>
+<td><a href="../25-cross-embodiment-adaptation/">Cross-embodiment adaptation</a></td>
+<td>Evaluate</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exit question:</strong> Does the policy output match the downstream controller's semantics, rate, units, horizon, and safety envelope?</p>
+<p><a id="prediction-planning"></a></p>
+<h3 id="7-prediction-planning-and-reasoning">7. Prediction, planning, and reasoning<a class="headerlink" href="#7-prediction-planning-and-reasoning" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Core capability</th>
+<th>Primary document</th>
+<th>Learner evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>planning-mdp-pomdp</code></td>
+<td>Observed/hidden state, action, reward, transition, belief, and termination</td>
+<td><a href="../06-rl-fundamentals-for-vla/">RL fundamentals</a></td>
+<td>Derive</td>
+</tr>
+<tr>
+<td><code>planning-motion-trajectory</code></td>
+<td>Path, trajectory, collision, dynamics, feasibility, optimization, and feedback</td>
+<td><a href="../04-optimization-methods/">Optimization methods</a></td>
+<td>Execute</td>
+</tr>
+<tr>
+<td><code>planning-world-models</code></td>
+<td>One-step fit, multi-step rollout, uncertainty, and planning utility</td>
+<td><a href="../15-world-model-zero-to-one/">World model zero to one</a></td>
+<td>Evaluate</td>
+</tr>
+<tr>
+<td><code>planning-task-and-motion</code></td>
+<td>Typed goals, preconditions, skills, geometric feasibility, and feedback</td>
+<td><a href="../27-embodied-reasoning-and-planning/">Embodied reasoning and planning</a></td>
+<td>Evaluate</td>
+</tr>
+<tr>
+<td><code>planning-reasoning-recovery</code></td>
+<td>State-grounded monitoring, failure detection, bounded recovery, and replanning</td>
+<td><a href="../pipelines/06-embodied-reasoning/">Embodied reasoning Pipeline</a></td>
+<td>Evaluate</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exit question:</strong> Can the system detect when its plan no longer matches the world and select a bounded recovery action?</p>
+<p><a id="embodied-tasks"></a></p>
+<h3 id="8-embodied-task-systems">8. Embodied task systems<a class="headerlink" href="#8-embodied-task-systems" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Core capability</th>
+<th>Primary document</th>
+<th>Learner evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>task-manipulation</code></td>
+<td>Perception, approach, contact, motion, verification, and recovery</td>
+<td><a href="../pipelines/11-dexterous-manipulation/">Dexterous manipulation Pipeline</a></td>
+<td>Evaluate</td>
+</tr>
+<tr>
+<td><code>task-dexterity-teleoperation</code></td>
+<td>Human pose, robot realizability, command admission, contact, retention, and task evidence</td>
+<td><a href="../pipelines/08-dexterous-retargeting/">Dexterous retargeting Pipeline</a></td>
+<td>Evaluate</td>
+</tr>
+<tr>
+<td><code>task-navigation</code></td>
+<td>Localization assumptions, planning, control, collision, recovery, and replanning</td>
+<td><a href="../pipelines/10-navigation-locomotion/">Navigation and locomotion Pipeline</a></td>
+<td>Evaluate</td>
+</tr>
+<tr>
+<td><code>task-locomotion-humanoids</code></td>
+<td>Tracking, balance, contacts, falls, recovery, and embodiment limits</td>
+<td><a href="../pipelines/10-navigation-locomotion/">Navigation and locomotion Pipeline</a></td>
+<td>Deployment gate</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exit question:</strong> Is task success supported by stage-level evidence, or only by a plausible command or trajectory?</p>
+<p><a id="evaluation-deployment"></a></p>
+<h3 id="9-evaluation-and-deployment">9. Evaluation and deployment<a class="headerlink" href="#9-evaluation-and-deployment" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Node</th>
+<th>Core capability</th>
+<th>Primary document</th>
+<th>Learner evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>eval-task-metrics</code></td>
+<td>Task definitions, numerators, denominators, episode protocol, and failure taxonomy</td>
+<td><a href="../foundations/14-evaluation-and-reproducibility/">Evaluation and reproducibility</a></td>
+<td>Evaluate</td>
+</tr>
+<tr>
+<td><code>eval-generalization-robustness</code></td>
+<td>Held-out factors, perturbations, robustness, and distribution shift</td>
+<td><a href="../06-evaluation-metrics/">Evaluation metrics</a></td>
+<td>Evaluate</td>
+</tr>
+<tr>
+<td><code>eval-statistics-ablations</code></td>
+<td>Seeds, variability, ablations, compute, negative results, and fair comparison</td>
+<td><a href="../foundations/14-evaluation-and-reproducibility/">Evaluation and reproducibility</a></td>
+<td>Evaluate</td>
+</tr>
+<tr>
+<td><code>deploy-sim-to-real</code></td>
+<td>System identification, replay, randomization, HIL, shadow mode, and rollback</td>
+<td><a href="../19-sim-to-real-guide/">Sim-to-Real guide</a></td>
+<td>Deployment gate</td>
+</tr>
+<tr>
+<td><code>deploy-hardware-gates</code></td>
+<td>Authorization, supervision, bounded commands, stop paths, logs, and hardware evidence</td>
+<td><a href="../VALIDATION/">Validation policy</a></td>
+<td>Deployment gate</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Exit question:</strong> What exact evidence justifies the next increase in autonomy or physical risk—and what still blocks it?</p>
+<h2 id="learner-evidence-is-not-repository-evidence">Learner evidence is not repository evidence<a class="headerlink" href="#learner-evidence-is-not-repository-evidence" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Learner evidence</th>
+<th>Required proof</th>
+<th>It does not establish</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Explain</strong></td>
+<td>Define the concept, assumptions, units, and failure modes.</td>
+<td>A correct implementation</td>
+</tr>
+<tr>
+<td><strong>Derive</strong></td>
+<td>Produce the relation and verify a limiting or numerical case.</td>
+<td>Closed-loop task performance</td>
+</tr>
+<tr>
+<td><strong>Execute</strong></td>
+<td>Run a deterministic example and inspect its artifacts.</td>
+<td>Generalization or benchmark quality</td>
+</tr>
+<tr>
+<td><strong>Evaluate</strong></td>
+<td>Use a fixed protocol, metrics, seeds, and failure analysis.</td>
+<td>Hardware readiness</td>
+</tr>
+<tr>
+<td><strong>Deployment gate</strong></td>
+<td>Pass the declared safety and operational promotion criteria.</td>
+<td>Universal safety outside that scope</td>
+</tr>
+</tbody>
+</table>
+<p>Repository evidence labels—smoke-tested, interface-tested, benchmark, and hardware-dependent—remain governed by the <a href="../VALIDATION/">validation policy</a>. The two vocabularies must not be conflated.</p>
+<h2 id="maintenance-contract">Maintenance contract<a class="headerlink" href="#maintenance-contract" title="Permanent link">&para;</a></h2>
+<p>When adding a knowledge point:</p>
+<ol>
+<li>Add one bilingual node to <a href="https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/curriculum/knowledge/manifest.json"><code>curriculum/knowledge/manifest.json</code></a>.</li>
+<li>Link a real primary document and at least one registered Pipeline.</li>
+<li>Declare prerequisites, learner evidence, outcome, and assessment.</li>
+<li>Add or update a primary source in the <a href="../SOURCES/">source registry</a>.</li>
+<li>Run <code>python scripts/run_knowledge_map.py --validate</code> and the repository test suite.</li>
+</ol>
+<p>The graph validator rejects missing documents, unknown Pipelines, later-stage prerequisites, duplicate IDs, and dependency cycles. It verifies repository structure; it cannot automatically certify the semantic truth of a lesson or authorize robot operation.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="页脚" >
+        
+          
+          <a href="README_CN/" class="md-footer__link md-footer__link--prev" aria-label="上一页: 前置知识图谱">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                上一页
+              </span>
+              <div class="md-ellipsis">
+                前置知识图谱
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../field-map-cn/" class="md-footer__link md-footer__link--next" aria-label="下一页: 领域全景">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                下一页
+              </span>
+              <div class="md-ellipsis">
+                领域全景
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.instant.progress", "navigation.tracking", "navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "content.code.copy", "search.highlight", "search.suggest", "toc.follow"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../javascripts/lab-models.js"></script>
+      
+        <script src="../javascripts/learning-lab.js"></script>
+      
+        <script src="../javascripts/vla-concepts.js"></script>
+      
+        <script src="../javascripts/vla-framework.js"></script>
+      
+        <script src="../javascripts/vla-attention.js"></script>
+      
+        <script src="../javascripts/il-action-lab.js"></script>
+      
+        <script src="../javascripts/chunk-handoff-lab.js"></script>
+      
+        <script src="../javascripts/learning-shell.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,92 @@
+[data-chunk-handoff-lab] {
+  --ch-old: #5473b4;
+  --ch-new: #168052;
+  --ch-gap: #bf5b17;
+  --ch-expired: #a94166;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: .65rem;
+  padding: .85rem;
+}
+
+.ch-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+  gap: .7rem;
+}
+
+.ch-controls label,
+.ch-scrub {
+  display: grid;
+  gap: .15rem;
+}
+
+.ch-controls input,
+.ch-controls select,
+.ch-scrub input {
+  width: 100%;
+  min-width: 0;
+  accent-color: var(--md-primary-fg-color);
+}
+
+.ch-controls select {
+  font: inherit;
+  color: var(--md-default-fg-color);
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: .2rem;
+  padding: .18rem .3rem;
+}
+
+.ch-timeline { margin: .8rem 0 .4rem; }
+
+.ch-lane {
+  display: grid;
+  grid-template-columns: 4.7rem minmax(0, 1fr);
+  gap: .4rem;
+  align-items: center;
+  margin: .3rem 0;
+}
+
+.ch-track {
+  display: grid;
+  grid-template-columns: repeat(var(--ch-slots), minmax(0, 1fr));
+  gap: 1px;
+}
+
+.ch-track span, .ch-legend span {
+  background: var(--md-default-fg-color--lightest);
+  border-radius: .12rem;
+}
+
+.ch-track span { height: 1rem; }
+.ch-track span[data-current] { outline: 2px solid var(--md-default-fg-color); z-index: 1; }
+.ch-track [data-state="old"], .ch-legend [data-state="old"] { background: var(--ch-old); }
+.ch-track [data-state="new"], .ch-legend [data-state="new"] { background: var(--ch-new); }
+.ch-track [data-state="waiting"], .ch-legend [data-state="waiting"] { background: var(--ch-gap); }
+.ch-track [data-state="expired"], .ch-legend [data-state="expired"] { background: var(--ch-expired); }
+
+.md-typeset ul.ch-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem .7rem;
+  list-style: none;
+  margin: .3rem 0 .65rem;
+  padding: 0;
+}
+
+.md-typeset .ch-legend li { display: inline-flex; align-items: center; gap: .2rem; margin: 0; }
+.ch-legend span { width: .5rem; height: .5rem; }
+
+.ch-buttons { display: flex; flex-wrap: wrap; gap: .3rem; margin-top: .5rem; }
+.ch-buttons button {
+  font: inherit;
+  color: var(--md-default-fg-color);
+  border: 1px solid var(--md-default-fg-color--lighter);
+  border-radius: .25rem;
+  padding: .2rem .55rem;
+  cursor: pointer;
+}
+
+.ch-buttons button:disabled { opacity: .6; cursor: default; }
+.ch-metrics { font-weight: 600; }
+.md-typeset .ch-current { margin-bottom: 0; }
