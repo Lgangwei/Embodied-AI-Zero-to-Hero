@@ -42,7 +42,7 @@ It does **not** mean the curriculum never needs updating or that reading it guar
 - [`scripts/run_curriculum.py`](../scripts/run_curriculum.py): diagnosis, planning, progress initialization, evidence-record audit, and contract validation.
 - [Assessment](assessment.md): 100-point module rubric, critical failures, and review workflow.
 - [Capstones](capstone.md): engineering, learning-system, and independent-research graduation projects.
-- [Learner templates](../learner/README.md): experiment card, failure report, and independent review form.
+- [Learner templates](learner/README.md): experiment card, failure report, and independent review form.
 - [`tests/test_curriculum_journey.py`](../tests/test_curriculum_journey.py): contract, CLI, and progress-evidence regression checks.
 
 ## Honest remaining boundaries

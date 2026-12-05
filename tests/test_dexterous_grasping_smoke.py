@@ -65,4 +65,4 @@ def test_cli_writes_checked_machine_readable_artifact(tmp_path: Path):
     assert completed.returncode == 0, completed.stderr
     report = json.loads(output.read_text(encoding="utf-8"))
     assert report["passed"] is True
-    assert report["simulator"]["model"] == "assets/simulation/dexterous_grasp_smoke.xml"
+    assert report["simulator"]["model"] == "examples/robot-assets/simulation/dexterous_grasp_smoke.xml"

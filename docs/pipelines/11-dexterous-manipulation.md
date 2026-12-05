@@ -193,7 +193,7 @@ python examples/dexterous_grasping_smoke.py \
   --output results/pipelines/dexterous_grasping/smoke/metrics.json
 ```
 
-- 模型：[`assets/simulation/dexterous_grasp_smoke.xml`](../../assets/simulation/dexterous_grasp_smoke.xml)
+- 模型：[`examples/robot-assets/simulation/dexterous_grasp_smoke.xml`](../../examples/robot-assets/simulation/dexterous_grasp_smoke.xml)
 - 入口：[`examples/dexterous_grasping_smoke.py`](../../examples/dexterous_grasping_smoke.py)
 
 夹具运行三种确定性条件：标称摩擦、较低摩擦、较强横向扰动。阶段状态机为：
@@ -232,7 +232,7 @@ RETAINED or DROP / RECOVER
 6. 在对象族上随机化质量、尺寸、摩擦、初始位姿、感知噪声和控制延迟。
 7. 分别评估 proposal quality、execution success、retention、recovery 与 sim-to-real。
 
-可参考仓库中的 [MuJoCo Shadow Hand model](../../pretrained/urdf/mujoco_menagerie/shadow_hand/README.md)；模型可加载不等于抓取任务已经验证。
+可参考仓库中的 [MuJoCo Shadow Hand model](../../examples/robot-assets/urdf/mujoco_menagerie/shadow_hand/README.md)；模型可加载不等于抓取任务已经验证。
 
 ## 训练课程建议
 

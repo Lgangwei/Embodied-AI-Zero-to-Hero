@@ -4,7 +4,7 @@
 
 > **历史快照说明：**下方 hash 和“当前”均指本报告保存时。主代理随后修订了三个示例 README，最新变化见 [论文与示例修订](paper-and-example-revision.md)；全书补读现已完成，最新覆盖与开放项见 [总交接](content-audit-handoff.md)。不要把此处旧 hash 当作当前终稿复核证据。
 
-本记录补充主审计，不替代全书正确性认证。以下 **20 篇原始支持文档均从首行读到 EOF**，原始 `wc -l` 合计 3602；不是只读标题、关键词或自动扫描。授权修复仅限其中 10 篇 `tutorials/**/README.md`，另外 10 篇未由本审查者修改。主代理随后在 DexMV README 顶部新增 2 行证据警告；本审查者已阅读新增警告，技术正文未因此变成已修复。最终修订快照的 `wc -l` 合计 3701。
+本记录补充主审计，不替代全书正确性认证。以下 **20 篇原始支持文档均从首行读到 EOF**，原始 `wc -l` 合计 3602；不是只读标题、关键词或自动扫描。授权修复仅限其中 10 篇 `examples/tutorials/**/README.md`，另外 10 篇未由本审查者修改。主代理随后在 DexMV README 顶部新增 2 行证据警告；本审查者已阅读新增警告，技术正文未因此变成已修复。最终修订快照的 `wc -l` 合计 3701。
 
 “全文阅读”不等于“所有论断已核实”或“全部代码可运行”。独立主审计因运行额度中断，下面 10 篇教程的最终改动尚未获得独立逐篇复核；当前只有作者自查、语法/链接检查和明确列出的离线数值测试。没有下载模型、安装依赖、训练、相机采集、网络控制、网页渲染测试或真机执行。本记录没有将仍有缺陷的执行源码修成安全控制器。
 
@@ -19,21 +19,21 @@
 | `examples/mujoco_scene_builder/README.md` | 39 → 39 | 全文读；未改 | `d98b0dcbbc29c5dfd9aafca8146eafe98fc6beaaa2ed9efc6408999716974c55` |
 | `examples/robot_foundation_models/README.md` | 169 → 169 | 全文读；有未修问题 | `c61bbdcc74bfa74d9e5f9a2b3b554b54452535b83309ee11b05e79466d21c01e` |
 | `examples/robot_foundation_models/smolvla/datasets/README.md` | 112 → 112 | 全文读；有未修问题 | `51c06af63bf90c5af511495ae582b80608df8d43bf18f5717dc5b2ead6314817` |
-| `learner/README.md` | 19 → 19 | 全文读；未改 | `68d772763b588a36c923c5ce9a82b949a9fba3dbec0eda3db5d5b3305f54c0b5` |
-| `learner/templates/capstone-review.md` | 45 → 45 | 全文读；未改 | `ce57d64b36a42ad9c69b66670623b79200861361e2ba59f9457d3aa273e07a33` |
-| `learner/templates/experiment-card.md` | 57 → 57 | 全文读；未改 | `a2eaaf8f2eaaf3c8ceb1262bbe0db7d942cd1aaaa113fcb19e24429fb8fb5707` |
-| `learner/templates/failure-report.md` | 44 → 44 | 全文读；未改 | `1f9cfae79d74bd47249bb227fd919063e42d753afd31d30ab625126ac1aa8741` |
+| `docs/learner/README.md` | 19 → 19 | 全文读；未改 | `68d772763b588a36c923c5ce9a82b949a9fba3dbec0eda3db5d5b3305f54c0b5` |
+| `docs/learner/templates/capstone-review.md` | 45 → 45 | 全文读；未改 | `ce57d64b36a42ad9c69b66670623b79200861361e2ba59f9457d3aa273e07a33` |
+| `docs/learner/templates/experiment-card.md` | 57 → 57 | 全文读；未改 | `a2eaaf8f2eaaf3c8ceb1262bbe0db7d942cd1aaaa113fcb19e24429fb8fb5707` |
+| `docs/learner/templates/failure-report.md` | 44 → 44 | 全文读；未改 | `1f9cfae79d74bd47249bb227fd919063e42d753afd31d30ab625126ac1aa8741` |
 | `tools/robotdev/README.md` | 17 → 17 | 全文读；未改 | `067663142e5412bd6b3672435147086517f13a9dcc81f7de104fa3e21648aceb` |
-| `tutorials/01-fk-ik-basics/README.md` | 130 → 135 | 已修；待独立复核 | `b271b058f8714a9b20d0a368d440bf15db593f786d566ddb3f5af95847332e6b` |
-| `tutorials/01-vlm-basics/README.md` | 177 → 192 | 已修；待独立复核 | `9094307ec5f0fa9fd65ecbe5f8baca8aedcdb4283f62949fbaa995f7df84f575` |
-| `tutorials/02-action-representation/README.md` | 242 → 254 | 已修；待独立复核 | `17c4550af83214b9c67e86bbe2f79cabac8dd86869626feb0c6a72c46fa2ab1c` |
-| `tutorials/02-rule-based-retargeting/README.md` | 72 → 78 | 已修；待独立复核 | `723dc8456d417efdee58ce24b7cae64267a7dd83f3cca60c4d5e63574ad64b80` |
-| `tutorials/03-simple-vla/README.md` | 307 → 309 | 已修；待独立复核 | `28ec8902be0688b1ef4e5baef2642d94ccfbd26ac1d68c4352e091e06fbd99a0` |
-| `tutorials/03-vector-optimization/README.md` | 83 → 91 | 已修；待独立复核 | `6856ab32d0cb2e1c98698ee7fb2435e50d92376f9a10982d9b584860464e1420` |
-| `tutorials/04-fine-tuning/README.md` | 463 → 466 | 已修；待独立复核 | `cc739d102dc2fe28c01fe6996411e8cdfc2c816c58e1d778a0d52c42dd1eb61e` |
-| `tutorials/04-landmark-pipeline/README.md` | 117 → 134 | 已修；待独立复核 | `80df60101bc079d74b2d863b39d9592df08bf46b181f549868564ccc1c91854b` |
-| `tutorials/05-complete-pipeline/README.md` | 636 → 655 | 已修；待独立复核 | `4dd448546ea9207f1e3c4db9093265b27451b073e7b603c50aba6a76055a7e37` |
-| `tutorials/05-world-models/README.md` | 234 → 244 | 已修；待独立复核 | `4a20f258636fed13c929b39078c2cc85a905a609177df55ede57afcd216ff414` |
+| `examples/tutorials/01-fk-ik-basics/README.md` | 130 → 135 | 已修；待独立复核 | `b271b058f8714a9b20d0a368d440bf15db593f786d566ddb3f5af95847332e6b` |
+| `examples/tutorials/01-vlm-basics/README.md` | 177 → 192 | 已修；待独立复核 | `9094307ec5f0fa9fd65ecbe5f8baca8aedcdb4283f62949fbaa995f7df84f575` |
+| `examples/tutorials/02-action-representation/README.md` | 242 → 254 | 已修；待独立复核 | `17c4550af83214b9c67e86bbe2f79cabac8dd86869626feb0c6a72c46fa2ab1c` |
+| `examples/tutorials/02-rule-based-retargeting/README.md` | 72 → 78 | 已修；待独立复核 | `723dc8456d417efdee58ce24b7cae64267a7dd83f3cca60c4d5e63574ad64b80` |
+| `examples/tutorials/03-simple-vla/README.md` | 307 → 309 | 已修；待独立复核 | `28ec8902be0688b1ef4e5baef2642d94ccfbd26ac1d68c4352e091e06fbd99a0` |
+| `examples/tutorials/03-vector-optimization/README.md` | 83 → 91 | 已修；待独立复核 | `6856ab32d0cb2e1c98698ee7fb2435e50d92376f9a10982d9b584860464e1420` |
+| `examples/tutorials/04-fine-tuning/README.md` | 463 → 466 | 已修；待独立复核 | `cc739d102dc2fe28c01fe6996411e8cdfc2c816c58e1d778a0d52c42dd1eb61e` |
+| `examples/tutorials/04-landmark-pipeline/README.md` | 117 → 134 | 已修；待独立复核 | `80df60101bc079d74b2d863b39d9592df08bf46b181f549868564ccc1c91854b` |
+| `examples/tutorials/05-complete-pipeline/README.md` | 636 → 655 | 已修；待独立复核 | `4dd448546ea9207f1e3c4db9093265b27451b073e7b603c50aba6a76055a7e37` |
+| `examples/tutorials/05-world-models/README.md` | 234 → 244 | 已修；待独立复核 | `4a20f258636fed13c929b39078c2cc85a905a609177df55ede57afcd216ff414` |
 
 ## 逐篇结论与未核实边界
 
@@ -79,9 +79,9 @@
 
 ## 实际执行与结果
 
-1. 从 `tutorials/05-complete-pipeline/README.md` 提取真实 `vector_retarget` 函数，用恒等 FK 测试夹具执行带边界问题：残差 **4.96269692007445e-14**。同一环境复现旧 `method='lm', bounds=...` 抛 `ValueError`。这只测试求解器接口，不代表真实手模型精度。
+1. 从 `examples/tutorials/05-complete-pipeline/README.md` 提取真实 `vector_retarget` 函数，用恒等 FK 测试夹具执行带边界问题：残差 **4.96269692007445e-14**。同一环境复现旧 `method='lm', bounds=...` 抛 `ValueError`。这只测试求解器接口，不代表真实手模型精度。
 2. 从同一文档提取真实 `reset_hand_position` 函数，用两个 freejoint 的最小 MJCF 执行：第二关节 qpos 地址 **7**、dof 地址 **6**；重置后第一个关节 qpos/速度保持不变，目标四元数归一化，指定速度清零。未跑 viewer、硬件或长时间稳定性测试。
-3. 执行 `tutorials/02-action-representation/README.md` 实际 FK 与 IK 示例：残差 **7.161364213600686e-05**，小于文中 1e-4 门槛。
+3. 执行 `examples/tutorials/02-action-representation/README.md` 实际 FK 与 IK 示例：残差 **7.161364213600686e-05**，小于文中 1e-4 门槛。
 4. 所有这组 tutorials README 的 Python fenced code 经 AST 语法解析通过；这不检查未定义接口、依赖或运行时行为，伪代码仍是伪代码。
 5. 全仓 `scripts/check_markdown_format.py`：空白、编码、数学格式通过。全仓 `scripts/check_markdown_links.py`：仓库内链接通过。没有以此声称 GitHub 渲染或公式知识正确。
 6. 先前 foundations 文档回归文件 `tests/test_content_corrections.py` 本轮重跑：**7 passed / 1 skipped**，跳过项因为本机无 torch。该文件不覆盖这次所有教程修订。

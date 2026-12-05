@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_generated_homes_preserve_stages_and_defer_the_chapter_catalog():
-    graph = json.loads((ROOT / "knowledge/manifest.json").read_text(encoding="utf-8"))
+    graph = json.loads((ROOT / "curriculum/knowledge/manifest.json").read_text(encoding="utf-8"))
     atlas = (ROOT / "docs/knowledge-atlas/index.md").read_text(encoding="utf-8")
     assert all(f"]({node['id']}/index.md)" in atlas for node in graph["nodes"])
     for zh, name in ((True, "index_cn.md"), (False, "index.md")):
@@ -60,7 +60,7 @@ def test_reading_controls_are_progressive_and_do_not_submit_progress():
 
 
 def test_numpy_views_example_does_not_teach_python_list_slicing_as_shared_storage():
-    atoms = json.loads((ROOT / "knowledge/atlas/foundations.json").read_text(encoding="utf-8"))[
+    atoms = json.loads((ROOT / "curriculum/knowledge/atlas/foundations.json").read_text(encoding="utf-8"))[
         "atoms"
     ]
     atom = next(a for a in atoms if a["id"] == "numpy-copy-aliasing")

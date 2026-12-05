@@ -90,7 +90,7 @@ print("nq =", model.nq, " nbody =", model.nbody)
 
 ## 4. URDF vs MJCF
 
-**URDF**（Unified Robot Description Format）是 ROS 生态通用的机器人描述格式，本项目 `pretrained/urdf/` 目录里就存放着多个机器人的 URDF 文件（见 [`pretrained/urdf/README.md`](../../pretrained/urdf/README.md)）。
+**URDF**（Unified Robot Description Format）是 ROS 生态通用的机器人描述格式，本项目 `examples/robot-assets/urdf/` 目录里就存放着多个机器人的 URDF 文件（见 [`examples/robot-assets/urdf/README.md`](../../examples/robot-assets/urdf/README.md)）。
 
 | 特性 | URDF | MJCF |
 |:-----|:-----|:-----|
@@ -195,7 +195,7 @@ with mujoco.viewer.launch_passive(model, data) as viewer:
 
 ## 8. 连接项目代码
 
-本项目 [`pretrained/urdf/`](../../pretrained/urdf/) 目录托管了多个机器人的 URDF / MJCF 模型，可直接被 MuJoCo 加载：
+本项目 [`examples/robot-assets/urdf/`](../../examples/robot-assets/urdf/) 目录托管了多个机器人的 URDF / MJCF 模型，可直接被 MuJoCo 加载：
 
 | 模型 | 路径 | 类型 | 来源 |
 |:-----|:-----|:-----|:-----|

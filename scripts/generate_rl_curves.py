@@ -51,7 +51,7 @@ def main():
     fig.tight_layout(rect=[0, 0.05, 1, 1])
 
     repo_root = Path(__file__).resolve().parent.parent
-    out_path = repo_root / "assets" / "demos" / "learning_curves.png"
+    out_path = repo_root / "docs/assets/demos" / "learning_curves.png"
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=150, bbox_inches="tight")
     print(f"Saved RL curves to {out_path}")

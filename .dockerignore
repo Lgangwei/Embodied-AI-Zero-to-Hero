@@ -8,6 +8,7 @@ __pycache__
 *.ckpt
 *.zip
 .venv
-results/pipelines
-pretrained/anyteleop/frankmocap
-pretrained/urdf
+datasets
+results
+examples/robot-assets/anyteleop/frankmocap
+examples/robot-assets/urdf

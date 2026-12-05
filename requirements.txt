@@ -1,11 +1,11 @@
-# Embodied AI Zero to Zero — Python Dependencies
+# Embodied AI Zero to Hero — Python Dependencies
 # ============================================================
 # This is the all-in-one requirements file.
 # For granular installs, use the split files instead:
-#   pip install -r requirements-core.txt   # numpy, scipy, matplotlib, etc.
-#   pip install -r requirements-vla.txt    # torch, transformers, lerobot, peft
-#   pip install -r requirements-wm.txt     # torch, numpy, matplotlib
-#   pip install -r requirements-rl.txt     # gymnasium, stable-baselines3, tensorboard
+#   pip install -r tools/requirements/core.txt   # numpy, scipy, matplotlib, etc.
+#   pip install -r tools/requirements/vla.txt    # torch, transformers, lerobot, peft
+#   pip install -r tools/requirements/wm.txt     # torch, numpy, matplotlib
+#   pip install -r tools/requirements/rl.txt     # gymnasium, stable-baselines3, tensorboard
 # ============================================================
 
 # --- Core ---

@@ -40,7 +40,7 @@ test('display mode changes metrics and is part of each equation hash', () => {
 });
 
 test('regeneration is deterministic and exactly matches every committed SVG and MathML', () => {
-  const cached = JSON.parse(fs.readFileSync(path.join(__dirname, '../../generated/math-cache.json'), 'utf8'));
+  const cached = JSON.parse(fs.readFileSync(path.join(__dirname, '../../tools/docs/math-cache.json'), 'utf8'));
   const collection = { expressions: Object.fromEntries(Object.entries(cached.expressions)
     .map(([key, value]) => [key, { tex: value.tex, display: value.display }])) };
   assert.deepEqual(renderCache(collection), cached);

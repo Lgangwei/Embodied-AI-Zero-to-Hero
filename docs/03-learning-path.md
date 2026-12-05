@@ -13,7 +13,7 @@
 | PyTorch 基础 | [PyTorch 官方 Tutorial](https://pytorch.org/tutorials/) | 半天 |
 | Transformer 原理 | [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/) | 2 小时 |
 | 注意力机制 | [李宏毅 Attention 讲解](https://www.youtube.com/watch?v=ugWDIIOHtPA) | 1 小时 |
-| CLIP 原理 | [`tutorials/01-vlm-basics/`](../tutorials/01-vlm-basics/) | 2 小时 |
+| CLIP 原理 | [`examples/tutorials/01-vlm-basics/`](../examples/tutorials/01-vlm-basics/) | 2 小时 |
 
 **验证标准**：能独立实现一个带注意力机制的 Seq2Seq 模型。
 
@@ -56,7 +56,7 @@ probs = logits.softmax(dim=1)
 使用 LLaVA 或类似模型，输入图像+问题，观察输出：
 
 ```python
-# 示例代码见 tutorials/01-vlm-basics/README.md
+# 示例代码见 examples/tutorials/01-vlm-basics/README.md
 from transformers import AutoProcessor, LlavaForConditionalGeneration
 model = LlavaForConditionalGeneration.from_pretrained("llava-hf/llava-1.5-7b-hf")
 processor = AutoProcessor.from_pretrained("llava-hf/llava-1.5-7b-hf")
@@ -209,7 +209,7 @@ data/my_robot/
 pip install libero
 
 # 使用本项目提供的微调脚本
-python tutorials/04-fine-tuning/finetune_libero.py \
+python examples/tutorials/04-fine-tuning/finetune_libero.py \
     --vla_path openvla/openvla-7b \
     --benchmark libero_spatial \
     --max_steps 10000
@@ -229,11 +229,11 @@ python tutorials/04-fine-tuning/finetune_libero.py \
 
 **目标**：理解世界模型核心架构，掌握 WM + Policy 的融合方式。
 
-**教程入口**：[`tutorials/05-world-models/README.md`](../tutorials/05-world-models/README.md)
+**教程入口**：[`examples/tutorials/05-world-models/README.md`](../examples/tutorials/05-world-models/README.md)
 
 ### 任务 5.1: 理论基础
 
-阅读 [`docs/07-world-models-for-vla.md`](./07-world-models-for-vla.md)，重点理解：
+阅读 [`docs/07-world-models-for-vla.md`](07-world-models-for-vla.md)，重点理解：
 - 世界模型的三大组件（Encoder / Transition / Reward Head）
 - 五大主流架构（RSSM / Transformer / Diffusion / 非生成式 / WAM）
 - WM + Policy 的四种融合方式

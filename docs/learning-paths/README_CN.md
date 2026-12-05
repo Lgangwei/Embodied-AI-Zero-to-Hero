@@ -116,4 +116,4 @@ python scripts/run_learning_path.py --validate
 
 每条路线都遵循：冻结问题 → 选择一个基线 → 运行最小路径 → 保留原始产物 → 分析失败 → 每次只改变一个变量 → 固定评测重跑 → 仅在声明门槛通过后晋级。
 
-路线的唯一数据源是 [`learning_paths/manifest.json`](../../learning_paths/manifest.json)；Pipeline 的证据状态独立记录在 [`pipelines/manifest.json`](../../pipelines/manifest.json)。
+路线的唯一数据源是 [`curriculum/research-routes/manifest.json`](../../curriculum/research-routes/manifest.json)；Pipeline 的证据状态独立记录在 [`curriculum/pipelines/manifest.json`](../../curriculum/pipelines/manifest.json)。

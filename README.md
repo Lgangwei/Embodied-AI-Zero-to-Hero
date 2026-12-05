@@ -21,7 +21,7 @@ A bilingual curriculum for learning, building, and evaluating robot systems, fro
 | Specialize in VLA or WAM | [Specialization guide](docs/specializations/README.md) | Choose a bounded project and baseline. |
 | Plan a research comparison | [Research routes](docs/learning-paths/README.md) | Specify a question, a fair comparison, and the evidence you need. |
 
-Run the document site locally with `python -m pip install -r requirements-docs.txt` and `python -m mkdocs serve`. The GitHub lab pages include static worked examples.
+Run the document site locally with `python -m pip install -r tools/requirements/docs.txt` and `python -m mkdocs serve`. The GitHub lab pages include static worked examples.
 
 <a id="knowledge"></a>
 ## Knowledge before recipes
@@ -35,7 +35,7 @@ Use the [VLA entry guide (Chinese-led)](docs/01-what-is-vla.md) to choose betwee
 <a id="system"></a>
 ## The system is a closed loop
 
-![Closed-loop embodied AI system from observation to evaluated action](assets/system_architecture.svg)
+![Closed-loop embodied AI system from observation to evaluated action](docs/assets/system_architecture.svg)
 
 Trace an observation through the policy and controller to an evaluated robot action. The [field map](docs/field-map.md) places each area in that loop.
 
@@ -56,13 +56,15 @@ Use `python scripts/run_learning_path.py --list` to browse research routes. Use 
 <a id="evidence"></a>
 ## Evidence before claims
 
-Use the [assessment criteria](docs/assessment.md) and [validation policy](docs/VALIDATION.md) to record what was measured and under which conditions. Report failed or partial runs with the protocol and underlying logs. The [PushCube benchmark record](BENCHMARK.md) includes teaching results at different training and evaluation budgets.
+Use the [assessment criteria](docs/assessment.md) and [validation policy](docs/VALIDATION.md) to record what was measured and under which conditions. Report failed or partial runs with the protocol and underlying logs. The [PushCube benchmark record](docs/benchmark-protocol.md) includes teaching results at different training and evaluation budgets.
 
 <a id="docs"></a>
 ## Documentation map
 
 [Documentation home](docs/index.md) · [Legacy file-by-file index](docs/README.md) · [Primary sources](docs/SOURCES.md) · [Capstone projects](docs/capstone.md)
 
+Course data lives in [`curriculum/`](curriculum/), runnable material and robot models in [`examples/`](examples/), committed experiment records in [`benchmarks/`](benchmarks/), and environment profiles in [`tools/requirements/`](tools/requirements/).
+
 ## Contributing and license
 
-See the [contribution and verification guide](CONTRIBUTING.md). Original content is [MIT licensed](LICENSE). Upstream assets retain their [own licenses](THIRD_PARTY_NOTICES.md).
+See the [contribution and verification guide](.github/CONTRIBUTING.md). Original content is [MIT licensed](LICENSE). Upstream assets retain their [own licenses](THIRD_PARTY_NOTICES.md).

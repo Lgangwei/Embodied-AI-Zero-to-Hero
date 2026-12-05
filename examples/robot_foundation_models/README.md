@@ -132,7 +132,7 @@ closed_loop_eval.py  →  Success rate / ablation metrics
 
 ## Model Status
 
-This table describes interface development, not a current rerun of real-model capabilities. Historical saved evaluation results and missing evidence are separated in [BENCHMARK.md](../../BENCHMARK.md).
+This table describes interface development, not a current rerun of real-model capabilities. Historical saved evaluation results and missing evidence are separated in [docs/benchmark-protocol.md](../../docs/benchmark-protocol.md).
 
 | Model | Type | Scale | Status | Recommended Use |
 |:------|:-----|------:|:------|:----------------|

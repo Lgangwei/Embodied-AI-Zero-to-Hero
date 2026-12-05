@@ -7,10 +7,10 @@
 **Tags**: `#fine-tuning` `#LoRA` `#evaluation` `#LeRobot` `#RLDS` `#ablation`
 
 **Related Docs**:
-- [24-action-representation-and-tokenization.md](./24-action-representation-and-tokenization.md) — 归一化与动作块
-- [21-vla-dataset-organization.md](./21-vla-dataset-organization.md) — 数据集组织
-- [20-vla-deployment-guide.md](./20-vla-deployment-guide.md) — 部署优化
-- [06-evaluation-metrics.md](./06-evaluation-metrics.md) — 评测指标体系
+- [24-action-representation-and-tokenization.md](24-action-representation-and-tokenization.md) — 归一化与动作块
+- [21-vla-dataset-organization.md](21-vla-dataset-organization.md) — 数据集组织
+- [20-vla-deployment-guide.md](20-vla-deployment-guide.md) — 部署优化
+- [06-evaluation-metrics.md](06-evaluation-metrics.md) — 评测指标体系
 
 ---
 
@@ -160,7 +160,7 @@ dataset:
   norm_stats_path: "data/norm_stats/pushcube_norm.json"   # 归一化统计量
 ```
 
-> **关键**：RLDS 格式的归一化统计量单独存于 JSON，推理时通过 `unnorm_key` 加载（见 [24-action-representation-and-tokenization.md](./24-action-representation-and-tokenization.md) 第 4 节）。
+> **关键**：RLDS 格式的归一化统计量单独存于 JSON，推理时通过 `unnorm_key` 加载（见 [24-action-representation-and-tokenization.md](24-action-representation-and-tokenization.md) 第 4 节）。
 
 ### 3.2 LoRA 配置
 
@@ -458,4 +458,4 @@ r=32 是经验默认值（本仓库 `lora_config.yaml`）。r=8 适合简单任�
 
 ---
 
-> **小结**：微调与评测是 RFM 落地的最后一公里。本文提供 SmolVLA 的 LeRobot 数据示例和 OpenVLA 的 RLDS / LoRA 配置参考；它们不是已验证的训练效果或显存承诺。评测遵循“离线→闭环→消融→泛化”：分别检查数值误差、任务完成、语言依赖与分布外表现。复用本仓库 `evaluate.py` 前仍需核对 checkpoint 和动作合同。下一篇 [27-embodied-reasoning-and-planning.md](./27-embodied-reasoning-and-planning.md) 将讨论推理与规划层。
+> **小结**：微调与评测是 RFM 落地的最后一公里。本文提供 SmolVLA 的 LeRobot 数据示例和 OpenVLA 的 RLDS / LoRA 配置参考；它们不是已验证的训练效果或显存承诺。评测遵循“离线→闭环→消融→泛化”：分别检查数值误差、任务完成、语言依赖与分布外表现。复用本仓库 `evaluate.py` 前仍需核对 checkpoint 和动作合同。下一篇 [27-embodied-reasoning-and-planning.md](27-embodied-reasoning-and-planning.md) 将讨论推理与规划层。

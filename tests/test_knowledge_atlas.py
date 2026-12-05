@@ -44,7 +44,7 @@ def test_committed_outputs_are_current_and_deterministic(curriculum):
         assert path.read_text(encoding="utf-8") == content, path
     assert set(atlas.ASSETS.glob("*.svg")) == {p for p in expected if p.suffix == ".svg"}
     assert set(atlas.LESSONS.rglob("*.md")) == {p for p in expected if p.suffix == ".md"}
-    coverage = json.loads((ROOT / "knowledge/atlas-coverage.json").read_text(encoding="utf-8"))
+    coverage = json.loads((ROOT / "curriculum/knowledge/atlas-coverage.json").read_text(encoding="utf-8"))
     assert coverage["complete"] is True
     assert coverage["atoms"] == len(atoms)
     assert coverage["responsive_svg_files"] == 2 * len(atoms)

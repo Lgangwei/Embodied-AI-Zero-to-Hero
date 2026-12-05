@@ -6,9 +6,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /workspace
 
-COPY requirements-core.txt ./
+COPY tools/requirements/core.txt tools/requirements/
 RUN python -m pip install --upgrade pip \
-    && python -m pip install -r requirements-core.txt
+    && python -m pip install -r tools/requirements/core.txt
 
 COPY . .
 

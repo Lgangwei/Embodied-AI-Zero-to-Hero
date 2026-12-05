@@ -11,8 +11,8 @@ from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-ROUTE_MANIFEST = REPO_ROOT / "learning_paths" / "manifest.json"
-PIPELINE_MANIFEST = REPO_ROOT / "pipelines" / "manifest.json"
+ROUTE_MANIFEST = REPO_ROOT / "curriculum" / "research-routes" / "manifest.json"
+PIPELINE_MANIFEST = REPO_ROOT / "curriculum" / "pipelines" / "manifest.json"
 ID_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 REQUIRED_TEXT_FIELDS = (
     "title",

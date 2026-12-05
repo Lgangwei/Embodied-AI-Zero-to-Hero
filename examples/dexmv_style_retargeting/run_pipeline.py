@@ -20,6 +20,7 @@ import numpy as np
 import mujoco
 import time
 import os
+from pathlib import Path
 
 from dexmv_retargeting import DexMVRetargeter, SyntheticHandDataGenerator, landmarks_to_fingertip_positions
 
@@ -198,7 +199,7 @@ def main():
     print("=" * 70)
 
     # --- Step 1: Select Model ---
-    base_path = os.path.join("..", "..", "pretrained", "urdf")
+    base_path = Path(__file__).resolve().parents[1] / "robot-assets" / "urdf"
 
     model_configs = {
         "shadow": {
@@ -226,7 +227,7 @@ def main():
 
     if not os.path.exists(config["xml"]):
         print(f"[Error] Model file not found: {config['xml']}")
-        print(f"  Please ensure URDF models are downloaded (see pretrained/urdf/README.md)")
+        print(f"  Please ensure URDF models are downloaded (see examples/robot-assets/urdf/README.md)")
         return
 
     # --- Step 2: Initialize Retargeter (to get reference fingertip positions) ---

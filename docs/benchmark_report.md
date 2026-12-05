@@ -1,6 +1,6 @@
 # PushCube Benchmark Report
 
-> **Paper-style experiment report.** For the full leaderboard and reproduction commands, see [`BENCHMARK.md`](../BENCHMARK.md). For the main README summary, see [README.md](../README.md#benchmarks).
+> **Paper-style experiment report.** For the full leaderboard and reproduction commands, see [`docs/benchmark-protocol.md`](benchmark-protocol.md). For the main README summary, see [README.md](../README.md#benchmarks).
 
 ---
 
@@ -73,7 +73,7 @@ This report summarizes 10 teaching-method entries on a dual-cube PushCube task; 
 | SmolVLA (500 step) | RGB + lang + state | Flow Matching | 50 eps / 1788 frames | GPU (RTX 3060) | 450M | 20 | **0%** | 50% |
 | SmolVLA (10K step) | RGB + lang + state | Flow Matching | 50 eps / 1788 frames | GPU (RTX 3060) | 450M | 20 | **0%** | 50% |
 
-> **Note:** "N/A" means the method was trained but NOT yet evaluated for closed-loop success. Previous reports showing "0%" for Action-Chunking and Diffusion were incorrect — their `success_rate` is `null` in the raw data (`pushcube_summary.json`). This is a multi-method teaching experiment, not a strictly fair leaderboard. Source of truth: [`results/benchmarks/benchmark_v2.json`](../results/benchmarks/benchmark_v2.json).
+> **Note:** "N/A" means the method was trained but NOT yet evaluated for closed-loop success. Previous reports showing "0%" for Action-Chunking and Diffusion were incorrect — their `success_rate` is `null` in the raw data (`pushcube_summary.json`). This is a multi-method teaching experiment, not a strictly fair leaderboard. Source of truth: [`benchmarks/reference/benchmarks/benchmark_v2.json`](../benchmarks/reference/benchmarks/benchmark_v2.json).
 
 ### 2.2 Policy Generation Paradigm Comparison
 
@@ -140,7 +140,7 @@ This report summarizes 10 teaching-method entries on a dual-cube PushCube task; 
 
 Location: `results/smolvla/500_steps/` and `results/smolvla/10k_steps/`
 
-The table describes files actually present in this repository. Evaluation values are reported aggregates from summaries and [`benchmark_v2.json`](../results/benchmarks/benchmark_v2.json), not independently re-aggregated episode results. The 10K-step mean loss is a saved metadata field, not a recomputed full-history statistic. Historical summaries also differ on the swapped-language selection value (50% versus canonical 45%); retain this discrepancy until raw episodes are recovered.
+The table describes files actually present in this repository. Evaluation values are reported aggregates from summaries and [`benchmark_v2.json`](../benchmarks/reference/benchmarks/benchmark_v2.json), not independently re-aggregated episode results. The 10K-step mean loss is a saved metadata field, not a recomputed full-history statistic. Historical summaries also differ on the swapped-language selection value (50% versus canonical 45%); retain this discrepancy until raw episodes are recovered.
 
 ---
 
@@ -180,7 +180,7 @@ The saved result reports a best validation loss of 0.0409 and increasing predict
 - Closed-loop success is reported as 0% for both planners under their recorded budgets.
 - Prediction error is a plausible contributor, but oracle-dynamics and matched planner-budget ablations are needed to distinguish it from reward design, action constraints or planning implementation errors.
 
-Source: [`results/benchmarks/wm_results.json`](../results/benchmarks/wm_results.json), mirrored in [`benchmark_v2.json`](../results/benchmarks/benchmark_v2.json).
+Source: [`benchmarks/reference/benchmarks/wm_results.json`](../benchmarks/reference/benchmarks/wm_results.json), mirrored in [`benchmark_v2.json`](../benchmarks/reference/benchmarks/benchmark_v2.json).
 
 ---
 
@@ -250,7 +250,7 @@ python closed_loop_eval.py \
     --n_episodes 20
 ```
 
-See [`BENCHMARK.md`](../BENCHMARK.md) for full reproduction commands and [`docs/28-smolvla-gpu-finetuning-runbook.md`](28-smolvla-gpu-finetuning-runbook.md) for GPU fine-tuning guide.
+See [`docs/benchmark-protocol.md`](benchmark-protocol.md) for full reproduction commands and [`docs/28-smolvla-gpu-finetuning-runbook.md`](28-smolvla-gpu-finetuning-runbook.md) for GPU fine-tuning guide.
 
 ---
 

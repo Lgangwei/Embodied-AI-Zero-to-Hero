@@ -19,7 +19,7 @@ import mujoco
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-MODEL_PATH = ROOT / "assets" / "simulation" / "dexterous_grasp_smoke.xml"
+MODEL_PATH = ROOT / "examples" / "robot-assets" / "simulation" / "dexterous_grasp_smoke.xml"
 DEFAULT_OUTPUT = ROOT / "results" / "pipelines" / "dexterous_grasping" / "smoke" / "metrics.json"
 FINGER_GEOMS = {
     "finger_left_tip",

@@ -20,7 +20,7 @@ def _load_selector():
 
 def test_algorithm_catalog_has_primary_sources_and_boundaries():
     data = json.loads(
-        (ROOT / "learning_tracks" / "vla_wam_algorithms.json").read_text(encoding="utf-8")
+        (ROOT / "curriculum" / "specializations" / "vla_wam_algorithms.json").read_text(encoding="utf-8")
     )
     ids = {item["id"] for item in data["families"]}
     assert len(ids) == len(data["families"]) >= 8

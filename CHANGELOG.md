@@ -4,6 +4,12 @@
 
 ## [Unreleased]
 
+### Repository layout (2026-12-05)
+
+- Grouped course manifests and atlas sources under `curriculum/`, runnable tutorials and robot assets under `examples/`, and committed reports under `benchmarks/reference/`. New experiment outputs still go to `results/`.
+- Moved dependency profiles to `tools/requirements/`, the offline math cache to `tools/docs/`, and learner templates to `docs/learner/`. The main `scripts/run_*.py` commands keep their entry paths.
+- Removed inactive branding drafts and a duplicate mock evaluation report.
+
 ### Static Mathematics and Text Display Repair (2026-09-05)
 
 - Replaced the runtime MathJax CDN with build-time SVG glyphs and accessible MathML. Published formulas no longer depend on JavaScript, external math fonts, or navigation-time typesetting; missing or invalid cached formulas stop the build.

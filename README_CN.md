@@ -21,7 +21,7 @@
 | 专攻 VLA 或 WAM | [专项总览](docs/specializations/README_CN.md) | 确定一个有边界的项目和基线。 |
 | 做科研对照 | [科研路线](docs/learning-paths/README_CN.md) | 写清研究问题、对照条件和需要收集的证据。 |
 
-本地运行文档站可用 `python -m pip install -r requirements-docs.txt` 和 `python -m mkdocs serve`。GitHub 上的实验页也包含静态算例。
+本地运行文档站可用 `python -m pip install -r tools/requirements/docs.txt` 和 `python -m mkdocs serve`。GitHub 上的实验页也包含静态算例。
 
 <a id="knowledge"></a>
 ## 先建立知识，再执行配方
@@ -35,7 +35,7 @@
 <a id="system"></a>
 ## 系统必须形成闭环
 
-![从观测到可评估行动的具身智能闭环](assets/system_architecture-cn.svg)
+![从观测到可评估行动的具身智能闭环](docs/assets/system_architecture-cn.svg)
 
 用一条观测追踪策略、控制器和最后可评估的机器人动作。[领域地图](docs/field-map-cn.md)标出各方向在闭环中的位置。
 
@@ -56,13 +56,15 @@ python scripts/run_pipeline.py --run simulation-data
 <a id="evidence"></a>
 ## 证据先于结论
 
-按[评估标准](docs/assessment-cn.md)和[验证规范](docs/VALIDATION.md)记录测量条件、结果和原始日志。失败或仅完成部分步骤的实验也应保留。[PushCube 基准记录](BENCHMARK.md)收录不同训练和评估预算下的教学结果。
+按[评估标准](docs/assessment-cn.md)和[验证规范](docs/VALIDATION.md)记录测量条件、结果和原始日志。失败或仅完成部分步骤的实验也应保留。[PushCube 基准记录](docs/benchmark-protocol.md)收录不同训练和评估预算下的教学结果。
 
 <a id="docs"></a>
 ## 文档地图
 
 [学习首页](docs/index_cn.md) · [旧版文件索引](docs/README.md) · [一手来源](docs/SOURCES.md) · [三级毕业项目](docs/capstone-cn.md)
 
+[`curriculum/`](curriculum/) 存课程清单和图谱源文件，[`examples/`](examples/) 存可运行示例及机器人模型，[`benchmarks/`](benchmarks/) 存已提交的实验记录，[`tools/requirements/`](tools/requirements/) 存分环境依赖。
+
 ## 贡献与许可
 
-参见[贡献与验证指南](CONTRIBUTING.md)。项目原创内容采用 [MIT 许可](LICENSE)。随仓库提供的上游资产遵循其[各自许可](THIRD_PARTY_NOTICES.md)。
+参见[贡献与验证指南](.github/CONTRIBUTING.md)。项目原创内容采用 [MIT 许可](LICENSE)。随仓库提供的上游资产遵循其[各自许可](THIRD_PARTY_NOTICES.md)。

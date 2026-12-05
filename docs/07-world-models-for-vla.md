@@ -635,12 +635,12 @@ PointWorld → DreamDojo → RISE
 
 ## 交叉引用
 
-- **[01-what-is-vla.md](./01-what-is-vla.md)** — VLA 的定义、架构和训练范式
-- **[06-rl-fundamentals-for-vla.md](./06-rl-fundamentals-for-vla.md)** — RL 基础，世界模型的核心应用场景是 model-based RL
-- **[02-key-papers.md](./02-key-papers.md)** — VLA 关键论文中的世界模型相关内容
-- **[03-learning-path.md](./03-learning-path.md)** — 推荐的学习路线中包含世界模型部分
-- **[04-glossary.md](./04-glossary.md)** — 专业术语速查（RSSM、latent dynamics 等）
-- **[05-interview-prep.md](./05-interview-prep.md)** — 世界模型相关面试问题
+- **[01-what-is-vla.md](01-what-is-vla.md)** — VLA 的定义、架构和训练范式
+- **[06-rl-fundamentals-for-vla.md](06-rl-fundamentals-for-vla.md)** — RL 基础，世界模型的核心应用场景是 model-based RL
+- **[02-key-papers.md](02-key-papers.md)** — VLA 关键论文中的世界模型相关内容
+- **[03-learning-path.md](03-learning-path.md)** — 推荐的学习路线中包含世界模型部分
+- **[04-glossary.md](04-glossary.md)** — 专业术语速查（RSSM、latent dynamics 等）
+- **[05-interview-prep.md](05-interview-prep.md)** — 世界模型相关面试问题
 
 ---
 

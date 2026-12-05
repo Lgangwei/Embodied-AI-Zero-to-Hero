@@ -42,7 +42,7 @@
 - [`scripts/run_curriculum.py`](../scripts/run_curriculum.py)：诊断、排期、进度初始化、证据记录审计和合同验证。
 - [统一评估](assessment-cn.md)：模块 100 分量表、关键失败与评审流程。
 - [三级 Capstone](capstone-cn.md)：工程、学习系统与独立科研毕业项目。
-- [学习者模板](../learner/README.md)：实验卡、失败报告与独立评审表。
+- [学习者模板](learner/README.md)：实验卡、失败报告与独立评审表。
 - [`tests/test_curriculum_journey.py`](../tests/test_curriculum_journey.py)：契约、CLI 与进度证据回归测试。
 
 ## 剩余的真实边界

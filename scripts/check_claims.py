@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-BENCHMARK = ROOT / "results" / "benchmarks" / "benchmark_v2.json"
+BENCHMARK = ROOT / "benchmarks/reference/benchmarks" / "benchmark_v2.json"
 ALLOWED_EVIDENCE_LEVELS = {
     "source-backed",
     "reproduced",
@@ -149,7 +149,7 @@ REQUIRED_SOURCE_MARKERS = {
 
 
 def _content_files() -> list[Path]:
-    files = [ROOT / "README.md", ROOT / "README_CN.md", ROOT / "BENCHMARK.md"]
+    files = [ROOT / "README.md", ROOT / "README_CN.md"]
     files.extend(sorted((ROOT / "docs").rglob("*.md")))
     return [path for path in files if path.is_file()]
 

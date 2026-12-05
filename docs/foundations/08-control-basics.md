@@ -218,14 +218,14 @@ VLA Policy → Robot Adapter → Low-level Controller (PID / Impedance / Joint S
 
 ### 控制频率与阻尼
 
-项目中的运行频率数据（见 [`tutorials/05-complete-pipeline/README.md`](../../tutorials/05-complete-pipeline/README.md) §5.7.2）：
+项目中的运行频率数据（见 [`examples/tutorials/05-complete-pipeline/README.md`](../../examples/tutorials/05-complete-pipeline/README.md) §5.7.2）：
 
 | 模块 | 频率 | 说明 |
 |:-----|:----:|:-----|
 | 视觉检测 | 30 Hz | 摄像头帧率限制 |
 | 机械臂 IK | **25 Hz** | `damping=0.06, iterations=5` |
 
-这里的 `damping=0.06` 正是阻尼最小二乘 IK（DLS-IK）的阻尼系数（见 [`tutorials/03-vector-optimization/README.md`](../../tutorials/03-vector-optimization/README.md)）：
+这里的 `damping=0.06` 正是阻尼最小二乘 IK（DLS-IK）的阻尼系数（见 [`examples/tutorials/03-vector-optimization/README.md`](../../examples/tutorials/03-vector-optimization/README.md)）：
 
 ```python
 def damped_least_squares_ik(target, robot_joints, damping=0.06):

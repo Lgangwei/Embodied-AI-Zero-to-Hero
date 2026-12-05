@@ -8,8 +8,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST = ROOT / "knowledge" / "manifest.json"
-PIPELINE_MANIFEST = ROOT / "pipelines" / "manifest.json"
+MANIFEST = ROOT / "curriculum" / "knowledge" / "manifest.json"
+PIPELINE_MANIFEST = ROOT / "curriculum" / "pipelines" / "manifest.json"
 RUNNER = ROOT / "scripts" / "run_knowledge_map.py"
 
 

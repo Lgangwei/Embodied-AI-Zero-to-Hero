@@ -152,7 +152,7 @@ Primary routes: [Research-route map](learning-paths/README.md) · [Pipeline cata
 - A lower evidence level is never presented as a higher one.
 - Hardware execution requires explicit authorization and a bounded safety protocol; simulation alone is insufficient.
 
-Primary references: [Validation policy](VALIDATION.md) · [Claim review](CLAIM_REVIEW.md) · [Benchmark contract](../BENCHMARK.md) · [Sim-to-Real Pipeline](pipelines/07-sim-to-real.md)
+Primary references: [Validation policy](VALIDATION.md) · [Claim review](CLAIM_REVIEW.md) · [Benchmark contract](benchmark-protocol.md) · [Sim-to-Real Pipeline](pipelines/07-sim-to-real.md)
 
 ## Suggested twelve-block sequence
 
@@ -181,7 +181,7 @@ This sequence is a planning template. Repeat or split blocks until their checkpo
 4. **Measure** task metrics and stage-level failures under a fixed protocol.
 5. **Decide** whether the evidence supports progression, repetition, or a stop.
 
-The machine-readable graph is [`knowledge/manifest.json`](../knowledge/manifest.json). Validate it with:
+The machine-readable graph is [`curriculum/knowledge/manifest.json`](../curriculum/knowledge/manifest.json). Validate it with:
 
 ```bash
 python scripts/run_knowledge_map.py --validate

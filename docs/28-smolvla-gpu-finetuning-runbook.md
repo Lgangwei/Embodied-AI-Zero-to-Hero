@@ -153,7 +153,7 @@ SmolVLA 的 `select_action` 可能使用内部动作队列；调用一次不一�
 
 | 已有材料 | 可以确认什么 | 缺少什么 |
 | --- | --- | --- |
-| [LightweightVLA 汇总](../results/benchmarks/lightweight_vla_closed_loop.json) | 提交文件记录 195,266 参数、20 次评估、0% 正确指令任务成功、65% 目标选择 | 本轮未重跑；汇总的 commit 为 unknown，不能当作当前结果 |
+| [LightweightVLA 汇总](../benchmarks/reference/benchmarks/lightweight_vla_closed_loop.json) | 提交文件记录 195,266 参数、20 次评估、0% 正确指令任务成功、65% 目标选择 | 本轮未重跑；汇总的 commit 为 unknown，不能当作当前结果 |
 | [GPU 训练历史文件](../examples/robot_foundation_models/smolvla/models/smolvla_pushcube_gpu/training_history_gpu.json) | 存在历史记录 | 不等于完整权重、逐 episode 评估与独立复现链 |
 | [历史训练配置](../examples/robot_foundation_models/smolvla/models/smolvla_pushcube_20260804_100517/checkpoints/000100/pretrained_model/train_config.json) | 某次保存的特征、参数与配置可阅读 | 目录名与配置不证明本轮训练、重载或任务成功 |
 

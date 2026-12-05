@@ -22,7 +22,7 @@
       "before": 10,
       "after": 10,
       "gap": "Already strong; preserve complete coverage of the knowledge graph.",
-      "evidence": ["knowledge/manifest.json", "curriculum/manifest.json"]
+      "evidence": ["curriculum/knowledge/manifest.json", "curriculum/manifest.json"]
     },
     {
       "id": "coverage",
@@ -40,7 +40,7 @@
       "before": 9,
       "after": 10,
       "gap": "Runnable pipelines existed but were not bound into one learner progression with exit artifacts.",
-      "evidence": ["pipelines/manifest.json", "curriculum/manifest.json", "docs/capstone.md", "docs/capstone-cn.md"]
+      "evidence": ["curriculum/pipelines/manifest.json", "curriculum/manifest.json", "docs/capstone.md", "docs/capstone-cn.md"]
     },
     {
       "id": "assessment",
@@ -58,7 +58,7 @@
       "before": 5,
       "after": 10,
       "gap": "Research routes named deliverables but did not define staged capstones, scoring, or independent review.",
-      "evidence": ["docs/capstone.md", "docs/capstone-cn.md", "learner/templates/experiment-card.md", "learner/templates/capstone-review.md"]
+      "evidence": ["docs/capstone.md", "docs/capstone-cn.md", "docs/learner/templates/experiment-card.md", "docs/learner/templates/capstone-review.md"]
     },
     {
       "id": "research",
@@ -85,7 +85,7 @@
       "before": 10,
       "after": 10,
       "gap": "Already strong; extend evidence rules to learner progress and graduation.",
-      "evidence": ["BENCHMARK.md", "docs/VALIDATION.md", "learner/progress.example.json"]
+      "evidence": ["docs/benchmark-protocol.md", "docs/VALIDATION.md", "docs/learner/progress.example.json"]
     },
     {
       "id": "accessibility",

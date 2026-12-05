@@ -27,7 +27,7 @@ python scripts/select_vla_wam_algorithm.py \
   --latency hard
 ```
 
-Its source of truth is [`learning_tracks/vla_wam_algorithms.json`](../../learning_tracks/vla_wam_algorithms.json). The output is an experiment-design recommendation, not a leaderboard or deployment authorization.
+Its source of truth is [`curriculum/specializations/vla_wam_algorithms.json`](../../curriculum/specializations/vla_wam_algorithms.json). The output is an experiment-design recommendation, not a leaderboard or deployment authorization.
 
 ## Prerequisite gates
 

@@ -17,7 +17,7 @@ jobs:
       - name: Install pinned static checker
         run: python -m pip install ruff==0.16.3
       - name: Reject Python undefined names
-        run: ruff check benchmarks datasets examples scripts tests tools tutorials --select F821
+        run: ruff check benchmarks examples scripts tests tools --select F821
       - name: Check scientific-claim regressions
         run: python scripts/check_claims.py
       - name: Check first-party Markdown format
@@ -36,7 +36,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements-test-lock.txt
+          pip install -r tools/requirements/test-lock.txt
       - name: Run smoke tests
         run: python -m pytest tests/ -v
       - name: Run deterministic benchmark
@@ -54,7 +54,7 @@ jobs:
       - name: Install RL dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements-rl.txt
+          pip install -r tools/requirements/rl.txt
       - name: Verify Gymnasium-Robotics env creation
         run: |
           python -c "
@@ -83,7 +83,7 @@ jobs:
       - name: Install WM dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements-wm.txt
+          pip install -r tools/requirements/wm.txt
           pip install pytest==9.1.1
       - name: Run WM pipeline smoke test
         run: python -m pytest tests/test_wm_smoke.py -v
@@ -99,9 +99,9 @@ jobs:
       - name: Install VLA locked dependencies
         run: |
           python -m pip install --upgrade pip
-          # Note: SmolVLA extra requirement is included via requirements-vla-lock.txt
+          # Note: SmolVLA extra requirement is included via tools/requirements/vla-lock.txt
           # Alternative: pip install lerobot[smolvla] from PyPI
-          pip install -r requirements-vla-lock.txt
+          pip install -r tools/requirements/vla-lock.txt
       - name: Verify VLA imports
         run: |
           python -c "import torch; print(f'torch {torch.__version__}')"
@@ -130,7 +130,7 @@ jobs:
       - name: Install WM locked dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements-wm-lock.txt
+          pip install -r tools/requirements/wm-lock.txt
           pip install pytest==9.1.1
       - name: Run WM smoke test with locked deps
         run: python -m pytest tests/test_wm_smoke.py -v
@@ -288,7 +288,7 @@ jobs:
       - name: Install RL locked dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements-rl-lock.txt
+          pip install -r tools/requirements/rl-lock.txt
       - name: Verify Gymnasium-Robotics env creation with locked deps
         run: |
           python -c "
@@ -331,10 +331,10 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           # Core deps for Foundations tests: numpy, scipy, pytest, matplotlib
-          pip install -r requirements-test-lock.txt
+          pip install -r tools/requirements/test-lock.txt
           # torch (CPU) for deep-learning / transformer / dataset code-snippet tests
           pip install torch --index-url https://download.pytorch.org/whl/cpu
-          # mujoco is pinned by requirements-test-lock.txt for the simulation-loop test
+          # mujoco is pinned by tools/requirements/test-lock.txt for the simulation-loop test
       - name: Run Foundations Layer verification tests
         run: |
           python -m pytest tests/foundations/ -v --tb=short

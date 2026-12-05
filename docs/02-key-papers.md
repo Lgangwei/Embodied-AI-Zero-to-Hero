@@ -81,7 +81,7 @@
 
 **快速上手**：
 
-先按 [官方安装与推理说明](https://github.com/openvla/openvla) 固定依赖和模型 revision；不要使用未经核对的 `pip install openvla` 或把 shell 命令与 Python 混在同一代码块。以下只创建源码安装环境，不会下载权重或完成推理；真实模型示例见 [入门教程](../tutorials/03-simple-vla/README.md)。
+先按 [官方安装与推理说明](https://github.com/openvla/openvla) 固定依赖和模型 revision；不要使用未经核对的 `pip install openvla` 或把 shell 命令与 Python 混在同一代码块。以下只创建源码安装环境，不会下载权重或完成推理；真实模型示例见 [入门教程](../examples/tutorials/03-simple-vla/README.md)。
 
 ```bash
 git clone https://github.com/openvla/openvla.git
@@ -294,7 +294,7 @@ loss = cross_entropy(logits, labels) + cross_entropy(logits.T, labels)
 **VLA 关联**：
 - 视觉表示相近是可研究的融合起点，不能推出模型可直接插接或权重兼容
 - 对应思路是“预测作为策略条件”；是否另做显式规划需检查实现。依据：[论文摘要与方法入口](https://arxiv.org/abs/2505.11528)
-- 完整解读见 [`docs/07-world-models-for-vla.md`](./07-world-models-for-vla.md#57-ladi-wm-cori-2025)
+- 完整解读见 [`docs/07-world-models-for-vla.md`](07-world-models-for-vla.md#57-ladi-wm-cori-2025)
 
 ### 12. DreamDojo: Generalist Robot World Model from Large-Scale Human Videos
 
@@ -317,7 +317,7 @@ loss = cross_entropy(logits, labels) + cross_entropy(logits.T, labels)
 **VLA 关联**：
 - 直接对应 VLA 的数据瓶颈问题
 - 与你当前研究的"人类数据→机器人控制"方向高度契合
-- 完整解读见 [`docs/07-world-models-for-vla.md`](./07-world-models-for-vla.md#58-dreamdojo-icml-2026)
+- 完整解读见 [`docs/07-world-models-for-vla.md`](07-world-models-for-vla.md#58-dreamdojo-icml-2026)
 
 ### 13. RISE: Self-Improving Robot Policy with Compositional World Model
 
@@ -341,7 +341,7 @@ loss = cross_entropy(logits, labels) + cross_entropy(logits.T, labels)
 **VLA 关联**：
 - 对应"高质量重定向数据 → 世界模型 → RL 自提升"的完整路线
 - 与你当前的重定向项目可以自然延伸结合
-- 完整解读见 [`docs/07-world-models-for-vla.md`](./07-world-models-for-vla.md#59-rise-rss-2026)
+- 完整解读见 [`docs/07-world-models-for-vla.md`](07-world-models-for-vla.md#59-rise-rss-2026)
 
 ### 14. PointWorld: Scaling 3D World Models for In-The-Wild Robotic Manipulation
 
@@ -364,7 +364,7 @@ loss = cross_entropy(logits, labels) + cross_entropy(logits.T, labels)
 **VLA 关联**：
 - 3D point flow 可作为跨本体世界模型的统一表示
 - 未来可结合：3D point flow 作为中间表示 → 机器人适配器 → 具体机器人动作
-- 完整解读见 [`docs/07-world-models-for-vla.md`](./07-world-models-for-vla.md#510-pointworld-cvpr-2026-highlight)
+- 完整解读见 [`docs/07-world-models-for-vla.md`](07-world-models-for-vla.md#510-pointworld-cvpr-2026-highlight)
 
 ---
 

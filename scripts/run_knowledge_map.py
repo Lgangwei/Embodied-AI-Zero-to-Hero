@@ -12,8 +12,8 @@ from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-KNOWLEDGE_MANIFEST = REPO_ROOT / "knowledge" / "manifest.json"
-PIPELINE_MANIFEST = REPO_ROOT / "pipelines" / "manifest.json"
+KNOWLEDGE_MANIFEST = REPO_ROOT / "curriculum" / "knowledge" / "manifest.json"
+PIPELINE_MANIFEST = REPO_ROOT / "curriculum" / "pipelines" / "manifest.json"
 ID_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 DATE_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 EVIDENCE_LEVELS = {"explain", "derive", "execute", "evaluate", "deployment-gate"}

@@ -27,10 +27,10 @@ DoF does not equate code execution with research success. Every public claim mus
 
 | Claim family | Canonical source |
 |---|---|
-| Pipeline status, commands, artifacts, metrics | [`pipelines/manifest.json`](../pipelines/manifest.json) |
-| Knowledge-node prerequisites, stages, documents, and learner evidence | [`knowledge/manifest.json`](../knowledge/manifest.json) |
-| Research-route deliverables, metrics, and promotion gates | [`learning_paths/manifest.json`](../learning_paths/manifest.json) |
-| PushCube numerical results | [`results/benchmarks/benchmark_v2.json`](../results/benchmarks/benchmark_v2.json) |
+| Pipeline status, commands, artifacts, metrics | [`curriculum/pipelines/manifest.json`](../curriculum/pipelines/manifest.json) |
+| Knowledge-node prerequisites, stages, documents, and learner evidence | [`curriculum/knowledge/manifest.json`](../curriculum/knowledge/manifest.json) |
+| Research-route deliverables, metrics, and promotion gates | [`curriculum/research-routes/manifest.json`](../curriculum/research-routes/manifest.json) |
+| PushCube numerical results | [`benchmarks/reference/benchmarks/benchmark_v2.json`](../benchmarks/reference/benchmarks/benchmark_v2.json) |
 | Dependency compatibility | Lock files and successful CI jobs |
 | Development-host teaching defaults | [`tools/robotdev/stack_matrix.json`](../tools/robotdev/stack_matrix.json) plus its dated upstream links |
 | Foundation concepts | [Primary-source registry](SOURCES.md) |

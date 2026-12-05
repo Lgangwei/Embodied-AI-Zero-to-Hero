@@ -80,9 +80,9 @@ def audit_page(html: str, page: Path, site: Path, atoms: list[dict]) -> list[str
 
 def audit_site(site: Path) -> tuple[list[str], int, int]:
     atoms = []
-    for path in sorted((ROOT / "knowledge/atlas").glob("*.json")):
+    for path in sorted((ROOT / "curriculum/knowledge/atlas").glob("*.json")):
         atoms.extend(json.loads(path.read_text(encoding="utf-8"))["atoms"])
-    manifest = json.loads((ROOT / "knowledge/manifest.json").read_text(encoding="utf-8"))
+    manifest = json.loads((ROOT / "curriculum/knowledge/manifest.json").read_text(encoding="utf-8"))
     errors, pages = [], 0
     for node in manifest["nodes"]:
         group = [a for a in atoms if a["node_id"] == node["id"]]

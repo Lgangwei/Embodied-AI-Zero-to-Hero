@@ -163,7 +163,7 @@ $$\text{s.t.} \quad q^{\text{lower}} \leq q_t \leq q^{\text{upper}}$$
 
 | 模块 | 预期文件/功能 | 对应本项目 |
 |------|-------------|-----------|
-| **手指关键点检测** | 调用 MediaPipe Hands，输出 21 个 3D 关键点 | `tutorials/04-landmark-pipeline/` |
+| **手指关键点检测** | 调用 MediaPipe Hands，输出 21 个 3D 关键点 | `examples/tutorials/04-landmark-pipeline/` |
 | **腕部姿态估计** | RGB-D: PnP 算法 / 纯 RGB: FrankMocap 弱透视 | `docs/03-human-hand-to-robot-hand.md` 手掌姿态估计 |
 | **检测融合** | 多摄像头自动标定 + SMPL-X 置信度评分 | 本项目暂无（单摄像头场景） |
 | **FK 模块** | 以关节角为输入，计算机器人关键点 3D 位置 | `examples/finger_chain_3d.py` |

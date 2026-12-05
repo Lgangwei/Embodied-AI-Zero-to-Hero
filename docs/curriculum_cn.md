@@ -152,7 +152,7 @@ python scripts/run_curriculum.py --plan full-stack-expert --hours-per-week 8 --l
 - 较低证据等级不会被描述成更高等级。
 - 真机执行必须获得明确授权并遵循有边界安全协议；仿真不能替代授权。
 
-主参考：[验证规范](VALIDATION.md) · [真实性审查](CLAIM_REVIEW.md) · [基准合同](../BENCHMARK.md) · [Sim-to-Real Pipeline](pipelines/07-sim-to-real.md)
+主参考：[验证规范](VALIDATION.md) · [真实性审查](CLAIM_REVIEW.md) · [基准合同](benchmark-protocol.md) · [Sim-to-Real Pipeline](pipelines/07-sim-to-real.md)
 
 ## 十二个学习单元的建议顺序
 
@@ -181,7 +181,7 @@ python scripts/run_curriculum.py --plan full-stack-expert --hours-per-week 8 --l
 4. **测量**：在固定协议下统计任务指标和分阶段失败。
 5. **决策**：判断证据支持继续、重复还是停止。
 
-机器可读图谱位于 [`knowledge/manifest.json`](../knowledge/manifest.json)。验证命令：
+机器可读图谱位于 [`curriculum/knowledge/manifest.json`](../curriculum/knowledge/manifest.json)。验证命令：
 
 ```bash
 python scripts/run_knowledge_map.py --validate

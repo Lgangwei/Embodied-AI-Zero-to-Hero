@@ -74,10 +74,10 @@ LEAP Hand **无小指**，共 4 指（拇指、食指、中指、环指），每
 - 创新的通用外展/内收机构
 - 配套遥操作：BiDex 搭配 Manus 手套
 
-**模型下载**（已放入 `pretrained/urdf/leap_hand_sim/assets/leap_hand/`）：
+**模型下载**（已放入 `examples/robot-assets/urdf/leap_hand_sim/assets/leap_hand/`）：
 ```bash
 # 已下载到本项目
-ls pretrained/urdf/leap_hand_sim/assets/leap_hand/
+ls examples/robot-assets/urdf/leap_hand_sim/assets/leap_hand/
 # robot.urdf, *.stl
 ```
 
@@ -127,11 +127,11 @@ ORCA Hand 共 5 指，含完整腕部关节：
 - 除拇指外，其余 4 指均无 DIP 独立关节（PIP 和 DIP 耦合或省略）
 - 左右手模型均已提供（`orcahand_left.urdf` / `orcahand_right.urdf`）
 
-**模型下载**（已放入 `pretrained/urdf/orcahand_description/`）：
+**模型下载**（已放入 `examples/robot-assets/urdf/orcahand_description/`）：
 ```bash
 # v1 和 v2 版本均已下载
-ls pretrained/urdf/orcahand_description/v1/models/urdf/
-ls pretrained/urdf/orcahand_description/v2/models/urdf/
+ls examples/robot-assets/urdf/orcahand_description/v1/models/urdf/
+ls examples/robot-assets/urdf/orcahand_description/v2/models/urdf/
 ```
 
 ---
@@ -186,9 +186,9 @@ Shadow Hand 是**最接近人手**的商用灵巧手，每根手指结构如下�
 - 力矩控制环 5kHz，位置控制环 1kHz
 - OpenAI Dactyl（解魔方）使用的就是 Shadow Hand
 
-**模型下载**（已放入 `pretrained/urdf/mujoco_menagerie/shadow_hand/`）：
+**模型下载**（已放入 `examples/robot-assets/urdf/mujoco_menagerie/shadow_hand/`）：
 ```bash
-ls pretrained/urdf/mujoco_menagerie/shadow_hand/
+ls examples/robot-assets/urdf/mujoco_menagerie/shadow_hand/
 # right_hand.xml, left_hand.xml, scene_right.xml, scene_left.xml, assets/*.obj
 ```
 
@@ -228,9 +228,9 @@ Allegro Hand **无小指**，共 4 指，每指 4 DOF：
 - 直驱电机，控制精度高
 - ROS 驱动成熟，Gazebo 仿真支持完善
 
-**模型下载**（已放入 `pretrained/urdf/allegro_hand_right/` 和 `allegro_hand_left/`）：
+**模型下载**（已放入 `examples/robot-assets/urdf/allegro_hand_right/` 和 `allegro_hand_left/`）：
 ```bash
-ls pretrained/urdf/allegro_hand_right/
+ls examples/robot-assets/urdf/allegro_hand_right/
 # allegro_hand_right.urdf, meshes/visual/*.obj, meshes/collision/*.obj
 ```
 

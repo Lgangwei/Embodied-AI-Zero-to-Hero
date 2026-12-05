@@ -18,7 +18,7 @@
 
 - [SE(3) 与旋转](../foundations/06-se3-and-rotation.md)、[FK/Jacobian/IK](../foundations/07-fk-jacobian-ik.md)
 - [IK 与 Retargeting](../01-what-is-ik-retargeting.md)
-- [完整教程](../../tutorials/05-complete-pipeline/README.md)
+- [完整教程](../../examples/tutorials/05-complete-pipeline/README.md)
 - 输入：带置信度和时间戳的手部关键点、左右手标记、相机/手腕变换、机器人 URDF/MJCF、关节顺序与限位。
 
 <div class="dof-principle" role="group" aria-label="人手到机器人手的重定向几何与约束优化">

@@ -299,7 +299,7 @@
         "docs/VALIDATION.md",
         "docs/CLAIM_REVIEW.md",
         "docs/19-sim-to-real-guide.md",
-        "BENCHMARK.md"
+        "docs/benchmark-protocol.md"
       ],
       "artifact": "A frozen protocol, independently reproduced baseline, multi-seed uncertainty, OOD matrix, ablations, risk register, and promotion or stop decision.",
       "artifact_zh": "冻结协议、独立复现基线、多随机种子不确定性、OOD 矩阵、消融、风险登记和晋级或停止决定。",

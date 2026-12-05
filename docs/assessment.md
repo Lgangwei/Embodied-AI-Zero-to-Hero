@@ -41,7 +41,7 @@ evidence/Mxx/
 └── artifacts/          # curves, traces, videos, checkpoints, or data reports
 ```
 
-Exact names may differ, but equivalent information must remain traceable. The [experiment card](../learner/templates/experiment-card.md) and [failure report](../learner/templates/failure-report.md) reduce omissions.
+Exact names may differ, but equivalent information must remain traceable. The [experiment card](learner/templates/experiment-card.md) and [failure report](learner/templates/failure-report.md) reduce omissions.
 
 ## Review workflow
 
@@ -77,7 +77,7 @@ Time spent cannot replace a gate. When evidence does not pass, retain `in_progre
 ## A progress record is not a certificate
 
 ```bash
-python scripts/run_curriculum.py --report-progress learner/progress.json
+python scripts/run_curriculum.py --report-progress .learner/progress.json
 ```
 
 This check validates record structure, evidence paths, and prerequisites. It does not determine whether a paper is correct, a model is good, or hardware motion is authorized. Human reviewers still inspect the raw artifacts.

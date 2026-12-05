@@ -27,7 +27,7 @@ python scripts/run_pipeline.py --run simulation-data
 2. 改变一个参数并预测结果，再运行验证。
 3. 故意制造一个失败，例如错误 Shape、非法范围或缺失字段。
 4. 保存命令、环境、随机种子、结果与失败解释。
-5. 用[实验卡模板](../learner/templates/experiment-card.md)写出第一张实验卡。
+5. 用[实验卡模板](learner/templates/experiment-card.md)写出第一张实验卡。
 
 如果你只会复制命令，却不能解释输入输出、预测改变或定位失败，请从 M00 开始。
 
@@ -85,7 +85,7 @@ python scripts/run_curriculum.py \
 
 ```bash
 python scripts/run_curriculum.py \
-  --init-progress learner/progress.json \
+  --init-progress .learner/progress.json \
   --goal full-stack-expert \
   --learner your-name
 ```
@@ -94,7 +94,7 @@ python scripts/run_curriculum.py \
 
 ```bash
 python scripts/run_curriculum.py \
-  --report-progress learner/progress.json \
+  --report-progress .learner/progress.json \
   --lang zh
 ```
 

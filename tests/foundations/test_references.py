@@ -61,12 +61,12 @@ KEY_REFERENCES: dict[str, list[str]] = {
     ],
     "08": [
         "examples/robot_foundation_models/common/safety_filter.py",
-        "tutorials/05-complete-pipeline/README.md",
-        "tutorials/03-vector-optimization/README.md",
+        "examples/tutorials/05-complete-pipeline/README.md",
+        "examples/tutorials/03-vector-optimization/README.md",
         "README.md",
     ],
     "09": [
-        "pretrained/urdf/README.md",
+        "examples/robot-assets/urdf/README.md",
         "examples/dexmv_style_retargeting/dexmv_retargeting.py",
         "examples/dexmv_style_retargeting/run_pipeline.py",
         "examples/robot_foundation_models/common/safety_filter.py",
@@ -95,7 +95,7 @@ KEY_REFERENCES: dict[str, list[str]] = {
     ],
     "14": [
         "benchmarks/run_benchmark.py",
-        "BENCHMARK.md",
+        "docs/benchmark-protocol.md",
         "docs/pipelines/README.md",
     ],
 }

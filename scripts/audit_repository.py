@@ -18,12 +18,12 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-PIPELINE_MANIFEST = ROOT / "pipelines" / "manifest.json"
-ROUTE_MANIFEST = ROOT / "learning_paths" / "manifest.json"
-BENCHMARK = ROOT / "results" / "benchmarks" / "benchmark_v2.json"
+PIPELINE_MANIFEST = ROOT / "curriculum/pipelines" / "manifest.json"
+ROUTE_MANIFEST = ROOT / "curriculum/research-routes" / "manifest.json"
+BENCHMARK = ROOT / "benchmarks/reference/benchmarks" / "benchmark_v2.json"
 STACK_MATRIX = ROOT / "tools" / "robotdev" / "stack_matrix.json"
-KNOWLEDGE_MANIFEST = ROOT / "knowledge" / "manifest.json"
-VLA_WAM_CATALOG = ROOT / "learning_tracks" / "vla_wam_algorithms.json"
+KNOWLEDGE_MANIFEST = ROOT / "curriculum/knowledge" / "manifest.json"
+VLA_WAM_CATALOG = ROOT / "curriculum/specializations" / "vla_wam_algorithms.json"
 CURRICULUM_MANIFEST = ROOT / "curriculum" / "manifest.json"
 CURRICULUM_RUBRIC = ROOT / "curriculum" / "quality_rubric.json"
 
@@ -32,15 +32,15 @@ REQUIRED_FILES = (
     "README_CN.md",
     "LICENSE",
     "CHANGELOG.md",
-    "CONTRIBUTING.md",
-    "CODE_OF_CONDUCT.md",
-    "SECURITY.md",
+    ".github/CONTRIBUTING.md",
+    ".github/CODE_OF_CONDUCT.md",
+    ".github/SECURITY.md",
     "CITATION.cff",
     "THIRD_PARTY_NOTICES.md",
     "Dockerfile",
     "mkdocs.yml",
     "pyproject.toml",
-    "requirements-test-lock.txt",
+    "tools/requirements/test-lock.txt",
     ".pre-commit-config.yaml",
     ".github/CODEOWNERS",
     ".github/dependabot.yml",
@@ -72,8 +72,8 @@ REQUIRED_FILES = (
     "docs/stylesheets/extra.css",
     "docs/stylesheets/knowledge-atlas.css",
     "docs/knowledge-atlas/index.md",
-    "knowledge/atlas-coverage.json",
-    "knowledge/atlas/README.md",
+    "curriculum/knowledge/atlas-coverage.json",
+    "curriculum/knowledge/atlas/README.md",
     "scripts/build_knowledge_atlas.py",
     "scripts/check_site_atlas.py",
     "tests/test_knowledge_atlas.py",
@@ -88,7 +88,7 @@ REQUIRED_FILES = (
     "scripts/generate_math_cache.py",
     "scripts/render_math.cjs",
     "scripts/check_site_math.py",
-    "generated/math-cache.json",
+    "tools/docs/math-cache.json",
     "package-lock.json",
     "docs/VALIDATION.md",
     "docs/CLAIM_REVIEW.md",
@@ -109,11 +109,11 @@ REQUIRED_FILES = (
     "examples/mujoco_scene_builder/scene.xml",
     "examples/mujoco_scene_builder/robot.xml",
     "examples/mujoco_scene_builder/run_scene.py",
-    "learning_paths/manifest.json",
+    "curriculum/research-routes/manifest.json",
     "curriculum/manifest.json",
     "curriculum/quality_rubric.json",
-    "knowledge/manifest.json",
-    "learning_tracks/vla_wam_algorithms.json",
+    "curriculum/knowledge/manifest.json",
+    "curriculum/specializations/vla_wam_algorithms.json",
     "scripts/select_vla_wam_algorithm.py",
     "scripts/run_knowledge_map.py",
     "scripts/run_learning_path.py",
@@ -124,11 +124,11 @@ REQUIRED_FILES = (
     "tools/robotdev/check_env.sh",
     "tools/robotdev/stack_matrix.json",
     "tools/robotdev/stack_resolver.py",
-    "learner/README.md",
-    "learner/progress.example.json",
-    "learner/templates/experiment-card.md",
-    "learner/templates/failure-report.md",
-    "learner/templates/capstone-review.md",
+    "docs/learner/README.md",
+    "docs/learner/progress.example.json",
+    "docs/learner/templates/experiment-card.md",
+    "docs/learner/templates/failure-report.md",
+    "docs/learner/templates/capstone-review.md",
     "tests/test_robotdev_setup.py",
     "tests/test_curriculum_journey.py",
 )
@@ -272,7 +272,7 @@ def _check_pipeline_manifest(errors: list[str], stats: dict[str, Any]) -> None:
     data = _load_json(PIPELINE_MANIFEST, errors)
     pipelines = data.get("pipelines", [])
     if not isinstance(pipelines, list):
-        errors.append("pipelines/manifest.json: pipelines must be a list")
+        errors.append("curriculum/pipelines/manifest.json: pipelines must be a list")
         return
 
     ids: list[str] = []
@@ -413,7 +413,7 @@ def _check_knowledge_system(errors: list[str], stats: dict[str, Any]) -> None:
     domains = data.get("domains", [])
     nodes = data.get("nodes", [])
     if not isinstance(stages, list) or not isinstance(domains, list) or not isinstance(nodes, list):
-        errors.append("knowledge/manifest.json stages, domains, and nodes must be lists")
+        errors.append("curriculum/knowledge/manifest.json stages, domains, and nodes must be lists")
         return
 
     if len(stages) != 6:
@@ -519,7 +519,7 @@ def _check_research_routes(errors: list[str], stats: dict[str, Any]) -> None:
     data = _load_json(ROUTE_MANIFEST, errors)
     routes = data.get("routes", [])
     if not isinstance(routes, list):
-        errors.append("learning_paths/manifest.json: routes must be a list")
+        errors.append("curriculum/research-routes/manifest.json: routes must be a list")
         return
 
     pipeline_data = _load_json(PIPELINE_MANIFEST, errors)
@@ -782,7 +782,7 @@ def _check_benchmark(errors: list[str], stats: dict[str, Any]) -> None:
     except ValueError:
         errors.append("benchmark last_updated must be ISO YYYY-MM-DD")
 
-    wm_raw = _load_json(ROOT / "results" / "benchmarks" / "wm_results.json", errors)
+    wm_raw = _load_json(ROOT / "benchmarks/reference/benchmarks" / "wm_results.json", errors)
     wm_canonical = results.get("wm_mpc_cem", {})
     expected_pairs = (
         (wm_raw.get("best_val_loss"), wm_canonical.get("wm_val_loss"), "world-model validation loss"),
@@ -795,14 +795,14 @@ def _check_benchmark(errors: list[str], stats: dict[str, Any]) -> None:
             errors.append(f"{label} differs between wm_results.json and benchmark_v2.json")
 
     expected_line = "H=1: 0.0708, H=5: 0.2961, H=10: 0.5560"
-    for relative in ("BENCHMARK.md", "docs/benchmark_report.md"):
+    for relative in ("docs/benchmark-protocol.md", "docs/benchmark_report.md"):
         text = (ROOT / relative).read_text(encoding="utf-8")
         if expected_line not in text or "0.0409" not in text:
             errors.append(f"{relative} does not match canonical world-model metrics")
 
     for method, directory in (
-        ("smolvla_500", ROOT / "results" / "smolvla" / "500_steps"),
-        ("smolvla_10k", ROOT / "results" / "smolvla" / "10k_steps"),
+        ("smolvla_500", ROOT / "benchmarks/reference/smolvla" / "500_steps"),
+        ("smolvla_10k", ROOT / "benchmarks/reference/smolvla" / "10k_steps"),
     ):
         declared = results.get(method, {}).get("artifacts", {})
         for filename, present in declared.items():
@@ -826,12 +826,12 @@ def _check_benchmark(errors: list[str], stats: dict[str, Any]) -> None:
 
 def _check_third_party(errors: list[str], stats: dict[str, Any]) -> None:
     licenses = (
-        "pretrained/anyteleop/frankmocap/LICENSE",
-        "pretrained/urdf/mujoco_menagerie/LICENSE",
-        "pretrained/urdf/mujoco_menagerie/franka_fr3/LICENSE",
-        "pretrained/urdf/mujoco_menagerie/shadow_hand/LICENSE",
-        "pretrained/urdf/leap_hand_sim/LICENSE.txt",
-        "pretrained/urdf/orcahand_description/LICENSE",
+        "examples/robot-assets/anyteleop/frankmocap/LICENSE",
+        "examples/robot-assets/urdf/mujoco_menagerie/LICENSE",
+        "examples/robot-assets/urdf/mujoco_menagerie/franka_fr3/LICENSE",
+        "examples/robot-assets/urdf/mujoco_menagerie/shadow_hand/LICENSE",
+        "examples/robot-assets/urdf/leap_hand_sim/LICENSE.txt",
+        "examples/robot-assets/urdf/orcahand_description/LICENSE",
     )
     for relative in licenses:
         if not (ROOT / relative).is_file():
@@ -862,7 +862,7 @@ def _check_project_identity(errors: list[str], stats: dict[str, Any]) -> None:
         errors.append("repository metadata is missing required discovery topics")
 
     citation = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
-    security = (ROOT / "SECURITY.md").read_text(encoding="utf-8")
+    security = (ROOT / ".github/SECURITY.md").read_text(encoding="utf-8")
     expected_email = "Steven.LI@connect.hku.hk"
     if expected_email not in citation or expected_email not in security:
         errors.append("public contact email must be consistent across citation and security files")
@@ -874,10 +874,8 @@ def _check_project_identity(errors: list[str], stats: dict[str, Any]) -> None:
 
 def _check_visual_system(errors: list[str], stats: dict[str, Any]) -> None:
     assets = (
-        "assets/system_architecture.svg",
-        "assets/system_architecture-cn.svg",
-        "assets/dof-learning-map.svg",
-        "assets/dof-learning-map-cn.svg",
+        "docs/assets/system_architecture.svg",
+        "docs/assets/system_architecture-cn.svg",
         "docs/assets/knowledge-system.svg",
         "docs/assets/knowledge-system-cn.svg",
     )
@@ -901,9 +899,9 @@ def _check_visual_system(errors: list[str], stats: dict[str, Any]) -> None:
         errors.append("inactive DoF logo drafts must not be displayed on README landing pages")
     if "dof-hero" in readme or "dof-hero" in readme_cn:
         errors.append("decorative hero artwork must not displace the content-first README opening")
-    if "assets/system_architecture.svg" not in readme:
+    if "docs/assets/system_architecture.svg" not in readme:
         errors.append("English README must place the system diagram beside the related explanation")
-    if "assets/system_architecture-cn.svg" not in readme_cn:
+    if "docs/assets/system_architecture-cn.svg" not in readme_cn:
         errors.append("Chinese README must place the localized system diagram beside the related explanation")
     if "docs/curriculum.md" not in readme or "docs/curriculum_cn.md" not in readme_cn:
         errors.append("bilingual README pages must expose the detailed curriculum")

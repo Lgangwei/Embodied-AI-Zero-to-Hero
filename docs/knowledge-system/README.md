@@ -2,7 +2,7 @@
 
 The [Chinese-led illustrated atlas](../knowledge-atlas/index.md) expands each of these 45 prerequisite nodes into smaller explanations, worked examples, diagrams and reasoned self-checks. It supplements, rather than replaces, the original lessons and evidence requirements.
 
-[中文](README_CN.md){ .md-button } [Inspect the graph](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/knowledge/manifest.json){ .md-button }
+[中文](README_CN.md){ .md-button } [Inspect the graph](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/curriculum/knowledge/manifest.json){ .md-button }
 
 This is the repository's **knowledge-point-level source of truth**. It connects 45 knowledge nodes across 9 domains and 6 stages to prerequisite nodes, primary documents, engineering Pipelines, learner evidence, and explicit assessments.
 
@@ -15,7 +15,7 @@ This is the repository's **knowledge-point-level source of truth**. It connects 
 
 | Layer | Question | Source of truth |
 |---|---|---|
-| **Knowledge node** | What must I understand and how do I prove it? | [`knowledge/manifest.json`](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/knowledge/manifest.json) |
+| **Knowledge node** | What must I understand and how do I prove it? | [`curriculum/knowledge/manifest.json`](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/curriculum/knowledge/manifest.json) |
 | **Foundation document** | Where are the concept, derivation, example, and references? | [`docs/foundations/`](../foundations/README_EN.md) and the linked deep dives |
 | **Engineering Pipeline** | How do multiple nodes become a closed-loop artifact? | [Pipeline catalog](../pipelines/README.md) |
 | **Research route** | Which sequence answers a research question, and what is the promotion gate? | [Seven research routes](../learning-paths/README.md) |
@@ -189,7 +189,7 @@ Repository evidence labels—smoke-tested, interface-tested, benchmark, and hard
 
 When adding a knowledge point:
 
-1. Add one bilingual node to [`knowledge/manifest.json`](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/knowledge/manifest.json).
+1. Add one bilingual node to [`curriculum/knowledge/manifest.json`](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/curriculum/knowledge/manifest.json).
 2. Link a real primary document and at least one registered Pipeline.
 3. Declare prerequisites, learner evidence, outcome, and assessment.
 4. Add or update a primary source in the [source registry](../SOURCES.md).

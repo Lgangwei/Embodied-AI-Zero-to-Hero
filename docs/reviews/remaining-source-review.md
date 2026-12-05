@@ -5,7 +5,7 @@
 
 ## 1. 范围和方法
 
-- 范围来自 `knowledge/content-audit.json` 与 `docs/reviews/content-audit-handoff.md`：19 篇 `read_status` 为 `pending` 或 `targeted-passages-only` 的 Markdown。
+- 范围来自 `curriculum/knowledge/content-audit.json` 与 `docs/reviews/content-audit-handoff.md`：19 篇 `read_status` 为 `pending` 或 `targeted-passages-only` 的 Markdown。
 - 每篇都从实际文件首行读到 EOF；不是关键词检索替代全文阅读。下表的逻辑行数由 `awk 'END{print NR}'` 取得，SHA256 在全文阅读完成后重新计算。
 - 检查内容：技术正误、内部矛盾、公式/单位/动作合同、代码明显不可执行处、没有证据边界的实测或论文断言。
 - 只对会影响判断的论文机制、版本化模型资料和产品资料使用原论文或官方文档核对；没有逐条打开 19 篇中的所有外链。

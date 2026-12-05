@@ -27,7 +27,7 @@ python scripts/select_vla_wam_algorithm.py \
   --latency hard
 ```
 
-机器可读事实源是 [`learning_tracks/vla_wam_algorithms.json`](../../learning_tracks/vla_wam_algorithms.json)。输出只是实验起点建议，不是排行榜结论或真机部署许可。
+机器可读事实源是 [`curriculum/specializations/vla_wam_algorithms.json`](../../curriculum/specializations/vla_wam_algorithms.json)。输出只是实验起点建议，不是排行榜结论或真机部署许可。
 
 ## 前置能力门槛
 

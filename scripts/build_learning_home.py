@@ -130,7 +130,7 @@ def home(graph: dict, zh: bool) -> str:
 
 
 def run(check=False):
-    graph = json.loads((ROOT / "knowledge/manifest.json").read_text(encoding="utf-8"))
+    graph = json.loads((ROOT / "curriculum/knowledge/manifest.json").read_text(encoding="utf-8"))
     for zh, name in ((True, "index_cn.md"), (False, "index.md")):
         path, text = ROOT / "docs" / name, home(graph, zh)
         if check:

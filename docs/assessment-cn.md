@@ -43,7 +43,7 @@ evidence/Mxx/
 └── artifacts/          # 曲线、轨迹、视频、检查点或数据报告
 ```
 
-并非每个项目都必须使用这些文件名，但同等信息必须可追溯。使用[实验卡](../learner/templates/experiment-card.md)和[失败报告](../learner/templates/failure-report.md)可减少遗漏。
+并非每个项目都必须使用这些文件名，但同等信息必须可追溯。使用[实验卡](learner/templates/experiment-card.md)和[失败报告](learner/templates/failure-report.md)可减少遗漏。
 
 ## 评审流程
 
@@ -79,7 +79,7 @@ evidence/Mxx/
 ## 进度记录不是证书
 
 ```bash
-python scripts/run_curriculum.py --report-progress learner/progress.json --lang zh
+python scripts/run_curriculum.py --report-progress .learner/progress.json --lang zh
 ```
 
 这个检查只验证记录结构、证据路径和晋级依赖。它不会判断论文是否正确、模型是否优秀，也不会授予真机运行权限。最终能力仍需由人类评审者检查原始产物。

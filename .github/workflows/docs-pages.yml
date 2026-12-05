@@ -7,7 +7,11 @@ on:
     paths:
       - "docs/**"
       - "mkdocs.yml"
-      - "requirements-docs.txt"
+      - "curriculum/knowledge/**"
+      - "scripts/mkdocs_math.py"
+      - "scripts/check_site_*.py"
+      - "tools/docs/math-cache.json"
+      - "tools/requirements/docs.txt"
       - ".github/workflows/docs-pages.yml"
 
 permissions:
@@ -28,7 +32,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install documentation dependencies
-        run: python -m pip install -r requirements-docs.txt
+        run: python -m pip install -r tools/requirements/docs.txt
       - name: Build documentation in strict mode
         run: python -m mkdocs build --strict --clean
       - uses: actions/configure-pages@v5

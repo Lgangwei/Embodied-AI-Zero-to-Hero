@@ -7,7 +7,7 @@
 - [ ] `python scripts/run_pipeline.py --validate` passes.
 - [ ] `python scripts/run_curriculum.py --validate` reports 45 nodes and the bounded 100/100 quality contract.
 - [ ] `python -m pytest tests/ -q` passes on supported Python versions.
-- [ ] Every changed metric matches `results/benchmarks/benchmark_v2.json` or a newly committed raw artifact.
+- [ ] Every changed metric matches `benchmarks/reference/benchmarks/benchmark_v2.json` or a newly committed raw artifact.
 - [ ] Failed, missing, and hardware-dependent results remain explicitly labelled.
 
 ## Reproducibility
@@ -26,7 +26,7 @@
 - [ ] `python scripts/check_site_math.py` confirms every built formula has static SVG and MathML; no runtime math dependency or visible source fallback remains.
 - [ ] Formula browser checks pass with external resources blocked, JavaScript disabled, repeated bilingual navigation, and narrow-screen layouts; retain screenshots separately from structural-test results.
 - [ ] Changed formula source also renders correctly in GitHub's Markdown preview; prices use `USD` or escaped dollar signs.
-- [ ] `CITATION.cff`, `CHANGELOG.md`, `SECURITY.md`, and third-party notices reflect the release.
+- [ ] `CITATION.cff`, `CHANGELOG.md`, `.github/SECURITY.md`, and third-party notices reflect the release.
 - [ ] GitHub description, Topics, release notes, and version tag match the repository state.
 
 ## Hardware, when claimed

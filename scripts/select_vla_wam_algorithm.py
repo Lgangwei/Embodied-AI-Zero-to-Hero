@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
-CATALOG = ROOT / "learning_tracks" / "vla_wam_algorithms.json"
+CATALOG = ROOT / "curriculum" / "specializations" / "vla_wam_algorithms.json"
 
 
 def load_catalog() -> dict[str, Any]:

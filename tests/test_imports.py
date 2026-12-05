@@ -114,11 +114,11 @@ class TestDocsExistence(unittest.TestCase):
 
     REQUIRED_DOCS = [
         "README.md",
-        "CONTRIBUTING.md",
+        ".github/CONTRIBUTING.md",
         "CHANGELOG.md",
         "LICENSE",
         "requirements.txt",
-        "setup/environment.yml",
+        "tools/robotdev/environment.yml",
         "docs/00-joint-concepts.md",
         "docs/01-what-is-vla.md",
         "docs/12-freshman-zero-to-one.md",

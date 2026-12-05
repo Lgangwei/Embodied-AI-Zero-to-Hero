@@ -129,11 +129,11 @@ pip install imageio
 
 | 模型 | DOF | 指数量 | 文件路径 |
 |------|-----|--------|---------|
-| **Shadow Hand** | 24 | 5 | `pretrained/urdf/mujoco_menagerie/shadow_hand/scene_right.xml` |
-| **Allegro Hand** | 16 | 4 | `pretrained/urdf/allegro_hand_right/allegro_hand_right.urdf` |
-| **LEAP Hand** | 16 | 4 | `pretrained/urdf/leap_hand_sim/assets/leap_hand/robot.urdf` |
+| **Shadow Hand** | 24 | 5 | `examples/robot-assets/urdf/mujoco_menagerie/shadow_hand/scene_right.xml` |
+| **Allegro Hand** | 16 | 4 | `examples/robot-assets/urdf/allegro_hand_right/allegro_hand_right.urdf` |
+| **LEAP Hand** | 16 | 4 | `examples/robot-assets/urdf/leap_hand_sim/assets/leap_hand/robot.urdf` |
 
-所有模型文件已包含在本项目的 `pretrained/urdf/` 目录中。
+所有模型文件已包含在本项目的 `examples/robot-assets/urdf/` 目录中。
 
 ### 4.3 快速验证
 

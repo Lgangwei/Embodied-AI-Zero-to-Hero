@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-pytest.importorskip("mkdocs", reason="Install requirements-docs.txt for MkDocs hook tests.")
+pytest.importorskip("mkdocs", reason="Install tools/requirements/docs.txt for MkDocs hook tests.")
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location("static_math_hook", ROOT / "scripts/mkdocs_math.py")

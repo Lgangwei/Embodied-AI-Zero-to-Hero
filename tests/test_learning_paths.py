@@ -8,8 +8,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ROUTE_MANIFEST = ROOT / "learning_paths" / "manifest.json"
-PIPELINE_MANIFEST = ROOT / "pipelines" / "manifest.json"
+ROUTE_MANIFEST = ROOT / "curriculum" / "research-routes" / "manifest.json"
+PIPELINE_MANIFEST = ROOT / "curriculum" / "pipelines" / "manifest.json"
 RUNNER = ROOT / "scripts" / "run_learning_path.py"
 
 

@@ -6,7 +6,7 @@
 
 ## 本轮范围
 
-以原有 `knowledge/manifest.json` 的 **45 个节点、9 个领域**为边界，新增 **201 个小知识点、45 篇细解课、201 幅概念图**。每图有桌面与窄屏两版，共 **402 个本地 SVG 文件**。原课程不删除、不替换：34 份节点主文档顶部加入对应细解入口，首页、中文学习起点、知识地图与交互实验室也已接入。
+以原有 `curriculum/knowledge/manifest.json` 的 **45 个节点、9 个领域**为边界，新增 **201 个小知识点、45 篇细解课、201 幅概念图**。每图有桌面与窄屏两版，共 **402 个本地 SVG 文件**。原课程不删除、不替换：34 份节点主文档顶部加入对应细解入口，首页、中文学习起点、知识地图与交互实验室也已接入。
 
 这不是“已穷尽具身智能所有知识”的声明，不是学习者专家认证，也不改变原课程的证据验收要求。新增内容以中文讲解为主、保留英文术语；不是新增了 45 篇完整英文译稿。
 
@@ -46,7 +46,7 @@
 
 ## 维护入口
 
-编辑 [`knowledge/atlas/`](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/tree/master/knowledge/atlas) 中的作者 JSON，再运行生成器。作者契约见仓库的 `knowledge/atlas/README.md`；不直接手改生成的课页和图。
+编辑 [`curriculum/knowledge/atlas/`](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/tree/master/curriculum/knowledge/atlas) 中的作者 JSON，再运行生成器。作者契约见仓库的 `curriculum/knowledge/atlas/README.md`；不直接手改生成的课页和图。
 
 ```bash
 python scripts/build_knowledge_atlas.py

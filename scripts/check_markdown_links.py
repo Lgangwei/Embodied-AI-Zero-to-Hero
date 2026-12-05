@@ -12,7 +12,8 @@ LINK = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 FENCED_CODE = re.compile(r"```.*?```", re.DOTALL)
 # Installed third-party package READMEs often link to files omitted by npm;
 # they are not first-party repository documents or deployed course content.
-SKIP_PARTS = {".git", "pretrained", "node_modules"}
+SKIP_PARTS = {".git", "node_modules"}
+VENDOR_DIRS = (Path("examples/robot-assets/anyteleop"), Path("examples/robot-assets/urdf"))
 
 
 def main() -> int:
@@ -20,7 +21,8 @@ def main() -> int:
     broken: list[str] = []
 
     for document in root.rglob("*.md"):
-        if SKIP_PARTS.intersection(document.relative_to(root).parts):
+        relative = document.relative_to(root)
+        if SKIP_PARTS.intersection(relative.parts) or any(relative.is_relative_to(folder) for folder in VENDOR_DIRS):
             continue
         text = FENCED_CODE.sub("", document.read_text(encoding="utf-8"))
         for raw_target in LINK.findall(text):

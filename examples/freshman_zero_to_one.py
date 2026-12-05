@@ -38,6 +38,7 @@ import json
 import os
 import sys
 import time
+from pathlib import Path
 from typing import List, Optional, Tuple
 
 import numpy as np
@@ -462,8 +463,8 @@ class DexMVRetargeter:
         if not os.path.exists(model_path):
             raise FileNotFoundError(
                 f"找不到模型文件: {model_path}\n"
-                f"请确保已下载 URDF 模型到 pretrained/urdf/ 目录。\n"
-                f"详见: pretrained/urdf/README.md"
+                f"请确保已下载 URDF 模型到 examples/robot-assets/urdf/ 目录。\n"
+                f"详见: examples/robot-assets/urdf/README.md"
             )
 
         self.model = mujoco.MjModel.from_xml_path(model_path)
@@ -658,8 +659,7 @@ def save_landmarks_to_json(landmarks: np.ndarray, filepath: str):
 def get_robot_config(model_name: str, base_path: str = None) -> dict:
     """获取机器人手模型配置。"""
     if base_path is None:
-        base_path = os.path.join(os.path.dirname(__file__), "..", "pretrained", "urdf")
-        base_path = os.path.abspath(base_path)
+        base_path = str(Path(__file__).resolve().parent / "robot-assets" / "urdf")
 
     configs = {
         "shadow": {
@@ -856,8 +856,7 @@ def run_pipeline(args):
 
     if not os.path.exists(robot_config["xml"]):
         print(f"[错误] 找不到模型文件: {robot_config['xml']}")
-        print("  请确保已下载 URDF 模型。运行以下命令:")
-        print("    cd pretrained && python download_models.py")
+        print("  请查看 examples/robot-assets/urdf/README.md，确认该模型与网格已就位。")
         sys.exit(1)
 
     retargeter = DexMVRetargeter(

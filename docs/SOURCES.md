@@ -70,7 +70,7 @@ These software references do not certify a physical robot. Applicable laws, stan
 ## 14 Evaluation and reproducibility
 
 - [ACM Artifact Review and Badging](https://www.acm.org/publications/policies/artifact-review-and-badging-current) — Association for Computing Machinery.
-- [DoF benchmark source of truth](../results/benchmarks/benchmark_v2.json) — machine-readable repository evidence.
+- [DoF benchmark source of truth](../benchmarks/reference/benchmarks/benchmark_v2.json) — machine-readable repository evidence.
 
 ## 15 Multimodal perception and state estimation
 

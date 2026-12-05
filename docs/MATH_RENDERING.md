@@ -11,13 +11,13 @@ GitHub 文件预览继续使用原始 Markdown 中的标准数学语法，由 Gi
 ## Maintainers: ordinary builds remain Python-only
 
 ```bash
-python -m pip install -r requirements-docs.txt
+python -m pip install -r tools/requirements/docs.txt
 python -m mkdocs build --strict --clean
 python scripts/generate_math_cache.py --check
 python scripts/check_site_math.py
 ```
 
-The committed `generated/math-cache.json` contains the rendered formulas. A Python MkDocs hook replaces each generated Arithmatex wrapper with self-contained SVG and assistive MathML. Node.js is **not required** for a normal build or cache-coverage check. The Pages workflow does not need a new dependency-installation stage.
+The committed `tools/docs/math-cache.json` contains the rendered formulas. A Python MkDocs hook replaces each generated Arithmatex wrapper with self-contained SVG and assistive MathML. Node.js is **not required** for a normal build or cache-coverage check. The Pages workflow does not need a new dependency-installation stage.
 
 A missing, invalid or uncached equation stops the build with a page-specific error. It never silently falls back to displaying TeX source. `--check` additionally rejects unused cache entries left after deleting or changing formulas.
 

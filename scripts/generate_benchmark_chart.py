@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 def main():
     repo_root = Path(__file__).resolve().parent.parent
     json_path = repo_root / "benchmarks" / "benchmark_results.json"
-    out_path = repo_root / "assets" / "demos" / "benchmark_bar_chart.png"
+    out_path = repo_root / "docs/assets/demos" / "benchmark_bar_chart.png"
 
     with open(json_path, "r", encoding="utf-8") as f:
         data = json.load(f)

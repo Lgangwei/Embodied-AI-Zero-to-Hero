@@ -67,7 +67,7 @@ Any [critical failure](assessment.md#critical-failures-any-one-means-no-pass) ov
 
 ## Review and revision
 
-Use the [capstone review form](../learner/templates/capstone-review.md). A reviewer must provide:
+Use the [capstone review form](learner/templates/capstone-review.md). A reviewer must provide:
 
 1. one counterexample that could overturn the conclusion;
 2. one raw artifact personally checked;

@@ -62,7 +62,7 @@ Seed 团队在 VLA 领域的主要产出包括大模型驱动的机器人策略�
 
 ## 2. 深度学习基础（必考）
 
-> 学习资源：[`tutorials/01-vlm-basics/`](../tutorials/01-vlm-basics/)，[`04-glossary.md`](04-glossary.md)
+> 学习资源：[`examples/tutorials/01-vlm-basics/`](../examples/tutorials/01-vlm-basics/)，[`04-glossary.md`](04-glossary.md)
 
 ### 2.1 Transformer 架构细节
 
@@ -398,7 +398,7 @@ Logits 是模型最后一层的原始输出值（未经归一化的分数）。�
 
 ## 3. 机器人学基础
 
-> 学习资源：[`tutorials/02-action-representation/`](../tutorials/02-action-representation/)，[`02-action-representation/fk_ik_demo.py`](../tutorials/02-action-representation/fk_ik_demo.py)
+> 学习资源：[`examples/tutorials/02-action-representation/`](../examples/tutorials/02-action-representation/)，[`02-action-representation/fk_ik_demo.py`](../examples/tutorials/02-action-representation/fk_ik_demo.py)
 
 ### 3.1 正/逆运动学
 
@@ -443,7 +443,7 @@ $\lambda > 0$ 防止在奇异点附近 Jacobian 矩阵病态（接近奇异时 $
 | **增量 Delta** | 6-7 | 鲁棒，不受初始位姿影响 | 误差累积，需要高频控制 | 实时闭环控制 |
 | **速度/力矩** | 6-7 | 直接控制动力学 | 需要动力学模型 | 动态任务（抛掷、接触） |
 
-详见 [`tutorials/02-action-representation/action_representation_comparison.py`](../tutorials/02-action-representation/action_representation_comparison.py)。
+详见 [`examples/tutorials/02-action-representation/action_representation_comparison.py`](../examples/tutorials/02-action-representation/action_representation_comparison.py)。
 
 ### 3.3 抓取基础
 
@@ -499,7 +499,7 @@ Jacobian 矩阵 $J(q) \in \mathbb{R}^{m \times n}$ 描述了关节空间速度�
 | 关节限位 | 自然包含在训练数据中 | IK 可能输出超限位解 |
 | 训练数据质量 | 需要一致性 | IK 误差可能引入噪声 |
 
-OpenVLA 输出 delta EE pose，然后通过 IK 转为关节角。RT-2 输出归一化的关节角。详见 [`tutorials/02-action-representation/`](../tutorials/02-action-representation/) 中的对比分析。
+OpenVLA 输出 delta EE pose，然后通过 IK 转为关节角。RT-2 输出归一化的关节角。详见 [`examples/tutorials/02-action-representation/`](../examples/tutorials/02-action-representation/) 中的对比分析。
 
 ---
 
@@ -631,7 +631,7 @@ RT-2、OpenVLA、π0 等 VLA 主要使用 RGB 图像，并结合语言与本体�
 
 ## 4. VLA 核心技术（重点考察）
 
-> 学习资源：[`02-key-papers.md`](02-key-papers.md)，[`01-what-is-vla.md`](01-what-is-vla.md)，[`tutorials/03-simple-vla/`](../tutorials/03-simple-vla/)，[`tutorials/04-fine-tuning/`](../tutorials/04-fine-tuning/)
+> 学习资源：[`02-key-papers.md`](02-key-papers.md)，[`01-what-is-vla.md`](01-what-is-vla.md)，[`examples/tutorials/03-simple-vla/`](../examples/tutorials/03-simple-vla/)，[`examples/tutorials/04-fine-tuning/`](../examples/tutorials/04-fine-tuning/)
 
 ### 4.1 VLA 架构演进
 
@@ -777,7 +777,7 @@ LIBERO 是一个单臂桌面操作基准，包含 130 个语言条件化任务�
 3. 在测试集任务上运行闭环评估（每个任务 50 次 episode）
 4. 记录成功率（task success rate）
 
-本项目提供了评估脚本 [`tutorials/04-fine-tuning/evaluate_libero.py`](../tutorials/04-fine-tuning/evaluate_libero.py)。关键指标是任务完成率（success rate），需要注意评估时使用与训练不同的初始状态分布来测试泛化能力。
+本项目提供了评估脚本 [`examples/tutorials/04-fine-tuning/evaluate_libero.py`](../examples/tutorials/04-fine-tuning/evaluate_libero.py)。关键指标是任务完成率（success rate），需要注意评估时使用与训练不同的初始状态分布来测试泛化能力。
 
 ---
 
@@ -799,7 +799,7 @@ VLA 模型在训练时通常将动作归一化到 $[-1, 1]$ 或标准正态分�
 - "bridge" 数据集：7D delta EE pose，单位为米/弧度
 - "franka" 数据集：7D 关节角，范围 $[-\pi, \pi]$
 
-如果用错误的 `unnorm_key`，模型输出会被映射到错误的范围，导致机器人动作异常。详见 [`04-glossary.md`](04-glossary.md) 中 Unnormalization 的定义和 [`tutorials/03-simple-vla/openvla_inference_tutorial.py`](../tutorials/03-simple-vla/openvla_inference_tutorial.py) 中的代码示例。
+如果用错误的 `unnorm_key`，模型输出会被映射到错误的范围，导致机器人动作异常。详见 [`04-glossary.md`](04-glossary.md) 中 Unnormalization 的定义和 [`examples/tutorials/03-simple-vla/openvla_inference_tutorial.py`](../examples/tutorials/03-simple-vla/openvla_inference_tutorial.py) 中的代码示例。
 
 ---
 
@@ -912,7 +912,7 @@ OpenVLA 的训练分两个阶段：
 - 策略头重新训练或微调
 - 只需 5k-10k 步即可适配新机器人
 
-详见 [`tutorials/04-fine-tuning/finetune_libero.py`](../tutorials/04-fine-tuning/finetune_libero.py) 和 [`tutorials/04-fine-tuning/train_custom_data.py`](../tutorials/04-fine-tuning/train_custom_data.py)。
+详见 [`examples/tutorials/04-fine-tuning/finetune_libero.py`](../examples/tutorials/04-fine-tuning/finetune_libero.py) 和 [`examples/tutorials/04-fine-tuning/train_custom_data.py`](../examples/tutorials/04-fine-tuning/train_custom_data.py)。
 
 ---
 
@@ -1490,7 +1490,7 @@ q_sol = jacobian_pseudo_inverse_ik(fk_2dof, target, q_init)
 print(f"Solution: {q_sol}, FK result: {fk_2dof(q_sol)}")
 ```
 
-更多 FK/IK 实践见 [`tutorials/02-action-representation/fk_ik_demo.py`](../tutorials/02-action-representation/fk_ik_demo.py)。
+更多 FK/IK 实践见 [`examples/tutorials/02-action-representation/fk_ik_demo.py`](../examples/tutorials/02-action-representation/fk_ik_demo.py)。
 
 ---
 
@@ -1884,10 +1884,10 @@ ZR-0, ECoT, Pose-VLA, Xiaomi-Robotics-1, Hy-Embodied-0.5-VLA, ACE-Ego, DexSim2Re
 > - 关键论文导读：[`02-key-papers.md`](02-key-papers.md)
 > - 完整学习路线：[`03-learning-path.md`](03-learning-path.md)
 > - 术语速查：[`04-glossary.md`](04-glossary.md)
-> - VLM 基础教程：[`tutorials/01-vlm-basics/`](../tutorials/01-vlm-basics/)
-> - 动作表示与 FK/IK：[`tutorials/02-action-representation/`](../tutorials/02-action-representation/)
-> - 最小 VLA 搭建：[`tutorials/03-simple-vla/`](../tutorials/03-simple-vla/)
-> - 微调实践：[`tutorials/04-fine-tuning/`](../tutorials/04-fine-tuning/)
+> - VLM 基础教程：[`examples/tutorials/01-vlm-basics/`](../examples/tutorials/01-vlm-basics/)
+> - 动作表示与 FK/IK：[`examples/tutorials/02-action-representation/`](../examples/tutorials/02-action-representation/)
+> - 最小 VLA 搭建：[`examples/tutorials/03-simple-vla/`](../examples/tutorials/03-simple-vla/)
+> - 微调实践：[`examples/tutorials/04-fine-tuning/`](../examples/tutorials/04-fine-tuning/)
 
 ---
 

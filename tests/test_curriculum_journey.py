@@ -11,7 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CURRICULUM = ROOT / "curriculum" / "manifest.json"
 RUBRIC = ROOT / "curriculum" / "quality_rubric.json"
-KNOWLEDGE = ROOT / "knowledge" / "manifest.json"
+KNOWLEDGE = ROOT / "curriculum" / "knowledge" / "manifest.json"
 RUNNER = ROOT / "scripts" / "run_curriculum.py"
 
 

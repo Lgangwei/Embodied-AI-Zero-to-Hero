@@ -72,7 +72,7 @@ experiment:
   metrics: <machine-readable result file>
 ```
 
-项目基准入口见 [`benchmarks/run_benchmark.py`](../../benchmarks/run_benchmark.py) 和 [`BENCHMARK.md`](../../BENCHMARK.md)。
+项目基准入口见 [`benchmarks/run_benchmark.py`](../../benchmarks/run_benchmark.py) 和 [`docs/benchmark-protocol.md`](../benchmark-protocol.md)。
 
 ## 5. 公平比较
 

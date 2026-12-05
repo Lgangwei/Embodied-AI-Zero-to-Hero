@@ -9,8 +9,8 @@
 **Tags**: `#cross-embodiment` `#embodiment-adapter` `#action-rescaling` `#Octo`
 
 **Related Docs**:
-- [24-action-representation-and-tokenization.md](./24-action-representation-and-tokenization.md) — 动作空间与归一化基础
-- [27-embodied-reasoning-and-planning.md](./27-embodied-reasoning-and-planning.md) — 高层意图与底层动作的解耦
+- [24-action-representation-and-tokenization.md](24-action-representation-and-tokenization.md) — 动作空间与归一化基础
+- [27-embodied-reasoning-and-planning.md](27-embodied-reasoning-and-planning.md) — 高层意图与底层动作的解耦
 
 ---
 
@@ -70,7 +70,7 @@ graph LR
 
 ### 2.2 动作空间 (Action Space) 不同
 
-正如 [24-action-representation-and-tokenization.md](./24-action-representation-and-tokenization.md) 所述，有的机器人吃 `joint_position`，有的吃 `ee_delta`，有的吃 `joint_velocity`。即使 DOF 相同，语义不同也无法直接对接。
+正如 [24-action-representation-and-tokenization.md](24-action-representation-and-tokenization.md) 所述，有的机器人吃 `joint_position`，有的吃 `ee_delta`，有的吃 `joint_velocity`。即使 DOF 相同，语义不同也无法直接对接。
 
 ### 2.3 控制频率 (Control Frequency) 不同
 
@@ -86,7 +86,7 @@ graph LR
 
 末端位姿 `ee_pose` 依赖于基座坐标系：Franka 的基座在桌面，人形机器人的基座在腰部且会移动。同样的 `[x, y, z]` 在不同坐标系下指向完全不同的物理位置。
 
-> **归一化陷阱**：如 [24-action-representation-and-tokenization.md](./24-action-representation-and-tokenization.md) 第 4 节所述，跨本体时归一化统计量 (mean/std) 必须重新对齐，否则动作幅度全错。
+> **归一化陷阱**：如 [24-action-representation-and-tokenization.md](24-action-representation-and-tokenization.md) 第 4 节所述，跨本体时归一化统计量 (mean/std) 必须重新对齐，否则动作幅度全错。
 
 ---
 
@@ -429,7 +429,7 @@ graph TD
 
 **Q3: 跨本体时归一化统计量怎么处理？**
 
-两种方案：(1) 用目标机器人的数据重新微调并重算统计量；(2) 采用不需要维度对齐的高层意图表示，绕过归一化问题。详见 [24-action-representation-and-tokenization.md](./24-action-representation-and-tokenization.md) 第 4 节。
+两种方案：(1) 用目标机器人的数据重新微调并重算统计量；(2) 采用不需要维度对齐的高层意图表示，绕过归一化问题。详见 [24-action-representation-and-tokenization.md](24-action-representation-and-tokenization.md) 第 4 节。
 
 **Q4: PushCube 的 2-DOF 和 Franka 的 7-DOF 差异这么大，模型怎么兼容？**
 
@@ -437,4 +437,4 @@ graph TD
 
 ---
 
-> **小结**：Cross-embodiment 是 Robot Foundation Model 走向通用的核心挑战。本仓库用 `EmbodimentAdapter` + `GenericAction` 两层抽象实现了“一个模型，多种机器人”的解耦设计：模型输出通用的 `ActionChunk`，由适配器翻译成 `joint_positions`/`arm_target_pose` 等目标，再交由各机器人的底层控制器执行。掌握这套抽象，就能在 [26-rfm-finetuning-and-evaluation.md](./26-rfm-finetuning-and-evaluation.md) 中针对特定机器人高效微调。
+> **小结**：Cross-embodiment 是 Robot Foundation Model 走向通用的核心挑战。本仓库用 `EmbodimentAdapter` + `GenericAction` 两层抽象实现了“一个模型，多种机器人”的解耦设计：模型输出通用的 `ActionChunk`，由适配器翻译成 `joint_positions`/`arm_target_pose` 等目标，再交由各机器人的底层控制器执行。掌握这套抽象，就能在 [26-rfm-finetuning-and-evaluation.md](26-rfm-finetuning-and-evaluation.md) 中针对特定机器人高效微调。

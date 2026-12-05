@@ -217,7 +217,7 @@ gsutil -m cp -r gs://gdm-robotics-open-x-embodiment/fractal20220817_data ~/tenso
 
 ## 下载脚本
 
-所有可直接下载的数据集已整理到 `datasets/download_datasets.py`：
+所有可直接下载的数据集已整理到 `tools/download_datasets.py`：
 
 ```bash
 cd datasets/

@@ -9,8 +9,8 @@
 **Tags**: `#embodied-reasoning` `#task-planning` `#VLM` `#ECoT` `#task-decomposition` `#robot-foundation-model` `#long-horizon-manipulation`
 
 **Related Docs**:
-- [25-cross-embodiment-adaptation.md](./25-cross-embodiment-adaptation.md) — GenericAction 与跨本体适配
-- [01-what-is-vla.md](./01-what-is-vla.md) — VLA 基础概念
+- [25-cross-embodiment-adaptation.md](25-cross-embodiment-adaptation.md) — GenericAction 与跨本体适配
+- [01-what-is-vla.md](01-what-is-vla.md) — VLA 基础概念
 
 ---
 
@@ -329,7 +329,7 @@ ECoT 的优势是推理与动作紧密耦合，能处理需要逐步推理的精
 
 ## 7. 高层意图 vs 底层动作
 
-任务分解产生了**高层意图 (high-level intent)**，而 VLA 输出**底层动作 (low-level actions)**。两者之间需要一个桥梁，这正是 [25-cross-embodiment-adaptation.md](./25-cross-embodiment-adaptation.md) 中 `GenericAction` 的设计目的。
+任务分解产生了**高层意图 (high-level intent)**，而 VLA 输出**底层动作 (low-level actions)**。两者之间需要一个桥梁，这正是 [25-cross-embodiment-adaptation.md](25-cross-embodiment-adaptation.md) 中 `GenericAction` 的设计目的。
 
 ### 7.1 意图的层次
 
@@ -424,7 +424,7 @@ WBC (Whole-Body Control) 或独立腿/臂控制器
 | `base_velocity` | 2–3 | 移动底盘 | [vx, vtheta] 或 [vx, vy, vtheta] |
 | `whole_body` | 20+ | 人形 | 全身关节目标 |
 
-> 所有动作类型都通过同一套 `ActionChunk` 接口传递，由具体 `RobotAdapter` 负责解析和映射。详见 [23-robot-foundation-models.md](./23-robot-foundation-models.md) 和 [25-cross-embodiment-adaptation.md](./25-cross-embodiment-adaptation.md)。
+> 所有动作类型都通过同一套 `ActionChunk` 接口传递，由具体 `RobotAdapter` 负责解析和映射。详见 [23-robot-foundation-models.md](23-robot-foundation-models.md) 和 [25-cross-embodiment-adaptation.md](25-cross-embodiment-adaptation.md)。
 
 ---
 

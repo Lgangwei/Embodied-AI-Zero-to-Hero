@@ -13,7 +13,7 @@ complete_retargeting_pipeline.py
   6. MuJoCo 仿真验证（可选）
   7. 性能评估与对比
 
-对应教程：tutorials/05-complete-pipeline/README.md
+对应教程：examples/tutorials/05-complete-pipeline/README.md
 依赖：pip install numpy scipy matplotlib
 
 运行：

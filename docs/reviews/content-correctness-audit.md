@@ -6,11 +6,11 @@
 
 本轮已确认多项内容错误，并对修正后的具体段落复核；这不是“全书无错”或安全认证。最重要的未修项是 OpenVLA 本地动作接口与 SafetyFilter 控制代码（F002/F003）。只增加文档警告不等于修复执行逻辑，不应连接真实硬件。
 
-指定双语 README 和 docs 原始 Markdown 基线共 115 文件、31,615 行；另列 20 个支持文档。作者知识 JSON 为 3 文件、201 小点（65/68/68）。生成的 `docs/knowledge-atlas/` 是副本，不重复计算科学阅读量。另补 `knowledge/atlas/README.md` 的清单项。第三方源码、预训练文件和历史 changelog 不作逐行科学审阅声明。
+指定双语 README 和 docs 原始 Markdown 基线共 115 文件、31,615 行；另列 20 个支持文档。作者知识 JSON 为 3 文件、201 小点（65/68/68）。生成的 `docs/knowledge-atlas/` 是副本，不重复计算科学阅读量。另补 `curriculum/knowledge/atlas/README.md` 的清单项。第三方源码、预训练文件和历史 changelog 不作逐行科学审阅声明。
 
 ## 当前覆盖与方法
 
-逐文件及逐 atom 状态见 [机器可读清单](../../knowledge/content-audit.json)。135/135 份源 Markdown 均有全文阅读记录；3 份 JSON 的 201/201 小点教学字段全读。新增 19 篇的实际读取版本、行数与原始来源见 [补充独立审查](remaining-source-review.md)。这是主代理与多名子代理的合计，不是独立主审一人复核所有终稿；阅读不等于每条引用已核实或实验已复现。原基线 hash 与实际读取 hash 分开保存，之后的修订不自动计作再次独立审查。
+逐文件及逐 atom 状态见 [机器可读清单](../../curriculum/knowledge/content-audit.json)。135/135 份源 Markdown 均有全文阅读记录；3 份 JSON 的 201/201 小点教学字段全读。新增 19 篇的实际读取版本、行数与原始来源见 [补充独立审查](remaining-source-review.md)。这是主代理与多名子代理的合计，不是独立主审一人复核所有终稿；阅读不等于每条引用已核实或实验已复现。原基线 hash 与实际读取 hash 分开保存，之后的修订不自动计作再次独立审查。
 
 | 审查层 | 实际所做 | 不支持的结论 |
 |---|---|---|
@@ -28,7 +28,7 @@
 
 ### F001 · P2 · NumPy 与 Python list 的切片语义
 
-- 位置：`knowledge/atlas/foundations.json`，numpy-copy-aliasing.worked_example。
+- 位置：`curriculum/knowledge/atlas/foundations.json`，numpy-copy-aliasing.worked_example。
 - 问题：Python list 切片不会像 ndarray 基础切片那样共享元素存储。
 - 修正/状态：已改成显式 np.array，并区分 list 浅复制。 当前记录：`fixed-rechecked`。
 - 证据：[原始来源](https://numpy.org/doc/stable/user/basics.copies.html)。
@@ -119,7 +119,7 @@
 
 ### F014 · P3 · 预抓取图的障碍中心线图注
 
-- 位置：`knowledge/atlas/planning-evidence.json`，manipulation-pregrasp.visual.caption。
+- 位置：`curriculum/knowledge/atlas/planning-evidence.json`，manipulation-pregrasp.visual.caption。
 - 问题：曲线数值给出障碍中心 x=.4，图注却称边界；真实边界为 .39/.41。
 - 修正/状态：主代理已将作者 JSON 改为中心线，并重新生成图和派生页面；派生页面不重复计审。此更新未再由中断的独立主审复核。
 - 证据：`local-source-JSON`。
@@ -150,14 +150,14 @@
 - 位置：`docs/benchmark_report.md`，§3.4 artifact list; §2.2,4.3,4.4,5.2。
 - 问题：磁盘缺两次逐episode评估和checkpoint_info，10K缺history；实际reward含-d距离+bonus，非纯稀疏；种子/预算不匹配不能作受控因果结论。
 - 修正/状态：逐项区分available/missing；原因改待检验；保留45%/50%冲突。 当前记录：`documentation-fixed-raw-evidence-missing`。
-- 证据：`results/benchmarks/benchmark_v2.json`；`examples/unified_pushcube_env.py`；`results/smolvla/`。
+- 证据：`benchmarks/reference/benchmarks/benchmark_v2.json`；`examples/unified_pushcube_env.py`；`results/smolvla/`。
 
 ### F019 · P2 · loss下降且成功率0%被直接判定为过拟合、模型/数据不足或LoRA
 
 - 位置：`docs/foundations/03-deep-learning-basics.md`，§7,8,Q6; foundations/10-dataset-and-training.md §8; docs/28-smolvla-gpu-finetuning-runbook.md。
 - 问题：无法排除预处理、动作合同、闭环接口等因素；可训练子集不等于低秩适配器。
 - 修正/状态：保留观察，明确缺少因果消融和原始评估；LoRA须有适配器结构证据。 当前记录：`fixed-passages-rechecked`。
-- 证据：`BENCHMARK.md`；[原始来源](https://arxiv.org/abs/2106.09685)。
+- 证据：`docs/benchmark-protocol.md`；[原始来源](https://arxiv.org/abs/2106.09685)。
 
 ### F020 · P2 · 平均词嵌入必然无法区分红绿；舍入attention行和精确1
 

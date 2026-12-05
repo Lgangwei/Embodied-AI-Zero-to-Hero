@@ -13,7 +13,7 @@
   - 分辨率 128x128（与环境 render 尺寸一致）
   - 60~80 帧（一整局 episode，不足 60 帧则补齐最后一帧）
   - 每帧叠加语言指令文本（如 "push the red cube to the left and top"）
-  - 输出到 assets/gifs/，文件名 expert_demo.gif / bc_demo.gif / random_demo.gif
+  - 输出到 docs/assets/gifs/，文件名 expert_demo.gif / bc_demo.gif / random_demo.gif
 
 依赖：优先使用 Pillow（Windows 上最稳定）；Pillow 不可用时回退到 matplotlib.animation。
 
@@ -65,7 +65,7 @@ FRAME_DURATION_MS = 90     # 每帧 90ms（约 11fps，8 秒左右一局）
 # SEED=36：expert 在 ~70 步成功（完整 flank→behind→push），BC 失败（形成对比）。
 DEMO_SEED = 36
 
-GIF_DIR = _PROJECT_ROOT / "assets" / "gifs"
+GIF_DIR = _PROJECT_ROOT / "docs/assets/gifs"
 
 
 # ---------------------------------------------------------------------

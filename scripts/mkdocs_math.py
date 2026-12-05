@@ -19,7 +19,7 @@ from pathlib import Path
 from mkdocs.exceptions import PluginError
 
 ROOT = Path(__file__).resolve().parents[1]
-CACHE_PATH = ROOT / "generated" / "math-cache.json"
+CACHE_PATH = ROOT / "tools" / "docs" / "math-cache.json"
 COLLECT_ENV = "EMBODIED_MATH_COLLECT"
 RENDERER = {
     "name": "mathjax-full",

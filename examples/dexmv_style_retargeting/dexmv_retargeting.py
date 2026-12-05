@@ -12,6 +12,7 @@ from Human Videos", ECCV 2022.
 """
 
 import os
+from pathlib import Path
 import numpy as np
 import mujoco
 from scipy.optimize import minimize
@@ -374,7 +375,8 @@ if __name__ == "__main__":
     print("=" * 60)
 
     # Use Shadow Hand from MuJoCo Menagerie
-    shadow_xml = "../../pretrained/urdf/mujoco_menagerie/shadow_hand/right_hand.xml"
+    urdf_dir = Path(__file__).resolve().parents[1] / "robot-assets" / "urdf"
+    shadow_xml = str(urdf_dir / "mujoco_menagerie" / "shadow_hand" / "right_hand.xml")
 
     # Shadow Hand fingertip body names
     shadow_tips = ["rh_thdistal", "rh_ffdistal", "rh_mfdistal", "rh_rfdistal", "rh_lfdistal"]

@@ -116,4 +116,4 @@ python scripts/run_learning_path.py --validate
 
 For every route: freeze the question → choose one baseline → run the minimum path → retain raw artifacts → analyze failures → change one variable → rerun fixed evaluation → promote only when the declared gate passes.
 
-The canonical route data lives in [`learning_paths/manifest.json`](../../learning_paths/manifest.json). Pipeline evidence status lives separately in [`pipelines/manifest.json`](../../pipelines/manifest.json).
+The canonical route data lives in [`curriculum/research-routes/manifest.json`](../../curriculum/research-routes/manifest.json). Pipeline evidence status lives separately in [`curriculum/pipelines/manifest.json`](../../curriculum/pipelines/manifest.json).

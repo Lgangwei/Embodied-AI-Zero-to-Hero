@@ -9,7 +9,7 @@ in the info dict, which is not yet configured in EvalCallback.
 
 Usage:
     python scripts/plot_rl_curves.py --log-dir ./rl_logs/
-    python scripts/plot_rl_curves.py --log-dir ./rl_logs/ --output assets/demos/rl_training_curves.png
+    python scripts/plot_rl_curves.py --log-dir ./rl_logs/ --output docs/assets/demos/rl_training_curves.png
 """
 
 import argparse

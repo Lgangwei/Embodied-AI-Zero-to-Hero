@@ -20,7 +20,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 CURRICULUM_MANIFEST = ROOT / "curriculum" / "manifest.json"
 QUALITY_RUBRIC = ROOT / "curriculum" / "quality_rubric.json"
-KNOWLEDGE_MANIFEST = ROOT / "knowledge" / "manifest.json"
+KNOWLEDGE_MANIFEST = ROOT / "curriculum" / "knowledge" / "manifest.json"
 ID_PATTERN = re.compile(r"^[A-Z][0-9]{2}$")
 LEVEL_PATTERN = re.compile(r"^L[0-5]$")
 DATE_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}$")

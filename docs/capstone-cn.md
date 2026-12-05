@@ -67,7 +67,7 @@ C1 证明能够构建和诊断一套受控的机器人学习系统，不等于�
 
 ## 评审与重做
 
-评审使用[Capstone 评审表](../learner/templates/capstone-review.md)。评审者必须给出：
+评审使用[Capstone 评审表](learner/templates/capstone-review.md)。评审者必须给出：
 
 1. 至少一条可能推翻结论的反例；
 2. 一项亲自复核的原始证据；

@@ -325,10 +325,10 @@ for iteration in range(num_iterations):
 
 ## 交叉引用
 
-- **[01-what-is-vla.md](./01-what-is-vla.md)** — VLA 的基本定义和训练范式
-- **[02-key-papers.md](./02-key-papers.md)** — RT-2, Octo 等关键论文中的 RL 成分
-- **[07-world-models-for-vla.md](./07-world-models-for-vla.md)** — 世界模型如何替代/辅助 RL 中的环境交互
-- **[05-interview-prep.md](./05-interview-prep.md)** — RL 相关面试问题
+- **[01-what-is-vla.md](01-what-is-vla.md)** — VLA 的基本定义和训练范式
+- **[02-key-papers.md](02-key-papers.md)** — RT-2, Octo 等关键论文中的 RL 成分
+- **[07-world-models-for-vla.md](07-world-models-for-vla.md)** — 世界模型如何替代/辅助 RL 中的环境交互
+- **[05-interview-prep.md](05-interview-prep.md)** — RL 相关面试问题
 
 ---
 

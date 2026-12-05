@@ -1,6 +1,6 @@
 # 内容审查交接：已读不等于全部正确
 
-2026-09-05 · [完整发现记录](content-correctness-audit.md) · [布局与测试](../LEARNING_LAYOUT_REVIEW.md) · [逐文件台账](../../knowledge/content-audit.json)
+2026-09-05 · [完整发现记录](content-correctness-audit.md) · [布局与测试](../LEARNING_LAYOUT_REVIEW.md) · [逐文件台账](../../curriculum/knowledge/content-audit.json)
 
 ## 当前结论
 

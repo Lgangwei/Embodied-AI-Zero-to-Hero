@@ -61,7 +61,7 @@ def tracked_markdown_files() -> list[Path]:
         if not item:
             continue
         relative = item.decode("utf-8")
-        if relative.startswith("pretrained/"):
+        if relative.startswith("examples/robot-assets/"):
             continue
         paths.append(ROOT / relative)
     return paths

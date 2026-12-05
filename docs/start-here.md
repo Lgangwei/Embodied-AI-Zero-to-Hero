@@ -25,7 +25,7 @@ You should obtain a validated curriculum contract, an evidence self-diagnostic, 
 2. Change one parameter, predict the effect, and rerun it.
 3. Deliberately create one failure, such as a wrong shape, illegal range, or missing field.
 4. Save the command, environment, seed, result, and failure explanation.
-5. Write your first [experiment card](../learner/templates/experiment-card.md).
+5. Write your first [experiment card](learner/templates/experiment-card.md).
 
 If you can copy a command but cannot explain its data flow, predict a change, or isolate a failure, start at M00.
 
@@ -74,7 +74,7 @@ python scripts/run_curriculum.py \
 
 ```bash
 python scripts/run_curriculum.py \
-  --init-progress learner/progress.json \
+  --init-progress .learner/progress.json \
   --goal full-stack-expert \
   --learner your-name
 ```
@@ -82,7 +82,7 @@ python scripts/run_curriculum.py \
 A `passed` module requires existing evidence, a reviewer, and a review date. Audit the record with:
 
 ```bash
-python scripts/run_curriculum.py --report-progress learner/progress.json
+python scripts/run_curriculum.py --report-progress .learner/progress.json
 ```
 
 ## The module loop

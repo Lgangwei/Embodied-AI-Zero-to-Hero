@@ -165,7 +165,7 @@ for epoch in range(epochs):
 
 你现在能读懂本仓库里的训练代码了：
 
-- **State-BC 达到 90% 成功**（`examples/unified_pushcube_vla.py` 的 `build_state_policy` / `train_state_policy`，结果见 `results/benchmarks/pushcube_summary.json`）：
+- **State-BC 达到 90% 成功**（`examples/unified_pushcube_vla.py` 的 `build_state_policy` / `train_state_policy`，结果见 `benchmarks/reference/benchmarks/pushcube_summary.json`）：
   - 架构就是 MLP：`state(14) + 几何特征(13) + 语言嵌入(16) → 128 → 128 → 2 → tanh`
   - 隐藏层 ReLU、输出 tanh、BatchNorm 稳定输入、MSE 损失、Adam 优化器、Cosine 学习率衰减、梯度裁剪（`max_norm=1.0`）
   - 历史记录为 50 epoch 后在所列 PushCube 条件下 **90.0% 成功率**；这不是本次重跑结果，也不证明新物体、真机或所有推方块场景的泛化

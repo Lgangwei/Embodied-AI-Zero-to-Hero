@@ -72,7 +72,7 @@ cd Dexterous-Retargeting-Guide
 ### 2.4 验证模型文件存在
 
 ```bash
-ls pretrained/urdf/mujoco_menagerie/shadow_hand/
+ls examples/robot-assets/urdf/mujoco_menagerie/shadow_hand/
 ```
 
 如果看到 `scene_right.xml` 等文件，说明模型已就绪。
@@ -527,7 +527,7 @@ DexMV 是论文 "Dexterous Manipulation from Human Videos"（ECCV 2022）的缩�
 FileNotFoundError: 找不到模型文件: .../shadow_hand/scene_right.xml
 ```
 
-**解决**: 模型文件在本项目的 `pretrained/urdf/` 目录中。确保你运行命令的位置正确：
+**解决**: 模型文件在本项目的 `examples/robot-assets/urdf/` 目录中。确保你运行命令的位置正确：
 
 ```bash
 cd Dexterous-Retargeting-Guide/examples
@@ -601,9 +601,9 @@ print(qpos.shape)  # (n_frames, n_dofs)
 | **对比不同重定向方法** | `examples/minimal_retargeting.py` | ⭐⭐ |
 | **评估框架** | `examples/evaluation_framework.py` | ⭐⭐⭐ |
 | **完整 0→1 Pipeline** | `examples/complete_retargeting_pipeline.py` | ⭐⭐⭐ |
-| **学习 FK/IK 原理** | `tutorials/01-fk-ik-basics/README.md` | ⭐⭐ |
-| **Rule-based 方法** | `tutorials/02-rule-based-retargeting/README.md` | ⭐ |
-| **向量优化方法** | `tutorials/03-vector-optimization/README.md` | ⭐⭐ |
+| **学习 FK/IK 原理** | `examples/tutorials/01-fk-ik-basics/README.md` | ⭐⭐ |
+| **Rule-based 方法** | `examples/tutorials/02-rule-based-retargeting/README.md` | ⭐ |
+| **向量优化方法** | `examples/tutorials/03-vector-optimization/README.md` | ⭐⭐ |
 | **真实工程代码（OmniHand）** | `../../02_OUR_METHOD/OmniHand_v19/` | ⭐⭐⭐ |
 | **MuJoCo 仿真平台** | `../../omnihand_mujoco/` | ⭐⭐⭐ |
 

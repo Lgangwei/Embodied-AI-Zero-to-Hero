@@ -39,7 +39,7 @@ def main():
     fig.text(0.5, 0.02, "示意曲线——并非已完成的 SAC+HER 基准结果",
              ha="center", fontsize=10, style="italic", color="#555555")
     fig.tight_layout(rect=[0, 0.05, 1, 1])
-    out_path = Path(__file__).resolve().parents[1] / "assets" / "demos" / "learning_curves-cn.png"
+    out_path = Path(__file__).resolve().parents[1] / "docs/assets/demos" / "learning_curves-cn.png"
     fig.savefig(out_path, dpi=150, bbox_inches="tight")
     plt.close(fig)
     print(f"Saved Chinese RL curves to {out_path}")

@@ -17,7 +17,7 @@ from typing import Any
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-MANIFEST_PATH = REPO_ROOT / "pipelines" / "manifest.json"
+MANIFEST_PATH = REPO_ROOT / "curriculum" / "pipelines" / "manifest.json"
 VALID_STATUSES = {
     "smoke-tested",
     "interface-tested",
