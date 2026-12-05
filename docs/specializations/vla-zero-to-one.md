@@ -4,11 +4,9 @@
 
 **English · [简体中文](vla-zero-to-one-cn.md) · [Specialization home](README.md)**
 
-This is the canonical VLA track. Its goal is not “run a large checkpoint once,” but understand every contract between synchronized robot data and closed-loop action, implement the principal algorithm families, and know when a VLA is the wrong choice.
+Use this project guide to build a matched policy baseline and decide what evidence to collect. For a first study pass, start with the [VLA learning hub](../01-what-is-vla.md), the [worked systems lesson](../learning-core/09-vla-systems.md), and its [numerical attention example](../32-vla-attention-lab.md). The [ten-view framework](../31-vla-concept-map.md) is a terminology reference. These lessons are Chinese-led.
 
-**Updated 2026-11-15:** [Illustrated VLA systems lesson](../learning-core/09-vla-systems.md) · [Primary-source reading](../30-vla-research-guide.md) · [Data](../21-vla-dataset-organization.md) · [Fine-tuning](../28-smolvla-gpu-finetuning-runbook.md) · [Deployment](../20-vla-deployment-guide.md). These detailed guides are Chinese-led. Define the input/output and action contracts, then calculate a timing budget with the [seventh bilingual experiment](../learning-lab.md#vla).
-
-**Concept orientation (Chinese-led):** [Ten views of VLA terminology](../31-vla-concept-map.md) · [A numerical attention explorer](../32-vla-attention-lab.md). Separate model categories, modules, architectures, training and tools before comparing algorithms.
+The engineering references cover [data](../21-vla-dataset-organization.md), [fine-tuning](../28-smolvla-gpu-finetuning-runbook.md), and [deployment](../20-vla-deployment-guide.md). Use the [bilingual action-contract experiment](../learning-lab.md#vla) to check timing and the [primary-source reading guide](../30-vla-research-guide.md) to choose baselines.
 
 ## 1. Exit contract
 
@@ -181,27 +179,11 @@ A continuous head predicts the whole chunk in parallel. [OpenVLA-OFT](https://ar
 
 ### 4.8 Diffusion action model
 
-For a simplified noise-prediction formulation:
-
-$$
-x_\tau=\sqrt{\bar\alpha_\tau}A+\sqrt{1-\bar\alpha_\tau}\epsilon,
-\qquad
-\mathcal L_{\text{diff}}=\|\epsilon-\epsilon_\theta(x_\tau,\tau,c_t)\|^2.
-$$
-
-[Diffusion Policy](https://arxiv.org/abs/2303.04137) motivates this family for multimodal, high-dimensional action distributions with receding-horizon control. Its disadvantages are iterative inference and additional schedule/sampler choices. Compare under equal observation, data, chunk, and execution budgets.
+[Diffusion Policy](https://arxiv.org/abs/2303.04137) uses conditional denoising to generate an action chunk. The [action-generation lesson, sections 4–5](../33-il-action-generation.md), works through the noise target and sampling steps in Chinese. Compare iterative inference with other heads at fixed observations, demonstrations, prediction horizon, and execution budget.
 
 ### 4.9 Flow matching action expert
 
-In a simple conditional flow-matching path, sample noise $x_0$, a data action chunk $x_1=A$, and time $\tau$:
-
-$$
-x_\tau=(1-\tau)x_0+\tau x_1,\quad
-u_\tau=x_1-x_0,\quad
-\mathcal L_{\text{FM}}=\|v_\theta(x_\tau,\tau,c_t)-u_\tau\|^2.
-$$
-
-Inference numerically integrates the learned vector field. [π0](https://arxiv.org/abs/2410.24164) and [SmolVLA](https://arxiv.org/abs/2506.01844) use flow-based continuous action generation, but their architecture and training details are not interchangeable. Sampling speed must be measured end to end; “flow” is not a universal latency guarantee.
+Flow matching learns a conditional vector field. Inference integrates it numerically using the model's time convention. See the [action-generation lesson, sections 6–7](../33-il-action-generation.md), for the worked derivation. Compare [π₀](https://arxiv.org/abs/2410.24164) and [SmolVLA](https://arxiv.org/abs/2506.01844) using their own action-head implementations, step counts, and measured end-to-end latency.
 
 ## 5. How to choose an algorithm
 

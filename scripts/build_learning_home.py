@@ -54,11 +54,18 @@ def home(graph: dict, zh: bool) -> str:
     ]
     for cn, en, path, description_cn, description_en in [
         (
+            "顺着课程学",
+            "Follow the sequence",
+            "learning-core/README.md" if zh else curriculum,
+            "用九章课程串起机器学习、模仿学习、接触和 VLA。首次学可按章完成算例与练习。",
+            "Follow the staged curriculum. Each stage links its core lessons, exercises and checkpoints.",
+        ),
+        (
             "查懂一个概念",
             "Understand a concept",
             "knowledge-atlas/index.md",
-            "从 45 章、201 个小节中定位前置知识；先读小节，必要时展开整章。",
-            "Find a prerequisite across 45 chapters and 201 short lessons. The illustrated companion is Chinese-led.",
+            "按主题查定义、图解和前置知识。九大领域与全部章节集中在图解索引。",
+            "Look up a definition, worked example or prerequisite in the illustrated Chinese-led atlas.",
         ),
         (
             "做一次交互实验",
@@ -67,70 +74,40 @@ def home(graph: dict, zh: bool) -> str:
             "改坐标、关节、控制、延迟或夹持力，先预测，再看图中的变化。",
             "Change a frame, joint, controller, delay or grip force. Predict first, then inspect the change.",
         ),
-        (
-            "搭建一个闭环",
-            "Build a closed loop",
-            f"pipelines/{overview}",
-            "已有基础？选择 Pipeline，按输入、阶段、产物和失败记录动手。",
-            "Ready to build? Choose a Pipeline and follow its inputs, stages, artifacts and failure records.",
-        ),
     ]:
         lines += [
             f'<section class="study-home-path" markdown="1">\n\n### [{t(cn, en)}]({path})\n\n{t(description_cn, description_en)}\n\n</section>'
         ]
     lines += [
         "</div>",
-        f"## {t('补齐机器学习到具身策略的桥梁', 'Bridge ML foundations and embodied policies')}",
-        t(
-            "九章补充课，从机器学习、反传、模仿学习与强化学习，走到接触、重定向和完整 VLA 系统。每章有算例、图解与自测，配套无需 GPU 的实验。",
-            "A nine-lesson Chinese-led course connects ML, backpropagation, imitation and RL to contact, retargeting and VLA systems, with worked examples, diagrams and CPU-only experiments.",
-        ),
-        link("进入九章桥梁课程", "Open the nine-lesson course (Chinese)", "learning-core/README.md"),
-        link("接触与残差新课", "Contact and residual correction (Chinese)", "learning-core/08-contact-retargeting.md")
-        + " · " + link("动手调节双指夹持", "Try the pinch experiment", f"{lab}#contact"),
-        link("VLA 系统新课", "VLA systems lesson (Chinese)", "learning-core/09-vla-systems.md")
-        + " · " + link("VLA 动作与时序交互", "Try the VLA experiment", f"{lab}#vla")
-        + " · " + link("11/15 一手来源研究导读", "VLA research guide, Nov 15 (Chinese)", "30-vla-research-guide.md"),
-        link("打开 VLA 知识框架图", "VLA knowledge framework (Chinese)", "31-vla-concept-map.md")
-        + " · " + link("一步一步看 Attention 数值", "Explore attention numerically (Chinese)", "32-vla-attention-lab.md"),
-        link("ACT、Diffusion Policy 与 Flow Matching：从训练到动作生成动画", "ACT, Diffusion Policy and Flow Matching: training and animated generation (Chinese)", "33-il-action-generation.md"),
+        f"## {t('从基础进入专项', 'Choose a specialization')}",
+        link("VLA 学习入口", "VLA study guide (Chinese)", "01-what-is-vla.md")
+        + " · " + link("WAM 从零到一", "WAM Zero to One", "specializations/wam-zero-to-one-cn.md", "specializations/wam-zero-to-one.md")
+        + ("" if zh else " · " + link("九章桥梁课程", "Nine-lesson ML bridge (Chinese)", "learning-core/README.md")),
         f"## {t('六个阶段，逐步进入完整系统', 'Six stages toward a complete system')}",
         t(
             "下面是能力顺序，不是按阅读时长发证书。每章仍有自己的前置知识；完成一个阶段要提交相应证据。",
             "These are capability stages, not time-based certificates. Check each chapter’s prerequisites and retain the required evidence.",
         ),
-        f"[{t('查看完整课程与验收安排', 'Open the curriculum and assessment plan')}]({curriculum})",
+        (f"[各阶段课程与验收要求]({curriculum})" if zh else
+         "Use these outcomes to select your entry point in the staged curriculum above."),
     ]
     for stage in graph["stages"]:
-        relevant = [n for n in graph["nodes"] if n["stage"] == stage["id"]]
         lines += [
             f'<section class="study-stage" id="stage-{stage["id"]}" markdown="1">',
             f'<span class="study-stage-mark">L{stage["id"]}</span>',
             '<div markdown="1">',
             f"### {stage['title_zh'] if zh else stage['title']}",
             stage["exit_zh"] if zh else stage["exit"],
-            " · ".join(
-                f"[{n['title_zh'] if zh else n['title']}](knowledge-atlas/{n['id']}/index.md)"
-                for n in relevant[:3]
-            ),
+            "</div>",
+            "</section>",
         ]
-        if len(relevant) > 3:
-            lines += [
-                f'<details markdown="1">\n<summary>{t("查看本阶段其余章节", "Other chapters in this stage")}</summary>\n\n'
-                + "\n".join(
-                    f"- [{n['title_zh'] if zh else n['title']}](knowledge-atlas/{n['id']}/index.md)"
-                    for n in relevant[3:]
-                )
-                + "\n\n</details>"
-            ]
-        lines += ["</div>", "</section>"]
     lines += [
-        f"## {t('准备好了，再进入专项与科研', 'Move into specialization when ready')}",
+        f"## {t('动手做项目', 'Build a project')}",
         link(
-            "VLA 与 WAM 专项",
-            "VLA and WAM tracks",
-            "specializations/README_CN.md",
-            "specializations/README.md",
+            "工程管线与实验产物",
+            "Pipelines and project artifacts",
+            f"pipelines/{overview}",
         )
         + " · "
         + link(
@@ -143,16 +120,10 @@ def home(graph: dict, zh: bool) -> str:
         + link("环境配置", "Environment setup", "setup/README_CN.md", "setup/README.md"),
         f"## {t('怎样判断自己真的懂了？', 'How do you know you understand?')}",
         t(
-            "能解释输入与单位，独立完成算例，改变条件后预测结果，并用代码或实验记录验证。看完文章、查看答案和记住阅读位置都不等于通过验收。",
-            "Explain the inputs and units, solve an example independently, predict a changed condition, then verify with code or an experiment record. Reading a page, opening an answer or saving a bookmark is not a passed assessment.",
+            "解释输入与单位，独立完成算例，改变条件后预测结果，并用代码或实验记录验证。",
+            "Explain the inputs and units, solve an example, predict a changed condition, and verify with an experiment record.",
         ),
-        f"[{t('学习验收', 'Assessment')}]({assessment}) · [{t('证据边界', 'Evidence boundaries')}](VALIDATION.md) · [{t('已有基准', 'Recorded benchmark')}](benchmark_report.md) · [{t('原始来源', 'Primary sources')}](SOURCES.md)",
-        '<p class="study-home-small">'
-        + t(
-            "教学示例、仿真结果与真机验证分别陈述；低一层证据不能自动推出高一层结论。",
-            "Teaching examples, simulation results and hardware validation are separate evidence levels. A lower level does not establish a higher one.",
-        )
-        + "</p>",
+        f"[{t('学习验收', 'Assessment')}]({assessment}) · [{t('证据边界', 'Evidence boundaries')}](VALIDATION.md)",
         "</div>",
     ]
     return "\n\n".join(lines) + "\n"

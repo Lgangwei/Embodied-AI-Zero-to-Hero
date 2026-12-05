@@ -11,14 +11,18 @@ from scripts import build_learning_home
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_generated_homes_preserve_every_stage_and_chapter():
+def test_generated_homes_preserve_stages_and_defer_the_chapter_catalog():
     graph = json.loads((ROOT / "knowledge/manifest.json").read_text(encoding="utf-8"))
+    atlas = (ROOT / "docs/knowledge-atlas/index.md").read_text(encoding="utf-8")
+    assert all(f"]({node['id']}/index.md)" in atlas for node in graph["nodes"])
     for zh, name in ((True, "index_cn.md"), (False, "index.md")):
         source = (ROOT / "docs" / name).read_text(encoding="utf-8")
         assert source == build_learning_home.home(graph, zh)
         assert source.count('class="study-stage"') == 6
-        for node in graph["nodes"]:
-            assert f"knowledge-atlas/{node['id']}/index.md" in source
+        for stage in graph["stages"]:
+            assert f'id="stage-{stage["id"]}"' in source
+        assert source.count("](knowledge-atlas/index.md)") == 1
+        assert not any(f"knowledge-atlas/{node['id']}/index.md" in source for node in graph["nodes"])
         assert 'class="study-resume" hidden' in source
         assert "VALIDATION.md" in source
 

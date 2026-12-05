@@ -48,9 +48,17 @@ hide:
 
 <section class="study-home-path" markdown="1">
 
+### [顺着课程学](learning-core/README.md)
+
+用九章课程串起机器学习、模仿学习、接触和 VLA。首次学可按章完成算例与练习。
+
+</section>
+
+<section class="study-home-path" markdown="1">
+
 ### [查懂一个概念](knowledge-atlas/index.md)
 
-从 45 章、201 个小节中定位前置知识；先读小节，必要时展开整章。
+按主题查定义、图解和前置知识。九大领域与全部章节集中在图解索引。
 
 </section>
 
@@ -62,35 +70,17 @@ hide:
 
 </section>
 
-<section class="study-home-path" markdown="1">
-
-### [搭建一个闭环](pipelines/README_CN.md)
-
-已有基础？选择 Pipeline，按输入、阶段、产物和失败记录动手。
-
-</section>
-
 </div>
 
-## 补齐机器学习到具身策略的桥梁
+## 从基础进入专项
 
-九章补充课，从机器学习、反传、模仿学习与强化学习，走到接触、重定向和完整 VLA 系统。每章有算例、图解与自测，配套无需 GPU 的实验。
-
-[进入九章桥梁课程](learning-core/README.md)
-
-[接触与残差新课](learning-core/08-contact-retargeting.md) · [动手调节双指夹持](learning-lab-cn.md#contact)
-
-[VLA 系统新课](learning-core/09-vla-systems.md) · [VLA 动作与时序交互](learning-lab-cn.md#vla) · [11/15 一手来源研究导读](30-vla-research-guide.md)
-
-[打开 VLA 知识框架图](31-vla-concept-map.md) · [一步一步看 Attention 数值](32-vla-attention-lab.md)
-
-[ACT、Diffusion Policy 与 Flow Matching：从训练到动作生成动画](33-il-action-generation.md)
+[VLA 学习入口](01-what-is-vla.md) · [WAM 从零到一](specializations/wam-zero-to-one-cn.md)
 
 ## 六个阶段，逐步进入完整系统
 
 下面是能力顺序，不是按阅读时长发证书。每章仍有自己的前置知识；完成一个阶段要提交相应证据。
 
-[查看完整课程与验收安排](curriculum_cn.md)
+[各阶段课程与验收要求](curriculum_cn.md)
 
 <section class="study-stage" id="stage-0" markdown="1">
 
@@ -101,8 +91,6 @@ hide:
 ### 入门与工具
 
 能够运行、检查并记录一个确定性的仓库任务。
-
-[Python、NumPy 与张量形状](knowledge-atlas/computing-python-numpy/index.md) · [接口、配置与测试](knowledge-atlas/computing-software-contracts/index.md) · [实验流程与溯源](knowledge-atlas/computing-experiment-workflow/index.md)
 
 </div>
 
@@ -118,17 +106,6 @@ hide:
 
 能够写出假设、完成推导并用数值实验验证。
 
-[线性代数与最小二乘](knowledge-atlas/math-linear-algebra/index.md) · [概率、估计与不确定性](knowledge-atlas/math-probability-statistics/index.md) · [目标、约束与优化](knowledge-atlas/math-optimization/index.md)
-
-<details markdown="1">
-<summary>查看本阶段其余章节</summary>
-
-- [数值稳定性与离散化](knowledge-atlas/math-numerical-stability/index.md)
-- [坐标系与变换链](knowledge-atlas/robot-coordinate-frames/index.md)
-- [SO(3)、SE(3) 与旋转表示](knowledge-atlas/robot-so3-se3/index.md)
-
-</details>
-
 </div>
 
 </section>
@@ -142,23 +119,6 @@ hide:
 ### 机器人闭环
 
 能够连接状态、动力学、感知、控制与安全约束。
-
-[正运动学、Jacobian 与 IK](knowledge-atlas/robot-kinematics/index.md) · [刚体动力学与积分](knowledge-atlas/robot-rigid-body-dynamics/index.md) · [接触、摩擦与抓取稳定性](knowledge-atlas/robot-contact-friction/index.md)
-
-<details markdown="1">
-<summary>查看本阶段其余章节</summary>
-
-- [驱动、传动与限制](knowledge-atlas/robot-actuation-transmission/index.md)
-- [传感器模型与观测语义](knowledge-atlas/system-sensor-models/index.md)
-- [标定与时间同步](knowledge-atlas/system-calibration-synchronization/index.md)
-- [滤波、融合与状态估计](knowledge-atlas/system-state-estimation/index.md)
-- [反馈、轨迹与饱和](knowledge-atlas/system-feedback-control/index.md)
-- [力、阻抗与柔顺交互](knowledge-atlas/system-force-compliance/index.md)
-- [频率、看门狗、状态机与安全](knowledge-atlas/system-realtime-safety/index.md)
-- [URDF、MJCF、资源与模型溯源](knowledge-atlas/sim-model-formats/index.md)
-- [场景动力学、接触与可观测性](knowledge-atlas/sim-scene-dynamics/index.md)
-
-</details>
 
 </div>
 
@@ -174,23 +134,6 @@ hide:
 
 能够训练或执行策略，并保留数据与模型溯源信息。
 
-[任务定义、复位、扰动与随机化](knowledge-atlas/sim-task-randomization/index.md) · [Episode 协议与多模态对齐](knowledge-atlas/data-episode-schema/index.md) · [数据质量、覆盖与无泄漏切分](knowledge-atlas/data-quality-splits/index.md)
-
-<details markdown="1">
-<summary>查看本阶段其余章节</summary>
-
-- [神经网络与优化循环](knowledge-atlas/learning-neural-networks/index.md)
-- [Transformer 与多模态表示](knowledge-atlas/learning-transformers-multimodal/index.md)
-- [行为克隆与协变量偏移](knowledge-atlas/learning-behavior-cloning/index.md)
-- [动作空间、分块、Token 与扩散](knowledge-atlas/learning-action-representations/index.md)
-- [视觉-语言-动作策略](knowledge-atlas/learning-vla/index.md)
-- [强化学习与后训练](knowledge-atlas/learning-reinforcement-learning/index.md)
-- [MDP、POMDP、奖励与信念](knowledge-atlas/planning-mdp-pomdp/index.md)
-- [运动规划与轨迹优化](knowledge-atlas/planning-motion-trajectory/index.md)
-- [世界模型与预测 rollout](knowledge-atlas/planning-world-models/index.md)
-
-</details>
-
 </div>
 
 </section>
@@ -204,18 +147,6 @@ hide:
 ### 任务智能
 
 能够完成任务闭环，并诊断恢复行为与失败原因。
-
-[跨本体适配与机器人基础模型](knowledge-atlas/learning-cross-embodiment/index.md) · [任务与运动组合](knowledge-atlas/planning-task-and-motion/index.md) · [具身推理、监控与恢复](knowledge-atlas/planning-reasoning-recovery/index.md)
-
-<details markdown="1">
-<summary>查看本阶段其余章节</summary>
-
-- [操作与模仿学习系统](knowledge-atlas/task-manipulation/index.md)
-- [灵巧操作、重定向与遥操作](knowledge-atlas/task-dexterity-teleoperation/index.md)
-- [导航与移动具身智能体](knowledge-atlas/task-navigation/index.md)
-- [运动控制、平衡与人形系统](knowledge-atlas/task-locomotion-humanoids/index.md)
-
-</details>
 
 </div>
 
@@ -231,30 +162,18 @@ hide:
 
 能够在不越过证据边界的前提下做出晋级决策。
 
-[任务指标与失败分类](knowledge-atlas/eval-task-metrics/index.md) · [泛化、鲁棒性与分布偏移](knowledge-atlas/eval-generalization-robustness/index.md) · [统计、消融与负结果](knowledge-atlas/eval-statistics-ablations/index.md)
-
-<details markdown="1">
-<summary>查看本阶段其余章节</summary>
-
-- [系统辨识与 Sim-to-Real](knowledge-atlas/deploy-sim-to-real/index.md)
-- [硬件证据与运行安全](knowledge-atlas/deploy-hardware-gates/index.md)
-
-</details>
-
 </div>
 
 </section>
 
-## 准备好了，再进入专项与科研
+## 动手做项目
 
-[VLA 与 WAM 专项](specializations/README_CN.md) · [七条科研路线](learning-paths/README_CN.md) · [环境配置](setup/README_CN.md)
+[工程管线与实验产物](pipelines/README_CN.md) · [七条科研路线](learning-paths/README_CN.md) · [环境配置](setup/README_CN.md)
 
 ## 怎样判断自己真的懂了？
 
-能解释输入与单位，独立完成算例，改变条件后预测结果，并用代码或实验记录验证。看完文章、查看答案和记住阅读位置都不等于通过验收。
+解释输入与单位，独立完成算例，改变条件后预测结果，并用代码或实验记录验证。
 
-[学习验收](assessment-cn.md) · [证据边界](VALIDATION.md) · [已有基准](benchmark_report.md) · [原始来源](SOURCES.md)
-
-<p class="study-home-small">教学示例、仿真结果与真机验证分别陈述；低一层证据不能自动推出高一层结论。</p>
+[学习验收](assessment-cn.md) · [证据边界](VALIDATION.md)
 
 </div>

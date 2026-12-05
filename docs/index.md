@@ -48,9 +48,17 @@ Start with arrays and coordinates. Each short lesson explains one concept with a
 
 <section class="study-home-path" markdown="1">
 
+### [Follow the sequence](curriculum.md)
+
+Follow the staged curriculum. Each stage links its core lessons, exercises and checkpoints.
+
+</section>
+
+<section class="study-home-path" markdown="1">
+
 ### [Understand a concept](knowledge-atlas/index.md)
 
-Find a prerequisite across 45 chapters and 201 short lessons. The illustrated companion is Chinese-led.
+Look up a definition, worked example or prerequisite in the illustrated Chinese-led atlas.
 
 </section>
 
@@ -62,35 +70,17 @@ Change a frame, joint, controller, delay or grip force. Predict first, then insp
 
 </section>
 
-<section class="study-home-path" markdown="1">
-
-### [Build a closed loop](pipelines/README.md)
-
-Ready to build? Choose a Pipeline and follow its inputs, stages, artifacts and failure records.
-
-</section>
-
 </div>
 
-## Bridge ML foundations and embodied policies
+## Choose a specialization
 
-A nine-lesson Chinese-led course connects ML, backpropagation, imitation and RL to contact, retargeting and VLA systems, with worked examples, diagrams and CPU-only experiments.
-
-[Open the nine-lesson course (Chinese)](learning-core/README.md)
-
-[Contact and residual correction (Chinese)](learning-core/08-contact-retargeting.md) · [Try the pinch experiment](learning-lab.md#contact)
-
-[VLA systems lesson (Chinese)](learning-core/09-vla-systems.md) · [Try the VLA experiment](learning-lab.md#vla) · [VLA research guide, Nov 15 (Chinese)](30-vla-research-guide.md)
-
-[VLA knowledge framework (Chinese)](31-vla-concept-map.md) · [Explore attention numerically (Chinese)](32-vla-attention-lab.md)
-
-[ACT, Diffusion Policy and Flow Matching: training and animated generation (Chinese)](33-il-action-generation.md)
+[VLA study guide (Chinese)](01-what-is-vla.md) · [WAM Zero to One](specializations/wam-zero-to-one.md) · [Nine-lesson ML bridge (Chinese)](learning-core/README.md)
 
 ## Six stages toward a complete system
 
 These are capability stages, not time-based certificates. Check each chapter’s prerequisites and retain the required evidence.
 
-[Open the curriculum and assessment plan](curriculum.md)
+Use these outcomes to select your entry point in the staged curriculum above.
 
 <section class="study-stage" id="stage-0" markdown="1">
 
@@ -101,8 +91,6 @@ These are capability stages, not time-based certificates. Check each chapter’s
 ### Orientation and tools
 
 Run, inspect, and record a deterministic repository task.
-
-[Python, NumPy, and tensor shapes](knowledge-atlas/computing-python-numpy/index.md) · [Interfaces, configuration, and tests](knowledge-atlas/computing-software-contracts/index.md) · [Experiment workflow and provenance](knowledge-atlas/computing-experiment-workflow/index.md)
 
 </div>
 
@@ -118,17 +106,6 @@ Run, inspect, and record a deterministic repository task.
 
 Derive assumptions and verify them numerically.
 
-[Linear algebra and least squares](knowledge-atlas/math-linear-algebra/index.md) · [Probability, estimation, and uncertainty](knowledge-atlas/math-probability-statistics/index.md) · [Objectives, constraints, and optimization](knowledge-atlas/math-optimization/index.md)
-
-<details markdown="1">
-<summary>Other chapters in this stage</summary>
-
-- [Numerical stability and discretization](knowledge-atlas/math-numerical-stability/index.md)
-- [Coordinate frames and transform chains](knowledge-atlas/robot-coordinate-frames/index.md)
-- [SO(3), SE(3), and rotation representations](knowledge-atlas/robot-so3-se3/index.md)
-
-</details>
-
 </div>
 
 </section>
@@ -142,23 +119,6 @@ Derive assumptions and verify them numerically.
 ### Robot closed loop
 
 Connect state, dynamics, sensing, control, and safety.
-
-[Forward kinematics, Jacobians, and IK](knowledge-atlas/robot-kinematics/index.md) · [Rigid-body dynamics and integration](knowledge-atlas/robot-rigid-body-dynamics/index.md) · [Contact, friction, and grasp stability](knowledge-atlas/robot-contact-friction/index.md)
-
-<details markdown="1">
-<summary>Other chapters in this stage</summary>
-
-- [Actuation, transmission, and limits](knowledge-atlas/robot-actuation-transmission/index.md)
-- [Sensor models and observation semantics](knowledge-atlas/system-sensor-models/index.md)
-- [Calibration and time synchronization](knowledge-atlas/system-calibration-synchronization/index.md)
-- [Filtering, fusion, and state estimation](knowledge-atlas/system-state-estimation/index.md)
-- [Feedback, trajectories, and saturation](knowledge-atlas/system-feedback-control/index.md)
-- [Force, impedance, and compliant interaction](knowledge-atlas/system-force-compliance/index.md)
-- [Rates, watchdogs, state machines, and safety](knowledge-atlas/system-realtime-safety/index.md)
-- [URDF, MJCF, assets, and model provenance](knowledge-atlas/sim-model-formats/index.md)
-- [Scene dynamics, contacts, and observability](knowledge-atlas/sim-scene-dynamics/index.md)
-
-</details>
 
 </div>
 
@@ -174,23 +134,6 @@ Connect state, dynamics, sensing, control, and safety.
 
 Train or execute a policy while retaining data and model provenance.
 
-[Task definition, reset, perturbation, and randomization](knowledge-atlas/sim-task-randomization/index.md) · [Episode schema and multimodal alignment](knowledge-atlas/data-episode-schema/index.md) · [Data quality, coverage, and leakage-free splits](knowledge-atlas/data-quality-splits/index.md)
-
-<details markdown="1">
-<summary>Other chapters in this stage</summary>
-
-- [Neural networks and optimization loops](knowledge-atlas/learning-neural-networks/index.md)
-- [Transformers and multimodal representations](knowledge-atlas/learning-transformers-multimodal/index.md)
-- [Behavior cloning and covariate shift](knowledge-atlas/learning-behavior-cloning/index.md)
-- [Action spaces, chunks, tokens, and diffusion](knowledge-atlas/learning-action-representations/index.md)
-- [Vision-language-action policies](knowledge-atlas/learning-vla/index.md)
-- [Reinforcement learning and post-training](knowledge-atlas/learning-reinforcement-learning/index.md)
-- [MDP, POMDP, reward, and belief](knowledge-atlas/planning-mdp-pomdp/index.md)
-- [Motion planning and trajectory optimization](knowledge-atlas/planning-motion-trajectory/index.md)
-- [World models and predictive rollouts](knowledge-atlas/planning-world-models/index.md)
-
-</details>
-
 </div>
 
 </section>
@@ -204,18 +147,6 @@ Train or execute a policy while retaining data and model provenance.
 ### Task intelligence
 
 Close the loop on a task and diagnose recovery and failure.
-
-[Cross-embodiment adaptation and robot foundation models](knowledge-atlas/learning-cross-embodiment/index.md) · [Task and motion composition](knowledge-atlas/planning-task-and-motion/index.md) · [Embodied reasoning, monitoring, and recovery](knowledge-atlas/planning-reasoning-recovery/index.md)
-
-<details markdown="1">
-<summary>Other chapters in this stage</summary>
-
-- [Manipulation and imitation-learning systems](knowledge-atlas/task-manipulation/index.md)
-- [Dexterity, retargeting, and teleoperation](knowledge-atlas/task-dexterity-teleoperation/index.md)
-- [Navigation and mobile embodied agents](knowledge-atlas/task-navigation/index.md)
-- [Locomotion, balance, and humanoid systems](knowledge-atlas/task-locomotion-humanoids/index.md)
-
-</details>
 
 </div>
 
@@ -231,30 +162,18 @@ Close the loop on a task and diagnose recovery and failure.
 
 Make a promotion decision without crossing the available evidence boundary.
 
-[Task metrics and failure taxonomies](knowledge-atlas/eval-task-metrics/index.md) · [Generalization, robustness, and distribution shift](knowledge-atlas/eval-generalization-robustness/index.md) · [Statistics, ablations, and negative results](knowledge-atlas/eval-statistics-ablations/index.md)
-
-<details markdown="1">
-<summary>Other chapters in this stage</summary>
-
-- [System identification and Sim-to-Real](knowledge-atlas/deploy-sim-to-real/index.md)
-- [Hardware evidence and operational safety](knowledge-atlas/deploy-hardware-gates/index.md)
-
-</details>
-
 </div>
 
 </section>
 
-## Move into specialization when ready
+## Build a project
 
-[VLA and WAM tracks](specializations/README.md) · [Seven research routes](learning-paths/README.md) · [Environment setup](setup/README.md)
+[Pipelines and project artifacts](pipelines/README.md) · [Seven research routes](learning-paths/README.md) · [Environment setup](setup/README.md)
 
 ## How do you know you understand?
 
-Explain the inputs and units, solve an example independently, predict a changed condition, then verify with code or an experiment record. Reading a page, opening an answer or saving a bookmark is not a passed assessment.
+Explain the inputs and units, solve an example, predict a changed condition, and verify with an experiment record.
 
-[Assessment](assessment.md) · [Evidence boundaries](VALIDATION.md) · [Recorded benchmark](benchmark_report.md) · [Primary sources](SOURCES.md)
-
-<p class="study-home-small">Teaching examples, simulation results and hardware validation are separate evidence levels. A lower level does not establish a higher one.</p>
+[Assessment](assessment.md) · [Evidence boundaries](VALIDATION.md)
 
 </div>

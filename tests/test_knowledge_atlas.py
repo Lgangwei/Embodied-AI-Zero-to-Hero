@@ -51,13 +51,17 @@ def test_committed_outputs_are_current_and_deterministic(curriculum):
     assert "not exhaustive" in coverage["boundary"]
 
 
-def test_each_original_lesson_and_navigation_link_to_its_close_up(curriculum):
+def test_each_original_lesson_and_atlas_index_link_to_its_close_up(curriculum):
     graph, _, _ = curriculum
     nav = (ROOT / "mkdocs.yml").read_text(encoding="utf-8")
+    catalog = (atlas.LESSONS / "index.md").read_text(encoding="utf-8")
+    assert "knowledge-atlas/index.md" in nav
     for node in graph["nodes"]:
         source = (ROOT / node["document"]).read_text(encoding="utf-8")
-        assert f"knowledge-atlas/{node['id']}/index.md" in source
-        assert f"knowledge-atlas/{node['id']}/index.md" in nav
+        chapter = f"{node['id']}/index.md"
+        assert f"knowledge-atlas/{chapter}" in source
+        assert f"]({chapter})" in catalog
+        assert f"knowledge-atlas/{chapter}" not in nav
 
 
 def test_figures_are_responsive_accessible_and_source_paths_resolve(curriculum):

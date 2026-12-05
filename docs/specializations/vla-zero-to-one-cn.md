@@ -4,11 +4,9 @@
 
 **[English](vla-zero-to-one.md) · 简体中文 · [专项首页](README_CN.md)**
 
-这是仓库的 VLA 规范主线。目标不是“成功调用一次大模型 checkpoint”，而是理解从同步机器人数据到闭环动作之间的全部合同，能够实现主要算法族，并知道什么时候不应该选择 VLA。
+这份专项手册用于从同步示教数据搭建匹配预算的策略基线，再选择模型与评估方案。第一次学 VLA 可从[学习入口](../01-what-is-vla.md)进入[第 09 课的系统算例](../learning-core/09-vla-systems.md)，用[十维知识框架图](../31-vla-concept-map.md)和 [Attention 数值实验](../32-vla-attention-lab.md)查阅名词。
 
-**2026-11-15 update / 更新：** [VLA 系统图解](../learning-core/09-vla-systems.md) · [研究导读 / primary-source reading](../30-vla-research-guide.md) · [数据 / data](../21-vla-dataset-organization.md) · [微调 / fine-tuning](../28-smolvla-gpu-finetuning-runbook.md) · [部署 / deployment](../20-vla-deployment-guide.md)。先完成输入输出与动作合同，再用[第七个实验 / VLA experiment](../learning-lab-cn.md#vla)手算并核对时间预算。
-
-**读论文的名词入口：** [十维概念地图](../31-vla-concept-map.md) · [Attention 可计算图解](../32-vla-attention-lab.md)。先判断一个词属于哪种视角，再进入算法与部署。
+按项目阶段查工具：[数据组织](../21-vla-dataset-organization.md) → [微调](../28-smolvla-gpu-finetuning-runbook.md) → [部署](../20-vla-deployment-guide.md)。[动作合同时序实验](../learning-lab-cn.md#vla)帮助复算预算，[研究导读](../30-vla-research-guide.md)提供选基线的一手来源。
 
 ## 1. 毕业合同
 
@@ -181,27 +179,11 @@ $$
 
 ### 4.8 Diffusion 动作模型
 
-简化的噪声预测形式为：
-
-$$
-x_\tau=\sqrt{\bar\alpha_\tau}A+\sqrt{1-\bar\alpha_\tau}\epsilon,
-\qquad
-\mathcal L_{\text{diff}}=\|\epsilon-\epsilon_\theta(x_\tau,\tau,c_t)\|^2.
-$$
-
-[Diffusion Policy](https://arxiv.org/abs/2303.04137)展示了这类方法处理多模态、高维动作分布和滚动时域控制的价值。代价是迭代推理以及额外的噪声调度和采样器选择。比较时必须固定观测、数据、Action Chunk 和执行预算。
+[Diffusion Policy](https://arxiv.org/abs/2303.04137)以条件去噪生成动作块。训练目标、噪声调度和采样算例见[动作生成图解第 4–5 节](../33-il-action-generation.md)。项目对照应固定观测、示范、预测与执行长度，再测迭代推理预算和闭环结果。
 
 ### 4.9 Flow Matching Action Expert
 
-在简化条件流匹配路径中，采样噪声 $x_0$、真实动作块 $x_1=A$ 和时间 $\tau$：
-
-$$
-x_\tau=(1-\tau)x_0+\tau x_1,\quad
-u_\tau=x_1-x_0,\quad
-\mathcal L_{\text{FM}}=\|v_\theta(x_\tau,\tau,c_t)-u_\tau\|^2.
-$$
-
-推理时对学习到的向量场进行数值积分。[π0](https://arxiv.org/abs/2410.24164)和 [SmolVLA](https://arxiv.org/abs/2506.01844)都使用流式连续动作生成，但二者架构和训练细节不可互换。必须实测端到端采样速度，不能把“Flow”当成统一的低延迟保证。
+流匹配学习条件向量场，推理时按约定时间方向数值积分。路径与损失的推导见[动作生成图解第 6–7 节](../33-il-action-generation.md)。[π₀](https://arxiv.org/abs/2410.24164)和 [SmolVLA](https://arxiv.org/abs/2506.01844)都使用流匹配，但应分别核对动作头实现、实际步数和端到端时延。
 
 ## 5. 如何选择算法
 
