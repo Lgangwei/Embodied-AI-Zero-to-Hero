@@ -3577,12 +3577,14 @@
 <p><strong>Grounded state and freshness</strong></p>
 <p>一分钟前看见杯子在桌角，不足以决定现在往那里伸手。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>时间戳、观测</p>
 <p><a href="../../planning-task-and-motion/">任务与运动组合</a> · <a href="../../system-state-estimation/">滤波、融合与状态估计</a> · <a href="../../system-realtime-safety/">频率、看门狗、状态机与安全</a></p>
 </details>
 <p><a id="recovery-state-grounding"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>允许年龄取决于环境动态和动作风险，不能把一个阈值推广到所有机器人。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>本轮先重新观察；旧坐标可作为搜索提示，但不能直接充当新动作的可靠目标。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="观测年龄与命令时刻；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3643,12 +3647,14 @@
 </table>
 </details>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>计划文本中出现了物体名称，就代表它已被定位。</p>
 <p><strong>为什么不成立：</strong>语义提及没有给出当前几何证据。</p>
 <p><strong>正确理解：</strong>每个将触发动作的事实都需可追溯的观测或推断。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>静止桌子的几何也必须每0.5 s重新测量吗？</p>
@@ -3657,6 +3663,7 @@
 <p>不一定；阈值需根据事实稳定性与任务风险设计，本例阈值只针对会被移动的杯子。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

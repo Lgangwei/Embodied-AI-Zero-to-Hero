@@ -3577,12 +3577,14 @@
 <p><strong>Resolved configuration</strong></p>
 <p>文件中写 20 Hz，实际运行却是 50 Hz，常常因为命令行覆盖了配置而日志没记录。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>字典与函数参数</p>
 <p><a href="../../computing-python-numpy/">Python、NumPy 与张量形状</a></p>
 </details>
 <p><a id="contract-config-resolution"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>在初始化前验证最终值，再连同运行产物保存，避免只留下被覆盖的旧值。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>回执应保存 50 Hz 及覆盖来源；仅抄文件的 20 Hz 会把周期错记为 0.05 s。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="逐级覆盖得到唯一周期；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3613,12 +3617,14 @@
 <li>其他项目可能使用不同优先级，必须查看其配置合同。</li>
 </ul>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>保存了 YAML 就保存了真实实验设置。</p>
 <p><strong>为什么不成立：</strong>环境变量、默认值和命令行仍可能修改最终参数。</p>
 <p><strong>正确理解：</strong>保存解析后的完整配置，同时保留原配置来源。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>最终 rate=0 Hz 时，是否应先创建控制循环再处理？</p>
@@ -3627,6 +3633,7 @@
 <p>不应。初始化前拒绝非法频率，避免计算 1/rate 或进入没有定义的周期。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

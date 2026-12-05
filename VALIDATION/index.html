@@ -3776,6 +3776,7 @@
 <p><strong>逐点图解 / Concept close-ups：</strong><a href="../knowledge-atlas/deploy-hardware-gates/">硬件证据与运行安全</a>。每个小点配原理、算例、图、自测；这是中文细解，保留英文术语。</p>
 </blockquote>
 <p>DoF does not equate code execution with research success. Every public claim must identify its evidence level, source artifact, and known boundary.</p>
+<p><a id="learn-evidence-ladder" data-tree-zh="证据等级"></a></p>
 <h2 id="evidence-ladder">Evidence ladder<a class="headerlink" href="#evidence-ladder" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3819,6 +3820,7 @@
 </tr>
 </tbody>
 </table>
+<p><a id="learn-smoke-qualifiers" data-tree-en="Smoke-test qualifiers" data-tree-zh="冒烟测试的限定条件"></a></p>
 <h3 id="smoke-qualifiers-smoke">Smoke qualifiers / Smoke 限定词<a class="headerlink" href="#smoke-qualifiers-smoke" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>synthetic-smoke</strong> means a fixed, generated fixture exercises the pipeline and its metrics. It does not add a new evidence level or imply performance on captured sensor data.</li>
@@ -3827,6 +3829,7 @@
 <li>Every smoke artifact must state both what it supports and what it cannot support; those boundaries travel with the metric JSON.</li>
 </ul>
 <p><code>synthetic-smoke</code> 表示固定的合成夹具能够执行管线与指标记录；它不是新的证据等级，也不能推出真实传感器数据上的性能。<code>synthetic-contact-dynamics</code> 表示仿真器确实求解了手—物体接触，但只能支持该夹具内的接触、抬升与保持检查，不能证明策略质量、生产级手型迁移或真机性能。所有 smoke 产物都必须同时记录“可支持的结论”和“不能支持的结论”。</p>
+<p><a id="learn-source-of-truth" data-tree-zh="原始证据来源"></a></p>
 <h2 id="sources-of-truth">Sources of truth<a class="headerlink" href="#sources-of-truth" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3879,6 +3882,7 @@
 </tbody>
 </table>
 <p>Narrative documents summarize these sources and must not override them.</p>
+<p><a id="learn-accuracy-audit" data-tree-zh="准确性审查"></a></p>
 <h2 id="accuracy-audit">Accuracy audit<a class="headerlink" href="#accuracy-audit" title="Permanent link">&para;</a></h2>
 <p>Run before every release or major documentation change:</p>
 <pre><code class="language-bash">python scripts/check_markdown_links.py
@@ -3891,6 +3895,7 @@ python scripts/audit_repository.py
 python -m pytest tests/ -q
 </code></pre>
 <p>The automated audit verifies repository-local links, GitHub-compatible math delimiters, required governance files, knowledge-graph structure, Pipeline and research-route contracts, benchmark consistency, bilingual entry points, source pointers, and declared artifacts. Graph validation proves that identifiers, prerequisites, stages, documents, and coverage are internally consistent; it does not prove learner mastery. The audit also cannot prove the truth of an unexecuted physical experiment or every semantic interpretation of an external source.</p>
+<p><a id="learn-formula-display" data-tree-en="Formula display" data-tree-zh="公式显示"></a></p>
 <h3 id="formula-display">Formula display / 公式显示<a class="headerlink" href="#formula-display" title="Permanent link">&para;</a></h3>
 <p>Encoding checks alone cannot establish readable mathematics. Run the build and inspect its actual formula output:</p>
 <pre><code class="language-bash">python -m mkdocs build --strict --clean
@@ -3899,6 +3904,7 @@ python scripts/check_site_math.py
 <p>The build uses committed, pinned-renderer SVG and semantic MathML, and fails on missing or invalid formulas. The independent HTML audit runs automatically at the end of every normal MkDocs build, including the existing Python-only Pages CI. It requires real formula output on both laboratory pages, rejects visible raw math fallback (including the table of contents) and error nodes, and checks that no runtime math CDN is reintroduced. These are structural checks, <strong>not visual acceptance</strong>.</p>
 <p>Browser acceptance additionally runs <code>node scripts/test_learning_lab_browser.cjs</code> against a locally served build, with Playwright installed. It checks formulas with external resources blocked and JavaScript disabled, repeated bilingual navigation, and 320/360/1440 px layouts. Preserve screenshots and the actual result; do not claim an unexecuted browser check passed. GitHub's Markdown preview is a separate renderer and still needs source-preview verification after changes to mathematical notation.</p>
 <p>乱码验收分为三层：文件编码与美元价格检查、生成网页中的静态公式检查、浏览器实际显示检查。前两层通过不代表第三层已经通过；交互按钮可用也不能证明公式已经渲染。</p>
+<p><a id="learn-benchmark-rules" data-tree-zh="基准评测规则"></a></p>
 <h2 id="benchmark-rules">Benchmark rules<a class="headerlink" href="#benchmark-rules" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Never replace <code>null</code> or “not evaluated” with zero.</li>
@@ -3907,12 +3913,14 @@ python scripts/check_site_math.py
 <li>Report failed and negative results using the same protocol as successful results.</li>
 <li>Regenerate or manually update narrative tables only after changing the machine-readable source.</li>
 </ul>
+<p><a id="learn-hardware-rules" data-tree-zh="硬件执行规则"></a></p>
 <h2 id="hardware-rules">Hardware rules<a class="headerlink" href="#hardware-rules" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Local simulation does not authorize robot motion.</li>
 <li>A real deployment requires calibration, limit checks, watchdog, emergency stop, low-risk commissioning, rollback, and an identified operator.</li>
 <li>“Available model” means an asset exists; “adapter” means interface code exists; neither implies real-robot validation.</li>
 </ul>
+<p><a id="learn-correction" data-tree-zh="勘误流程"></a></p>
 <h2 id="correction-process">Correction process<a class="headerlink" href="#correction-process" title="Permanent link">&para;</a></h2>
 <p>When a conflict is found, preserve the raw artifact, identify the incorrect derived statement, fix the narrative or generator, add a regression test, and record the correction in <code>CHANGELOG.md</code>.</p>
 

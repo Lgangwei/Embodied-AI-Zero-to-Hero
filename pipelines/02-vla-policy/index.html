@@ -3580,6 +3580,7 @@
 
 
 <h1 id="vla-vision-language-action-policy">VLA 策略 / Vision-Language-Action Policy<a class="headerlink" href="#vla-vision-language-action-policy" title="Permanent link">&para;</a></h1>
+<p><a id="learn-english-contract" data-tree-zh="英文合同"></a></p>
 <h2 id="english-contract">English contract<a class="headerlink" href="#english-contract" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Objective:</strong> learn image/language/state-to-action mappings and verify language use through closed-loop evaluation and controlled ablations.</li>
@@ -3589,8 +3590,10 @@
 <li><strong>Evidence:</strong> the included PushCube model is a teaching baseline, not evidence of production-scale VLA performance. Apply the <a href="../../VALIDATION/">validation policy</a>.</li>
 </ul>
 <p>Canonical course: <a href="../../specializations/vla-zero-to-one/">VLA Zero to One</a> · <a href="../../specializations/vla-zero-to-one-cn/">VLA 从零到一</a>. The specialization explains regression, chunking, discrete tokens, diffusion, flow matching, fine-tuning, selection criteria, and controlled ablations; this page remains the executable teaching contract.</p>
+<p><a id="learn-scope" data-tree-en="Objective and scope"></a></p>
 <h2 id="_1">目标与边界<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <p>学习从视觉、语言和机器人状态到动作或动作块的映射，并用闭环任务表现验证语言是否真正影响行为。本地示例是教学型 PushCube 基线，不代表大规模预训练 VLA 的性能。</p>
+<p><a id="learn-inputs" data-tree-en="Prerequisites and inputs"></a></p>
 <h2 id="_2">前置知识与输入<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../../foundations/03-deep-learning-basics/">深度学习基础</a>、<a href="../../foundations/04-transformer-basics/">Transformer</a></li>
@@ -3622,6 +3625,7 @@
   </div>
 </div>
 
+<p><a id="learn-implementation" data-tree-zh="实现步骤"></a></p>
 <h2 id="pipeline">Pipeline<a class="headerlink" href="#pipeline" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3633,42 +3637,44 @@
 </thead>
 <tbody>
 <tr>
-<td>1. Contract</td>
+<td><a id="learn-stage-contract" data-tree-en="Contract" data-tree-zh="接口合同"></a> 1. Contract</td>
 <td>固定相机、状态、动作与语言 schema</td>
 <td>batch 形状和 mask</td>
 </tr>
 <tr>
-<td>2. Dataset</td>
+<td><a id="learn-stage-dataset" data-tree-en="Dataset" data-tree-zh="数据集"></a> 2. Dataset</td>
 <td>划分 episode、归一化、增强</td>
 <td>数据统计和无泄漏 split</td>
 </tr>
 <tr>
-<td>3. Representation</td>
+<td><a id="learn-stage-representation" data-tree-en="Representation" data-tree-zh="表征编码"></a> 3. Representation</td>
 <td>视觉/文本编码，动作连续化或 token 化</td>
 <td>编解码往返误差</td>
 </tr>
 <tr>
-<td>4. Training</td>
+<td><a id="learn-stage-training" data-tree-en="Training" data-tree-zh="策略训练"></a> 4. Training</td>
 <td>BC/序列建模，记录 seed 与 checkpoint</td>
 <td>loss、梯度、验证集曲线</td>
 </tr>
 <tr>
-<td>5. Closed loop</td>
+<td><a id="learn-stage-closed-loop" data-tree-en="Closed loop" data-tree-zh="闭环评估"></a> 5. Closed loop</td>
 <td>在未见初态运行策略</td>
 <td>成功率、时延、安全事件</td>
 </tr>
 <tr>
-<td>6. Ablation</td>
+<td><a id="learn-stage-ablation" data-tree-en="Ablation" data-tree-zh="条件消融"></a> 6. Ablation</td>
 <td>正确/交换/置零语言，视觉或状态基线</td>
 <td>语言条件差距</td>
 </tr>
 </tbody>
 </table>
+<p><a id="learn-execution" data-tree-en="Running the pipeline and collecting artifacts"></a></p>
 <h2 id="_3">运行与产物<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <pre><code class="language-bash">python scripts/run_pipeline.py --run vla-policy
 python scripts/run_pipeline.py --run vla-policy --full
 </code></pre>
 <p>入口：<a href="../../examples/unified_pushcube_vla.py">unified_pushcube_vla.py</a>。产物位于 <code>results/pipelines/vla/</code>，包括策略权重与 <code>vla_results.json</code>。完整训练前先检查 <a href="../../24-action-representation-and-tokenization/">动作表示与 token 化</a>。</p>
+<p><a id="learn-acceptance" data-tree-en="Acceptance checks"></a></p>
 <h2 id="_4">验收门槛<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <ul>
 <li>先用极小数据过拟合，证明目标、mask 与动作对齐正确。</li>
@@ -3677,6 +3683,7 @@ python scripts/run_pipeline.py --run vla-policy --full
 <li>推理时延和动作频率满足部署预算，输出经限幅和安全过滤。</li>
 </ul>
 <p>常见失败：图像与动作错一帧、训练/评估归一化不同、动作块执行重叠、只报告最好 seed、语言被模型忽略。</p>
+<p><a id="learn-algorithm-selection" data-tree-en="Algorithm selection"></a></p>
 <h2 id="_5">算法选择入口<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <p>先用当前任务约束筛选算法族，再把输出当作需要验证的起始假设：</p>
 <pre><code class="language-bash">python scripts/select_vla_wam_algorithm.py --goal multimodal-action --compute single-gpu --data multi-task --latency soft

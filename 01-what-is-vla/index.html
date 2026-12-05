@@ -3621,6 +3621,7 @@
 <p>VLA（视觉、语言、动作）把图像和指令等条件变成机器人动作。以“把红杯放到左侧托盘”为例，视觉用于区分杯子和位置，语言指定要移动哪一个，本体状态描述机械臂当前构型。历史、深度和触觉是否参与，要查模型的实际输入。VLM 可以生成描述，也可以像 CLIP、SigLIP 一样提供图文表征或相似度。VLA 的输出还需按具体控制器规定的单位、坐标和时序执行。</p>
 <p><a id="1" name="1-先看一个杯子任务"></a></p>
 <p><strong>第一次学 VLA</strong>：从<a href="../learning-core/09-vla-systems/">第 09 课的红蓝杯算例</a>顺着观测、动作、训练与闭环评测走一遍。还没学过张量与模仿学习，可先读<a href="../learning-core/">九章桥梁课</a>的第 01–06 课。</p>
+<p><a id="learn-choose-next" data-tree-en="Choose a VLA learning route"></a></p>
 <h2 id="_1">按当前问题继续<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3663,6 +3664,7 @@
 </tr>
 </tbody>
 </table>
+<p><a id="learn-model-comparison" data-tree-en="Compare real VLA action heads"></a></p>
 <h2 id="_2">对照一个真实模型<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <p>按动作输出对照<a href="https://arxiv.org/abs/2406.09246">原始 OpenVLA</a>的离散动作 token、<a href="https://openvla-oft.github.io/">OpenVLA-OFT</a>的连续并行动作块、<a href="https://arxiv.org/abs/2405.12213">Octo</a>的扩散动作头，以及<a href="https://arxiv.org/abs/2410.24164">π₀</a>与 <a href="https://arxiv.org/abs/2506.01844">SmolVLA</a>的流匹配动作头。OFT 的实验协议见<a href="https://arxiv.org/abs/2502.19645">论文</a>。一次比较至少写清模型实际使用的观测、动作表示、训练目标和执行时序。</p>
 <p>想直接做数值练习，从仓库根目录运行 <code>python examples/vla_contract_lab.py --json</code>。这份<a href="../examples/vla_contract_lab.py">练习</a>只需 NumPy，检查单位变换、动作 mask 和语言对照的教学设定。</p>

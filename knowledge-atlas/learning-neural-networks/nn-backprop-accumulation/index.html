@@ -3577,12 +3577,14 @@
 <p><strong>Backpropagation and gradient accumulation</strong></p>
 <p>共享参数能通过多条路径影响损失，遗漏一条就会得到错误更新方向或大小。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>链式法则、计算图</p>
 <p><a href="../../math-linear-algebra/">线性代数与最小二乘</a> · <a href="../../math-optimization/">目标、约束与优化</a></p>
 </details>
 <p><a id="nn-backprop-accumulation"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>自动微分负责累计梯度；训练循环还需按设计清零或有意累积，再由优化器更新参数。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>若不更新参数且未清零，对同样数据重新前向再反向，累计梯度可变成52；这不是模型自动学得更快，也不等于可对已释放的同一计算图直接反向两次。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="共享参数收到的分支梯度；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3639,12 +3643,14 @@
 </table>
 </details>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>调用backward就已经修改模型权重。</p>
 <p><strong>为什么不成立：</strong>backward主要计算与累计梯度，参数更新由optimizer.step等操作完成。</p>
 <p><strong>正确理解：</strong>分清前向、清梯度、反向和更新四个职责。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>若只保留第二条分支，w=1时梯度是多少？</p>
@@ -3653,6 +3659,7 @@
 <p>18；共享参数梯度的26来自两条实际存在的依赖路径。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

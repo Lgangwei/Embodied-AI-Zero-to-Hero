@@ -3577,12 +3577,14 @@
 <p><strong>Physics steps and control decimation</strong></p>
 <p>仿真器可能每毫秒推进，策略却每几十毫秒才输出动作；两种频率不能混为一谈。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>积分步长、动作接口</p>
 <p><a href="../../sim-model-formats/">URDF、MJCF、资源与模型溯源</a> · <a href="../../robot-contact-friction/">接触、摩擦与抓取稳定性</a></p>
 </details>
 <p><a id="sim-substeps-control-rate"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>改变n会改变闭环反馈间隔、episode步数与奖励累计方式，而不只是加速代码。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>一段1 s运动包含500物理步但仅50策略动作。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="一条动作覆盖多个物理步；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3648,12 +3652,14 @@
 </table>
 </details>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>仿真500 Hz，所以策略也是500 Hz。</p>
 <p><strong>为什么不成立：</strong>策略可能跨多个物理步保持同一命令。</p>
 <p><strong>正确理解：</strong>分别记录physics rate、control rate和实际推理时序。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>保持0.002 s物理步长，把n改成20，策略频率是多少？</p>
@@ -3662,6 +3668,7 @@
 <p>25 Hz；动作保持更久，需要重新检查反馈和任务定义。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

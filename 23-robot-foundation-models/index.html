@@ -3853,6 +3853,7 @@
 
 <h1 id="robot-foundation-models">Robot Foundation Models：模型、适配器与执行证据<a class="headerlink" href="#robot-foundation-models" title="Permanent link">&para;</a></h1>
 <p><strong>更新：2026-11-15。</strong> 本页说明可复用模型如何接入完整机器人系统。模型家族与最新发布见<a href="../30-vla-research-guide/">研究导读</a>，逐步课程见<a href="../learning-core/09-vla-systems/">第 09 课</a>。</p>
+<p><a id="learn-loading-vs-running" data-tree-en="From loading weights to running a policy"></a></p>
 <h2 id="1">1. 为什么“加载模型”只完成一小步？<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <p>一个机器人基础模型可以在不同任务或机器人数据上预训练，再适配目标任务。它不必具备语言输入，也不必预测视频。VLA 强调视觉、语言到动作的条件策略；世界模型强调结果或状态预测；规划器、奖励模型和低层控制器承担不同职责。</p>
 <p>以红杯任务为例：</p>
@@ -3865,6 +3866,7 @@
   → 控制器执行 → 记录实际响应 → 新观测
 </code></pre>
 <p>这是系统职责图。每一条箭头都需要实现和测试。统一 Python 接口能够复用日志与调度代码，不能消除相机要求、动作空间和控制器差异。</p>
+<p><a id="learn-model-interfaces" data-tree-en="Supported interfaces"></a></p>
 <h2 id="2">2. 仓库中有哪些真实的接口？<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3908,6 +3910,7 @@
 </tbody>
 </table>
 <p>容器中相同维度的 <code>actions</code> 可能表示关节目标、末端位姿或增量。<code>action_type</code> 是需要验证的标签，不是转换算法。<code>control_frequency</code> 是元数据，只有实际调度循环遵守它才有执行意义。一个未经校准的 <code>confidence</code> 浮点数也不是安全保证。</p>
+<p><a id="learn-integration-evidence" data-tree-en="Read the integration evidence"></a></p>
 <h2 id="3">3. 模型能力与本仓库集成状态分开看<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3951,17 +3954,24 @@
 </tbody>
 </table>
 <p>模型规模不是选择顺序。先问：数据提供哪种动作、是否真正需要语言、目标平台允许多大观测年龄、能否建立匹配预算的基线。使用<a href="../scripts/select_vla_wam_algorithm.py">算法选择器</a>整理条件，随后回到实际数据做验证。</p>
+<p><a id="learn-five-contracts" data-tree-en="Five integration contracts"></a></p>
 <h2 id="4">4. “统一接口”应该验证的五个合同<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
+<p><a id="learn-observation-contract" data-tree-en="Observation contract"></a></p>
 <h3 id="_1">观测合同<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
 <p>相机名、RGB/BGR、图像尺寸、裁剪/缩放、本体状态顺序、缺失输入 mask 和时间戳都要记录。多相机合并不是简单地拼字典；各帧必须满足定义的同步容差。</p>
+<p><a id="learn-action-contract" data-tree-en="Action contract"></a></p>
 <h3 id="_2">动作合同<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
 <p>逐通道记录物理量、单位、坐标系、绝对/增量、旋转表示和夹爪极性。反归一化必须使用训练所对应的统计、mask 和数据集 key。详见<a href="../24-action-representation-and-tokenization/">动作表示</a>。</p>
+<p><a id="learn-timing-contract" data-tree-en="Timing contract"></a></p>
 <h3 id="_3">时间合同<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
 <p>模型输出 H 步不代表全部执行。写清 K、动作间隔、推理期间保持行为、过期块的处理、重置时缓存清除。<code>select_action()</code> 可能从内部动作队列取一步，调用次数未必等于完整模型前向次数。</p>
+<p><a id="learn-execution-contract" data-tree-en="Execution contract"></a></p>
 <h3 id="_4">执行合同<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
 <p>验证无穷/NaN、维度、限位、逐步速度、碰撞和停止处理。绝对位置命令全零可能让所有关节移动到零位；速度命令全零也不意味着所有系统都会安全制动。必须按控制器和驱动器定义验证。</p>
+<p><a id="learn-evaluation-contract" data-tree-en="Evaluation contract"></a></p>
 <h3 id="_5">评测合同<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
 <p>记录模型/数据版本、初态分布、种子、试验数、成功/失败/超时/干预和耗时。把“模型返回浮点数组”“仿真任务成功”“真机完成任务”作为不同证据层。</p>
+<p><a id="learn-practice-progression" data-tree-en="From CPU exercises to fine-tuning"></a></p>
 <h2 id="5-gpu">5. 从无 GPU 练习到模型微调<a class="headerlink" href="#5-gpu" title="Permanent link">&para;</a></h2>
 <ol>
 <li>运行 <code>python examples/vla_contract_lab.py --json</code>，检查单位映射、量化、padding mask 和语言对照。这是合成数据教学练习。</li>
@@ -3970,8 +3980,10 @@
 <li>按<a href="../20-vla-deployment-guide/">部署指南</a>测量观测到执行的时间分布；先在有明确合同的离线/仿真环境逐层检查。</li>
 </ol>
 <p>已有 PushCube 汇总见<a href="../VALIDATION/">验证政策</a>和<a href="../benchmark_report/">基准报告</a>。本次文档与教学交互更新不构成新的官方模型 GPU 训练或真机成功记录。</p>
+<p><a id="learn-known-issues" data-tree-en="Known execution issues"></a></p>
 <h2 id="6">6. 已知执行问题保留可见<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="../reviews/content-audit-handoff/">历史独立审查</a>中的 F002/F003 涉及 OpenVLA 适配器动作语义与 SafetyFilter 检查/停止逻辑。本页重写不等于修复这些控制实现。接入工作的验收必须覆盖开放项的回归测试与目标控制模式，不能因接口测试通过就跳过它们。</p>
+<p><a id="learn-dexterous-hand" data-tree-en="Dexterous hand integration"></a></p>
 <h2 id="7">7. 迁移到灵巧手时，多了什么？<a class="headerlink" href="#7" title="Permanent link">&para;</a></h2>
 <p>夹爪开合标量不能表示整只手的多关节动作。人手视频或 GRAB 类数据提供的是人体/物体运动与交互信息，不能直接当目标机器人手的可执行关节或力标签。还需要形态映射、机器人运动学、接触对应、可达性和动作时序。</p>
 <p>同一策略可以在高层指定目标或抓持阶段，低层由重定向、跟踪与触觉反馈实现；也可以训练直接输出手关节的策略。两条路线都要独立评估抓起、稳定载荷、搬运、放置与释放。结合<a href="../learning-core/08-contact-retargeting/">接触与残差课</a>，说明修正到底加在目标、关节命令、力请求还是策略残差上。</p>

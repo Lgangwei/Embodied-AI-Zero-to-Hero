@@ -3577,12 +3577,14 @@
 <p><strong>Success weighted by path length</strong></p>
 <p>总能到达但绕很远，与走得很短却经常失败，是不同能力。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>比例、路径长度</p>
 <p><a href="../../computing-experiment-workflow/">实验流程与溯源</a></p>
 </details>
 <p><a id="metric-success-efficiency"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>同时报告成功率与SPL，避免一个复合数字掩盖失败和低效率的区别。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>成功率为100%，但SPL只有0.75，差异来自第二回合绕路。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="相同成功，不同路径贡献；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3639,12 +3643,14 @@
 </table>
 </details>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>SPL为0.75就意味着成功率75%。</p>
 <p><strong>为什么不成立：</strong>它还乘上了成功回合的路径效率。</p>
 <p><strong>正确理解：</strong>先解释每个因子，再报告联合指标。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>第二回合若失败，成功率和SPL分别是多少？</p>
@@ -3653,6 +3659,7 @@
 <p>成功率50%，平均SPL=(1+0)/2=0.5；不能给失败回合绕路折扣后仍留正分。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

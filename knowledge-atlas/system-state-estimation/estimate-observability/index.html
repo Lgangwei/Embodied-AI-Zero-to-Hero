@@ -3577,12 +3577,14 @@
 <p><strong>Observability</strong></p>
 <p>单次位置测量看不到速度，但连续两次位置与运动模型一起可能揭示速度。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>矩阵乘法、位置与速度</p>
 <p><a href="../../system-calibration-synchronization/">标定与时间同步</a> · <a href="../../math-probability-statistics/">概率、估计与不确定性</a></p>
 </details>
 <p><a id="estimate-observability"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>把两个时刻的信息堆叠；两行独立时能在无噪声模型中解出两个初始未知量。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>得到v=0.5 m/s；若两次测量都在t=0，重复行不能提供速度信息。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="两时刻的位置测量关系；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3638,12 +3642,14 @@
 </table>
 </details>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>估计器输出了速度，就说明速度被可靠观测到了。</p>
 <p><strong>为什么不成立：</strong>输出也可能主要来自先验或约束。</p>
 <p><strong>正确理解：</strong>检查测量与运动是否为该状态提供独立信息，以及噪声下的条件数。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>把两次观测间隔缩成0.001 s，数学上可解就一定准确吗？</p>
@@ -3652,6 +3658,7 @@
 <p>不一定；速度由位置差除以很小时间间隔得到，位置噪声会被显著放大。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

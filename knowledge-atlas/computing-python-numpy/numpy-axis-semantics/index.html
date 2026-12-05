@@ -3577,11 +3577,13 @@
 <p><strong>Tensor axis semantics</strong></p>
 <p>形状只说明有多少格，不说明格里是时间、关节还是机器人。轴含义弄反，程序可能照常运行，却控制错对象。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>列表与索引</p>
 </details>
 <p><a id="numpy-axis-semantics"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3590,6 +3592,7 @@
 <li>沿 axis=0 求均值消去时间，留下每个关节的平均角度；沿 axis=1 则混合不同关节，回答另一个问题。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3598,6 +3601,7 @@
 <li>结果 shape=(2,)，不是 (3,)；若得到 [0.5,1.5,2.5]，说明平均了关节轴。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="行是时间，列是关节；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3642,12 +3646,14 @@
 </table>
 </details>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>维度数量相同就能交换轴。</p>
 <p><strong>为什么不成立：</strong>时间和关节的语义不同，转置改变索引含义。</p>
 <p><strong>正确理解：</strong>在接口同时记录 shape、轴名和单位，再选择 reduction 的轴。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>q[2,0] 和 q[:,0] 分别是什么？</p>
@@ -3656,6 +3662,7 @@
 <p>前者是第三时刻第一关节的 2 rad；后者是该关节的整条轨迹 [0,1,2] rad。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

@@ -3922,6 +3922,7 @@
 <p>[!IMPORTANT]
 A node is a learning contract, not a claim of mastery or research performance. Completing an explanation, derivation, or smoke path does not imply benchmark or hardware success.</p>
 </blockquote>
+<p><a id="learn-structure"></a></p>
 <h2 id="read-the-system-in-four-layers">Read the system in four layers<a class="headerlink" href="#read-the-system-in-four-layers" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3955,6 +3956,7 @@ A node is a learning contract, not a claim of mastery or research performance. C
 </tbody>
 </table>
 <p>The previous curriculum listed lessons, Pipelines, and routes separately. The new graph makes their dependencies machine-checkable and prevents a topic label from silently standing in for implementation or evidence.</p>
+<p><a id="learn-progression"></a></p>
 <h2 id="six-stage-progression">Six-stage progression<a class="headerlink" href="#six-stage-progression" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3997,6 +3999,7 @@ A node is a learning contract, not a claim of mastery or research performance. C
 </tr>
 </tbody>
 </table>
+<p><a id="learn-select-gap"></a></p>
 <h2 id="start-from-the-gap-you-actually-have">Start from the gap you actually have<a class="headerlink" href="#start-from-the-gap-you-actually-have" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -4050,8 +4053,10 @@ python scripts/run_knowledge_map.py --stats
 python scripts/run_knowledge_map.py --show learning-vla
 python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation
 </code></pre>
+<p><a id="learn-domains"></a></p>
 <h2 id="nine-knowledge-domains">Nine knowledge domains<a class="headerlink" href="#nine-knowledge-domains" title="Permanent link">&para;</a></h2>
-<p><a id="computing"></a></p>
+<p><a id="computing"></a>
+<a id="learn-domain-computing"></a></p>
 <h3 id="1-scientific-computing">1. Scientific computing<a class="headerlink" href="#1-scientific-computing" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4084,7 +4089,8 @@ python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation
 </tbody>
 </table>
 <p><strong>Exit question:</strong> Can another person reproduce the artifact without relying on hidden machine state?</p>
-<p><a id="mathematics"></a></p>
+<p><a id="mathematics"></a>
+<a id="learn-domain-mathematics"></a></p>
 <h3 id="2-mathematics-and-uncertainty">2. Mathematics and uncertainty<a class="headerlink" href="#2-mathematics-and-uncertainty" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4123,7 +4129,8 @@ python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation
 </tbody>
 </table>
 <p><strong>Exit question:</strong> Can you state what is optimized, under which assumptions, and how numerical error is detected?</p>
-<p><a id="robot-modeling"></a></p>
+<p><a id="robot-modeling"></a>
+<a id="learn-domain-robot-modeling"></a></p>
 <h3 id="3-robot-modeling-and-mechanics">3. Robot modeling and mechanics<a class="headerlink" href="#3-robot-modeling-and-mechanics" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4174,7 +4181,8 @@ python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation
 </tbody>
 </table>
 <p><strong>Exit question:</strong> Can you trace a command from task-space intent to bounded force or motion at the mechanism?</p>
-<p><a id="sensing-control"></a></p>
+<p><a id="sensing-control"></a>
+<a id="learn-domain-sensing-control"></a></p>
 <h3 id="4-sensing-estimation-and-control">4. Sensing, estimation, and control<a class="headerlink" href="#4-sensing-estimation-and-control" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4225,7 +4233,8 @@ python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation
 </tbody>
 </table>
 <p><strong>Exit question:</strong> When an observation or command becomes late, invalid, or unsafe, does the system fail into a known bounded state?</p>
-<p><a id="simulation-data"></a></p>
+<p><a id="simulation-data"></a>
+<a id="learn-domain-simulation-data"></a></p>
 <h3 id="5-simulation-and-data">5. Simulation and data<a class="headerlink" href="#5-simulation-and-data" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4270,7 +4279,8 @@ python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation
 </tbody>
 </table>
 <p><strong>Exit question:</strong> Can you reconstruct what the robot observed, what was commanded, why the episode ended, and which distribution it belongs to?</p>
-<p><a id="robot-learning"></a></p>
+<p><a id="robot-learning"></a>
+<a id="learn-domain-robot-learning"></a></p>
 <h3 id="6-robot-learning">6. Robot learning<a class="headerlink" href="#6-robot-learning" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4327,7 +4337,8 @@ python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation
 </tbody>
 </table>
 <p><strong>Exit question:</strong> Does the policy output match the downstream controller's semantics, rate, units, horizon, and safety envelope?</p>
-<p><a id="prediction-planning"></a></p>
+<p><a id="prediction-planning"></a>
+<a id="learn-domain-prediction-planning"></a></p>
 <h3 id="7-prediction-planning-and-reasoning">7. Prediction, planning, and reasoning<a class="headerlink" href="#7-prediction-planning-and-reasoning" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4372,7 +4383,8 @@ python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation
 </tbody>
 </table>
 <p><strong>Exit question:</strong> Can the system detect when its plan no longer matches the world and select a bounded recovery action?</p>
-<p><a id="embodied-tasks"></a></p>
+<p><a id="embodied-tasks"></a>
+<a id="learn-domain-embodied-tasks"></a></p>
 <h3 id="8-embodied-task-systems">8. Embodied task systems<a class="headerlink" href="#8-embodied-task-systems" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4411,7 +4423,8 @@ python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation
 </tbody>
 </table>
 <p><strong>Exit question:</strong> Is task success supported by stage-level evidence, or only by a plausible command or trajectory?</p>
-<p><a id="evaluation-deployment"></a></p>
+<p><a id="evaluation-deployment"></a>
+<a id="learn-domain-evaluation-deployment"></a></p>
 <h3 id="9-evaluation-and-deployment">9. Evaluation and deployment<a class="headerlink" href="#9-evaluation-and-deployment" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4456,6 +4469,7 @@ python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation
 </tbody>
 </table>
 <p><strong>Exit question:</strong> What exact evidence justifies the next increase in autonomy or physical risk—and what still blocks it?</p>
+<p><a id="learn-evidence"></a></p>
 <h2 id="learner-evidence-is-not-repository-evidence">Learner evidence is not repository evidence<a class="headerlink" href="#learner-evidence-is-not-repository-evidence" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -4494,6 +4508,7 @@ python scripts/run_knowledge_map.py --path-to task-dexterity-teleoperation
 </tbody>
 </table>
 <p>Repository evidence labels—smoke-tested, interface-tested, benchmark, and hardware-dependent—remain governed by the <a href="../VALIDATION/">validation policy</a>. The two vocabularies must not be conflated.</p>
+<p><a id="learn-maintenance"></a></p>
 <h2 id="maintenance-contract">Maintenance contract<a class="headerlink" href="#maintenance-contract" title="Permanent link">&para;</a></h2>
 <p>When adding a knowledge point:</p>
 <ol>

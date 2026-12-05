@@ -3577,12 +3577,14 @@
 <p><strong>Validation and generalization</strong></p>
 <p>模型可以更好地记住训练数据，同时在未见数据上变差；需要独立信号选择模型。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>group split、优化循环</p>
 <p><a href="../../math-linear-algebra/">线性代数与最小二乘</a> · <a href="../../math-optimization/">目标、约束与优化</a></p>
 </details>
 <p><a id="nn-validation-generalization"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>比较训练与验证曲线，并记录数据切分；低离线损失之后仍需要闭环评估。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>若预先约定按验证损失选择，则保留第2个checkpoint，再做未参与选择的测试。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="训练改善但验证开始退化；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3668,12 +3672,14 @@
 </table>
 </details>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>no_grad会自动关闭dropout并切换所有评估行为。</p>
 <p><strong>为什么不成立：</strong>梯度记录与模块训练/评估模式是不同开关。</p>
 <p><strong>正确理解：</strong>分别处理eval模式和梯度上下文，并检查数据无泄漏。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>重复看测试集结果挑出最佳epoch，测试集还独立吗？</p>
@@ -3682,6 +3688,7 @@
 <p>不再独立；它已参与模型选择，应另留未用于选择的最终评估集。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

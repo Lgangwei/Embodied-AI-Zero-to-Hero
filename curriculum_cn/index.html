@@ -3808,6 +3808,7 @@
 python scripts/run_curriculum.py --plan full-stack-expert --hours-per-week 8 --lang zh
 </code></pre>
 <p>模块如何评分见<a href="../assessment-cn/">统一评估</a>，专家毕业要求见<a href="../capstone-cn/">三级 Capstone</a>。</p>
+<p><a id="learn-working-mode"></a></p>
 <h2 id="_2">选择工作模式<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3839,7 +3840,9 @@ python scripts/run_curriculum.py --plan full-stack-expert --hours-per-week 8 --l
 </tr>
 </tbody>
 </table>
+<p><a id="learn-six-stages"></a></p>
 <h2 id="_3">六阶段进阶<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p><a id="learn-stage-0"></a></p>
 <h3 id="l0">L0 · 计算工具与实验纪律<a class="headerlink" href="#l0" title="Permanent link">&para;</a></h3>
 <p><strong>学习内容</strong></p>
 <ul>
@@ -3859,6 +3862,7 @@ python scripts/run_curriculum.py --plan full-stack-expert --hours-per-week 8 --l
 <li>运行记录包含随机种子、提交、环境和产物位置。</li>
 </ul>
 <p>主课程：<a href="../foundations/01-python-for-robotics/">机器人 Python</a> · <a href="../foundations/14-evaluation-and-reproducibility/">评估与可复现性</a></p>
+<p><a id="learn-stage-1"></a></p>
 <h3 id="l1">L1 · 物理系统的数学语言<a class="headerlink" href="#l1" title="Permanent link">&para;</a></h3>
 <p><strong>学习内容</strong></p>
 <ul>
@@ -3878,6 +3882,7 @@ python scripts/run_curriculum.py --plan full-stack-expert --hours-per-week 8 --l
 <li>数值结果与独立检查在声明容差内一致。</li>
 </ul>
 <p>主课程：<a href="../foundations/02-linear-algebra/">线性代数</a> · <a href="../foundations/05-coordinate-transform/">坐标变换</a> · <a href="../foundations/06-se3-and-rotation/">SO(3) 与 SE(3)</a> · <a href="../foundations/11-probability-and-optimization/">概率与优化</a></p>
+<p><a id="learn-stage-2"></a></p>
 <h3 id="l2">L2 · 机器人建模、感知、控制与仿真<a class="headerlink" href="#l2" title="Permanent link">&para;</a></h3>
 <p><strong>学习内容</strong></p>
 <ul>
@@ -3899,6 +3904,7 @@ python scripts/run_curriculum.py --plan full-stack-expert --hours-per-week 8 --l
 <li>报告能够区分模型误差、控制误差、传感器误差和任务定义误差。</li>
 </ul>
 <p>主课程：<a href="../foundations/07-fk-jacobian-ik/">FK、Jacobian 与 IK</a> · <a href="../foundations/08-control-basics/">控制基础</a> · <a href="../foundations/09-mujoco-basics/">MuJoCo</a> · <a href="../foundations/12-perception-and-sensors/">感知与传感器</a> · <a href="../foundations/13-robot-systems-and-safety/">机器人系统与安全</a></p>
+<p><a id="learn-stage-3"></a></p>
 <h3 id="l3">L3 · 数据、策略、预测与规划<a class="headerlink" href="#l3" title="Permanent link">&para;</a></h3>
 <p><strong>学习内容</strong></p>
 <ul>
@@ -3920,6 +3926,7 @@ python scripts/run_curriculum.py --plan full-stack-expert --hours-per-week 8 --l
 </ul>
 <p>主课程：<a href="../foundations/10-dataset-and-training/">数据集与训练</a> · <a href="../foundations/04-transformer-basics/">Transformer</a> · <a href="../pipelines/02-vla-policy/">VLA Pipeline</a> · <a href="../pipelines/03-world-model-planning/">世界模型 Pipeline</a> · <a href="../pipelines/04-rl-post-training/">RL Pipeline</a></p>
 <p><strong>VLA/WAM 专项：</strong>通过 L3 的数据与基线检查点后，使用<a href="../specializations/README_CN/">专项总览</a>选择路线。<a href="../specializations/vla-zero-to-one-cn/">VLA 从零到一</a>讲解多模态策略和动作生成算法族；<a href="../specializations/wam-zero-to-one-cn/">WAM 从零到一</a>先建立世界模型规划基线，再进入视频—动作联合学习。匹配预算的策略与模型基线尚未完成时，不应直接从大规模联合模型开始。</p>
+<p><a id="learn-stage-4"></a></p>
 <h3 id="l4">L4 · 任务级具身系统<a class="headerlink" href="#l4" title="Permanent link">&para;</a></h3>
 <p>选择一类任务并完成完整闭环。</p>
 <table>
@@ -3959,6 +3966,7 @@ python scripts/run_curriculum.py --plan full-stack-expert --hours-per-week 8 --l
 <li>失败能够定位到具体阶段，且恢复或停止行为可观察。</li>
 </ul>
 <p>主入口：<a href="../learning-paths/README_CN/">科研路线地图</a> · <a href="../pipelines/README_CN/">Pipeline 目录</a></p>
+<p><a id="learn-stage-5"></a></p>
 <h3 id="l5">L5 · 证据、泛化与部署决策<a class="headerlink" href="#l5" title="Permanent link">&para;</a></h3>
 <p><strong>学习内容</strong></p>
 <ul>
@@ -3979,6 +3987,7 @@ python scripts/run_curriculum.py --plan full-stack-expert --hours-per-week 8 --l
 <li>真机执行必须获得明确授权并遵循有边界安全协议；仿真不能替代授权。</li>
 </ul>
 <p>主参考：<a href="../VALIDATION/">验证规范</a> · <a href="../CLAIM_REVIEW/">真实性审查</a> · <a href="../benchmark-protocol/">基准合同</a> · <a href="../pipelines/07-sim-to-real/">Sim-to-Real Pipeline</a></p>
+<p><a id="learn-twelve-block-sequence"></a></p>
 <h2 id="_4">十二个学习单元的建议顺序<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <p>这是一份排期模板。任何学习单元都可以重复或拆分，直到检查点通过。这些排期单元与正式模块 M00–M11 并非一一对应；验收和进度记录仍以<a href="../curriculum/manifest.json">课程合同</a>中的正式模块 ID 为准。</p>
 <table>
@@ -4052,6 +4061,7 @@ python scripts/run_curriculum.py --plan full-stack-expert --hours-per-week 8 --l
 </tr>
 </tbody>
 </table>
+<p><a id="learn-study-procedure"></a></p>
 <h2 id="_5">每个知识点的统一操作流程<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <ol>
 <li><strong>诊断</strong>：使用 <code>python scripts/run_knowledge_map.py --path-to &lt;node&gt; --lang zh</code> 解析依赖。</li>

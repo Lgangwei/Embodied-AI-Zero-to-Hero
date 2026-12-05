@@ -3577,12 +3577,14 @@
 <p><strong>Covariate shift in imitation learning</strong></p>
 <p>机器人稍微偏离演示轨迹后，会看到演示者很少见到的画面，后续预测可能更不可靠。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>闭环反馈、训练分布</p>
 <p><a href="../../data-quality-splits/">数据质量、覆盖与无泄漏切分</a> · <a href="../../learning-neural-networks/">神经网络与优化循环</a></p>
 </details>
 <p><a id="bc-covariate-shift"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>因此独立样本上的小误差不自动保证长序列行为；需要闭环、扰动和恢复评估。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>若演示只覆盖±0.02 m附近，第3步起已离开已知覆盖；这是可检查的累积示意而非所有策略的误差定律。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="教学偏移逐步离开演示范围；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3668,12 +3672,14 @@
 </table>
 </details>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>所有BC误差都严格按步数线性增长。</p>
 <p><strong>为什么不成立：</strong>真实系统可能恢复、放大或改变误差方向，具体取决于闭环。</p>
 <p><strong>正确理解：</strong>把此例当作风险机制，实际用轨迹证据测量。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>为什么只随机抽测试帧难以发现这个问题？</p>
@@ -3682,6 +3688,7 @@
 <p>这些帧可能仍来自演示分布，没有包含策略自身偏离后会访问的状态。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

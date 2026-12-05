@@ -3577,12 +3577,14 @@
 <p><strong>Train-only normalization</strong></p>
 <p>测试集均值看似只是一个数，也会把未来分布信息提前透露给训练流程。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>均值与标准差、数据切分</p>
 <p><a href="../../data-episode-schema/">Episode 协议与多模态对齐</a> · <a href="../../math-probability-statistics/">概率、估计与不确定性</a></p>
 </details>
 <p><a id="data-train-only-normalization"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>将统计量与模型版本一起保存，部署用同一变换并在需要时正确反归一化。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>测试值超出训练归一化范围不是应重算μ的理由，而是分布差异信号。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="固定训练统计量的映射；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3648,12 +3652,14 @@
 </table>
 </details>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>每个测试批次重新归一化会更公平。</p>
 <p><strong>为什么不成立：</strong>这改变了模型输入含义，并使用测试分布信息。</p>
 <p><strong>正确理解：</strong>按训练时约定的统计量与部署协议处理。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>模型预测归一化位置z=0.5，原始位置是多少？</p>
@@ -3662,6 +3668,7 @@
 <p>x=zσ+μ=1.5 m，必须使用同一套μ和σ。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

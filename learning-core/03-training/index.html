@@ -3706,10 +3706,12 @@
 <p>上一章：<a href="../02-gradients/">梯度与反传</a> · 下一章：<a href="../04-representations/">表征与模型</a></p>
 <p>先修：梯度更新、数据划分。目标：读懂训练循环，区分优化失败与泛化失败，并保存足够的复现信息。</p>
 <p><img alt="先做小数据过拟合检查，再进行完整训练，依据验证集选模型，最后冻结配置评估测试集" src="../assets/03-training.svg" /></p>
+<p><a id="learn-batch-step-epoch" data-tree-en="Batch, step, epoch and accumulation"></a></p>
 <h2 id="1-batchstepepoch">1. Batch、step、epoch 与梯度累积<a class="headerlink" href="#1-batchstepepoch" title="Permanent link">&para;</a></h2>
 <p>Batch 是一次送入网络的样本集合；优化 step 是一次参数更新；epoch 是遍历一次训练数据。它们不是同义词。</p>
 <p>例：1,000 个样本、batch 100、不丢弃样本、无累积，每个 epoch 有 10 次更新。如果累积 2 个 batch 再更新，则有 5 次更新。改变 batch 后，“训练 50 epoch”不保证与原来有相同更新次数。</p>
 <p>记录学习率计划按 step 还是 epoch 推进。多设备或累积训练中，要明确有效 batch 和损失归一化，而不是只报每张卡的 batch。</p>
+<p><a id="learn-training-loop" data-tree-en="Training-loop requirements"></a></p>
 <h2 id="2">2. 训练循环的必要条件<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <pre><code class="language-text">按训练划分取 batch → 应用训练集拟合的预处理
 切到训练模式 → 清梯度 → 前向 → 检查有限损失
@@ -3718,6 +3720,7 @@
 保存验证最优模型与复现信息；最后使用一次冻结测试集
 </code></pre>
 <p>关闭梯度记录与切换评估模式是两件事：前者减少求导开销，后者影响 Dropout、BatchNorm 等层的行为。恢复训练前记得切回训练模式。</p>
+<p><a id="learn-optimizer-regularization" data-tree-en="Optimizers and regularization"></a></p>
 <h2 id="3">3. 优化器与正则化：不要靠默认值理解<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3761,9 +3764,11 @@
 </tbody>
 </table>
 <p>在普通 SGD 的特定系数约定下，L2 惩罚与乘性权重衰减可以对应；自适应优化器中的缩放改变了这种对应关系。查阅 <a href="https://arxiv.org/abs/1711.05101">AdamW 原论文</a>，不要将结论推广成“所有网络都必须用 AdamW”。</p>
+<p><a id="learn-learning-curves" data-tree-en="Read a learning curve"></a></p>
 <h2 id="4">4. 一个学习曲线算例<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p>假设连续三次验证时，训练 loss 为 0.8、0.3、0.1；验证 loss 为 0.9、0.5、0.7。按验证 loss 选第二次 checkpoint，而不是最后一次。</p>
 <p>但若最终目标是成功率，还应同时检查闭环指标：动作 MSE 不一定与成功率单调一致。不能在看到测试成功率后重新选择“最优”checkpoint，再把同一测试集叫作独立测试。</p>
+<p><a id="learn-failure-localization" data-tree-en="Localize training failures"></a></p>
 <h2 id="5">5. 从最便宜的故障开始查<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3811,6 +3816,7 @@
 
 </details>
 
+<p><a id="learn-practice" data-tree-en="Practice and acceptance"></a></p>
 <h2 id="6">6. 实践验收<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p>为 <a href="../#一个不需要-gpu-的实验入口">离线网络实验</a> 记录 seed、输入维度、loss 定义、学习率、更新次数和最终误差。改变学习率后先预测曲线，再运行。提交原始结果与解释，不删除表现不佳的设置。</p>
 

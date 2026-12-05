@@ -3706,9 +3706,11 @@
 <p>上一章：<a href="../01-machine-learning/">机器学习</a> · 下一章：<a href="../03-training/">训练工程</a></p>
 <p>先修：函数、导数、矩阵乘法。目标：手算梯度，理解反传顺序，检查张量尺寸与实现是否一致。</p>
 <p><img alt="前向计算依次得到预测和损失，反向传播逆向传递局部导数，优化器最后更新参数" src="../assets/02-gradients.svg" /></p>
+<p><a id="learn-loss-gradient-optimizer" data-tree-en="Loss, gradient, optimizer and update"></a></p>
 <h2 id="1">1. 把四件事分开<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <p><strong>前向传播</strong>计算预测；<strong>损失函数</strong>比较预测与目标；<strong>反向传播</strong>用链式法则计算导数；<strong>优化器</strong>根据导数更新参数。调用 backward 本身并不更新权重。</p>
 <p>梯度是当前点的局部变化率，不是全局最优方向保证。学习率过大时，沿负梯度走也可能让损失上升。</p>
+<p><a id="learn-manual-update" data-tree-en="Compute one parameter update"></a></p>
 <h2 id="2">2. 一次可手算的更新<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <p>模型 ŷ = wx + b，单样本损失 L = (ŷ − y)²/2。给定 x = 2、y = 5、w = 1、b = 0。</p>
 <ol>
@@ -3719,6 +3721,7 @@
 <li>新预测为 3.5，新损失为 1.125，确实下降。</li>
 </ol>
 <p>注意：这里损失含 1/2；不含 1/2 的平方损失会多一个系数 2。比较梯度前先对齐损失定义和平均维度。</p>
+<p><a id="learn-two-layer-network" data-tree-en="Two-layer network and shape checks"></a></p>
 <h2 id="3">3. 两层网络与尺寸检查<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3763,9 +3766,11 @@
 </table>
 <p>若 L 是全部 B×A 个误差平方的均值，则输出梯度 G = 2(Ŷ−Y)/(BA)。接着 dW2 = HᵀG；dH = GW2ᵀ；dZ = dH ⊙ (1−H²)；dW1 = XᵀdZ。偏置梯度沿 batch 维求和。</p>
 <p>这里 ⊙ 是逐元素相乘，不能写成矩阵乘法。参数梯度必须与对应参数同形状。自动求导省掉手工计算，但不会替你发现标签顺序错了。</p>
+<p><a id="learn-logits-probability" data-tree-en="Logits and probabilities"></a></p>
 <h2 id="4-logits">4. 分类为什么要区分 logits 与概率？<a class="headerlink" href="#4-logits" title="Permanent link">&para;</a></h2>
 <p>Logits 是任意实数打分；softmax 将它们转换为和为 1 的概率。正确类别概率为 0.8 时，负对数似然约为 0.223；概率为 0.2 时约为 1.609（自然对数）。</p>
 <p>稳定的实现通常把 log-softmax 与负对数似然合并。如果接口要求 logits，就不要先做 softmax 再传入同一个接口；否则计算的不是你以为的损失。标签类型、类别轴和忽略填充位置也必须与接口一致。</p>
+<p><a id="learn-finite-difference" data-tree-en="Verify gradients by finite differences"></a></p>
 <h2 id="5">5. 有限差分：为反传做一次体检<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>将单个参数 θ 分别增加和减少 ε，近似导数为 [L(θ+ε)−L(θ−ε)]/(2ε)。用 float64、小网络、固定输入和无随机操作做检查。</p>
 <p>ε 太大带来截断误差，太小会放大舍入误差。ReLU 在零点不可微，不适合在该点要求左右差分匹配。梯度检查通过只证明检查点附近的导数实现，不证明整个任务正确。</p>
@@ -3783,6 +3788,7 @@
 
 </details>
 
+<p><a id="learn-practice" data-tree-en="Practice and acceptance"></a></p>
 <h2 id="6">6. 实践验收<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="../#一个不需要-gpu-的实验入口">离线实验</a> 包含 NumPy 手写两层网络。先检查每类参数的解析梯度，再训练。故意移除 tanh 导数中的平方，确认测试能抓住错误；不要把这个故障版本提交为正常代码。</p>
 <p>参考：<a href="https://cs231n.github.io/optimization-2/">Stanford CS231n 计算图与反向传播</a>。</p>

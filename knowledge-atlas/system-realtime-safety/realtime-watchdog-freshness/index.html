@@ -3577,12 +3577,14 @@
 <p><strong>Watchdog and command freshness</strong></p>
 <p>进程没崩溃不代表策略还在更新；看门狗需要判断最近有效信息是否已经过期。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>单调时钟、通信延迟</p>
 <p><a href="../../computing-software-contracts/">接口、配置与测试</a> · <a href="../../system-feedback-control/">反馈、轨迹与饱和</a></p>
 </details>
 <p><a id="realtime-watchdog-freshness"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>超过约定预算触发预定义的降级状态；具体停机策略应由硬件风险评估定义，不由本例阈值决定。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>55 ms检查时年龄35 ms，判为过期；这证明有失联迹象，不证明机器人已经停止。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="从最后有效命令计算年龄；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3648,12 +3652,14 @@
 </table>
 </details>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>看门狗触发日志等于完成安全停机。</p>
 <p><strong>为什么不成立：</strong>触发、发送降级命令和实际停止是不同事件。</p>
 <p><strong>正确理解：</strong>分别验证检测路径、独立安全执行路径和实际状态反馈。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>50 ms收到序号相同的旧包，是否应该延长有效控制寿命？</p>
@@ -3662,6 +3668,7 @@
 <p>不应仅因到包刷新；需按协议确认新鲜性，重复旧包不能冒充新决策。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

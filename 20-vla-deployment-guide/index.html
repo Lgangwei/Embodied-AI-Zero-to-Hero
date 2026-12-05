@@ -3776,6 +3776,7 @@
 <h1 id="vla">VLA 部署：让预测按正确时间变成正确动作<a class="headerlink" href="#vla" title="Permanent link">&para;</a></h1>
 <p><strong>更新与来源核查：2026-11-15。</strong> 本页给出部署实验的方法与验收记录，替换旧版缺少日志支持的速度、显存、量化收益表和不可运行的集成草图。本轮没有执行 GPU 推理、导出引擎或机器人操作；下文算例是明确设定的教学数字。</p>
 <p>先修：<a href="../learning-core/09-vla-systems/">VLA 系统课程</a>、<a href="../24-action-representation-and-tokenization/">动作表示</a>、<a href="../21-vla-dataset-organization/">数据组织</a>。训练入口见 <a href="../28-smolvla-gpu-finetuning-runbook/">SmolVLA 微调记录方法</a>。</p>
+<p><a id="learn-deployment-failure" data-tree-en="Trace a deployment failure"></a></p>
 <h2 id="1">1. 一个杯子任务为什么会部署失败？<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <p>模型输出 <code>[0.01, 0, 0]</code>，不能仅凭三个数字发给机器人。它可能表示“沿基座 x 轴移动 1 cm”，也可能是归一化值、速度或关节增量。与此同时，模型看到的杯子可能已经是 200 ms 前的位置。</p>
 <p>部署需要同时回答两个问题：<strong>这条动作是什么意思，以及现在执行它是否仍然合适？</strong></p>
@@ -3787,6 +3788,7 @@
        └──────────重新观测──────────┘
 </code></pre>
 <p>VLA 的输出只是控制系统的一个输入。状态估计、执行器控制、接触判断和停止处理需要各自明确的实现与测量。</p>
+<p><a id="learn-action-contract" data-tree-en="Write an action contract"></a></p>
 <h2 id="2">2. 先写动作合同，再选择加速方案<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3841,6 +3843,7 @@
 </table>
 <p>这张表描述一个具体实现，不是所有 VLA 的公共动作空间。相同的七维向量可以有完全不同的意义。</p>
 <p>原始 OpenVLA 的官方路径使用 <code>predict_action(..., unnorm_key=...)</code>，不能用普通文本 <code>generate()</code> 的耗时冒充已解码动作延迟。选择哪个 <code>unnorm_key</code> 由训练数据及权重决定；它不会自动把末端动作转换成关节位置。参见 <a href="https://github.com/openvla/openvla">OpenVLA 官方实现</a>。</p>
+<p><a id="learn-frequencies" data-tree-en="Policy, action and servo frequencies"></a></p>
 <h2 id="3">3. 三个“频率”必须分开<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>传感器频率</strong>：相机与状态传感器多久产生一次观测。</li>
@@ -3900,6 +3903,7 @@
 </math></span></div>
 <p><strong>教学算例：</strong> 动作采样间隔 20 ms，预测 50 步，执行前 10 步；预测覆盖 1 s，执行前缀覆盖 200 ms。若一次推理需要 120 ms，同步系统在执行完前缀后等待推理，就可能产生 120 ms 的停顿。低层控制器在等待期做什么，需要另行指定。块内按 50 Hz 发送命令，不表示每秒完成 50 次模型生成，也不定义电机内部伺服频率。</p>
 <p>不存在对所有任务通用的“低于 100 ms 就稳定”规则。稳定性与闭环动力学、增益、观测延迟、控制语义及接触有关；模型吞吐量不能替代这些验证。</p>
+<p><a id="learn-serial-async-rtc" data-tree-en="Synchronous execution, overlap and RTC"></a></p>
 <h2 id="4-rtc">4. 同步、异步与 RTC 分别解决什么？<a class="headerlink" href="#4-rtc" title="Permanent link">&para;</a></h2>
 <p>用<a href="../34-vla-chunk-handoff/">动作块交接实验</a>逐步对照执行时钟上的索引和队列，再回到真实部署需要测量的事件。</p>
 <table>
@@ -3934,6 +3938,7 @@
                     ↑这段时间里旧块继续执行
 </code></pre>
 <p>异步只是并行调度方式。把新数组覆盖旧数组并不自动得到连续动作。原始 <a href="https://arxiv.org/abs/2506.07339">RTC 论文</a>针对扩散/流策略，在生成下一块时约束已经承诺的前缀；<a href="https://www.pi.website/research/real_time_chunking">作者说明及后续工作入口</a>区分推理时版本与后续训练时条件化版本。它们都不等同于简单插值，也不为任意回归头提供自动正确的适配。</p>
+<p><a id="learn-latency-measurement" data-tree-en="Measure delay on one timeline"></a></p>
 <h2 id="5">5. 用同一条时间轴测延迟<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>至少记录以下事件，并明确使用同一台机器的单调时钟还是经过校准的跨机器时钟：</p>
 <table>
@@ -4052,6 +4057,7 @@
 <p><code>A_obs</code> 是<strong>观测年龄</strong>：动作真正应用时，模型所用图像已经过去多久。异步系统即使模型计算很快，排队仍可能让这个值很大。</p>
 <p>报告 warm-up 次数、样本数、p50、p95、最大值、峰值显存、漏截止次数、队列长度与动作年龄。先预注册截止和年龄阈值，再报告超限率。分位数只是测量摘要，不保证未来调用不超时。</p>
 <p>GPU 调用可能异步返回。测整条调用路径时，需要按所用后端完成同步；CUDA events 测得的设备时间与包含 CPU、相机、网络的端到端时间应分列。参考 <a href="https://docs.pytorch.org/docs/stable/generated/torch.cuda.synchronize.html">PyTorch CUDA 同步接口</a>与 <a href="https://docs.nvidia.com/deeplearning/tensorrt/latest/performance/best-practices.html">NVIDIA 性能测量工作流</a>。</p>
+<p><a id="learn-optimization-order" data-tree-en="Change one factor at a time"></a></p>
 <h2 id="6">6. 优化顺序：每次只改一个因素<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -4101,14 +4107,17 @@
 </table>
 <p>先保留一个功能正确的基线，再固定相同输入、随机种子与评测任务做对照。减少动作维度、换数据集或缩短任务后得到的速度，不能直接归为某个加速器的收益。</p>
 <p>不要把通用语言模型的 AWQ/GPTQ 脚本直接应用到任意 VLA 包装器。视觉塔、主干、动作专家和自定义算子分别需要支持；INT4 权重内存缩小也不等于端到端延迟按同一比例下降。导出成功之后仍需检查动作输出、处理器、逆变换及完整闭环。</p>
+<p><a id="learn-fallback" data-tree-en="Fallback by action semantics"></a></p>
 <h2 id="7">7. 错误处理必须区分动作语义<a class="headerlink" href="#7" title="Permanent link">&para;</a></h2>
 <p><strong>绝对位置的全零向量可能是“移动到零位”，不是停止。</strong> 速度零、保持当前目标位置、减速停止、断开驱动具有不同含义，需要由机器人控制模式决定。</p>
 <p>最小部署状态机应区分 <code>READY → RUNNING → STOPPING → STOPPED/FAULT</code>。发生过期观测、无穷/NaN、接口超时或人工停止时，记录触发原因、最后一次有效状态、已发送与已撤销的队列项，并调用该控制器验证过的停止路径。重启后重新同步时间和状态，不能继续播放故障前遗留动作。</p>
 <p>关节限位、速度、加速度、碰撞和接触条件需组合检查，不能因为裁剪了一个维度就提前返回而跳过其余检查。限幅只处理所定义的约束，不证明抓持稳定或碰撞不可发生。</p>
 <p>本仓库执行适配器与过滤器仍有独立审查项；本页重写不等于修复执行源码。接线前应对照 <a href="../reviews/content-audit-handoff/">F002/F003 及后续状态</a>。</p>
+<p><a id="learn-dexterous-hand" data-tree-en="Dexterous hand deployment"></a></p>
 <h2 id="8">8. 灵巧手部署还需加哪一层？<a class="headerlink" href="#8" title="Permanent link">&para;</a></h2>
 <p>VLA 选择“拿起杯子”后，还要将手指关节、腕部、物体状态与接触反馈接入控制回路。需要记录：关节顺序与耦合、腕手坐标变换、触觉校准、接触建立/丢失、跟踪误差、执行饱和与滑移判断。</p>
 <p>几何重定向损失很小，仍可能因为摩擦不足、接触位置或动态执行失败。残差必须声明作用对象：目标关节、轨迹、力或动作块不能混用。参见 <a href="../learning-core/08-contact-retargeting/">接触与残差课程</a>。</p>
+<p><a id="learn-deployment-report" data-tree-en="Deployment evidence and report"></a></p>
 <h2 id="9">9. 交付一份可以复核的部署报告<a class="headerlink" href="#9" title="Permanent link">&para;</a></h2>
 <ol>
 <li>固定 checkpoint、软件环境、处理器、数据统计量与机器人控制合同。</li>

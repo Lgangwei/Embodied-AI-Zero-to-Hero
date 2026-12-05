@@ -3577,12 +3577,14 @@
 <p><strong>Multiple comparisons</strong></p>
 <p>反复试参数直到找到p&lt;0.05，会把调参运气包装成方法进步。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>概率、显著性水平</p>
 <p><a href="../../math-probability-statistics/">概率、估计与不确定性</a> · <a href="../../eval-task-metrics/">任务指标与失败分类</a></p>
 </details>
 <p><a id="statistics-multiple-testing"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>预先定义比较集合并采用合适校正或独立确认集；Bonferroni把每项阈值分配为α/比较数。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>Bonferroni总体α=0.05时每项阈值0.05/20=0.0025；其上界控制不要求检验独立。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="单次与20次择优的错误机会；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3635,12 +3639,14 @@
 </table>
 </details>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>20次中出现一个p&lt;0.05，就足以证明模块有效。</p>
 <p><strong>为什么不成立：</strong>选择最大结果忽略了多重尝试，未控制整体错误率。</p>
 <p><strong>正确理解：</strong>披露全部尝试，并分离探索与确认评测。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>64.15%这个数在检验高度相关时仍精确吗？</p>
@@ -3649,6 +3655,7 @@
 <p>不是；1−0.95²⁰用了独立假设，相关情况下要另分析，不能机械套用。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

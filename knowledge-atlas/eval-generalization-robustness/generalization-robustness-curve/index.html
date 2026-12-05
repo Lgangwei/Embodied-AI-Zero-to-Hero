@@ -3577,12 +3577,14 @@
 <p><strong>Perturbation response</strong></p>
 <p>只说“加噪声也成功”缺少噪声大小、失败阈值和基线。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>对照实验、曲线</p>
 <p><a href="../../eval-task-metrics/">任务指标与失败分类</a> · <a href="../../data-quality-splits/">数据质量、覆盖与无泄漏切分</a></p>
 </details>
 <p><a id="generalization-robustness-curve"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>多个扰动同时出现可能有交互，单因素稳健不代表组合稳健。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>这提示应调查该区间，但每档10回合仍有较大统计不确定性，不能宣称精确临界值。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="延迟增加时的教学成功率；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3643,12 +3647,14 @@
 </table>
 </details>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>一个噪声配置通过，就能称抗噪鲁棒。</p>
 <p><strong>为什么不成立：</strong>它只支持该扰动、强度和协议下的观察。</p>
 <p><strong>正确理解：</strong>报告扰动定义、强度曲线与组合测试边界。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>图上100 ms成功率40%，能否说99 ms一定安全？</p>
@@ -3657,6 +3663,7 @@
 <p>不能；稀疏采样和有限回合无法确定精确阈值，更不能认证安全。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

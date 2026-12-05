@@ -3577,12 +3577,14 @@
 <p><strong>Content hashes</strong></p>
 <p>两个目录都叫 dataset_v1，内容却可能不同；摘要用于核对内容身份，而不是证明内容科学正确。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>文件字节、实验回执</p>
 <p><a href="../../computing-python-numpy/">Python、NumPy 与张量形状</a></p>
 </details>
 <p><a id="workflow-content-identity"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>读取前核对清单，可发现传输损坏或版本混用；摘要不能验证标签质量或数据授权。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>把 A 改名而不改字节，其摘要保持不变；路径变化不等于内容变化。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="名称、字节与身份是三件事；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3613,12 +3617,14 @@
 <li>摘要不提供传感器标定、成功标准或伦理合规证据。</li>
 </ul>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>摘要一致说明标注没有错误。</p>
 <p><strong>为什么不成立：</strong>同一份错误标注也有稳定摘要，摘要只检查身份。</p>
 <p><strong>正确理解：</strong>用摘要做完整性和溯源检查，用独立抽检与任务规则评估质量。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>只保存压缩包摘要，能否定位包内哪一帧改变？</p>
@@ -3627,6 +3633,7 @@
 <p>不能；只能发现整体不同。要定位帧级变化，需要包内文件清单和各文件摘要。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

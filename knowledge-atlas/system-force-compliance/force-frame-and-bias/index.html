@@ -3577,12 +3577,14 @@
 <p><strong>Force frames and bias compensation</strong></p>
 <p>腕部力传感器会随机器人旋转；相同世界外力会在传感器不同轴上出现。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>向量旋转、传感器校准</p>
 <p><a href="../../system-feedback-control/">反馈、轨迹与饱和</a> · <a href="../../robot-contact-friction/">接触、摩擦与抓取稳定性</a></p>
 </details>
 <p><a id="force-frame-and-bias"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>负载重力也会随姿态投影变化；六维wrench还包含力矩，变换原点时必须考虑力臂。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>不减偏置会报告2 N；不旋转会把正确大小放在错误方向。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="同一校正力的两种坐标表示；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3638,12 +3642,14 @@
 </table>
 </details>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>静止时清零一次，就永远去除了负载重力。</p>
 <p><strong>为什么不成立：</strong>姿态变化后重力在传感器轴上的分量也改变。</p>
 <p><strong>正确理解：</strong>区分固定偏置与随姿态变化的负载项，并验证坐标约定。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>仅旋转力向量是否足以变换到另一个原点的六维力矩？</p>
@@ -3652,6 +3658,7 @@
 <p>不够；力矩还包含原点平移产生的力臂叉乘项。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

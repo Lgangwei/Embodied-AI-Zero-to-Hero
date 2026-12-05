@@ -3742,6 +3742,7 @@
 <h1 id="_1">从这里开始：第一小时到专家路线<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
 <p><strong><a href="../start-here/">English</a> · 简体中文</strong></p>
 <p>这不是一份“把所有文章从头读到尾”的清单。你要循环完成：理解 → 构建 → 破坏 → 测量 → 解释 → 评审。学习时间只是排期参考，只有产物和门禁决定是否晋级。</p>
+<p><a id="learn-first-30-minutes"></a></p>
 <h2 id="30">第一个 30 分钟<a class="headerlink" href="#30" title="Permanent link">&para;</a></h2>
 <p>如果连“向量、误差、采样、策略”还讲不清，先打开<a href="../knowledge-atlas/">逐点图解</a>，一次只学一个小点：读直觉 → 手算 → 对照图 → 独立回答自测。每页都注明前置知识；不要把展开答案当作通过验收。</p>
 <p>还没有安装环境？先用 <a href="../learning-lab-cn/">交互实验室</a>完成“坐标变换 → 反馈控制 → 成功率区间”三项短实验。每项先写预测、再改一个参数、最后解释结果并导出记录。它们建立直觉；下方可运行 Pipeline 与正式课程验收仍需完成。</p>
@@ -3753,6 +3754,7 @@ python scripts/run_curriculum.py --diagnose --lang zh
 python scripts/run_pipeline.py --run simulation-data
 </code></pre>
 <p>你应该得到一份课程合同验证结果、一组证据自测问题和一次合成 Pipeline 输出。它们只能证明入口可执行，不能证明你已经掌握课程或模型具有真实任务能力。</p>
+<p><a id="learn-first-hour-challenge"></a></p>
 <h2 id="60">第一个 60 分钟挑战<a class="headerlink" href="#60" title="Permanent link">&para;</a></h2>
 <ol>
 <li>找到 Pipeline 的输入、阶段、指标和输出文件。</li>
@@ -3762,6 +3764,7 @@ python scripts/run_pipeline.py --run simulation-data
 <li>用<a href="../learner/templates/experiment-card/">实验卡模板</a>写出第一张实验卡。</li>
 </ol>
 <p>如果你只会复制命令，却不能解释输入输出、预测改变或定位失败，请从 M00 开始。</p>
+<p><a id="learn-starting-point"></a></p>
 <h2 id="_2">用证据定位起点<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <p>运行：</p>
 <pre><code class="language-bash">python scripts/run_curriculum.py --diagnose --lang zh
@@ -3772,6 +3775,7 @@ python scripts/run_pipeline.py --run simulation-data
 <li>没有证据时标记 <code>not_started</code> 或 <code>in_progress</code>，不要凭背景自动跳级。</li>
 <li>已有经验的人可以跳过学习材料，但不能跳过验收。</li>
 </ul>
+<p><a id="learn-choose-by-background"></a></p>
 <h2 id="_3">按背景选择第一重点<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3809,6 +3813,7 @@ python scripts/run_pipeline.py --run simulation-data
 </tr>
 </tbody>
 </table>
+<p><a id="learn-generate-route"></a></p>
 <h2 id="_4">生成你的路线<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <p>查看目标：</p>
 <pre><code class="language-bash">python scripts/run_curriculum.py --list-goals --lang zh
@@ -3837,6 +3842,7 @@ python scripts/run_pipeline.py --run simulation-data
   --report-progress .learner/progress.json \
   --lang zh
 </code></pre>
+<p><a id="learn-learning-loop"></a></p>
 <h2 id="_5">每个模块的工作循环<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <ol>
 <li><strong>诊断：</strong>确认前置节点与已知缺口。</li>
@@ -3847,6 +3853,7 @@ python scripts/run_pipeline.py --run simulation-data
 <li><strong>解释：</strong>区分模型、数据、接口、控制与任务定义问题。</li>
 <li><strong>评审：</strong>按<a href="../assessment-cn/">统一评估规范</a>决定通过、返工或停止。</li>
 </ol>
+<p><a id="learn-beginner-to-expert"></a></p>
 <h2 id="_6">从“小白”到“专家”意味着什么<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3883,6 +3890,7 @@ python scripts/run_pipeline.py --run simulation-data
 </tbody>
 </table>
 <p>专家不是“读完全部文档”，也不是“训练 Loss 下降”。专家级毕业要求见<a href="../capstone-cn/">三级 Capstone</a>。</p>
+<p><a id="learn-when-stuck"></a></p>
 <h2 id="_7">卡住时怎么做<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
 <ul>
 <li>环境失败：查看<a href="../setup/troubleshooting/">环境排错</a>，保留第一条错误而不是盲目重装。</li>

@@ -3577,12 +3577,14 @@
 <p><strong>Actuator saturation</strong></p>
 <p>策略请求 3 N·m，电机只允许 2 N·m；后续轨迹按 3 N·m 预测就会系统性偏离。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>执行器限制、动力学</p>
 <p><a href="../../robot-rigid-body-dynamics/">刚体动力学与积分</a></p>
 </details>
 <p><a id="actuation-saturation-contract"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>记录请求、限幅量、持续时间和故障状态；幅值限制还不能代替速度、温度和变化率限制。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>若惯量为 1 kg·m²且无其他力矩，最后请求对应实际加速度 2 rad/s²，而不是 3 rad/s²。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="限幅把两端请求截平；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3663,12 +3667,14 @@
 </table>
 </details>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>指令被限制在额定范围内就必然安全。</p>
 <p><strong>为什么不成立：</strong>瞬间反向、长时间发热、碰撞与通信故障仍可能发生。</p>
 <p><strong>正确理解：</strong>把幅值、速率、热限制和独立故障处理分别检查。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>从 +2 跳到 -2 N·m，周期 0.01 s，对应力矩变化率大小是多少？</p>
@@ -3677,6 +3683,7 @@
 <p>为 4/0.01=400 N·m/s；即使两端幅值合法，也可能违反独立变化率限制。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

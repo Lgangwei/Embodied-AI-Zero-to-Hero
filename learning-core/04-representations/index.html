@@ -3718,6 +3718,7 @@
 <p>上一章：<a href="../03-training/">训练工程</a> · 下一章：<a href="../05-imitation/">模仿学习</a></p>
 <p>先修：矩阵尺寸、两层网络。目标：把相机、关节和语言组织成有时序与单位约定的输入，解释模型选择。</p>
 <p><img alt="图像、关节和语言分别编码，再结合时间与位置标识，融合为用于预测动作的表征" src="../assets/04-representations.svg" /></p>
+<p><a id="learn-representation" data-tree-en="Representations of observed data"></a></p>
 <h2 id="1">1. 表征不是世界本身<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <p>表征是保留任务相关信息的表达。单张图像可以看到物体位置，却不一定能判断速度、遮挡后的接触或被遮住的手指。模型再大也无法从完全相同的可见输入中确定隐藏状态；需要历史、其他传感器或对不确定性的建模。</p>
 <table>
@@ -3757,16 +3758,20 @@
 </tbody>
 </table>
 <p>这些是归纳偏置，不是自动的性能排名。先用简单基线确认输入中有可学信号，再增加复杂度。</p>
+<p><a id="learn-parameter-adaptation" data-tree-en="Pretraining, freezing, fine-tuning and LoRA"></a></p>
 <h3 id="lora">预训练、冻结、微调与 LoRA<a class="headerlink" href="#lora" title="Permanent link">&para;</a></h3>
 <p>预训练提供初始化，不保证特征适合你的传感器和动作任务。冻结编码器只训练动作头，成本通常较低，但难以改变原有特征；全参数微调允许更广泛适应，也需要关注数据量、计算成本和遗忘。</p>
 <p>LoRA 学习权重的低秩增量，例如原权重为 D×M，增量写成 D×r 与 r×M 的矩阵乘积，且 r 较小。它不是“只训练一部分参数”的统称。无论是否使用适配器，都要记录实际可训练参数和保存/加载方式。</p>
 <p>视觉增强或对比学习会鼓励模型保留某些变化、忽略另一些变化；但机器人任务可能需要精确位置。不要把“对背景颜色不敏感”的合理目标错误扩展成“对物体位移也完全不敏感”。</p>
+<p><a id="learn-attention-shapes" data-tree-en="Attention shape example"></a></p>
 <h2 id="2-attention">2. Attention 的尺寸算例<a class="headerlink" href="#2-attention" title="Permanent link">&para;</a></h2>
 <p>有 N = 4 个 token，每个特征宽度 D = 8，单头 key 宽度 d = 2。线性映射后 Q、K 为 4×2；QKᵀ 为 4×4，表示每个查询对每个 key 的打分。除以 √d 后沿 key 轴 softmax，每行和为 1；再乘 V 得到每个 token 的加权特征。</p>
 <p>这里注意力权重不是因果解释证据，也不是接触概率。标准全局注意力的打分矩阵随 token 数平方增长；N 翻倍，矩阵元素数变为四倍，但总延迟还取决于实现、特征宽度与硬件。</p>
+<p><a id="learn-position-mask-order" data-tree-en="Position, masks and ordering"></a></p>
 <h2 id="3">3. 位置、遮罩和顺序<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <p>不带位置或其他顺序信号的自注意力，对 token 的同步置换是等变的：输入重排，输出相应重排；这不等于输出整体不变。位置编码需要明确加入或由结构提供，并非所有 Transformer 都“天然知道顺序”。</p>
 <p>因果遮罩阻止一个位置看见指定的未来位置；padding 遮罩避免把填充当有效内容。动作 chunk 并行预测不必自动采用自回归因果遮罩，应根据条件信息和训练目标设计。</p>
+<p><a id="learn-input-contract" data-tree-en="Multimodal input contract"></a></p>
 <h2 id="4">4. 多模态融合前先写输入合同<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p>算例：两台相机各生成 16 个 token，关节状态生成 1 个，语言生成 8 个，共 41 个 token。必须能区分相机身份、空间位置、采样时刻和填充区域。</p>
 <p>图像在时刻 t，关节状态在 t−0.2 秒，可能已经造成控制误差；简单拼接不会自动消除延迟。语言编码也必须验证任务条件是否真的影响动作，不能只展示文本输入框。</p>
@@ -3814,6 +3819,7 @@
 
 </details>
 
+<p><a id="learn-practice" data-tree-en="Practice and acceptance"></a></p>
 <h2 id="5">5. 实践验收<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>为一个“图像 + 关节 → 动作”策略画出每个张量尺寸。把相机数翻倍，说明 token 数和注意力矩阵如何变化。列出一类单帧不可区分、但历史可以帮助区分的机器人状态。</p>
 <p>原始资料：<a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a>。实践延伸：<a href="../../foundations/04-transformer-basics/">Transformer 基础</a>。</p>

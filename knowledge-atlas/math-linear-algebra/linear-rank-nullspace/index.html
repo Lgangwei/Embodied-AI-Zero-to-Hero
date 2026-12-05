@@ -3577,12 +3577,14 @@
 <p><strong>Rank and null space</strong></p>
 <p>多个关节可以相互抵消，使末端不动；零空间就是这类输入变化的集合。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>线性变换、方程组</p>
 <p><a href="../../computing-python-numpy/">Python、NumPy 与张量形状</a></p>
 </details>
 <p><a id="linear-rank-nullspace"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>非零零空间意味着从输出反推输入不唯一；输出不在列空间中时则根本无精确解。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>z=(-1,1) 满足 Az=0；x+z=(2,1) 仍映射为 (3,6)，但目标 (3,5) 不可精确达到。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="两列重复，只保留一个输出方向；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3638,12 +3642,14 @@
 </table>
 </details>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>有两个输出格子就能独立控制两个方向。</p>
 <p><strong>为什么不成立：</strong>本例第二输出始终等于第一输出两倍，并不是独立自由度。</p>
 <p><strong>正确理解：</strong>检查独立方向与可达子空间，而非只数矩阵行数。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>x=(0,3) 会得到不同输出吗？</p>
@@ -3652,6 +3658,7 @@
 <p>不会，仍为 (3,6)；因为此模型只观察 x1+x2，无法区分总和相同的输入。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

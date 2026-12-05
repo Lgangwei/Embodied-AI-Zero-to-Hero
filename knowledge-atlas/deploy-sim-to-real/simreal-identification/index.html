@@ -3577,12 +3577,14 @@
 <p><strong>System identification</strong></p>
 <p>仿真中的物体太轻，策略在仿真里学会的用力方式就可能迁移失败。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>牛顿第二定律、参数估计</p>
 <p><a href="../../sim-task-randomization/">任务定义、复位、扰动与随机化</a> · <a href="../../eval-generalization-robustness/">泛化、鲁棒性与分布偏移</a> · <a href="../../system-realtime-safety/">频率、看门狗、状态机与安全</a></p>
 </details>
 <p><a id="simreal-identification"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>在未参与拟合的轨迹上检验预测残差，避免只对辨识数据拟合得好。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>若留出段实际0.6 m/s²，残差−0.2 m/s²提示模型或参数不完整，不能只宣布质量已准确辨识。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="拟合点通过，留出点仍需检查；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3635,12 +3639,14 @@
 </table>
 </details>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>单条轨迹拟合误差小就说明物理参数是真值。</p>
 <p><strong>为什么不成立：</strong>参数可能补偿了未建模摩擦、延迟或测量偏差。</p>
 <p><strong>正确理解：</strong>报告模型、可辨识性与独立验证残差。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>若未知摩擦也参与受力，直接用F/a仍能得到真实质量吗？</p>
@@ -3649,6 +3655,7 @@
 <p>不能保证；F应是净力，忽略摩擦会把摩擦影响混入质量估计。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

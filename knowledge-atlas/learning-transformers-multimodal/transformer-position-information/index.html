@@ -3577,12 +3577,14 @@
 <p><strong>Positional information</strong></p>
 <p>“先开门再走”和“先走再开门”包含相同词，但顺序会改变行动含义。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>token向量、正弦与余弦</p>
 <p><a href="../../learning-neural-networks/">神经网络与优化循环</a></p>
 </details>
 <p><a id="transformer-position-information"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>教学二维正弦位置向量定义为(sin p,cos p)，p为无量纲位置索引，仅展示基本思路。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>相加后表示分别为(1,1)与(1.8415,0.5403)，相同内容在不同位置不再完全相同。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="同一内容加上不同位置向量；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3638,12 +3642,14 @@
 </table>
 </details>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>位置编码会自动解决任意长序列外推。</p>
 <p><strong>为什么不成立：</strong>训练长度、位置机制与数值分布会影响外推行为。</p>
 <p><strong>正确理解：</strong>区分表示顺序的机制与经实测验证的长度泛化。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>图中的p=1表示1秒吗？</p>
@@ -3652,6 +3658,7 @@
 <p>不是，它是token位置索引；时间序列若需要真实采样间隔，必须另外编码或定义。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

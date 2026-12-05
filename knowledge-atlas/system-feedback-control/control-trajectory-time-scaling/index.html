@@ -3577,12 +3577,14 @@
 <p><strong>Trajectory time scaling</strong></p>
 <p>相同起终点可以慢慢经过，也可以突然跳转；控制器需要知道每一时刻应在哪里。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>位置与速度、导数</p>
 <p><a href="../../robot-rigid-body-dynamics/">刚体动力学与积分</a></p>
 </details>
 <p><a id="control-trajectory-time-scaling"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>速度为(6s−6s²)/T m/s，两端速度为零；端点加速度仍可与前后静止段不连续。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>中点速度0.75 m/s；把T翻倍会把相同路径的各时刻速度减半。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="同一路径的三次时间标度；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3653,12 +3657,14 @@
 </table>
 </details>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>位置连续就说明速度和加速度也满足限制。</p>
 <p><strong>为什么不成立：</strong>不同阶导数有独立边界，连接处也可能产生突变。</p>
 <p><strong>正确理解：</strong>分别检查位置、速度、加速度和jerk，并检查执行器与碰撞约束。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>保持路径，T改为4 s，最大速度是多少？</p>
@@ -3667,6 +3673,7 @@
 <p>0.375 m/s；时间放大两倍使速度缩小两倍，加速度缩小四倍。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

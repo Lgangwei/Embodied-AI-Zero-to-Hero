@@ -3705,6 +3705,7 @@
 <blockquote>
 <p><strong>逐点图解 / Concept close-ups：</strong><a href="../../knowledge-atlas/robot-contact-friction/">接触、摩擦与抓取稳定性</a> · <a href="../../knowledge-atlas/task-manipulation/">操作与模仿学习系统</a>。每个小点配原理、算例、图、自测；这是中文细解，保留英文术语。</p>
 </blockquote>
+<p><a id="learn-english-contract" data-tree-zh="英文合同"></a></p>
 <h2 id="english-contract">English contract<a class="headerlink" href="#english-contract" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Objective:</strong> turn perception, a grasp target, and hand state into contact-rich task execution: approach → contact → secure grasp → lift → hold → optional regrasp, reorientation, tool use, or placement.</li>
@@ -3713,6 +3714,7 @@
 <li><strong>Acceptance:</strong> geometry, contact, retention, task, robustness, and hardware evidence are reported separately. A valid joint trajectory or fingertip contact is not by itself a successful grasp.</li>
 <li><strong>Evidence:</strong> the committed smoke path uses real MuJoCo contact dynamics with an abstract four-finger hand. It validates one deterministic approach-contact-lift-hold fixture, not a learned policy, in-hand reorientation, a production hand, or real hardware.</li>
 </ul>
+<p><a id="learn-scope" data-tree-en="Objective and scope"></a></p>
 <h2 id="_1">目标与边界<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <p>精细操作不是“把手指弯起来”，而是让机器人在不确定感知和接触动力学下，持续改变物体状态并满足任务条件。本 Pipeline 把已有的<a href="../08-dexterous-retargeting/">灵巧手重定向</a>继续推进到<strong>接触、保持与任务成功</strong>层。</p>
 <p>当前仓库已经提供一个可执行的 MuJoCo 接触动力学 smoke test：抽象四指手完成接近、闭合、抬升和抗扰保持。它证明测试夹具中的接触任务闭环能够运行，但不能推出 Shadow Hand、LEAP Hand、OrcaHand 或真实机器人上的抓取性能。</p>
@@ -3720,6 +3722,7 @@
 <p>[!NOTE]
 本页仅整理公开、通用的机器人学知识，并使用从零构建的独立教学夹具。它不包含任何当前项目的算法、数据、实验协议、指标阈值、手型配置或研究结论。</p>
 </blockquote>
+<p><a id="learn-retargeting" data-tree-en="Retargeting and fine manipulation"></a></p>
 <h2 id="_2">重定向与精细操作的区别<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3769,7 +3772,9 @@
 </tr>
 </tbody>
 </table>
+<p><a id="learn-prerequisites" data-tree-en="Key knowledge"></a></p>
 <h2 id="_3">需要掌握的知识点<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<p><a id="learn-hand-object-geometry" data-tree-en="Hand-object geometry"></a></p>
 <h3 id="1">1. 手—物体几何<a class="headerlink" href="#1" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>坐标系与 SE(3)：</strong> 相机、物体、手腕、掌心、指尖和机器人基座必须有明确变换链。</li>
@@ -3778,6 +3783,7 @@
 <li><strong>抓取表示：</strong> 可表示为手腕 6-DoF 位姿、关节姿态、接触点/法向，以及任务相关的功能接触区域。</li>
 </ul>
 <p>前置章节：<a href="../../foundations/06-se3-and-rotation/">SE(3)</a> · <a href="../../foundations/07-fk-jacobian-ik/">FK/Jacobian/IK</a> · <a href="../../foundations/11-probability-and-optimization/">概率与优化</a></p>
+<p><a id="learn-contact-mechanics" data-tree-en="Contact mechanics and grasp stability"></a></p>
 <h3 id="2">2. 接触力学与抓取稳定性<a class="headerlink" href="#2" title="Permanent link">&para;</a></h3>
 <p>单个库仑接触的切向力需要满足摩擦锥约束：</p>
 <div class="arithmatex" data-math-rendered="static-svg"><span class="math-visual" aria-hidden="true"><svg style="vertical-align: -0.566ex;" xmlns="http://www.w3.org/2000/svg" width="23.697ex" height="2.262ex" role="img" focusable="false" viewBox="0 -750 10474.1 1000"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msub"><g data-mml-node="mi"><path data-c="1D453" d="M118 -162Q120 -162 124 -164T135 -167T147 -168Q160 -168 171 -155T187 -126Q197 -99 221 27T267 267T289 382V385H242Q195 385 192 387Q188 390 188 397L195 425Q197 430 203 430T250 431Q298 431 298 432Q298 434 307 482T319 540Q356 705 465 705Q502 703 526 683T550 630Q550 594 529 578T487 561Q443 561 443 603Q443 622 454 636T478 657L487 662Q471 668 457 668Q445 668 434 658T419 630Q412 601 403 552T387 469T380 433Q380 431 435 431Q480 431 487 430T498 424Q499 420 496 407T491 391Q489 386 482 386T428 385H372L349 263Q301 15 282 -47Q255 -132 212 -173Q175 -205 139 -205Q107 -205 81 -186T55 -132Q55 -95 76 -78T118 -61Q162 -61 162 -103Q162 -122 151 -136T127 -157L118 -162Z"></path></g><g data-mml-node="mi" transform="translate(523,-150) scale(0.707)"><path data-c="1D45B" d="M21 287Q22 293 24 303T36 341T56 388T89 425T135 442Q171 442 195 424T225 390T231 369Q231 367 232 367L243 378Q304 442 382 442Q436 442 469 415T503 336T465 179T427 52Q427 26 444 26Q450 26 453 27Q482 32 505 65T540 145Q542 153 560 153Q580 153 580 145Q580 144 576 130Q568 101 554 73T508 17T439 -10Q392 -10 371 17T350 73Q350 92 386 193T423 345Q423 404 379 404H374Q288 404 229 303L222 291L189 157Q156 26 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 112 180T152 343Q153 348 153 366Q153 405 129 405Q91 405 66 305Q60 285 60 284Q58 278 41 278H27Q21 284 21 287Z"></path></g></g><g data-mml-node="mo" transform="translate(1275,0)"><path data-c="2265" d="M83 616Q83 624 89 630T99 636Q107 636 253 568T543 431T687 361Q694 356 694 346T687 331Q685 329 395 192L107 56H101Q83 58 83 76Q83 77 83 79Q82 86 98 95Q117 105 248 167Q326 204 378 228L626 346L360 472Q291 505 200 548Q112 589 98 597T83 616ZM84 -118Q84 -108 99 -98H678Q694 -104 694 -118Q694 -130 679 -138H98Q84 -131 84 -118Z"></path></g><g data-mml-node="mn" transform="translate(2330.8,0)"><path data-c="30" d="M96 585Q152 666 249 666Q297 666 345 640T423 548Q460 465 460 320Q460 165 417 83Q397 41 362 16T301 -15T250 -22Q224 -22 198 -16T137 16T82 83Q39 165 39 320Q39 494 96 585ZM321 597Q291 629 250 629Q208 629 178 597Q153 571 145 525T137 333Q137 175 145 125T181 46Q209 16 250 16Q290 16 318 46Q347 76 354 130T362 333Q362 478 354 524T321 597Z"></path></g><g data-mml-node="mo" transform="translate(2830.8,0)"><path data-c="2C" d="M78 35T78 60T94 103T137 121Q165 121 187 96T210 8Q210 -27 201 -60T180 -117T154 -158T130 -185T117 -194Q113 -194 104 -185T95 -172Q95 -168 106 -156T131 -126T157 -76T173 -3V9L172 8Q170 7 167 6T161 3T152 1T140 0Q113 0 96 17Z"></path></g><g data-mml-node="mstyle" transform="translate(3108.8,0)"><g data-mml-node="mspace"></g></g><g data-mml-node="mo" transform="translate(5275.5,0)"><path data-c="2016" d="M133 736Q138 750 153 750Q164 750 170 739Q172 735 172 250T170 -239Q164 -250 152 -250Q144 -250 138 -244L137 -243Q133 -241 133 -179T132 250Q132 731 133 736ZM329 739Q334 750 346 750Q353 750 361 744L362 743Q366 741 366 679T367 250T367 -178T362 -243L361 -244Q355 -250 347 -250Q335 -250 329 -239Q327 -235 327 250T329 739Z"></path></g><g data-mml-node="msub" transform="translate(5775.5,0)"><g data-mml-node="mi"><path data-c="1D453" d="M118 -162Q120 -162 124 -164T135 -167T147 -168Q160 -168 171 -155T187 -126Q197 -99 221 27T267 267T289 382V385H242Q195 385 192 387Q188 390 188 397L195 425Q197 430 203 430T250 431Q298 431 298 432Q298 434 307 482T319 540Q356 705 465 705Q502 703 526 683T550 630Q550 594 529 578T487 561Q443 561 443 603Q443 622 454 636T478 657L487 662Q471 668 457 668Q445 668 434 658T419 630Q412 601 403 552T387 469T380 433Q380 431 435 431Q480 431 487 430T498 424Q499 420 496 407T491 391Q489 386 482 386T428 385H372L349 263Q301 15 282 -47Q255 -132 212 -173Q175 -205 139 -205Q107 -205 81 -186T55 -132Q55 -95 76 -78T118 -61Q162 -61 162 -103Q162 -122 151 -136T127 -157L118 -162Z"></path></g><g data-mml-node="mi" transform="translate(523,-150) scale(0.707)"><path data-c="1D461" d="M26 385Q19 392 19 395Q19 399 22 411T27 425Q29 430 36 430T87 431H140L159 511Q162 522 166 540T173 566T179 586T187 603T197 615T211 624T229 626Q247 625 254 615T261 596Q261 589 252 549T232 470L222 433Q222 431 272 431H323Q330 424 330 420Q330 398 317 385H210L174 240Q135 80 135 68Q135 26 162 26Q197 26 230 60T283 144Q285 150 288 151T303 153H307Q322 153 322 145Q322 142 319 133Q314 117 301 95T267 48T216 6T155 -11Q125 -11 98 4T59 56Q57 64 57 83V101L92 241Q127 382 128 383Q128 385 77 385H26Z"></path></g></g><g data-mml-node="msub" transform="translate(6603.8,0)"><g data-mml-node="mo"><path data-c="2016" d="M133 736Q138 750 153 750Q164 750 170 739Q172 735 172 250T170 -239Q164 -250 152 -250Q144 -250 138 -244L137 -243Q133 -241 133 -179T132 250Q132 731 133 736ZM329 739Q334 750 346 750Q353 750 361 744L362 743Q366 741 366 679T367 250T367 -178T362 -243L361 -244Q355 -250 347 -250Q335 -250 329 -239Q327 -235 327 250T329 739Z"></path></g><g data-mml-node="mn" transform="translate(533,-150) scale(0.707)"><path data-c="32" d="M109 429Q82 429 66 447T50 491Q50 562 103 614T235 666Q326 666 387 610T449 465Q449 422 429 383T381 315T301 241Q265 210 201 149L142 93L218 92Q375 92 385 97Q392 99 409 186V189H449V186Q448 183 436 95T421 3V0H50V19V31Q50 38 56 46T86 81Q115 113 136 137Q145 147 170 174T204 211T233 244T261 278T284 308T305 340T320 369T333 401T340 431T343 464Q343 527 309 573T212 619Q179 619 154 602T119 569T109 550Q109 549 114 549Q132 549 151 535T170 489Q170 464 154 447T109 429Z"></path></g></g><g data-mml-node="mo" transform="translate(7818.1,0)"><path data-c="2264" d="M674 636Q682 636 688 630T694 615T687 601Q686 600 417 472L151 346L399 228Q687 92 691 87Q694 81 694 76Q694 58 676 56H670L382 192Q92 329 90 331Q83 336 83 348Q84 359 96 365Q104 369 382 500T665 634Q669 636 674 636ZM84 -118Q84 -108 99 -98H678Q694 -104 694 -118Q694 -130 679 -138H98Q84 -131 84 -118Z"></path></g><g data-mml-node="mi" transform="translate(8873.9,0)"><path data-c="1D707" d="M58 -216Q44 -216 34 -208T23 -186Q23 -176 96 116T173 414Q186 442 219 442Q231 441 239 435T249 423T251 413Q251 401 220 279T187 142Q185 131 185 107V99Q185 26 252 26Q261 26 270 27T287 31T302 38T315 45T327 55T338 65T348 77T356 88T365 100L372 110L408 253Q444 395 448 404Q461 431 491 431Q504 431 512 424T523 412T525 402L449 84Q448 79 448 68Q448 43 455 35T476 26Q485 27 496 35Q517 55 537 131Q543 151 547 152Q549 153 557 153H561Q580 153 580 144Q580 138 575 117T555 63T523 13Q510 0 491 -8Q483 -10 467 -10Q446 -10 429 -4T402 11T385 29T376 44T374 51L368 45Q362 39 350 30T324 12T288 -4T246 -11Q199 -11 153 12L129 -85Q108 -167 104 -180T92 -202Q76 -216 58 -216Z"></path></g><g data-mml-node="msub" transform="translate(9476.9,0)"><g data-mml-node="mi"><path data-c="1D453" d="M118 -162Q120 -162 124 -164T135 -167T147 -168Q160 -168 171 -155T187 -126Q197 -99 221 27T267 267T289 382V385H242Q195 385 192 387Q188 390 188 397L195 425Q197 430 203 430T250 431Q298 431 298 432Q298 434 307 482T319 540Q356 705 465 705Q502 703 526 683T550 630Q550 594 529 578T487 561Q443 561 443 603Q443 622 454 636T478 657L487 662Q471 668 457 668Q445 668 434 658T419 630Q412 601 403 552T387 469T380 433Q380 431 435 431Q480 431 487 430T498 424Q499 420 496 407T491 391Q489 386 482 386T428 385H372L349 263Q301 15 282 -47Q255 -132 212 -173Q175 -205 139 -205Q107 -205 81 -186T55 -132Q55 -95 76 -78T118 -61Q162 -61 162 -103Q162 -122 151 -136T127 -157L118 -162Z"></path></g><g data-mml-node="mi" transform="translate(523,-150) scale(0.707)"><path data-c="1D45B" d="M21 287Q22 293 24 303T36 341T56 388T89 425T135 442Q171 442 195 424T225 390T231 369Q231 367 232 367L243 378Q304 442 382 442Q436 442 469 415T503 336T465 179T427 52Q427 26 444 26Q450 26 453 27Q482 32 505 65T540 145Q542 153 560 153Q580 153 580 145Q580 144 576 130Q568 101 554 73T508 17T439 -10Q392 -10 371 17T350 73Q350 92 386 193T423 345Q423 404 379 404H374Q288 404 229 303L222 291L189 157Q156 26 151 16Q138 -11 108 -11Q95 -11 87 -5T76 7T74 17Q74 30 112 180T152 343Q153 348 153 366Q153 405 129 405Q91 405 66 305Q60 285 60 284Q58 278 41 278H27Q21 284 21 287Z"></path></g></g></g></g></svg></span><span class="math-assistive"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
@@ -3866,6 +3872,7 @@
 <li><strong>软接触：</strong> 指腹形变、扭转摩擦和接触面积会影响真实抓取；点接触模型需要明确近似边界。</li>
 </ul>
 <p>MuJoCo 的接触包含法向、切向以及可选扭转/滚动摩擦；<code>contact.dist &lt; 0</code> 表示穿透。详见 <a href="https://mujoco.readthedocs.io/en/stable/computation/index.html#contact">MuJoCo contact computation</a>。</p>
+<p><a id="learn-estimation" data-tree-en="Perception and state estimation"></a></p>
 <h3 id="3">3. 感知与状态估计<a class="headerlink" href="#3" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -3904,6 +3911,7 @@
 </tbody>
 </table>
 <p>前置章节：<a href="../../foundations/12-perception-and-sensors/">感知与传感器</a> · <a href="../09-perception-state-estimation/">感知与状态估计 Pipeline</a></p>
+<p><a id="learn-control" data-tree-en="Control"></a></p>
 <h3 id="4">4. 控制<a class="headerlink" href="#4" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>位置控制：</strong> 入门最容易，但高刚度闭合可能产生过大接触力。</li>
@@ -3914,6 +3922,7 @@
 <li><strong>安全层：</strong> 独立限制关节、速度、力矩、接触力、工作空间和通信超时。</li>
 </ul>
 <p>前置章节：<a href="../../foundations/08-control-basics/">控制基础</a> · <a href="../../foundations/13-robot-systems-and-safety/">机器人系统与安全</a></p>
+<p><a id="learn-planning-learning" data-tree-en="Planning and learning"></a></p>
 <h3 id="5">5. 规划与学习<a class="headerlink" href="#5" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -3972,6 +3981,7 @@
   </div>
 </div>
 
+<p><a id="learn-task-pipeline" data-tree-en="Task-level pipeline" data-tree-zh="任务流程"></a></p>
 <h2 id="pipeline">任务级 Pipeline<a class="headerlink" href="#pipeline" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3984,73 +3994,74 @@
 </thead>
 <tbody>
 <tr>
-<td style="text-align: left;">1. Task contract</td>
+<td style="text-align: left;"><a id="learn-stage-task-contract" data-tree-en="Task contract" data-tree-zh="任务合同"></a> 1. Task contract</td>
 <td style="text-align: left;">定义物体、初始分布、动作和成功条件</td>
 <td style="text-align: left;">task spec</td>
 <td style="text-align: left;">成功条件可由状态自动判断</td>
 </tr>
 <tr>
-<td style="text-align: left;">2. Perception</td>
+<td style="text-align: left;"><a id="learn-stage-perception" data-tree-en="Perception" data-tree-zh="物体感知"></a> 2. Perception</td>
 <td style="text-align: left;">分割、位姿/形状估计、置信度</td>
 <td style="text-align: left;">object state</td>
 <td style="text-align: left;">标定、同步和不确定性合格</td>
 </tr>
 <tr>
-<td style="text-align: left;">3. Grasp proposal</td>
+<td style="text-align: left;"><a id="learn-stage-grasp-proposal" data-tree-en="Grasp proposal" data-tree-zh="抓取候选"></a> 3. Grasp proposal</td>
 <td style="text-align: left;">选择腕位姿、手型、接触区域</td>
 <td style="text-align: left;">grasp candidates</td>
 <td style="text-align: left;">碰撞、可达性和多样性</td>
 </tr>
 <tr>
-<td style="text-align: left;">4. Pre-grasp IK</td>
+<td style="text-align: left;"><a id="learn-stage-pre-grasp-ik" data-tree-en="Pre-grasp IK" data-tree-zh="抓取前逆运动学"></a> 4. Pre-grasp IK</td>
 <td style="text-align: left;">求解手臂/手腕与张开手型</td>
 <td style="text-align: left;">feasible pre-grasp</td>
 <td style="text-align: left;">关节、速度与自碰约束</td>
 </tr>
 <tr>
-<td style="text-align: left;">5. Approach</td>
+<td style="text-align: left;"><a id="learn-stage-approach" data-tree-en="Approach" data-tree-zh="接近"></a> 5. Approach</td>
 <td style="text-align: left;">沿安全方向接近并监控早接触</td>
 <td style="text-align: left;">approach trajectory</td>
 <td style="text-align: left;">无意外碰撞、可安全停止</td>
 </tr>
 <tr>
-<td style="text-align: left;">6. Contact transition</td>
+<td style="text-align: left;"><a id="learn-stage-contact-transition" data-tree-en="Contact transition" data-tree-zh="接触切换"></a> 6. Contact transition</td>
 <td style="text-align: left;">检测首接触并切换低刚度/力控制</td>
 <td style="text-align: left;">contact state</td>
 <td style="text-align: left;">正确接触、峰值力受限</td>
 </tr>
 <tr>
-<td style="text-align: left;">7. Grasp stabilization</td>
+<td style="text-align: left;"><a id="learn-stage-grasp-stabilization" data-tree-en="Grasp stabilization" data-tree-zh="抓取稳定性"></a> 7. Grasp stabilization</td>
 <td style="text-align: left;">多指闭合、力分配、滑移抑制</td>
 <td style="text-align: left;">stable grasp</td>
 <td style="text-align: left;">接触数、滑移和穿透合格</td>
 </tr>
 <tr>
-<td style="text-align: left;">8. Task execution</td>
+<td style="text-align: left;"><a id="learn-stage-task-execution" data-tree-en="Task execution" data-tree-zh="任务执行"></a> 8. Task execution</td>
 <td style="text-align: left;">抬升、保持、移动、旋转或使用工具</td>
 <td style="text-align: left;">object trajectory</td>
 <td style="text-align: left;">任务状态变化达到阈值</td>
 </tr>
 <tr>
-<td style="text-align: left;">9. Recovery</td>
+<td style="text-align: left;"><a id="learn-stage-recovery" data-tree-en="Recovery" data-tree-zh="失败恢复"></a> 9. Recovery</td>
 <td style="text-align: left;">检测掉落/滑移并重抓或回撤</td>
 <td style="text-align: left;">recovery event</td>
 <td style="text-align: left;">不隐藏失败，记录恢复结果</td>
 </tr>
 <tr>
-<td style="text-align: left;">10. Evaluation</td>
+<td style="text-align: left;"><a id="learn-stage-evaluation" data-tree-en="Evaluation" data-tree-zh="评估"></a> 10. Evaluation</td>
 <td style="text-align: left;">固定种子、物体和扰动测试</td>
 <td style="text-align: left;">metrics + replay</td>
 <td style="text-align: left;">达到任务与安全门槛</td>
 </tr>
 <tr>
-<td style="text-align: left;">11. Deployment</td>
+<td style="text-align: left;"><a id="learn-stage-deployment" data-tree-en="Deployment" data-tree-zh="部署"></a> 11. Deployment</td>
 <td style="text-align: left;">HIL → 低速影子 → 受控真机</td>
 <td style="text-align: left;">release record</td>
 <td style="text-align: left;">人工授权、急停与回滚</td>
 </tr>
 </tbody>
 </table>
+<p><a id="learn-fine-motions" data-tree-en="Fine manipulation skills"></a></p>
 <h2 id="_4">可扩展的精细动作<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <ol>
 <li><strong>抓取与抬升：</strong> 包络抓、指尖捏取、薄物体边缘抓取、易碎物体柔顺抓取。</li>
@@ -4060,7 +4071,9 @@
 <li><strong>动态交互：</strong> 人机交接、移动物体抓取和扰动恢复，需要预测、低延迟感知与安全策略。</li>
 </ol>
 <p>先用抓取与抬升建立最小任务闭环，再扩展到在手旋转和工具使用。不要同时更换物体、手型、控制器和奖励，否则失败原因不可定位。</p>
+<p><a id="learn-mujoco" data-tree-en="MuJoCo simulation loop"></a></p>
 <h2 id="mujoco">MuJoCo 仿真闭环<a class="headerlink" href="#mujoco" title="Permanent link">&para;</a></h2>
+<p><a id="learn-mujoco-smoke" data-tree-en="Committed smoke test" data-tree-zh="仓库冒烟测试"></a></p>
 <h3 id="smoke-test">已提交 smoke test<a class="headerlink" href="#smoke-test" title="Permanent link">&para;</a></h3>
 <pre><code class="language-bash">pip install numpy mujoco
 python scripts/run_pipeline.py --run dexterous-manipulation
@@ -4122,6 +4135,7 @@ RETAINED or DROP / RECOVER
 </tr>
 </tbody>
 </table>
+<p><a id="learn-replace-hand-model" data-tree-en="Switch to a real hand model"></a></p>
 <h3 id="_5">换成真实手模型<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
 <p>仓库包含 Shadow Hand、LEAP Hand、Allegro Hand 和 OrcaHand 资产，但接入某个模型时仍需逐项完成：</p>
 <ol>
@@ -4134,6 +4148,7 @@ RETAINED or DROP / RECOVER
 <li>分别评估 proposal quality、execution success、retention、recovery 与 sim-to-real。</li>
 </ol>
 <p>可参考仓库中的 <a href="../../examples/robot-assets/urdf/mujoco_menagerie/shadow_hand/README.md">MuJoCo Shadow Hand model</a>；模型可加载不等于抓取任务已经验证。</p>
+<p><a id="learn-training-curriculum" data-tree-en="Training curriculum"></a></p>
 <h2 id="_6">训练课程建议<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -4181,6 +4196,7 @@ RETAINED or DROP / RECOVER
 </tr>
 </tbody>
 </table>
+<p><a id="learn-evaluation-failures" data-tree-en="Evaluation and failure classification"></a></p>
 <h2 id="_7">评测与失败分类<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Geometry:</strong> fingertip/object error, joint-limit and self-collision violations.</li>
@@ -4191,6 +4207,7 @@ RETAINED or DROP / RECOVER
 <li><strong>Hardware:</strong> reported only after a separately authorized real-robot protocol.</li>
 </ul>
 <p>失败应定位为：感知错误、proposal 不可达、接近碰撞、接触位置错误、摩擦不足、闭合过力、抬升后滑移、策略振荡、恢复失败或 sim-to-real 参数偏差。</p>
+<p><a id="learn-sources" data-tree-zh="一手资料"></a></p>
 <h2 id="primary-references">Primary references<a class="headerlink" href="#primary-references" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="https://mujoco.readthedocs.io/en/stable/computation/index.html#contact">MuJoCo computation and contact model</a></li>

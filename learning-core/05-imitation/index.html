@@ -3706,6 +3706,7 @@
 <p>上一章：<a href="../04-representations/">表征与模型</a> · 下一章：<a href="../06-generative-policies/">生成式策略</a></p>
 <p>先修：监督学习、动作合同。目标：理解 BC、数据分布偏移、DAgger，以及离线动作误差与闭环成功的区别。</p>
 <p><img alt="专家数据训练策略，策略执行产生新的访问状态，专家为这些状态给出动作，再聚合数据重新训练" src="../assets/05-imitation.svg" /></p>
+<p><a id="learn-behavior-cloning" data-tree-en="Behavior cloning and conditional actions"></a></p>
 <h2 id="1-bc">1. BC 学的是条件动作规律<a class="headerlink" href="#1-bc" title="Permanent link">&para;</a></h2>
 <p>行为克隆（BC）把专家示教转成监督学习：输入观测或历史，预测专家动作。专家数据通常按轨迹保存，因为动作会改变下一时刻的观测。</p>
 <p>BC 不等于“只能用 MSE 的确定性网络”。输出可以是连续值、类别分布、混合分布或生成式动作模型；采用什么损失取决于输出的统计模型与训练目标。</p>
@@ -3744,18 +3745,22 @@
 </tr>
 </tbody>
 </table>
+<p><a id="learn-action-averaging" data-tree-en="When action averaging fails"></a></p>
 <h2 id="2">2. 均方误差为什么可能学出危险的平均？<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <p>同一观测下，专家一半从左绕障（动作 −1），一半从右绕障（+1）。确定性平方损失的最佳预测是条件均值 0，因为两种误差平均后最小。但 0 可能正对障碍。</p>
 <p>这不是“模仿学习无效”，而是输出分布和决策方式不匹配。增加能区分意图的条件、预测多峰分布或使用规划约束，都是不同解决方向；生成式模型也不能保证采样动作安全。</p>
+<p><a id="learn-distribution-shift" data-tree-en="Closed-loop errors and missing recovery data"></a></p>
 <h2 id="3">3. 一个闭环反例：原数据没有教你恢复<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <p>标量系统 x(next) = x + a，目标 x = 0。专家反馈为 a = −x，但演示只在 x = 0 记录，因此所有动作也是 0。数据只能告诉你原点处怎么做，不能辨认离开原点后的斜率。</p>
 <p>若训练得到常零策略，外部扰动把 x 推到 0.6 后，它会一直停在 0.6。离线示教误差仍是 0；闭环恢复失败。这就是 <a href="../#一个不需要-gpu-的实验入口">离线实验</a> 要展示的机制。</p>
 <p>该反例刻意简化了环境，不是说所有 BC 都会失败。丰富的恢复示教、合适的归纳偏置和部署分布，都可能改变结果。</p>
 <p><img alt="扰动后常零策略保持偏离，聚合专家标签得到的反馈在当步恢复；纵轴是动作执行后的状态" src="../assets/bc-recovery.svg" /></p>
+<p><a id="learn-dagger" data-tree-en="Collecting recovery labels with DAgger"></a></p>
 <h2 id="4-dagger">4. DAgger 到底多了哪一步？<a class="headerlink" href="#4-dagger" title="Permanent link">&para;</a></h2>
 <p>核心是让学习者访问状态，再请专家给这些状态标注动作，并与旧数据聚合重新训练。它针对“训练时看到专家状态，部署时看到自己造成的状态”的差异。</p>
 <p>完整算法涉及迭代、行为策略/专家混合安排、专家查询与学习假设。我们的单轮标量实验只是 DAgger 思想示例，不是原论文复现。真实机器人上的失败状态不应为了收集数据而无保护执行；先在安全仿真或受控条件中设计查询。</p>
 <p>原始资料：<a href="https://proceedings.mlr.press/v15/ross11a.html">Ross 等，DAgger / no-regret reduction</a>。理论结论有条件，不能转述成“聚合一次数据就解决分布偏移”。</p>
+<p><a id="learn-demonstration-audit" data-tree-en="Inspect a demonstration pipeline"></a></p>
 <h2 id="5">5. 示教管线中的隐藏错误<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3807,6 +3812,7 @@
 
 </details>
 
+<p><a id="learn-practice" data-tree-en="Practice and acceptance"></a></p>
 <h2 id="6">6. 实践验收<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p>运行扰动实验，标出扰动时刻、最大偏离和最终偏离。解释为什么聚合后拟合出恢复反馈，再提出一个该线性策略无法解决的非线性或部分可观测反例。</p>
 

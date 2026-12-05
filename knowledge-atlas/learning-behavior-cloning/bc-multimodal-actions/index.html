@@ -3577,12 +3577,14 @@
 <p><strong>Multimodal action distributions</strong></p>
 <p>遇到障碍可以从左绕也可以从右绕，左右动作的平均值可能恰好指向障碍。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>均方误差、条件分布</p>
 <p><a href="../../data-quality-splits/">数据质量、覆盖与无泄漏切分</a> · <a href="../../learning-neural-networks/">神经网络与优化循环</a></p>
 </details>
 <p><a id="bc-multimodal-actions"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>分布建模、潜变量或序列策略可以表达多种候选，但仍需保证选出的整段动作一致。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>MSE偏好0，却可能对应不可行方向，说明损失与多解结构需要一起考虑。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="两种演示模式与空缺的中间动作；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3639,12 +3643,14 @@
 </table>
 </details>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>损失最小的平均动作一定也是最合理的物理动作。</p>
 <p><strong>为什么不成立：</strong>非凸可行空间不保留两个可行动作的均值可行性。</p>
 <p><strong>正确理解：</strong>检查条件动作分布及任务约束，而非只比较标量损失。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>输出左右各50%概率后，每一步独立抽样就足够吗？</p>
@@ -3653,6 +3659,7 @@
 <p>未必；连续左右切换可能破坏路线一致性，需要合适的时间相关性或动作块设计。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

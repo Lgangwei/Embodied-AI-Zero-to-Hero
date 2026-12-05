@@ -3577,12 +3577,14 @@
 <p><strong>Safety-oriented state machine</strong></p>
 <p>连接设备、模型加载完成和允许机器人运动不是同一个状态，需要显式区分。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>布尔条件、事件日志</p>
 <p><a href="../../computing-software-contracts/">接口、配置与测试</a> · <a href="../../system-feedback-control/">反馈、轨迹与饱和</a></p>
 </details>
 <p><a id="realtime-state-machine"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>故障进入FAULT并撤销动作资格；恢复连接不自动恢复执行，需要记录原因和受控复位。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>后续收到一张新图像仍停留FAULT，等待协议规定的确认与复位。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="动作资格的显式状态转换；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3613,12 +3617,14 @@
 <li>图未给出完整安全设计，不能替代风险评估和独立保护。</li>
 </ul>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>报错消失就应该自动继续上一条动作。</p>
 <p><strong>为什么不成立：</strong>机器人和环境可能已改变，旧动作不再适用。</p>
 <p><strong>正确理解：</strong>把故障恢复作为显式状态转换并重新验证条件。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>模型已加载但急停状态未知，是否可进入RUNNING？</p>
@@ -3627,6 +3633,7 @@
 <p>不可以；未知保护条件不能视为通过，软件状态机也不能替代硬件急停。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

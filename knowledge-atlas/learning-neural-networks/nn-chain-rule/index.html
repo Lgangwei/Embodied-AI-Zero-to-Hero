@@ -3577,12 +3577,14 @@
 <p><strong>Chain rule</strong></p>
 <p>参数通常隔着多层才影响输出，链式法则把长路径拆成每一步的局部影响。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>导数、函数复合</p>
 <p><a href="../../math-linear-algebra/">线性代数与最小二乘</a> · <a href="../../math-optimization/">目标、约束与优化</a></p>
 </details>
 <p><a id="nn-chain-rule"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>沿依赖链相乘得到dL/dw=(2z)×3；它描述当前点附近的微小变化，不是任意大步长的精确变化。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>若w增加0.001，损失一阶近似增加0.024；实际增量0.024009，多出的量来自二阶项。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="前向数值与局部导数；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3613,12 +3617,14 @@
 <li>24是一阶局部敏感度，不是下次更新后必然减少的损失。</li>
 </ul>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>反向传播是把前向数值倒着相乘。</p>
 <p><strong>为什么不成立：</strong>反向乘的是局部导数，而不是节点输出值。</p>
 <p><strong>正确理解：</strong>分别记录前向值与局部导数，再沿依赖关系传播。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>若w=0，梯度仍是24吗？</p>
@@ -3627,6 +3633,7 @@
 <p>不是；此时z=1，梯度为2×1×3=6，导数取决于当前参数点。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

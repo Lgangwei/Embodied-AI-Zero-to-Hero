@@ -3577,12 +3577,14 @@
 <p><strong>Quaternion conventions and double cover</strong></p>
 <p>两个看起来差很大的四元数可能表示完全相同的姿态，直接求均值反而会制造非法旋转。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>单位向量、轴角</p>
 <p><a href="../../robot-coordinate-frames/">坐标系与变换链</a></p>
 </details>
 <p><a id="rotation-quaternion-cover"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>q 与 -q 表示同一旋转；跨库还必须核对是否改用 scalar-last 顺序 (x,y,z,w)。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>直接平均得到四个零，不能归一化为有效旋转；插值前应选择一致符号并使用旋转专用算法。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="符号相反，旋转相同；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3644,12 +3648,14 @@
 </table>
 </details>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>四元数差的欧氏范数就是姿态误差。</p>
 <p><strong>为什么不成立：</strong>q 与 -q 的分量距离为 2，但旋转误差为零。</p>
 <p><strong>正确理解：</strong>使用符号不变的旋转距离，并在接口明确分量顺序和归一化规则。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>scalar-last 的单位旋转是什么？</p>
@@ -3658,6 +3664,7 @@
 <p>是 (0,0,0,1)；把 scalar-first 的 (1,0,0,0) 直接传入会被解释为另一旋转。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

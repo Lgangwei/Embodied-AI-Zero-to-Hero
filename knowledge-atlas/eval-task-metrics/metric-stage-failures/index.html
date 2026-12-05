@@ -3577,12 +3577,14 @@
 <p><strong>Failure taxonomy</strong></p>
 <p>一段失败视频可能同时包含打滑、超时和碰撞，分类方式决定百分比能否相加。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>计数、任务阶段</p>
 <p><a href="../../computing-experiment-workflow/">实验流程与溯源</a></p>
 </details>
 <p><a id="metric-stage-failures"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>报告时明确分类单位与规则，不能把多标签比例强行解释成分解总失败概率。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>若另记录7次出现超时，那是横跨阶段的附加标签，不能把7加进首次失败分母再归一化。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="互斥首次失败的分布；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3639,12 +3643,14 @@
 </table>
 </details>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>所有失败标签的百分比必须加起来100%。</p>
 <p><strong>为什么不成立：</strong>只有互斥且完备的分类才必须如此。</p>
 <p><strong>正确理解：</strong>区分首次失败分类与多标签现象统计。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>同一回合先抓空后超时，在首次失败分类里记哪里？</p>
@@ -3653,6 +3659,7 @@
 <p>按既定规则记抓取；超时可以保留为独立附加标签。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

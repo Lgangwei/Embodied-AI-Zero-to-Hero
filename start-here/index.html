@@ -3742,6 +3742,7 @@
 <h1 id="start-here-from-the-first-hour-to-expert-practice">Start Here: From the First Hour to Expert Practice<a class="headerlink" href="#start-here-from-the-first-hour-to-expert-practice" title="Permanent link">&para;</a></h1>
 <p><strong>English · <a href="../start-here-cn/">简体中文</a></strong></p>
 <p>This is not a list of articles to read from top to bottom. Work in a loop: understand → build → break → measure → explain → review. Time estimates help scheduling; only artifacts and gates support progression.</p>
+<p><a id="learn-first-30-minutes"></a></p>
 <h2 id="your-first-30-minutes">Your first 30 minutes<a class="headerlink" href="#your-first-30-minutes" title="Permanent link">&para;</a></h2>
 <p>No environment installed yet? Start with three short <a href="../learning-lab/">learning lab</a> experiments: coordinate frames, feedback control, and success-rate intervals. Predict first, change one parameter, explain the result, then export the record. These build intuition; the runnable Pipeline and formal curriculum assessments below are still required.</p>
 <pre><code class="language-bash">git clone https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero.git
@@ -3752,6 +3753,7 @@ python scripts/run_curriculum.py --diagnose
 python scripts/run_pipeline.py --run simulation-data
 </code></pre>
 <p>You should obtain a validated curriculum contract, an evidence self-diagnostic, and a synthetic Pipeline result. These outputs show that the entry path executes. They do not demonstrate mastery or real task performance.</p>
+<p><a id="learn-first-hour-challenge"></a></p>
 <h2 id="the-first-hour-challenge">The first-hour challenge<a class="headerlink" href="#the-first-hour-challenge" title="Permanent link">&para;</a></h2>
 <ol>
 <li>Locate the Pipeline inputs, stages, metrics, and output files.</li>
@@ -3761,6 +3763,7 @@ python scripts/run_pipeline.py --run simulation-data
 <li>Write your first <a href="../learner/templates/experiment-card/">experiment card</a>.</li>
 </ol>
 <p>If you can copy a command but cannot explain its data flow, predict a change, or isolate a failure, start at M00.</p>
+<p><a id="learn-starting-point"></a></p>
 <h2 id="place-yourself-with-evidence">Place yourself with evidence<a class="headerlink" href="#place-yourself-with-evidence" title="Permanent link">&para;</a></h2>
 <p>Run:</p>
 <pre><code class="language-bash">python scripts/run_curriculum.py --diagnose
@@ -3771,6 +3774,7 @@ python scripts/run_pipeline.py --run simulation-data
 <li>Without evidence, use <code>not_started</code> or <code>in_progress</code>; background does not grant an automatic pass.</li>
 <li>Experienced learners may skip explanations, but not assessment.</li>
 </ul>
+<p><a id="learn-choose-by-background"></a></p>
 <h2 id="choose-the-first-emphasis-for-your-background">Choose the first emphasis for your background<a class="headerlink" href="#choose-the-first-emphasis-for-your-background" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3808,6 +3812,7 @@ python scripts/run_pipeline.py --run simulation-data
 </tr>
 </tbody>
 </table>
+<p><a id="learn-generate-route"></a></p>
 <h2 id="generate-a-route">Generate a route<a class="headerlink" href="#generate-a-route" title="Permanent link">&para;</a></h2>
 <pre><code class="language-bash">python scripts/run_curriculum.py --list-goals
 python scripts/run_curriculum.py \
@@ -3829,6 +3834,7 @@ python scripts/run_curriculum.py \
 <p>A <code>passed</code> module requires existing evidence, a reviewer, and a review date. Audit the record with:</p>
 <pre><code class="language-bash">python scripts/run_curriculum.py --report-progress .learner/progress.json
 </code></pre>
+<p><a id="learn-learning-loop"></a></p>
 <h2 id="the-module-loop">The module loop<a class="headerlink" href="#the-module-loop" title="Permanent link">&para;</a></h2>
 <ol>
 <li><strong>Diagnose:</strong> resolve prerequisites and gaps.</li>
@@ -3839,6 +3845,7 @@ python scripts/run_curriculum.py \
 <li><strong>Explain:</strong> distinguish data, model, interface, control, and task-definition failures.</li>
 <li><strong>Review:</strong> use the <a href="../assessment/">assessment standard</a> to pass, repeat, or stop.</li>
 </ol>
+<p><a id="learn-beginner-to-expert"></a></p>
 <h2 id="what-beginner-to-expert-means-here">What beginner-to-expert means here<a class="headerlink" href="#what-beginner-to-expert-means-here" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3875,6 +3882,7 @@ python scripts/run_curriculum.py \
 </tbody>
 </table>
 <p>Expert practice is not finishing every page or lowering a training loss. See the <a href="../capstone/">three capstones</a> for graduation evidence.</p>
+<p><a id="learn-when-stuck"></a></p>
 <h2 id="when-stuck">When stuck<a class="headerlink" href="#when-stuck" title="Permanent link">&para;</a></h2>
 <ul>
 <li>Environment failure: use <a href="../setup/troubleshooting/">setup troubleshooting</a> and preserve the first error.</li>

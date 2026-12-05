@@ -3577,12 +3577,14 @@
 <p><strong>Inverse kinematics and reachability</strong></p>
 <p>一个目标可能有两个肘部构型，也可能在机械臂内侧空洞中，任何迭代都碰不到。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>两连杆正运动学、余弦定理</p>
 <p><a href="../../robot-so3-se3/">SO(3)、SE(3) 与旋转表示</a> · <a href="../../math-optimization/">目标、约束与优化</a></p>
 </details>
 <p><a id="kinematics-ik-reachability"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>区间内部通常存在 q2 的正负两支，再通过目标方向求 q1；还需按限位、碰撞和连续性筛选。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>一支为 q1=0°、q2=90°；另一支约为 q1=69.984°、q2=-90°，两者 FK 都返回同一目标。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="两个关节解对应同一末端；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3613,12 +3617,14 @@
 <li>图只针对位置任务，若额外指定末端朝向，解集可能缩小或消失。</li>
 </ul>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>解析可达就代表机器人能安全走过去。</p>
 <p><strong>为什么不成立：</strong>几何 IK 不包含路径碰撞、关节限位和动态可执行性。</p>
 <p><strong>正确理解：</strong>把位置可达、解选择、路径与执行约束分层验证。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>目标 (0.2,0) m 为什么没有解？</p>
@@ -3627,6 +3633,7 @@
 <p>r=0.2 m 小于最短可达半径 |1-0.7|=0.3 m，落在内侧空洞；增加迭代次数无济于事。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

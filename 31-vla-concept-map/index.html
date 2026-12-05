@@ -4357,6 +4357,7 @@
 <div class="vla-concepts" data-vla-concepts="data-vla-concepts"></div>
 </details>
 <p><strong>更新与来源核对：2026-11-15。</strong> 下方保留每个分支的解释、算例、误区和自测。先用图建立结构，再按需要深入。</p>
+<p><a id="learn-reading-questions" data-tree-en="Choose a reading question"></a></p>
 <h2 id="_1">先选一个问题，沿十个视角定位<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -4422,6 +4423,7 @@
 <p>十行是<strong>并行的观察视角</strong>，不是从上到下的继承树。一个 SigLIP 图像分支可以同时是视觉编码器、ViT 网络、预训练组件与 VLA 的一部分。遇到新名词时，先允许它有多个标签，再查它在当前论文中的具体接口。</p>
 <p>第一次学习可先读 ①②⑤，建立整机概念；再读 ③④，理解结构图；最后用 ⑥⑦⑧⑨⑩ 把训练和实验串起来。不要一次记住全部缩写。</p>
 <p><a id="axis-role"></a></p>
+<p><a id="learn-role" data-tree-en="Model category and role"></a></p>
 <h2 id="1">① 类别与职责：它在解决什么问题？<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <p>AI、ML、DL 是逐步收窄的技术范围：机器学习是实现人工智能的一类方法，深度学习是其中采用多层神经网络的一类方法。当前主流 VLA 研究使用深度学习，但“AI”并不等于“某一种神经网络”。</p>
 <table>
@@ -4475,6 +4477,7 @@
 <p><strong>把名词放回去：</strong>“这个 agent 用一个 VLM 做任务分解，并调用 VLA policy”表达系统组合；“VLM、agent、Transformer 三选一”则混合了类别、系统角色与结构。</p>
 <p>继续：<a href="../01-what-is-vla/">VLA 核心概念</a> · <a href="../07-world-models-for-vla/">世界模型课程</a>。</p>
 <p><a id="axis-modules"></a></p>
+<p><a id="learn-modules" data-tree-en="Functional modules"></a></p>
 <h2 id="2">② 功能模块：这块在流水线里负责什么？<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <pre><code class="language-text">相机图像 → 视觉编码 ─┐
 任务文字 → 文本表示 ─┼→ 条件融合/主干 → 动作生成
@@ -4546,6 +4549,7 @@
 <p><strong>具体例子：</strong>视觉特征宽度是 1,024，主干接收宽度是 2,048；projector 可以负责宽度变换。它不能仅凭宽度变化就把“相机坐标的米”变为“关节角的弧度”。后者还需要动作定义和机器人转换。</p>
 <p>继续：<a href="../learning-core/09-vla-systems/">完整 VLA 系统图解</a> · <a href="../knowledge-atlas/learning-transformers-multimodal/transformer-multimodal-projection/">多模态投影小节</a>。</p>
 <p><a id="axis-architecture"></a></p>
+<p><a id="learn-architecture" data-tree-en="Network architectures"></a></p>
 <h2 id="3">③ 网络结构：这些功能怎样实现？<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -4593,8 +4597,10 @@
 <p><strong>具体例子：</strong>“用 ViT 实现视觉 encoder，用 MLP 投影，再用 decoder-style Transformer 处理条件序列”同时给出了功能模块和结构选择。它仍没有告诉你动作的单位、损失或训练数据。</p>
 <p>原理来源：<a href="https://arxiv.org/html/1706.03762v7">Transformer 第 3 节</a> · <a href="https://arxiv.org/abs/2010.11929">ViT 原论文</a>。进一步读<a href="../learning-core/04-representations/">表征与模型课</a>。</p>
 <p><a id="axis-internals"></a></p>
+<p><a id="learn-internals" data-tree-en="Representations, parameters and operations"></a></p>
 <h2 id="4">④ 网络内部：表示、参数和运算分别是什么？<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><img alt="从输入张量到token向量、Q/K/V、注意力、残差与FFN的示意；训练参数与当前激活分开标识" src="../assets/vla-token-attention.svg" /></p>
+<p><a id="learn-tensor-token-embedding" data-tree-en="Tensor, shape, patch, token and embedding"></a></p>
 <h3 id="41-tensorshapepatchtoken-embedding">4.1 Tensor、shape、patch、token 与 embedding<a class="headerlink" href="#41-tensorshapepatchtoken-embedding" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4643,6 +4649,7 @@
 </tbody>
 </table>
 <p>一个词可能被拆成多个文本 token；一个视觉 token 也不保证是一个物体。图片尺寸、patch、特殊 token、空间重采样和相机数共同影响视觉序列长度，不能从“有一个杯子”推断“有一个视觉 token”。</p>
+<p><a id="learn-parameters-features" data-tree-en="Parameters and runtime features"></a></p>
 <h3 id="42">4.2 参数是保存下来的数，特征是这次输入算出来的数<a class="headerlink" href="#42" title="Permanent link">&para;</a></h3>
 <p>采用行向量写法，最简单的线性变换为：</p>
 <div class="arithmatex" data-math-rendered="static-svg"><span class="math-visual" aria-hidden="true"><svg style="vertical-align: -0.186ex;" xmlns="http://www.w3.org/2000/svg" width="13.407ex" height="1.756ex" role="img" focusable="false" viewBox="0 -694 5926 776"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="mi"><path data-c="1D44C" d="M66 637Q54 637 49 637T39 638T32 641T30 647T33 664T42 682Q44 683 56 683Q104 680 165 680Q288 680 306 683H316Q322 677 322 674T320 656Q316 643 310 637H298Q242 637 242 624Q242 619 292 477T343 333L346 336Q350 340 358 349T379 373T411 410T454 461Q546 568 561 587T577 618Q577 634 545 637Q528 637 528 647Q528 649 530 661Q533 676 535 679T549 683Q551 683 578 682T657 680Q684 680 713 681T746 682Q763 682 763 673Q763 669 760 657T755 643Q753 637 734 637Q662 632 617 587Q608 578 477 424L348 273L322 169Q295 62 295 57Q295 46 363 46Q379 46 384 45T390 35Q390 33 388 23Q384 6 382 4T366 1Q361 1 324 1T232 2Q170 2 138 2T102 1Q84 1 84 9Q84 14 87 24Q88 27 89 30T90 35T91 39T93 42T96 44T101 45T107 45T116 46T129 46Q168 47 180 50T198 63Q201 68 227 171L252 274L129 623Q128 624 127 625T125 627T122 629T118 631T113 633T105 634T96 635T83 636T66 637Z"></path></g><g data-mml-node="mo" transform="translate(1040.8,0)"><path data-c="3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path></g><g data-mml-node="mi" transform="translate(2096.6,0)"><path data-c="1D44B" d="M42 0H40Q26 0 26 11Q26 15 29 27Q33 41 36 43T55 46Q141 49 190 98Q200 108 306 224T411 342Q302 620 297 625Q288 636 234 637H206Q200 643 200 645T202 664Q206 677 212 683H226Q260 681 347 681Q380 681 408 681T453 682T473 682Q490 682 490 671Q490 670 488 658Q484 643 481 640T465 637Q434 634 411 620L488 426L541 485Q646 598 646 610Q646 628 622 635Q617 635 609 637Q594 637 594 648Q594 650 596 664Q600 677 606 683H618Q619 683 643 683T697 681T738 680Q828 680 837 683H845Q852 676 852 672Q850 647 840 637H824Q790 636 763 628T722 611T698 593L687 584Q687 585 592 480L505 384Q505 383 536 304T601 142T638 56Q648 47 699 46Q734 46 734 37Q734 35 732 23Q728 7 725 4T711 1Q708 1 678 1T589 2Q528 2 496 2T461 1Q444 1 444 10Q444 11 446 25Q448 35 450 39T455 44T464 46T480 47T506 54Q523 62 523 64Q522 64 476 181L429 299Q241 95 236 84Q232 76 232 72Q232 53 261 47Q262 47 267 47T273 46Q276 46 277 46T280 45T283 42T284 35Q284 26 282 19Q279 6 276 4T261 1Q258 1 243 1T201 2T142 2Q64 2 42 0Z"></path></g><g data-mml-node="mi" transform="translate(2948.6,0)"><path data-c="1D44A" d="M436 683Q450 683 486 682T553 680Q604 680 638 681T677 682Q695 682 695 674Q695 670 692 659Q687 641 683 639T661 637Q636 636 621 632T600 624T597 615Q597 603 613 377T629 138L631 141Q633 144 637 151T649 170T666 200T690 241T720 295T759 362Q863 546 877 572T892 604Q892 619 873 628T831 637Q817 637 817 647Q817 650 819 660Q823 676 825 679T839 682Q842 682 856 682T895 682T949 681Q1015 681 1034 683Q1048 683 1048 672Q1048 666 1045 655T1038 640T1028 637Q1006 637 988 631T958 617T939 600T927 584L923 578L754 282Q586 -14 585 -15Q579 -22 561 -22Q546 -22 542 -17Q539 -14 523 229T506 480L494 462Q472 425 366 239Q222 -13 220 -15T215 -19Q210 -22 197 -22Q178 -22 176 -15Q176 -12 154 304T131 622Q129 631 121 633T82 637H58Q51 644 51 648Q52 671 64 683H76Q118 680 176 680Q301 680 313 683H323Q329 677 329 674T327 656Q322 641 318 637H297Q236 634 232 620Q262 160 266 136L501 550L499 587Q496 629 489 632Q483 636 447 637Q428 637 422 639T416 648Q416 650 418 660Q419 664 420 669T421 676T424 680T428 682T436 683Z"></path></g><g data-mml-node="mo" transform="translate(4218.8,0)"><path data-c="2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"></path></g><g data-mml-node="mi" transform="translate(5219,0)"><path data-c="1D44F" d="M73 647Q73 657 77 670T89 683Q90 683 161 688T234 694Q246 694 246 685T212 542Q204 508 195 472T180 418L176 399Q176 396 182 402Q231 442 283 442Q345 442 383 396T422 280Q422 169 343 79T173 -11Q123 -11 82 27T40 150V159Q40 180 48 217T97 414Q147 611 147 623T109 637Q104 637 101 637H96Q86 637 83 637T76 640T73 647ZM336 325V331Q336 405 275 405Q258 405 240 397T207 376T181 352T163 330L157 322L136 236Q114 150 114 114Q114 66 138 42Q154 26 178 26Q211 26 245 58Q270 81 285 114T318 219Q336 291 336 325Z"></path></g><g data-mml-node="mo" transform="translate(5648,0)"><path data-c="2E" d="M78 60Q78 84 95 102T138 120Q162 120 180 104T199 61Q199 36 182 18T139 0T96 17T78 60Z"></path></g></g></g></svg></span><span class="math-assistive"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
@@ -4656,6 +4663,7 @@
 </math></span></div>
 <p>教学形状：X 为 <code>[2,3,4]</code>，表示 2 个样本、每个 3 个位置、每位置 4 个特征；W 为 <code>[4,2]</code>，b 为 <code>[2]</code>，输出 Y 为 <code>[2,3,2]</code>。共享的 W、b 共 4×2+2=10 个可训练数，<strong>不是每个样本各保存一套参数</strong>。PyTorch <code>Linear</code> 将权重存为 <code>[out,in]</code> 并使用转置，不能把这个数学约定与库的存储约定混读。<a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html">官方 Linear 文档</a>。</p>
 <p>在通常不做在线学习的推理中，W、b 固定；换一张图，X 和 Y 都会变。冻结参数也不表示中间特征不再变化。</p>
+<p><a id="learn-attention" data-tree-en="Attention and weighted retrieval"></a></p>
 <h3 id="43-attention">4.3 Attention：先匹配，再加权读取<a class="headerlink" href="#43-attention" title="Permanent link">&para;</a></h3>
 <p>简化的单头注意力可拆成三步：</p>
 <ol>
@@ -4771,6 +4779,7 @@
 <li><strong>Multi-head：</strong>并行进行多组投影和读取，再合并；不是简单把同一张图复制多次。</li>
 </ul>
 <p><strong>数字例子：</strong>若一行权重是 <code>[0.2,0.3,0.5]</code>，对应单通道 V 为 <code>[1,2,4]</code>，输出就是 0.2×1+0.3×2+0.5×4=2.8。这里只展示加权读取，不表示这些位置分别对应一个物体，也不能用高权重直接证明模型“理解了红杯”。进入<a href="../32-vla-attention-lab/">注意力数值实验</a>看参数固定时输入如何改变 Q/K/V 和权重。</p>
+<p><a id="learn-masks" data-tree-en="Four types of masks"></a></p>
 <h3 id="44-mask">4.4 四种 mask 不要混用<a class="headerlink" href="#44-mask" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4804,6 +4813,7 @@
 </tbody>
 </table>
 <p>不同 API 中布尔 <code>True</code> 可能表示“屏蔽”也可能表示“允许”，必须查调用接口；不要跨库复制 mask 后仅凭名字判定正确。原始 Transformer、π₀.₅ 等模型还采用各自的分块/前缀可见性设计，不能对所有 VLA 一律画成纯下三角。<a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.MultiheadAttention.html">PyTorch 注意力接口</a>。</p>
+<p><a id="learn-block" data-tree-en="Operations inside a Transformer block"></a></p>
 <h3 id="45-block">4.5 Block 内部还有什么？<a class="headerlink" href="#45-block" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4847,6 +4857,7 @@
 </tbody>
 </table>
 <p>不同模型采用 pre-norm、post-norm、门控 MLP 等变体。读结构图时应查 Norm、注意力、残差和 FFN 的实际顺序，而不把一张教学框图当全部实现。</p>
+<p><a id="learn-dimensions" data-tree-en="Six quantities and their meanings"></a></p>
 <h3 id="46">4.6 六个数量，分别回答六个问题<a class="headerlink" href="#46" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4892,6 +4903,7 @@
 <p><strong>把名词放回去：</strong>“7B 参数、576 个视觉 token、7 个动作通道、7 自由度手臂”是四份不同说明；数字相同也不能直接建立对应。</p>
 <p>继续：<a href="../knowledge-atlas/learning-transformers-multimodal/transformer-tensor-shapes/">张量形状</a> · <a href="../knowledge-atlas/learning-transformers-multimodal/transformer-query-key-value/">Q/K/V</a> · <a href="../learning-core/02-gradients/">反向传播</a>。</p>
 <p><a id="axis-components"></a></p>
+<p><a id="learn-components" data-tree-en="Concrete pretrained components"></a></p>
 <h2 id="5">⑤ 具体组件：论文究竟选了哪一个模型？<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -4953,7 +4965,9 @@
 <p>OmniVGGT 可以接收可用的几何模态，但它作为某篇 VLA 的训练教师时，是否部署仍要看那篇方法。组件自己的输入能力不能自动变成学生策略的部署传感器要求。<a href="https://arxiv.org/abs/2511.10560">OmniVGGT 原论文</a>。</p>
 <p>继续：<a href="../30-vla-research-guide/">22 条一手来源研究导读</a>；三个具体系统在<a href="#three-models">后面的对照</a>中串起来。</p>
 <p><a id="axis-data"></a></p>
+<p><a id="learn-data" data-tree-en="Inputs and training data"></a></p>
 <h2 id="6">⑥ 输入与数据：可见信息与参考答案分开记录<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a id="learn-modalities" data-tree-en="Modalities and observations"></a></p>
 <h3 id="_2">模态决定“有什么信息”<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -5002,6 +5016,7 @@
 </tbody>
 </table>
 <p>相机数量、时间窗口、深度和触觉不是 VLA 的统一硬性配置。尤其要区分“训练教师有深度”“策略部署有深度”和“策略自己预测深度”。</p>
+<p><a id="learn-dataset-organization" data-tree-en="Organize training samples"></a></p>
 <h3 id="_3">数据组织决定“怎样配成学习样本”<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
 <pre><code class="language-text">单步：观测 + 条件 + 对应动作
   → 连续序列：trajectory
@@ -5014,7 +5029,9 @@
 <p><strong>具体例子：</strong>相机在 0.98 秒曝光、1.03 秒才被程序读到；1.00 秒决策的动作不能把它当作在线已可见输入。未来动作可以做监督标签，未来图像不能偷偷混入当前输入。</p>
 <p>数据增强可能改变左右含义或坐标；只翻图不改动作可能破坏监督。归一化统计只用允许的训练数据拟合；按 episode、物体或场景隔离留出，不能随机拆相邻帧后声称新场景泛化。继续：<a href="../21-vla-dataset-organization/">完整数据指南</a>。</p>
 <p><a id="axis-actions"></a></p>
+<p><a id="learn-actions" data-tree-en="Action semantics and generation"></a></p>
 <h2 id="7">⑦ 动作表示与生成：先问“是什么”，再问“怎么算”<a class="headerlink" href="#7" title="Permanent link">&para;</a></h2>
+<p><a id="learn-physical-action" data-tree-en="Physical action representation"></a></p>
 <h3 id="a">A. 物理表示描述输出含义<a class="headerlink" href="#a" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -5057,6 +5074,7 @@
 </tr>
 </tbody>
 </table>
+<p><a id="learn-generation-methods" data-tree-en="Action generation methods"></a></p>
 <h3 id="b">B. 生成方法描述如何计算这些输出<a class="headerlink" href="#b" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -5092,6 +5110,7 @@
 <p><strong>结构与生成可以组合。</strong> Transformer 可以参数化回归头、扩散去噪器或流匹配向量场。动作生成网络内部处理“动作 token/embedding”，也不必代表动作在外部词表中被离散化了。</p>
 <p><strong>具体例子：</strong>20Hz 动作间隔、H=16、K=4，只说明标称预测 0.8s、执行前缀 0.2s；还须加入推理等待和重规划规则。若输出归一化 0.5，训练范围是 ±20mm，仿射逆变换得到 +10mm；这个数字仍不是关节角。进入<a href="../learning-lab-cn/#vla">动作合同交互</a>，再读<a href="../24-action-representation-and-tokenization/">动作表示与 Tokenization</a>。</p>
 <p><a id="axis-training"></a></p>
+<p><a id="learn-training" data-tree-en="Training and supervision"></a></p>
 <h2 id="8">⑧ 训练与监督：把四条轴分别填完<a class="headerlink" href="#8" title="Permanent link">&para;</a></h2>
 <p><img alt="训练的阶段、学习信号、参数更新范围、优化过程四条轴独立记录，教师和参考数据来源另行标注" src="../assets/vla-training-axes.svg" /></p>
 <p>“π₀.₅ 上做 LoRA 行为克隆”一句话还不完整。至少需要分清以下四条轴：</p>
@@ -5126,9 +5145,11 @@
 </tr>
 </tbody>
 </table>
+<p><a id="learn-training-stage" data-tree-en="Training stages"></a></p>
 <h3 id="81">8.1 阶段不限定学习方法<a class="headerlink" href="#81" title="Permanent link">&para;</a></h3>
 <p>预训练建立较广泛能力；持续预训练从已有权重继续利用新数据；后训练进一步适配目标用途。Fine-tuning 是从已有权重继续训练的常见方式，可以发生在不同适配阶段。不同论文命名边界并不完全相同，应抄下其数据、目标与初始化定义。</p>
 <p>网络结构可以保持不变而权重改变。后训练可以使用监督、纠正数据或 RL；“后训练”不是“强化学习”的同义词。</p>
+<p><a id="learn-learning-signal" data-tree-en="Learning signals and trainable parameters"></a></p>
 <h3 id="82">8.2 学习信号不等于参数更新策略<a class="headerlink" href="#82" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -5165,6 +5186,7 @@
 </tbody>
 </table>
 <p>它们可能组合。行为克隆也可用 token 交叉熵、L1、扩散或流目标；“是 BC”不能推断具体动作头。蒸馏也不要求教师与学生使用同一结构。</p>
+<p><a id="learn-lora" data-tree-en="Freezing, PEFT and LoRA"></a></p>
 <h3 id="83-freezepeftlora">8.3 Freeze、PEFT、LoRA 分别冻结/训练谁？<a class="headerlink" href="#83-freezepeftlora" title="Permanent link">&para;</a></h3>
 <p>冻结是指定参数保持不变；全量微调通常更新整个模型中计划训练的参数；PEFT 是减少可训练参数的方法类别。LoRA 为选定权重增加低秩更新，所选原权重保持冻结，其他动作头、归一化或模块是否训练取决于配置。</p>
 <div class="arithmatex" data-math-rendered="static-svg"><span class="math-visual" aria-hidden="true"><svg style="vertical-align: -0.186ex;" xmlns="http://www.w3.org/2000/svg" width="15.32ex" height="2.016ex" role="img" focusable="false" viewBox="0 -809 6771.7 891"><g stroke="currentColor" fill="currentColor" stroke-width="0" transform="scale(1,-1)"><g data-mml-node="math"><g data-mml-node="msup"><g data-mml-node="mi"><path data-c="1D44A" d="M436 683Q450 683 486 682T553 680Q604 680 638 681T677 682Q695 682 695 674Q695 670 692 659Q687 641 683 639T661 637Q636 636 621 632T600 624T597 615Q597 603 613 377T629 138L631 141Q633 144 637 151T649 170T666 200T690 241T720 295T759 362Q863 546 877 572T892 604Q892 619 873 628T831 637Q817 637 817 647Q817 650 819 660Q823 676 825 679T839 682Q842 682 856 682T895 682T949 681Q1015 681 1034 683Q1048 683 1048 672Q1048 666 1045 655T1038 640T1028 637Q1006 637 988 631T958 617T939 600T927 584L923 578L754 282Q586 -14 585 -15Q579 -22 561 -22Q546 -22 542 -17Q539 -14 523 229T506 480L494 462Q472 425 366 239Q222 -13 220 -15T215 -19Q210 -22 197 -22Q178 -22 176 -15Q176 -12 154 304T131 622Q129 631 121 633T82 637H58Q51 644 51 648Q52 671 64 683H76Q118 680 176 680Q301 680 313 683H323Q329 677 329 674T327 656Q322 641 318 637H297Q236 634 232 620Q262 160 266 136L501 550L499 587Q496 629 489 632Q483 636 447 637Q428 637 422 639T416 648Q416 650 418 660Q419 664 420 669T421 676T424 680T428 682T436 683Z"></path></g><g data-mml-node="mo" transform="translate(1136.2,413) scale(0.707)"><path data-c="2032" d="M79 43Q73 43 52 49T30 61Q30 68 85 293T146 528Q161 560 198 560Q218 560 240 545T262 501Q262 496 260 486Q259 479 173 263T84 45T79 43Z"></path></g></g><g data-mml-node="mo" transform="translate(1658.4,0)"><path data-c="3D" d="M56 347Q56 360 70 367H707Q722 359 722 347Q722 336 708 328L390 327H72Q56 332 56 347ZM56 153Q56 168 72 173H708Q722 163 722 153Q722 140 707 133H70Q56 140 56 153Z"></path></g><g data-mml-node="mi" transform="translate(2714.2,0)"><path data-c="1D44A" d="M436 683Q450 683 486 682T553 680Q604 680 638 681T677 682Q695 682 695 674Q695 670 692 659Q687 641 683 639T661 637Q636 636 621 632T600 624T597 615Q597 603 613 377T629 138L631 141Q633 144 637 151T649 170T666 200T690 241T720 295T759 362Q863 546 877 572T892 604Q892 619 873 628T831 637Q817 637 817 647Q817 650 819 660Q823 676 825 679T839 682Q842 682 856 682T895 682T949 681Q1015 681 1034 683Q1048 683 1048 672Q1048 666 1045 655T1038 640T1028 637Q1006 637 988 631T958 617T939 600T927 584L923 578L754 282Q586 -14 585 -15Q579 -22 561 -22Q546 -22 542 -17Q539 -14 523 229T506 480L494 462Q472 425 366 239Q222 -13 220 -15T215 -19Q210 -22 197 -22Q178 -22 176 -15Q176 -12 154 304T131 622Q129 631 121 633T82 637H58Q51 644 51 648Q52 671 64 683H76Q118 680 176 680Q301 680 313 683H323Q329 677 329 674T327 656Q322 641 318 637H297Q236 634 232 620Q262 160 266 136L501 550L499 587Q496 629 489 632Q483 636 447 637Q428 637 422 639T416 648Q416 650 418 660Q419 664 420 669T421 676T424 680T428 682T436 683Z"></path></g><g data-mml-node="mo" transform="translate(3984.4,0)"><path data-c="2B" d="M56 237T56 250T70 270H369V420L370 570Q380 583 389 583Q402 583 409 568V270H707Q722 262 722 250T707 230H409V-68Q401 -82 391 -82H389H387Q375 -82 369 -68V230H70Q56 237 56 250Z"></path></g><g data-mml-node="mi" transform="translate(4984.7,0)"><path data-c="1D434" d="M208 74Q208 50 254 46Q272 46 272 35Q272 34 270 22Q267 8 264 4T251 0Q249 0 239 0T205 1T141 2Q70 2 50 0H42Q35 7 35 11Q37 38 48 46H62Q132 49 164 96Q170 102 345 401T523 704Q530 716 547 716H555H572Q578 707 578 706L606 383Q634 60 636 57Q641 46 701 46Q726 46 726 36Q726 34 723 22Q720 7 718 4T704 0Q701 0 690 0T651 1T578 2Q484 2 455 0H443Q437 6 437 9T439 27Q443 40 445 43L449 46H469Q523 49 533 63L521 213H283L249 155Q208 86 208 74ZM516 260Q516 271 504 416T490 562L463 519Q447 492 400 412L310 260L413 259Q516 259 516 260Z"></path></g><g data-mml-node="mi" transform="translate(5734.7,0)"><path data-c="1D435" d="M231 637Q204 637 199 638T194 649Q194 676 205 682Q206 683 335 683Q594 683 608 681Q671 671 713 636T756 544Q756 480 698 429T565 360L555 357Q619 348 660 311T702 219Q702 146 630 78T453 1Q446 0 242 0Q42 0 39 2Q35 5 35 10Q35 17 37 24Q42 43 47 45Q51 46 62 46H68Q95 46 128 49Q142 52 147 61Q150 65 219 339T288 628Q288 635 231 637ZM649 544Q649 574 634 600T585 634Q578 636 493 637Q473 637 451 637T416 636H403Q388 635 384 626Q382 622 352 506Q352 503 351 500L320 374H401Q482 374 494 376Q554 386 601 434T649 544ZM595 229Q595 273 572 302T512 336Q506 337 429 337Q311 337 310 336Q310 334 293 263T258 122L240 52Q240 48 252 48T333 46Q422 46 429 47Q491 54 543 105T595 229Z"></path></g><g data-mml-node="mo" transform="translate(6493.7,0)"><path data-c="2E" d="M78 60Q78 84 95 102T138 120Q162 120 180 104T199 61Q199 36 182 18T139 0T96 17T78 60Z"></path></g></g></g></svg></span><span class="math-assistive"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block">
@@ -5180,6 +5202,7 @@
   <mo>.</mo>
 </math></span></div>
 <p>若 W 为 <code>[1000,1000]</code>，低秩 r=4，A 为 <code>[1000,4]</code>、B 为 <code>[4,1000]</code>，额外参数共 8,000，而 W 有 1,000,000。这里与<a href="../32-vla-attention-lab/">注意力实验</a>统一采用行向量变换的约定，AB 与原 W 形状一致。省略缩放系数，<strong>只计算这一矩阵</strong>；激活、其他模块、梯度与优化器仍耗资源，不能把 8,000/1,000,000 当作整模型显存比例。参见 <a href="https://arxiv.org/abs/2106.09685">LoRA 原论文</a>。</p>
+<p><a id="learn-backpropagation" data-tree-en="Loss, backpropagation and optimizer"></a></p>
 <h3 id="84">8.4 损失、反向传播与优化器是不同步骤<a class="headerlink" href="#84" title="Permanent link">&para;</a></h3>
 <pre><code class="language-text">读取 batch、形成有效 mask
  → 前向得到预测
@@ -5191,6 +5214,7 @@
 <p>Loss 是训练目标的标量结果；梯度是它对参数的局部变化率。普通梯度下降沿负梯度尝试减小损失，AdamW 等优化器还使用自己的状态和规则；不能把“梯度”本身直接定义为下降方向。</p>
 <p>Batch 是共同处理的一组样本；microbatch 可以因梯度累计分多次前向/反传；一次 optimizer step 才执行参数更新。日志中的 step 可能指微批次或更新步，必须核对。Epoch 表示遍历一份数据的约定；流式/重采样训练也可能主要按步数记预算。</p>
 <p>L1、MSE、token 交叉熵和 flow 目标并非同一量纲；跨方法比较 loss 数值，不能直接判断谁的机器人能力更好。继续：<a href="../learning-core/02-gradients/">梯度</a>、<a href="../learning-core/03-training/">训练工程</a>、<a href="../learning-core/05-imitation/">模仿学习</a>与<a href="../28-smolvla-gpu-finetuning-runbook/">微调手册</a>。</p>
+<p><a id="learn-teacher-label" data-tree-en="Teacher features and ground truth"></a></p>
 <h3 id="85-teacher-gt">8.5 Teacher 是角色，GT 必须追问来源<a class="headerlink" href="#85-teacher-gt" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -5230,6 +5254,7 @@
 </table>
 <p>论文里的 GT 可能指其任务约定的参考标签，并不自动代表无噪声测量。记录“谁产生、训练时是否可见、部署时是否可得”，比只抄 GT 三个字更重要。</p>
 <p><a id="axis-execution"></a></p>
+<p><a id="learn-execution" data-tree-en="From implementation to robot execution"></a></p>
 <h2 id="9">⑨ 软件与机器人执行：结构图怎样落到代码？<a class="headerlink" href="#9" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -5282,6 +5307,7 @@
 <p><strong>具体例子：</strong>末端增量先需解释参考系、逆归一化和旋转，再交给对应控制器；需要时经 IK 求关节参考。模型每秒生成几次、块内每秒发送几个动作、传感器频率与电机伺服频率分别记录。闭环表示根据新反馈更新，不只是把预先生成的数组播放完。</p>
 <p>继续：<a href="../23-robot-foundation-models/">模型接口</a> · <a href="../20-vla-deployment-guide/">部署与时间测量</a> · <a href="../foundations/05-coordinate-transform/">坐标系基础</a>。</p>
 <p><a id="axis-evaluation"></a></p>
+<p><a id="learn-evaluation" data-tree-en="Evaluation and generalization"></a></p>
 <h2 id="10">⑩ 评测与泛化：改善结论成立到哪里？<a class="headerlink" href="#10" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -5352,8 +5378,10 @@
 <p><strong>具体例子：</strong>40 次留出任务中，36 次抓住但只有 24 次放稳并释放。如果成功定义是完整放置，结果是 24/40=60%；90% 只能描述“抓住”这一阶段。随机种子帮助复现随机过程，但不消除环境分布变化或相关样本问题。</p>
 <p>公平比较至少固定或明确报告任务、初态、训练数据、预训练来源、训练/推理预算、控制合同、人工干预和统计方式。观察到离线 loss 低而闭环失败，不足以单独证明过拟合，还需排查时间、动作解码、状态覆盖与评测器。<a href="../foundations/14-evaluation-and-reproducibility/">统一评估课程</a>。</p>
 <p><a id="three-models"></a></p>
+<p><a id="learn-model-cases" data-tree-en="OpenVLA, π₀.₅ and SLA compared"></a></p>
 <h2 id="_4">三个例子：把十个视角连接起来<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <p>下面是来源核对过的简化路径，用来定位名词，不代替完整架构或复现实验。每条路径后都要继续核对 checkpoint、数据与控制器。</p>
+<p><a id="learn-openvla" data-tree-en="Original OpenVLA"></a></p>
 <h3 id="openvla">原始 OpenVLA：组件、模块与生成方式同时出现<a class="headerlink" href="#openvla" title="Permanent link">&para;</a></h3>
 <pre><code class="language-text">图像 → DINOv2 + SigLIP 的融合视觉特征
     → projector → 与语言表示进入 Llama 2 主干
@@ -5386,6 +5414,7 @@
 </tbody>
 </table>
 <p>“DINOv2”与“视觉编码器”分别给出具体选型和功能；“自回归”说明动作生成。“7B”是参数量，不能用来解释动作维度。来源：<a href="https://arxiv.org/html/2406.09246v3">OpenVLA 第 3 节</a>。</p>
+<p><a id="learn-pi05" data-tree-en="π₀.₅"></a></p>
 <h3 id="05vlm">π₀.₅：VLM 组件内部已经包含视觉与语言分支<a class="headerlink" href="#05vlm" title="Permanent link">&para;</a></h3>
 <pre><code class="language-text">原论文的高层过程：观测 + 总体任务 → 预测语义子任务
                          ↓
@@ -5424,6 +5453,7 @@
 </tbody>
 </table>
 <p>原论文架构与附录 A-E、公开仓库分别核对：<a href="https://arxiv.org/html/2504.16054v1">π₀.₅ v1</a> · <a href="https://github.com/Physical-Intelligence/openpi">openpi 模型列表</a>。</p>
+<p><a id="learn-sla" data-tree-en="SLA and spatial supervision"></a></p>
 <h3 id="sla">SLA：改训练监督，不等于部署新增一套三维传感器<a class="headerlink" href="#sla" title="Permanent link">&para;</a></h3>
 <pre><code class="language-text">训练时的两条路径
  RGB + 指令 + 状态 → 从π₀.₅初始化的VLA → 动作监督
@@ -5436,6 +5466,7 @@
 </code></pre>
 <p>教师使用可用的深度、相机内外参与 RGB；产生的空间特征是模型监督目标，不能称为直接测得的三维真值。对齐发生在中间视觉特征，动作标签仍有自己的来源和目标。冻结教师不代表学生被冻结；保留原推理架构也不代表训练后的权重没有变化。</p>
 <p>SLA 属于已有 VLA 的持续预训练/后训练设计与所得策略；其空间教师是具体组件、层门控是训练时模块、辅助对齐是学习目标，三者可以同时定位。<a href="https://arxiv.org/html/2611.08373v1">SLA 方法 §3.2</a>。</p>
+<p><a id="learn-self-check" data-tree-en="Self-check"></a></p>
 <h2 id="_5">自测：把一句话拆成不同层次<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <details>
 <summary>一：“用 PyTorch 实现 Transformer，冻结视觉塔，用 LoRA 训练动作策略”中，四个名词各在哪个视角？</summary>
@@ -5449,6 +5480,7 @@
 <summary>三：SLA 训练教师使用深度，能否据此说部署策略必须接深度相机？</summary>
 <p>不能。先查训练/部署信息路径。SLA 的辅助教师、投影与门控仅训练使用，原论文保留原 VLA 推理架构。还应分别记录教师输入、学生输入、动作标签和空间目标来源；教师预测不自动等于物理 GT。</p>
 </details>
+<p><a id="learn-research-card" data-tree-en="Research reading card"></a></p>
 <h2 id="_6">学习验收：给新论文填写一页十维卡<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <p>选一篇尚未熟悉的 VLA 工作，为十个视角各填一行；无法从公开资料确认的字段写“未说明”，不要猜测。</p>
 <ol>

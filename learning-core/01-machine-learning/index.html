@@ -3773,6 +3773,7 @@
 <h1 id="01">01 · 机器学习：从样本到可检验的规律<a class="headerlink" href="#01" title="Permanent link">&para;</a></h1>
 <p><a href="../">课程入口</a> · 下一章：<a href="../02-gradients/">梯度与反传</a></p>
 <p>先修：数组、平均数、函数。学完要能定义样本、区分训练与泛化，并设计没有信息泄漏的数据划分。</p>
+<p><a id="learn-learning-loop" data-tree-en="Learning from samples"></a></p>
 <h2 id="1">1. 先看整个过程<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <p><img alt="数据按轨迹划分，训练集拟合参数和预处理，验证集选择方案，测试集只做最终评估" src="../assets/01-machine-learning.svg" /></p>
 <p>监督学习不是把答案“存进网络”，而是寻找一个带参数的函数，使它在来自目标分布的新输入上也有用。我们只能观察有限样本，因此训练误差只是证据的一部分。</p>
@@ -3823,6 +3824,7 @@
 </tbody>
 </table>
 <p>分类概率不等于可靠置信度；神经网络也可能在陌生输入上过度自信。回归值不自动满足机械限位。</p>
+<p><a id="learn-learning-settings" data-tree-en="Supervised, self-supervised, unsupervised and reinforcement learning"></a></p>
 <h3 id="_1">监督、自监督、无监督与强化学习<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>监督学习</strong>：使用给定的目标标签，如图像对应的专家动作。</li>
@@ -3831,14 +3833,17 @@
 <li><strong>强化学习</strong>：利用序贯交互的奖励优化回报，不是给每一步直接提供正确动作。</li>
 </ul>
 <p>“预训练”描述训练阶段，“自监督”描述信号来源，两者不是同义词。预训练可以有人工标签；自监督也可能只在小数据上进行。</p>
+<p><a id="learn-loss-risk" data-tree-en="Loss and empirical risk"></a></p>
 <h2 id="2">2. 损失、经验风险与真实目标<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <p>设模型为 fθ，单样本损失为 ℓ。经验风险是训练集上损失的平均值；总体风险则是目标分布下损失的期望。有限数据、分布变化和测量噪声会使两者不同。</p>
 <p>手算一个无偏置回归模型：预测 ŷ = wx。训练样本是 (1, 2)、(2, 4)。当 w = 1 时，均方误差为 ((1−2)² + (2−4)²)/2 = 2.5；当 w = 2 时为 0。</p>
 <p>这只说明两个训练点被拟合。若测试标签遵循 y = 3x，训练损失为零仍会失败。必须说明部署分布是什么，而不是只说“模型很准”。</p>
+<p><a id="learn-dataset-splits" data-tree-en="Dataset splitting"></a></p>
 <h2 id="3">3. 数据划分为什么比换模型更早？<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <p>相邻视频帧高度相关。把同一轨迹随机拆到训练与测试中，会让测试看起来像“见过的场景”。划分单位应由问题决定：要测试新物体就按物体分组；要测试新操作者就按操作者分组。仅按轨迹分组也不能证明新物体泛化。</p>
 <p>先划分，再在训练集上拟合均值、标准差、词表和特征选择。验证与测试只应用这些已经固定的变换。多次根据测试结果改模型，也是在间接使用测试信息。</p>
 <p>算例：训练输入 [0, 2] 的均值为 1，标准差为 1（总体标准差）。留出输入 100 应变换成 99，而不是为了“让它正常”把 100 算进均值。99 提醒你发生了分布偏移，不意味着应该偷偷重新拟合。</p>
+<p><a id="learn-generalization" data-tree-en="Underfitting, overfitting and distribution shift"></a></p>
 <h2 id="4">4. 欠拟合、过拟合与偏移不是一回事<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3872,9 +3877,11 @@
 </tbody>
 </table>
 <p>偏差—方差分解通常在平方损失及指定随机性下讨论，不是所有模型失败的万能分类法。更多数据只有在质量、覆盖和目标分布相关时才有帮助。</p>
+<p><a id="learn-imbalance" data-tree-en="Class imbalance"></a></p>
 <h3 id="_2">类别不平衡：准确率为什么会骗人？<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h3>
 <p>100 个样本中只有 5 个发生危险接触，永远预测“无危险”也有 95% 准确率，但危险召回率为 0。召回率是 TP/(TP+FN)，精确率是 TP/(TP+FP)，其中 TP 是正确报警数、FN 是漏报数、FP 是误报数。</p>
 <p>假设正确报警 4 次、漏报 1 次、误报 6 次，召回率为 4/5 = 80%，精确率为 4/10 = 40%。阈值要根据漏报与误报代价在验证集选择，不能用测试标签调阈值。分母为零时需事先约定指标处理，而非随意写成满分。</p>
+<p><a id="learn-self-check" data-tree-en="Self-check and answers"></a></p>
 <h2 id="5">5. 自测与答案<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <details>
 <summary>同一轨迹的奇数帧训练、偶数帧测试，可以证明新轨迹泛化吗？</summary>
@@ -3890,6 +3897,7 @@
 
 </details>
 
+<p><a id="learn-practice" data-tree-en="Practice and acceptance"></a></p>
 <h2 id="6">6. 实践验收<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p>运行 <a href="../#一个不需要-gpu-的实验入口">离线实验</a> 的数据隔离部分。写出训练/验证/测试的分组单位、用途，以及禁止跨集合共享的拟合步骤。验收不是固定比例，而是无重叠、无泄漏，并匹配研究问题。</p>
 <p>原始资料：<a href="https://scikit-learn.org/stable/common_pitfalls.html">scikit-learn 数据泄漏与预处理说明</a>。下一章把“拟合参数”展开成可以手算的梯度更新。</p>

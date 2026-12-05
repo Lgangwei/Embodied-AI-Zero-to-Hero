@@ -3726,6 +3726,7 @@
 <h1 id="_1">统一评估：如何证明真正掌握<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
 <p><strong><a href="../assessment/">English</a> · 简体中文</strong></p>
 <p>本规范把“学习过”与“能够独立完成”分开。模块通过只代表学习者在声明环境和任务边界内提交了可复核证据，不代表通用专家认证、SOTA 结果或真机安全许可。</p>
+<p><a id="learn-module-score"></a></p>
 <h2 id="100">模块评分（100 分）<a class="headerlink" href="#100" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3774,6 +3775,7 @@
 </tbody>
 </table>
 <p>模块通过线为 <strong>80/100</strong>，并且不能出现下列关键失败。低分项需要明确返工，不用额外加分抵消。</p>
+<p><a id="learn-critical-failures"></a></p>
 <h2 id="_2">关键失败：出现任意一项即不通过<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <ul>
 <li>没有原始证据，只有截图式结论或手工填写的成功数字。</li>
@@ -3784,6 +3786,7 @@
 <li>删除负结果、改变协议后只报告有利结果，或在看到测试结果后重定义成功。</li>
 <li>涉及真机时没有明确授权、停止路径、命令边界和现场风险评审。</li>
 </ul>
+<p><a id="learn-evidence-package"></a></p>
 <h2 id="_3">证据包最小结构<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p>每个通过的模块至少保留：</p>
 <pre><code class="language-text">evidence/Mxx/
@@ -3796,6 +3799,7 @@
 └── artifacts/          # 曲线、轨迹、视频、检查点或数据报告
 </code></pre>
 <p>并非每个项目都必须使用这些文件名，但同等信息必须可追溯。使用<a href="../learner/templates/experiment-card/">实验卡</a>和<a href="../learner/templates/failure-report/">失败报告</a>可减少遗漏。</p>
+<p><a id="learn-review"></a></p>
 <h2 id="_4">评审流程<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <ol>
 <li>学习者先做自评，逐项链接原始证据。</li>
@@ -3805,6 +3809,7 @@
 <li><code>passed</code> 后在进度 JSON 中填写证据路径、评审者和日期。</li>
 </ol>
 <p>评审者不应只看最好的 Episode。应检查汇总指标、分阶段错误、至少一个代表性失败和结果不确定性。</p>
+<p><a id="learn-promotion"></a></p>
 <h2 id="_5">六级晋级规则<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3841,6 +3846,7 @@
 </tbody>
 </table>
 <p>时间投入不能替代门禁。没有通过时应保留状态为 <code>in_progress</code> 或 <code>blocked</code>，并写清下一项能够改变结论的实验。</p>
+<p><a id="learn-counterfactuals"></a></p>
 <h2 id="_6">专项必须增加的反事实检查<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>VLA：</strong>正确、交换、缺失语言；视觉遮挡/扰动；未见初始状态；动作或 Chunk 接口检查。</li>
@@ -3849,6 +3855,7 @@
 <li><strong>导航/运动控制：</strong>目标完成、碰撞/跌倒、扰动、恢复、重规划和停止分开计分。</li>
 <li><strong>Sim-to-Real：</strong>系统辨识、延迟、传感器偏移、HIL、影子模式和真机授权分级。</li>
 </ul>
+<p><a id="learn-progress-record"></a></p>
 <h2 id="_7">进度记录不是证书<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h2>
 <pre><code class="language-bash">python scripts/run_curriculum.py --report-progress .learner/progress.json --lang zh
 </code></pre>

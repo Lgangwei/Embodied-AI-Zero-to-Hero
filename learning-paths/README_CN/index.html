@@ -3834,78 +3834,78 @@ python scripts/run_learning_path.py --validate
 <h2 id="1-vla">1. 基础模型与 VLA<a class="headerlink" href="#1-vla" title="Permanent link">&para;</a></h2>
 <p><strong>研究问题：</strong> 如何让语言、视觉与机器人状态产生有效的闭环动作？</p>
 <ul>
-<li><strong>基础课程：</strong> <a href="../../foundations/03-deep-learning-basics/">深度学习</a>、<a href="../../foundations/04-transformer-basics/">Transformer</a>、<a href="../../foundations/10-dataset-and-training/">数据与训练</a>、<a href="../../foundations/14-evaluation-and-reproducibility/">评测</a></li>
-<li><strong>Pipeline 顺序：</strong> <a href="../../pipelines/01-simulation-data/">仿真与数据</a> → <a href="../../pipelines/02-vla-policy/">VLA 策略</a> → <a href="../../pipelines/05-rfm-cross-embodiment/">RFM 与跨本体</a></li>
-<li><strong>交付物：</strong> 语言条件闭环策略、适配器契约与消融报告</li>
-<li><strong>核心指标：</strong> <code>task_success_rate</code>、<code>language_condition_gap</code>、<code>inference_latency_ms</code>、<code>adapter_coverage</code></li>
-<li><strong>晋级门槛：</strong> 在相同数据与协议下超过已声明基线，并通过动作模式与安全检查</li>
-<li><strong>证据边界：</strong> RFM 路径仅完成接口测试，不宣称复现了有竞争力的大规模基础模型</li>
+<li><a id="learn-foundation-models-vla-courses" data-tree-en="Prerequisite lessons" data-tree-zh="基础课程"></a> <strong>基础课程：</strong> <a href="../../foundations/03-deep-learning-basics/">深度学习</a>、<a href="../../foundations/04-transformer-basics/">Transformer</a>、<a href="../../foundations/10-dataset-and-training/">数据与训练</a>、<a href="../../foundations/14-evaluation-and-reproducibility/">评测</a></li>
+<li><a id="learn-foundation-models-vla-pipelines" data-tree-en="Pipeline progression" data-tree-zh="管线顺序"></a> <strong>Pipeline 顺序：</strong> <a href="../../pipelines/01-simulation-data/">仿真与数据</a> → <a href="../../pipelines/02-vla-policy/">VLA 策略</a> → <a href="../../pipelines/05-rfm-cross-embodiment/">RFM 与跨本体</a></li>
+<li><a id="learn-foundation-models-vla-deliverables" data-tree-en="Deliverables" data-tree-zh="实验交付物"></a> <strong>交付物：</strong> 语言条件闭环策略、适配器契约与消融报告</li>
+<li><a id="learn-foundation-models-vla-metrics" data-tree-en="Metrics" data-tree-zh="核心实验指标"></a> <strong>核心指标：</strong> <code>task_success_rate</code>、<code>language_condition_gap</code>、<code>inference_latency_ms</code>、<code>adapter_coverage</code></li>
+<li><a id="learn-foundation-models-vla-gate" data-tree-en="Acceptance gate" data-tree-zh="验收门槛"></a> <strong>晋级门槛：</strong> 在相同数据与协议下超过已声明基线，并通过动作模式与安全检查</li>
+<li><a id="learn-foundation-models-vla-evidence" data-tree-en="Evidence boundary" data-tree-zh="证据边界"></a> <strong>证据边界：</strong> RFM 路径仅完成接口测试，不宣称复现了有竞争力的大规模基础模型</li>
 </ul>
 <p><a id="manipulation-imitation"></a></p>
 <h2 id="2">2. 操作与模仿学习<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <p><strong>研究问题：</strong> 如何把示范转化为稳健的操作策略？</p>
 <ul>
-<li><strong>基础课程：</strong> <a href="../../foundations/07-fk-jacobian-ik/">运动学与 IK</a>、<a href="../../foundations/08-control-basics/">控制</a>、<a href="../../foundations/10-dataset-and-training/">数据与训练</a>、<a href="../../foundations/14-evaluation-and-reproducibility/">评测</a></li>
-<li><strong>Pipeline 顺序：</strong> <a href="../../pipelines/01-simulation-data/">仿真与数据</a> → <a href="../../pipelines/02-vla-policy/">VLA 策略</a> → <a href="../../pipelines/04-rl-post-training/">RL 后训练</a></li>
-<li><strong>交付物：</strong> 包含数据诊断、闭环评测与失败分类的操作基线</li>
-<li><strong>核心指标：</strong> <code>task_success_rate</code>、<code>selection_accuracy</code>、<code>collision_rate</code>、<code>inference_latency_ms</code></li>
-<li><strong>晋级门槛：</strong> 在固定随机种子下获得可重复的任务增益，且安全违规不增加</li>
-<li><strong>证据边界：</strong> PushCube 是教学规模任务，不能证明通用真实世界操作能力</li>
+<li><a id="learn-manipulation-imitation-courses" data-tree-en="Prerequisite lessons" data-tree-zh="基础课程"></a> <strong>基础课程：</strong> <a href="../../foundations/07-fk-jacobian-ik/">运动学与 IK</a>、<a href="../../foundations/08-control-basics/">控制</a>、<a href="../../foundations/10-dataset-and-training/">数据与训练</a>、<a href="../../foundations/14-evaluation-and-reproducibility/">评测</a></li>
+<li><a id="learn-manipulation-imitation-pipelines" data-tree-en="Pipeline progression" data-tree-zh="管线顺序"></a> <strong>Pipeline 顺序：</strong> <a href="../../pipelines/01-simulation-data/">仿真与数据</a> → <a href="../../pipelines/02-vla-policy/">VLA 策略</a> → <a href="../../pipelines/04-rl-post-training/">RL 后训练</a></li>
+<li><a id="learn-manipulation-imitation-deliverables" data-tree-en="Deliverables" data-tree-zh="实验交付物"></a> <strong>交付物：</strong> 包含数据诊断、闭环评测与失败分类的操作基线</li>
+<li><a id="learn-manipulation-imitation-metrics" data-tree-en="Metrics" data-tree-zh="核心实验指标"></a> <strong>核心指标：</strong> <code>task_success_rate</code>、<code>selection_accuracy</code>、<code>collision_rate</code>、<code>inference_latency_ms</code></li>
+<li><a id="learn-manipulation-imitation-gate" data-tree-en="Acceptance gate" data-tree-zh="验收门槛"></a> <strong>晋级门槛：</strong> 在固定随机种子下获得可重复的任务增益，且安全违规不增加</li>
+<li><a id="learn-manipulation-imitation-evidence" data-tree-en="Evidence boundary" data-tree-zh="证据边界"></a> <strong>证据边界：</strong> PushCube 是教学规模任务，不能证明通用真实世界操作能力</li>
 </ul>
 <p><a id="dexterity-teleoperation"></a></p>
 <h2 id="3">3. 灵巧操作、重定向与遥操作<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <p><strong>研究问题：</strong> 如何把人手运动迁移到机器人手，并区分几何、接触与任务证据？</p>
 <ul>
-<li><strong>基础课程：</strong> <a href="../../foundations/06-se3-and-rotation/">SE(3)</a>、<a href="../../foundations/07-fk-jacobian-ik/">运动学与 IK</a>、<a href="../../foundations/11-probability-and-optimization/">优化</a>、<a href="../../foundations/12-perception-and-sensors/">感知与传感器</a></li>
-<li><strong>Pipeline 顺序：</strong> <a href="../../pipelines/08-dexterous-retargeting/">灵巧手重定向</a> → <a href="../../pipelines/09-perception-state-estimation/">感知与状态</a> → <a href="../../pipelines/11-dexterous-manipulation/">灵巧抓取与精细操作</a> → <a href="../../pipelines/07-sim-to-real/">Sim-to-Real</a></li>
-<li><strong>交付物：</strong> 一段重定向关节序列与一项接触感知抓取实验，并分别报告几何、时序、碰撞、保持、任务与硬件证据</li>
-<li><strong>核心指标：</strong> <code>retargeting_error</code>、<code>joint_limit_violation_rate</code>、<code>latency_ms</code>、<code>grasp_success_rate</code>、<code>mean_lift_height_m</code>、<code>max_lateral_slip_m</code></li>
-<li><strong>晋级门槛：</strong> 先通过几何与时序检查，再通过接触建立、抬升、保持、滑移与鲁棒性门槛；硬件执行前必须另设门槛</li>
-<li><strong>证据边界：</strong> 已提交的接触动力学冒烟测试仅验证一个抽象 MuJoCo 抓取任务；不能证明在手重定位、学习策略质量、真实手型迁移或真机能力</li>
+<li><a id="learn-dexterity-teleoperation-courses" data-tree-en="Prerequisite lessons" data-tree-zh="基础课程"></a> <strong>基础课程：</strong> <a href="../../foundations/06-se3-and-rotation/">SE(3)</a>、<a href="../../foundations/07-fk-jacobian-ik/">运动学与 IK</a>、<a href="../../foundations/11-probability-and-optimization/">优化</a>、<a href="../../foundations/12-perception-and-sensors/">感知与传感器</a></li>
+<li><a id="learn-dexterity-teleoperation-pipelines" data-tree-en="Pipeline progression" data-tree-zh="管线顺序"></a> <strong>Pipeline 顺序：</strong> <a href="../../pipelines/08-dexterous-retargeting/">灵巧手重定向</a> → <a href="../../pipelines/09-perception-state-estimation/">感知与状态</a> → <a href="../../pipelines/11-dexterous-manipulation/">灵巧抓取与精细操作</a> → <a href="../../pipelines/07-sim-to-real/">Sim-to-Real</a></li>
+<li><a id="learn-dexterity-teleoperation-deliverables" data-tree-en="Deliverables" data-tree-zh="实验交付物"></a> <strong>交付物：</strong> 一段重定向关节序列与一项接触感知抓取实验，并分别报告几何、时序、碰撞、保持、任务与硬件证据</li>
+<li><a id="learn-dexterity-teleoperation-metrics" data-tree-en="Metrics" data-tree-zh="核心实验指标"></a> <strong>核心指标：</strong> <code>retargeting_error</code>、<code>joint_limit_violation_rate</code>、<code>latency_ms</code>、<code>grasp_success_rate</code>、<code>mean_lift_height_m</code>、<code>max_lateral_slip_m</code></li>
+<li><a id="learn-dexterity-teleoperation-gate" data-tree-en="Acceptance gate" data-tree-zh="验收门槛"></a> <strong>晋级门槛：</strong> 先通过几何与时序检查，再通过接触建立、抬升、保持、滑移与鲁棒性门槛；硬件执行前必须另设门槛</li>
+<li><a id="learn-dexterity-teleoperation-evidence" data-tree-en="Evidence boundary" data-tree-zh="证据边界"></a> <strong>证据边界：</strong> 已提交的接触动力学冒烟测试仅验证一个抽象 MuJoCo 抓取任务；不能证明在手重定位、学习策略质量、真实手型迁移或真机能力</li>
 </ul>
 <p><a id="navigation-embodied-agents"></a></p>
 <h2 id="4">4. 导航与具身智能体<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>研究问题：</strong> 智能体如何在长时程中估计状态、规划、行动、恢复并重规划？</p>
 <ul>
-<li><strong>基础课程：</strong> <a href="../../foundations/05-coordinate-transform/">坐标系</a>、<a href="../../foundations/08-control-basics/">控制</a>、<a href="../../foundations/12-perception-and-sensors/">感知</a>、<a href="../../foundations/13-robot-systems-and-safety/">系统与安全</a>、<a href="../../foundations/14-evaluation-and-reproducibility/">评测</a></li>
-<li><strong>Pipeline 顺序：</strong> <a href="../../pipelines/09-perception-state-estimation/">感知与状态</a> → <a href="../../pipelines/10-navigation-locomotion/">导航与运动</a> → <a href="../../pipelines/06-embodied-reasoning/">具身推理</a></li>
-<li><strong>交付物：</strong> 包含类型化计划、安全事件、恢复行为与场景报告的状态感知导航闭环</li>
-<li><strong>核心指标：</strong> <code>localization_or_state_error</code>、<code>goal_success_rate</code>、<code>collision_or_fall_rate</code>、<code>recovery_success_rate</code>、<code>replan_count</code></li>
-<li><strong>晋级门槛：</strong> 在固定地图与扰动下达到场景级成功、碰撞与恢复阈值</li>
-<li><strong>证据边界：</strong> 可运行路径是合成网格导航，不是 SLAM、移动操作或足式基准复现</li>
+<li><a id="learn-navigation-embodied-agents-courses" data-tree-en="Prerequisite lessons" data-tree-zh="基础课程"></a> <strong>基础课程：</strong> <a href="../../foundations/05-coordinate-transform/">坐标系</a>、<a href="../../foundations/08-control-basics/">控制</a>、<a href="../../foundations/12-perception-and-sensors/">感知</a>、<a href="../../foundations/13-robot-systems-and-safety/">系统与安全</a>、<a href="../../foundations/14-evaluation-and-reproducibility/">评测</a></li>
+<li><a id="learn-navigation-embodied-agents-pipelines" data-tree-en="Pipeline progression" data-tree-zh="管线顺序"></a> <strong>Pipeline 顺序：</strong> <a href="../../pipelines/09-perception-state-estimation/">感知与状态</a> → <a href="../../pipelines/10-navigation-locomotion/">导航与运动</a> → <a href="../../pipelines/06-embodied-reasoning/">具身推理</a></li>
+<li><a id="learn-navigation-embodied-agents-deliverables" data-tree-en="Deliverables" data-tree-zh="实验交付物"></a> <strong>交付物：</strong> 包含类型化计划、安全事件、恢复行为与场景报告的状态感知导航闭环</li>
+<li><a id="learn-navigation-embodied-agents-metrics" data-tree-en="Metrics" data-tree-zh="核心实验指标"></a> <strong>核心指标：</strong> <code>localization_or_state_error</code>、<code>goal_success_rate</code>、<code>collision_or_fall_rate</code>、<code>recovery_success_rate</code>、<code>replan_count</code></li>
+<li><a id="learn-navigation-embodied-agents-gate" data-tree-en="Acceptance gate" data-tree-zh="验收门槛"></a> <strong>晋级门槛：</strong> 在固定地图与扰动下达到场景级成功、碰撞与恢复阈值</li>
+<li><a id="learn-navigation-embodied-agents-evidence" data-tree-en="Evidence boundary" data-tree-zh="证据边界"></a> <strong>证据边界：</strong> 可运行路径是合成网格导航，不是 SLAM、移动操作或足式基准复现</li>
 </ul>
 <p><a id="humanoids-locomotion"></a></p>
 <h2 id="5">5. 人形机器人与运动控制<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p><strong>研究问题：</strong> 运动策略如何跟踪指令、恢复并保持在安全包络内？</p>
 <ul>
-<li><strong>基础课程：</strong> <a href="../../foundations/06-se3-and-rotation/">SE(3)</a>、<a href="../../foundations/07-fk-jacobian-ik/">运动学</a>、<a href="../../foundations/08-control-basics/">控制</a>、<a href="../../foundations/09-mujoco-basics/">MuJoCo</a>、<a href="../../foundations/13-robot-systems-and-safety/">系统与安全</a>、<a href="../../foundations/14-evaluation-and-reproducibility/">评测</a></li>
-<li><strong>Pipeline 顺序：</strong> <a href="../../pipelines/10-navigation-locomotion/">导航与运动</a> → <a href="../../pipelines/04-rl-post-training/">RL 后训练</a> → <a href="../../pipelines/07-sim-to-real/">Sim-to-Real</a></li>
-<li><strong>交付物：</strong> 覆盖跟踪、扰动、恢复、安全与迁移门槛的运动控制实验协议</li>
-<li><strong>核心指标：</strong> <code>path_or_velocity_tracking_error</code>、<code>collision_or_fall_rate</code>、<code>recovery_success_rate</code>、<code>sim_real_gap</code></li>
-<li><strong>晋级门槛：</strong> 任何半实物或真机试验前，先通过纯运动仿真与安全回归</li>
-<li><strong>证据边界：</strong> 不宣称已复现人形运动策略或获得本地人形硬件验证结果</li>
+<li><a id="learn-humanoids-locomotion-courses" data-tree-en="Prerequisite lessons" data-tree-zh="基础课程"></a> <strong>基础课程：</strong> <a href="../../foundations/06-se3-and-rotation/">SE(3)</a>、<a href="../../foundations/07-fk-jacobian-ik/">运动学</a>、<a href="../../foundations/08-control-basics/">控制</a>、<a href="../../foundations/09-mujoco-basics/">MuJoCo</a>、<a href="../../foundations/13-robot-systems-and-safety/">系统与安全</a>、<a href="../../foundations/14-evaluation-and-reproducibility/">评测</a></li>
+<li><a id="learn-humanoids-locomotion-pipelines" data-tree-en="Pipeline progression" data-tree-zh="管线顺序"></a> <strong>Pipeline 顺序：</strong> <a href="../../pipelines/10-navigation-locomotion/">导航与运动</a> → <a href="../../pipelines/04-rl-post-training/">RL 后训练</a> → <a href="../../pipelines/07-sim-to-real/">Sim-to-Real</a></li>
+<li><a id="learn-humanoids-locomotion-deliverables" data-tree-en="Deliverables" data-tree-zh="实验交付物"></a> <strong>交付物：</strong> 覆盖跟踪、扰动、恢复、安全与迁移门槛的运动控制实验协议</li>
+<li><a id="learn-humanoids-locomotion-metrics" data-tree-en="Metrics" data-tree-zh="核心实验指标"></a> <strong>核心指标：</strong> <code>path_or_velocity_tracking_error</code>、<code>collision_or_fall_rate</code>、<code>recovery_success_rate</code>、<code>sim_real_gap</code></li>
+<li><a id="learn-humanoids-locomotion-gate" data-tree-en="Acceptance gate" data-tree-zh="验收门槛"></a> <strong>晋级门槛：</strong> 任何半实物或真机试验前，先通过纯运动仿真与安全回归</li>
+<li><a id="learn-humanoids-locomotion-evidence" data-tree-en="Evidence boundary" data-tree-zh="证据边界"></a> <strong>证据边界：</strong> 不宣称已复现人形运动策略或获得本地人形硬件验证结果</li>
 </ul>
 <p><a id="perception-world-models"></a></p>
 <h2 id="6">6. 感知与世界模型<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><strong>研究问题：</strong> 如何把不确定观测转化为状态估计与有用的预测 rollout？</p>
 <ul>
-<li><strong>基础课程：</strong> <a href="../../foundations/05-coordinate-transform/">坐标系</a>、<a href="../../foundations/11-probability-and-optimization/">概率</a>、<a href="../../foundations/12-perception-and-sensors/">感知与传感器</a>、<a href="../../foundations/14-evaluation-and-reproducibility/">评测</a></li>
-<li><strong>Pipeline 顺序：</strong> <a href="../../pipelines/09-perception-state-estimation/">感知与状态</a> → <a href="../../pipelines/03-world-model-planning/">世界模型与规划</a></li>
-<li><strong>交付物：</strong> 带不确定性的状态流、预测 rollout 模型与从标定到规划的误差分析</li>
-<li><strong>核心指标：</strong> <code>calibration_reprojection_error_px</code>、<code>sensor_sync_skew_ms</code>、<code>uncertainty_calibration_error</code>、<code>multi_step_rollout_error</code>、<code>planned_task_success_rate</code></li>
-<li><strong>晋级门槛：</strong> 在同一观测协议下证明不确定性得到校准，并改善下游规划</li>
-<li><strong>证据边界：</strong> 合成状态与教学规模动力学不能证明开放世界视觉预测或真实传感器鲁棒性</li>
+<li><a id="learn-perception-world-models-courses" data-tree-en="Prerequisite lessons" data-tree-zh="基础课程"></a> <strong>基础课程：</strong> <a href="../../foundations/05-coordinate-transform/">坐标系</a>、<a href="../../foundations/11-probability-and-optimization/">概率</a>、<a href="../../foundations/12-perception-and-sensors/">感知与传感器</a>、<a href="../../foundations/14-evaluation-and-reproducibility/">评测</a></li>
+<li><a id="learn-perception-world-models-pipelines" data-tree-en="Pipeline progression" data-tree-zh="管线顺序"></a> <strong>Pipeline 顺序：</strong> <a href="../../pipelines/09-perception-state-estimation/">感知与状态</a> → <a href="../../pipelines/03-world-model-planning/">世界模型与规划</a></li>
+<li><a id="learn-perception-world-models-deliverables" data-tree-en="Deliverables" data-tree-zh="实验交付物"></a> <strong>交付物：</strong> 带不确定性的状态流、预测 rollout 模型与从标定到规划的误差分析</li>
+<li><a id="learn-perception-world-models-metrics" data-tree-en="Metrics" data-tree-zh="核心实验指标"></a> <strong>核心指标：</strong> <code>calibration_reprojection_error_px</code>、<code>sensor_sync_skew_ms</code>、<code>uncertainty_calibration_error</code>、<code>multi_step_rollout_error</code>、<code>planned_task_success_rate</code></li>
+<li><a id="learn-perception-world-models-gate" data-tree-en="Acceptance gate" data-tree-zh="验收门槛"></a> <strong>晋级门槛：</strong> 在同一观测协议下证明不确定性得到校准，并改善下游规划</li>
+<li><a id="learn-perception-world-models-evidence" data-tree-en="Evidence boundary" data-tree-zh="证据边界"></a> <strong>证据边界：</strong> 合成状态与教学规模动力学不能证明开放世界视觉预测或真实传感器鲁棒性</li>
 </ul>
 <p><a id="simulation-data-evaluation"></a></p>
 <h2 id="7">7. 仿真、数据与评测<a class="headerlink" href="#7" title="Permanent link">&para;</a></h2>
 <p><strong>研究问题：</strong> 实验如何产生可追溯的数据与经得住比较的证据？</p>
 <ul>
-<li><strong>基础课程：</strong> <a href="../../foundations/09-mujoco-basics/">MuJoCo</a>、<a href="../../foundations/10-dataset-and-training/">数据与训练</a>、<a href="../../foundations/13-robot-systems-and-safety/">系统与安全</a>、<a href="../../foundations/14-evaluation-and-reproducibility/">评测</a></li>
-<li><strong>Pipeline 顺序：</strong> <a href="../../pipelines/01-simulation-data/">仿真与数据</a> → <a href="../../pipelines/03-world-model-planning/">世界模型与规划</a> → <a href="../../pipelines/07-sim-to-real/">Sim-to-Real</a></li>
-<li><strong>交付物：</strong> 版本化数据说明、基准报告、原始指标与明确的部署晋级决策</li>
-<li><strong>核心指标：</strong> <code>dataset_coverage</code>、<code>data_integrity_rate</code>、<code>task_success_rate</code>、<code>robustness_gap</code>、<code>sim_real_gap</code></li>
-<li><strong>晋级门槛：</strong> 晋级前保留协议、随机种子、数据版本、产物、负结果与安全证据</li>
-<li><strong>证据边界：</strong> 仓库审计验证已提交的契约与产物，不认证外部数据集或硬件部署</li>
+<li><a id="learn-simulation-data-evaluation-courses" data-tree-en="Prerequisite lessons" data-tree-zh="基础课程"></a> <strong>基础课程：</strong> <a href="../../foundations/09-mujoco-basics/">MuJoCo</a>、<a href="../../foundations/10-dataset-and-training/">数据与训练</a>、<a href="../../foundations/13-robot-systems-and-safety/">系统与安全</a>、<a href="../../foundations/14-evaluation-and-reproducibility/">评测</a></li>
+<li><a id="learn-simulation-data-evaluation-pipelines" data-tree-en="Pipeline progression" data-tree-zh="管线顺序"></a> <strong>Pipeline 顺序：</strong> <a href="../../pipelines/01-simulation-data/">仿真与数据</a> → <a href="../../pipelines/03-world-model-planning/">世界模型与规划</a> → <a href="../../pipelines/07-sim-to-real/">Sim-to-Real</a></li>
+<li><a id="learn-simulation-data-evaluation-deliverables" data-tree-en="Deliverables" data-tree-zh="实验交付物"></a> <strong>交付物：</strong> 版本化数据说明、基准报告、原始指标与明确的部署晋级决策</li>
+<li><a id="learn-simulation-data-evaluation-metrics" data-tree-en="Metrics" data-tree-zh="核心实验指标"></a> <strong>核心指标：</strong> <code>dataset_coverage</code>、<code>data_integrity_rate</code>、<code>task_success_rate</code>、<code>robustness_gap</code>、<code>sim_real_gap</code></li>
+<li><a id="learn-simulation-data-evaluation-gate" data-tree-en="Acceptance gate" data-tree-zh="验收门槛"></a> <strong>晋级门槛：</strong> 晋级前保留协议、随机种子、数据版本、产物、负结果与安全证据</li>
+<li><a id="learn-simulation-data-evaluation-evidence" data-tree-en="Evidence boundary" data-tree-zh="证据边界"></a> <strong>证据边界：</strong> 仓库审计验证已提交的契约与产物，不认证外部数据集或硬件部署</li>
 </ul>
 <h2 id="_3">科研闭环<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p>每条路线都遵循：冻结问题 → 选择一个基线 → 运行最小路径 → 保留原始产物 → 分析失败 → 每次只改变一个变量 → 固定评测重跑 → 仅在声明门槛通过后晋级。</p>

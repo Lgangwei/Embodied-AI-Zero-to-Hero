@@ -3577,12 +3577,14 @@
 <p><strong>Affine linear layer</strong></p>
 <p>网络首先要把输入特征组合成新的特征，权重决定每个输入对输出的影响。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>矩阵乘法、张量形状</p>
 <p><a href="../../math-linear-algebra/">线性代数与最小二乘</a> · <a href="../../math-optimization/">目标、约束与优化</a></p>
 </details>
 <p><a id="nn-linear-layer"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>批量实现需注意行向量约定；PyTorch Linear保存的权重形状为输出维×输入维，不应盲目照搬手写转置。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>得到两个新特征(4.5,0.5)；此层共有4个权重和2个偏置，共6个参数。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="权重矩阵逐行生成输出；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3638,12 +3642,14 @@
 </table>
 </details>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>线性层名字有线性，所以带偏置后仍必须穿过原点。</p>
 <p><strong>为什么不成立：</strong>带偏置实际是仿射映射；输入为零时输出b。</p>
 <p><strong>正确理解：</strong>区分线性部分Wx与偏置b，并核对实际张量约定。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>输入x=(0,0)时输出是什么？</p>
@@ -3652,6 +3658,7 @@
 <p>输出(0.5,−0.5)，由偏置决定而不是必然为零。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

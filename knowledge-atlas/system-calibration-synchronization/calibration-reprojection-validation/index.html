@@ -3577,12 +3577,14 @@
 <p><strong>Reprojection error and held-out validation</strong></p>
 <p>模型把标定角点投回图像很准，不代表机器人坐标里的毫米尺度也一定正确。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>相机投影、均方根误差</p>
 <p><a href="../../system-sensor-models/">传感器模型与观测语义</a></p>
 </details>
 <p><a id="calibration-reprojection-validation"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>还需用未参与拟合的姿态、不同图像区域及已知物理尺度验证；训练重投影误差不能排除退化或尺度错误。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>以点数 3 为分母，RMS=√(9/3)=√3≈1.732 px；若改按 6 个坐标分量平均会得到约 1.225 px，定义不同。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="每点误差与明确分母的 RMS；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3643,12 +3647,14 @@
 </table>
 </details>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>重投影误差足够小，就能保证物理尺度正确。</p>
 <p><strong>为什么不成立：</strong>三维点和相机平移同时按比例缩放，像素投影仍可保持相同。</p>
 <p><strong>正确理解：</strong>保存标定板物理尺寸、单位和独立验证集，同时检查空间和时间误差。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>真实棋盘格边长 40 mm，却按 20 mm 建模，为什么像素误差仍可能很小？</p>
@@ -3657,6 +3663,7 @@
 <p>估计平移尺度也可能缩为一半，投影比值不变；低像素误差不能发现这类整体尺度混淆。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

@@ -3577,12 +3577,14 @@
 <p><strong>Motion prediction</strong></p>
 <p>相机没有新帧时，机器人仍在运动；预测用运动模型填补空档，同时承认模型会出错。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>位置、速度与单位、方差</p>
 <p><a href="../../system-calibration-synchronization/">标定与时间同步</a> · <a href="../../math-probability-statistics/">概率、估计与不确定性</a></p>
 </details>
 <p><a id="estimate-motion-prediction"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>标量位置方差 P 用 m²；若独立过程噪声方差为 Q，则本简化模型 P−=P+Q。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>预测方差为 0.0125 m²；标准差约 0.112 m，说明等待新观测时不确定性增大。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="匀速模型的预测位置；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3643,12 +3647,14 @@
 </table>
 </details>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>预测曲线平滑，所以比测量更真实。</p>
 <p><strong>为什么不成立：</strong>平滑来自模型假设，碰撞或速度改变可能使预测偏离。</p>
 <p><strong>正确理解：</strong>把预测当作带不确定性的先验，再用新观测检验。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>保持其他量不变，Δt=1 s时预测位置是多少？方差一定翻倍吗？</p>
@@ -3657,6 +3663,7 @@
 <p>位置为1.2 m；方差不能据此直接翻倍，必须说明过程噪声如何随时间离散化。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

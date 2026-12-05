@@ -3569,6 +3569,7 @@
 
 
 <h1 id="sim-to-real-simulation-to-real-deployment">Sim-to-Real 部署 / Simulation-to-Real Deployment<a class="headerlink" href="#sim-to-real-simulation-to-real-deployment" title="Permanent link">&para;</a></h1>
+<p><a id="learn-english-contract" data-tree-zh="英文合同"></a></p>
 <h2 id="english-contract">English contract<a class="headerlink" href="#english-contract" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Objective:</strong> transfer a frozen policy through progressively higher-risk gates without treating simulation as authorization for physical motion.</li>
@@ -3577,8 +3578,10 @@
 <li><strong>Acceptance:</strong> record distribution gaps, latency, jitter, dropped/stale observations, task success, intervention, safety-filter activation, emergency stops, configuration, and incidents.</li>
 <li><strong>Evidence:</strong> this repository documents the gates but claims no locally reproduced hardware result. Physical execution requires separate site-specific approval and safety review.</li>
 </ul>
+<p><a id="learn-scope" data-tree-en="Objective and scope"></a></p>
 <h2 id="_1">目标与边界<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <p>把仿真中通过的策略按风险递增顺序迁移到真实系统。此路线故意没有“一键真机”命令：硬件、急停、场地、负载和操作者确认不能被本地 smoke test 代替。</p>
+<p><a id="learn-inputs" data-tree-en="Prerequisites and inputs"></a></p>
 <h2 id="_2">前置知识与输入<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../../foundations/09-mujoco-basics/">MuJoCo 基础</a>、<a href="../../foundations/12-perception-and-sensors/">感知与传感器</a></li>
@@ -3599,6 +3602,7 @@
   </div>
 </div>
 
+<p><a id="learn-implementation" data-tree-en="Pipeline and stage gates" data-tree-zh="实现步骤与门禁"></a></p>
 <h2 id="pipeline">Pipeline 与门禁<a class="headerlink" href="#pipeline" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3610,37 +3614,37 @@
 </thead>
 <tbody>
 <tr>
-<td>1. Simulation</td>
+<td><a id="learn-stage-simulation" data-tree-en="Simulation" data-tree-zh="仿真"></a> 1. Simulation</td>
 <td>随机化动力学、观测噪声、延迟和初态</td>
 <td>多 seed 与最坏场景达标</td>
 </tr>
 <tr>
-<td>2. Replay</td>
+<td><a id="learn-stage-replay" data-tree-en="Replay" data-tree-zh="回放"></a> 2. Replay</td>
 <td>真实日志离线回放，不发命令</td>
 <td>schema、单位、时间戳一致</td>
 </tr>
 <tr>
-<td>3. HIL</td>
+<td><a id="learn-stage-hil" data-tree-en="HIL" data-tree-zh="硬件在环"></a> 3. HIL</td>
 <td>控制器和传感器接入，执行器隔离或低风险</td>
 <td>watchdog/急停/限幅有效</td>
 </tr>
 <tr>
-<td>4. Shadow mode</td>
+<td><a id="learn-stage-shadow-mode" data-tree-en="Shadow mode" data-tree-zh="影子模式"></a> 4. Shadow mode</td>
 <td>策略只建议动作，与人工/基线对比</td>
 <td>时延和偏差在阈值内</td>
 </tr>
 <tr>
-<td>5. Guarded rollout</td>
+<td><a id="learn-stage-guarded-rollout" data-tree-en="Guarded rollout" data-tree-zh="受控部署"></a> 5. Guarded rollout</td>
 <td>空载、低速、单任务、单次运行</td>
 <td>无越界和异常状态</td>
 </tr>
 <tr>
-<td>6. Expansion</td>
+<td><a id="learn-stage-expansion" data-tree-en="Expansion" data-tree-zh="扩大范围"></a> 6. Expansion</td>
 <td>逐步增加速度、负载和场景</td>
 <td>每级都有回归报告</td>
 </tr>
 <tr>
-<td>7. Rollback</td>
+<td><a id="learn-stage-rollback" data-tree-en="Rollback" data-tree-zh="回滚"></a> 7. Rollback</td>
 <td>异常立即停止并恢复已知安全版本</td>
 <td>事件可追踪、可复盘</td>
 </tr>
@@ -3658,6 +3662,7 @@
   </div>
 </div>
 
+<p><a id="learn-metrics" data-tree-en="Acceptance metrics"></a></p>
 <h2 id="_3">验收指标<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <ul>
 <li>sim/real 观测与动作分布差距，按传感器和关节分别报告。</li>
@@ -3665,6 +3670,7 @@
 <li>任务成功率、人工接管率、安全过滤触发率、急停次数。</li>
 <li>版本、校准、环境、操作者和异常事件完整记录。</li>
 </ul>
+<p><a id="learn-failure-modes" data-tree-en="Failure modes"></a></p>
 <h2 id="_4">失败模式<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <p>坐标系或单位错配、控制频率不一致、通信断开后保持旧命令、仿真接触参数过拟合、策略输出越界、只比较平均值而忽略最坏情况。任何新硬件、持久化系统修改或真机动作都应单独获得明确授权并执行现场安全流程。</p>
 

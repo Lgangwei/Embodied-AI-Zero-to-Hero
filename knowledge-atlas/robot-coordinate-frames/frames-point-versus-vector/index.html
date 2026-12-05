@@ -3577,12 +3577,14 @@
 <p><strong>Points and free vectors</strong></p>
 <p>把相机位置转换给机器人时需要原点偏移；把风向或两点之间的位移换坐标时，原点不该改变向量。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>齐次坐标、位移</p>
 <p><a href="../../math-linear-algebra/">线性代数与最小二乘</a></p>
 </details>
 <p><a id="frames-point-versus-vector"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>齐次表示用末项 1 表示点、0 表示自由向量；这让同一矩阵正确选择是否加入平移。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>若给位移也加 t，会错误得到 (2,2) m，长度从 1 m 变成 √8 m。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="相同两个数字，不同几何语义；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3613,12 +3617,14 @@
 <li>这里讨论刚体坐标变换，非刚性缩放下的法向变换不能直接照搬。</li>
 </ul>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>只要数组长度一样，就用同一种位姿变换。</p>
 <p><strong>为什么不成立：</strong>点与方向的物理语义不同，速度和法向还需各自明确变换规则。</p>
 <p><strong>正确理解：</strong>区分位置、自由位移、速度和法向，不把通用数组当作通用几何对象。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>同一个 t 同时加到两个点后，它们间距离改变吗？</p>
@@ -3627,6 +3633,7 @@
 <p>不改变；相减时 t 消掉，再由旋转保持位移范数。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

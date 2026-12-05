@@ -3577,12 +3577,14 @@
 <p><strong>Finite differences</strong></p>
 <p>用两个邻近位置估计 Jacobian 很方便，但点太远不够局部，太近又会相减丢精度。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>导数、浮点误差</p>
 <p><a href="../../math-linear-algebra/">线性代数与最小二乘</a> · <a href="../../math-optimization/">目标、约束与优化</a></p>
 </details>
 <p><a id="numerical-finite-difference-step"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>减小 h 可降低截断误差，但浮点计算两个相近函数值的相减会放大舍入影响，因此不能无限减小。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>误差依次为 0.1、0.01、0.001；这是忽略舍入时的趋势，不保证任意小 h 都更准。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="有限步长使差分偏离导数；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3653,12 +3657,14 @@
 </table>
 </details>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>h 越接近零，数值导数一定越准确。</p>
 <p><strong>为什么不成立：</strong>分子中的消减误差会被 1/h 放大。</p>
 <p><strong>正确理解：</strong>扫描几个数量级，检查误差是否先降后升，并与解析或自动微分结果交叉验证。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>角度输入用 rad 的函数，差分 h=1 是否可以按 1° 理解？</p>
@@ -3667,6 +3673,7 @@
 <p>不可以，h=1 表示 1 rad；1° 应先转换为 π/180 rad，导数单位也随输入单位决定。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

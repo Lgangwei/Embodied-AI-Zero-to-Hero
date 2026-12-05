@@ -3577,12 +3577,14 @@
 <p><strong>Discounted return</strong></p>
 <p>短期看似没收益的动作可能为后续成功创造条件，因此需要评价整个未来序列。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>奖励、等比权重</p>
 <p><a href="../../planning-mdp-pomdp/">MDP、POMDP、奖励与信念</a> · <a href="../../learning-neural-networks/">神经网络与优化循环</a> · <a href="../../system-realtime-safety/">频率、看门狗、状态机与安全</a></p>
 </details>
 <p><a id="rl-discounted-return"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>折扣反映问题设定中的时间偏好或数学处理，不自动等于任务终止概率；改变控制时间步需重新考虑时间尺度。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>若同样10分在下一步就获得，回报是10分；延迟收益的折扣权重较小。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="未来奖励的折扣权重；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3643,12 +3647,14 @@
 </table>
 </details>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>折扣0.9意味着每步恰有10%概率死亡。</p>
 <p><strong>为什么不成立：</strong>只有特定等价建模才能这样解释，一般MDP的折扣不是直接观测的生存率。</p>
 <p><strong>正确理解：</strong>明确γ的任务含义、时间步与终止机制。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>三步奖励都为1分且γ=0.5，回报是多少？</p>
@@ -3657,6 +3663,7 @@
 <p>1+0.5+0.25=1.75分；不要把第一步奖励也额外乘一次γ。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

@@ -3688,6 +3688,7 @@
 <h1 id="vla">VLA 研究导读：动作路线、训练信号与最新公开进展<a class="headerlink" href="#vla" title="Permanent link">&para;</a></h1>
 <p><strong>来源核对：2026-11-15，Asia/Hong_Kong。</strong> 本页按学习问题组织 22 个模型、方法或研究入口。它们属于不同层级，不能混成一张成功率排行榜。基础教学见<a href="../learning-core/09-vla-systems/">第 09 课</a>，工程选择见<a href="../specializations/vla-zero-to-one-cn/">VLA 专项</a>。</p>
 <p>这次打开了下列原论文摘要、指定方法页、作者仓库与机构研究说明。表中的方法概括用于定位阅读，未复算论文指标、训练模型或复现实物实验。2026 年 11 月新论文按 arXiv 预印本记录；机构发布说明单独标注，不能据此推定同行评审、完整训练数据或权重已经开放。</p>
+<p><a id="learn-model-reading-card" data-tree-en="Read a model in five fields"></a></p>
 <h2 id="1">1. 先画五格，再选论文<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <p>阅读任意工作，填出：<strong>当前可见输入 → 条件表征 → 动作生成 → 控制接口 → 验证协议</strong>。另外用不同颜色标记只在训练时使用的教师、深度、未来帧和动作标签。模型自己预测的未来与真实未来观测必须分开。</p>
 <table>
@@ -3737,6 +3738,7 @@
 </tbody>
 </table>
 <p>这是一条教学阅读顺序。ACT、Diffusion Policy、视觉 BC 等也应作为对照，不能在没有语言歧义或跨任务需求的任务里预设 VLA 一定更好。<a href="../learning-core/06-generative-policies/">生成式策略基础</a>。</p>
+<p><a id="learn-action-heads" data-tree-en="Foundation models and action output"></a></p>
 <h2 id="2">2. 基础模型与动作输出路线<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <p>年份表示该条原始论文的首次 arXiv 年份，不表示所有 checkpoint 或代码同日发布。代码用法、相机数量、动作维度和归一化均需读取所选版本。</p>
 <table>
@@ -3800,6 +3802,7 @@
 </tbody>
 </table>
 <p>截至本次核对，openpi README 明确列出 π₀、π₀-FAST、π₀.₅ 三类模型，并注明公开实现中 π₀.₅ 的训练与推理支持流匹配头。后续研究模型的新闻不能自动变成这个仓库的 checkpoint。<a href="https://github.com/Physical-Intelligence/openpi">作者仓库模型列表</a>。</p>
+<p><a id="learn-learning-memory-execution" data-tree-en="Training, memory and execution"></a></p>
 <h2 id="3">3. 训练、记忆、执行与通用模型的新进展<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <p>这些条目回答不同系统问题。对外发布新模型、公布技术报告、开放推理权重和发布完整训练代码是四种不同事件。</p>
 <table>
@@ -3863,6 +3866,7 @@
 </tbody>
 </table>
 <p>GR00T 2 被列入本页是为了比较 VLA 与 WAM 的设计边界：增加未来视频预测改变了学习目标与计算需求，不能仅凭名称认定所有 VLA 都必须有一个世界模型。Gemini Robotics-ER 的空间推理/工具调用接口也不等于可直接输出低层电机动作的公开 VLA 接口。</p>
+<p><a id="learn-preprints" data-tree-en="Spatial, tactile, data and latency preprints"></a></p>
 <h2 id="4">4. 本月预印本：空间、触觉、数据与延迟<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p>下面六篇按<strong>首次 arXiv 提交时间</strong>记录。SLA 与 DexForesight 的辅助空间监督只在训练中使用；BAT-WAM 的特定未来触觉任务需要目标时刻 RGB；这些信息可用性边界影响方法能否用于你的场景。</p>
 <table>
@@ -3915,6 +3919,7 @@
 </table>
 <p>阅读 SLA 时先问“老师的空间信号从哪里来，学生哪些特征与之对齐”；阅读 DexForesight 时先画“世界模型训练 → 冻结 → 策略表征对齐 → 仅策略部署”。两种训练信号的存在都不代表目标机器人在推理时拥有相同的深度或未来标签。</p>
 <p>阅读 DexSeed 时，把姿态恢复误差、重定向误差、接触执行失败、成功筛选和训练集覆盖分别记录。数据生成管线产生更多帧，不直接等于更多独立、可靠的演示。<a href="../learning-core/08-contact-retargeting/">接触与残差课程</a>。</p>
+<p><a id="learn-experiment-choice" data-tree-en="Choose a research experiment"></a></p>
 <h2 id="5">5. 不依赖排行榜的实验选择<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>先定义你要测的能力，再选资源足够的基线。固定模型选择预算、训练数据、初始状态和评估协议；预训练来源、控制频率、执行前缀、推理成本与人工干预分别报告。不同数据与硬件的论文数字保留原出处，不能直接拼成共同基准。</p>
 <table>

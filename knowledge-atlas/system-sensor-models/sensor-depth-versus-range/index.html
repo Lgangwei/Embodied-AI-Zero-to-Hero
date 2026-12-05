@@ -3577,12 +3577,14 @@
 <p><strong>Depth versus range</strong></p>
 <p>深度图中的一个数有时是 Z，有时是到传感器的距离；不确认定义就反投影，会让点云形状扭曲。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>针孔投影、向量范数</p>
 <p><a href="../../math-probability-statistics/">概率、估计与不确定性</a> · <a href="../../robot-coordinate-frames/">坐标系与变换链</a></p>
 </details>
 <p><a id="sensor-depth-versus-range"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>若读数是 ρ，则必须先把方向归一化，再乘 ρ；不能把 ρ 当作 Z。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>用 Z 反投影得 (0.6,0,0.8) m；误把 ρ=1 当 Z，会得到 (0.75,0,1) m，距离变成 1.25 m。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="同一个点的两种距离定义；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3639,12 +3643,14 @@
 </table>
 </details>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>所有标注 depth 的接口都输出同一种距离。</p>
 <p><strong>为什么不成立：</strong>传感器和数据集可能采用不同约定，轴外像素尤其容易出现差异。</p>
 <p><strong>正确理解：</strong>查明深度定义、比例和无效值，再用已知几何点测试反投影。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>什么情况下 Z 与 ρ 相等？</p>
@@ -3653,6 +3659,7 @@
 <p>点位于相机正前方光轴上，即 X=Y=0 且 Z≥0；轴外一般有 ρ&gt;Z。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

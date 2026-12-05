@@ -3580,6 +3580,7 @@
 
 
 <h1 id="world-model-and-planning">世界模型与规划 / World Model and Planning<a class="headerlink" href="#world-model-and-planning" title="Permanent link">&para;</a></h1>
+<p><a id="learn-english-contract" data-tree-zh="英文合同"></a></p>
 <h2 id="english-contract">English contract<a class="headerlink" href="#english-contract" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Objective:</strong> learn transition dynamics, measure compounding rollout error, and evaluate whether planning improves closed-loop task success.</li>
@@ -3589,8 +3590,10 @@
 <li><strong>Evidence:</strong> the local model and planning path are smoke-tested at teaching scale. Apply the <a href="../../VALIDATION/">validation policy</a>.</li>
 </ul>
 <p>Canonical advanced course: <a href="../../specializations/wam-zero-to-one/">WAM Zero to One</a> · <a href="../../specializations/wam-zero-to-one-cn/">WAM 从零到一</a>. This local Pipeline is an action-conditioned world-model plus planner baseline. It is deliberately <strong>not</strong> labeled a WAM: predicting under candidate actions with a separate MPC controller does not by itself establish joint world-action modeling.</p>
+<p><a id="learn-scope" data-tree-en="Objective and scope"></a></p>
 <h2 id="_1">目标与边界<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <p>学习环境转移 <code>p(s_{t+1}, r_t | s_t, a_t)</code>，再把短期预测用于候选动作评估或 MPC。预测误差低不自动等于控制成功；模型学习与规划器必须分别验证。</p>
+<p><a id="learn-inputs" data-tree-en="Prerequisites and inputs"></a></p>
 <h2 id="_2">前置知识与输入<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../../foundations/11-probability-and-optimization/">概率与优化</a></li>
@@ -3609,6 +3612,7 @@
   </div>
 </div>
 
+<p><a id="learn-implementation" data-tree-zh="实现步骤"></a></p>
 <h2 id="pipeline">Pipeline<a class="headerlink" href="#pipeline" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3620,42 +3624,44 @@
 </thead>
 <tbody>
 <tr>
-<td>1. Transition data</td>
+<td><a id="learn-stage-transition-data" data-tree-en="Transition data" data-tree-zh="状态转移数据"></a> 1. Transition data</td>
 <td>保留 episode 边界并覆盖策略会访问的状态</td>
 <td>train/val/test transition</td>
 </tr>
 <tr>
-<td>2. Dynamics model</td>
+<td><a id="learn-stage-dynamics-model" data-tree-en="Dynamics model" data-tree-zh="动力学模型"></a> 2. Dynamics model</td>
 <td>预测下一状态、奖励或潜变量</td>
 <td>单步误差与校准</td>
 </tr>
 <tr>
-<td>3. Rollout audit</td>
+<td><a id="learn-stage-rollout-audit" data-tree-en="Rollout audit" data-tree-zh="多步轨迹审核"></a> 3. Rollout audit</td>
 <td>自回归多步 rollout</td>
 <td>误差随 horizon 曲线</td>
 </tr>
 <tr>
-<td>4. Planner</td>
+<td><a id="learn-stage-planner" data-tree-en="Planner" data-tree-zh="规划器"></a> 4. Planner</td>
 <td>random shooting/CEM/MPC 搜索动作序列</td>
 <td>候选成本和首动作</td>
 </tr>
 <tr>
-<td>5. Closed loop</td>
+<td><a id="learn-stage-closed-loop" data-tree-en="Closed loop" data-tree-zh="闭环执行"></a> 5. Closed loop</td>
 <td>执行首动作、重新观测、再规划</td>
 <td>任务成功率与规划时延</td>
 </tr>
 <tr>
-<td>6. Shift audit</td>
+<td><a id="learn-stage-shift-audit" data-tree-en="Shift audit" data-tree-zh="分布偏移审核"></a> 6. Shift audit</td>
 <td>在未见初态和动作分布测试</td>
 <td>OOD 退化与不确定性</td>
 </tr>
 </tbody>
 </table>
+<p><a id="learn-execution" data-tree-en="Running the pipeline and collecting artifacts"></a></p>
 <h2 id="_3">运行与产物<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <pre><code class="language-bash">python scripts/run_pipeline.py --run world-model-planning
 python scripts/run_pipeline.py --run world-model-planning --full
 </code></pre>
 <p>模型入口：<a href="../../examples/unified_pushcube_wm.py">unified_pushcube_wm.py</a>；MPC 入口：<a href="../../examples/unified_pushcube_wm_mpc.py">unified_pushcube_wm_mpc.py</a>。先训练得到 <code>pushcube_wm.pt</code> 和 <code>wm_results.json</code>，再显式把 checkpoint 交给规划器。</p>
+<p><a id="learn-acceptance" data-tree-en="Acceptance checks"></a></p>
 <h2 id="_4">验收门槛<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <ul>
 <li>同时报告单步与多步误差，不能只用训练 loss。</li>
@@ -3664,6 +3670,7 @@ python scripts/run_pipeline.py --run world-model-planning --full
 <li>当不确定性或预测偏差超阈值时缩短 horizon、切换保守策略或停止。</li>
 </ul>
 <p>常见失败：transition 穿越 episode 边界、只收专家数据导致规划分布外、长 rollout 漂移、planner 利用模型漏洞。</p>
+<p><a id="learn-wam" data-tree-en="When to try WAM"></a></p>
 <h2 id="wam">何时从世界模型基线进入 WAM<a class="headerlink" href="#wam" title="Permanent link">&para;</a></h2>
 <p>只有在单步拟合、多步 Rollout、规划效用和规划延迟都已分别测量后，才进入联合视频—动作实验。第一组 WAM 实验应保留同数据、同动作表示、同视觉输入和尽量匹配的训练预算，并至少比较：直接策略、世界模型 + MPC、去掉未来预测损失的联合模型，以及完整联合模型。视频更逼真而任务成功率没有提高，不构成 WAM 控制优势。</p>
 

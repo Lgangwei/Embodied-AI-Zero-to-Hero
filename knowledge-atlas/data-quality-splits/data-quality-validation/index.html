@@ -3577,12 +3577,14 @@
 <p><strong>Data validation and anomaly review</strong></p>
 <p>一个单位错误或错位标签就能制造极大训练梯度，先验证数据比盲目调模型更有效。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>单位、张量形状、时间戳</p>
 <p><a href="../../data-episode-schema/">Episode 协议与多模态对齐</a> · <a href="../../math-probability-statistics/">概率、估计与不确定性</a></p>
 </details>
 <p><a id="data-quality-validation"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>报告拒收原因和比例，再区分真实困难情况、传感器故障与单位错误。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>记录单位修正与来源；若无法确认，隔离该样本而非猜测裁剪。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="同一数字在不同单位下差1000倍；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3613,12 +3617,14 @@
 <li>图只解决已确认的单位错误，不能为其他离群点自动指定处理。</li>
 </ul>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>把所有离群点删掉就能得到高质量数据。</p>
 <p><strong>为什么不成立：</strong>离群点可能是重要恢复动作或少见但真实场景。</p>
 <p><strong>正确理解：</strong>先诊断语义和来源，再决定修复、保留或隔离。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>失败演示有低奖励，是否属于格式无效数据？</p>
@@ -3627,6 +3633,7 @@
 <p>不是；任务结果与数据有效性不同，合法失败可用于诊断或适当的学习目标。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

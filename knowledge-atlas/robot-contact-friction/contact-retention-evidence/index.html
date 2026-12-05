@@ -3577,12 +3577,14 @@
 <p><strong>Contact, lift and retention evidence</strong></p>
 <p>一帧物体离地的截图，无法说明它在下一秒没有滑落。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>时间序列、任务成功条件</p>
 <p><a href="../../robot-rigid-body-dynamics/">刚体动力学与积分</a></p>
 </details>
 <p><a id="contact-retention-evidence"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>检查整个窗口的状态和缺测情况；某一帧达到高度不能替代持续保持。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>它完成了抬升，却在保持窗口内低于 0.09 m，不能判为保持成功。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="达到高度后仍可能滑落；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3658,12 +3662,14 @@
 </table>
 </details>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>看到 contact=True 或一次抬升，就可以记录 grasp success。</p>
 <p><strong>为什么不成立：</strong>接触存在不等于物体被稳定约束，抬升也可能只是短暂状态。</p>
 <p><strong>正确理解：</strong>为接触、滑移、抬升和保持分别定义阈值及时间窗口，保留失败轨迹。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>窗口中间有 0.4 s 没有观测，能否只用首尾都达标宣布持续保持？</p>
@@ -3672,6 +3678,7 @@
 <p>不能；中间状态未被验证，应报告缺测或按明确缺测规则处理，而不是补成成功。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

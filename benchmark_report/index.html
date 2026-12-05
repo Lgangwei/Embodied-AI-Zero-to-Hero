@@ -4186,10 +4186,13 @@
 <p><strong>Paper-style experiment report.</strong> For the full leaderboard and reproduction commands, see <a href="../benchmark-protocol/"><code>docs/benchmark-protocol.md</code></a>. For the main README summary, see <a href="../README.md#benchmarks">README.md</a>.</p>
 </blockquote>
 <hr />
+<p><a id="learn-abstract" data-tree-zh="实验摘要"></a></p>
 <h2 id="abstract">Abstract<a class="headerlink" href="#abstract" title="Permanent link">&para;</a></h2>
 <p>This report summarizes 10 teaching-method entries on a dual-cube PushCube task; two entries have not yet been evaluated in closed loop. The task requires pushing the language-selected cube into a target zone. The recorded aggregate results show non-zero success for some state-based methods and 0% for the evaluated vision-language policies. Budgets and evaluation seeds differ, and SmolVLA raw per-episode files are absent. These records establish outcomes for the reported runs, not a controlled comparison or a verified cause of failure.</p>
 <hr />
+<p><a id="learn-setup" data-tree-zh="实验设置"></a></p>
 <h2 id="1-experiment-setup">1. Experiment Setup<a class="headerlink" href="#1-experiment-setup" title="Permanent link">&para;</a></h2>
+<p><a id="learn-environment" data-tree-zh="仿真环境"></a></p>
 <h3 id="11-environment">1.1 Environment<a class="headerlink" href="#11-environment" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4221,6 +4224,7 @@
 </tr>
 </tbody>
 </table>
+<p><a id="learn-observation-action-spaces" data-tree-zh="观测与动作空间"></a></p>
 <h3 id="12-observation-action-spaces">1.2 Observation &amp; Action Spaces<a class="headerlink" href="#12-observation-action-spaces" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4253,6 +4257,7 @@
 </tr>
 </tbody>
 </table>
+<p><a id="learn-metrics" data-tree-zh="指标"></a></p>
 <h3 id="13-metrics">1.3 Metrics<a class="headerlink" href="#13-metrics" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4276,6 +4281,7 @@
 </tr>
 </tbody>
 </table>
+<p><a id="learn-evaluation-protocol" data-tree-zh="评测协议"></a></p>
 <h3 id="14-evaluation-protocol">1.4 Evaluation Protocol<a class="headerlink" href="#14-evaluation-protocol" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4323,7 +4329,9 @@
 <p><strong>Important:</strong> This is NOT a strictly controlled leaderboard. Evaluation episode counts differ by method (20–100). Training data, compute, and model scale also vary. Results should be interpreted as a multi-method teaching experiment, not a controlled comparison.</p>
 </blockquote>
 <hr />
+<p><a id="learn-results" data-tree-zh="主要结果"></a></p>
 <h2 id="2-main-results">2. Main Results<a class="headerlink" href="#2-main-results" title="Permanent link">&para;</a></h2>
+<p><a id="learn-leaderboard" data-tree-zh="统一结果表"></a></p>
 <h3 id="21-unified-leaderboard">2.1 Unified Leaderboard<a class="headerlink" href="#21-unified-leaderboard" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4455,6 +4463,7 @@
 <blockquote>
 <p><strong>Note:</strong> "N/A" means the method was trained but NOT yet evaluated for closed-loop success. Previous reports showing "0%" for Action-Chunking and Diffusion were incorrect — their <code>success_rate</code> is <code>null</code> in the raw data (<code>pushcube_summary.json</code>). This is a multi-method teaching experiment, not a strictly fair leaderboard. Source of truth: <a href="../benchmarks/reference/benchmarks/benchmark_v2.json"><code>benchmarks/reference/benchmarks/benchmark_v2.json</code></a>.</p>
 </blockquote>
+<p><a id="learn-generation-paradigm" data-tree-zh="动作生成范式对照"></a></p>
 <h3 id="22-policy-generation-paradigm-comparison">2.2 Policy Generation Paradigm Comparison<a class="headerlink" href="#22-policy-generation-paradigm-comparison" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4517,7 +4526,9 @@
 </tbody>
 </table>
 <hr />
+<p><a id="learn-smolvla" data-tree-zh="SmolVLA 实验"></a></p>
 <h2 id="3-smolvla-experiment">3. SmolVLA Experiment<a class="headerlink" href="#3-smolvla-experiment" title="Permanent link">&para;</a></h2>
+<p><a id="learn-training-config" data-tree-zh="训练配置"></a></p>
 <h3 id="31-training-configuration">3.1 Training Configuration<a class="headerlink" href="#31-training-configuration" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4590,6 +4601,7 @@
 </tr>
 </tbody>
 </table>
+<p><a id="learn-training-results" data-tree-zh="训练结果"></a></p>
 <h3 id="32-training-results">3.2 Training Results<a class="headerlink" href="#32-training-results" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4622,6 +4634,7 @@
 </tr>
 </tbody>
 </table>
+<p><a id="learn-language-ablation" data-tree-zh="语言消融"></a></p>
 <h3 id="33-language-ablation">3.3 Language Ablation<a class="headerlink" href="#33-language-ablation" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4658,6 +4671,7 @@
 </tbody>
 </table>
 <p><strong>Evidence-bounded reading:</strong> the aggregates do not demonstrate reliable language-dependent target selection in these runs. Around 50% is compatible with chance under a balanced two-choice baseline, but 20 episodes per mode and missing paired episode records cannot establish that the model learned no language information.</p>
+<p><a id="learn-checkpoint-artifacts" data-tree-zh="权重与实验产物"></a></p>
 <h3 id="34-checkpoint-artifacts">3.4 Checkpoint Artifacts<a class="headerlink" href="#34-checkpoint-artifacts" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4704,7 +4718,9 @@
 <p>Location: <code>results/smolvla/500_steps/</code> and <code>results/smolvla/10k_steps/</code></p>
 <p>The table describes files actually present in this repository. Evaluation values are reported aggregates from summaries and <a href="../benchmarks/reference/benchmarks/benchmark_v2.json"><code>benchmark_v2.json</code></a>, not independently re-aggregated episode results. The 10K-step mean loss is a saved metadata field, not a recomputed full-history statistic. Historical summaries also differ on the swapped-language selection value (50% versus canonical 45%); retain this discrepancy until raw episodes are recovered.</p>
 <hr />
+<p><a id="learn-failures" data-tree-zh="失败分析"></a></p>
 <h2 id="4-failure-analysis">4. Failure Analysis<a class="headerlink" href="#4-failure-analysis" title="Permanent link">&para;</a></h2>
+<p><a id="learn-state-bc-vla" data-tree-zh="状态 BC 与 VLA 结果差距"></a></p>
 <h3 id="41-why-state-bc-succeeds-90-but-vla-fails-0">4.1 Why State-BC succeeds (90%) but VLA fails (0%)<a class="headerlink" href="#41-why-state-bc-succeeds-90-but-vla-fails-0" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
@@ -4737,6 +4753,7 @@
 </tr>
 </tbody>
 </table>
+<p><a id="learn-smolvla-hypotheses" data-tree-zh="SmolVLA 训练结果假设"></a></p>
 <h3 id="42-smolvla-450m-hypotheses-after-the-reported-10k-step-run">4.2 SmolVLA (450M): hypotheses after the reported 10K-step run<a class="headerlink" href="#42-smolvla-450m-hypotheses-after-the-reported-10k-step-run" title="Permanent link">&para;</a></h3>
 <p>The reported training loss decreased 3× (0.10 → 0.03) while reported closed-loop success remained 0%. This establishes a train-to-closed-loop gap, but the committed artifacts do not isolate its cause. Candidate explanations to test are:</p>
 <ol>
@@ -4746,6 +4763,7 @@
 <li><strong>Interface correctness:</strong> independently verify image preprocessing, state/action normalization, action decoding, control rate, and success criteria.</li>
 <li><strong>Method choice:</strong> after those checks, compare DAgger, RL post-training, stronger priors, and larger datasets under matched evaluation budgets.</li>
 </ol>
+<p><a id="learn-ppo" data-tree-zh="PPO 表现与待检验解释"></a></p>
 <h3 id="43-ppo-observed-outcome-and-untested-explanations">4.3 PPO: observed outcome and untested explanations<a class="headerlink" href="#43-ppo-observed-outcome-and-untested-explanations" title="Permanent link">&para;</a></h3>
 <p>The aggregate reports 40% success after BC initialization and 15% after PPO updates (a reported range of 10–20%). This decrease does not isolate exploration, optimization or implementation as its cause.</p>
 <ul>
@@ -4753,6 +4771,7 @@
 <li>The available 500-episode run does not establish a minimum data requirement or convergence guarantee.</li>
 <li>Check policy loss, action likelihoods, advantage estimates, seeds and matched pre/post rollouts before attributing the decrease to PPO itself.</li>
 </ul>
+<p><a id="learn-world-model-horizon" data-tree-zh="世界模型多步预测误差"></a></p>
 <h3 id="44-wm-mpc-horizon-error-is-a-diagnostic-not-a-causal-proof">4.4 WM-MPC: horizon error is a diagnostic, not a causal proof<a class="headerlink" href="#44-wm-mpc-horizon-error-is-a-diagnostic-not-a-causal-proof" title="Permanent link">&para;</a></h3>
 <p>The saved result reports a best validation loss of 0.0409 and increasing prediction error with horizon:
 - H=1: 0.0708, H=5: 0.2961, H=10: 0.5560
@@ -4760,7 +4779,9 @@
 - Prediction error is a plausible contributor, but oracle-dynamics and matched planner-budget ablations are needed to distinguish it from reward design, action constraints or planning implementation errors.</p>
 <p>Source: <a href="../benchmarks/reference/benchmarks/wm_results.json"><code>benchmarks/reference/benchmarks/wm_results.json</code></a>, mirrored in <a href="../benchmarks/reference/benchmarks/benchmark_v2.json"><code>benchmark_v2.json</code></a>.</p>
 <hr />
+<p><a id="learn-discussion" data-tree-zh="结果讨论"></a></p>
 <h2 id="5-discussion">5. Discussion<a class="headerlink" href="#5-discussion" title="Permanent link">&para;</a></h2>
+<p><a id="learn-state-vision-gap" data-tree-zh="状态与视觉输入的难度差异"></a></p>
 <h3 id="51-the-state-vision-difficulty-gap">5.1 The State-Vision Difficulty Gap<a class="headerlink" href="#51-the-state-vision-difficulty-gap" title="Permanent link">&para;</a></h3>
 <p>These particular runs show an <strong>observed performance gap</strong> between state-based and evaluated vision-language policies:</p>
 <pre><code>State-based: 10K params + 100 episodes → 90% success
@@ -4772,8 +4793,10 @@ Vision-based: 450M params + 50 episodes → 0% success
 - <strong>RL post-training</strong> (to enable recovery and exploration)
 - <strong>Better architectures</strong> (3D representations, cross-embodiment pretraining)
 - <strong>Sim-to-real transfer</strong> (leveraging unlimited simulation data)</p>
+<p><a id="learn-teaching-scale-limits" data-tree-zh="教学规模的局限"></a></p>
 <h3 id="52-teaching-scale-limitations">5.2 Teaching-Scale Limitations<a class="headerlink" href="#52-teaching-scale-limitations" title="Permanent link">&para;</a></h3>
 <p>All results are at <strong>teaching scale</strong>. Environment and task definitions are shared, but evaluation seeds and episode counts are not fully aligned, and data, compute and model size vary. This is not a strictly controlled leaderboard. Shared task definitions alone do not make the comparison statistically matched.</p>
+<p><a id="learn-scope" data-tree-zh="基准适用范围"></a></p>
 <h3 id="53-what-this-benchmark-does-not-show">5.3 What This Benchmark Does NOT Show<a class="headerlink" href="#53-what-this-benchmark-does-not-show" title="Permanent link">&para;</a></h3>
 <ul>
 <li>It does not show that VLA methods are inherently worse than state-based methods</li>
@@ -4781,6 +4804,7 @@ Vision-based: 450M params + 50 episodes → 0% success
 <li>It does not control for hyperparameter tuning effort across methods</li>
 </ul>
 <hr />
+<p><a id="learn-reproduction" data-tree-zh="复现命令"></a></p>
 <h2 id="6-reproduction">6. Reproduction<a class="headerlink" href="#6-reproduction" title="Permanent link">&para;</a></h2>
 <pre><code class="language-bash"># Environment self-test + expert baseline
 cd examples &amp;&amp; python unified_pushcube_env.py
@@ -4816,6 +4840,7 @@ python closed_loop_eval.py \
 </code></pre>
 <p>See <a href="../benchmark-protocol/"><code>docs/benchmark-protocol.md</code></a> for full reproduction commands and <a href="../28-smolvla-gpu-finetuning-runbook/"><code>docs/28-smolvla-gpu-finetuning-runbook.md</code></a> for GPU fine-tuning guide.</p>
 <hr />
+<p><a id="learn-citation" data-tree-zh="引用"></a></p>
 <h2 id="7-citation">7. Citation<a class="headerlink" href="#7-citation" title="Permanent link">&para;</a></h2>
 <p>If you use this benchmark or results in your work, please link to this repository and reference the SmolVLA experiment configuration in <code>results/smolvla/</code>.</p>
 <pre><code class="language-bibtex">@misc{embodied-ai-zero-to-hero,

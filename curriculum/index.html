@@ -3808,6 +3808,7 @@
 python scripts/run_curriculum.py --plan full-stack-expert --hours-per-week 8
 </code></pre>
 <p>See the <a href="../assessment/">assessment standard</a> for module scoring and <a href="../capstone/">capstones</a> for expert-graduation evidence.</p>
+<p><a id="learn-working-mode"></a></p>
 <h2 id="choose-a-working-mode">Choose a working mode<a class="headerlink" href="#choose-a-working-mode" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3839,7 +3840,9 @@ python scripts/run_curriculum.py --plan full-stack-expert --hours-per-week 8
 </tr>
 </tbody>
 </table>
+<p><a id="learn-six-stages"></a></p>
 <h2 id="six-stage-progression">Six-stage progression<a class="headerlink" href="#six-stage-progression" title="Permanent link">&para;</a></h2>
+<p><a id="learn-stage-0"></a></p>
 <h3 id="l0-computing-and-experiment-discipline">L0 · Computing and experiment discipline<a class="headerlink" href="#l0-computing-and-experiment-discipline" title="Permanent link">&para;</a></h3>
 <p><strong>Learn</strong></p>
 <ul>
@@ -3859,6 +3862,7 @@ python scripts/run_curriculum.py --plan full-stack-expert --hours-per-week 8
 <li>The run records its seed, commit, environment, and artifact location.</li>
 </ul>
 <p>Primary lessons: <a href="../foundations/01-python-for-robotics/">Python for robotics</a> · <a href="../foundations/14-evaluation-and-reproducibility/">Evaluation and reproducibility</a></p>
+<p><a id="learn-stage-1"></a></p>
 <h3 id="l1-mathematical-language-for-physical-systems">L1 · Mathematical language for physical systems<a class="headerlink" href="#l1-mathematical-language-for-physical-systems" title="Permanent link">&para;</a></h3>
 <p><strong>Learn</strong></p>
 <ul>
@@ -3878,6 +3882,7 @@ python scripts/run_curriculum.py --plan full-stack-expert --hours-per-week 8
 <li>The numerical result agrees with an independently computed check within a declared tolerance.</li>
 </ul>
 <p>Primary lessons: <a href="../foundations/02-linear-algebra/">Linear algebra</a> · <a href="../foundations/05-coordinate-transform/">Coordinate transforms</a> · <a href="../foundations/06-se3-and-rotation/">SO(3) and SE(3)</a> · <a href="../foundations/11-probability-and-optimization/">Probability and optimization</a></p>
+<p><a id="learn-stage-2"></a></p>
 <h3 id="l2-robot-modeling-sensing-control-and-simulation">L2 · Robot modeling, sensing, control, and simulation<a class="headerlink" href="#l2-robot-modeling-sensing-control-and-simulation" title="Permanent link">&para;</a></h3>
 <p><strong>Learn</strong></p>
 <ul>
@@ -3899,6 +3904,7 @@ python scripts/run_curriculum.py --plan full-stack-expert --hours-per-week 8
 <li>The report distinguishes model error, controller error, sensor error, and task-definition error.</li>
 </ul>
 <p>Primary lessons: <a href="../foundations/07-fk-jacobian-ik/">FK, Jacobian, and IK</a> · <a href="../foundations/08-control-basics/">Control</a> · <a href="../foundations/09-mujoco-basics/">MuJoCo</a> · <a href="../foundations/12-perception-and-sensors/">Perception and sensors</a> · <a href="../foundations/13-robot-systems-and-safety/">Robot systems and safety</a></p>
+<p><a id="learn-stage-3"></a></p>
 <h3 id="l3-data-policies-prediction-and-planning">L3 · Data, policies, prediction, and planning<a class="headerlink" href="#l3-data-policies-prediction-and-planning" title="Permanent link">&para;</a></h3>
 <p><strong>Learn</strong></p>
 <ul>
@@ -3920,6 +3926,7 @@ python scripts/run_curriculum.py --plan full-stack-expert --hours-per-week 8
 </ul>
 <p>Primary lessons: <a href="../foundations/10-dataset-and-training/">Dataset and training</a> · <a href="../foundations/04-transformer-basics/">Transformer basics</a> · <a href="../pipelines/02-vla-policy/">VLA policy Pipeline</a> · <a href="../pipelines/03-world-model-planning/">World-model Pipeline</a> · <a href="../pipelines/04-rl-post-training/">RL Pipeline</a></p>
 <p><strong>VLA/WAM specialization:</strong> after the L3 dataset and baseline checkpoint passes, use the <a href="../specializations/">specialization overview</a> to choose a track. <a href="../specializations/vla-zero-to-one/">VLA Zero to One</a> covers multimodal policy and action-generation families; <a href="../specializations/wam-zero-to-one/">WAM Zero to One</a> first establishes world-model planning baselines, then introduces joint video-action learning. Do not start with a large joint model before the matched policy and model-based baselines are measured.</p>
+<p><a id="learn-stage-4"></a></p>
 <h3 id="l4-task-level-embodied-systems">L4 · Task-level embodied systems<a class="headerlink" href="#l4-task-level-embodied-systems" title="Permanent link">&para;</a></h3>
 <p>Choose one task family and complete its full loop.</p>
 <table>
@@ -3959,6 +3966,7 @@ python scripts/run_curriculum.py --plan full-stack-expert --hours-per-week 8
 <li>Failures are localized to a stage and the recovery or stop behavior is observable.</li>
 </ul>
 <p>Primary routes: <a href="../learning-paths/">Research-route map</a> · <a href="../pipelines/">Pipeline catalog</a></p>
+<p><a id="learn-stage-5"></a></p>
 <h3 id="l5-evidence-generalization-and-deployment-decisions">L5 · Evidence, generalization, and deployment decisions<a class="headerlink" href="#l5-evidence-generalization-and-deployment-decisions" title="Permanent link">&para;</a></h3>
 <p><strong>Learn</strong></p>
 <ul>
@@ -3979,6 +3987,7 @@ python scripts/run_curriculum.py --plan full-stack-expert --hours-per-week 8
 <li>Hardware execution requires explicit authorization and a bounded safety protocol; simulation alone is insufficient.</li>
 </ul>
 <p>Primary references: <a href="../VALIDATION/">Validation policy</a> · <a href="../CLAIM_REVIEW/">Claim review</a> · <a href="../benchmark-protocol/">Benchmark contract</a> · <a href="../pipelines/07-sim-to-real/">Sim-to-Real Pipeline</a></p>
+<p><a id="learn-twelve-block-sequence"></a></p>
 <h2 id="suggested-twelve-block-sequence">Suggested twelve-block sequence<a class="headerlink" href="#suggested-twelve-block-sequence" title="Permanent link">&para;</a></h2>
 <p>This sequence is a planning template. Repeat or split blocks until their checkpoints pass. These scheduling blocks do not map one-to-one to the formal modules M00–M11; record assessment and progress using the module IDs in the <a href="../curriculum/manifest.json">curriculum manifest</a>.</p>
 <table>
@@ -4052,6 +4061,7 @@ python scripts/run_curriculum.py --plan full-stack-expert --hours-per-week 8
 </tr>
 </tbody>
 </table>
+<p><a id="learn-study-procedure"></a></p>
 <h2 id="operating-procedure-for-every-topic">Operating procedure for every topic<a class="headerlink" href="#operating-procedure-for-every-topic" title="Permanent link">&para;</a></h2>
 <ol>
 <li><strong>Diagnose</strong> the target with <code>python scripts/run_knowledge_map.py --path-to &lt;node&gt;</code>.</li>

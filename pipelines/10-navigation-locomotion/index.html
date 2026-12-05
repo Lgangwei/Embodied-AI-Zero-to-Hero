@@ -3594,6 +3594,7 @@
 <blockquote>
 <p><strong>逐点图解 / Concept close-ups：</strong><a href="../../knowledge-atlas/task-navigation/">导航与移动具身智能体</a> · <a href="../../knowledge-atlas/task-locomotion-humanoids/">运动控制、平衡与人形系统</a>。每个小点配原理、算例、图、自测；这是中文细解，保留英文术语。</p>
 </blockquote>
+<p><a id="learn-english-contract" data-tree-zh="英文合同"></a></p>
 <h2 id="english-contract">English contract<a class="headerlink" href="#english-contract" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Objective:</strong> move a mobile or legged embodiment toward a task goal while preserving state-estimation, collision, stability, and recovery constraints.</li>
@@ -3602,9 +3603,11 @@
 <li><strong>Acceptance:</strong> report localization/state error, path or velocity tracking, goal success, collision/fall rate, intervention, latency, energy where relevant, and recovery success across held-out environments.</li>
 <li><strong>Evidence:</strong> the repository includes a deterministic grid-navigation smoke test with A* planning, tracking metrics, obstacle interception, and replanning recovery. Continuous dynamics, base navigation, and legged locomotion still require separate protocols.</li>
 </ul>
+<p><a id="learn-scope" data-tree-en="Objective and scope"></a></p>
 <h2 id="_1">目标与边界<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <p>把任务目标转化为可执行的移动行为，同时显式处理定位漂移、动态障碍、接触稳定性、控制限幅和失败恢复。这里将移动底盘导航与足式运动放在同一系统接口下，但不把两者的物理指标混为一谈。</p>
 <p>当前状态为 <strong>smoke-tested（栅格导航）</strong>。仓库提供固定地图与固定种子的 A* 教学脚本，检查目标到达、跟踪误差、动态障碍安全拦截和重规划恢复；它不等于 Nav2/SLAM 复现，也不覆盖连续动力学、足式运动或真机安全。</p>
+<p><a id="learn-smoke" data-tree-en="Quick smoke test" data-tree-zh="快速验证"></a></p>
 <h2 id="quick-smoke">Quick smoke / 快速验证<a class="headerlink" href="#quick-smoke" title="Permanent link">&para;</a></h2>
 <pre><code class="language-bash">python scripts/run_pipeline.py --run navigation-locomotion
 </code></pre>
@@ -3623,6 +3626,7 @@
 </tr>
 </tbody>
 </table>
+<p><a id="learn-execution-modes" data-tree-en="Two execution modes"></a></p>
 <h2 id="_2">两类执行模式<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3648,6 +3652,7 @@
 </tr>
 </tbody>
 </table>
+<p><a id="learn-inputs" data-tree-en="Prerequisites and inputs"></a></p>
 <h2 id="_3">前置知识与输入<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../../foundations/05-coordinate-transform/">坐标变换</a>、<a href="../../foundations/08-control-basics/">控制基础</a>、<a href="../../foundations/09-mujoco-basics/">MuJoCo</a></li>
@@ -3664,6 +3669,7 @@
   </div>
 </div>
 
+<p><a id="learn-implementation" data-tree-en="Pipeline and stage gates" data-tree-zh="实现步骤与门禁"></a></p>
 <h2 id="pipeline">Pipeline 与门禁<a class="headerlink" href="#pipeline" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3675,42 +3681,43 @@
 </thead>
 <tbody>
 <tr>
-<td>1. Frames &amp; state</td>
+<td><a id="learn-stage-frames-state" data-tree-en="Frames &amp; state" data-tree-zh="坐标系与状态"></a> 1. Frames &amp; state</td>
 <td>建立 <code>map/odom/base</code> 或机身/足端 frame，估计 pose/velocity</td>
 <td>frame 连续、状态延迟与漂移受控</td>
 </tr>
 <tr>
-<td>2. World model</td>
+<td><a id="learn-stage-world-model" data-tree-en="World model" data-tree-zh="世界模型"></a> 2. World model</td>
 <td>构建地图、代价地图或地形/接触表示</td>
 <td>障碍膨胀、未知区域和动态更新可解释</td>
 </tr>
 <tr>
-<td>3. Global objective</td>
+<td><a id="learn-stage-global-objective" data-tree-en="Global objective" data-tree-zh="全局目标"></a> 3. Global objective</td>
 <td>生成路线、覆盖计划或期望机身速度</td>
 <td>目标可达、约束与终止条件明确</td>
 </tr>
 <tr>
-<td>4. Local motion</td>
+<td><a id="learn-stage-local-motion" data-tree-en="Local motion" data-tree-zh="局部运动"></a> 4. Local motion</td>
 <td>路径跟踪、避障或步态/策略输出</td>
 <td>命令连续、限幅、满足局部安全约束</td>
 </tr>
 <tr>
-<td>5. Low-level control</td>
+<td><a id="learn-stage-low-level-control" data-tree-en="Low-level control" data-tree-zh="低层控制"></a> 5. Low-level control</td>
 <td>速度、位置或力矩闭环</td>
 <td>频率、饱和、watchdog 和停止状态通过</td>
 </tr>
 <tr>
-<td>6. Recovery</td>
+<td><a id="learn-stage-recovery" data-tree-en="Recovery" data-tree-zh="失败恢复"></a> 6. Recovery</td>
 <td>重规划、脱困、稳定恢复或安全停机</td>
 <td>失败可检测，恢复次数和结果有记录</td>
 </tr>
 <tr>
-<td>7. Evaluation</td>
+<td><a id="learn-stage-evaluation" data-tree-en="Evaluation" data-tree-zh="评估"></a> 7. Evaluation</td>
 <td>多地图/地形、扰动、延迟和传感器退化</td>
 <td>分场景报告成功、碰撞/跌倒和最坏情况</td>
 </tr>
 </tbody>
 </table>
+<p><a id="learn-acceptance" data-tree-en="Acceptance checks"></a></p>
 <h2 id="_4">验收门槛<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <ul>
 <li>导航与足式运动必须分别给出任务定义、控制频率、动力学和安全边界。</li>
@@ -3718,6 +3725,7 @@
 <li>地图、初始位姿、地形、随机种子和传感器配置必须保留。</li>
 <li>仿真结果只支持仿真结论；HIL、影子模式和真机部署继续遵循 <a href="../07-sim-to-real/">Sim-to-Real 管线</a>。</li>
 </ul>
+<p><a id="learn-failure-modes" data-tree-en="Major failure modes"></a></p>
 <h2 id="_5">主要失败模式<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <p><code>map/odom/base</code> 语义混乱、定位跳变导致控制尖峰、代价地图陈旧、全局路径可达但局部控制不可行、策略在训练地形过拟合、跌倒后继续输出命令、只报告平均回报而不报告碰撞/跌倒。</p>
 <p>权威入口：<a href="https://docs.nav2.org/concepts/">Nav2 Concepts</a> · <a href="https://www.ros.org/reps/rep-0105.html">ROS REP 105</a> · <a href="https://isaac-sim.github.io/IsaacLab/develop/source/overview/environments.html">Isaac Lab Environments</a></p>

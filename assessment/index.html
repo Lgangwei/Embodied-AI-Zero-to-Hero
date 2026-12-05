@@ -3726,6 +3726,7 @@
 <h1 id="assessment-standard-how-mastery-is-demonstrated">Assessment Standard: How Mastery Is Demonstrated<a class="headerlink" href="#assessment-standard-how-mastery-is-demonstrated" title="Permanent link">&para;</a></h1>
 <p><strong>English · <a href="../assessment-cn/">简体中文</a></strong></p>
 <p>This standard separates exposure from independent capability. Passing a module means the learner supplied reviewable evidence under a declared environment and task boundary. It is not universal expert certification, a state-of-the-art result, or hardware authorization.</p>
+<p><a id="learn-module-score"></a></p>
 <h2 id="module-score-100-points">Module score (100 points)<a class="headerlink" href="#module-score-100-points" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3774,6 +3775,7 @@
 </tbody>
 </table>
 <p>The module pass mark is <strong>80/100</strong>, with no critical failure below. A weak dimension requires revision; unrelated points cannot cancel it.</p>
+<p><a id="learn-critical-failures"></a></p>
 <h2 id="critical-failures-any-one-means-no-pass">Critical failures: any one means no pass<a class="headerlink" href="#critical-failures-any-one-means-no-pass" title="Permanent link">&para;</a></h2>
 <ul>
 <li>No raw evidence; only a screenshot-like conclusion or manually entered success number.</li>
@@ -3784,6 +3786,7 @@
 <li>Negative results are removed, or the protocol/success definition changes after seeing the test result.</li>
 <li>A hardware task lacks explicit authorization, bounded commands, stop paths, and site-specific risk review.</li>
 </ul>
+<p><a id="learn-evidence-package"></a></p>
 <h2 id="minimum-evidence-package">Minimum evidence package<a class="headerlink" href="#minimum-evidence-package" title="Permanent link">&para;</a></h2>
 <pre><code class="language-text">evidence/Mxx/
 ├── experiment-card.md
@@ -3795,6 +3798,7 @@
 └── artifacts/          # curves, traces, videos, checkpoints, or data reports
 </code></pre>
 <p>Exact names may differ, but equivalent information must remain traceable. The <a href="../learner/templates/experiment-card/">experiment card</a> and <a href="../learner/templates/failure-report/">failure report</a> reduce omissions.</p>
+<p><a id="learn-review"></a></p>
 <h2 id="review-workflow">Review workflow<a class="headerlink" href="#review-workflow" title="Permanent link">&para;</a></h2>
 <ol>
 <li>The learner self-scores every dimension and links raw evidence.</li>
@@ -3804,6 +3808,7 @@
 <li>A pass is recorded with evidence paths, reviewer, and date in progress JSON.</li>
 </ol>
 <p>Reviewers should not inspect only the best episode. They should examine aggregate metrics, stage-resolved error, at least one representative failure, and uncertainty.</p>
+<p><a id="learn-promotion"></a></p>
 <h2 id="six-level-promotion-rule">Six-level promotion rule<a class="headerlink" href="#six-level-promotion-rule" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3840,6 +3845,7 @@
 </tbody>
 </table>
 <p>Time spent cannot replace a gate. When evidence does not pass, retain <code>in_progress</code> or <code>blocked</code> and name the next experiment that could change the decision.</p>
+<p><a id="learn-counterfactuals"></a></p>
 <h2 id="required-counterfactuals-by-specialization">Required counterfactuals by specialization<a class="headerlink" href="#required-counterfactuals-by-specialization" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>VLA:</strong> correct, shuffled, and missing language; visual perturbation; unseen initial state; action/chunk interface checks.</li>
@@ -3848,6 +3854,7 @@
 <li><strong>Navigation/locomotion:</strong> score goal completion, collision/fall, perturbation, recovery, replanning, and stopping separately.</li>
 <li><strong>Sim-to-Real:</strong> separate system identification, latency, sensor shift, HIL, shadow mode, and authorized hardware gates.</li>
 </ul>
+<p><a id="learn-progress-record"></a></p>
 <h2 id="a-progress-record-is-not-a-certificate">A progress record is not a certificate<a class="headerlink" href="#a-progress-record-is-not-a-certificate" title="Permanent link">&para;</a></h2>
 <pre><code class="language-bash">python scripts/run_curriculum.py --report-progress .learner/progress.json
 </code></pre>

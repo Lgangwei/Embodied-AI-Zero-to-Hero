@@ -3577,12 +3577,14 @@
 <p><strong>Reset distribution</strong></p>
 <p>只会从一个熟悉初态开始的策略，未必能处理稍有变化的摆放。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>episode、随机变量</p>
 <p><a href="../../sim-scene-dynamics/">场景动力学、接触与可观测性</a> · <a href="../../computing-experiment-workflow/">实验流程与溯源</a></p>
 </details>
 <p><a id="task-reset-distribution"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>评估时固定并记录初态集合，才能区分策略变化与初态难度变化。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>若工具只能到0.35 m，区间上部不可达，需要修改任务或明确标为失败条件。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="从单位随机数映射到初始位置；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3643,12 +3647,14 @@
 </table>
 </details>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>随机得越广，训练就一定越有价值。</p>
 <p><strong>为什么不成立：</strong>不可达或不符合任务的状态可能只引入无意义失败。</p>
 <p><strong>正确理解：</strong>明确初态分布、可行性规则与评估目标。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>更换策略后同时缩小复位范围，还能把成功率上升归因于策略吗？</p>
@@ -3657,6 +3663,7 @@
 <p>不能；初态难度也变了，需要在相同测试初态上比较。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

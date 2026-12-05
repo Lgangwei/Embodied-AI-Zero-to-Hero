@@ -3577,12 +3577,14 @@
 <p><strong>Failure localization</strong></p>
 <p>“放置失败”可能是抓取时就没拿住，不能只修最后一个动作。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>日志、因果顺序</p>
 <p><a href="../../planning-task-and-motion/">任务与运动组合</a> · <a href="../../system-state-estimation/">滤波、融合与状态估计</a> · <a href="../../system-realtime-safety/">频率、看门狗、状态机与安全</a></p>
 </details>
 <p><a id="recovery-causal-diagnosis"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>一次日志只能提出原因假设，需用受控重放或单因素干预验证。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>下一轮应检查抓取接触与持有检测，而不是首先扩大放置目标容差。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="阶段结果定位首次失效；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3647,12 +3651,14 @@
 </table>
 </details>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>最后看到的失败就是根因。</p>
 <p><strong>为什么不成立：</strong>上游失败会使下游不可能成功。</p>
 <p><strong>正确理解：</strong>按必要条件链追踪首次失效，并保留其他候选原因。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>持有检测器本身坏了，能直接认定物体没拿住吗？</p>
@@ -3661,6 +3667,7 @@
 <p>不能；要用视频、夹爪状态或独立传感器交叉核验检测器。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

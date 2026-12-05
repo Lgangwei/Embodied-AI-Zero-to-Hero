@@ -3577,12 +3577,14 @@
 <p><strong>One-step error versus rollout error</strong></p>
 <p>每次预测都偏一点，反复把预测当输入会把偏差带进未来。</p>
 </div>
+<p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
 <p>递推、误差</p>
 <p><a href="../../planning-mdp-pomdp/">MDP、POMDP、奖励与信念</a> · <a href="../../learning-neural-networks/">神经网络与优化循环</a> · <a href="../../data-quality-splits/">数据质量、覆盖与无泄漏切分</a></p>
 </details>
 <p><a id="world-one-step-rollout"></a></p>
+<p><a id="lesson-principle"></a></p>
 <section class="study-section ">
 <h2 id="1">1 · 原理拆开看<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3591,6 +3593,7 @@
 <li>应按预测步数报告误差曲线，而不只报告一个单步平均数。</li>
 </ol>
 </section>
+<p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <ol>
@@ -3599,6 +3602,7 @@
 <li>单步局部偏差0.1，第三步累计偏差0.3；本例线性累计并非所有系统的上界。</li>
 </ol>
 </section>
+<p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
 <h2 id="3">3 · 对照图，解释变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <figure aria-label="误差随rollout长度增长；窄屏可在图内横向滚动" class="atlas-visual" tabindex="0">
@@ -3663,12 +3667,14 @@
 </table>
 </details>
 </section>
+<p><a id="lesson-misconception"></a></p>
 <section class="study-section study-misconception">
 <h2 id="4">4 · 避开一个误区<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p><strong>容易误以为：</strong>单步误差1厘米，十步误差也约1厘米。</p>
 <p><strong>为什么不成立：</strong>预测被反馈为下一步输入，误差会传播。</p>
 <p><strong>正确理解：</strong>独立检查多步长度与稳定区域。</p>
 </section>
+<p><a id="lesson-self-check"></a></p>
 <section class="study-section study-check">
 <h2 id="5">5 · 先独立回答<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
 <p>误差一定按步数线性增长吗？</p>
@@ -3677,6 +3683,7 @@
 <p>不是；转移动力学可能放大或压缩误差，接触切换还可能产生突变。</p>
 </details>
 </section>
+<p><a id="lesson-sources"></a></p>
 <details class="study-sources">
 <summary>继续查阅原始资料</summary>
 <ul>

@@ -3572,6 +3572,7 @@
 <blockquote>
 <p><strong>逐点图解 / Concept close-ups：</strong><a href="../../knowledge-atlas/sim-task-randomization/">任务定义、复位、扰动与随机化</a>。每个小点配原理、算例、图、自测；这是中文细解，保留英文术语。</p>
 </blockquote>
+<p><a id="learn-english-contract" data-tree-zh="英文合同"></a></p>
 <h2 id="english-contract">English contract<a class="headerlink" href="#english-contract" title="Permanent link">&para;</a></h2>
 <ul>
 <li><strong>Objective:</strong> turn a fixed task contract into deterministic simulation episodes with synchronized observations, actions, rewards, termination flags, and provenance.</li>
@@ -3580,8 +3581,10 @@
 <li><strong>Acceptance:</strong> the expert reaches its declared threshold across fixed seeds; shapes, timestamps, ranges, resets, and split boundaries pass checks; rendering produces the documented observation.</li>
 <li><strong>Evidence:</strong> the local entry point is smoke-tested. It proves the data path runs, not that a learned policy succeeds. Apply the <a href="../../VALIDATION/">validation policy</a>.</li>
 </ul>
+<p><a id="learn-scope" data-tree-en="Objective and scope"></a></p>
 <h2 id="_1">目标与边界<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
 <p>把一个机器人任务变成可重复的数据生成系统：任务定义明确、状态与动作可追踪、专家策略可复跑、失败轨迹不被静默丢弃。本仓库以二维 PushCube 教学环境验证接口；它不等同于高保真动力学或真实机器人数据。</p>
+<p><a id="learn-inputs" data-tree-en="Prerequisites and inputs"></a></p>
 <h2 id="_2">前置知识与输入<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../../foundations/05-coordinate-transform/">坐标系与变换</a></li>
@@ -3602,6 +3605,7 @@
   </div>
 </div>
 
+<p><a id="learn-implementation" data-tree-zh="实现步骤"></a></p>
 <h2 id="pipeline">Pipeline<a class="headerlink" href="#pipeline" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3613,41 +3617,43 @@
 </thead>
 <tbody>
 <tr>
-<td>1. Task spec</td>
+<td><a id="learn-stage-task-spec" data-tree-en="Task spec" data-tree-zh="任务规格"></a> 1. Task spec</td>
 <td>定义 observation、action、reward、termination</td>
 <td>维度、单位、坐标系、时间戳契约</td>
 </tr>
 <tr>
-<td>2. Simulator</td>
+<td><a id="learn-stage-simulator" data-tree-en="Simulator" data-tree-zh="模拟器"></a> 2. Simulator</td>
 <td>建立 reset/step/render 和确定性种子</td>
 <td>相同 seed 可重放</td>
 </tr>
 <tr>
-<td>3. Expert/teleop</td>
+<td><a id="learn-stage-expert-teleop" data-tree-en="Expert/teleop" data-tree-zh="专家与遥操作"></a> 3. Expert/teleop</td>
 <td>生成成功与失败示范</td>
 <td>行为分布和覆盖范围</td>
 </tr>
 <tr>
-<td>4. Episode writer</td>
+<td><a id="learn-stage-episode-writer" data-tree-en="Episode writer" data-tree-zh="Episode写入"></a> 4. Episode writer</td>
 <td>保存 transition、metadata、版本</td>
 <td>无越界值、无错位帧</td>
 </tr>
 <tr>
-<td>5. Dataset QA</td>
+<td><a id="learn-stage-dataset-qa" data-tree-en="Dataset QA" data-tree-zh="数据质量"></a> 5. Dataset QA</td>
 <td>统计成功率、长度、缺失率、分布</td>
 <td>数据卡与异常清单</td>
 </tr>
 <tr>
-<td>6. Consumer test</td>
+<td><a id="learn-stage-consumer-test" data-tree-en="Consumer test" data-tree-zh="审核训练读取"></a> 6. Consumer test</td>
 <td>用训练 dataloader 读取一个 batch</td>
 <td>shape、dtype、归一化一致</td>
 </tr>
 </tbody>
 </table>
+<p><a id="learn-execution" data-tree-en="Running the pipeline and collecting artifacts"></a></p>
 <h2 id="_3">运行与产物<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <pre><code class="language-bash">python scripts/run_pipeline.py --run simulation-data
 </code></pre>
 <p>入口：<a href="../../examples/unified_pushcube_env.py">unified_pushcube_env.py</a>。当前 smoke test 输出专家成功率、观测维度和 RGB 渲染形状。生产数据还应保存 <code>episode_id</code>、seed、环境/代码版本、校准参数、成功标签和终止原因。</p>
+<p><a id="learn-acceptance" data-tree-en="Acceptance checks"></a></p>
 <h2 id="_4">验收门槛<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <ul>
 <li>固定 seed 重跑得到相同初态和终止逻辑。</li>

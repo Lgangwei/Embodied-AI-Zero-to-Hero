@@ -3832,6 +3832,7 @@
 <h1 id="smolvla">SmolVLA 微调：版本、数据、训练与重载验收<a class="headerlink" href="#smolvla" title="Permanent link">&para;</a></h1>
 <p><strong>更新与来源核查：2026-11-15。</strong> 本页核对官方配置与训练接口，整理一条可逐关检查的实验路线。此次没有安装训练栈、下载完整权重、运行 GPU 微调或重跑历史评估。命令是待在目标环境验证的步骤，不能当作训练成功回执。</p>
 <p>先读 <a href="../learning-core/09-vla-systems/">VLA 系统课</a>、<a href="../21-vla-dataset-organization/">数据组织</a>与 <a href="../20-vla-deployment-guide/">部署测量</a>。所有本仓库路径命令从仓库根目录执行；安装 LeRobot 的命令在独立环境执行。</p>
+<p><a id="learn-model-identities" data-tree-en="Distinguish the three model configurations"></a></p>
 <h2 id="1">1. 先分清三个不同的模型/实验<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3861,6 +3862,7 @@
 </table>
 <p>“模型总参数 450M”“可训练参数 100M”“全部参数微调”“LoRA”是不同合同。冻结部分权重不会自动变成 LoRA；下载 450M 模型也不代表 450M 参数都参与优化。</p>
 <p>官方 <a href="https://github.com/huggingface/lerobot/blob/v0.4.1/src/lerobot/policies/smolvla/configuration_smolvla.py">v0.4.1 SmolVLA 配置</a>默认冻结视觉编码器，并开启 <code>train_expert_only</code> 与 <code>train_state_proj</code>。最终以本次实例中 <code>requires_grad</code> 的参数数目、名称清单与优化器分组为准。<a href="https://huggingface.co/lerobot/smolvla_base/blob/d560bdd24ed1230588eac43aeec23fe5beb73089/config.json">官方权重的固定版本配置</a>也保留这些开关。</p>
+<p><a id="learn-software-contract" data-tree-en="Pin the software and CLI"></a></p>
 <h2 id="2">2. 选择一份软件合同，避免跨版本拼教程<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
 <p>本仓库锁文件仍选择 LeRobot <strong>0.4.1</strong>；本页用该 tag 的官方源码解释路径与参数，不把它称为最新版本。2026-11-15 核查时，官方 <code>main</code> 文档的稳定版入口标为 <strong>v0.7.0</strong>；迁移应在独立实验环境比较并重新验证，不能只更新包号。参见 <a href="https://huggingface.co/docs/lerobot/main/smolvla">当前官方文档</a>。</p>
 <table>
@@ -3908,6 +3910,7 @@ lerobot-train --help
 </code></pre>
 <p>不能沿用旧文档中的 <code>lerobot.common.policies...</code> 路径。检查导入路径只证明模块可用，尚未证明权重加载或数据匹配。<a href="https://github.com/huggingface/lerobot/blob/v0.4.1/src/lerobot/policies/smolvla/modeling_smolvla.py">v0.4.1 策略实现</a>。</p>
 <p>显存取决于精度、优化器状态、冻结设置、图像数量/分辨率、动作块、batch、梯度累计和缓存。先测一个 batch 的峰值和吞吐量，再扩大训练预算；删除旧版“8 GB 必够”和“A100 30–60 分钟”的无依据保证。</p>
+<p><a id="learn-data-semantics" data-tree-en="Verify dataset semantics"></a></p>
 <h2 id="3">3. 数据关：格式正确之后还要验证语义<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
 <pre><code class="language-text">原始演示 → 划分 episode / 物体 / 场景
         → 只在训练集拟合统计量
@@ -3919,6 +3922,7 @@ lerobot-train --help
 <p>LeRobot 包版本与数据格式版本是两个编号。v0.4.1 的 <a href="https://github.com/huggingface/lerobot/blob/v0.4.1/src/lerobot/datasets/lerobot_dataset.py">数据实现</a>声明 <code>CODEBASE_VERSION = "v3.0"</code>，不能根据包号猜成 v2.1。先检查自己数据的 <code>codebase_version</code> 与实际 loader 行为。</p>
 <p><strong>PushCube 路线：</strong> 参见 <a href="../examples/robot_foundation_models/smolvla/datasets/README.md">仓库数据说明</a>。canonical 演示、mock Parquet 和真实 LeRobot 格式要放不同目录。转换器已取消隐式 mock 回退，并拒绝覆盖已有目录；缺少官方依赖会明确报错。mock 产物标记为教学格式，不能交给官方训练。官方路径的写入器关闭已有离线控制流程测试，真实 v3 loader 往返还需验证。</p>
 <p>官方 SO100/SO101 演示与本地二维 PushCube 不是同一任务。把官方数据替换成二维 <code>[dx, dy]</code> 数据，需要重新验证状态、相机、动作空间、归一化和评估器，不能只替换目录。</p>
+<p><a id="learn-checkpoint-data-pins" data-tree-en="Pin checkpoint and dataset snapshots"></a></p>
 <h2 id="4">4. 固定权重快照与训练数据<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p>Hub 的 <code>main</code> 会变化。正式实验用完整 revision 下载基础权重到本地，并保存实际解析出的配置；同样固定其依赖的视觉语言模型与 processor 资源。可使用官方 <a href="https://huggingface.co/docs/huggingface_hub/guides/download">snapshot_download 的 revision 参数</a>。</p>
 <pre><code class="language-python">from huggingface_hub import snapshot_download
@@ -3931,6 +3935,7 @@ snapshot_download(
 </code></pre>
 <p>该 revision 是本页核对配置使用的可定位快照，不是“最新”保证，也未在本轮验证完整权重与目标训练栈联调。若改用其他 revision，保存新配置并重新做单 batch 验证。</p>
 <p>数据应先拆分为独立训练/验证/测试版本；直接引用整个公共数据集不能证明其中已完成留出划分。若使用 episode 子集，须确认所用版本如何聚合统计量，不能让未选中的验证/测试轨迹进入训练统计。</p>
+<p><a id="learn-small-training-run" data-tree-en="Run a small official-CLI training job"></a></p>
 <h2 id="5-cli">5. 用官方 CLI 开始一轮小训练<a class="headerlink" href="#5-cli" title="Permanent link">&para;</a></h2>
 <p>下面模板使用 v0.4.1 官方训练入口与配置字段。路径与训练 repo ID 必须替换成已实际验证的对象；<code>200</code> 步与 batch <code>2</code> 只是小规模管线验收预算，没有任务成功含义。</p>
 <pre><code class="language-bash">lerobot-train \
@@ -3981,12 +3986,15 @@ snapshot_download(
 </tbody>
 </table>
 <p>参见 <a href="https://github.com/huggingface/lerobot/blob/v0.4.1/src/lerobot/configs/train.py">训练配置源码</a>、<a href="https://github.com/huggingface/lerobot/blob/v0.4.1/src/lerobot/configs/default.py">数据配置源码</a>和 <a href="https://github.com/huggingface/lerobot/blob/v0.4.1/src/lerobot/configs/policies.py">策略基础配置</a>。不要用无版本依据的顶层 <code>--lr</code>。本地 <code>finetune.py</code> 包装器的合同测试不能替代官方 CLI 实际解析与训练。</p>
+<p><a id="learn-wrapper-scope" data-tree-en="Local wrapper scope"></a></p>
 <h3 id="_1">本仓库包装器的修正范围<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h3>
 <p><code>examples/robot_foundation_models/smolvla/finetune.py</code> 已按上述版本合同修正学习率、本地 root 和输出目录处理，默认关闭模型上传。Hub 数据集需显式传 <code>--dataset_repo_id owner/name</code>；本地路径用 <code>--dataset_dir</code>，缺失目录会提前报错。新增的离线测试只验证参数和路径处理，不代表实际 GPU 训练或官方 CLI 完整解析已执行。</p>
+<p><a id="learn-loss-evidence" data-tree-en="Interpret a falling training loss"></a></p>
 <h2 id="6-loss">6. 训练关：下降的 loss 说明了什么？<a class="headerlink" href="#6-loss" title="Permanent link">&para;</a></h2>
 <p>先保存有限 loss、梯度、实际学习率、显存峰值和每步时间。做小样本拟合可以检查管线是否传递了学习信号；它不能证明泛化，也不能证明语言起作用。</p>
 <p>随后固定训练预算，在留出 episode 上看动作误差、不同阶段误差和各通道饱和比例。flow 训练目标、MSE、L1 或 token 交叉熵的数值尺度不同，不能跨模型直接按 loss 大小排名。</p>
 <p>至少做两种消融：正确/交换/空指令，以及同样数据上的简单动作分块 BC。比较时保持观测、动作合同、训练/测试划分和评价预算一致。</p>
+<p><a id="learn-reload" data-tree-en="Reload the saved checkpoint"></a></p>
 <h2 id="7-checkpoint">7. 重载关：保存目录不等于可用 checkpoint<a class="headerlink" href="#7-checkpoint" title="Permanent link">&para;</a></h2>
 <p>结束训练后，在全新进程中：</p>
 <ol>
@@ -3997,10 +4005,12 @@ snapshot_download(
 <li>验证续训恢复的是同一优化器、调度器、步数与随机状态。</li>
 </ol>
 <p>SmolVLA 的 <code>select_action</code> 可能使用内部动作队列；调用一次不一定代表重新采样完整动作块。测延迟和重载一致性时要说明调用的是哪个接口，并按 <a href="https://github.com/huggingface/lerobot/blob/v0.4.1/src/lerobot/policies/smolvla/modeling_smolvla.py">官方策略实现</a>处理 reset。</p>
+<p><a id="learn-closed-loop" data-tree-en="Evaluate the closed loop"></a></p>
 <h2 id="8">8. 闭环关：先定义成功，再运行测试<a class="headerlink" href="#8" title="Permanent link">&para;</a></h2>
 <p>每条留出 episode 保存初始条件、完整轨迹、正确指令、动作与执行时序、终止原因、干预和成功判据。语言实验用相同初始场景与随机条件对照，分开报告“选中目标”和“完成任务”。</p>
 <p>灵巧操作还需报告接触建立、抓起、搬运、放置、释放与最终稳定；拿起一次不能替代完整任务完成。模型的离线误差与闭环结果分别列出。</p>
 <p>本页不提供未经验证的硬件命令。官方 robot type、端口、相机与控制模式只有在对应机器人配置和停止流程通过验证后才有意义。部署测量参见 <a href="../20-vla-deployment-guide/">部署指南</a>。</p>
+<p><a id="learn-existing-evidence" data-tree-en="Read published experiment results"></a></p>
 <h2 id="9">9. 仓库现有结果可以怎么读？<a class="headerlink" href="#9" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -4029,6 +4039,7 @@ snapshot_download(
 </tbody>
 </table>
 <p>不沿用旧页缺少原始证据的 A100 时长与“full 450M”表述。历史 500/10K 步报告的完整权重与逐 episode 数据不在本页验收范围，详见 <a href="../reviews/remaining-source-review/">既有审查</a>。更新文档日期不会把历史实验升级成新的复现实验。</p>
+<p><a id="learn-practice" data-tree-en="Practice and next steps"></a></p>
 <h2 id="10">10. 实践验收与下一步<a class="headerlink" href="#10" title="Permanent link">&para;</a></h2>
 <p>交付环境清单、权重 revision、数据与 split、真实 batch 检查、训练配置、可训练参数、完整日志、重载对照和逐 episode 评估。缺哪一项，就明确该项尚未完成。</p>
 <p>先排查单位、预处理、时间索引、mask、语言捷径与评估器，再做数据规模曲线或更复杂的 RL 后训练。收集更多数据、延长训练或换更大模型都是可检验的假设，不能提前写成必然改善。</p>
