@@ -1,4 +1,5 @@
 ---
+title: "消息同时到达，不代表同时采集"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 相机传输慢、编码器传输快，把最新消息直接拼在一起，可能拼出从未存在过的机器人状态。
 </div>
+
+[范式论文 · 2013 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-calibration-timestamp-alignment)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；区间表示传输与等待，不表示曝光持续时间。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;采集到到达的延迟不同&quot;,&quot;caption&quot;:&quot;教学示意，非实测；区间表示传输与等待，不表示曝光持续时间。&quot;,&quot;unit&quot;:&quot;ms&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;相机：采集→到达&quot;,&quot;start&quot;:100,&quot;end&quot;:160},{&quot;label&quot;:&quot;编码器：采集→到达&quot;,&quot;start&quot;:120,&quot;end&quot;:130}],&quot;note&quot;:&quot;原点为共同单调时钟 t=0；本例假定时钟已同步，只比较采集差和延迟。&quot;}"></div>
+
 - 相机条带开始更早却结束更晚，说明到达次序可与采集次序相反。
 - 条带不能证明真实时钟已校准；实际系统还要测时钟偏移与漂移。
 
@@ -117,6 +122,37 @@ hide:
 为 2×0.02=0.04 m；同一时间容差在更快运动下产生更大空间误差。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2013</p>
+
+## 6 · 带着问题读论文
+
+[Unified temporal and spatial calibration for multi-sensor systems ↗](https://doi.org/10.1109/IROS.2013.6696514)
+
+**原文看哪里**　对比先估时间差再求外参与联合估计，观察连续时间轨迹怎样把不同时间戳的测量放进同一问题。
+
+<div class="field-task"><b>迁移练习</b><p>按到达时刻与采集时刻分别排列相机和编码器数据，写出两种排序下的时间差与符号。哪一组时间应进入轨迹插值？</p></div>
+
+**结论边界**　联合优化仍需足够丰富的运动。静止时，改变时间偏移可能完全不改变预测。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Compare sequential and joint estimation of time offsets and extrinsics. Trace how a continuous-time trajectory connects measurements stamped at different times.
+
+**Try**　Order camera and encoder readings by arrival and then capture time. Compute both signed offsets. Which timestamps belong in trajectory interpolation?
+
+**Scope**　Joint estimation still requires informative motion. At rest, changing the time offset may leave predictions identical.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-system-calibration-synchronization)
 
 </section>
 

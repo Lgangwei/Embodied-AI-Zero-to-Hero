@@ -1,4 +1,5 @@
 ---
+title: "重定向不是复制人手关节角"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 人手与机器人手长度、关节数不同，复制角度未必复制抓取关系。
 </div>
+
+[范式论文 · 2025 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-dex-retarget-objective)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学标量二次目标，不是实测手部结果。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;目标与平滑项共同决定解&quot;,&quot;caption&quot;:&quot;教学标量二次目标，不是实测手部结果。&quot;,&quot;labels&quot;:[&quot;上一角&quot;,&quot;优化角&quot;,&quot;目标角&quot;],&quot;values&quot;:[0.4,0.9333,1.2],&quot;axis_label&quot;:&quot;关节角（rad）&quot;,&quot;note&quot;:&quot;目标权重2，平滑权重1；未加入实际手部几何。&quot;}"></div>
+
 - 中间柱位于两目标之间，位置由权重而不是简单等分决定。
 - 图不证明指尖几何匹配；必须回到机器人FK验证。
 
@@ -118,6 +123,37 @@ hide:
 1.2 rad，前提是仍满足关节约束；真实多关节问题可能存在多个解。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2025</p>
+
+## 6 · 带着问题读论文
+
+[DexMachina: Functional Retargeting for Bimanual Dexterous Manipulation ↗](https://arxiv.org/abs/2505.24853)
+
+**原文看哪里**　从双手操作铰接物体的目标状态倒推。训练初期虚拟物体控制器提供帮助，帮助逐渐减弱，策略需要接管物体运动。
+
+<div class="field-task"><b>迁移练习</b><p>为双手开盒列出指尖误差和盒盖角度误差。构造指尖轨迹接近示范、盒盖却没有转动的反例。</p></div>
+
+**结论边界**　功能重定向关注物体状态。评价时需要注明辅助是否仍在，以及实验是在仿真还是真机中进行。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Start with the target articulated-object state. Track the curriculum as virtual object controllers weaken and the policy takes over.
+
+**Try**　For opening a box, list fingertip and lid-angle errors. Construct a case where fingertips follow the demonstration but the lid stays shut.
+
+**Scope**　Functional tracking concerns object states. Report any remaining assistance and distinguish simulation from hardware.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-task-dexterity-teleoperation)
 
 </section>
 

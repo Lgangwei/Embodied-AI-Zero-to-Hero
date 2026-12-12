@@ -1,4 +1,5 @@
 ---
+title: "混合力位控制：不同方向做不同事情"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 沿桌面擦拭既要沿表面移动，又要维持法向接触，两个方向的目标不同。
 </div>
+
+[范式论文 · 1981 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-force-hybrid-directions)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>二维教学选择矩阵；力任务使用其互补矩阵。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;位置任务的方向选择&quot;,&quot;caption&quot;:&quot;二维教学选择矩阵；力任务使用其互补矩阵。&quot;,&quot;values&quot;:[[1,0],[0,0]],&quot;row_labels&quot;:[&quot;输出x&quot;,&quot;输出z&quot;],&quot;column_labels&quot;:[&quot;输入x&quot;,&quot;输入z&quot;],&quot;note&quot;:&quot;1表示保留该位置分量，0表示不由位置任务指定；单元无量纲。&quot;}"></div>
+
 - x通道保留，z通道留给法向力任务。
 - 这幅矩阵不包括接触检测、稳定性或硬件安全设计。
 
@@ -117,6 +122,37 @@ hide:
 控制通道会混入切向和法向分量，应重新估计并变换接触方向。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1981</p>
+
+## 6 · 带着问题读论文
+
+[Hybrid Position/Force Control of Manipulators ↗](https://doi.org/10.1115/1.3139652)
+
+**原文看哪里**　沿约束坐标系划分受力方向与自由运动方向，比较腕部力反馈与关节位置反馈各走哪条路径。
+
+<div class="field-task"><b>迁移练习</b><p>在斜面上画一条擦拭路径，分别沿切向画速度、沿法向画接触力。若仍按世界坐标的水平和竖直方向控制，哪里会出现串扰？</p></div>
+
+**结论边界**　方向划分依赖接触几何。工件表面转动后，需要更新坐标系及投影方向。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Use the constraint frame to separate constrained and free directions. Trace wrist-force feedback and joint-position feedback through their respective loops.
+
+**Try**　Sketch a wiping path on a slope with tangential velocity and normal contact force. Where does coupling appear if the controller keeps horizontal and vertical world axes?
+
+**Scope**　The split depends on contact geometry. A rotated surface changes the frame and the projections.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-system-force-compliance)
 
 </section>
 

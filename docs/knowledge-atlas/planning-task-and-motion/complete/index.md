@@ -58,6 +58,8 @@ Task and motion composition · 本页拆成 **4 个小知识点**。
 <figcaption>教学抓取状态更新。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;技能合同的三个门&quot;,&quot;caption&quot;:&quot;教学抓取状态更新。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;前置检查&quot;,&quot;detail&quot;:&quot;手空且可达&quot;},{&quot;label&quot;:&quot;执行技能&quot;,&quot;detail&quot;:&quot;发出抓取命令&quot;},{&quot;label&quot;:&quot;效果检测&quot;,&quot;detail&quot;:&quot;持有结果为0&quot;},{&quot;label&quot;:&quot;状态更新&quot;,&quot;detail&quot;:&quot;不声明holding成功&quot;}]}"></div>
+
 - 最后一格依赖效果检测，而不是只依赖执行调用结束。
 - 符号合同不包含完整接触动力学，需要低层验证。
 
@@ -81,6 +83,10 @@ Task and motion composition · 本页拆成 **4 个小知识点**。
 不能；需补几何检查或显式处理未知，否则把不确定性伪装成可执行性。
 
 </details>
+
+**范式论文 · 2020**　[PDDLStream: Integrating Symbolic Planners and Blackbox Samplers via Optimistic Adaptive Planning ↗](https://ojs.aaai.org/index.php/ICAPS/article/view/6739)
+
+写出拿起杯子前必须成立的两个条件和动作后的一个可观察变化，再标出哪项来自几何检查。 [查看导读与适用范围](../tamp-precondition-effect/index.md#lesson-paper)
 
 **原始资料：**[PDDLStream 原论文](https://arxiv.org/abs/1802.08705)
 
@@ -118,6 +124,8 @@ Task and motion composition · 本页拆成 **4 个小知识点**。
 <figcaption>教学二值可行性筛选。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;同一技能的不同几何候选&quot;,&quot;caption&quot;:&quot;教学二值可行性筛选。&quot;,&quot;values&quot;:[[0,0],[1,0],[1,1]],&quot;row_labels&quot;:[&quot;g1&quot;,&quot;g2&quot;,&quot;g3&quot;],&quot;column_labels&quot;:[&quot;IK通过&quot;,&quot;碰撞通过&quot;],&quot;note&quot;:&quot;1=该项通过，0=未通过；g1的碰撞项未进入后续准入。&quot;}"></div>
+
 - 先看IK再看碰撞，g2说明IK成功并不充分。
 - 通过这两列仍不证明动态或硬件安全。
 
@@ -152,6 +160,10 @@ g3只在起止姿态无碰撞，足够吗？
 不够；中间轨迹及携带物体后的几何也必须检查。
 
 </details>
+
+**范式论文 · 2020**　[PDDLStream: Integrating Symbolic Planners and Blackbox Samplers via Optimistic Adaptive Planning ↗](https://ojs.aaai.org/index.php/ICAPS/article/view/6739)
+
+将“可抓取”拆成抓取姿态、逆解和无碰路径。为每一项写出采样器要返回的量。 [查看导读与适用范围](../tamp-geometric-binding/index.md#lesson-paper)
 
 **原始资料：**[PDDLStream 原论文](https://arxiv.org/abs/1802.08705) · [MIT Manipulation：Motion Planning](https://manipulation.mit.edu/trajectories.html)
 
@@ -189,6 +201,8 @@ g3只在起止姿态无碰撞，足够吗？
 <figcaption>教学SayCan式候选评分。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;语言高分被低可执行性抵消&quot;,&quot;caption&quot;:&quot;教学SayCan式候选评分。&quot;,&quot;labels&quot;:[&quot;A语言&quot;,&quot;A组合&quot;,&quot;B语言&quot;,&quot;B组合&quot;],&quot;values&quot;:[0.9,0.09,0.6,0.48],&quot;axis_label&quot;:&quot;题设分数（0–1）&quot;,&quot;note&quot;:&quot;A affordance=0.1，B=0.8；组合分不是已校准任务成功率。&quot;}"></div>
+
 - A语言分更高，组合分却更低，排序反转来自当前可执行性。
 - 柱状图没有证明分数校准，也没有考虑完整长程依赖。
 
@@ -224,6 +238,10 @@ g3只在起止姿态无碰撞，足够吗？
 不能一般这样解释；需要明确概率语义与条件独立等假设，否则只当组合评分。
 
 </details>
+
+**范式论文 · 2022**　[Do As I Can, Not As I Say: Grounding Language in Robotic Affordances ↗](https://arxiv.org/abs/2204.01691)
+
+给两个技能分别打语言分 0.9、0.5 和可行性分 0.2、0.8。相乘后检查首选是否改变。 [查看导读与适用范围](../tamp-affordance-ranking/index.md#lesson-paper)
 
 **原始资料：**[SayCan 作者项目](https://say-can.github.io/)
 
@@ -261,6 +279,8 @@ g3只在起止姿态无碰撞，足够吗？
 <figcaption>教学任务与几何的双向依赖。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;让阻挡信息返回任务层&quot;,&quot;caption&quot;:&quot;教学任务与几何的双向依赖。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;计划抓A&quot;,&quot;detail&quot;:&quot;目标物体在盒内&quot;},{&quot;label&quot;:&quot;几何检查失败&quot;,&quot;detail&quot;:&quot;B挡住唯一开口&quot;},{&quot;label&quot;:&quot;插入搬B步骤&quot;,&quot;detail&quot;:&quot;选择暂存位C&quot;},{&quot;label&quot;:&quot;重新验证抓A&quot;,&quot;detail&quot;:&quot;检查全部后续动作&quot;}],&quot;edges&quot;:[{&quot;from&quot;:0,&quot;to&quot;:1,&quot;label&quot;:&quot;绑定几何&quot;},{&quot;from&quot;:1,&quot;to&quot;:2,&quot;label&quot;:&quot;返回阻挡原因&quot;},{&quot;from&quot;:2,&quot;to&quot;:3,&quot;label&quot;:&quot;更新场景&quot;}]}"></div>
+
 - 新增步骤由具体阻挡原因触发，不是无条件多做动作。
 - 图省略了C的连续参数，必须在真实任务中补足。
 
@@ -284,6 +304,10 @@ g3只在起止姿态无碰撞，足够吗？
 不是完整方案；应检查后续步骤，另选不会破坏目标的暂存位。
 
 </details>
+
+**范式论文 · 2020**　[PDDLStream: Integrating Symbolic Planners and Blackbox Samplers via Optimistic Adaptive Planning ↗](https://ojs.aaai.org/index.php/ICAPS/article/view/6739)
+
+设杯子被盒子挡住。对比直接抓杯与先移盒两条计划，标出是哪一次几何检查迫使顺序变化。 [查看导读与适用范围](../tamp-blocker-reordering/index.md#lesson-paper)
 
 **原始资料：**[PDDLStream 原论文](https://arxiv.org/abs/1802.08705)
 

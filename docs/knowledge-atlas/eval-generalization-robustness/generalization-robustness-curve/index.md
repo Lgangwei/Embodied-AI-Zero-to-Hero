@@ -1,4 +1,5 @@
 ---
+title: "鲁棒性需要随扰动强度的曲线"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 只说“加噪声也成功”缺少噪声大小、失败阈值和基线。
 </div>
+
+[范式论文 · 2024 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-generalization-robustness-curve)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>构造计数，连线为稀疏采样示意。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;延迟增加时的教学成功率&quot;,&quot;caption&quot;:&quot;构造计数，连线为稀疏采样示意。&quot;,&quot;x_label&quot;:&quot;额外观测延迟（ms）&quot;,&quot;y_label&quot;:&quot;成功率（%）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;10回合/档&quot;,&quot;points&quot;:[[0,90],[50,80],[100,40]]}]}"></div>
+
 - 看下降区间而不只看最高点，50–100 ms值得进一步采样。
 - 没有置信区间时不能把每个点当真实概率。
 
@@ -118,6 +123,37 @@ hide:
 不能；稀疏采样和有限回合无法确定精确阈值，更不能认证安全。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2024</p>
+
+## 6 · 带着问题读论文
+
+[THE COLOSSEUM: A Benchmark for Evaluating Generalization for Robotic Manipulation ↗](https://arxiv.org/abs/2402.08191)
+
+**原文看哪里**　从环境扰动轴中选一个，跟踪标准场景和扰动场景如何配对，再读不同任务的性能变化。
+
+<div class="field-task"><b>迁移练习</b><p>挑一个连续扰动量，固定任务和起点，按四档强度画出成功率与每档回合数。哪里开始明显下降？</p></div>
+
+**结论边界**　仿真扰动轴限定了可检验的变化。结论仍取决于所用场景、模型和评测协议。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Choose a variation axis. Trace how standard and perturbed scenes are compared and inspect the differences across tasks.
+
+**Try**　Pick one continuous variation and fix tasks and initial states. Plot successes and denominators over four levels. Where does performance drop?
+
+**Scope**　The simulated variations bound the test. Results depend on the scenes, models and protocol.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-eval-generalization-robustness)
 
 </section>
 

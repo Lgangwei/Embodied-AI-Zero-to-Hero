@@ -1,4 +1,5 @@
 ---
+title: "几何阻挡会迫使任务顺序改变"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 有时不是机械臂规划得不够聪明，而是必须先搬开挡路物体。
 </div>
+
+[范式论文 · 2020 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-tamp-blocker-reordering)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学任务与几何的双向依赖。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;让阻挡信息返回任务层&quot;,&quot;caption&quot;:&quot;教学任务与几何的双向依赖。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;计划抓A&quot;,&quot;detail&quot;:&quot;目标物体在盒内&quot;},{&quot;label&quot;:&quot;几何检查失败&quot;,&quot;detail&quot;:&quot;B挡住唯一开口&quot;},{&quot;label&quot;:&quot;插入搬B步骤&quot;,&quot;detail&quot;:&quot;选择暂存位C&quot;},{&quot;label&quot;:&quot;重新验证抓A&quot;,&quot;detail&quot;:&quot;检查全部后续动作&quot;}],&quot;edges&quot;:[{&quot;from&quot;:0,&quot;to&quot;:1,&quot;label&quot;:&quot;绑定几何&quot;},{&quot;from&quot;:1,&quot;to&quot;:2,&quot;label&quot;:&quot;返回阻挡原因&quot;},{&quot;from&quot;:2,&quot;to&quot;:3,&quot;label&quot;:&quot;更新场景&quot;}]}"></div>
+
 - 新增步骤由具体阻挡原因触发，不是无条件多做动作。
 - 图省略了C的连续参数，必须在真实任务中补足。
 
@@ -107,6 +112,37 @@ hide:
 不是完整方案；应检查后续步骤，另选不会破坏目标的暂存位。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2020</p>
+
+## 6 · 带着问题读论文
+
+[PDDLStream: Integrating Symbolic Planners and Blackbox Samplers via Optimistic Adaptive Planning ↗](https://ojs.aaai.org/index.php/ICAPS/article/view/6739)
+
+**原文看哪里**　从抓取任务找一条符号动作，再找到为它提供具体姿态或轨迹的采样器。看规划器怎样利用采样得到的事实。
+
+<div class="field-task"><b>迁移练习</b><p>设杯子被盒子挡住。对比直接抓杯与先移盒两条计划，标出是哪一次几何检查迫使顺序变化。</p></div>
+
+**结论边界**　规划中的可行性依赖采样器与模型。有限次采样失败不能证明不存在可行解。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Pair a symbolic pick action with a sampler that supplies a pose or trajectory. Trace how the planner uses a certified fact.
+
+**Try**　A box blocks the cup. Compare a direct pick with moving the box first and mark the geometric check that changes the order.
+
+**Scope**　Feasibility depends on the sampler and model. A finite sequence of failed samples cannot rule out a solution.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-planning-task-and-motion)
 
 </section>
 

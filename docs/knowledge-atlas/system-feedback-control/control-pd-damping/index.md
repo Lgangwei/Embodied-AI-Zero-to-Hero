@@ -1,4 +1,5 @@
 ---
+title: "P与D：拉回目标和抑制运动"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 只往目标拉容易冲过头；速度反馈让接近目标时也能产生制动作用。
 </div>
+
+[范式论文 · 2001 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-control-pd-damping)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>只展示一次教学计算，不是控制器调参曲线。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;PD控制力的两项贡献&quot;,&quot;caption&quot;:&quot;只展示一次教学计算，不是控制器调参曲线。&quot;,&quot;labels&quot;:[&quot;位置项P&quot;,&quot;速度项D&quot;,&quot;总力&quot;],&quot;values&quot;:[0.4,-0.8,-0.4],&quot;axis_label&quot;:&quot;控制力（N）&quot;,&quot;note&quot;:&quot;负值表示与定义的正方向相反；不是负的力大小。&quot;}"></div>
+
 - 两项可以方向相反，总力不一定指向目标。
 - 单时刻的力分解无法判定整个闭环轨迹是否稳定。
 
@@ -118,6 +123,37 @@ hide:
 D项变为+0.8 N，总力1.2 N；它反对离开目标的运动方向。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2001</p>
+
+## 6 · 带着问题读论文
+
+[The future of PID control ↗](https://doi.org/10.1016/S0967-0661%2801%2900062-4)
+
+**原文看哪里**　借这篇综述区分比例、积分和微分作用。画出参考输入与测量反馈两条通路，标出微分作用在哪个信号上。
+
+<div class="field-task"><b>迁移练习</b><p>固定目标与当前位置，将运动速度从 0.2 改为 −0.2 m/s。分别写出比例力和阻尼力，检查哪项随运动方向反转。</p></div>
+
+**结论边界**　本节用一维离散模型演示反馈。振荡与稳定范围还会受被控对象、采样周期和时延影响。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Use this review to separate proportional, integral and derivative action. Draw reference and feedback paths and mark which signal is differentiated.
+
+**Try**　Fix the target and position. Reverse velocity from 0.2 to −0.2 m/s. Compute the proportional and damping forces separately. Which one reverses sign?
+
+**Scope**　The lesson uses a scalar discrete model. The plant, sampling interval and delay affect oscillation and stability limits.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-system-feedback-control)
 
 </section>
 

@@ -1,4 +1,5 @@
 ---
+title: "dtype 和物理单位是两份合同"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 一个整数 1000 可能表示毫米，也可能表示像素。改成浮点数不会自动把毫米换成米。
 </div>
+
+[范式论文 · 2020 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-numpy-dtype-physical-unit)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；毫米已转换为米。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;换算后的有效深度&quot;,&quot;caption&quot;:&quot;教学示意，非实测；毫米已转换为米。&quot;,&quot;labels&quot;:[&quot;500 mm&quot;,&quot;1000 mm&quot;,&quot;1500 mm&quot;],&quot;values&quot;:[0.5,1,1.5],&quot;axis_label&quot;:&quot;深度 (m)&quot;,&quot;note&quot;:&quot;三根柱只表示量纲换算，不表示传感器精度。&quot;}"></div>
+
 - 输入数字减少 1000 倍，但描述的物理距离没有改变。
 - 柱高不能告诉你深度噪声或量程边界，这些需要额外规格。
 
@@ -118,6 +123,37 @@ hide:
 不可以；0 乘比例仍为 0，但缺失语义必须由有效性掩码保留，不能创造相机原点上的障碍物。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2020</p>
+
+## 6 · 带着问题读论文
+
+[Array Programming with NumPy ↗](https://arxiv.org/abs/2006.10256)
+
+**原文看哪里**　沿图 1a、1b、1e、1f 看同一块内存如何被解释、切片、广播和按轴汇总。
+
+<div class="field-task"><b>迁移练习</b><p>找出图 1a 中的 dtype。把 500 mm 先转成浮点数，再除以 1000。哪一步改变了数值类型，哪一步才把读数换成米？</p></div>
+
+**结论边界**　论文解释数组运算。关节顺序、时间轴和深度单位由具体数据接口规定。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow Fig. 1a, b, e and f from array metadata through slicing, broadcasting and reduction.
+
+**Try**　Locate dtype in Fig. 1a. Cast a 500 mm reading to float, then divide by 1000. Which operation changes the type and which converts the reading to metres?
+
+**Scope**　The paper explains array operations. Joint order, time axes and depth units come from the dataset interface.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-computing-python-numpy)
 
 </section>
 

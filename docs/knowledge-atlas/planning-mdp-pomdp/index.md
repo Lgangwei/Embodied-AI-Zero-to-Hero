@@ -1,4 +1,5 @@
 ---
+title: "MDP、POMDP、奖励与信念"
 hide:
   - toc
 ---
@@ -60,6 +61,13 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [Planning and acting in partially observable stochastic domains ↗](https://doi.org/10.1016/S0004-3702%2898%2900023-X) · 1998　找出状态转移、观测模型与信念更新。先根据动作预测隐状态分布，再用新观测的似然修正并归一化。
+- [Time Limits in Reinforcement Learning ↗](https://arxiv.org/abs/1712.00378) · 2017　对照有限时域问题中的剩余时间与持续任务的采样时限，观察它们分别如何影响状态和价值更新。
+
+[按问题对照阅读](../../paper-guide.md#papers-planning-mdp-pomdp)
 
 ## 前置知识
 

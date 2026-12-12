@@ -1,4 +1,5 @@
 ---
+title: "接口、配置与测试"
 hide:
   - toc
 ---
@@ -60,6 +61,13 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [Gymnasium: A Standard Interface for Reinforcement Learning Environments ↗](https://arxiv.org/abs/2407.17032) · 2024　从环境接口示例追踪 reset、step、观测空间和动作空间。先标出每个调用的输入，再标出返回结果。
+- [Robot Operating System 2: Design, Architecture, and Uses In The Wild ↗](https://arxiv.org/abs/2211.07752) · 2022　从 ROS 2 的模块化架构中选一条感知到决策的消息链，找出生产观测和消费观测的两个组件。
+
+[按问题对照阅读](../../paper-guide.md#papers-computing-software-contracts)
 
 ## 前置知识
 

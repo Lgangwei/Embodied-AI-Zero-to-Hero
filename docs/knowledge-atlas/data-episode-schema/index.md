@@ -1,4 +1,5 @@
 ---
+title: "Episode 协议与多模态对齐"
 hide:
   - toc
 ---
@@ -60,6 +61,14 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [RLDS: an Ecosystem to Generate, Share and Use Datasets in Reinforcement Learning ↗](https://arxiv.org/abs/2111.02767) · 2021　看 Step 的字段说明。沿相邻两条记录找出当前观测、动作、奖励和下一观测，再对照 is_last 与 is_terminal。
+- [Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots ↗](https://arxiv.org/abs/2402.10329) · 2024　对照 PD1.1、PD1.2 与图 5。先看各路传感器如何对齐到共同的观测时刻，再看执行延迟如何影响动作序列的使用。
+- [Time Limits in Reinforcement Learning ↗](https://arxiv.org/abs/1712.00378) · 2017　区分带倒计时的有限时域任务和为便于采样而强制复位的持续任务。追踪两者在最后一条转移上如何计算后续价值。
+
+[按问题对照阅读](../../paper-guide.md#papers-data-episode-schema)
 
 ## 前置知识
 

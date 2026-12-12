@@ -1,4 +1,5 @@
 ---
+title: "运动规划与轨迹优化"
 hide:
   - toc
 ---
@@ -60,6 +61,13 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [A New Approach to Time-Optimal Path Parameterization based on Reachability Analysis ↗](https://arxiv.org/abs/1707.07239) · 2017　沿固定路径的离散点阅读可达性分析。追踪允许的路径速度如何受后续制动需求限制，再看前向选速。
+- [Motion planning with sequential convex optimization and convex collision checking ↗](https://doi.org/10.1177/0278364914528132) · 2014　对照 TrajOpt 的顺序凸优化、逐步提高的碰撞罚项和连续时间碰撞检查，追踪一次局部轨迹修正。
+
+[按问题对照阅读](../../paper-guide.md#papers-planning-motion-trajectory)
 
 ## 前置知识
 

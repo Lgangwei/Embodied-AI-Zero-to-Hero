@@ -1,4 +1,5 @@
 ---
+title: "叉乘把力臂和力变成力矩"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 相同的力作用在门轴旁边和把手上，转动效果不同，因为垂直力臂不同。
 </div>
+
+[范式论文 · 1987 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-linear-cross-torque)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；所有情形保持 F=5 N 且垂直。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;垂直力臂越长，力矩越大&quot;,&quot;caption&quot;:&quot;教学示意，非实测；所有情形保持 F=5 N 且垂直。&quot;,&quot;labels&quot;:[&quot;r=0.1 m&quot;,&quot;r=0.2 m&quot;,&quot;r=0.3 m&quot;],&quot;values&quot;:[0.5,1,1.5],&quot;axis_label&quot;:&quot;正向力矩 (N·m)&quot;,&quot;note&quot;:&quot;只比较绕 z 轴的正力矩；并非电机额定能力。&quot;}"></div>
+
 - 柱高与垂直力臂成正比，中心柱对应完整算例。
 - 如果改变夹角，这条比例关系中的有效力臂也会改变。
 
@@ -118,6 +123,37 @@ hide:
 为零，因为 r 与 F 平行，作用线经过参考点；有力不一定有绕该点的力矩。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1987</p>
+
+## 6 · 带着问题读论文
+
+[A Unified Approach for Motion and Force Control of Robot Manipulators: The Operational Space Formulation ↗](https://khatib.stanford.edu/publications/pdfs/Khatib_1987_RA.pdf)
+
+**原文看哪里**　找出关节速度到末端速度、末端力到关节力矩的两条映射。用瞬时功率相等解释为什么第二条映射出现转置。
+
+<div class="field-task"><b>迁移练习</b><p>对长 0.2 m、沿 x 轴的单杆，在末端沿 y 轴施加 5 N。分别用力臂叉乘和转动关节雅可比的转置求绕 z 轴力矩，核对符号。</p></div>
+
+**结论边界**　本课的二维向量只隔离一种几何关系。完整的操作空间控制还涉及惯性和约束。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Find the velocity map from joints to end effector and the force map back to the joints. Explain the transpose by equating instantaneous power.
+
+**Try**　Apply 5 N along y at the tip of a 0.2 m link along x. Compute the torque about z using both a cross product and the revolute joint Jacobian transpose. Compare signs.
+
+**Scope**　The planar exercises isolate individual geometric relations. Full operational-space control also accounts for inertia and constraints.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-math-linear-algebra)
 
 </section>
 

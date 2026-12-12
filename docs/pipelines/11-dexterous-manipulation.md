@@ -1,5 +1,7 @@
 # 灵巧手抓取与精细操作 / Dexterous Grasping and Fine Manipulation
 
+[DexMachina](https://arxiv.org/abs/2505.24853) · [论文导读与练习](../paper-guide.md#papers-lab-11-dexterous-manipulation) · [Paper guide and exercise](../paper-guide-en.md#papers-lab-11-dexterous-manipulation)
+
 > **逐点图解 / Concept close-ups：**[接触、摩擦与抓取稳定性](../knowledge-atlas/robot-contact-friction/index.md) · [操作与模仿学习系统](../knowledge-atlas/task-manipulation/index.md)。每个小点配原理、算例、图、自测；这是中文细解，保留英文术语。
 
 <a id="learn-english-contract" data-tree-zh="英文合同"></a>

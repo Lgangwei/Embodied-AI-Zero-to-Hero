@@ -1,4 +1,5 @@
 ---
+title: "软代价不能代替硬约束"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 一个碰撞但路线很短的候选，不应只因总分漂亮而被接受。
 </div>
+
+[范式论文 · 2014 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-planning-cost-constraints)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学候选表。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;候选分数与可行性分开看&quot;,&quot;caption&quot;:&quot;教学候选表。&quot;,&quot;values&quot;:[[1,0.02,0],[1.4,0,1]],&quot;row_labels&quot;:[&quot;候选A&quot;,&quot;候选B&quot;],&quot;column_labels&quot;:[&quot;长度m&quot;,&quot;穿透m&quot;,&quot;可行1/0&quot;],&quot;note&quot;:&quot;列有不同单位，颜色只辅助读数，不可跨列比较强弱。&quot;}"></div>
+
 - A长度较小却可行性为0；不能只按第一列排序。
 - 采样点可行仍不保证点间连续运动无碰撞。
 
@@ -117,6 +122,37 @@ hide:
 不能；状态通常表示优化器停止条件，需核查残差、离散间隙和执行容差。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2014</p>
+
+## 6 · 带着问题读论文
+
+[Motion planning with sequential convex optimization and convex collision checking ↗](https://doi.org/10.1177/0278364914528132)
+
+**原文看哪里**　对照 TrajOpt 的顺序凸优化、逐步提高的碰撞罚项和连续时间碰撞检查，追踪一次局部轨迹修正。
+
+<div class="field-task"><b>迁移练习</b><p>给两条候选路径加入与穿透深度成正比的罚项，求何时较长的无碰撞路径胜出。再单独检查最小间距。</p></div>
+
+**结论边界**　局部求解可能依赖初值。最终轨迹仍需独立检查约束残差。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace a local TrajOpt update through sequential convex optimization, growing collision penalties and continuous-time collision checking.
+
+**Try**　Penalize penetration depth for both candidates. Find the weight at which the longer clear path wins, then independently verify minimum clearance.
+
+**Scope**　Local optimization can depend on initialization. Verify final constraint residuals separately.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-planning-motion-trajectory)
 
 </section>
 

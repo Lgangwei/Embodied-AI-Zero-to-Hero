@@ -58,6 +58,8 @@ Force, impedance, and compliant interaction · 本页拆成 **4 个小知识点*
 <figcaption>教学静态弹簧关系，不是接触稳定性试验。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;虚拟刚度的力位移关系&quot;,&quot;caption&quot;:&quot;教学静态弹簧关系，不是接触稳定性试验。&quot;,&quot;x_label&quot;:&quot;偏离目标（m）&quot;,&quot;y_label&quot;:&quot;恢复力（N）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;K=100 N/m&quot;,&quot;points&quot;:[[0,0],[0.01,-1],[0.02,-2],[0.03,-3]]},{&quot;label&quot;:&quot;K=50 N/m&quot;,&quot;points&quot;:[[0,0],[0.01,-0.5],[0.02,-1],[0.03,-1.5]]}]}"></div>
+
 - 斜率绝对值越小，相同偏离产生的恢复力越小。
 - 图中没有时间轴，不能推断振荡、摩擦或冲击峰值。
 
@@ -98,6 +100,10 @@ e=0而v=0.1 m/s、B=10 N·s/m时，恢复力一定为零吗？
 
 </details>
 
+**范式论文 · 1985**　[Impedance Control: An Approach to Manipulation: Part I—Theory ↗](https://doi.org/10.1115/1.3140702)
+
+把刚度从 100 提高到 200 N/m，保持位置偏差 0.02 m 且速度为零。算出两次恢复力的大小，并画箭头说明方向。 [查看导读与适用范围](../force-impedance-spring/index.md#lesson-paper)
+
 **原始资料：**[Hogan: Impedance Control, Part I—Theory](https://doi.org/10.1115/1.3140702)
 
 <a id="force-admittance-motion"></a>
@@ -133,6 +139,8 @@ e=0而v=0.1 m/s、B=10 N·s/m时，恢复力一定为零吗？
 </picture>
 <figcaption>解析教学模型的稀疏采样，点间连线是示意。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;恒力下的导纳速度&quot;,&quot;caption&quot;:&quot;解析教学模型的稀疏采样，点间连线是示意。&quot;,&quot;x_label&quot;:&quot;时间（s）&quot;,&quot;y_label&quot;:&quot;参考速度（m/s）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;M=2、B=4、F=2&quot;,&quot;points&quot;:[[0,0],[0.5,0.3161],[1,0.4323],[2,0.4908]]}]}"></div>
 
 - 速度逐渐接近0.5 m/s而不是立即跳变。
 - 这是虚拟参考速度，不是已测得的机器人末端响应。
@@ -170,6 +178,10 @@ e=0而v=0.1 m/s、B=10 N·s/m时，恢复力一定为零吗？
 
 </details>
 
+**范式论文 · 1985**　[Impedance Control: An Approach to Manipulation: Part I—Theory ↗](https://doi.org/10.1115/1.3140702)
+
+给虚拟质量施加 2 N 恒力，先算静止瞬间的加速度，再算阻尼抵消外力时的稳态速度。只把质量加倍，哪个结果改变？ [查看导读与适用范围](../force-admittance-motion/index.md#lesson-paper)
+
 **原始资料：**[Hogan: Impedance Control, Part I—Theory](https://doi.org/10.1115/1.3140702)
 
 <a id="force-hybrid-directions"></a>
@@ -206,6 +218,8 @@ e=0而v=0.1 m/s、B=10 N·s/m时，恢复力一定为零吗？
 <figcaption>二维教学选择矩阵；力任务使用其互补矩阵。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;位置任务的方向选择&quot;,&quot;caption&quot;:&quot;二维教学选择矩阵；力任务使用其互补矩阵。&quot;,&quot;values&quot;:[[1,0],[0,0]],&quot;row_labels&quot;:[&quot;输出x&quot;,&quot;输出z&quot;],&quot;column_labels&quot;:[&quot;输入x&quot;,&quot;输入z&quot;],&quot;note&quot;:&quot;1表示保留该位置分量，0表示不由位置任务指定；单元无量纲。&quot;}"></div>
+
 - x通道保留，z通道留给法向力任务。
 - 这幅矩阵不包括接触检测、稳定性或硬件安全设计。
 
@@ -239,6 +253,10 @@ e=0而v=0.1 m/s、B=10 N·s/m时，恢复力一定为零吗？
 控制通道会混入切向和法向分量，应重新估计并变换接触方向。
 
 </details>
+
+**范式论文 · 1981**　[Hybrid Position/Force Control of Manipulators ↗](https://doi.org/10.1115/1.3139652)
+
+在斜面上画一条擦拭路径，分别沿切向画速度、沿法向画接触力。若仍按世界坐标的水平和竖直方向控制，哪里会出现串扰？ [查看导读与适用范围](../force-hybrid-directions/index.md#lesson-paper)
 
 **原始资料：**[Modern Robotics: Hybrid Motion-Force Control](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-6-hybrid-motion-force-control/)
 
@@ -276,6 +294,8 @@ e=0而v=0.1 m/s、B=10 N·s/m时，恢复力一定为零吗？
 <figcaption>箭头画在公共示意原点，坐标变换不表示两个物理力同时作用。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;vectors&quot;,&quot;title&quot;:&quot;同一校正力的两种坐标表示&quot;,&quot;caption&quot;:&quot;箭头画在公共示意原点，坐标变换不表示两个物理力同时作用。&quot;,&quot;vectors&quot;:[{&quot;label&quot;:&quot;传感器分量&quot;,&quot;x&quot;:1.5,&quot;y&quot;:0},{&quot;label&quot;:&quot;世界分量&quot;,&quot;x&quot;:0,&quot;y&quot;:1.5}],&quot;unit&quot;:&quot;N&quot;,&quot;note&quot;:&quot;传感器坐标系相对世界旋转90°；这里只变换力，不含原点平移和力矩。&quot;}"></div>
+
 - 两箭头长度相同，说明旋转保留力大小。
 - 方向改变来自坐标表达，不能把两箭头相加。
 
@@ -309,6 +329,10 @@ e=0而v=0.1 m/s、B=10 N·s/m时，恢复力一定为零吗？
 不够；力矩还包含原点平移产生的力臂叉乘项。
 
 </details>
+
+**范式论文 · 1981**　[Hybrid Position/Force Control of Manipulators ↗](https://doi.org/10.1115/1.3139652)
+
+令世界 y 轴沿接触法向。先在传感器系减去 (0.5, 0) N 的偏置，再把净力旋转 90°。若只旋转读数而遗漏偏置的旋转，法向力会差多少？ [查看导读与适用范围](../force-frame-and-bias/index.md#lesson-paper)
 
 **原始资料：**[Modern Robotics: Wrenches](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-4-wrenches/)
 

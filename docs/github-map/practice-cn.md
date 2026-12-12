@@ -15,6 +15,8 @@
 
 - [阅读全文](../learning-core/01-machine-learning.md)
 
+[范式论文与练习](../paper-guide.md#papers-lab-01-machine-learning)
+
 <details>
 <summary>先看整个过程</summary>
 
@@ -48,6 +50,8 @@
 
 - [阅读全文](../learning-core/02-gradients.md)
 
+[范式论文与练习](../paper-guide.md#papers-lab-02-gradients)
+
 - [把四件事分开](../learning-core/02-gradients.md#learn-loss-gradient-optimizer)
 
 - [一次可手算的更新](../learning-core/02-gradients.md#learn-manual-update)
@@ -67,6 +71,8 @@
 
 - [阅读全文](../learning-core/03-training.md)
 
+[范式论文与练习](../paper-guide.md#papers-lab-03-training)
+
 - [Batch、step、epoch 与梯度累积](../learning-core/03-training.md#learn-batch-step-epoch)
 
 - [训练循环的必要条件](../learning-core/03-training.md#learn-training-loop)
@@ -85,6 +91,8 @@
 <summary>表征与模型</summary>
 
 - [阅读全文](../learning-core/04-representations.md)
+
+[范式论文与练习](../paper-guide.md#papers-lab-04-representations)
 
 <details>
 <summary>表征不是世界本身</summary>
@@ -110,6 +118,8 @@
 
 - [阅读全文](../learning-core/05-imitation.md)
 
+[范式论文与练习](../paper-guide.md#papers-lab-05-imitation)
+
 - [BC 学的是条件动作规律](../learning-core/05-imitation.md#learn-behavior-cloning)
 
 - [均方误差为什么可能学出危险的平均？](../learning-core/05-imitation.md#learn-action-averaging)
@@ -129,6 +139,8 @@
 
 - [阅读全文](../learning-core/06-generative-policies.md)
 
+[范式论文与练习](../paper-guide.md#papers-lab-06-generative-policies)
+
 - [三种时间尺度必须分开](../learning-core/06-generative-policies.md#learn-time-scales)
 
 - [ACT 不等于任意 Transformer 动作块](../learning-core/06-generative-policies.md#learn-act)
@@ -147,6 +159,8 @@
 <summary>强化学习与评估</summary>
 
 - [阅读全文](../learning-core/07-rl-evaluation.md)
+
+[范式论文与练习](../paper-guide.md#papers-lab-07-rl-evaluation)
 
 - [强化学习与监督学习差在哪里？](../learning-core/07-rl-evaluation.md#learn-rl-setting)
 
@@ -173,6 +187,8 @@
 <summary>接触、重定向与残差</summary>
 
 - [阅读全文](../learning-core/08-contact-retargeting.md)
+
+[范式论文与练习](../paper-guide.md#papers-lab-08-contact-retargeting)
 
 - [把一条人手示范拆成四层](../learning-core/08-contact-retargeting.md#learn-demonstration-layers)
 
@@ -211,6 +227,8 @@
 
 - [阅读全文](../learning-core/09-vla-systems.md)
 
+[范式论文与练习](../paper-guide.md#papers-lab-09-vla-systems)
+
 - [先做一个任务：把红杯放到左侧托盘](../learning-core/09-vla-systems.md#learn-cup-task)
 
 - [五个输入输出，逐个说明尺寸](../learning-core/09-vla-systems.md#learn-observation-action-shapes)
@@ -246,6 +264,8 @@
 
 - [阅读全文](../learning-lab-cn.md#frames-guide)
 
+[范式论文与练习](../paper-guide.md#papers-lab-frames-guide)
+
 - [运行交互实验](../learning-lab-cn.md#frames)
 
 - [手算旋转与平移](../learning-lab-cn.md#learn-frames-example)
@@ -260,6 +280,8 @@
 <summary>机械臂运动学</summary>
 
 - [阅读全文](../learning-lab-cn.md#kinematics-guide)
+
+[范式论文与练习](../paper-guide.md#papers-lab-kinematics-guide)
 
 - [运行交互实验](../learning-lab-cn.md#kinematics)
 
@@ -276,6 +298,8 @@
 
 - [阅读全文](../learning-lab-cn.md#control-guide)
 
+[范式论文与练习](../paper-guide.md#papers-lab-control-guide)
+
 - [运行交互实验](../learning-lab-cn.md#control)
 
 - [对照线性阻尼与力限幅](../learning-lab-cn.md#learn-control-example)
@@ -290,6 +314,8 @@
 <summary>动作时序</summary>
 
 - [阅读全文](../learning-lab-cn.md#timing-guide)
+
+[范式论文与练习](../paper-guide.md#papers-lab-timing-guide)
 
 - [运行交互实验](../learning-lab-cn.md#timing)
 
@@ -306,6 +332,8 @@
 
 - [阅读全文](../learning-lab-cn.md#evaluation-guide)
 
+[范式论文与练习](../paper-guide.md#papers-lab-evaluation-guide)
+
 - [运行交互实验](../learning-lab-cn.md#evaluation)
 
 - [对照 8/10 与 80/100 的 Wilson 区间](../learning-lab-cn.md#learn-evaluation-example)
@@ -320,6 +348,8 @@
 <summary>接触与残差修正</summary>
 
 - [阅读全文](../learning-lab-cn.md#contact-guide)
+
+[范式论文与练习](../paper-guide.md#papers-lab-contact-guide)
 
 - [运行交互实验](../learning-lab-cn.md#contact)
 
@@ -338,6 +368,8 @@
 
 - [阅读全文](../learning-lab-cn.md#vla-guide)
 
+[范式论文与练习](../paper-guide.md#papers-lab-vla-guide)
+
 - [运行交互实验](../learning-lab-cn.md#vla)
 
 - [手算串行动作间隔与延迟](../learning-lab-cn.md#learn-vla-example)
@@ -352,6 +384,8 @@
 <summary>Token 与 Attention</summary>
 
 - [阅读全文](../32-vla-attention-lab.md)
+
+[范式论文与练习](../paper-guide.md#papers-lab-32-vla-attention-lab)
 
 - [一张图片怎样变成一串向量？](../32-vla-attention-lab.md#learn-image-tokens)
 
@@ -373,6 +407,8 @@
 <summary>ACT、扩散与 Flow Matching</summary>
 
 - [阅读全文](../33-il-action-generation.md)
+
+[范式论文与练习](../paper-guide.md#papers-lab-33-il-action-generation)
 
 <details>
 <summary>概念与算例</summary>
@@ -441,6 +477,8 @@
 
 - [阅读全文](../34-vla-chunk-handoff.md)
 
+[范式论文与练习](../paper-guide.md#papers-lab-34-vla-chunk-handoff)
+
 - [从观测到下一次可执行控制步](../34-vla-chunk-handoff.md#learn-observation-to-slot)
 
 - [交接实验](../34-vla-chunk-handoff.md#learn-handoff-experiment)
@@ -463,6 +501,8 @@
 <summary>仿真与数据</summary>
 
 - [阅读全文](../pipelines/01-simulation-data.md)
+
+[范式论文与练习](../paper-guide.md#papers-lab-01-simulation-data)
 
 - [英文合同](../pipelines/01-simulation-data.md#learn-english-contract)
 
@@ -499,6 +539,8 @@
 <summary>VLA 策略</summary>
 
 - [阅读全文](../pipelines/02-vla-policy.md)
+
+[范式论文与练习](../paper-guide.md#papers-lab-02-vla-policy)
 
 - [英文合同](../pipelines/02-vla-policy.md#learn-english-contract)
 
@@ -538,6 +580,8 @@
 
 - [阅读全文](../pipelines/03-world-model-planning.md)
 
+[范式论文与练习](../paper-guide.md#papers-lab-03-world-model-planning)
+
 - [英文合同](../pipelines/03-world-model-planning.md#learn-english-contract)
 
 - [目标与边界](../pipelines/03-world-model-planning.md#learn-scope)
@@ -575,6 +619,8 @@
 <summary>强化学习与后训练</summary>
 
 - [阅读全文](../pipelines/04-rl-post-training.md)
+
+[范式论文与练习](../paper-guide.md#papers-lab-04-rl-post-training)
 
 - [英文合同](../pipelines/04-rl-post-training.md#learn-english-contract)
 
@@ -614,6 +660,8 @@
 
 - [阅读全文](../pipelines/05-rfm-cross-embodiment.md)
 
+[范式论文与练习](../paper-guide.md#papers-lab-05-rfm-cross-embodiment)
+
 - [英文合同](../pipelines/05-rfm-cross-embodiment.md#learn-english-contract)
 
 - [目标与边界](../pipelines/05-rfm-cross-embodiment.md#learn-scope)
@@ -651,6 +699,8 @@
 <summary>具身推理与任务规划</summary>
 
 - [阅读全文](../pipelines/06-embodied-reasoning.md)
+
+[范式论文与练习](../paper-guide.md#papers-lab-06-embodied-reasoning)
 
 - [英文合同](../pipelines/06-embodied-reasoning.md#learn-english-contract)
 
@@ -690,6 +740,8 @@
 
 - [阅读全文](../pipelines/07-sim-to-real.md)
 
+[范式论文与练习](../paper-guide.md#papers-lab-07-sim-to-real)
+
 - [英文合同](../pipelines/07-sim-to-real.md#learn-english-contract)
 
 - [目标与边界](../pipelines/07-sim-to-real.md#learn-scope)
@@ -727,6 +779,8 @@
 <summary>灵巧手重定向</summary>
 
 - [阅读全文](../pipelines/08-dexterous-retargeting.md)
+
+[范式论文与练习](../paper-guide.md#papers-lab-08-dexterous-retargeting)
 
 - [英文合同](../pipelines/08-dexterous-retargeting.md#learn-english-contract)
 
@@ -767,6 +821,8 @@
 <summary>感知与状态估计</summary>
 
 - [阅读全文](../pipelines/09-perception-state-estimation.md)
+
+[范式论文与练习](../paper-guide.md#papers-lab-09-perception-state-estimation)
 
 - [英文合同](../pipelines/09-perception-state-estimation.md#learn-english-contract)
 
@@ -810,6 +866,8 @@
 
 - [阅读全文](../pipelines/10-navigation-locomotion.md)
 
+[范式论文与练习](../paper-guide.md#papers-lab-10-navigation-locomotion)
+
 - [英文合同](../pipelines/10-navigation-locomotion.md#learn-english-contract)
 
 - [目标与边界](../pipelines/10-navigation-locomotion.md#learn-scope)
@@ -851,6 +909,8 @@
 <summary>灵巧抓取与精细操作</summary>
 
 - [阅读全文](../pipelines/11-dexterous-manipulation.md)
+
+[范式论文与练习](../paper-guide.md#papers-lab-11-dexterous-manipulation)
 
 - [英文合同](../pipelines/11-dexterous-manipulation.md#learn-english-contract)
 
@@ -931,10 +991,14 @@
 
 - [阅读全文](../specializations/vla-zero-to-one-cn.md)
 
+[范式论文与练习](../paper-guide.md#papers-lab-vla-zero-to-one-cn)
+
 <details>
 <summary>VLA 入门</summary>
 
 - [阅读全文](../01-what-is-vla.md)
+
+[范式论文与练习](../paper-guide.md#papers-lab-01-what-is-vla)
 
 - [按当前问题继续](../01-what-is-vla.md#learn-choose-next)
 
@@ -946,6 +1010,8 @@
 <summary>VLA 知识框架图</summary>
 
 - [阅读全文](../31-vla-concept-map.md)
+
+[范式论文与练习](../paper-guide.md#papers-lab-31-vla-concept-map)
 
 - [先选一个问题，沿十个视角定位](../31-vla-concept-map.md#learn-reading-questions)
 
@@ -1043,6 +1109,8 @@
 
 - [阅读全文](../24-action-representation-and-tokenization.md)
 
+[范式论文与练习](../paper-guide.md#papers-lab-24-action-representation-and-tokenization)
+
 - [分清三个独立问题](../24-action-representation-and-tokenization.md#learn-independent-axes)
 
 - [本仓库的六类动作标签](../24-action-representation-and-tokenization.md#learn-action-labels)
@@ -1077,6 +1145,8 @@
 
 - [阅读全文](../21-vla-dataset-organization.md)
 
+[范式论文与练习](../paper-guide.md#papers-lab-21-vla-dataset-organization)
+
 - [从“红杯子放到左边”拆开一条样本](../21-vla-dataset-organization.md#learn-one-demonstration)
 
 - [三层合同：存储、模型与控制器](../21-vla-dataset-organization.md#learn-three-contracts)
@@ -1107,6 +1177,8 @@
 <summary>SmolVLA 微调</summary>
 
 - [阅读全文](../28-smolvla-gpu-finetuning-runbook.md)
+
+[范式论文与练习](../paper-guide.md#papers-lab-28-smolvla-gpu-finetuning-runbook)
 
 - [先分清三个不同的模型/实验](../28-smolvla-gpu-finetuning-runbook.md#learn-model-identities)
 
@@ -1141,6 +1213,8 @@
 <summary>机器人基础模型接口</summary>
 
 - [阅读全文](../23-robot-foundation-models.md)
+
+[范式论文与练习](../paper-guide.md#papers-lab-23-robot-foundation-models)
 
 - [为什么“加载模型”只完成一小步？](../23-robot-foundation-models.md#learn-loading-vs-running)
 
@@ -1178,6 +1252,8 @@
 
 - [阅读全文](../20-vla-deployment-guide.md)
 
+[范式论文与练习](../paper-guide.md#papers-lab-20-vla-deployment-guide)
+
 - [一个杯子任务为什么会部署失败？](../20-vla-deployment-guide.md#learn-deployment-failure)
 
 - [先写动作合同，再选择加速方案](../20-vla-deployment-guide.md#learn-action-contract)
@@ -1202,6 +1278,8 @@
 <summary>VLA 研究导读</summary>
 
 - [阅读全文](../30-vla-research-guide.md)
+
+[范式论文与练习](../paper-guide.md#papers-lab-30-vla-research-guide)
 
 - [先画五格，再选论文](../30-vla-research-guide.md#learn-model-reading-card)
 
@@ -1297,6 +1375,8 @@
 
 - [阅读全文](../specializations/wam-zero-to-one-cn.md)
 
+[范式论文与练习](../paper-guide.md#papers-lab-wam-zero-to-one-cn)
+
 - [术语与证据边界](../specializations/wam-zero-to-one-cn.md#learn-definitions)
 
 - [毕业合同](../specializations/wam-zero-to-one-cn.md#learn-exit-contract)
@@ -1373,6 +1453,8 @@
 
 - [阅读全文](../learning-paths/README_CN.md#foundation-models-vla)
 
+[范式论文与练习](../paper-guide.md#papers-lab-foundation-models-vla)
+
 - [基础课程](../learning-paths/README_CN.md#learn-foundation-models-vla-courses)
 
 - [管线顺序](../learning-paths/README_CN.md#learn-foundation-models-vla-pipelines)
@@ -1391,6 +1473,8 @@
 <summary>操作与模仿学习</summary>
 
 - [阅读全文](../learning-paths/README_CN.md#manipulation-imitation)
+
+[范式论文与练习](../paper-guide.md#papers-lab-manipulation-imitation)
 
 - [基础课程](../learning-paths/README_CN.md#learn-manipulation-imitation-courses)
 
@@ -1411,6 +1495,8 @@
 
 - [阅读全文](../learning-paths/README_CN.md#dexterity-teleoperation)
 
+[范式论文与练习](../paper-guide.md#papers-lab-dexterity-teleoperation)
+
 - [基础课程](../learning-paths/README_CN.md#learn-dexterity-teleoperation-courses)
 
 - [管线顺序](../learning-paths/README_CN.md#learn-dexterity-teleoperation-pipelines)
@@ -1429,6 +1515,8 @@
 <summary>导航与具身智能体</summary>
 
 - [阅读全文](../learning-paths/README_CN.md#navigation-embodied-agents)
+
+[范式论文与练习](../paper-guide.md#papers-lab-navigation-embodied-agents)
 
 - [基础课程](../learning-paths/README_CN.md#learn-navigation-embodied-agents-courses)
 
@@ -1449,6 +1537,8 @@
 
 - [阅读全文](../learning-paths/README_CN.md#humanoids-locomotion)
 
+[范式论文与练习](../paper-guide.md#papers-lab-humanoids-locomotion)
+
 - [基础课程](../learning-paths/README_CN.md#learn-humanoids-locomotion-courses)
 
 - [管线顺序](../learning-paths/README_CN.md#learn-humanoids-locomotion-pipelines)
@@ -1468,6 +1558,8 @@
 
 - [阅读全文](../learning-paths/README_CN.md#perception-world-models)
 
+[范式论文与练习](../paper-guide.md#papers-lab-perception-world-models)
+
 - [基础课程](../learning-paths/README_CN.md#learn-perception-world-models-courses)
 
 - [管线顺序](../learning-paths/README_CN.md#learn-perception-world-models-pipelines)
@@ -1486,6 +1578,8 @@
 <summary>仿真、数据与评测</summary>
 
 - [阅读全文](../learning-paths/README_CN.md#simulation-data-evaluation)
+
+[范式论文与练习](../paper-guide.md#papers-lab-simulation-data-evaluation)
 
 - [基础课程](../learning-paths/README_CN.md#learn-simulation-data-evaluation-courses)
 

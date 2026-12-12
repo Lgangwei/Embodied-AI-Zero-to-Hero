@@ -1,4 +1,5 @@
 ---
+title: "差分步长要平衡截断与舍入"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 用两个邻近位置估计 Jacobian 很方便，但点太远不够局部，太近又会相减丢精度。
 </div>
+
+[范式论文 · 1991 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-numerical-finite-difference-step)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；本二次函数的 D_h=2+h 在精确算术中成立。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;有限步长使差分偏离导数&quot;,&quot;caption&quot;:&quot;教学示意，非实测；本二次函数的 D_h=2+h 在精确算术中成立。&quot;,&quot;x_label&quot;:&quot;h (无量纲)&quot;,&quot;y_label&quot;:&quot;前向差分 (无量纲)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;D_h&quot;,&quot;points&quot;:[[0.001,2.001],[0.01,2.01],[0.1,2.1]]},{&quot;label&quot;:&quot;真实导数&quot;,&quot;points&quot;:[[0.001,2],[0.1,2]]}]}"></div>
+
 - 差分曲线与水平线的竖向距离就是截断误差。
 - 图没有画极小步长区间，不能据此否认舍入误差。
 
@@ -120,6 +125,37 @@ hide:
 不可以，h=1 表示 1 rad；1° 应先转换为 π/180 rad，导数单位也随输入单位决定。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1991</p>
+
+## 6 · 带着问题读论文
+
+[What Every Computer Scientist Should Know About Floating-Point Arithmetic ↗](https://docs.oracle.com/cd/E19059-01/stud.10/819-0499/ncg_goldberg.html)
+
+**原文看哪里**　先读舍入误差，再看相消的例子，区分相减之前已丢失的有效位和相减后暴露出来的误差。
+
+<div class="field-task"><b>迁移练习</b><p>用前向差分估计 x² 在 1 处的导数。令 h 从 10⁻¹ 逐次缩小到 10⁻¹⁶，绘制绝对误差，解释最小步长为何可能偏离真值 2。</p></div>
+
+**结论边界**　此链接为经授权编辑的论文重印本。具体舍入结果还取决于精度、舍入模式和求值顺序。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Read the discussion of rounding, then the cancellation examples. Separate information lost before a subtraction from error exposed by that subtraction.
+
+**Try**　Estimate the derivative of x² at 1 by forward differences. Sweep h from 10⁻¹ to 10⁻¹⁶ and plot absolute error. Why can the smallest step miss the true value 2?
+
+**Scope**　This is an authorized edited reprint. Actual rounding depends on precision, rounding mode and evaluation order.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-math-numerical-stability)
 
 </section>
 

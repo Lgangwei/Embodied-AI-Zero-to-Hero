@@ -1,4 +1,5 @@
 ---
+title: "一根腱绳可能同时驱动多个关节"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 两个关节会动，不代表你能独立指定它们的力矩；同一根腱绳把它们耦合起来。
 </div>
+
+[范式论文 · 2013 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-actuation-tendon-moment-arm)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；两个力臂与正方向已明确。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;相同拉力产生固定力矩比例&quot;,&quot;caption&quot;:&quot;教学示意，非实测；两个力臂与正方向已明确。&quot;,&quot;labels&quot;:[&quot;关节 1&quot;,&quot;关节 2&quot;],&quot;values&quot;:[0.2,0.4],&quot;axis_label&quot;:&quot;屈曲力矩 (N·m)&quot;,&quot;note&quot;:&quot;同一个 20 N 输入产生两根柱；不能独立拖动其中一根。&quot;}"></div>
+
 - 2:1 的力矩比来自力臂比，不来自算法偏好。
 - 真实腱路可能随姿态改变力臂，还可能存在松弛和摩擦。
 
@@ -117,6 +122,37 @@ F 翻倍到 40 N 时，能否只让 τ1 翻倍？
 不能；在本常力臂模型下两者都翻倍，变成 (0.4,0.8) N·m。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2013</p>
+
+## 6 · 带着问题读论文
+
+[Decoupled torque control of tendon-driven fingers with tension management ↗](https://doi.org/10.1177/0278364912468302)
+
+**原文看哪里**　对比 Robonaut 2 的腱空间与关节空间控制，沿张力分配步骤找出各条腱的上下界。
+
+<div class="field-task"><b>迁移练习</b><p>用 20 N 张力和 1、2 cm 力臂画出两关节的力矩对。若只想改变第一个关节的力矩，单独调整这一条腱够吗？</p></div>
+
+**结论边界**　论文研究多腱系统。单腱练习只能展示耦合关系，不能体现多余驱动带来的分配自由度。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Compare tendon-space and joint-space control on Robonaut 2. Locate each tendon’s limits in the tension allocation step.
+
+**Try**　Plot the torque pair for 20 N tension and moment arms of 1 and 2 cm. Can this tendon alone change only the first joint torque?
+
+**Scope**　The paper studies multiple tendons. A single-tendon exercise shows coupling but lacks the allocation freedom of a redundant drive.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-robot-actuation-transmission)
 
 </section>
 

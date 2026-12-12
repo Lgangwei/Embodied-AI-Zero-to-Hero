@@ -1,5 +1,7 @@
 # VLA 从零到一：算法、选型与证据
 
+[论文导读与练习 · π₀.₅ 的子任务预测与连续动作生成](../paper-guide.md#papers-lab-vla-zero-to-one-cn)
+
 **逐点细解：**[神经网络](../knowledge-atlas/learning-neural-networks/index.md) → [Transformer 与多模态](../knowledge-atlas/learning-transformers-multimodal/index.md) → [动作表示](../knowledge-atlas/learning-action-representations/index.md) → [VLA](../knowledge-atlas/learning-vla/index.md)。每一步都有手算例子、图和自测。
 
 **[English](vla-zero-to-one.md) · 简体中文 · [专项首页](README_CN.md)**

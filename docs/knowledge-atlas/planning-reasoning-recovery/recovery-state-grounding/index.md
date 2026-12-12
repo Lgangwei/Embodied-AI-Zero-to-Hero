@@ -1,4 +1,5 @@
 ---
+title: "计划应引用带时间戳的当前证据"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 一分钟前看见杯子在桌角，不足以决定现在往那里伸手。
 </div>
+
+[范式论文 · 2022 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-recovery-state-grounding)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学过期状态例子。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;观测年龄与命令时刻&quot;,&quot;caption&quot;:&quot;教学过期状态例子。&quot;,&quot;unit&quot;:&quot;s&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;杯子观测&quot;,&quot;start&quot;:7,&quot;end&quot;:7.05},{&quot;label&quot;:&quot;允许使用窗口&quot;,&quot;start&quot;:7,&quot;end&quot;:7.5},{&quot;label&quot;:&quot;当前决策&quot;,&quot;start&quot;:10,&quot;end&quot;:10.05}],&quot;note&quot;:&quot;统一时钟；0.5 s只是本例配置，不是安全标准。&quot;}"></div>
+
 - 当前决策位于有效窗口之外，应先获取新证据。
 - 时间戳新鲜不保证测量准确，校准和遮挡仍需检查。
 
@@ -118,6 +123,37 @@ hide:
 不一定；阈值需根据事实稳定性与任务风险设计，本例阈值只针对会被移动的杯子。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2022</p>
+
+## 6 · 带着问题读论文
+
+[Inner Monologue: Embodied Reasoning through Planning with Language Models ↗](https://arxiv.org/abs/2207.05608)
+
+**原文看哪里**　顺着一次失败案例，区分任务指令、场景描述和成功反馈。检查环境反馈如何改变下一次规划。
+
+<div class="field-task"><b>迁移练习</b><p>用同一张旧图和一张抓取后的新图各写一句反馈，标出哪条证据足以支持“杯子已拿起”。</p></div>
+
+**结论边界**　反馈可以改变规划，但成功检测本身也会出错。下面的时间窗和重试预算是课程设计练习。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow a failure example. Separate the instruction, scene description and success feedback, then see how feedback changes the next plan.
+
+**Try**　Write feedback from an old frame and a post-grasp frame. Which observation supports the claim that the cup was lifted?
+
+**Scope**　Feedback may change a plan even when a detector is wrong. The timing and retry rules below are design exercises.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-planning-reasoning-recovery)
 
 </section>
 

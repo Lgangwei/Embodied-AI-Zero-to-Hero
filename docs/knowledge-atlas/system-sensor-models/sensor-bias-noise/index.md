@@ -1,4 +1,5 @@
 ---
+title: "平均能减噪，却不能自动去偏差"
 hide:
   - navigation
 ---
@@ -9,17 +10,19 @@ hide:
 [知识目录](../../index.md) / [传感器模型与观测语义](../index.md)
 </nav>
 
-<p class="study-eyebrow">L2 · 本章第 3 / 4 节</p>
+<p class="study-eyebrow">L2 · 本章第 5 / 6 节</p>
 
 # 平均能减噪，却不能自动去偏差
 
-<div class="study-lesson" data-study-id="sensor-bias-noise" data-study-title="平均能减噪，却不能自动去偏差" data-study-chapter="system-sensor-models" data-study-position="3" data-study-total="4"></div>
+<div class="study-lesson" data-study-id="sensor-bias-noise" data-study-title="平均能减噪，却不能自动去偏差" data-study-chapter="system-sensor-models" data-study-position="5" data-study-total="6"></div>
 
 <div class="study-lead" markdown="1">
 **Bias and measurement noise**
 
 每次测量都很接近，却总比尺子长 0.1 m，说明重复性好不等于测量准确。
 </div>
+
+[范式论文 · 2012 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-sensor-bias-noise)
 
 <a id="lesson-prerequisites"></a>
 
@@ -71,6 +74,8 @@ hide:
 </picture>
 <figcaption>教学示意，非实测；编号之间的连线不表示连续运动。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;围绕错误中心的稳定读数&quot;,&quot;caption&quot;:&quot;教学示意，非实测；编号之间的连线不表示连续运动。&quot;,&quot;x_label&quot;:&quot;测量编号 (次)&quot;,&quot;y_label&quot;:&quot;距离 (m)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;三次读数&quot;,&quot;points&quot;:[[1,1.08],[2,1.1],[3,1.12]]},{&quot;label&quot;:&quot;参考值&quot;,&quot;points&quot;:[[1,1],[3,1]]},{&quot;label&quot;:&quot;读数均值&quot;,&quot;points&quot;:[[1,1.1],[3,1.1]]}]}"></div>
 
 - 读数到均值的差是波动，均值到参考线的差是偏差估计。
 - 仅三个教学读数不足以描述长时间漂移或真实误差分布。
@@ -125,6 +130,37 @@ hide:
 
 </section>
 
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2012</p>
+
+## 6 · 带着问题读论文
+
+[Accuracy and Resolution of Kinect Depth Data for Indoor Mapping Applications ↗](https://doi.org/10.3390/s120201437)
+
+**原文看哪里**　先读视差到深度的几何模型，再对照图 10 的平面拟合残差、理论随机误差和深度分辨率。
+
+<div class="field-task"><b>迁移练习</b><p>把本节三次测距都减去 0.10 m。记录均值与标准差各自如何变化，再判断图 10 中的标准差能否单独揭示恒定偏差。</p></div>
+
+**结论边界**　原文测量的是特定 Kinect 传感器。换用其他深度相机后，需重新测量误差随距离变化的规律。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Read the disparity-to-depth geometry, then compare plane-fit residuals, predicted random error and depth resolution in Figure 10.
+
+**Try**　Subtract 0.10 m from each of the three readings. Track the mean and standard deviation. Can the dispersion plotted in Figure 10 reveal a constant bias on its own?
+
+**Scope**　The measurements concern a particular Kinect. Recheck the error-versus-distance curve for a different depth camera.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-system-sensor-models)
+
+</section>
+
 <a id="lesson-sources"></a>
 
 <details class="study-sources" markdown="1">
@@ -136,7 +172,7 @@ hide:
 
 <nav class="study-pagination" aria-label="相邻小节" markdown="1">
 
-[← 轴向深度与射线距离不能混用](../sensor-depth-versus-range/index.md)
+[← 用顶点编号拼出三角网格](../sensor-triangle-mesh/index.md)
 
 [采样太慢会把真实振荡看成静止 →](../sensor-sampling-aliasing/index.md)
 

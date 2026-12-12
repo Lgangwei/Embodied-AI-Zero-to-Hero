@@ -1,4 +1,5 @@
 ---
+title: "滤波、融合与状态估计"
 hide:
   - toc
 ---
@@ -60,6 +61,13 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [A New Approach to Linear Filtering and Prediction Problems ↗](https://doi.org/10.1115/1.3662552) · 1960　从状态转移追到误差协方差的递推，再看协方差如何确定滤波器系数，最后代回一维更新。
+- [Observing the State of a Linear System ↗](https://doi.org/10.1109/TME.1964.4323124) · 1964　关注观测器如何结合已知输入和测得输出重建其余状态，区分直接测量量与推断量。
+
+[按问题对照阅读](../../paper-guide.md#papers-system-state-estimation)
 
 ## 前置知识
 

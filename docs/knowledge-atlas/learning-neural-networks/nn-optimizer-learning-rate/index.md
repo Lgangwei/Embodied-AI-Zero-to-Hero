@@ -1,4 +1,5 @@
 ---
+title: "优化器：沿梯度走多大一步"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 梯度告诉局部上升方向，优化器还需决定怎样、以多大步子修改参数。
 </div>
+
+[范式论文 · 2014 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-nn-optimizer-learning-rate)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>解析二次函数上的教学梯度下降；点间连线仅标记迭代顺序。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;同一损失的迭代下降&quot;,&quot;caption&quot;:&quot;解析二次函数上的教学梯度下降；点间连线仅标记迭代顺序。&quot;,&quot;x_label&quot;:&quot;优化步（步）&quot;,&quot;y_label&quot;:&quot;损失（无量纲）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;η=0.25&quot;,&quot;points&quot;:[[0,2],[1,1.125],[2,0.6328125],[3,0.35595703125]]}]}"></div>
+
 - 每个点来自更新参数后的重新计算。
 - 这条简单曲线不能保证深度策略训练同样单调。
 
@@ -119,6 +124,37 @@ hide:
 w1=−4，损失8，比初始2更大；更新方向正确也可能因步长过大失败。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2014</p>
+
+## 6 · 带着问题读论文
+
+[Adam: A Method for Stochastic Optimization ↗](https://arxiv.org/abs/1412.6980)
+
+**原文看哪里**　对照算法 1 追踪梯度的一阶矩和二阶原点矩，再看偏差校正如何影响第一步更新。
+
+<div class="field-task"><b>迁移练习</b><p>令初始梯度为 2，在同一学习率下手算普通梯度下降与 Adam 第一步，说明偏差校正后分母有何作用。</p></div>
+
+**结论边界**　Adam 的二阶原点矩来自梯度平方。它与损失函数的 Hessian 含义不同。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow the first and second raw gradient moments in Algorithm 1. Check how bias correction changes the first update.
+
+**Try**　With initial gradient 2 and equal learning rates, compare the first gradient-descent and Adam updates. Explain the corrected denominator.
+
+**Scope**　Adam uses squared gradients for its second raw moment. This quantity differs from the loss Hessian.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-neural-networks)
 
 </section>
 

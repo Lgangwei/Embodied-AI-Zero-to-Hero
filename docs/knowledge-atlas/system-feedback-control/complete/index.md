@@ -64,6 +64,8 @@ Feedback, trajectories, and saturation · 本页拆成 **4 个小知识点**。
 <figcaption>离散教学样本；连线仅用于读数，不表示步间连续运动。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;负反馈逐步减小误差&quot;,&quot;caption&quot;:&quot;离散教学样本；连线仅用于读数，不表示步间连续运动。&quot;,&quot;x_label&quot;:&quot;控制步（步）&quot;,&quot;y_label&quot;:&quot;位置（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;k=0.5&quot;,&quot;points&quot;:[[0,0],[1,0.5],[2,0.75],[3,0.875]]},{&quot;label&quot;:&quot;目标&quot;,&quot;points&quot;:[[0,1],[3,1]]}]}"></div>
+
 - 每一步离目标更近，但修正步长逐渐减小。
 - 没有真实执行器或延迟，图不能证明机器人闭环稳定。
 
@@ -102,6 +104,10 @@ Feedback, trajectories, and saturation · 本页拆成 **4 个小知识点**。
 
 </details>
 
+**范式论文 · 2001**　[The future of PID control ↗](https://doi.org/10.1016/S0967-0661%2801%2900062-4)
+
+用同一初值分别按目标减实测、实测减目标更新两步，逐次算误差绝对值。哪种接线让偏差缩小？ [查看导读与适用范围](../control-negative-feedback/index.md#lesson-paper)
+
 **原始资料：**[Modern Robotics: Second-Order Error Dynamics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-2-2-2-second-order-error-dynamics/)
 
 <a id="control-pd-damping"></a>
@@ -138,6 +144,8 @@ Feedback, trajectories, and saturation · 本页拆成 **4 个小知识点**。
 <figcaption>只展示一次教学计算，不是控制器调参曲线。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;PD控制力的两项贡献&quot;,&quot;caption&quot;:&quot;只展示一次教学计算，不是控制器调参曲线。&quot;,&quot;labels&quot;:[&quot;位置项P&quot;,&quot;速度项D&quot;,&quot;总力&quot;],&quot;values&quot;:[0.4,-0.8,-0.4],&quot;axis_label&quot;:&quot;控制力（N）&quot;,&quot;note&quot;:&quot;负值表示与定义的正方向相反；不是负的力大小。&quot;}"></div>
+
 - 两项可以方向相反，总力不一定指向目标。
 - 单时刻的力分解无法判定整个闭环轨迹是否稳定。
 
@@ -172,6 +180,10 @@ Feedback, trajectories, and saturation · 本页拆成 **4 个小知识点**。
 D项变为+0.8 N，总力1.2 N；它反对离开目标的运动方向。
 
 </details>
+
+**范式论文 · 2001**　[The future of PID control ↗](https://doi.org/10.1016/S0967-0661%2801%2900062-4)
+
+固定目标与当前位置，将运动速度从 0.2 改为 −0.2 m/s。分别写出比例力和阻尼力，检查哪项随运动方向反转。 [查看导读与适用范围](../control-pd-damping/index.md#lesson-paper)
 
 **原始资料：**[Modern Robotics: Second-Order Error Dynamics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-2-2-2-second-order-error-dynamics/)
 
@@ -208,6 +220,8 @@ D项变为+0.8 N，总力1.2 N；它反对离开目标的运动方向。
 </picture>
 <figcaption>教学限幅函数，边界值不是任何硬件的允许值。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;力命令的裁剪映射&quot;,&quot;caption&quot;:&quot;教学限幅函数，边界值不是任何硬件的允许值。&quot;,&quot;x_label&quot;:&quot;请求力（N）&quot;,&quot;y_label&quot;:&quot;执行力（N）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;±2 N教学限幅&quot;,&quot;points&quot;:[[-4,-2],[-2,-2],[0,0],[2,2],[4,2]]}]}"></div>
 
 - 两端平台说明请求继续增加而执行量不再增加。
 - 这条静态曲线没有表达电机热限制或响应延迟。
@@ -246,6 +260,10 @@ D项变为+0.8 N，总力1.2 N；它反对离开目标的运动方向。
 
 </details>
 
+**范式论文 · 1989**　[Integrator Windup and How to Avoid It ↗](https://doi.org/10.23919/ACC.1989.4790464)
+
+为五个请求各写一行，记录请求力、限幅后的力及两者之差。若再加入积分器，哪些时刻需要关注持续累积？ [查看导读与适用范围](../control-actuator-saturation/index.md#lesson-paper)
+
 **原始资料：**[MuJoCo XML reference: actuator limits](https://mujoco.readthedocs.io/en/stable/XMLreference.html#actuator)
 
 <a id="control-trajectory-time-scaling"></a>
@@ -281,6 +299,8 @@ D项变为+0.8 N，总力1.2 N；它反对离开目标的运动方向。
 </picture>
 <figcaption>标注点来自教学三次函数；点间连线仅辅助读数。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;同一路径的三次时间标度&quot;,&quot;caption&quot;:&quot;标注点来自教学三次函数；点间连线仅辅助读数。&quot;,&quot;x_label&quot;:&quot;时间（s）&quot;,&quot;y_label&quot;:&quot;目标位置（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;T=2 s&quot;,&quot;points&quot;:[[0,0],[0.5,0.15625],[1,0.5],[1.5,0.84375],[2,1]]}]}"></div>
 
 - 中段位置变化快于两端，对应不同目标速度。
 - 稀疏位置点不能替代连续时间导数与限制检查。
@@ -318,6 +338,10 @@ D项变为+0.8 N，总力1.2 N；它反对离开目标的运动方向。
 0.375 m/s；时间放大两倍使速度缩小两倍，加速度缩小四倍。
 
 </details>
+
+**范式论文 · 1985**　[Time-Optimal Control of Robotic Manipulators Along Specified Paths ↗](https://doi.org/10.1177/027836498500400301)
+
+保持同一归一化路径，把总时长从 2 s 缩到 1 s。在同一进度处比较速度与加速度各放大几倍，再标出要重新核对的执行器约束。 [查看导读与适用范围](../control-trajectory-time-scaling/index.md#lesson-paper)
 
 **原始资料：**[Modern Robotics: Point-to-Point Trajectories](https://modernrobotics.northwestern.edu/nu-gm-book-resource/9-1-and-9-2-point-to-point-trajectories-part-1-of-2/)
 

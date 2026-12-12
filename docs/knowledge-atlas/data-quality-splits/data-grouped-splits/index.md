@@ -1,4 +1,5 @@
 ---
+title: "切分单位：相邻帧不能伪装成独立测试"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 同一段演示相邻帧几乎相同，随机按帧切分会让测试集包含训练画面的近似副本。
 </div>
+
+[范式论文 · 2022 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-data-grouped-splits)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ episode、泛化
 <figcaption>教学数据分配表。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;按场景隔离而非随机拆帧&quot;,&quot;caption&quot;:&quot;教学数据分配表。&quot;,&quot;values&quot;:[[100,100,0,0],[0,0,100,100]],&quot;row_labels&quot;:[&quot;训练集&quot;,&quot;测试集&quot;],&quot;column_labels&quot;:[&quot;A回合1&quot;,&quot;A回合2&quot;,&quot;B回合1&quot;,&quot;B回合2&quot;],&quot;note&quot;:&quot;单元为帧数；零表示该组未分配给该数据集。&quot;}"></div>
+
 - 同一场景的回合全部位于同一侧。
 - 该表没有验证图像重复或标注质量，仍需额外检查。
 
@@ -117,6 +122,37 @@ episode、泛化
 不能；相同类别甚至同一物体可能同时出现在两侧，需另做类别隔离评估。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2022</p>
+
+## 6 · 带着问题读论文
+
+[Leakage and the Reproducibility Crisis in ML-based Science ↗](https://arxiv.org/abs/2207.07048)
+
+**原文看哪里**　查找文中的泄漏分类，分别追踪样本相关性和预处理统计量如何让测试信息进入训练。
+
+<div class="field-task"><b>迁移练习</b><p>给场景 A、B 各分配两个回合编号。分别按帧和按场景切分，数一数有多少回合同时出现在两侧。</p></div>
+
+**结论边界**　文章跨多个科学领域。机器人回合、相机和场景的分组方案要依据实际泛化问题确定。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Use the leakage taxonomy to trace two routes from test to training data, dependence among examples and shared preprocessing statistics.
+
+**Try**　Assign two episode IDs to each of scenes A and B. Split by frame and by scene, then count episode IDs on both sides.
+
+**Scope**　The survey spans scientific domains. Group robot episodes, cameras or scenes according to the specific generalization question.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-data-quality-splits)
 
 </section>
 

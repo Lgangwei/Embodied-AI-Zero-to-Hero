@@ -1,4 +1,5 @@
 ---
+title: "MPC只执行当前一步，再用新状态重算"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 预测很远帮助比较后果，但只执行一小段能尽快吸收新观测。
 </div>
+
+[范式论文 · 2018 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-world-mpc)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学两步MPC的信息顺序。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;预测窗口随观测前移&quot;,&quot;caption&quot;:&quot;教学两步MPC的信息顺序。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;当前状态&quot;,&quot;detail&quot;:&quot;x=0&quot;},{&quot;label&quot;:&quot;比较两序列&quot;,&quot;detail&quot;:&quot;A代价0.2，B代价1.05&quot;},{&quot;label&quot;:&quot;仅执行首步&quot;,&quot;detail&quot;:&quot;命令a=1&quot;},{&quot;label&quot;:&quot;实测并重算&quot;,&quot;detail&quot;:&quot;从x=0.8开始新窗口&quot;}]}"></div>
+
 - “仅执行首步”与“预测两步”是两个独立长度。
 - 图没有保证候选集完备、优化实时或约束在真实环境成立。
 
@@ -107,6 +112,37 @@ hide:
 前者重观测更稀疏、后段依据更旧状态；后者算力开销更频繁，但更早利用反馈。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2018</p>
+
+## 6 · 带着问题读论文
+
+[Learning Latent Dynamics for Planning from Pixels ↗](https://arxiv.org/abs/1811.04551)
+
+**原文看哪里**　沿 PlaNet 的观测更新与隐空间预测两条路径追踪状态。阅读规划伪代码，找出候选动作序列如何评分，以及实际返回哪一步。
+
+<div class="field-task"><b>迁移练习</b><p>选出两步最优序列，只执行首步。把实测位置替换为 0.8 m，重算到 2 m 目标还需移动多少。</p></div>
+
+**结论边界**　规划器在模型里比较未来。真实执行误差还取决于新观测如何修正状态。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace observation updates and latent predictions in PlaNet. Find how the planner scores candidate sequences and which action it returns.
+
+**Try**　Choose a two-step sequence and execute only the first action. Replan the remaining displacement to 2 m from a measured position of 0.8 m.
+
+**Scope**　The planner compares imagined futures. Real execution also depends on correcting the state with fresh observations.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-planning-world-models)
 
 </section>
 

@@ -1,4 +1,5 @@
 ---
+title: "同名文件不等于同一份数据"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 两个目录都叫 dataset_v1，内容却可能不同；摘要用于核对内容身份，而不是证明内容科学正确。
 </div>
+
+[范式论文 · 2020 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-workflow-content-identity)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；不展示伪造摘要值。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;名称、字节与身份是三件事&quot;,&quot;caption&quot;:&quot;教学示意，非实测；不展示伪造摘要值。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;原文件与改名副本&quot;,&quot;lines&quot;:[&quot;名称不同&quot;,&quot;字节均为 abc&quot;,&quot;内容摘要相同&quot;]},{&quot;title&quot;:&quot;同名但改内容&quot;,&quot;lines&quot;:[&quot;名称均为 data.txt&quot;,&quot;字节 abc 与 abcd&quot;,&quot;内容摘要不同&quot;]}]}"></div>
+
 - 左侧名称变化不影响内容标识，右侧同名不能保证一致。
 - 摘要不提供传感器标定、成功标准或伦理合规证据。
 
@@ -107,6 +112,37 @@ hide:
 不能；只能发现整体不同。要定位帧级变化，需要包内文件清单和各文件摘要。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2020</p>
+
+## 6 · 带着问题读论文
+
+[Improving Reproducibility in Machine Learning Research (A Report from the NeurIPS 2019 Reproducibility Program) ↗](https://arxiv.org/abs/2003.12206)
+
+**原文看哪里**　查找论文中的可复现性清单，分别标出复用代码、确认数据和解释实验结果所需的信息。
+
+<div class="field-task"><b>迁移练习</b><p>将论文的数据可追溯要求落到两份同名文件上。比较字节内容与摘要值，再说明为何还要记录预处理脚本版本。</p></div>
+
+**结论边界**　清单帮助披露实验条件。哈希值、记录格式和数值容差是本课选择的实现。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Read the reproducibility checklist and separate the information needed to rerun code, identify data and interpret results.
+
+**Try**　Apply dataset traceability to two identically named files. Compare their bytes and hashes, then explain why the preprocessing code version still matters.
+
+**Scope**　The checklist supports disclosure. Hashes, record formats and numerical tolerances are implementation choices in this lesson.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-computing-experiment-workflow)
 
 </section>
 

@@ -31,6 +31,8 @@ python scripts/run_learning_path.py --validate
 <a id="foundation-models-vla"></a>
 ## 1. 基础模型与 VLA
 
+[论文导读与练习 · π₀ 中从视觉到动作专家的信息流](../paper-guide.md#papers-lab-foundation-models-vla)
+
 **研究问题：** 如何让语言、视觉与机器人状态产生有效的闭环动作？
 
 - <a id="learn-foundation-models-vla-courses" data-tree-en="Prerequisite lessons" data-tree-zh="基础课程"></a> **基础课程：** [深度学习](../foundations/03-deep-learning-basics.md)、[Transformer](../foundations/04-transformer-basics.md)、[数据与训练](../foundations/10-dataset-and-training.md)、[评测](../foundations/14-evaluation-and-reproducibility.md)
@@ -42,6 +44,8 @@ python scripts/run_learning_path.py --validate
 
 <a id="manipulation-imitation"></a>
 ## 2. 操作与模仿学习
+
+[论文导读与练习 · robomimic 中不同熟练度的示范](../paper-guide.md#papers-lab-manipulation-imitation)
 
 **研究问题：** 如何把示范转化为稳健的操作策略？
 
@@ -55,6 +59,8 @@ python scripts/run_learning_path.py --validate
 <a id="dexterity-teleoperation"></a>
 ## 3. 灵巧操作、重定向与遥操作
 
+[论文导读与练习 · SPIDER 的虚拟接触引导](../paper-guide.md#papers-lab-dexterity-teleoperation)
+
 **研究问题：** 如何把人手运动迁移到机器人手，并区分几何、接触与任务证据？
 
 - <a id="learn-dexterity-teleoperation-courses" data-tree-en="Prerequisite lessons" data-tree-zh="基础课程"></a> **基础课程：** [SE(3)](../foundations/06-se3-and-rotation.md)、[运动学与 IK](../foundations/07-fk-jacobian-ik.md)、[优化](../foundations/11-probability-and-optimization.md)、[感知与传感器](../foundations/12-perception-and-sensors.md)
@@ -66,6 +72,8 @@ python scripts/run_learning_path.py --validate
 
 <a id="navigation-embodied-agents"></a>
 ## 4. 导航与具身智能体
+
+[论文导读与练习 · Active Neural SLAM 的全局目标与局部策略](../paper-guide.md#papers-lab-navigation-embodied-agents)
 
 **研究问题：** 智能体如何在长时程中估计状态、规划、行动、恢复并重规划？
 
@@ -79,6 +87,8 @@ python scripts/run_learning_path.py --validate
 <a id="humanoids-locomotion"></a>
 ## 5. 人形机器人与运动控制
 
+[论文导读与练习 · ANYmal 的速度跟踪与跌倒恢复](../paper-guide.md#papers-lab-humanoids-locomotion)
+
 **研究问题：** 运动策略如何跟踪指令、恢复并保持在安全包络内？
 
 - <a id="learn-humanoids-locomotion-courses" data-tree-en="Prerequisite lessons" data-tree-zh="基础课程"></a> **基础课程：** [SE(3)](../foundations/06-se3-and-rotation.md)、[运动学](../foundations/07-fk-jacobian-ik.md)、[控制](../foundations/08-control-basics.md)、[MuJoCo](../foundations/09-mujoco-basics.md)、[系统与安全](../foundations/13-robot-systems-and-safety.md)、[评测](../foundations/14-evaluation-and-reproducibility.md)
@@ -91,6 +101,8 @@ python scripts/run_learning_path.py --validate
 <a id="perception-world-models"></a>
 ## 6. 感知与世界模型
 
+[论文导读与练习 · PETS 如何区分两类预测不确定性](../paper-guide.md#papers-lab-perception-world-models)
+
 **研究问题：** 如何把不确定观测转化为状态估计与有用的预测 rollout？
 
 - <a id="learn-perception-world-models-courses" data-tree-en="Prerequisite lessons" data-tree-zh="基础课程"></a> **基础课程：** [坐标系](../foundations/05-coordinate-transform.md)、[概率](../foundations/11-probability-and-optimization.md)、[感知与传感器](../foundations/12-perception-and-sensors.md)、[评测](../foundations/14-evaluation-and-reproducibility.md)
@@ -102,6 +114,8 @@ python scripts/run_learning_path.py --validate
 
 <a id="simulation-data-evaluation"></a>
 ## 7. 仿真、数据与评测
+
+[论文导读与练习 · SIMPLER 中的仿真与实机策略排名](../paper-guide.md#papers-lab-simulation-data-evaluation)
 
 **研究问题：** 实验如何产生可追溯的数据与经得住比较的证据？
 

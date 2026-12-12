@@ -58,6 +58,8 @@ Cross-embodiment adaptation and robot foundation models · 本页拆成 **4 个�
 <figcaption>教学单位转换；每一步都保留物理语义。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;速度到位移的适配&quot;,&quot;caption&quot;:&quot;教学单位转换；每一步都保留物理语义。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;A：速度&quot;,&quot;detail&quot;:&quot;0.2 m/s&quot;},{&quot;label&quot;:&quot;乘周期&quot;,&quot;detail&quot;:&quot;×0.1 s = 0.02 m&quot;},{&quot;label&quot;:&quot;B：位移&quot;,&quot;detail&quot;:&quot;20 mm&quot;}]}"></div>
+
 - 箭头表示解码与单位转换，不是神经网络自动理解单位。
 - 图只比较单轴，旋转、夹爪和参考坐标系还需单独定义。
 
@@ -81,6 +83,10 @@ Cross-embodiment adaptation and robot foundation models · 本页拆成 **4 个�
 10 mm；同一速度下周期减半，每步位移也减半，不能沿用20。
 
 </details>
+
+**范式论文 · 2023**　[Open X-Embodiment: Robotic Learning Datasets and RT-X Models ↗](https://arxiv.org/abs/2310.08864)
+
+为两台机器人的第一个动作分量标注物理量、参考系和单位。三项中哪一项缺失时无法直接合并？ [查看导读与适用范围](../cross-action-semantics/index.md#lesson-paper)
 
 **原始资料：**[ROS REP-103：单位与坐标约定](https://github.com/ros-infrastructure/rep/blob/master/rep-0103.rst) · [Open X-Embodiment 作者项目](https://robotic-transformer-x.github.io/)
 
@@ -118,6 +124,8 @@ Cross-embodiment adaptation and robot foundation models · 本页拆成 **4 个�
 <figcaption>教学二值有效性矩阵。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;读数相同，观测有效性不同&quot;,&quot;caption&quot;:&quot;教学二值有效性矩阵。&quot;,&quot;values&quot;:[[1,1],[1,0]],&quot;row_labels&quot;:[&quot;机器人A&quot;,&quot;机器人B&quot;],&quot;column_labels&quot;:[&quot;传感器1&quot;,&quot;传感器2&quot;],&quot;note&quot;:&quot;1=有效观测，0=缺失；颜色不代表距离大小。&quot;}"></div>
+
 - 先读B右下角的0：这里是缺失，不是零距离。
 - 矩阵不证明模型已学会鲁棒处理mask，需要单独评测。
 
@@ -151,6 +159,10 @@ Cross-embodiment adaptation and robot foundation models · 本页拆成 **4 个�
 只有接口严格保证-1不可能出现且所有下游统一识别时才可作特殊编码；显式mask更清楚。
 
 </details>
+
+**范式论文 · 2024**　[Octo: An Open-Source Generalist Robot Policy ↗](https://arxiv.org/abs/2405.12213)
+
+画出腕部相机缺失和相机拍到全黑画面两种输入。指出应在哪一步保留传感器可用标志。 [查看导读与适用范围](../cross-observation-mask/index.md#lesson-paper)
 
 **原始资料：**[Open X-Embodiment 作者项目](https://robotic-transformer-x.github.io/)
 
@@ -188,6 +200,8 @@ Cross-embodiment adaptation and robot foundation models · 本页拆成 **4 个�
 <figcaption>教学动作块覆盖时间，不表示实测延迟。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;相同步数，不同时长&quot;,&quot;caption&quot;:&quot;教学动作块覆盖时间，不表示实测延迟。&quot;,&quot;unit&quot;:&quot;s&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;A：4步×0.1&quot;,&quot;start&quot;:0,&quot;end&quot;:0.4},{&quot;label&quot;:&quot;B：4步×0.05&quot;,&quot;start&quot;:0,&quot;end&quot;:0.2},{&quot;label&quot;:&quot;B：8步×0.05&quot;,&quot;start&quot;:0,&quot;end&quot;:0.4}],&quot;note&quot;:&quot;时间零点为首个命令开始；每条命令零阶保持。&quot;}"></div>
+
 - A和B的8步区间对齐，B的4步区间只覆盖一半。
 - 时间对齐不保证执行器带宽、延迟和接触行为相同。
 
@@ -222,6 +236,10 @@ A的夹爪关闭事件可用线性插值成半关闭事件吗？
 不能默认这样做；离散事件应保留发生时刻，并依据目标夹爪协议映射。
 
 </details>
+
+**范式论文 · 2023**　[Open X-Embodiment: Robotic Learning Datasets and RT-X Models ↗](https://arxiv.org/abs/2310.08864)
+
+同一个 0.2 秒片段分别以 5 Hz 和 20 Hz 控制。计算动作区间数，再说明复制增量会怎样改变总位移。 [查看导读与适用范围](../cross-rate-resampling/index.md#lesson-paper)
 
 **原始资料：**[Open X-Embodiment 作者项目](https://robotic-transformer-x.github.io/) · [ROS REP-103：单位与坐标约定](https://github.com/ros-infrastructure/rep/blob/master/rep-0103.rst)
 
@@ -259,6 +277,8 @@ A的夹爪关闭事件可用线性插值成半关闭事件吗？
 <figcaption>教学线性解码结果，不代表性能比较。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;同一个u产生不同关节角&quot;,&quot;caption&quot;:&quot;教学线性解码结果，不代表性能比较。&quot;,&quot;labels&quot;:[&quot;A：u=0.5&quot;,&quot;B：u=0.5&quot;],&quot;values&quot;:[45,90],&quot;axis_label&quot;:&quot;解码角度（°）&quot;,&quot;note&quot;:&quot;A范围[-90,90]°，B范围[0,120]°。&quot;}"></div>
+
 - 两根柱子的差异来自解码范围，不是预测错误。
 - 即使角度相同，不同几何机器人也不一定到达同一末端位置。
 
@@ -292,6 +312,10 @@ u=1.2应直接发给目标机器人吗？
 不应；先标记超域。是否截断或拒绝必须由已定义的准入策略决定，不能静默掩盖策略异常。
 
 </details>
+
+**范式论文 · 2024**　[Octo: An Open-Source Generalist Robot Policy ↗](https://arxiv.org/abs/2405.12213)
+
+从动作读出向后画出反归一化、单位转换和关节范围检查。标出需要从目标机器人取得的参数。 [查看导读与适用范围](../cross-normalize-feasibility/index.md#lesson-paper)
 
 **原始资料：**[Open X-Embodiment 作者项目](https://robotic-transformer-x.github.io/) · [MIT Manipulation：Motion Planning](https://manipulation.mit.edu/trajectories.html)
 

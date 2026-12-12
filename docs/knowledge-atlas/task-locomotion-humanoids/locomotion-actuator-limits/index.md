@@ -1,4 +1,5 @@
 ---
+title: "关节跟踪与电机可实现性是两道门"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 仿真动作曲线跟得漂亮，可能只是因为用了真实电机做不到的扭矩。
 </div>
+
+[范式论文 · 2019 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-locomotion-actuator-limits)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学等时长离散样本，连线仅示意。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;请求扭矩与限幅后扭矩&quot;,&quot;caption&quot;:&quot;教学等时长离散样本，连线仅示意。&quot;,&quot;x_label&quot;:&quot;样本序号（次）&quot;,&quot;y_label&quot;:&quot;扭矩（N·m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;请求&quot;,&quot;points&quot;:[[1,10],[2,30],[3,40],[4,15]]},{&quot;label&quot;:&quot;实际限幅输出&quot;,&quot;points&quot;:[[1,10],[2,25],[3,25],[4,15]]}]}"></div>
+
 - 两条线分离的样本说明控制器假设输入与实际输入不同。
 - 这不是电机实测；真实速度相关扭矩包络需查具体设备。
 
@@ -123,6 +128,37 @@ hide:
 只有采样或积分区间等时长时才相等；不等时需按持续时间加权。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2019</p>
+
+## 6 · 带着问题读论文
+
+[Learning agile and dynamic motor skills for legged robots ↗](https://arxiv.org/abs/1901.08652)
+
+**原文看哪里**　看 ANYmal 的执行器模型如何连接仿真训练与真机执行。对照策略给出的目标和真实关节响应。
+
+<div class="field-task"><b>迁移练习</b><p>把同一关节的目标轨迹与实测轨迹对齐。区分响应滞后和力矩饱和各需要哪一列额外日志。</p></div>
+
+**结论边界**　四足机器人的验证结果不能直接外推到双足机器人。以下接触分析沿用本课模型。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow the ANYmal actuator model from simulation training to real execution. Compare policy targets with joint responses.
+
+**Try**　Align target and measured joint traces. What additional log would distinguish lag from torque saturation?
+
+**Scope**　Quadruped results need separate validation for a biped. The contact exercises use the course model.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-task-locomotion-humanoids)
 
 </section>
 

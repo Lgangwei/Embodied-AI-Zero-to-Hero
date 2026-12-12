@@ -1,5 +1,7 @@
 # WAM Zero to One: From World Models to Joint Video-Action Policies
 
+[Paper guide and exercise · Joint video and action prediction in DreamZero](../paper-guide-en.md#papers-lab-wam-zero-to-one-cn)
+
 **English · [简体中文](wam-zero-to-one-cn.md) · [Specialization home](README.md)**
 
 World Action Models are an emerging research family, not a settled recipe. This track builds the prerequisites in the correct order: dynamics, rollout evaluation, planning, inverse dynamics, joint future/action learning, and only then large video-model backbones.

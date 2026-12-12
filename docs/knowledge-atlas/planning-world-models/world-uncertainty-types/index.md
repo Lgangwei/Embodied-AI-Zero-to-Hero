@@ -1,4 +1,5 @@
 ---
+title: "区分环境随机性与模型不知道"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 有些不确定性来自掷硬币般的环境，有些来自模型没见过这种情况。
 </div>
+
+[范式论文 · 2018 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-world-uncertainty-types)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学集成输出，不是置信区间。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;三个预测器的分歧&quot;,&quot;caption&quot;:&quot;教学集成输出，不是置信区间。&quot;,&quot;labels&quot;:[&quot;预测器1&quot;,&quot;预测器2&quot;,&quot;预测器3&quot;],&quot;values&quot;:[0.9,1,1.1],&quot;axis_label&quot;:&quot;下一位置（m）&quot;,&quot;note&quot;:&quot;均值1 m；总体标准差约0.0816 m。&quot;}"></div>
+
 - 柱间距离显示模型之间的差异，而非环境重复试验的随机波动。
 - 没有真实标签时，无法从分歧直接判断绝对预测误差。
 
@@ -118,6 +123,37 @@ hide:
 通常不能；复制没有提供新的状态、动作或独立结果信息。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2018</p>
+
+## 6 · 带着问题读论文
+
+[Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models ↗](https://arxiv.org/abs/1805.12114)
+
+**原文看哪里**　在 PETS 中区分单个概率模型输出的分布与多个模型之间的分歧，追踪采样轨迹如何进入规划。
+
+<div class="field-task"><b>迁移练习</b><p>由三个模型均值估计模型间分歧，再给每个模型补上输出方差。指出哪一部分信息从均值列表中无法恢复。</p></div>
+
+**结论边界**　多个模型可能共享偏差。意见一致也不能证明模型在分布外正确。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Separate within-model predictive distributions from disagreement across PETS ensemble members. Follow sampled trajectories into planning.
+
+**Try**　Estimate disagreement from three model means, then add each model’s predictive variance. Which part cannot be recovered from means alone?
+
+**Scope**　Ensemble members can share biases. Agreement cannot certify accuracy outside the training distribution.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-planning-world-models)
 
 </section>
 

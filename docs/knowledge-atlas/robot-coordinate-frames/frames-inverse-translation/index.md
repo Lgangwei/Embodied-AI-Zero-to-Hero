@@ -1,4 +1,5 @@
 ---
+title: "逆变换要先减平移，再转回去"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 把平移直接取负并不总是逆变换，因为这个负向量还要换到另一个坐标系。
 </div>
+
+[范式论文 · 2018 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-frames-inverse-translation)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；矩阵作用于 [x_W,y_W,1]。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;二维齐次逆变换&quot;,&quot;caption&quot;:&quot;教学示意，非实测；矩阵作用于 [x_W,y_W,1]。&quot;,&quot;values&quot;:[[0,1,-0.5],[-1,0,0.5],[0,0,1]],&quot;row_labels&quot;:[&quot;x_S&quot;,&quot;y_S&quot;,&quot;齐次分量&quot;],&quot;column_labels&quot;:[&quot;x_W&quot;,&quot;y_W&quot;,&quot;常数 1&quot;],&quot;note&quot;:&quot;左上 2×2 为无量纲旋转，第三列前两项单位 m；颜色仅编码系数，不能跨单位解释强弱。&quot;}"></div>
+
 - 平移列为 (-0.5,0.5)，不是直接把两项都变成 -0.5。
 - 底行是齐次表示规则，不是一个新的物理空间维度。
 
@@ -118,6 +123,37 @@ hide:
 Rᵀt=(0.5,-0.5) m，因此逆平移为 (-0.5,0.5) m。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2018</p>
+
+## 6 · 带着问题读论文
+
+[A micro Lie theory for state estimation in robotics ↗](https://arxiv.org/abs/1812.01537)
+
+**原文看哪里**　从附录 D 的 SE(3) 刚体运动入手，依次写出位姿、逆、复合和对点的作用。再把同一过程画成坐标系之间的箭头。
+
+<div class="field-task"><b>迁移练习</b><p>从世界坐标 (0.5, 1.5) m 回推传感器点。把先减平移再逆旋转与先逆旋转再减原平移分别算一次，找出能完成往返的顺序。</p></div>
+
+**结论边界**　本课固定列向量，并把 T_AB 读作从 B 到 A。平面算例保留旋转与平移的顺序，省略三维中其余自由度。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Start with SE(3) in Appendix D. Write a pose, its inverse, a composition and the action on a point, then draw the corresponding arrows between frames.
+
+**Try**　Recover the sensor point from (0.5, 1.5) m in world coordinates. Compare subtracting the translation before inverse rotation with subtracting the original translation afterwards. Which order closes the loop?
+
+**Scope**　This course uses column vectors and reads T_AB as B to A. The planar example preserves the order of rotation and translation with fewer degrees of freedom.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-robot-coordinate-frames)
 
 </section>
 

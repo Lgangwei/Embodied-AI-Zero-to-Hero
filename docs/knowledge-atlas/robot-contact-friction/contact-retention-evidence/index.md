@@ -1,4 +1,5 @@
 ---
+title: "接触、抬升、保持必须分别记录"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 一帧物体离地的截图，无法说明它在下一秒没有滑落。
 </div>
+
+[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-contact-retention-evidence)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；稀疏点间连线只示意变化。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;达到高度后仍可能滑落&quot;,&quot;caption&quot;:&quot;教学示意，非实测；稀疏点间连线只示意变化。&quot;,&quot;x_label&quot;:&quot;时间 (s)&quot;,&quot;y_label&quot;:&quot;物体高度 (m)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;假想物体高度&quot;,&quot;points&quot;:[[0,0],[0.5,0.1],[1,0.08],[1.5,0.04]]},{&quot;label&quot;:&quot;保持下限&quot;,&quot;points&quot;:[[0.5,0.09],[1.5,0.09]]}]}"></div>
+
 - 0.5 s 时已经抬升，但 1.0 s 的采样明确违反保持下限。
 - 连线不能代替未采样时刻的证据；实际评估需要足够采样率和缺测策略。
 
@@ -121,6 +126,37 @@ hide:
 不能；中间状态未被验证，应报告缺测或按明确缺测规则处理，而不是补成成功。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2017</p>
+
+## 6 · 带着问题读论文
+
+[Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics ↗](https://arxiv.org/abs/1703.09312)
+
+**原文看哪里**　把合成抓取质量标签与图 5 的实机试验协议并排读。抬升、搬运和摇动后，物体是否仍在夹爪内？
+
+<div class="field-task"><b>迁移练习</b><p>把一条抬高后滑落的轨迹分别按接触、抬升、搬运后保持评分。只看最高点会把哪类失败计为成功？</p></div>
+
+**结论边界**　论文采用平行夹爪。多指灵巧手还要核对各指的接触位置、局部载荷和关节约束。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Compare synthetic grasp-quality labels with Figure 5. Does the physical gripper retain the object after lifting, transport and shaking?
+
+**Try**　Score a lift followed by a drop at contact, lift and post-transport retention. Which failure is hidden by a maximum-height metric?
+
+**Scope**　The study uses a parallel-jaw gripper. A multifinger hand also needs checks on contact locations, load sharing and joint limits.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-robot-contact-friction)
 
 </section>
 

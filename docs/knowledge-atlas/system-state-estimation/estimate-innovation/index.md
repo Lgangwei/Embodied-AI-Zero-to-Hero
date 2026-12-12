@@ -1,4 +1,5 @@
 ---
+title: "创新量：新读数与预测差多少"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 融合前先问传感器带来了多少意外；异常的大残差可能意味着遮挡、时间错位或模型错误。
 </div>
+
+[范式论文 · 1960 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-estimate-innovation)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学读数与同一噪声模型的数值比较。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;同一预测下的两种创新&quot;,&quot;caption&quot;:&quot;教学读数与同一噪声模型的数值比较。&quot;,&quot;labels&quot;:[&quot;测量1.2 m&quot;,&quot;测量2.1 m&quot;],&quot;values&quot;:[0.25,25],&quot;axis_label&quot;:&quot;r²/S（无量纲）&quot;,&quot;note&quot;:&quot;高度是残差相对方差的大小，不是故障概率。&quot;}"></div>
+
 - 25远大于0.25，说明第二条测量与先验更不一致。
 - 柱高不能区分传感器错误和运动模型失配。
 
@@ -117,6 +122,37 @@ hide:
 归一化创新平方从0.25增至1；模型声称更确定，因此同样偏差显得更意外。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1960</p>
+
+## 6 · 带着问题读论文
+
+[A New Approach to Linear Filtering and Prediction Problems ↗](https://doi.org/10.1115/1.3662552)
+
+**原文看哪里**　从状态转移追到误差协方差的递推，再看协方差如何确定滤波器系数，最后代回一维更新。
+
+<div class="field-task"><b>迁移练习</b><p>用测量减预测得到两次创新量，再分别除以创新标准差。把结果与原始米制残差并列，解释为什么必须同时报告不确定性。</p></div>
+
+**结论边界**　最优性依赖线性模型与噪声假设。标定偏差和未建模的相关噪声会影响权重的解释。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow state transition into the error-covariance recursion, then trace how covariance sets the filter coefficients in a scalar update.
+
+**Try**　Subtract the prediction from each measurement and divide by the innovation standard deviation. Compare these scores with residuals in meters. Why report uncertainty too?
+
+**Scope**　Optimality relies on the linear model and noise assumptions. Calibration bias and unmodeled correlations affect the interpretation of weights.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-system-state-estimation)
 
 </section>
 

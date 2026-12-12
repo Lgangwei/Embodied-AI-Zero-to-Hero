@@ -66,6 +66,8 @@ Statistics, ablations, and negative results · 本页拆成 **6 个小知识点*
 <figcaption>教学数据量与独立回合数比较，不代表有效样本倍增。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;相同数据的不同计数单位&quot;,&quot;caption&quot;:&quot;教学数据量与独立回合数比较，不代表有效样本倍增。&quot;,&quot;labels&quot;:[&quot;独立回合&quot;,&quot;视频帧&quot;,&quot;复制3份后帧数&quot;],&quot;values&quot;:[10,1000,3000],&quot;axis_label&quot;:&quot;记录数量（各标签所示单位）&quot;,&quot;note&quot;:&quot;只有10次任务尝试；不同单位的柱高不能直接比较统计信息量。&quot;}"></div>
+
 - 大柱子表示存储记录多，并不表示独立证据多。
 - 真实独立性还取决于场景和重置协议，10回合也可能相关。
 
@@ -100,6 +102,10 @@ Statistics, ablations, and negative results · 本页拆成 **6 个小知识点*
 不会；没有新增独立任务初始条件或结果。
 
 </details>
+
+**范式论文 · 1927**　[Probable Inference, the Law of Succession, and Statistical Inference ↗](https://doi.org/10.1080/01621459.1927.10502953)
+
+10 次独立抓取各录 100 帧，8 次成功。解释为什么纳入 Wilson 区间的分母是 10。 [查看导读与适用范围](../statistics-denominator-unit/index.md#lesson-paper)
 
 **原始资料：**[NIST：Confidence Intervals for Proportions](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm) · [rliable：可靠强化学习评测](https://github.com/google-research/rliable)
 
@@ -137,6 +143,8 @@ Statistics, ablations, and negative results · 本页拆成 **6 个小知识点*
 <figcaption>教学Wilson端点，横向线段表示区间而非时间轨迹。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;同一80%的两条区间&quot;,&quot;caption&quot;:&quot;教学Wilson端点，横向线段表示区间而非时间轨迹。&quot;,&quot;x_label&quot;:&quot;成功概率（0–1）&quot;,&quot;y_label&quot;:&quot;示例行（1=8/10，2=80/100）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;8/10区间&quot;,&quot;points&quot;:[[0.49,1],[0.943,1]]},{&quot;label&quot;:&quot;80/100区间&quot;,&quot;points&quot;:[[0.711,2],[0.867,2]]}]}"></div>
+
 - 第二条线更短，表示本抽样模型下不确定性较小。
 - 两条区间没有覆盖数据泄漏、分布变化或硬件风险。
 
@@ -173,6 +181,10 @@ Statistics, ablations, and negative results · 本页拆成 **6 个小知识点*
 
 </details>
 
+**范式论文 · 1927**　[Probable Inference, the Law of Succession, and Statistical Inference ↗](https://doi.org/10.1080/01621459.1927.10502953)
+
+在实验中比较 8/10 和 80/100 的 95% 区间，再把前者改成 10/10，观察下界是否等于 1。 [查看导读与适用范围](../statistics-wilson-interval/index.md#lesson-paper)
+
 **原始资料：**[NIST：Confidence Intervals for Proportions](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm)
 
 <a id="statistics-paired-seeds"></a>
@@ -208,6 +220,8 @@ Statistics, ablations, and negative results · 本页拆成 **6 个小知识点*
 </picture>
 <figcaption>教学三组得分，连线仅帮助对应同组。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;配对线保留场景难度&quot;,&quot;caption&quot;:&quot;教学三组得分，连线仅帮助对应同组。&quot;,&quot;x_label&quot;:&quot;匹配任务组（组号）&quot;,&quot;y_label&quot;:&quot;任务得分（0–1）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;A&quot;,&quot;points&quot;:[[1,0.2],[2,0.5],[3,0.8]]},{&quot;label&quot;:&quot;B&quot;,&quot;points&quot;:[[1,0.3],[2,0.6],[3,0.9]]}]}"></div>
 
 - 两条曲线随难度共同变化，而纵向差保持0.1。
 - 这不是三个独立训练种子的充分统计分析，训练方差还需另测。
@@ -247,6 +261,10 @@ Statistics, ablations, and negative results · 本页拆成 **6 个小知识点*
 
 </details>
 
+**范式论文 · 2021**　[Deep Reinforcement Learning at the Edge of the Statistical Precipice ↗](https://arxiv.org/abs/2108.13264)
+
+让两种方法共享初始化场景。先按场景计算差值，说明重采样时为什么要保留配对。 [查看导读与适用范围](../statistics-paired-seeds/index.md#lesson-paper)
+
 **原始资料：**[rliable：可靠强化学习评测](https://github.com/google-research/rliable) · [Henderson 等：Deep Reinforcement Learning that Matters](https://arxiv.org/abs/1709.06560)
 
 <a id="statistics-factorial-ablation"></a>
@@ -283,6 +301,8 @@ Statistics, ablations, and negative results · 本页拆成 **6 个小知识点*
 <figcaption>教学成功率，每格100个独立评估回合，不是真实模型结果。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;两模块的完整实验格&quot;,&quot;caption&quot;:&quot;教学成功率，每格100个独立评估回合，不是真实模型结果。&quot;,&quot;values&quot;:[[50,55],[60,80]],&quot;row_labels&quot;:[&quot;A关&quot;,&quot;A开&quot;],&quot;column_labels&quot;:[&quot;B关&quot;,&quot;B开&quot;],&quot;note&quot;:&quot;每格分母100，单元格单位%；全开80不等于基线50加10加5。&quot;}"></div>
+
 - 先沿列看A的效果，两列增量分别10和25。
 - 颜色差不能代替统计检验，也不能消除预算不匹配。
 
@@ -316,6 +336,10 @@ Statistics, ablations, and negative results · 本页拆成 **6 个小知识点*
 不能；它只是样本点估计，还需要训练与评测变异分析。
 
 </details>
+
+**范式论文 · 2017**　[Deep Reinforcement Learning that Matters ↗](https://arxiv.org/abs/1709.06560)
+
+将数据增强和残差修正各设开关，写出四组实验。比较增强开启与关闭时残差带来的增益。 [查看导读与适用范围](../statistics-factorial-ablation/index.md#lesson-paper)
 
 **原始资料：**[Henderson 等：Deep Reinforcement Learning that Matters](https://arxiv.org/abs/1709.06560)
 
@@ -353,6 +377,8 @@ Statistics, ablations, and negative results · 本页拆成 **6 个小知识点*
 <figcaption>教学全零假设且独立的检验集合。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;单次与20次择优的错误机会&quot;,&quot;caption&quot;:&quot;教学全零假设且独立的检验集合。&quot;,&quot;labels&quot;:[&quot;单次假阳性&quot;,&quot;20次至少一次&quot;],&quot;values&quot;:[5,64.15],&quot;axis_label&quot;:&quot;概率（%）&quot;,&quot;note&quot;:&quot;不是方法失效概率，而是给定零假设与独立性下的错误拒绝概率。&quot;}"></div>
+
 - 第二柱说明尝试次数改变了错误机会。
 - 图不决定所有问题都应用同一种校正，应按比较目标选择方法。
 
@@ -386,6 +412,10 @@ Statistics, ablations, and negative results · 本页拆成 **6 个小知识点*
 不是；1−0.95²⁰用了独立假设，相关情况下要另分析，不能机械套用。
 
 </details>
+
+**范式论文 · 2017**　[Deep Reinforcement Learning that Matters ↗](https://arxiv.org/abs/1709.06560)
+
+假设 10 次独立检验且所有零假设成立，每次误报概率 0.05。用 1 − 0.95¹⁰ 算至少一次误报的概率。 [查看导读与适用范围](../statistics-multiple-testing/index.md#lesson-paper)
 
 **原始资料：**[NIST：Bonferroni's Method](https://www.itl.nist.gov/div898/handbook/prc/section4/prc473.htm)
 
@@ -423,6 +453,8 @@ Statistics, ablations, and negative results · 本页拆成 **6 个小知识点*
 <figcaption>教学完成标志与合法评测存在性。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;分数与运行状态分别记录&quot;,&quot;caption&quot;:&quot;教学完成标志与合法评测存在性。&quot;,&quot;values&quot;:[[1,1],[1,1],[1,1],[1,1],[0,0]],&quot;row_labels&quot;:[&quot;运行1&quot;,&quot;运行2&quot;,&quot;运行3&quot;,&quot;运行4&quot;,&quot;运行5&quot;],&quot;column_labels&quot;:[&quot;训练完成&quot;,&quot;有合法分数&quot;],&quot;note&quot;:&quot;0表示状态未满足，不是任务分数0；运行5分数保持null。&quot;}"></div>
+
 - 最后一行揭示条件均分省略的运行状态。
 - 该矩阵不显示崩溃原因，原因与预算需要日志佐证。
 
@@ -459,6 +491,10 @@ Statistics, ablations, and negative results · 本页拆成 **6 个小知识点*
 要记录并解释外部原因；是否重跑按预定规则处理，原始失败记录不能消失。
 
 </details>
+
+**范式论文 · 2017**　[Deep Reinforcement Learning that Matters ↗](https://arxiv.org/abs/1709.06560)
+
+列出每次训练的预算、种子、退出原因和得分。比较只报最佳运行与报告所有运行能回答的问题。 [查看导读与适用范围](../statistics-negative-runs/index.md#lesson-paper)
 
 **原始资料：**[Henderson 等：Deep Reinforcement Learning that Matters](https://arxiv.org/abs/1709.06560) · [本仓库：Validation and Claim Policy](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/docs/VALIDATION.md)
 

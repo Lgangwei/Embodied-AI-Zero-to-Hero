@@ -1,4 +1,5 @@
 ---
+title: "试得越多，偶然显著越容易出现"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 反复试参数直到找到p<0.05，会把调参运气包装成方法进步。
 </div>
+
+[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-statistics-multiple-testing)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学全零假设且独立的检验集合。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;单次与20次择优的错误机会&quot;,&quot;caption&quot;:&quot;教学全零假设且独立的检验集合。&quot;,&quot;labels&quot;:[&quot;单次假阳性&quot;,&quot;20次至少一次&quot;],&quot;values&quot;:[5,64.15],&quot;axis_label&quot;:&quot;概率（%）&quot;,&quot;note&quot;:&quot;不是方法失效概率，而是给定零假设与独立性下的错误拒绝概率。&quot;}"></div>
+
 - 第二柱说明尝试次数改变了错误机会。
 - 图不决定所有问题都应用同一种校正，应按比较目标选择方法。
 
@@ -117,6 +122,37 @@ hide:
 不是；1−0.95²⁰用了独立假设，相关情况下要另分析，不能机械套用。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2017</p>
+
+## 6 · 带着问题读论文
+
+[Deep Reinforcement Learning that Matters ↗](https://arxiv.org/abs/1709.06560)
+
+**原文看哪里**　对照种子、超参数和实现差异引起的性能变化。先记下比较预算，再判断分数差距能否归因于算法。
+
+<div class="field-task"><b>迁移练习</b><p>假设 10 次独立检验且所有零假设成立，每次误报概率 0.05。用 1 − 0.95¹⁰ 算至少一次误报的概率。</p></div>
+
+**结论边界**　下面的双因素试验与多重选择练习是研究设计示例，具体数字来自课程。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Inspect variation due to seeds, hyperparameters and implementations. Compare budgets before attributing score gaps to algorithms.
+
+**Try**　Assume ten independent tests with true nulls and a 0.05 false positive rate. Evaluate 1 − 0.95¹⁰ for at least one false positive.
+
+**Scope**　The two-factor and repeated-selection exercises below use course examples.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-eval-statistics-ablations)
 
 </section>
 

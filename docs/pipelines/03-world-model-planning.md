@@ -1,5 +1,7 @@
 # 世界模型与规划 / World Model and Planning
 
+[PlaNet](https://arxiv.org/abs/1811.04551) · [论文导读与练习](../paper-guide.md#papers-lab-03-world-model-planning) · [Paper guide and exercise](../paper-guide-en.md#papers-lab-03-world-model-planning)
+
 <a id="learn-english-contract" data-tree-zh="英文合同"></a>
 
 ## English contract

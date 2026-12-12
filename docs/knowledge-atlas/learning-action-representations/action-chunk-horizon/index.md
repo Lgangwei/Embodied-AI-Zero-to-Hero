@@ -1,4 +1,5 @@
 ---
+title: "动作分块：预测长度与执行长度分开"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 一次预测很多步能共享计算，但执行太久才重新观察会让反馈变旧。
 </div>
+
+[范式论文 · 2023 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-action-chunk-horizon)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>同步串行教学时序，不是ACT或Diffusion Policy实测延迟。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;预测八步，只执行前两步&quot;,&quot;caption&quot;:&quot;同步串行教学时序，不是ACT或Diffusion Policy实测延迟。&quot;,&quot;unit&quot;:&quot;ms&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;观测后推理&quot;,&quot;start&quot;:0,&quot;end&quot;:100},{&quot;label&quot;:&quot;执行a0&quot;,&quot;start&quot;:100,&quot;end&quot;:150},{&quot;label&quot;:&quot;执行a1&quot;,&quot;start&quot;:150,&quot;end&quot;:200},{&quot;label&quot;:&quot;下一次观测&quot;,&quot;start&quot;:200,&quot;end&quot;:201}],&quot;note&quot;:&quot;0为当前观测时刻；末条仅标记事件。预测但未执行的六步不占执行时间。&quot;}"></div>
+
 - 两个实际动作窗口与推理窗口共同决定周期。
 - 时间占比不能推导任务成功率或GPU利用率。
 
@@ -119,6 +124,37 @@ hide:
 周期300 ms；最后动作开始于100+3×50=250 ms，所以观测年龄250 ms。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2023</p>
+
+## 6 · 带着问题读论文
+
+[Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware ↗](https://arxiv.org/abs/2304.13705)
+
+**原文看哪里**　把 ACT 的图 4 和图 5 连起来读。区分训练时编码示范动作的 CVAE 编码器与预测动作块的策略，再找同一执行时刻的多次预测如何融合。
+
+<div class="field-task"><b>迁移练习</b><p>对长度 8、每 2 步重算的课堂例子，画出两块重叠区。圈出同一时刻的两条预测并与 ACT 图 5 对照。</p></div>
+
+**结论边界**　一次前向可以给出多步预测。时序集成 会融合重叠预测，不能按块长直接推算重规划间隔。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Read ACT Figures 4 and 5 together. Separate the training-only CVAE encoder from the chunk policy, then trace how predictions for one execution instant are blended.
+
+**Try**　Draw the overlap for eight-step chunks replanned every two steps. Circle two predictions for the same instant and compare with ACT Figure 5.
+
+**Scope**　One forward pass predicts several steps. Temporal ensembling combines overlapping predictions, so chunk length alone does not determine replanning rate.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-action-representations)
 
 </section>
 

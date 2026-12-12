@@ -1,4 +1,5 @@
 ---
+title: "切片可能仍共享原始观测"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 为了画图修改一个切片，却把训练数据改坏，是共享内存而不是随机故障。
 </div>
+
+[范式论文 · 2020 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-numpy-copy-aliasing)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；展示两次赋值后的数组。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;最后状态不同，源于所有权&quot;,&quot;caption&quot;:&quot;教学示意，非实测；展示两次赋值后的数组。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;共享缓冲区&quot;,&quot;lines&quot;:[&quot;a = [9,2,3]&quot;,&quot;v = [9,2]&quot;,&quot;v[0] 写回 a[0]&quot;]},{&quot;title&quot;:&quot;独立副本&quot;,&quot;lines&quot;:[&quot;c = [1,8]&quot;,&quot;c[1] 不改变 a[1]&quot;,&quot;复制发生在 a 被改动之前&quot;]}]}"></div>
+
 - v 与 a 的首项一起变成 9，说明共享不是逐帧同步算法。
 - 副本图不代表复制没有成本；大图像仍需评估内存和吞吐。
 
@@ -107,6 +112,37 @@ hide:
 后续覆盖缓冲区可能令多帧都变成最后一帧；采集时复制或使用不可变快照才能保留历史。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2020</p>
+
+## 6 · 带着问题读论文
+
+[Array Programming with NumPy ↗](https://arxiv.org/abs/2006.10256)
+
+**原文看哪里**　沿图 1a、1b、1e、1f 看同一块内存如何被解释、切片、广播和按轴汇总。
+
+<div class="field-task"><b>迁移练习</b><p>按图 1b 与 1c 分别用切片和整数数组取前两个元素。把结果的首元素改成 9，检查原始观测和副本中各自发生了什么。</p></div>
+
+**结论边界**　论文解释数组运算。关节顺序、时间轴和深度单位由具体数据接口规定。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow Fig. 1a, b, e and f from array metadata through slicing, broadcasting and reduction.
+
+**Try**　Compare Fig. 1b with 1c. Select the first two elements by slicing and by integer-array indexing, set the first result element to 9, and inspect the original observation in each trial.
+
+**Scope**　The paper explains array operations. Joint order, time axes and depth units come from the dataset interface.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-computing-python-numpy)
 
 </section>
 

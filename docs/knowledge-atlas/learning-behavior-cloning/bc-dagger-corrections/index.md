@@ -1,4 +1,5 @@
 ---
+title: "DAgger：在学习者会到达的状态补标注"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 只重复最初演示不一定教会恢复；应询问专家在学习者偏离后的状态会如何处理。
 </div>
+
+[范式论文 · 2011 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-bc-dagger-corrections)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学DAgger循环；不授权真实机器人试错。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;状态分布随策略迭代补齐&quot;,&quot;caption&quot;:&quot;教学DAgger循环；不授权真实机器人试错。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;当前策略&quot;,&quot;detail&quot;:&quot;受控访问20新状态&quot;},{&quot;label&quot;:&quot;专家补标&quot;,&quot;detail&quot;:&quot;为新状态给纠正动作&quot;},{&quot;label&quot;:&quot;聚合120对&quot;,&quot;detail&quot;:&quot;保留100旧对与20新对&quot;},{&quot;label&quot;:&quot;再训练评估&quot;,&quot;detail&quot;:&quot;独立初态检验恢复&quot;}],&quot;edges&quot;:[{&quot;from&quot;:0,&quot;to&quot;:1,&quot;label&quot;:&quot;状态&quot;},{&quot;from&quot;:1,&quot;to&quot;:2,&quot;label&quot;:&quot;专家标签&quot;},{&quot;from&quot;:2,&quot;to&quot;:3,&quot;label&quot;:&quot;数据&quot;},{&quot;from&quot;:3,&quot;to&quot;:0,&quot;label&quot;:&quot;更新策略&quot;}]}"></div>
+
 - 关键新增信息是新状态上的专家动作，而不只是更多帧。
 - 闭环箭头表示算法迭代，不证明具体任务已经成功。
 
@@ -107,6 +112,37 @@ hide:
 不应；采集受安全边界约束，可先在仿真、离线复核或受控专家介入流程中进行。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2011</p>
+
+## 6 · 带着问题读论文
+
+[A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning ↗](https://proceedings.mlr.press/v15/ross11a.html)
+
+**原文看哪里**　对照独立示范上的监督学习和 DAgger 的伪代码，标记谁访问状态、谁提供标签、下一轮使用哪些样本。
+
+<div class="field-task"><b>迁移练习</b><p>将 20 个偏移状态交给专家补标，与原有 100 对样本合并。说明下一轮还要重新运行学习者的原因。</p></div>
+
+**结论边界**　论文分析依赖专家可查询等条件。采集到偏离轨迹但没有可靠纠正标签时，数据聚合本身无法补齐监督。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Compare supervised learning on fixed demonstrations with DAgger pseudocode. Mark who visits states, who labels them and what trains the next policy.
+
+**Try**　Label 20 drifted states with expert actions and merge them with 100 original pairs. Why must the learner roll out again?
+
+**Scope**　The analysis assumes access to expert labels. Merely collecting off-course trajectories cannot supply missing corrections.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-behavior-cloning)
 
 </section>
 

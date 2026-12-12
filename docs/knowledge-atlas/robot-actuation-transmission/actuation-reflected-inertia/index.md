@@ -1,4 +1,5 @@
 ---
+title: "高减速比还会放大电机反射惯量"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 输出力矩更大，不代表关节更容易被外界推动；电机转子惯量会通过传动反映到关节。
 </div>
+
+[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-actuation-reflected-inertia)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；使用同一转子惯量。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;反射惯量随减速比平方增长&quot;,&quot;caption&quot;:&quot;教学示意，非实测；使用同一转子惯量。&quot;,&quot;labels&quot;:[&quot;N=5&quot;,&quot;N=10&quot;,&quot;N=20&quot;],&quot;values&quot;:[0.025,0.1,0.4],&quot;axis_label&quot;:&quot;关节侧反射惯量 (kg·m²)&quot;,&quot;note&quot;:&quot;这里只计算转子贡献，未加连杆惯量或摩擦。&quot;}"></div>
+
 - N 翻倍时柱高变为 4 倍，而不是 2 倍。
 - 惯量不是回驱性能的全部，图不能单独评价真实传动透明度。
 
@@ -118,6 +123,37 @@ N 从 10 改成 5，反射惯量是多少？
 为 25×0.001=0.025 kg·m²，是 N=10 时的四分之一。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2017</p>
+
+## 6 · 带着问题读论文
+
+[Proprioceptive Actuator Design in the MIT Cheetah: Impact Mitigation and High-Bandwidth Physical Interaction for Dynamic Legged Robots ↗](https://doi.org/10.1109/TRO.2016.2640183)
+
+**原文看哪里**　读低减速比设计的取舍，比较传动比对输出力矩、反射惯量、发热和反驱能力的影响。
+
+<div class="field-task"><b>迁移练习</b><p>用相同输出角速度写两次转子动能。减速比从 5 提到 10 时，折算到关节端的转子惯量增加几倍？</p></div>
+
+**结论边界**　腿式机器人有特定速度和载荷需求。选择手指驱动器还需结合体积、传动摩擦及持续工作时间。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Study the low-ratio design trade-off. Relate transmission ratio to output torque, reflected inertia, heating and backdrivability.
+
+**Try**　Write rotor kinetic energy at a fixed output speed for ratios 5 and 10. By what factor does joint-side reflected rotor inertia grow?
+
+**Scope**　A leg has a particular speed and load envelope. Finger actuators also face packaging, friction and duty-cycle constraints.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-robot-actuation-transmission)
 
 </section>
 

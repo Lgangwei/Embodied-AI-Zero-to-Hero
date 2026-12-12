@@ -1,4 +1,5 @@
 ---
+title: "静态支撑多边形只回答静态问题"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 站着不倒与运动中能恢复平衡，是不同条件。
 </div>
+
+[范式论文 · 2006 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-locomotion-support-polygon)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学静态几何余量。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;投影到两侧边界的距离&quot;,&quot;caption&quot;:&quot;教学静态几何余量。&quot;,&quot;labels&quot;:[&quot;到左边界&quot;,&quot;到右边界&quot;],&quot;values&quot;:[0.16,0.04],&quot;axis_label&quot;:&quot;距离（m）&quot;,&quot;note&quot;:&quot;区间[-0.1,0.1] m，投影x=0.06 m。&quot;}"></div>
+
 - 较短柱为当前最小几何余量，不是平衡概率。
 - 图没有速度或角动量，因此不提供动态恢复保证。
 
@@ -117,6 +122,37 @@ hide:
 不能；速度可能让系统越过可恢复区域，应检查动态模型和落脚能力。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2006</p>
+
+## 6 · 带着问题读论文
+
+[Capture Point: A Step toward Humanoid Push Recovery ↗](https://doi.org/10.1109/ICHR.2006.321385)
+
+**原文看哪里**　比较质心位置相同、速度不同的两种状态。从简化倒立摆出发，追踪为什么恢复平衡可能需要跨出一步。
+
+<div class="field-task"><b>迁移练习</b><p>保持质心投影落在支撑区域，逐次增加水平速度。比较静态投影判据与捕获点给出的判断。</p></div>
+
+**结论边界**　捕获点取决于动力学假设，真实落脚还受到步长、地面接触和关节限制。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Compare states with equal center-of-mass positions but different velocities. Trace why the simplified pendulum may need a recovery step.
+
+**Try**　Keep the center projection inside support and increase horizontal speed. Compare static support with the capture point.
+
+**Scope**　Capture depends on model assumptions. Foot placement also depends on reach, contact and joint limits.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-task-locomotion-humanoids)
 
 </section>
 

@@ -20,10 +20,22 @@
 
 - [阅读全文](../knowledge-atlas/math-linear-algebra/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-math-linear-algebra)
+
 <details>
 <summary>向量把方向与大小放在一起</summary>
 
 - [阅读全文](../knowledge-atlas/math-linear-algebra/linear-vector-magnitude/index.md)
+
+![Vectors and norms](../assets/knowledge-atlas/linear-vector-magnitude.svg)
+
+**跟着算一遍**
+
+1. 教学目标位移 d=(3,4) m。
+2. 长度为 √(9+16)=5 m，单位方向为 (0.6,0.8)。
+3. 沿目标方向走 1 m，应执行位移 (0.6,0.8) m，而不是直接走完整个 d。
+
+**论文练习**　把末端位移 (3, 4) m 写成长度与单位方向的乘积。若末端以 0.2 m/s 沿此方向运动，两轴速度各是多少？　[A Unified Approach for Motion and Force Control of Robot Manipulators: The Operational Space Formulation ↗](https://khatib.stanford.edu/publications/pdfs/Khatib_1987_RA.pdf)
 
 - [前置知识](../knowledge-atlas/math-linear-algebra/linear-vector-magnitude/index.md#lesson-prerequisites)
 
@@ -37,6 +49,8 @@
 
 - [自测](../knowledge-atlas/math-linear-algebra/linear-vector-magnitude/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/math-linear-algebra/linear-vector-magnitude/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/math-linear-algebra/linear-vector-magnitude/index.md#lesson-sources)
 
 </details>
@@ -45,6 +59,16 @@
 <summary>矩阵乘法的内维为什么必须相同</summary>
 
 - [阅读全文](../knowledge-atlas/math-linear-algebra/linear-matrix-shape/index.md)
+
+![Matrix product and shape](../assets/knowledge-atlas/linear-matrix-shape.svg)
+
+**跟着算一遍**
+
+1. 教学 A=[[1,0,2],[0,1,3]]，B=[[1,2],[3,4],[5,6]] m。
+2. 第一行结果为 [1×1+0×3+2×5, 1×2+0×4+2×6]=[11,14] m。
+3. 第二行为 [18,22] m，输出 shape=(2,2)；逐元素乘法无法表达这项求和。
+
+**论文练习**　设二维任务有三个关节，把雅可比画成 2 × 3 的格子。分别给关节速度、末端速度、末端力和关节力矩标维度，检查两个乘法的内维。　[A Unified Approach for Motion and Force Control of Robot Manipulators: The Operational Space Formulation ↗](https://khatib.stanford.edu/publications/pdfs/Khatib_1987_RA.pdf)
 
 - [前置知识](../knowledge-atlas/math-linear-algebra/linear-matrix-shape/index.md#lesson-prerequisites)
 
@@ -58,6 +82,8 @@
 
 - [自测](../knowledge-atlas/math-linear-algebra/linear-matrix-shape/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/math-linear-algebra/linear-matrix-shape/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/math-linear-algebra/linear-matrix-shape/index.md#lesson-sources)
 
 </details>
@@ -66,6 +92,16 @@
 <summary>点乘读出沿指定方向的分量</summary>
 
 - [阅读全文](../knowledge-atlas/math-linear-algebra/linear-dot-projection/index.md)
+
+![Dot product and projection](../assets/knowledge-atlas/linear-dot-projection.svg)
+
+**跟着算一遍**
+
+1. 教学 a=(3,2) m，前向 u=(1,0)。
+2. a·u=3 m，前向投影为 (3,0) m。
+3. 残差为 (0,2) m，与 u 点乘为 0；总长度 √13 m 不等于前向位移 3 m。
+
+**论文练习**　用指向接触面法向的单位向量 (1, 0) 投影末端力 (3, 2) N。分离法向和切向分量，再解释为什么总力的长度不能直接当作法向力。　[A Unified Approach for Motion and Force Control of Robot Manipulators: The Operational Space Formulation ↗](https://khatib.stanford.edu/publications/pdfs/Khatib_1987_RA.pdf)
 
 - [前置知识](../knowledge-atlas/math-linear-algebra/linear-dot-projection/index.md#lesson-prerequisites)
 
@@ -79,6 +115,8 @@
 
 - [自测](../knowledge-atlas/math-linear-algebra/linear-dot-projection/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/math-linear-algebra/linear-dot-projection/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/math-linear-algebra/linear-dot-projection/index.md#lesson-sources)
 
 </details>
@@ -87,6 +125,16 @@
 <summary>叉乘把力臂和力变成力矩</summary>
 
 - [阅读全文](../knowledge-atlas/math-linear-algebra/linear-cross-torque/index.md)
+
+![Cross product and torque](../assets/knowledge-atlas/linear-cross-torque.svg)
+
+**跟着算一遍**
+
+1. 教学 r=(0.2,0,0) m，F=(0,5,0) N，二者垂直。
+2. 叉乘得到 τ=(0,0,1) N·m，沿 z 正方向。
+3. 保持力 5 N，把力臂改为 0.1、0.3 m，力矩分别为 0.5、1.5 N·m。
+
+**论文练习**　对长 0.2 m、沿 x 轴的单杆，在末端沿 y 轴施加 5 N。分别用力臂叉乘和转动关节雅可比的转置求绕 z 轴力矩，核对符号。　[A Unified Approach for Motion and Force Control of Robot Manipulators: The Operational Space Formulation ↗](https://khatib.stanford.edu/publications/pdfs/Khatib_1987_RA.pdf)
 
 - [前置知识](../knowledge-atlas/math-linear-algebra/linear-cross-torque/index.md#lesson-prerequisites)
 
@@ -100,6 +148,8 @@
 
 - [自测](../knowledge-atlas/math-linear-algebra/linear-cross-torque/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/math-linear-algebra/linear-cross-torque/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/math-linear-algebra/linear-cross-torque/index.md#lesson-sources)
 
 </details>
@@ -108,6 +158,16 @@
 <summary>矩阵的列告诉你基向量去了哪里</summary>
 
 - [阅读全文](../knowledge-atlas/math-linear-algebra/linear-map-basis/index.md)
+
+![Linear maps and basis vectors](../assets/knowledge-atlas/linear-map-basis.svg)
+
+**跟着算一遍**
+
+1. 教学 A=[[2,0],[0,1]] 无量纲，输入 v=(1,1) m。
+2. 第一基方向放大 2 倍，第二基方向保持不变。
+3. Av=(2,1) m；输入长度 √2 m，输出长度 √5 m，因此 A 不是旋转。
+
+**论文练习**　固定机械臂姿态，依次只让一个关节以单位角速度转动。把每次末端速度并排写下，解释为何这正好给出雅可比的各列。　[A Unified Approach for Motion and Force Control of Robot Manipulators: The Operational Space Formulation ↗](https://khatib.stanford.edu/publications/pdfs/Khatib_1987_RA.pdf)
 
 - [前置知识](../knowledge-atlas/math-linear-algebra/linear-map-basis/index.md#lesson-prerequisites)
 
@@ -121,6 +181,8 @@
 
 - [自测](../knowledge-atlas/math-linear-algebra/linear-map-basis/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/math-linear-algebra/linear-map-basis/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/math-linear-algebra/linear-map-basis/index.md#lesson-sources)
 
 </details>
@@ -129,6 +191,16 @@
 <summary>秩是保留下来的方向，零空间是看不见的变化</summary>
 
 - [阅读全文](../knowledge-atlas/math-linear-algebra/linear-rank-nullspace/index.md)
+
+![Rank and null space](../assets/knowledge-atlas/linear-rank-nullspace.svg)
+
+**跟着算一遍**
+
+1. 教学 A=[[1,1],[2,2]]，输入 x=(3,0)，所有量无量纲。
+2. 两列相同，所以 rank=1；Ax=(3,6)。
+3. z=(-1,1) 满足 Az=0；x+z=(2,1) 仍映射为 (3,6)，但目标 (3,5) 不可精确达到。
+
+**论文练习**　将本课秩为 1 的矩阵作用于 (1, −1)，再把该向量加到任意解上。观测有变化吗？在分解中找出对应的零奇异值。　[Singular Value Decomposition and Least Squares Solutions ↗](https://people.duke.edu/~hpgavin/SystemID/References/Golub%2BReinsch-NM-1970.pdf)
 
 - [前置知识](../knowledge-atlas/math-linear-algebra/linear-rank-nullspace/index.md#lesson-prerequisites)
 
@@ -142,6 +214,8 @@
 
 - [自测](../knowledge-atlas/math-linear-algebra/linear-rank-nullspace/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/math-linear-algebra/linear-rank-nullspace/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/math-linear-algebra/linear-rank-nullspace/index.md#lesson-sources)
 
 </details>
@@ -150,6 +224,16 @@
 <summary>最小二乘是在不能全满足时选择折中</summary>
 
 - [阅读全文](../knowledge-atlas/math-linear-algebra/linear-least-squares-residual/index.md)
+
+![Least squares and residuals](../assets/knowledge-atlas/linear-least-squares-residual.svg)
+
+**跟着算一遍**
+
+1. 教学输入 y=[1,2,3] m，模型只允许一个恒定位置。
+2. c=(1+2+3)/3=2 m；残差 c-y=[1,0,-1] m。
+3. 平方残差和为 2 m²；选 c=1 m 时为 5 m²，所以 2 m 是更好的平方损失折中。
+
+**论文练习**　把 1、2、3 m 三次测量写成一个全 1 列向量乘未知位置。求最小二乘解，再验证残差向量与这一列正交。　[Singular Value Decomposition and Least Squares Solutions ↗](https://people.duke.edu/~hpgavin/SystemID/References/Golub%2BReinsch-NM-1970.pdf)
 
 - [前置知识](../knowledge-atlas/math-linear-algebra/linear-least-squares-residual/index.md#lesson-prerequisites)
 
@@ -163,6 +247,8 @@
 
 - [自测](../knowledge-atlas/math-linear-algebra/linear-least-squares-residual/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/math-linear-algebra/linear-least-squares-residual/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/math-linear-algebra/linear-least-squares-residual/index.md#lesson-sources)
 
 </details>
@@ -171,6 +257,16 @@
 <summary>SVD 揭示哪些方向会放大误差</summary>
 
 - [阅读全文](../knowledge-atlas/math-linear-algebra/linear-svd-conditioning/index.md)
+
+![Singular values and conditioning](../assets/knowledge-atlas/linear-svd-conditioning.svg)
+
+**跟着算一遍**
+
+1. 教学 A=diag(1,0.01)，b=(1,0.01)，量均无量纲，解 x=(1,1)。
+2. 只把 b2 改成 0.011，解变成 x=(1,1.1)：0.001 的输出扰动造成 0.1 的输入变化。
+3. 奇异值为 1 与 0.01，条件数为 100；A 可逆但病态。
+
+**论文练习**　在对角元为 1 和 0.01 的系统中，分别给观测第一项和第二项加 0.001。记录解的改变量，解释放大倍数与奇异值的关系。　[Singular Value Decomposition and Least Squares Solutions ↗](https://people.duke.edu/~hpgavin/SystemID/References/Golub%2BReinsch-NM-1970.pdf)
 
 - [前置知识](../knowledge-atlas/math-linear-algebra/linear-svd-conditioning/index.md#lesson-prerequisites)
 
@@ -184,6 +280,8 @@
 
 - [自测](../knowledge-atlas/math-linear-algebra/linear-svd-conditioning/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/math-linear-algebra/linear-svd-conditioning/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/math-linear-algebra/linear-svd-conditioning/index.md#lesson-sources)
 
 </details>
@@ -194,10 +292,22 @@
 
 - [阅读全文](../knowledge-atlas/math-probability-statistics/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-math-probability-statistics)
+
 <details>
 <summary>均值说明中心，方差说明散布</summary>
 
 - [阅读全文](../knowledge-atlas/math-probability-statistics/probability-mean-variance/index.md)
+
+![Random variables, expectation and variance](../assets/knowledge-atlas/probability-mean-variance.svg)
+
+**跟着算一遍**
+
+1. 教学传感器 A 等概率返回 0 或 2 m；B 总返回 1 m。
+2. 两者均值都为 1 m；A 方差为 0.5×1²+0.5×1²=1 m²。
+3. B 方差为 0；相同均值不意味着相同噪声，也不意味着两者都接近真实目标。
+
+**论文练习**　假设真实距离为 1 m。传感器 A 等概率报 0 或 2 m，B 总报 1 m。分别计算误差均值和方差，再判断只传均值会丢掉什么。　[A New Approach to Linear Filtering and Prediction Problems ↗](https://doi.org/10.1115/1.3662552)
 
 - [前置知识](../knowledge-atlas/math-probability-statistics/probability-mean-variance/index.md#lesson-prerequisites)
 
@@ -211,6 +321,8 @@
 
 - [自测](../knowledge-atlas/math-probability-statistics/probability-mean-variance/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/math-probability-statistics/probability-mean-variance/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/math-probability-statistics/probability-mean-variance/index.md#lesson-sources)
 
 </details>
@@ -219,6 +331,16 @@
 <summary>报警之后的概率取决于基础发生率</summary>
 
 - [阅读全文](../knowledge-atlas/math-probability-statistics/probability-bayes-base-rate/index.md)
+
+![Conditional probability and Bayes rule](../assets/knowledge-atlas/probability-bayes-base-rate.svg)
+
+**跟着算一遍**
+
+1. 教学使用 1000 个假想案例，其中 100 故障、900 正常。
+2. 按给定概率期望得到 80 个真报警、180 个误报警，共 260 个报警。
+3. 报警后故障概率约 80/260=30.8%，不是 80%；这些计数为模型期望，不是实测样本。
+
+**论文练习**　把报警类比成栅格被判为占用。固定检出率 90% 和误报率 10%，将占用先验从 10% 降到 1%，分别算出一次阳性观测后的占用概率。　[Using Occupancy Grids for Mobile Robot Perception and Navigation ↗](https://doi.org/10.1109/2.30720)
 
 - [前置知识](../knowledge-atlas/math-probability-statistics/probability-bayes-base-rate/index.md#lesson-prerequisites)
 
@@ -232,6 +354,8 @@
 
 - [自测](../knowledge-atlas/math-probability-statistics/probability-bayes-base-rate/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/math-probability-statistics/probability-bayes-base-rate/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/math-probability-statistics/probability-bayes-base-rate/index.md#lesson-sources)
 
 </details>
@@ -240,6 +364,16 @@
 <summary>协方差告诉你两个误差是否一起变化</summary>
 
 - [阅读全文](../knowledge-atlas/math-probability-statistics/probability-covariance-direction/index.md)
+
+![Covariance and correlated errors](../assets/knowledge-atlas/probability-covariance-direction.svg)
+
+**跟着算一遍**
+
+1. 教学误差等概率为 (-1,-1) m 与 (1,1) m，均值为 (0,0)。
+2. x²、y²、xy 每次都为 1 m²，所以协方差为 [[1,1],[1,1]] m²。
+3. x-y 恒为 0，说明差分方向没有波动；x+y 却在 -2 与 2 m 间变化。
+
+**论文练习**　给误差样本 (−1, −1) 与 (1, 1) 的第二个坐标同时变号。重算协方差矩阵，指出哪些项保持不变、哪条高不确定性方向发生翻转。　[A New Approach to Linear Filtering and Prediction Problems ↗](https://doi.org/10.1115/1.3662552)
 
 - [前置知识](../knowledge-atlas/math-probability-statistics/probability-covariance-direction/index.md#lesson-prerequisites)
 
@@ -253,6 +387,8 @@
 
 - [自测](../knowledge-atlas/math-probability-statistics/probability-covariance-direction/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/math-probability-statistics/probability-covariance-direction/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/math-probability-statistics/probability-covariance-direction/index.md#lesson-sources)
 
 </details>
@@ -261,6 +397,16 @@
 <summary>成功率区间为什么必须看分母</summary>
 
 - [阅读全文](../knowledge-atlas/math-probability-statistics/probability-confidence-denominator/index.md)
+
+![Binomial confidence intervals](../assets/knowledge-atlas/probability-confidence-denominator.svg)
+
+**跟着算一遍**
+
+1. 教学比较 k=8,n=10 与 k=80,n=100，两者 p̂=0.8。
+2. 使用 z=1.96 的双侧 Wilson 计算，区间约为 [0.490,0.943] 与 [0.711,0.867]。
+3. 第二个区间更窄；它并不说明跨场景性能更好，因为输入只包含成功数与试验数。
+
+**论文练习**　画出 8/10 和 80/100 两组结果的 95% Wilson 区间，把共同点估计标在图上。若十次抓取都来自同一物体，还缺哪方面的泛化证据？　[Probable Inference, the Law of Succession, and Statistical Inference ↗](https://doi.org/10.1080/01621459.1927.10502953)
 
 - [前置知识](../knowledge-atlas/math-probability-statistics/probability-confidence-denominator/index.md#lesson-prerequisites)
 
@@ -274,6 +420,8 @@
 
 - [自测](../knowledge-atlas/math-probability-statistics/probability-confidence-denominator/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/math-probability-statistics/probability-confidence-denominator/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/math-probability-statistics/probability-confidence-denominator/index.md#lesson-sources)
 
 </details>
@@ -284,10 +432,22 @@
 
 - [阅读全文](../knowledge-atlas/math-optimization/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-math-optimization)
+
 <details>
 <summary>梯度给方向，步长决定走多远</summary>
 
 - [阅读全文](../knowledge-atlas/math-optimization/optimization-gradient-step/index.md)
+
+![Gradient descent](../assets/knowledge-atlas/optimization-gradient-step.svg)
+
+**跟着算一遍**
+
+1. 教学 x0=0，α=0.5，初始梯度 -3。
+2. 第一次更新为 0-0.5×(-3)=1.5，第二次为 2.25。
+3. 第三次为 2.625；误差每次减半，不是每次减少固定距离。
+
+**论文练习**　令初始参数为 0、梯度为 −3，固定学习率为 0.5。先算普通梯度下降的一步，再按算法 1 从零矩估计出发算 Adam 第一步，比较偏差修正后的步幅。　[Adam: A Method for Stochastic Optimization ↗](https://arxiv.org/abs/1412.6980)
 
 - [前置知识](../knowledge-atlas/math-optimization/optimization-gradient-step/index.md#lesson-prerequisites)
 
@@ -301,6 +461,8 @@
 
 - [自测](../knowledge-atlas/math-optimization/optimization-gradient-step/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/math-optimization/optimization-gradient-step/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/math-optimization/optimization-gradient-step/index.md#lesson-sources)
 
 </details>
@@ -309,6 +471,16 @@
 <summary>可行域改变最优解，而不是事后备注</summary>
 
 - [阅读全文](../knowledge-atlas/math-optimization/optimization-hard-constraints/index.md)
+
+![Constrained optimization](../assets/knowledge-atlas/optimization-hard-constraints.svg)
+
+**跟着算一遍**
+
+1. 教学目标 2 rad，允许区间 [-1,1] rad。
+2. q=0 时损失 4 rad²；q=1 时损失 1 rad²。
+3. 可行最优为 1 rad，但仍有 1 rad 跟踪残差；不能把优化结束写成到达目标。
+
+**论文练习**　把目标角度 2 rad、关节下限 −1 rad、上限 1 rad 写成单变量二次规划。指出目标函数和约束各写在哪里，再解释最优点为什么落在边界。　[OSQP: An Operator Splitting Solver for Quadratic Programs ↗](https://web.stanford.edu/~boyd/papers/osqp.html)
 
 - [前置知识](../knowledge-atlas/math-optimization/optimization-hard-constraints/index.md#lesson-prerequisites)
 
@@ -322,6 +494,8 @@
 
 - [自测](../knowledge-atlas/math-optimization/optimization-hard-constraints/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/math-optimization/optimization-hard-constraints/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/math-optimization/optimization-hard-constraints/index.md#lesson-sources)
 
 </details>
@@ -330,6 +504,16 @@
 <summary>正则化用偏差换取受控的解</summary>
 
 - [阅读全文](../knowledge-atlas/math-optimization/optimization-regularization-tradeoff/index.md)
+
+![Regularization](../assets/knowledge-atlas/optimization-regularization-tradeoff.svg)
+
+**跟着算一遍**
+
+1. 教学无正则 λ=0 时 x=10，可精确得到 y=1。
+2. λ=0.01 时 x=5，输出 y=0.5；λ=0.09 时 x=1，输出 y=0.1。
+3. 输入缩小的同时拟合偏差扩大，必须按任务需求选择权衡。
+
+**论文练习**　对损失 (0.1x − 1)² + λx²，分别取 λ 为 0、0.01、0.1。列出最优 x 和数据残差，画出一条单参数岭迹。　[Ridge Regression: Biased Estimation for Nonorthogonal Problems ↗](https://www.stat.cmu.edu/technometrics/70-79/VOL-12-01/v1201055.pdf)
 
 - [前置知识](../knowledge-atlas/math-optimization/optimization-regularization-tradeoff/index.md#lesson-prerequisites)
 
@@ -343,6 +527,8 @@
 
 - [自测](../knowledge-atlas/math-optimization/optimization-regularization-tradeoff/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/math-optimization/optimization-regularization-tradeoff/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/math-optimization/optimization-regularization-tradeoff/index.md#lesson-sources)
 
 </details>
@@ -351,6 +537,16 @@
 <summary>求解器停止不等于任务成功</summary>
 
 - [阅读全文](../knowledge-atlas/math-optimization/optimization-termination-evidence/index.md)
+
+![Stationarity and termination criteria](../assets/knowledge-atlas/optimization-termination-evidence.svg)
+
+**跟着算一遍**
+
+1. 教学从 x=0 出发，此时梯度为 0，损失为 1。
+2. 若只检查梯度阈值，算法可能立即停止。
+3. 检查 x=±1 得到损失 0，说明 x=0 不是最小解；小步长或小梯度不足以证明全局最优。
+
+**论文练习**　给一个关节同时设置至少 2 rad 和至多 1 rad 两条约束。找出论文如何报告不可行，再将它与达到迭代上限、抓取失败分成三类记录。　[OSQP: An Operator Splitting Solver for Quadratic Programs ↗](https://web.stanford.edu/~boyd/papers/osqp.html)
 
 - [前置知识](../knowledge-atlas/math-optimization/optimization-termination-evidence/index.md#lesson-prerequisites)
 
@@ -364,6 +560,8 @@
 
 - [自测](../knowledge-atlas/math-optimization/optimization-termination-evidence/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/math-optimization/optimization-termination-evidence/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/math-optimization/optimization-termination-evidence/index.md#lesson-sources)
 
 </details>
@@ -374,10 +572,22 @@
 
 - [阅读全文](../knowledge-atlas/math-numerical-stability/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-math-numerical-stability)
+
 <details>
 <summary>数学等价的运算顺序，浮点结果可能不同</summary>
 
 - [阅读全文](../knowledge-atlas/math-numerical-stability/numerical-cancellation/index.md)
+
+![Floating-point cancellation](../assets/knowledge-atlas/numerical-cancellation.svg)
+
+**跟着算一遍**
+
+1. 教学比较 float64 的 (10¹⁶+1)-10¹⁶ 与 (10¹⁶-10¹⁶)+1。
+2. 第一种先把 10¹⁶+1 舍入为 10¹⁶，最后结果为 0。
+3. 第二种先相减得到 0，再加 1 得到 1；实数运算下二者本应相等。
+
+**论文练习**　按 float64 的精度估计 10¹⁶ 附近相邻可表示数的间隔。在 (10¹⁶ + 1) − 10¹⁶ 中，标出 1 首次丢失的位置，再改变括号验证。　[What Every Computer Scientist Should Know About Floating-Point Arithmetic ↗](https://docs.oracle.com/cd/E19059-01/stud.10/819-0499/ncg_goldberg.html)
 
 - [前置知识](../knowledge-atlas/math-numerical-stability/numerical-cancellation/index.md#lesson-prerequisites)
 
@@ -391,6 +601,8 @@
 
 - [自测](../knowledge-atlas/math-numerical-stability/numerical-cancellation/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/math-numerical-stability/numerical-cancellation/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/math-numerical-stability/numerical-cancellation/index.md#lesson-sources)
 
 </details>
@@ -399,6 +611,16 @@
 <summary>差分步长要平衡截断与舍入</summary>
 
 - [阅读全文](../knowledge-atlas/math-numerical-stability/numerical-finite-difference-step/index.md)
+
+![Finite differences](../assets/knowledge-atlas/numerical-finite-difference-step.svg)
+
+**跟着算一遍**
+
+1. 教学输入 x=1，真实导数为 2，分别取 h=0.1、0.01、0.001。
+2. 对应差分为 2.1、2.01、2.001。
+3. 误差依次为 0.1、0.01、0.001；这是忽略舍入时的趋势，不保证任意小 h 都更准。
+
+**论文练习**　用前向差分估计 x² 在 1 处的导数。令 h 从 10⁻¹ 逐次缩小到 10⁻¹⁶，绘制绝对误差，解释最小步长为何可能偏离真值 2。　[What Every Computer Scientist Should Know About Floating-Point Arithmetic ↗](https://docs.oracle.com/cd/E19059-01/stud.10/819-0499/ncg_goldberg.html)
 
 - [前置知识](../knowledge-atlas/math-numerical-stability/numerical-finite-difference-step/index.md#lesson-prerequisites)
 
@@ -412,6 +634,8 @@
 
 - [自测](../knowledge-atlas/math-numerical-stability/numerical-finite-difference-step/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/math-numerical-stability/numerical-finite-difference-step/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/math-numerical-stability/numerical-finite-difference-step/index.md#lesson-sources)
 
 </details>
@@ -420,6 +644,16 @@
 <summary>连续稳定不保证离散更新稳定</summary>
 
 - [阅读全文](../knowledge-atlas/math-numerical-stability/numerical-euler-stability/index.md)
+
+![Explicit Euler stability](../assets/knowledge-atlas/numerical-euler-stability.svg)
+
+**跟着算一遍**
+
+1. 教学 x0=1 m；h=0.1 s 时每步乘 0.6，前三步为 0.6、0.36、0.216 m。
+2. h=0.6 s 时每步乘 -1.4，前三步为 -1.4、1.96、-2.744 m。
+3. 第二组符号交替且绝对值增长，属于离散数值发散，不是连续方程的真实衰减。
+
+**论文练习**　对 dx/dt = −4x 和步长 0.6 s，分别算出显式与隐式 Euler 的单步倍率。先预测振荡和衰减，再迭代五步验证。　[Large Steps in Cloth Simulation ↗](https://www.cs.cmu.edu/~baraff/papers/sig98.pdf)
 
 - [前置知识](../knowledge-atlas/math-numerical-stability/numerical-euler-stability/index.md#lesson-prerequisites)
 
@@ -433,6 +667,8 @@
 
 - [自测](../knowledge-atlas/math-numerical-stability/numerical-euler-stability/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/math-numerical-stability/numerical-euler-stability/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/math-numerical-stability/numerical-euler-stability/index.md#lesson-sources)
 
 </details>
@@ -441,6 +677,16 @@
 <summary>阻尼逆解如何压住弱方向的速度</summary>
 
 - [阅读全文](../knowledge-atlas/math-numerical-stability/numerical-damped-inverse/index.md)
+
+![Damped least-squares inverse](../assets/knowledge-atlas/numerical-damped-inverse.svg)
+
+**跟着算一遍**
+
+1. 教学 J=diag(1,0.01) m/rad，请求 v=(0.1,0.1) m/s。
+2. 普通逆解给 q̇=(0.1,10) rad/s；取 λ=0.1 m/rad，阻尼解约为 (0.09901,0.09901) rad/s。
+3. 实际 v≈(0.09901,0.0009901) m/s；第二方向速度被显著牺牲，需报告残差。
+
+**论文练习**　沿本课雅可比的第二方向，把阻尼从 0 调到 0.1 m/rad。并排列出关节速度和实际末端速度，说明抑制放大付出的跟踪代价。　[Manipulator Inverse Kinematic Solutions Based on Vector Formulations and Damped Least-Squares Methods ↗](https://doi.org/10.1109/TSMC.1986.289285)
 
 - [前置知识](../knowledge-atlas/math-numerical-stability/numerical-damped-inverse/index.md#lesson-prerequisites)
 
@@ -454,6 +700,8 @@
 
 - [自测](../knowledge-atlas/math-numerical-stability/numerical-damped-inverse/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/math-numerical-stability/numerical-damped-inverse/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/math-numerical-stability/numerical-damped-inverse/index.md#lesson-sources)
 
 </details>
@@ -464,10 +712,22 @@
 
 - [阅读全文](../knowledge-atlas/robot-coordinate-frames/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-robot-coordinate-frames)
+
 <details>
 <summary>下标要说明坐标从哪里变到哪里</summary>
 
 - [阅读全文](../knowledge-atlas/robot-coordinate-frames/frames-direction-contract/index.md)
+
+![Transform direction](../assets/knowledge-atlas/frames-direction-contract.svg)
+
+**跟着算一遍**
+
+1. 教学 p_S=(1,0) m，S 相对 W 逆时针转 90°，t_WS=(0.5,0.5) m。
+2. 旋转后 R_WS p_S=(0,1) m。
+3. 加平移得到 p_W=(0.5,1.5) m；不能只把局部 x 数字当世界 x。
+
+**论文练习**　把传感器点 (1, 0) m 补成三维点 (1, 0, 0) m。为 T_WS 画出输入、输出坐标系，核对旋转 90° 后加平移与平面算例是否相同。　[A micro Lie theory for state estimation in robotics ↗](https://arxiv.org/abs/1812.01537)
 
 - [前置知识](../knowledge-atlas/robot-coordinate-frames/frames-direction-contract/index.md#lesson-prerequisites)
 
@@ -481,6 +741,8 @@
 
 - [自测](../knowledge-atlas/robot-coordinate-frames/frames-direction-contract/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/robot-coordinate-frames/frames-direction-contract/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/robot-coordinate-frames/frames-direction-contract/index.md#lesson-sources)
 
 </details>
@@ -489,6 +751,16 @@
 <summary>逆变换要先减平移，再转回去</summary>
 
 - [阅读全文](../knowledge-atlas/robot-coordinate-frames/frames-inverse-translation/index.md)
+
+![Inverse rigid transform](../assets/knowledge-atlas/frames-inverse-translation.svg)
+
+**跟着算一遍**
+
+1. 教学沿用 R=90°，t=(0.5,0.5) m，已知 p_W=(0.5,1.5) m。
+2. 先相减得到 (0,1) m，再顺时针旋转 90°得到 (1,0) m。
+3. 若先旋转 p_W 再减原 t，会得到 (1,-1) m，正是混用平移 frame 的错误。
+
+**论文练习**　从世界坐标 (0.5, 1.5) m 回推传感器点。把先减平移再逆旋转与先逆旋转再减原平移分别算一次，找出能完成往返的顺序。　[A micro Lie theory for state estimation in robotics ↗](https://arxiv.org/abs/1812.01537)
 
 - [前置知识](../knowledge-atlas/robot-coordinate-frames/frames-inverse-translation/index.md#lesson-prerequisites)
 
@@ -502,6 +774,8 @@
 
 - [自测](../knowledge-atlas/robot-coordinate-frames/frames-inverse-translation/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/robot-coordinate-frames/frames-inverse-translation/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/robot-coordinate-frames/frames-inverse-translation/index.md#lesson-sources)
 
 </details>
@@ -510,6 +784,16 @@
 <summary>变换链的中间 frame 必须接得上</summary>
 
 - [阅读全文](../knowledge-atlas/robot-coordinate-frames/frames-chain-order/index.md)
+
+![Transform composition](../assets/knowledge-atlas/frames-chain-order.svg)
+
+**跟着算一遍**
+
+1. 教学 T_AB 为逆时针 90°加平移 (1,0) m；T_BC 为零旋转加平移 (0,2) m。
+2. 对 p_C=(1,0) m，先得到 p_B=(1,2) m。
+3. 再转到 A 得到 R_AB(1,2)+(1,0)=(-1,1) m；复合平移本身为 (-1,0) m。
+
+**论文练习**　将相机、腕部和基座分别记为 C、B、A。按附录 D 复合 T_AB 与 T_BC，取相机原点为测试点，标出第二段平移在哪个坐标系里旋转。　[A micro Lie theory for state estimation in robotics ↗](https://arxiv.org/abs/1812.01537)
 
 - [前置知识](../knowledge-atlas/robot-coordinate-frames/frames-chain-order/index.md#lesson-prerequisites)
 
@@ -523,6 +807,8 @@
 
 - [自测](../knowledge-atlas/robot-coordinate-frames/frames-chain-order/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/robot-coordinate-frames/frames-chain-order/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/robot-coordinate-frames/frames-chain-order/index.md#lesson-sources)
 
 </details>
@@ -531,6 +817,16 @@
 <summary>点要加平移，自由向量不加</summary>
 
 - [阅读全文](../knowledge-atlas/robot-coordinate-frames/frames-point-versus-vector/index.md)
+
+![Points and free vectors](../assets/knowledge-atlas/frames-point-versus-vector.svg)
+
+**跟着算一遍**
+
+1. 教学 R 为平面 90°旋转，t=(2,1) m，点 p=(1,0) m。
+2. 点变为 (2,2) m；同数值的位移 d=(1,0) m 则变为 (0,1) m。
+3. 若给位移也加 t，会错误得到 (2,2) m，长度从 1 m 变成 √8 m。
+
+**论文练习**　任取两个相机坐标点，用同一位姿分别变换后再相减。把结果与仅旋转原始差向量作比较，从算式中圈出抵消的平移项。　[A micro Lie theory for state estimation in robotics ↗](https://arxiv.org/abs/1812.01537)
 
 - [前置知识](../knowledge-atlas/robot-coordinate-frames/frames-point-versus-vector/index.md#lesson-prerequisites)
 
@@ -544,6 +840,8 @@
 
 - [自测](../knowledge-atlas/robot-coordinate-frames/frames-point-versus-vector/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/robot-coordinate-frames/frames-point-versus-vector/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/robot-coordinate-frames/frames-point-versus-vector/index.md#lesson-sources)
 
 </details>
@@ -554,10 +852,22 @@
 
 - [阅读全文](../knowledge-atlas/robot-so3-se3/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-robot-so3-se3)
+
 <details>
 <summary>旋转矩阵必须保长度并保持右手性</summary>
 
 - [阅读全文](../knowledge-atlas/robot-so3-se3/rotation-so3-invariants/index.md)
+
+![SO(3) invariants](../assets/knowledge-atlas/rotation-so3-invariants.svg)
+
+**跟着算一遍**
+
+1. 教学绕 z 正轴按右手定则转 90°，R=[[0,-1,0],[1,0,0],[0,0,1]]。
+2. R 把 p=(1,2,3) m 变为 (-2,1,3) m。
+3. 前后长度平方都为 14 m²，列互相正交且行列式为 1，符合纯旋转。
+
+**论文练习**　依照第 2.3 节检查本课的 90° 旋转矩阵。把第一列变号后重新算转置乘原矩阵及行列式，说明只验证保长会错过哪种变换。　[Quaternion kinematics for the error-state Kalman filter ↗](https://arxiv.org/abs/1711.02508)
 
 - [前置知识](../knowledge-atlas/robot-so3-se3/rotation-so3-invariants/index.md#lesson-prerequisites)
 
@@ -571,6 +881,8 @@
 
 - [自测](../knowledge-atlas/robot-so3-se3/rotation-so3-invariants/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/robot-so3-se3/rotation-so3-invariants/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/robot-so3-se3/rotation-so3-invariants/index.md#lesson-sources)
 
 </details>
@@ -579,6 +891,16 @@
 <summary>欧拉角必须同时声明旋转顺序</summary>
 
 - [阅读全文](../knowledge-atlas/robot-so3-se3/rotation-euler-order/index.md)
+
+![Euler angles and noncommutativity](../assets/knowledge-atlas/rotation-euler-order.svg)
+
+**跟着算一遍**
+
+1. 教学测试向量 p=(1,0,0) m，两次旋转都是正 90°。
+2. 先 Rx 后 Rz：p 先不变，再变成 (0,1,0) m。
+3. 先 Rz 后 Rx：p 先到 (0,1,0)，再到 (0,0,1) m，证明顺序改变结果。
+
+**论文练习**　以固定世界轴作主动旋转，先绕 x 后绕 z 各转 90°。写出矩阵乘积，再交换顺序作用在单位 x 向量上，比较两个终点。　[Quaternion kinematics for the error-state Kalman filter ↗](https://arxiv.org/abs/1711.02508)
 
 - [前置知识](../knowledge-atlas/robot-so3-se3/rotation-euler-order/index.md#lesson-prerequisites)
 
@@ -592,6 +914,8 @@
 
 - [自测](../knowledge-atlas/robot-so3-se3/rotation-euler-order/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/robot-so3-se3/rotation-euler-order/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/robot-so3-se3/rotation-euler-order/index.md#lesson-sources)
 
 </details>
@@ -600,6 +924,16 @@
 <summary>四元数先核对分量顺序，再处理正负等价</summary>
 
 - [阅读全文](../knowledge-atlas/robot-so3-se3/rotation-quaternion-cover/index.md)
+
+![Quaternion conventions and double cover](../assets/knowledge-atlas/rotation-quaternion-cover.svg)
+
+**跟着算一遍**
+
+1. 教学绕 z 转 90°，scalar-first q≈(0.707107,0,0,0.707107)。
+2. -q≈(-0.707107,0,0,-0.707107) 表示相同姿态。
+3. 直接平均得到四个零，不能归一化为有效旋转；插值前应选择一致符号并使用旋转专用算法。
+
+**论文练习**　按第 2.4.6 节分别将 q 和 −q 转为矩阵。比较矩阵差与四元数分量距离，判断直接最小化分量距离何时会把相同姿态判成远离。　[Quaternion kinematics for the error-state Kalman filter ↗](https://arxiv.org/abs/1711.02508)
 
 - [前置知识](../knowledge-atlas/robot-so3-se3/rotation-quaternion-cover/index.md#lesson-prerequisites)
 
@@ -613,6 +947,8 @@
 
 - [自测](../knowledge-atlas/robot-so3-se3/rotation-quaternion-cover/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/robot-so3-se3/rotation-quaternion-cover/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/robot-so3-se3/rotation-quaternion-cover/index.md#lesson-sources)
 
 </details>
@@ -621,6 +957,16 @@
 <summary>小角度向量是局部近似，不是全局加法坐标</summary>
 
 - [阅读全文](../knowledge-atlas/robot-so3-se3/rotation-axis-angle-local/index.md)
+
+![Rotation vectors and small-angle approximation](../assets/knowledge-atlas/rotation-axis-angle-local.svg)
+
+**跟着算一遍**
+
+1. 教学 φ=(0,0,0.1) rad，旋转 p=(1,0) m。
+2. 精确结果为 (cos0.1,sin0.1)≈(0.995004,0.0998334) m。
+3. 一阶近似为 (1,0.1) m，长度 √1.01≈1.00499 m；它轻微拉长了向量。
+
+**论文练习**　对绕 z 轴的 0.1 rad 和 1 rad 旋转，分别用 Rodrigues 公式和一阶近似变换单位 x 向量。比较两种结果的长度及方向误差。　[Quaternion kinematics for the error-state Kalman filter ↗](https://arxiv.org/abs/1711.02508)
 
 - [前置知识](../knowledge-atlas/robot-so3-se3/rotation-axis-angle-local/index.md#lesson-prerequisites)
 
@@ -634,6 +980,8 @@
 
 - [自测](../knowledge-atlas/robot-so3-se3/rotation-axis-angle-local/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/robot-so3-se3/rotation-axis-angle-local/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/robot-so3-se3/rotation-axis-angle-local/index.md#lesson-sources)
 
 </details>
@@ -642,6 +990,16 @@
 <summary>姿态插值要沿旋转空间行走</summary>
 
 - [阅读全文](../knowledge-atlas/robot-so3-se3/rotation-slerp-path/index.md)
+
+![Spherical linear interpolation](../assets/knowledge-atlas/rotation-slerp-path.svg)
+
+**跟着算一遍**
+
+1. 教学起点绕 z 为 0°、终点为 90°，时间从 0 到 1 s。
+2. 中点 t=0.5 s 的旋转角为 45°，单位长测试向量变为 (0.707107,0.707107) m。
+3. 若对两端矩阵直接平均，同一向量变成 (0.5,0.5) m，长度约 0.707107 m，不是纯旋转。
+
+**论文练习**　沿第 2.7 节的短弧，从 0° 插值到绕 z 轴 90°。在四分之一时刻比较 SLERP 与归一化线性插值的转角，再说明只检查中点为何容易漏掉差异。　[Quaternion kinematics for the error-state Kalman filter ↗](https://arxiv.org/abs/1711.02508)
 
 - [前置知识](../knowledge-atlas/robot-so3-se3/rotation-slerp-path/index.md#lesson-prerequisites)
 
@@ -654,6 +1012,8 @@
 - [误区](../knowledge-atlas/robot-so3-se3/rotation-slerp-path/index.md#lesson-misconception)
 
 - [自测](../knowledge-atlas/robot-so3-se3/rotation-slerp-path/index.md#lesson-self-check)
+
+- [范式论文与迁移练习](../knowledge-atlas/robot-so3-se3/rotation-slerp-path/index.md#lesson-paper)
 
 - [一手来源](../knowledge-atlas/robot-so3-se3/rotation-slerp-path/index.md#lesson-sources)
 

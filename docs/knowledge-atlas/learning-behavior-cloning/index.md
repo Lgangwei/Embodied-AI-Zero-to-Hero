@@ -1,4 +1,5 @@
 ---
+title: "行为克隆与协变量偏移"
 hide:
   - toc
 ---
@@ -60,6 +61,13 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning ↗](https://proceedings.mlr.press/v15/ross11a.html) · 2011　对照独立示范上的监督学习和 DAgger 的伪代码，标记谁访问状态、谁提供标签、下一轮使用哪些样本。
+- [Diffusion Policy: Visuomotor Policy Learning via Action Diffusion ↗](https://arxiv.org/abs/2303.04137) · 2023　看第 4.1 节对多峰动作分布的分析，区分给定观测下的一组可行动作与这些动作的平均值。
+
+[按问题对照阅读](../../paper-guide.md#papers-learning-behavior-cloning)
 
 ## 前置知识
 

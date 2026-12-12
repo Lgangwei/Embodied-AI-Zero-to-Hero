@@ -58,6 +58,8 @@ MDP, POMDP, reward, and belief · 本页拆成 **4 个小知识点**。
 <figcaption>教学匀速轨迹；连线由本例匀速假设给出。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;同位置、不同未来&quot;,&quot;caption&quot;:&quot;教学匀速轨迹；连线由本例匀速假设给出。&quot;,&quot;x_label&quot;:&quot;时间（s）&quot;,&quot;y_label&quot;:&quot;位置x（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;v=+0.5&quot;,&quot;points&quot;:[[0,1],[1,1.5],[2,2]]},{&quot;label&quot;:&quot;v=−0.5&quot;,&quot;points&quot;:[[0,1],[1,0.5],[2,0]]}]}"></div>
+
 - 两条线在t=0重合，说明位置观测无法区分状态。
 - 匀速模型不含加速度；实际状态设计需根据动力学重新判断。
 
@@ -96,6 +98,10 @@ MDP, POMDP, reward, and belief · 本页拆成 **4 个小知识点**。
 
 </details>
 
+**范式论文 · 1998**　[Planning and acting in partially observable stochastic domains ↗](https://doi.org/10.1016/S0004-3702%2898%2900023-X)
+
+给同位置、反向速度的两个物体施加相同动作。若一步后的预测不同，说明状态里还缺哪个变量。 [查看导读与适用范围](../mdp-state-sufficiency/index.md#lesson-paper)
+
 **原始资料：**[LaValle：Planning Algorithms](https://www.lavalle.pl/planning/)
 
 <a id="pomdp-belief-update"></a>
@@ -132,6 +138,8 @@ MDP, POMDP, reward, and belief · 本页拆成 **4 个小知识点**。
 <figcaption>教学Bayes更新。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;一次观测怎样改变信念&quot;,&quot;caption&quot;:&quot;教学Bayes更新。&quot;,&quot;labels&quot;:[&quot;先验：门开&quot;,&quot;后验：门开&quot;,&quot;后验：门关&quot;],&quot;values&quot;:[0.5,0.8,0.2],&quot;axis_label&quot;:&quot;概率（0–1）&quot;,&quot;note&quot;:&quot;传感器似然来自题设，不是设备标定结果。&quot;}"></div>
+
 - 后验两种门状态仍都有质量，不要只看最高柱。
 - 概率可信度依赖传感器似然是否正确，图本身不校准模型。
 
@@ -166,6 +174,10 @@ MDP, POMDP, reward, and belief · 本页拆成 **4 个小知识点**。
 0.8×0.8/(0.8×0.8+0.2×0.2)=16/17≈0.941；重复同一帧不满足独立新证据假设。
 
 </details>
+
+**范式论文 · 1998**　[Planning and acting in partially observable stochastic domains ↗](https://doi.org/10.1016/S0004-3702%2898%2900023-X)
+
+用门开先验 0.5 和两种报告概率算出归一化后验。把传感器两种似然都改成 0.5，再查信息增益。 [查看导读与适用范围](../pomdp-belief-update/index.md#lesson-paper)
 
 **原始资料：**[LaValle：Planning Algorithms](https://www.lavalle.pl/planning/)
 
@@ -203,6 +215,8 @@ MDP, POMDP, reward, and belief · 本页拆成 **4 个小知识点**。
 <figcaption>教学折扣计算。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;两种方案的奖励与回报&quot;,&quot;caption&quot;:&quot;教学折扣计算。&quot;,&quot;labels&quot;:[&quot;A即时&quot;,&quot;B即时&quot;,&quot;A回报&quot;,&quot;B回报&quot;],&quot;values&quot;:[3,0,-1.5,3.6],&quot;axis_label&quot;:&quot;题设奖励单位&quot;,&quot;note&quot;:&quot;γ=0.9；没有加入本例之外的奖励。&quot;}"></div>
+
 - 先比较即时两柱，再比较回报两柱，排序发生反转。
 - 柱高不能代表真实机器人安全性，奖励未覆盖的风险仍存在。
 
@@ -238,6 +252,10 @@ MDP, POMDP, reward, and belief · 本页拆成 **4 个小知识点**。
 选A，因为只看第一步3对0；这不是证明A真实更好，而是目标改变了。
 
 </details>
+
+**范式论文 · 1998**　[Planning and acting in partially observable stochastic domains ↗](https://doi.org/10.1016/S0004-3702%2898%2900023-X)
+
+比较两条两步路径在只看第一步和折扣 0.9 时的排序，求出两条路径回报相等时的折扣。 [查看导读与适用范围](../mdp-reward-return/index.md#lesson-paper)
 
 **原始资料：**[LaValle：Planning Algorithms](https://www.lavalle.pl/planning/)
 
@@ -275,6 +293,8 @@ MDP, POMDP, reward, and belief · 本页拆成 **4 个小知识点**。
 <figcaption>教学两种结束原因。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;同样停止循环，不同学习目标&quot;,&quot;caption&quot;:&quot;教学两种结束原因。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;任务终止&quot;,&quot;lines&quot;:[&quot;成功或定义的失败&quot;,&quot;目标=1&quot;,&quot;无未来任务价值&quot;]},{&quot;title&quot;:&quot;外部截断&quot;,&quot;lines&quot;:[&quot;采样预算耗尽&quot;,&quot;目标=4.6&quot;,&quot;仍估计后续价值&quot;]}]}"></div>
+
 - 比较的是结束原因及bootstrap规则，不是成功对失败的简单分类。
 - 不同环境的时间限制语义可能不同，不能只按字段名称猜。
 
@@ -298,6 +318,10 @@ MDP, POMDP, reward, and belief · 本页拆成 **4 个小知识点**。
 前者通常是任务失败终止，后者是外部截断；仍需核对该环境的明确协议。
 
 </details>
+
+**范式论文 · 2017**　[Time Limits in Reinforcement Learning ↗](https://arxiv.org/abs/1712.00378)
+
+固定一步奖励 1 和后继价值 4。分别为倒计时任务和持续任务的采样截断计算目标，并说明哪一种需要剩余时间。 [查看导读与适用范围](../mdp-termination-truncation/index.md#lesson-paper)
 
 **原始资料：**[Gymnasium：Handling Time Limits](https://gymnasium.farama.org/v0.26.3/tutorials/handling_time_limits/)
 

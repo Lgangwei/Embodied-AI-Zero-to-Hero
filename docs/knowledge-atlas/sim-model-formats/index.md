@@ -1,4 +1,5 @@
 ---
+title: "URDF、MJCF、资源与模型溯源"
 hide:
   - toc
 ---
@@ -60,6 +61,13 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [MuJoCo: A physics engine for model-based control ↗](https://doi.org/10.1109/IROS.2012.6386109) · 2012　沿模型编译与多关节递推的描述，把刚体层级、广义坐标和动力学参数分别标到一张结构图上。
+- [Yale-CMU-Berkeley dataset for robotic manipulation research ↗](https://doi.org/10.1177/0278364917700714) · 2017　选择一个 YCB 物体，沿实物、图像、三维模型和 URDF 生成工具追踪每一步保留的几何信息。
+
+[按问题对照阅读](../../paper-guide.md#papers-sim-model-formats)
 
 ## 前置知识
 

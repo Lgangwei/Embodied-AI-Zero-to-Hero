@@ -64,6 +64,8 @@ Action spaces, chunks, tokens, and diffusion · 本页拆成 **4 个小知识点
 <figcaption>一维教学动作接口对比。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;同一0.1 m输出的两种目标&quot;,&quot;caption&quot;:&quot;一维教学动作接口对比。&quot;,&quot;labels&quot;:[&quot;当前位置&quot;,&quot;绝对目标解释&quot;,&quot;增量目标解释&quot;],&quot;values&quot;:[0.4,0.1,0.5],&quot;axis_label&quot;:&quot;世界位置（m）&quot;,&quot;note&quot;:&quot;示例仅改变动作语义，不代表控制器已执行到目标。&quot;}"></div>
+
 - 数值相同不意味着物理目标相同。
 - 图中没有速度、轨迹或安全约束，不能直接发送给硬件。
 
@@ -98,6 +100,10 @@ Action spaces, chunks, tokens, and diffusion · 本页拆成 **4 个小知识点
 不是；必须先按当前姿态旋转到世界坐标，不能仅复制数值。
 
 </details>
+
+**范式论文 · 2023**　[Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware ↗](https://arxiv.org/abs/2304.13705)
+
+阅读 ACT 关节位置目标的定义。把本课的 0.1 m 分别写成绝对目标与相对位移指令，再说明为何不能直接填入关节角字段。 [查看导读与适用范围](../action-absolute-delta-frame/index.md#lesson-paper)
 
 **原始资料：**[OpenVLA: Action Spaces and Unnormalization](https://github.com/openvla/openvla)
 
@@ -135,6 +141,8 @@ Action spaces, chunks, tokens, and diffusion · 本页拆成 **4 个小知识点
 <figcaption>同步串行教学时序，不是ACT或Diffusion Policy实测延迟。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;预测八步，只执行前两步&quot;,&quot;caption&quot;:&quot;同步串行教学时序，不是ACT或Diffusion Policy实测延迟。&quot;,&quot;unit&quot;:&quot;ms&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;观测后推理&quot;,&quot;start&quot;:0,&quot;end&quot;:100},{&quot;label&quot;:&quot;执行a0&quot;,&quot;start&quot;:100,&quot;end&quot;:150},{&quot;label&quot;:&quot;执行a1&quot;,&quot;start&quot;:150,&quot;end&quot;:200},{&quot;label&quot;:&quot;下一次观测&quot;,&quot;start&quot;:200,&quot;end&quot;:201}],&quot;note&quot;:&quot;0为当前观测时刻；末条仅标记事件。预测但未执行的六步不占执行时间。&quot;}"></div>
+
 - 两个实际动作窗口与推理窗口共同决定周期。
 - 时间占比不能推导任务成功率或GPU利用率。
 
@@ -170,6 +178,10 @@ Action spaces, chunks, tokens, and diffusion · 本页拆成 **4 个小知识点
 周期300 ms；最后动作开始于100+3×50=250 ms，所以观测年龄250 ms。
 
 </details>
+
+**范式论文 · 2023**　[Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware ↗](https://arxiv.org/abs/2304.13705)
+
+对长度 8、每 2 步重算的课堂例子，画出两块重叠区。圈出同一时刻的两条预测并与 ACT 图 5 对照。 [查看导读与适用范围](../action-chunk-horizon/index.md#lesson-paper)
 
 **原始资料：**[Diffusion Policy: Receding Horizon Control](https://diffusion-policy.cs.columbia.edu/)
 
@@ -207,6 +219,8 @@ Action spaces, chunks, tokens, and diffusion · 本页拆成 **4 个小知识点
 <figcaption>自定义均匀量化教学示例，不是OpenVLA实际词表配置。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;四个动作Token的解码中心&quot;,&quot;caption&quot;:&quot;自定义均匀量化教学示例，不是OpenVLA实际词表配置。&quot;,&quot;labels&quot;:[&quot;ID0&quot;,&quot;ID1&quot;,&quot;ID2&quot;,&quot;ID3&quot;],&quot;values&quot;:[-0.075,-0.025,0.025,0.075],&quot;axis_label&quot;:&quot;解码位移（m）&quot;,&quot;note&quot;:&quot;柱值是动作中心，不是概率；每个bin宽0.05 m。&quot;}"></div>
+
 - 相邻索引对应0.05 m间隔，需通过表解码。
 - 图未显示分类误差，也不证明更细量化能提高闭环成功率。
 
@@ -242,6 +256,10 @@ Action spaces, chunks, tokens, and diffusion · 本页拆成 **4 个小知识点
 bin宽0.025 m，最大误差0.0125 m；只减少量化误差，不保证策略更准。
 
 </details>
+
+**范式论文 · 2024**　[OpenVLA: An Open-Source Vision-Language-Action Model ↗](https://arxiv.org/abs/2406.09246)
+
+用四档中心编码再解码一个 0.04 m 位移。保持区间不变改成 256 档，比较两种档宽与最大区间内舍入误差。 [查看导读与适用范围](../action-quantization/index.md#lesson-paper)
 
 **原始资料：**[OpenVLA Paper: Action Tokenization](https://arxiv.org/abs/2406.09246)
 
@@ -279,6 +297,8 @@ bin宽0.025 m，最大误差0.0125 m；只减少量化误差，不保证策略�
 <figcaption>教学算术，不是完整扩散采样器或实际动作轨迹。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;一次示意去噪的数值账本&quot;,&quot;caption&quot;:&quot;教学算术，不是完整扩散采样器或实际动作轨迹。&quot;,&quot;values&quot;:[[0.8,-0.2],[0.6,-0.1],[0.5,-0.15]],&quot;row_labels&quot;:[&quot;当前向量&quot;,&quot;预测噪声&quot;,&quot;示意更新后&quot;],&quot;column_labels&quot;:[&quot;分量1&quot;,&quot;分量2&quot;],&quot;note&quot;:&quot;全部数值无量纲；第三行=第一行−0.5×第二行，仅解释更新方向。&quot;}"></div>
+
 - 逐列核对减去半个预测噪声后的数值。
 - 这三行不是三个机器人时刻，不能据此推断运动平滑性。
 
@@ -313,6 +333,10 @@ bin宽0.025 m，最大误差0.0125 m；只减少量化误差，不保证策略�
 不保证；需要相应采样器并验证质量与延迟，不能仅删除循环次数。
 
 </details>
+
+**范式论文 · 2023**　[Diffusion Policy: Visuomotor Policy Learning via Action Diffusion ↗](https://arxiv.org/abs/2303.04137)
+
+在两步去噪草图旁单独画一条执行时间线。标出网络何时读入图像、何时更新整段动作、何时才发出首条命令。 [查看导读与适用范围](../action-diffusion-denoising/index.md#lesson-paper)
 
 **原始资料：**[Diffusion Policy: Visuomotor Policy Learning via Action Diffusion](https://diffusion-policy.cs.columbia.edu/)
 

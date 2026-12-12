@@ -58,6 +58,8 @@ Manipulation and imitation-learning systems · 本页拆成 **4 个小知识点*
 <figcaption>教学一维接近路径，障碍中心线用第二条线标出。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;端点可行，中间仍穿障碍&quot;,&quot;caption&quot;:&quot;教学一维接近路径，障碍中心线用第二条线标出。&quot;,&quot;x_label&quot;:&quot;接近进度（0–1）&quot;,&quot;y_label&quot;:&quot;x位置（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;手部中心路径&quot;,&quot;points&quot;:[[0,0.3],[0.5,0.4],[1,0.5]]},{&quot;label&quot;:&quot;障碍中心线&quot;,&quot;points&quot;:[[0,0.4],[1,0.4]]}]}"></div>
+
 - 两线相交指出路径经过障碍中心；实际障碍还有0.02 m厚度。
 - 图只用点状手部演示，完整手指体积可能让碰撞更早发生。
 
@@ -95,6 +97,10 @@ Manipulation and imitation-learning systems · 本页拆成 **4 个小知识点*
 
 </details>
 
+**范式论文 · 2017**　[Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics ↗](https://arxiv.org/abs/1703.09312)
+
+画出两个相同的终点抓姿，一条接近路径被桌沿挡住。说明候选打分后还缺哪项可行性检查。 [查看导读与适用范围](../manipulation-pregrasp/index.md#lesson-paper)
+
 **原始资料：**[MIT Manipulation：Bin Picking](https://manipulation.mit.edu/clutter.html) · [MIT Manipulation：Motion Planning](https://manipulation.mit.edu/trajectories.html)
 
 <a id="manipulation-friction-grasp"></a>
@@ -131,6 +137,8 @@ Manipulation and imitation-learning systems · 本页拆成 **4 个小知识点*
 <figcaption>教学静力平衡，不是夹爪推荐力。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;摩擦支持与重量比较&quot;,&quot;caption&quot;:&quot;教学静力平衡，不是夹爪推荐力。&quot;,&quot;labels&quot;:[&quot;重量&quot;,&quot;N=4时摩擦上界&quot;,&quot;N=4.905时上界&quot;],&quot;values&quot;:[4.905,4,4.905],&quot;axis_label&quot;:&quot;竖直力（N）&quot;,&quot;note&quot;:&quot;两指对称，μ=0.5；未建模力矩或材料损伤。&quot;}"></div>
+
 - 第二柱低于重量，说明这个理想模型无法静止悬持。
 - 达到等高只是临界必要条件，不构成现实抓取稳定保证。
 
@@ -165,6 +173,10 @@ Manipulation and imitation-learning systems · 本页拆成 **4 个小知识点*
 每指9.81 N；摩擦减半需法向力翻倍，但这可能超出物体或执行器限制。
 
 </details>
+
+**范式论文 · 2017**　[Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics ↗](https://arxiv.org/abs/1703.09312)
+
+固定夹力，把教学模型的摩擦系数从 0.5 降到 0.3，比较可支撑的最大切向载荷与抓取外观。 [查看导读与适用范围](../manipulation-friction-grasp/index.md#lesson-paper)
 
 **原始资料：**[MIT Manipulation：Bin Picking](https://manipulation.mit.edu/clutter.html) · [MIT Underactuated：Planning and Control through Contact](https://underactuated.mit.edu/contact.html)
 
@@ -201,6 +213,8 @@ Manipulation and imitation-learning systems · 本页拆成 **4 个小知识点*
 </picture>
 <figcaption>教学线性弹簧关系。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;毫米误差对应多少接触力&quot;,&quot;caption&quot;:&quot;教学线性弹簧关系。&quot;,&quot;x_label&quot;:&quot;压缩量（mm）&quot;,&quot;y_label&quot;:&quot;接触力（N）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;k=1000 N/m&quot;,&quot;points&quot;:[[0,0],[1,1],[2,2],[3,3]]},{&quot;label&quot;:&quot;k=5000 N/m&quot;,&quot;points&quot;:[[0,0],[1,5],[2,10],[3,15]]}]}"></div>
 
 - 直线斜率表示刚度；横轴mm换成m后才可代入F=kδ。
 - 图未包含动态冲击，不能用于认证真实接触峰值力。
@@ -242,6 +256,10 @@ Manipulation and imitation-learning systems · 本页拆成 **4 个小知识点*
 
 </details>
 
+**范式论文 · 2024**　[Integrating and Evaluating Visuo-tactile Sensing with Haptic Feedback for Teleoperated Robot Manipulation ↗](https://arxiv.org/abs/2404.19585)
+
+保持同一压入位移，将线性接触刚度加倍。预测法向力如何变化，再说明还需要什么观测才能识别滑移。 [查看导读与适用范围](../manipulation-compliance/index.md#lesson-paper)
+
 **原始资料：**[MIT Underactuated：Planning and Control through Contact](https://underactuated.mit.edu/contact.html)
 
 <a id="manipulation-release-verification"></a>
@@ -278,6 +296,8 @@ Manipulation and imitation-learning systems · 本页拆成 **4 个小知识点*
 <figcaption>教学两个观测时刻。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;把放置结果拆成必要条件&quot;,&quot;caption&quot;:&quot;教学两个观测时刻。&quot;,&quot;values&quot;:[[1,0,0],[1,1,1]],&quot;row_labels&quot;:[&quot;仍持有&quot;,&quot;释放后1 s&quot;],&quot;column_labels&quot;:[&quot;在目标内&quot;,&quot;已释放&quot;,&quot;保持稳定&quot;],&quot;note&quot;:&quot;1=该条件确认，0=未确认；本例成功要求全部为1。&quot;}"></div>
+
 - 第一行不能被第一列的1掩盖，释放也是独立门。
 - 图中的条件未包含所有可能任务要求，例如物体朝向。
 
@@ -311,6 +331,10 @@ Manipulation and imitation-learning systems · 本页拆成 **4 个小知识点*
 取决于事先定义的姿态条件；不能看结果后临时放宽任务定义。
 
 </details>
+
+**范式论文 · 2021**　[What Matters in Learning from Offline Human Demonstrations for Robot Manipulation ↗](https://arxiv.org/abs/2108.03298)
+
+将任务拆成到达、释放、物体静止。构造末端已到位但物体滚走的轨迹，给出该回合的判定。 [查看导读与适用范围](../manipulation-release-verification/index.md#lesson-paper)
 
 **原始资料：**[MIT Manipulation：Bin Picking](https://manipulation.mit.edu/clutter.html)
 

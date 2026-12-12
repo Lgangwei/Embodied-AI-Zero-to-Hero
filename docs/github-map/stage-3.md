@@ -20,10 +20,18 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Read the full text](../knowledge-atlas/sim-task-randomization/index.md)
 
+[Paper study](../paper-guide-en.md#papers-sim-task-randomization)
+
 <details>
 <summary>Reset distribution</summary>
 
 - [Read the full text](../knowledge-atlas/sim-task-randomization/task-reset-distribution/index.md)
+
+![Reset distribution](../assets/knowledge-atlas/task-reset-distribution.svg)
+
+**Try it**　Replace uniform cube resets with just the midpoint. Which edge grasps disappear from the evaluation?
+
+**Paper**　[ManiSkill2: A Unified Benchmark for Generalizable Manipulation Skills ↗](https://arxiv.org/abs/2302.04659)
 
 - [Prerequisites](../knowledge-atlas/sim-task-randomization/task-reset-distribution/index.md#lesson-prerequisites)
 
@@ -37,6 +45,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/sim-task-randomization/task-reset-distribution/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/sim-task-randomization/task-reset-distribution/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/sim-task-randomization/task-reset-distribution/index.md#lesson-sources)
 
 </details>
@@ -45,6 +55,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Success predicates</summary>
 
 - [Read the full text](../knowledge-atlas/sim-task-randomization/task-success-predicate/index.md)
+
+![Success predicates](../assets/knowledge-atlas/task-success-predicate.svg)
+
+**Try it**　Write separate tests for correct placement and stable stacking. Run both on the trace whose speed exceeds the limit on step five.
+
+**Paper**　[ManiSkill2: A Unified Benchmark for Generalizable Manipulation Skills ↗](https://arxiv.org/abs/2302.04659)
 
 - [Prerequisites](../knowledge-atlas/sim-task-randomization/task-success-predicate/index.md#lesson-prerequisites)
 
@@ -58,6 +74,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/sim-task-randomization/task-success-predicate/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/sim-task-randomization/task-success-predicate/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/sim-task-randomization/task-success-predicate/index.md#lesson-sources)
 
 </details>
@@ -66,6 +84,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Domain randomization</summary>
 
 - [Read the full text](../knowledge-atlas/sim-task-randomization/task-domain-randomization/index.md)
+
+![Domain randomization](../assets/knowledge-atlas/task-domain-randomization.svg)
+
+**Try it**　Vary only object mass and compute three accelerations under a fixed net force. What would also change if friction were randomized?
+
+**Paper**　[Sim-to-Real Transfer of Robotic Control with Dynamics Randomization ↗](https://arxiv.org/abs/1710.06537)
 
 - [Prerequisites](../knowledge-atlas/sim-task-randomization/task-domain-randomization/index.md#lesson-prerequisites)
 
@@ -79,6 +103,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/sim-task-randomization/task-domain-randomization/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/sim-task-randomization/task-domain-randomization/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/sim-task-randomization/task-domain-randomization/index.md#lesson-sources)
 
 </details>
@@ -87,6 +113,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Seeds and reproducibility</summary>
 
 - [Read the full text](../knowledge-atlas/sim-task-randomization/task-seed-reproducibility/index.md)
+
+![Seeds and reproducibility](../assets/knowledge-atlas/task-seed-reproducibility.svg)
+
+**Try it**　Give both policies the same reset list and log training seeds separately. Plot within-policy spread next to the gap between policies.
+
+**Paper**　[Deep Reinforcement Learning that Matters ↗](https://arxiv.org/abs/1709.06560)
 
 - [Prerequisites](../knowledge-atlas/sim-task-randomization/task-seed-reproducibility/index.md#lesson-prerequisites)
 
@@ -100,6 +132,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/sim-task-randomization/task-seed-reproducibility/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/sim-task-randomization/task-seed-reproducibility/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/sim-task-randomization/task-seed-reproducibility/index.md#lesson-sources)
 
 </details>
@@ -110,10 +144,18 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Read the full text](../knowledge-atlas/data-episode-schema/index.md)
 
+[Paper study](../paper-guide-en.md#papers-data-episode-schema)
+
 <details>
 <summary>Transition schema</summary>
 
 - [Read the full text](../knowledge-atlas/data-episode-schema/episode-transition-schema/index.md)
+
+![Transition schema](../assets/knowledge-atlas/episode-transition-schema.svg)
+
+**Try it**　Draw the records for 0.20 m and 0.23 m, place the displacement on the correct row and mask the undefined final action.
+
+**Paper**　[RLDS: an Ecosystem to Generate, Share and Use Datasets in Reinforcement Learning ↗](https://arxiv.org/abs/2111.02767)
 
 - [Prerequisites](../knowledge-atlas/data-episode-schema/episode-transition-schema/index.md#lesson-prerequisites)
 
@@ -127,6 +169,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/data-episode-schema/episode-transition-schema/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/data-episode-schema/episode-transition-schema/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/data-episode-schema/episode-transition-schema/index.md#lesson-sources)
 
 </details>
@@ -135,6 +179,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Multimodal timestamp alignment</summary>
 
 - [Read the full text](../knowledge-atlas/data-episode-schema/episode-timestamp-alignment/index.md)
+
+![Multimodal timestamp alignment](../assets/knowledge-atlas/episode-timestamp-alignment.svg)
+
+**Try it**　On a Figure 5 style timeline, mark an image at 6 ms and joint readings at 0 and 10 ms. Interpolate the angle at exposure.
+
+**Paper**　[Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots ↗](https://arxiv.org/abs/2402.10329)
 
 - [Prerequisites](../knowledge-atlas/data-episode-schema/episode-timestamp-alignment/index.md#lesson-prerequisites)
 
@@ -148,6 +198,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/data-episode-schema/episode-timestamp-alignment/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/data-episode-schema/episode-timestamp-alignment/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/data-episode-schema/episode-timestamp-alignment/index.md#lesson-sources)
 
 </details>
@@ -156,6 +208,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Causal observation alignment</summary>
 
 - [Read the full text](../knowledge-atlas/data-episode-schema/episode-causal-alignment/index.md)
+
+![Causal observation alignment](../assets/knowledge-atlas/episode-causal-alignment.svg)
+
+**Try it**　Draw the 100 ms decision deadline. Mark capture and arrival for each frame and flag a frame captured before the deadline but received too late.
+
+**Paper**　[Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots ↗](https://arxiv.org/abs/2402.10329)
 
 - [Prerequisites](../knowledge-atlas/data-episode-schema/episode-causal-alignment/index.md#lesson-prerequisites)
 
@@ -169,6 +227,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/data-episode-schema/episode-causal-alignment/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/data-episode-schema/episode-causal-alignment/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/data-episode-schema/episode-causal-alignment/index.md#lesson-sources)
 
 </details>
@@ -177,6 +237,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Termination versus truncation</summary>
 
 - [Read the full text](../knowledge-atlas/data-episode-schema/episode-termination-truncation/index.md)
+
+![Termination versus truncation](../assets/knowledge-atlas/episode-termination-truncation.svg)
+
+**Try it**　For reward 1, discount 0.9 and next value 5, compute both the terminal and cutoff targets. Account for the 4.5-point difference.
+
+**Paper**　[Time Limits in Reinforcement Learning ↗](https://arxiv.org/abs/1712.00378)
 
 - [Prerequisites](../knowledge-atlas/data-episode-schema/episode-termination-truncation/index.md#lesson-prerequisites)
 
@@ -190,6 +256,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/data-episode-schema/episode-termination-truncation/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/data-episode-schema/episode-termination-truncation/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/data-episode-schema/episode-termination-truncation/index.md#lesson-sources)
 
 </details>
@@ -200,10 +268,18 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Read the full text](../knowledge-atlas/data-quality-splits/index.md)
 
+[Paper study](../paper-guide-en.md#papers-data-quality-splits)
+
 <details>
 <summary>Grouped data splits</summary>
 
 - [Read the full text](../knowledge-atlas/data-quality-splits/data-grouped-splits/index.md)
+
+![Grouped data splits](../assets/knowledge-atlas/data-grouped-splits.svg)
+
+**Try it**　Assign two episode IDs to each of scenes A and B. Split by frame and by scene, then count episode IDs on both sides.
+
+**Paper**　[Leakage and the Reproducibility Crisis in ML-based Science ↗](https://arxiv.org/abs/2207.07048)
 
 - [Prerequisites](../knowledge-atlas/data-quality-splits/data-grouped-splits/index.md#lesson-prerequisites)
 
@@ -217,6 +293,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/data-quality-splits/data-grouped-splits/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/data-quality-splits/data-grouped-splits/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/data-quality-splits/data-grouped-splits/index.md#lesson-sources)
 
 </details>
@@ -225,6 +303,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Train-only normalization</summary>
 
 - [Read the full text](../knowledge-atlas/data-quality-splits/data-train-only-normalization/index.md)
+
+![Train-only normalization](../assets/knowledge-atlas/data-train-only-normalization.svg)
+
+**Try it**　Fit scaling on 0 and 2 m, then include an extreme test value. Compare the normalized value of the same training sample.
+
+**Paper**　[Leakage and the Reproducibility Crisis in ML-based Science ↗](https://arxiv.org/abs/2207.07048)
 
 - [Prerequisites](../knowledge-atlas/data-quality-splits/data-train-only-normalization/index.md#lesson-prerequisites)
 
@@ -238,6 +322,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/data-quality-splits/data-train-only-normalization/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/data-quality-splits/data-train-only-normalization/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/data-quality-splits/data-train-only-normalization/index.md#lesson-sources)
 
 </details>
@@ -246,6 +332,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Coverage versus sample count</summary>
 
 - [Read the full text](../knowledge-atlas/data-quality-splits/data-coverage-versus-count/index.md)
+
+![Coverage versus sample count](../assets/knowledge-atlas/data-coverage-versus-count.svg)
+
+**Try it**　Hold the budget at 100 episodes. Compare repeating common lighting with covering dim side poses. Count empty cells in both tables.
+
+**Paper**　[DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset ↗](https://arxiv.org/abs/2403.12945)
 
 - [Prerequisites](../knowledge-atlas/data-quality-splits/data-coverage-versus-count/index.md#lesson-prerequisites)
 
@@ -259,6 +351,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/data-quality-splits/data-coverage-versus-count/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/data-quality-splits/data-coverage-versus-count/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/data-quality-splits/data-coverage-versus-count/index.md#lesson-sources)
 
 </details>
@@ -267,6 +361,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Data validation and anomaly review</summary>
 
 - [Read the full text](../knowledge-atlas/data-quality-splits/data-quality-validation/index.md)
+
+![Data validation and anomaly review](../assets/knowledge-atlas/data-quality-validation.svg)
+
+**Try it**　Add a unit check to a multi-scene collection. Quarantine the 10 m displacement and inspect raw units and timestamps before correcting or discarding it.
+
+**Paper**　[DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset ↗](https://arxiv.org/abs/2403.12945)
 
 - [Prerequisites](../knowledge-atlas/data-quality-splits/data-quality-validation/index.md#lesson-prerequisites)
 
@@ -280,6 +380,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/data-quality-splits/data-quality-validation/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/data-quality-splits/data-quality-validation/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/data-quality-splits/data-quality-validation/index.md#lesson-sources)
 
 </details>
@@ -290,10 +392,18 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Read the full text](../knowledge-atlas/learning-neural-networks/index.md)
 
+[Paper study](../paper-guide-en.md#papers-learning-neural-networks)
+
 <details>
 <summary>Affine linear layer</summary>
 
 - [Read the full text](../knowledge-atlas/learning-neural-networks/nn-linear-layer/index.md)
+
+![Affine linear layer](../assets/knowledge-atlas/nn-linear-layer.svg)
+
+**Try it**　Dot each weight row with the input and add bias. Zero the second input and find each output’s decrease.
+
+**Paper**　[Learning representations by back-propagating errors ↗](https://doi.org/10.1038/323533a0)
 
 - [Prerequisites](../knowledge-atlas/learning-neural-networks/nn-linear-layer/index.md#lesson-prerequisites)
 
@@ -307,6 +417,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/learning-neural-networks/nn-linear-layer/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-neural-networks/nn-linear-layer/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-neural-networks/nn-linear-layer/index.md#lesson-sources)
 
 </details>
@@ -315,6 +427,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Nonlinear activation</summary>
 
 - [Read the full text](../knowledge-atlas/learning-neural-networks/nn-nonlinear-activation/index.md)
+
+![Nonlinear activation](../assets/knowledge-atlas/nn-nonlinear-activation.svg)
+
+**Try it**　Evaluate sigmoid and ReLU at −2, 0 and 3. Compare their gradients at the negative input.
+
+**Paper**　[Learning representations by back-propagating errors ↗](https://doi.org/10.1038/323533a0)
 
 - [Prerequisites](../knowledge-atlas/learning-neural-networks/nn-nonlinear-activation/index.md#lesson-prerequisites)
 
@@ -328,6 +446,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/learning-neural-networks/nn-nonlinear-activation/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-neural-networks/nn-nonlinear-activation/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-neural-networks/nn-nonlinear-activation/index.md#lesson-sources)
 
 </details>
@@ -336,6 +456,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Loss function</summary>
 
 - [Read the full text](../knowledge-atlas/learning-neural-networks/nn-loss-function/index.md)
+
+![Loss function](../assets/knowledge-atlas/nn-loss-function.svg)
+
+**Try it**　Square both position residuals. Compare gradient scales for sum and mean reduction. How does the squared loss scale in centimetres?
+
+**Paper**　[Learning representations by back-propagating errors ↗](https://doi.org/10.1038/323533a0)
 
 - [Prerequisites](../knowledge-atlas/learning-neural-networks/nn-loss-function/index.md#lesson-prerequisites)
 
@@ -349,6 +475,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/learning-neural-networks/nn-loss-function/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-neural-networks/nn-loss-function/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-neural-networks/nn-loss-function/index.md#lesson-sources)
 
 </details>
@@ -357,6 +485,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Chain rule</summary>
 
 - [Read the full text](../knowledge-atlas/learning-neural-networks/nn-chain-rule/index.md)
+
+![Chain rule](../assets/knowledge-atlas/nn-chain-rule.svg)
+
+**Try it**　Label each edge with its local derivative, multiply back to the weight and check the sign with a small perturbation.
+
+**Paper**　[Learning representations by back-propagating errors ↗](https://doi.org/10.1038/323533a0)
 
 - [Prerequisites](../knowledge-atlas/learning-neural-networks/nn-chain-rule/index.md#lesson-prerequisites)
 
@@ -370,6 +504,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/learning-neural-networks/nn-chain-rule/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-neural-networks/nn-chain-rule/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-neural-networks/nn-chain-rule/index.md#lesson-sources)
 
 </details>
@@ -378,6 +514,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Backpropagation and gradient accumulation</summary>
 
 - [Read the full text](../knowledge-atlas/learning-neural-networks/nn-backprop-accumulation/index.md)
+
+![Backpropagation and gradient accumulation](../assets/knowledge-atlas/nn-backprop-accumulation.svg)
+
+**Try it**　Backpropagate down each loss branch and sum contributions at the shared weight. Check against differentiating the total loss.
+
+**Paper**　[Learning representations by back-propagating errors ↗](https://doi.org/10.1038/323533a0)
 
 - [Prerequisites](../knowledge-atlas/learning-neural-networks/nn-backprop-accumulation/index.md#lesson-prerequisites)
 
@@ -391,6 +533,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/learning-neural-networks/nn-backprop-accumulation/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-neural-networks/nn-backprop-accumulation/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-neural-networks/nn-backprop-accumulation/index.md#lesson-sources)
 
 </details>
@@ -399,6 +543,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Optimizer and learning rate</summary>
 
 - [Read the full text](../knowledge-atlas/learning-neural-networks/nn-optimizer-learning-rate/index.md)
+
+![Optimizer and learning rate](../assets/knowledge-atlas/nn-optimizer-learning-rate.svg)
+
+**Try it**　With initial gradient 2 and equal learning rates, compare the first gradient-descent and Adam updates. Explain the corrected denominator.
+
+**Paper**　[Adam: A Method for Stochastic Optimization ↗](https://arxiv.org/abs/1412.6980)
 
 - [Prerequisites](../knowledge-atlas/learning-neural-networks/nn-optimizer-learning-rate/index.md#lesson-prerequisites)
 
@@ -412,6 +562,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/learning-neural-networks/nn-optimizer-learning-rate/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-neural-networks/nn-optimizer-learning-rate/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-neural-networks/nn-optimizer-learning-rate/index.md#lesson-sources)
 
 </details>
@@ -420,6 +572,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Validation and generalization</summary>
 
 - [Read the full text](../knowledge-atlas/learning-neural-networks/nn-validation-generalization/index.md)
+
+![Validation and generalization](../assets/knowledge-atlas/nn-validation-generalization.svg)
+
+**Try it**　Select one of the four epochs by validation loss. Design an independent rollout check and specify what would challenge the loss ranking.
+
+**Paper**　[What Matters in Learning from Offline Human Demonstrations for Robot Manipulation ↗](https://arxiv.org/abs/2108.03298)
 
 - [Prerequisites](../knowledge-atlas/learning-neural-networks/nn-validation-generalization/index.md#lesson-prerequisites)
 
@@ -433,6 +591,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/learning-neural-networks/nn-validation-generalization/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-neural-networks/nn-validation-generalization/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-neural-networks/nn-validation-generalization/index.md#lesson-sources)
 
 </details>
@@ -443,10 +603,18 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Read the full text](../knowledge-atlas/learning-transformers-multimodal/index.md)
 
+[Paper study](../paper-guide-en.md#papers-learning-transformers-multimodal)
+
 <details>
 <summary>Tokenization and embeddings</summary>
 
 - [Read the full text](../knowledge-atlas/learning-transformers-multimodal/transformer-token-embedding/index.md)
+
+![Tokenization and embeddings](../assets/knowledge-atlas/transformer-token-embedding.svg)
+
+**Try it**　Swap the token IDs for two words and the matching embedding rows. Check each vector entering attention.
+
+**Paper**　[Attention Is All You Need ↗](https://arxiv.org/abs/1706.03762)
 
 - [Prerequisites](../knowledge-atlas/learning-transformers-multimodal/transformer-token-embedding/index.md#lesson-prerequisites)
 
@@ -460,6 +628,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/learning-transformers-multimodal/transformer-token-embedding/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-transformers-multimodal/transformer-token-embedding/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-transformers-multimodal/transformer-token-embedding/index.md#lesson-sources)
 
 </details>
@@ -468,6 +638,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Attention tensor shapes</summary>
 
 - [Read the full text](../knowledge-atlas/learning-transformers-multimodal/transformer-tensor-shapes/index.md)
+
+![Attention tensor shapes](../assets/knowledge-atlas/transformer-tensor-shapes.svg)
+
+**Try it**　Split two batches of three tokens and four channels into two heads. Give the per-head feature and attention-score shapes.
+
+**Paper**　[Attention Is All You Need ↗](https://arxiv.org/abs/1706.03762)
 
 - [Prerequisites](../knowledge-atlas/learning-transformers-multimodal/transformer-tensor-shapes/index.md#lesson-prerequisites)
 
@@ -481,6 +657,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/learning-transformers-multimodal/transformer-tensor-shapes/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-transformers-multimodal/transformer-tensor-shapes/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-transformers-multimodal/transformer-tensor-shapes/index.md#lesson-sources)
 
 </details>
@@ -489,6 +667,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Query, key and value projections</summary>
 
 - [Read the full text](../knowledge-atlas/learning-transformers-multimodal/transformer-query-key-value/index.md)
+
+![Query, key and value projections](../assets/knowledge-atlas/transformer-query-key-value.svg)
+
+**Try it**　Keep queries and keys fixed and swap only the two values. Compare the weights and the retrieved content.
+
+**Paper**　[Attention Is All You Need ↗](https://arxiv.org/abs/1706.03762)
 
 - [Prerequisites](../knowledge-atlas/learning-transformers-multimodal/transformer-query-key-value/index.md#lesson-prerequisites)
 
@@ -502,6 +686,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/learning-transformers-multimodal/transformer-query-key-value/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-transformers-multimodal/transformer-query-key-value/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-transformers-multimodal/transformer-query-key-value/index.md#lesson-sources)
 
 </details>
@@ -510,6 +696,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Scaled dot-product attention</summary>
 
 - [Read the full text](../knowledge-atlas/learning-transformers-multimodal/transformer-scaled-softmax/index.md)
+
+![Scaled dot-product attention](../assets/knowledge-atlas/transformer-scaled-softmax.svg)
+
+**Try it**　Compute softmax on scores 2 and 0 before and after scaling. Track how the first weight depends on key dimension.
+
+**Paper**　[Attention Is All You Need ↗](https://arxiv.org/abs/1706.03762)
 
 - [Prerequisites](../knowledge-atlas/learning-transformers-multimodal/transformer-scaled-softmax/index.md#lesson-prerequisites)
 
@@ -523,6 +715,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/learning-transformers-multimodal/transformer-scaled-softmax/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-transformers-multimodal/transformer-scaled-softmax/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-transformers-multimodal/transformer-scaled-softmax/index.md#lesson-sources)
 
 </details>
@@ -531,6 +725,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Causal and padding masks</summary>
 
 - [Read the full text](../knowledge-atlas/learning-transformers-multimodal/transformer-causal-mask/index.md)
+
+![Causal and padding masks](../assets/knowledge-atlas/transformer-causal-mask.svg)
+
+**Try it**　Draw a three-token causal mask. Change only the third value and test its effect on position two with and without masking.
+
+**Paper**　[Attention Is All You Need ↗](https://arxiv.org/abs/1706.03762)
 
 - [Prerequisites](../knowledge-atlas/learning-transformers-multimodal/transformer-causal-mask/index.md#lesson-prerequisites)
 
@@ -544,6 +744,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/learning-transformers-multimodal/transformer-causal-mask/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-transformers-multimodal/transformer-causal-mask/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-transformers-multimodal/transformer-causal-mask/index.md#lesson-sources)
 
 </details>
@@ -552,6 +754,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Positional information</summary>
 
 - [Read the full text](../knowledge-atlas/learning-transformers-multimodal/transformer-position-information/index.md)
+
+![Positional information](../assets/knowledge-atlas/transformer-position-information.svg)
+
+**Try it**　Place identical content at positions 0 and 1. Add sinusoidal encodings and identify differences due to position alone.
+
+**Paper**　[Attention Is All You Need ↗](https://arxiv.org/abs/1706.03762)
 
 - [Prerequisites](../knowledge-atlas/learning-transformers-multimodal/transformer-position-information/index.md#lesson-prerequisites)
 
@@ -565,6 +773,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/learning-transformers-multimodal/transformer-position-information/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-transformers-multimodal/transformer-position-information/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-transformers-multimodal/transformer-position-information/index.md#lesson-sources)
 
 </details>
@@ -573,6 +783,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Multimodal projection and fusion</summary>
 
 - [Read the full text](../knowledge-atlas/learning-transformers-multimodal/transformer-multimodal-projection/index.md)
+
+![Multimodal projection and fusion](../assets/knowledge-atlas/transformer-multimodal-projection.svg)
+
+**Try it**　Project two visual tokens to four dimensions and join three text tokens. Shuffle image–text pairings and explain why shapes still match.
+
+**Paper**　[PaLM-E: An Embodied Multimodal Language Model ↗](https://arxiv.org/abs/2303.03378)
 
 - [Prerequisites](../knowledge-atlas/learning-transformers-multimodal/transformer-multimodal-projection/index.md#lesson-prerequisites)
 
@@ -586,6 +802,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/learning-transformers-multimodal/transformer-multimodal-projection/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-transformers-multimodal/transformer-multimodal-projection/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-transformers-multimodal/transformer-multimodal-projection/index.md#lesson-sources)
 
 </details>
@@ -596,10 +814,18 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Read the full text](../knowledge-atlas/learning-behavior-cloning/index.md)
 
+[Paper study](../paper-guide-en.md#papers-learning-behavior-cloning)
+
 <details>
 <summary>Behavior cloning objective</summary>
 
 - [Read the full text](../knowledge-atlas/learning-behavior-cloning/bc-supervised-policy/index.md)
+
+![Behavior cloning objective](../assets/knowledge-atlas/bc-supervised-policy.svg)
+
+**Try it**　Fit a constant policy by squared error on three demonstrations. Name a deployment observation missing from that training table.
+
+**Paper**　[A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning ↗](https://proceedings.mlr.press/v15/ross11a.html)
 
 - [Prerequisites](../knowledge-atlas/learning-behavior-cloning/bc-supervised-policy/index.md#lesson-prerequisites)
 
@@ -613,6 +839,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/learning-behavior-cloning/bc-supervised-policy/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-behavior-cloning/bc-supervised-policy/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-behavior-cloning/bc-supervised-policy/index.md#lesson-sources)
 
 </details>
@@ -621,6 +849,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Multimodal action distributions</summary>
 
 - [Read the full text](../knowledge-atlas/learning-behavior-cloning/bc-multimodal-actions/index.md)
+
+![Multimodal action distributions](../assets/knowledge-atlas/bc-multimodal-actions.svg)
+
+**Try it**　Plot the two detour labels, mark both peaks and their mean, then check each resulting path against the obstacle.
+
+**Paper**　[Diffusion Policy: Visuomotor Policy Learning via Action Diffusion ↗](https://arxiv.org/abs/2303.04137)
 
 - [Prerequisites](../knowledge-atlas/learning-behavior-cloning/bc-multimodal-actions/index.md#lesson-prerequisites)
 
@@ -634,6 +868,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/learning-behavior-cloning/bc-multimodal-actions/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-behavior-cloning/bc-multimodal-actions/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-behavior-cloning/bc-multimodal-actions/index.md#lesson-sources)
 
 </details>
@@ -642,6 +878,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Covariate shift in imitation learning</summary>
 
 - [Read the full text](../knowledge-atlas/learning-behavior-cloning/bc-covariate-shift/index.md)
+
+![Covariate shift in imitation learning](../assets/knowledge-atlas/bc-covariate-shift.svg)
+
+**Try it**　Plot ten steps with 0.01 m lateral drift per step. Identify the first observation outside demonstration coverage.
+
+**Paper**　[A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning ↗](https://proceedings.mlr.press/v15/ross11a.html)
 
 - [Prerequisites](../knowledge-atlas/learning-behavior-cloning/bc-covariate-shift/index.md#lesson-prerequisites)
 
@@ -655,6 +897,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/learning-behavior-cloning/bc-covariate-shift/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-behavior-cloning/bc-covariate-shift/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-behavior-cloning/bc-covariate-shift/index.md#lesson-sources)
 
 </details>
@@ -663,6 +907,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Dataset Aggregation</summary>
 
 - [Read the full text](../knowledge-atlas/learning-behavior-cloning/bc-dagger-corrections/index.md)
+
+![Dataset Aggregation](../assets/knowledge-atlas/bc-dagger-corrections.svg)
+
+**Try it**　Label 20 drifted states with expert actions and merge them with 100 original pairs. Why must the learner roll out again?
+
+**Paper**　[A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning ↗](https://proceedings.mlr.press/v15/ross11a.html)
 
 - [Prerequisites](../knowledge-atlas/learning-behavior-cloning/bc-dagger-corrections/index.md#lesson-prerequisites)
 
@@ -676,6 +926,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/learning-behavior-cloning/bc-dagger-corrections/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-behavior-cloning/bc-dagger-corrections/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-behavior-cloning/bc-dagger-corrections/index.md#lesson-sources)
 
 </details>
@@ -686,10 +938,18 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Read the full text](../knowledge-atlas/learning-action-representations/index.md)
 
+[Paper study](../paper-guide-en.md#papers-learning-action-representations)
+
 <details>
 <summary>Absolute and delta action conventions</summary>
 
 - [Read the full text](../knowledge-atlas/learning-action-representations/action-absolute-delta-frame/index.md)
+
+![Absolute and delta action conventions](../assets/knowledge-atlas/action-absolute-delta-frame.svg)
+
+**Try it**　Read ACT’s joint-position target definition. Decode 0.1 m as an absolute target and as a displacement. Why can neither be sent directly as a joint angle?
+
+**Paper**　[Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware ↗](https://arxiv.org/abs/2304.13705)
 
 - [Prerequisites](../knowledge-atlas/learning-action-representations/action-absolute-delta-frame/index.md#lesson-prerequisites)
 
@@ -703,6 +963,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/learning-action-representations/action-absolute-delta-frame/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-action-representations/action-absolute-delta-frame/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-action-representations/action-absolute-delta-frame/index.md#lesson-sources)
 
 </details>
@@ -711,6 +973,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Action chunks and execution horizon</summary>
 
 - [Read the full text](../knowledge-atlas/learning-action-representations/action-chunk-horizon/index.md)
+
+![Action chunks and execution horizon](../assets/knowledge-atlas/action-chunk-horizon.svg)
+
+**Try it**　Draw the overlap for eight-step chunks replanned every two steps. Circle two predictions for the same instant and compare with ACT Figure 5.
+
+**Paper**　[Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware ↗](https://arxiv.org/abs/2304.13705)
 
 - [Prerequisites](../knowledge-atlas/learning-action-representations/action-chunk-horizon/index.md#lesson-prerequisites)
 
@@ -724,6 +992,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/learning-action-representations/action-chunk-horizon/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-action-representations/action-chunk-horizon/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-action-representations/action-chunk-horizon/index.md#lesson-sources)
 
 </details>
@@ -732,6 +1002,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Action quantization and tokenization</summary>
 
 - [Read the full text](../knowledge-atlas/learning-action-representations/action-quantization/index.md)
+
+![Action quantization and tokenization](../assets/knowledge-atlas/action-quantization.svg)
+
+**Try it**　Encode and decode 0.04 m with four bin centres. Switch to 256 bins at fixed range and compare bin width and worst in-range rounding error.
+
+**Paper**　[OpenVLA: An Open-Source Vision-Language-Action Model ↗](https://arxiv.org/abs/2406.09246)
 
 - [Prerequisites](../knowledge-atlas/learning-action-representations/action-quantization/index.md#lesson-prerequisites)
 
@@ -745,6 +1021,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/learning-action-representations/action-quantization/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-action-representations/action-quantization/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-action-representations/action-quantization/index.md#lesson-sources)
 
 </details>
@@ -753,6 +1031,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Diffusion action generation</summary>
 
 - [Read the full text](../knowledge-atlas/learning-action-representations/action-diffusion-denoising/index.md)
+
+![Diffusion action generation](../assets/knowledge-atlas/action-diffusion-denoising.svg)
+
+**Try it**　Sketch two denoising iterations beside an execution timeline. Mark image conditioning, whole-sequence updates and the first command actually issued.
+
+**Paper**　[Diffusion Policy: Visuomotor Policy Learning via Action Diffusion ↗](https://arxiv.org/abs/2303.04137)
 
 - [Prerequisites](../knowledge-atlas/learning-action-representations/action-diffusion-denoising/index.md#lesson-prerequisites)
 
@@ -766,6 +1050,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/learning-action-representations/action-diffusion-denoising/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-action-representations/action-diffusion-denoising/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-action-representations/action-diffusion-denoising/index.md#lesson-sources)
 
 </details>
@@ -776,10 +1062,18 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Read the full text](../knowledge-atlas/learning-vla/index.md)
 
+[Paper study](../paper-guide-en.md#papers-learning-vla)
+
 <details>
 <summary>Language-conditioned visuomotor policy</summary>
 
 - [Read the full text](../knowledge-atlas/learning-vla/vla-language-conditioning/index.md)
+
+![Language-conditioned visuomotor policy](../assets/knowledge-atlas/vla-language-conditioning.svg)
+
+**Try it**　Keep the red and blue cups fixed and swap only the colour word. Score target choice and grasp outcome separately.
+
+**Paper**　[RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control ↗](https://arxiv.org/abs/2307.15818)
 
 - [Prerequisites](../knowledge-atlas/learning-vla/vla-language-conditioning/index.md#lesson-prerequisites)
 
@@ -793,6 +1087,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/learning-vla/vla-language-conditioning/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-vla/vla-language-conditioning/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-vla/vla-language-conditioning/index.md#lesson-sources)
 
 </details>
@@ -801,6 +1097,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Action decoding and embodiment contracts</summary>
 
 - [Read the full text](../knowledge-atlas/learning-vla/vla-action-decoding-contract/index.md)
+
+![Action decoding and embodiment contracts](../assets/knowledge-atlas/vla-action-decoding-contract.svg)
+
+**Try it**　Trace token to bin index, bin centre and physical unit. Decode one normalized value under two displacement ranges and compare targets.
+
+**Paper**　[OpenVLA: An Open-Source Vision-Language-Action Model ↗](https://arxiv.org/abs/2406.09246)
 
 - [Prerequisites](../knowledge-atlas/learning-vla/vla-action-decoding-contract/index.md#lesson-prerequisites)
 
@@ -814,6 +1116,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/learning-vla/vla-action-decoding-contract/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-vla/vla-action-decoding-contract/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-vla/vla-action-decoding-contract/index.md#lesson-sources)
 
 </details>
@@ -822,6 +1126,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Policy and low-level control loops</summary>
 
 - [Read the full text](../knowledge-atlas/learning-vla/vla-hierarchical-closed-loop/index.md)
+
+![Policy and low-level control loops](../assets/knowledge-atlas/vla-hierarchical-closed-loop.svg)
+
+**Try it**　Connect RT-2’s decoded action to the example low-level loop. Count 2 ms ticks in 100 ms and mark ticks that get a new image-based decision.
+
+**Paper**　[RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control ↗](https://arxiv.org/abs/2307.15818)
 
 - [Prerequisites](../knowledge-atlas/learning-vla/vla-hierarchical-closed-loop/index.md#lesson-prerequisites)
 
@@ -835,6 +1145,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/learning-vla/vla-hierarchical-closed-loop/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-vla/vla-hierarchical-closed-loop/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-vla/vla-hierarchical-closed-loop/index.md#lesson-sources)
 
 </details>
@@ -843,6 +1155,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>VLA adaptation and evidence boundaries</summary>
 
 - [Read the full text](../knowledge-atlas/learning-vla/vla-adaptation-evaluation/index.md)
+
+![VLA adaptation and evidence boundaries](../assets/knowledge-atlas/vla-adaptation-evaluation.svg)
+
+**Try it**　Design matched pre- and post-adaptation trials with identical tasks and initial states. Report successes and denominators for common and rare conditions separately.
+
+**Paper**　[OpenVLA: An Open-Source Vision-Language-Action Model ↗](https://arxiv.org/abs/2406.09246)
 
 - [Prerequisites](../knowledge-atlas/learning-vla/vla-adaptation-evaluation/index.md#lesson-prerequisites)
 
@@ -856,6 +1174,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/learning-vla/vla-adaptation-evaluation/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-vla/vla-adaptation-evaluation/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-vla/vla-adaptation-evaluation/index.md#lesson-sources)
 
 </details>
@@ -866,10 +1186,18 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Read the full text](../knowledge-atlas/learning-reinforcement-learning/index.md)
 
+[Paper study](../paper-guide-en.md#papers-learning-reinforcement-learning)
+
 <details>
 <summary>Markov decision process</summary>
 
 - [Read the full text](../knowledge-atlas/learning-reinforcement-learning/rl-mdp-transition/index.md)
+
+![Markov decision process](../assets/knowledge-atlas/rl-mdp-transition.svg)
+
+**Try it**　Write two replay records for different outcomes of moving closer. Mark the shared state and action and each resulting reward and next state.
+
+**Paper**　[Playing Atari with Deep Reinforcement Learning ↗](https://arxiv.org/abs/1312.5602)
 
 - [Prerequisites](../knowledge-atlas/learning-reinforcement-learning/rl-mdp-transition/index.md#lesson-prerequisites)
 
@@ -883,6 +1211,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/learning-reinforcement-learning/rl-mdp-transition/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-reinforcement-learning/rl-mdp-transition/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-reinforcement-learning/rl-mdp-transition/index.md#lesson-sources)
 
 </details>
@@ -891,6 +1221,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Discounted return</summary>
 
 - [Read the full text](../knowledge-atlas/learning-reinforcement-learning/rl-discounted-return/index.md)
+
+![Discounted return](../assets/knowledge-atlas/rl-discounted-return.svg)
+
+**Try it**　Discount the final reward of 10 back along the three-step sequence. Compare returns at the start for discounts 0.9 and 1.
+
+**Paper**　[Playing Atari with Deep Reinforcement Learning ↗](https://arxiv.org/abs/1312.5602)
 
 - [Prerequisites](../knowledge-atlas/learning-reinforcement-learning/rl-discounted-return/index.md#lesson-prerequisites)
 
@@ -904,6 +1240,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/learning-reinforcement-learning/rl-discounted-return/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-reinforcement-learning/rl-discounted-return/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-reinforcement-learning/rl-discounted-return/index.md#lesson-sources)
 
 </details>
@@ -912,6 +1250,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Bellman targets and bootstrapping</summary>
 
 - [Read the full text](../knowledge-atlas/learning-reinforcement-learning/rl-bellman-bootstrap/index.md)
+
+![Bellman targets and bootstrapping](../assets/knowledge-atlas/rl-bellman-bootstrap.svg)
+
+**Try it**　Use next-state value 5 to compute a one-step target and subtract 3. Identify the action values DQN would instead read at the next state.
+
+**Paper**　[Playing Atari with Deep Reinforcement Learning ↗](https://arxiv.org/abs/1312.5602)
 
 - [Prerequisites](../knowledge-atlas/learning-reinforcement-learning/rl-bellman-bootstrap/index.md#lesson-prerequisites)
 
@@ -925,6 +1269,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/learning-reinforcement-learning/rl-bellman-bootstrap/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-reinforcement-learning/rl-bellman-bootstrap/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-reinforcement-learning/rl-bellman-bootstrap/index.md#lesson-sources)
 
 </details>
@@ -933,6 +1279,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>On-policy and off-policy learning</summary>
 
 - [Read the full text](../knowledge-atlas/learning-reinforcement-learning/rl-on-policy-off-policy/index.md)
+
+![On-policy and off-policy learning](../assets/knowledge-atlas/rl-on-policy-off-policy.svg)
+
+**Try it**　Label one old replay sample with behaviour and target policies. Compute target-to-behaviour probability ratios for left and right actions.
+
+**Paper**　[Playing Atari with Deep Reinforcement Learning ↗](https://arxiv.org/abs/1312.5602)
 
 - [Prerequisites](../knowledge-atlas/learning-reinforcement-learning/rl-on-policy-off-policy/index.md#lesson-prerequisites)
 
@@ -946,6 +1298,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/learning-reinforcement-learning/rl-on-policy-off-policy/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-reinforcement-learning/rl-on-policy-off-policy/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-reinforcement-learning/rl-on-policy-off-policy/index.md#lesson-sources)
 
 </details>
@@ -954,6 +1308,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Policy gradient and advantage</summary>
 
 - [Read the full text](../knowledge-atlas/learning-reinforcement-learning/rl-policy-gradient-advantage/index.md)
+
+![Policy gradient and advantage](../assets/knowledge-atlas/rl-policy-gradient-advantage.svg)
+
+**Try it**　For a sampled left action, flip the advantage sign while keeping the old policy fixed. Compare gradient directions at ratio one.
+
+**Paper**　[Proximal Policy Optimization Algorithms ↗](https://arxiv.org/abs/1707.06347)
 
 - [Prerequisites](../knowledge-atlas/learning-reinforcement-learning/rl-policy-gradient-advantage/index.md#lesson-prerequisites)
 
@@ -967,6 +1327,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/learning-reinforcement-learning/rl-policy-gradient-advantage/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-reinforcement-learning/rl-policy-gradient-advantage/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-reinforcement-learning/rl-policy-gradient-advantage/index.md#lesson-sources)
 
 </details>
@@ -975,6 +1337,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>PPO clipped surrogate objective</summary>
 
 - [Read the full text](../knowledge-atlas/learning-reinforcement-learning/rl-ppo-clipping/index.md)
+
+![PPO clipped surrogate objective](../assets/knowledge-atlas/rl-ppo-clipping.svg)
+
+**Try it**　For ratio 1.4 and clip width 0.2, substitute advantages 2 and −2. Compute both terms and identify which case retains a gradient after taking the minimum.
+
+**Paper**　[Proximal Policy Optimization Algorithms ↗](https://arxiv.org/abs/1707.06347)
 
 - [Prerequisites](../knowledge-atlas/learning-reinforcement-learning/rl-ppo-clipping/index.md#lesson-prerequisites)
 
@@ -988,6 +1356,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/learning-reinforcement-learning/rl-ppo-clipping/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-reinforcement-learning/rl-ppo-clipping/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-reinforcement-learning/rl-ppo-clipping/index.md#lesson-sources)
 
 </details>
@@ -998,10 +1368,18 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Read the full text](../knowledge-atlas/planning-mdp-pomdp/index.md)
 
+[Paper study](../paper-guide-en.md#papers-planning-mdp-pomdp)
+
 <details>
 <summary>Markov state</summary>
 
 - [Read the full text](../knowledge-atlas/planning-mdp-pomdp/mdp-state-sufficiency/index.md)
+
+![Markov state](../assets/knowledge-atlas/mdp-state-sufficiency.svg)
+
+**Try it**　Apply an identical action to objects at the same position with opposite velocities. Which missing state variable explains different predictions?
+
+**Paper**　[Planning and acting in partially observable stochastic domains ↗](https://doi.org/10.1016/S0004-3702%2898%2900023-X)
 
 - [Prerequisites](../knowledge-atlas/planning-mdp-pomdp/mdp-state-sufficiency/index.md#lesson-prerequisites)
 
@@ -1015,6 +1393,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/planning-mdp-pomdp/mdp-state-sufficiency/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/planning-mdp-pomdp/mdp-state-sufficiency/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/planning-mdp-pomdp/mdp-state-sufficiency/index.md#lesson-sources)
 
 </details>
@@ -1023,6 +1403,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Belief update</summary>
 
 - [Read the full text](../knowledge-atlas/planning-mdp-pomdp/pomdp-belief-update/index.md)
+
+![Belief update](../assets/knowledge-atlas/pomdp-belief-update.svg)
+
+**Try it**　Update a 0.5 open-door prior using both likelihoods. Repeat with both likelihoods set to 0.5 and check the information gained.
+
+**Paper**　[Planning and acting in partially observable stochastic domains ↗](https://doi.org/10.1016/S0004-3702%2898%2900023-X)
 
 - [Prerequisites](../knowledge-atlas/planning-mdp-pomdp/pomdp-belief-update/index.md#lesson-prerequisites)
 
@@ -1036,6 +1422,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/planning-mdp-pomdp/pomdp-belief-update/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/planning-mdp-pomdp/pomdp-belief-update/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/planning-mdp-pomdp/pomdp-belief-update/index.md#lesson-sources)
 
 </details>
@@ -1044,6 +1432,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Reward and return</summary>
 
 - [Read the full text](../knowledge-atlas/planning-mdp-pomdp/mdp-reward-return/index.md)
+
+![Reward and return](../assets/knowledge-atlas/mdp-reward-return.svg)
+
+**Try it**　Rank both two-step paths by immediate reward and by return at discount 0.9. Solve for the discount at which they tie.
+
+**Paper**　[Planning and acting in partially observable stochastic domains ↗](https://doi.org/10.1016/S0004-3702%2898%2900023-X)
 
 - [Prerequisites](../knowledge-atlas/planning-mdp-pomdp/mdp-reward-return/index.md#lesson-prerequisites)
 
@@ -1057,6 +1451,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/planning-mdp-pomdp/mdp-reward-return/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/planning-mdp-pomdp/mdp-reward-return/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/planning-mdp-pomdp/mdp-reward-return/index.md#lesson-sources)
 
 </details>
@@ -1065,6 +1461,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Termination versus truncation</summary>
 
 - [Read the full text](../knowledge-atlas/planning-mdp-pomdp/mdp-termination-truncation/index.md)
+
+![Termination versus truncation](../assets/knowledge-atlas/mdp-termination-truncation.svg)
+
+**Try it**　With reward 1 and next value 4, compute targets at a task deadline and a sampling cutoff. Which state representation needs time remaining?
+
+**Paper**　[Time Limits in Reinforcement Learning ↗](https://arxiv.org/abs/1712.00378)
 
 - [Prerequisites](../knowledge-atlas/planning-mdp-pomdp/mdp-termination-truncation/index.md#lesson-prerequisites)
 
@@ -1078,6 +1480,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/planning-mdp-pomdp/mdp-termination-truncation/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/planning-mdp-pomdp/mdp-termination-truncation/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/planning-mdp-pomdp/mdp-termination-truncation/index.md#lesson-sources)
 
 </details>
@@ -1088,10 +1492,18 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Read the full text](../knowledge-atlas/planning-motion-trajectory/index.md)
 
+[Paper study](../paper-guide-en.md#papers-planning-motion-trajectory)
+
 <details>
 <summary>Path versus trajectory</summary>
 
 - [Read the full text](../knowledge-atlas/planning-motion-trajectory/planning-path-timing/index.md)
+
+![Path versus trajectory](../assets/knowledge-atlas/planning-path-timing.svg)
+
+**Try it**　Halve the duration of a 1 rad path. Compute the cruise speed change and list constraints that enter when acceleration and braking are restored.
+
+**Paper**　[A New Approach to Time-Optimal Path Parameterization based on Reachability Analysis ↗](https://arxiv.org/abs/1707.07239)
 
 - [Prerequisites](../knowledge-atlas/planning-motion-trajectory/planning-path-timing/index.md#lesson-prerequisites)
 
@@ -1105,6 +1517,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/planning-motion-trajectory/planning-path-timing/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/planning-motion-trajectory/planning-path-timing/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/planning-motion-trajectory/planning-path-timing/index.md#lesson-sources)
 
 </details>
@@ -1113,6 +1527,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Configuration-space collision</summary>
 
 - [Read the full text](../knowledge-atlas/planning-motion-trajectory/planning-configuration-obstacles/index.md)
+
+![Configuration-space collision](../assets/knowledge-atlas/planning-configuration-obstacles.svg)
+
+**Try it**　Construct the forbidden region from the sum of two radii. Compute signed clearance at 0.45 m separation and explain what a centre-only check misses.
+
+**Paper**　[Motion planning with sequential convex optimization and convex collision checking ↗](https://doi.org/10.1177/0278364914528132)
 
 - [Prerequisites](../knowledge-atlas/planning-motion-trajectory/planning-configuration-obstacles/index.md#lesson-prerequisites)
 
@@ -1126,6 +1546,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/planning-motion-trajectory/planning-configuration-obstacles/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/planning-motion-trajectory/planning-configuration-obstacles/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/planning-motion-trajectory/planning-configuration-obstacles/index.md#lesson-sources)
 
 </details>
@@ -1134,6 +1556,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Cost versus feasibility</summary>
 
 - [Read the full text](../knowledge-atlas/planning-motion-trajectory/planning-cost-constraints/index.md)
+
+![Cost versus feasibility](../assets/knowledge-atlas/planning-cost-constraints.svg)
+
+**Try it**　Penalize penetration depth for both candidates. Find the weight at which the longer clear path wins, then independently verify minimum clearance.
+
+**Paper**　[Motion planning with sequential convex optimization and convex collision checking ↗](https://doi.org/10.1177/0278364914528132)
 
 - [Prerequisites](../knowledge-atlas/planning-motion-trajectory/planning-cost-constraints/index.md#lesson-prerequisites)
 
@@ -1147,6 +1575,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/planning-motion-trajectory/planning-cost-constraints/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/planning-motion-trajectory/planning-cost-constraints/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/planning-motion-trajectory/planning-cost-constraints/index.md#lesson-sources)
 
 </details>
@@ -1155,6 +1585,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Local minima and initialization</summary>
 
 - [Read the full text](../knowledge-atlas/planning-motion-trajectory/planning-local-minima/index.md)
+
+![Local minima and initialization](../assets/knowledge-atlas/planning-local-minima.svg)
+
+**Try it**　Initialize one local solver with paths above and below the obstacle. Compare cost and clearance and identify sensitivity to initialization.
+
+**Paper**　[Motion planning with sequential convex optimization and convex collision checking ↗](https://doi.org/10.1177/0278364914528132)
 
 - [Prerequisites](../knowledge-atlas/planning-motion-trajectory/planning-local-minima/index.md#lesson-prerequisites)
 
@@ -1168,6 +1604,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/planning-motion-trajectory/planning-local-minima/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/planning-motion-trajectory/planning-local-minima/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/planning-motion-trajectory/planning-local-minima/index.md#lesson-sources)
 
 </details>
@@ -1178,10 +1616,18 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Read the full text](../knowledge-atlas/planning-world-models/index.md)
 
+[Paper study](../paper-guide-en.md#papers-planning-world-models)
+
 <details>
 <summary>Predictive state representation</summary>
 
 - [Read the full text](../knowledge-atlas/planning-world-models/world-state-representation/index.md)
+
+![Predictive state representation](../assets/knowledge-atlas/world-state-representation.svg)
+
+**Try it**　End two histories with the ball at the same position. Predict its next direction from the final frame alone and then from the full history.
+
+**Paper**　[Learning Latent Dynamics for Planning from Pixels ↗](https://arxiv.org/abs/1811.04551)
 
 - [Prerequisites](../knowledge-atlas/planning-world-models/world-state-representation/index.md#lesson-prerequisites)
 
@@ -1195,6 +1641,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/planning-world-models/world-state-representation/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/planning-world-models/world-state-representation/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/planning-world-models/world-state-representation/index.md#lesson-sources)
 
 </details>
@@ -1203,6 +1651,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Action-conditioned prediction</summary>
 
 - [Read the full text](../knowledge-atlas/planning-world-models/world-action-conditioning/index.md)
+
+![Action-conditioned prediction](../assets/knowledge-atlas/world-action-conditioning.svg)
+
+**Try it**　Fix the slider’s initial latent state and supply opposite displacements. If predictions coincide, design a control to test the action input.
+
+**Paper**　[Learning Latent Dynamics for Planning from Pixels ↗](https://arxiv.org/abs/1811.04551)
 
 - [Prerequisites](../knowledge-atlas/planning-world-models/world-action-conditioning/index.md#lesson-prerequisites)
 
@@ -1216,6 +1670,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/planning-world-models/world-action-conditioning/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/planning-world-models/world-action-conditioning/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/planning-world-models/world-action-conditioning/index.md#lesson-sources)
 
 </details>
@@ -1224,6 +1680,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>One-step error versus rollout error</summary>
 
 - [Read the full text](../knowledge-atlas/planning-world-models/world-one-step-rollout/index.md)
+
+![One-step error versus rollout error](../assets/knowledge-atlas/world-one-step-rollout.svg)
+
+**Try it**　Roll out a model overshooting by 0.1 m per step for 1, 5 and 10 steps. Compare state resets at every step with recursive predictions.
+
+**Paper**　[Learning Latent Dynamics for Planning from Pixels ↗](https://arxiv.org/abs/1811.04551)
 
 - [Prerequisites](../knowledge-atlas/planning-world-models/world-one-step-rollout/index.md#lesson-prerequisites)
 
@@ -1237,6 +1699,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/planning-world-models/world-one-step-rollout/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/planning-world-models/world-one-step-rollout/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/planning-world-models/world-one-step-rollout/index.md#lesson-sources)
 
 </details>
@@ -1245,6 +1709,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Open-loop and closed-loop evaluation</summary>
 
 - [Read the full text](../knowledge-atlas/planning-world-models/world-open-closed-evaluation/index.md)
+
+![Open-loop and closed-loop evaluation](../assets/knowledge-atlas/world-open-closed-evaluation.svg)
+
+**Try it**　With 80% command realization, compare a single command with feedback correcting the residual. Find the remaining distance after two time steps.
+
+**Paper**　[Learning Latent Dynamics for Planning from Pixels ↗](https://arxiv.org/abs/1811.04551)
 
 - [Prerequisites](../knowledge-atlas/planning-world-models/world-open-closed-evaluation/index.md#lesson-prerequisites)
 
@@ -1258,6 +1728,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/planning-world-models/world-open-closed-evaluation/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/planning-world-models/world-open-closed-evaluation/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/planning-world-models/world-open-closed-evaluation/index.md#lesson-sources)
 
 </details>
@@ -1266,6 +1738,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Aleatoric and epistemic uncertainty</summary>
 
 - [Read the full text](../knowledge-atlas/planning-world-models/world-uncertainty-types/index.md)
+
+![Aleatoric and epistemic uncertainty](../assets/knowledge-atlas/world-uncertainty-types.svg)
+
+**Try it**　Estimate disagreement from three model means, then add each model’s predictive variance. Which part cannot be recovered from means alone?
+
+**Paper**　[Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models ↗](https://arxiv.org/abs/1805.12114)
 
 - [Prerequisites](../knowledge-atlas/planning-world-models/world-uncertainty-types/index.md#lesson-prerequisites)
 
@@ -1279,6 +1757,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/planning-world-models/world-uncertainty-types/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/planning-world-models/world-uncertainty-types/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/planning-world-models/world-uncertainty-types/index.md#lesson-sources)
 
 </details>
@@ -1287,6 +1767,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Model exploitation</summary>
 
 - [Read the full text](../knowledge-atlas/planning-world-models/world-model-exploitation/index.md)
+
+![Model exploitation](../assets/knowledge-atlas/world-model-exploitation.svg)
+
+**Try it**　Rank candidates A and B by model score and environment score. Design a held-out test for whether the ensemble detects overestimation of B.
+
+**Paper**　[Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models ↗](https://arxiv.org/abs/1805.12114)
 
 - [Prerequisites](../knowledge-atlas/planning-world-models/world-model-exploitation/index.md#lesson-prerequisites)
 
@@ -1300,6 +1786,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/planning-world-models/world-model-exploitation/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/planning-world-models/world-model-exploitation/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/planning-world-models/world-model-exploitation/index.md#lesson-sources)
 
 </details>
@@ -1308,6 +1796,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>Model predictive control</summary>
 
 - [Read the full text](../knowledge-atlas/planning-world-models/world-mpc/index.md)
+
+![Model predictive control](../assets/knowledge-atlas/world-mpc.svg)
+
+**Try it**　Choose a two-step sequence and execute only the first action. Replan the remaining displacement to 2 m from a measured position of 0.8 m.
+
+**Paper**　[Learning Latent Dynamics for Planning from Pixels ↗](https://arxiv.org/abs/1811.04551)
 
 - [Prerequisites](../knowledge-atlas/planning-world-models/world-mpc/index.md#lesson-prerequisites)
 
@@ -1321,6 +1815,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 
 - [Self-check](../knowledge-atlas/planning-world-models/world-mpc/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/planning-world-models/world-mpc/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/planning-world-models/world-mpc/index.md#lesson-sources)
 
 </details>
@@ -1329,6 +1825,12 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 <summary>World model versus world-action model</summary>
 
 - [Read the full text](../knowledge-atlas/planning-world-models/world-wam-contract/index.md)
+
+![World model versus world-action model](../assets/knowledge-atlas/world-wam-contract.svg)
+
+**Try it**　Diagram GR-1 and a predictor conditioned on candidate actions. Mark whether actions enter or leave each model and which can issue the next command.
+
+**Paper**　[Unleashing Large-Scale Video Generative Pre-training for Visual Robot Manipulation ↗](https://arxiv.org/abs/2312.13139)
 
 - [Prerequisites](../knowledge-atlas/planning-world-models/world-wam-contract/index.md#lesson-prerequisites)
 
@@ -1341,6 +1843,8 @@ Compare ACT chunk prediction, diffusion denoising and integration of a learned f
 - [Misconception](../knowledge-atlas/planning-world-models/world-wam-contract/index.md#lesson-misconception)
 
 - [Self-check](../knowledge-atlas/planning-world-models/world-wam-contract/index.md#lesson-self-check)
+
+- [Paper and exercise](../knowledge-atlas/planning-world-models/world-wam-contract/index.md#lesson-paper)
 
 - [Primary sources](../knowledge-atlas/planning-world-models/world-wam-contract/index.md#lesson-sources)
 

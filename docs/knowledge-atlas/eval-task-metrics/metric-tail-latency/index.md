@@ -1,4 +1,5 @@
 ---
+title: "平均延迟会掩盖少量严重卡顿"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 多数动作响应很快，偶尔迟到一次也可能破坏整个闭环。
 </div>
+
+[范式论文 · 2013 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-metric-tail-latency)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学延迟样本，非设备测速。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;四次快，一次慢&quot;,&quot;caption&quot;:&quot;教学延迟样本，非设备测速。&quot;,&quot;labels&quot;:[&quot;1&quot;,&quot;2&quot;,&quot;3&quot;,&quot;4&quot;,&quot;5&quot;],&quot;values&quot;:[10,10,10,10,60],&quot;axis_label&quot;:&quot;端到端延迟（ms）&quot;,&quot;note&quot;:&quot;截止时间20 ms；5个样本中1个超期。&quot;}"></div>
+
 - 第五柱解释为什么均值不能描述最坏体验。
 - 这组小样本只能演示计算方法，不能估计生产系统尾部保证。
 
@@ -120,6 +125,37 @@ hide:
 只有事先规定且有可审计理由时才可另报；原始全量统计仍应保留，不能选择性去掉卡顿。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2013</p>
+
+## 6 · 带着问题读论文
+
+[The Tail at Scale ↗](https://research.google/pubs/the-tail-at-scale/)
+
+**原文看哪里**　读尾延迟如何影响多个组件共同完成的请求，再把一条机器人观测到执行的链路分段计时。
+
+<div class="field-task"><b>迁移练习</b><p>造 100 帧日志，98 帧为 10 ms，两帧为 200 ms。按最近秩比较均值和 P99，再数超出 50 ms 的帧数。</p></div>
+
+**结论边界**　原文讨论大规模服务。机器人控制周期的分位数和截止时间要用自己的日志计算。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Study how slow responses affect a request involving many components. Time the segments of a robot observation-to-action path.
+
+**Try**　Create 98 frames at 10 ms and two at 200 ms. Compare the mean with nearest-rank P99 and count frames over 50 ms.
+
+**Scope**　The paper concerns large services. Estimate robot-cycle percentiles and deadlines from your own logs.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-eval-task-metrics)
 
 </section>
 

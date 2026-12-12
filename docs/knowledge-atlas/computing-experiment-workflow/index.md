@@ -1,4 +1,5 @@
 ---
+title: "实验流程与溯源"
 hide:
   - toc
 ---
@@ -60,6 +61,13 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [Improving Reproducibility in Machine Learning Research (A Report from the NeurIPS 2019 Reproducibility Program) ↗](https://arxiv.org/abs/2003.12206) · 2020　查找论文中的可复现性清单，分别标出复用代码、确认数据和解释实验结果所需的信息。
+- [Deep Reinforcement Learning that Matters ↗](https://arxiv.org/abs/1709.06560) · 2017　比较文中不同随机种子和超参数下的强化学习结果，区分训练波动和算法差异。
+
+[按问题对照阅读](../../paper-guide.md#papers-computing-experiment-workflow)
 
 ## 前置知识
 

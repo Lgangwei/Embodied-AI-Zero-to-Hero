@@ -12,15 +12,17 @@ hide:
 
 <div class="study-heading" markdown="block">
 
+<p class="course-stats"><span>6 stages</span><span>45 chapters</span><span>203 concepts</span><span>108 papers</span></p>
+
 # Embodied AI Learning Map
 
-Pick a stage from L0 to L5 to explore a question, try an experiment and check your understanding.
+Pick a stage for an experiment. Expand a concept to explore its paper, evidence and exercises.
 
 </div>
 
 <div class="study-first" markdown="1">
 
-[Start your first lesson](knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md){ .md-button .md-button--primary } [Find your starting point](start-here.md) [Experiments](learning-lab.md) [Papers ↗](https://github.com/Lgangwei/Embodied-AI-Paper-Analysis) [简体中文](index_cn.md)
+[Start your first lesson](knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md){ .md-button .md-button--primary } [Paper guide](paper-guide-en.md) [3D lab](knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md#geometry-cloud) [Experiments](learning-lab.md) [Find your starting point](start-here.md) [Papers ↗](https://github.com/Lgangwei/Embodied-AI-Paper-Analysis) [简体中文](index_cn.md)
 
 </div>
 
@@ -39,14 +41,14 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <div class="map-tools" hidden>
 <div class="map-find">
 <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-<input type="search" aria-label="Search map" autocomplete="off" placeholder="Find a concept, e.g. retargeting or ACT">
+<input type="search" aria-label="Search map" autocomplete="off" placeholder="Search concepts or papers, e.g. SPIDER or ACT">
 <div class="map-results" hidden></div></div>
 <button type="button" data-map-list aria-pressed="false">Outline</button>
 <button type="button" data-map-reset>Collapse all</button>
 <a href="#study-guide">Practice ↓</a>
 </div>
 
-<p class="project-tree__instructions">Select + to expand a branch. Scroll inside the map on a narrow screen.</p>
+<p class="project-tree__instructions">Select + to explore a branch and its papers. Swipe across on mobile.</p>
 <section class="project-tree" role="region" tabindex="0" aria-label="Expandable curriculum map" data-search-exclude="true" markdown="block">
 <div class="project-tree__canvas" markdown="block">
 <div class="project-tree__root">Embodied AI</div>
@@ -186,7 +188,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <span class="project-tree__toggle" aria-hidden="true"></span>
 </summary>
 <ul class="project-tree__children" markdown="block">
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-computing-python-numpy" data-reading="computing-python-numpy" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Python, NumPy, and tensor shapes</span>
@@ -200,7 +202,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-numpy-axis-semantics" data-reading="numpy-axis-semantics" data-alias="先给每根轴命名，再看 shape" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Tensor axis semantics</span>
@@ -259,6 +261,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md#lesson-sources)
 
 </div>
@@ -266,7 +275,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-numpy-broadcast-alignment" data-reading="numpy-broadcast-alignment" data-alias="广播是对齐轴，不是猜测意图" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Broadcasting</span>
@@ -325,6 +334,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/computing-python-numpy/numpy-broadcast-alignment/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/computing-python-numpy/numpy-broadcast-alignment/index.md#lesson-sources)
 
 </div>
@@ -332,7 +348,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-numpy-dtype-physical-unit" data-reading="numpy-dtype-physical-unit" data-alias="dtype 和物理单位是两份合同" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Data type and units</span>
@@ -391,6 +407,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/computing-python-numpy/numpy-dtype-physical-unit/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/computing-python-numpy/numpy-dtype-physical-unit/index.md#lesson-sources)
 
 </div>
@@ -398,7 +421,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-numpy-copy-aliasing" data-reading="numpy-copy-aliasing" data-alias="切片可能仍共享原始观测" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Copies and views</span>
@@ -457,6 +480,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/computing-python-numpy/numpy-copy-aliasing/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/computing-python-numpy/numpy-copy-aliasing/index.md#lesson-sources)
 
 </div>
@@ -467,7 +497,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-computing-software-contracts" data-reading="computing-software-contracts" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Interfaces, configuration, and tests</span>
@@ -481,7 +511,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-contract-required-fields" data-reading="contract-required-fields" data-alias="接口要拒绝缺字段，而非静默猜值" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Schema validation</span>
@@ -540,6 +570,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/computing-software-contracts/contract-required-fields/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/computing-software-contracts/contract-required-fields/index.md#lesson-sources)
 
 </div>
@@ -547,7 +584,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-contract-action-rate" data-reading="contract-action-rate" data-alias="动作是位置、增量还是速度" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Action semantics and rate</span>
@@ -606,6 +643,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/computing-software-contracts/contract-action-rate/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/computing-software-contracts/contract-action-rate/index.md#lesson-sources)
 
 </div>
@@ -613,7 +657,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-contract-config-resolution" data-reading="contract-config-resolution" data-alias="保存最终配置，不只保存配置文件" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Resolved configuration</span>
@@ -672,6 +716,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/computing-software-contracts/contract-config-resolution/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/computing-software-contracts/contract-config-resolution/index.md#lesson-sources)
 
 </div>
@@ -679,7 +730,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-contract-boundary-tests" data-reading="contract-boundary-tests" data-alias="边界测试要证明错误被挡住" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Boundary and negative tests</span>
@@ -738,6 +789,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/computing-software-contracts/contract-boundary-tests/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/computing-software-contracts/contract-boundary-tests/index.md#lesson-sources)
 
 </div>
@@ -748,7 +806,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-computing-experiment-workflow" data-reading="computing-experiment-workflow" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Experiment workflow and provenance</span>
@@ -762,7 +820,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-workflow-run-receipt" data-reading="workflow-run-receipt" data-alias="实验回执把结果连回产生它的条件" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Experiment provenance</span>
@@ -821,6 +879,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/computing-experiment-workflow/workflow-run-receipt/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/computing-experiment-workflow/workflow-run-receipt/index.md#lesson-sources)
 
 </div>
@@ -828,7 +893,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-workflow-random-stream" data-reading="workflow-random-stream" data-alias="随机种子固定的是生成过程的一部分" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Random streams and reproducibility</span>
@@ -887,6 +952,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/computing-experiment-workflow/workflow-random-stream/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/computing-experiment-workflow/workflow-random-stream/index.md#lesson-sources)
 
 </div>
@@ -894,7 +966,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-workflow-content-identity" data-reading="workflow-content-identity" data-alias="同名文件不等于同一份数据" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Content hashes</span>
@@ -953,6 +1025,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/computing-experiment-workflow/workflow-content-identity/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/computing-experiment-workflow/workflow-content-identity/index.md#lesson-sources)
 
 </div>
@@ -960,7 +1039,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-workflow-numerical-tolerance" data-reading="workflow-numerical-tolerance" data-alias="复现要先声明比较什么误差" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Numerical reproducibility tolerance</span>
@@ -1019,6 +1098,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/computing-experiment-workflow/workflow-numerical-tolerance/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/computing-experiment-workflow/workflow-numerical-tolerance/index.md#lesson-sources)
 
 </div>
@@ -1039,7 +1125,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <span class="project-tree__toggle" aria-hidden="true"></span>
 </summary>
 <ul class="project-tree__children" markdown="block">
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-math-linear-algebra" data-reading="math-linear-algebra" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Linear algebra and least squares</span>
@@ -1053,7 +1139,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-linear-vector-magnitude" data-reading="linear-vector-magnitude" data-alias="向量把方向与大小放在一起" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Vectors and norms</span>
@@ -1112,6 +1198,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/math-linear-algebra/linear-vector-magnitude/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/math-linear-algebra/linear-vector-magnitude/index.md#lesson-sources)
 
 </div>
@@ -1119,7 +1212,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-linear-matrix-shape" data-reading="linear-matrix-shape" data-alias="矩阵乘法的内维为什么必须相同" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Matrix product and shape</span>
@@ -1178,6 +1271,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/math-linear-algebra/linear-matrix-shape/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/math-linear-algebra/linear-matrix-shape/index.md#lesson-sources)
 
 </div>
@@ -1185,7 +1285,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-linear-dot-projection" data-reading="linear-dot-projection" data-alias="点乘读出沿指定方向的分量" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Dot product and projection</span>
@@ -1244,6 +1344,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/math-linear-algebra/linear-dot-projection/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/math-linear-algebra/linear-dot-projection/index.md#lesson-sources)
 
 </div>
@@ -1251,7 +1358,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-linear-cross-torque" data-reading="linear-cross-torque" data-alias="叉乘把力臂和力变成力矩" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Cross product and torque</span>
@@ -1310,6 +1417,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/math-linear-algebra/linear-cross-torque/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/math-linear-algebra/linear-cross-torque/index.md#lesson-sources)
 
 </div>
@@ -1317,7 +1431,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-linear-map-basis" data-reading="linear-map-basis" data-alias="矩阵的列告诉你基向量去了哪里" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Linear maps and basis vectors</span>
@@ -1376,6 +1490,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/math-linear-algebra/linear-map-basis/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/math-linear-algebra/linear-map-basis/index.md#lesson-sources)
 
 </div>
@@ -1383,7 +1504,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-linear-rank-nullspace" data-reading="linear-rank-nullspace" data-alias="秩是保留下来的方向，零空间是看不见的变化" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Rank and null space</span>
@@ -1442,6 +1563,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/math-linear-algebra/linear-rank-nullspace/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/math-linear-algebra/linear-rank-nullspace/index.md#lesson-sources)
 
 </div>
@@ -1449,7 +1577,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-linear-least-squares-residual" data-reading="linear-least-squares-residual" data-alias="最小二乘是在不能全满足时选择折中" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Least squares and residuals</span>
@@ -1508,6 +1636,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/math-linear-algebra/linear-least-squares-residual/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/math-linear-algebra/linear-least-squares-residual/index.md#lesson-sources)
 
 </div>
@@ -1515,7 +1650,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-linear-svd-conditioning" data-reading="linear-svd-conditioning" data-alias="SVD 揭示哪些方向会放大误差" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Singular values and conditioning</span>
@@ -1574,6 +1709,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/math-linear-algebra/linear-svd-conditioning/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/math-linear-algebra/linear-svd-conditioning/index.md#lesson-sources)
 
 </div>
@@ -1584,7 +1726,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-math-probability-statistics" data-reading="math-probability-statistics" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Probability, estimation, and uncertainty</span>
@@ -1598,7 +1740,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-probability-mean-variance" data-reading="probability-mean-variance" data-alias="均值说明中心，方差说明散布" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Random variables, expectation and variance</span>
@@ -1657,6 +1799,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/math-probability-statistics/probability-mean-variance/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/math-probability-statistics/probability-mean-variance/index.md#lesson-sources)
 
 </div>
@@ -1664,7 +1813,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-probability-bayes-base-rate" data-reading="probability-bayes-base-rate" data-alias="报警之后的概率取决于基础发生率" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Conditional probability and Bayes rule</span>
@@ -1723,6 +1872,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/math-probability-statistics/probability-bayes-base-rate/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/math-probability-statistics/probability-bayes-base-rate/index.md#lesson-sources)
 
 </div>
@@ -1730,7 +1886,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-probability-covariance-direction" data-reading="probability-covariance-direction" data-alias="协方差告诉你两个误差是否一起变化" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Covariance and correlated errors</span>
@@ -1789,6 +1945,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/math-probability-statistics/probability-covariance-direction/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/math-probability-statistics/probability-covariance-direction/index.md#lesson-sources)
 
 </div>
@@ -1796,7 +1959,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-probability-confidence-denominator" data-reading="probability-confidence-denominator" data-alias="成功率区间为什么必须看分母" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Binomial confidence intervals</span>
@@ -1855,6 +2018,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/math-probability-statistics/probability-confidence-denominator/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/math-probability-statistics/probability-confidence-denominator/index.md#lesson-sources)
 
 </div>
@@ -1865,7 +2035,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-math-optimization" data-reading="math-optimization" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Objectives, constraints, and optimization</span>
@@ -1879,7 +2049,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-optimization-gradient-step" data-reading="optimization-gradient-step" data-alias="梯度给方向，步长决定走多远" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Gradient descent</span>
@@ -1938,6 +2108,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/math-optimization/optimization-gradient-step/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/math-optimization/optimization-gradient-step/index.md#lesson-sources)
 
 </div>
@@ -1945,7 +2122,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-optimization-hard-constraints" data-reading="optimization-hard-constraints" data-alias="可行域改变最优解，而不是事后备注" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Constrained optimization</span>
@@ -2004,6 +2181,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/math-optimization/optimization-hard-constraints/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/math-optimization/optimization-hard-constraints/index.md#lesson-sources)
 
 </div>
@@ -2011,7 +2195,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-optimization-regularization-tradeoff" data-reading="optimization-regularization-tradeoff" data-alias="正则化用偏差换取受控的解" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Regularization</span>
@@ -2070,6 +2254,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/math-optimization/optimization-regularization-tradeoff/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/math-optimization/optimization-regularization-tradeoff/index.md#lesson-sources)
 
 </div>
@@ -2077,7 +2268,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-optimization-termination-evidence" data-reading="optimization-termination-evidence" data-alias="求解器停止不等于任务成功" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Stationarity and termination criteria</span>
@@ -2136,6 +2327,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/math-optimization/optimization-termination-evidence/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/math-optimization/optimization-termination-evidence/index.md#lesson-sources)
 
 </div>
@@ -2146,7 +2344,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-math-numerical-stability" data-reading="math-numerical-stability" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Numerical stability and discretization</span>
@@ -2160,7 +2358,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-numerical-cancellation" data-reading="numerical-cancellation" data-alias="数学等价的运算顺序，浮点结果可能不同" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Floating-point cancellation</span>
@@ -2219,6 +2417,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/math-numerical-stability/numerical-cancellation/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/math-numerical-stability/numerical-cancellation/index.md#lesson-sources)
 
 </div>
@@ -2226,7 +2431,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-numerical-finite-difference-step" data-reading="numerical-finite-difference-step" data-alias="差分步长要平衡截断与舍入" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Finite differences</span>
@@ -2285,6 +2490,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/math-numerical-stability/numerical-finite-difference-step/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/math-numerical-stability/numerical-finite-difference-step/index.md#lesson-sources)
 
 </div>
@@ -2292,7 +2504,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-numerical-euler-stability" data-reading="numerical-euler-stability" data-alias="连续稳定不保证离散更新稳定" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Explicit Euler stability</span>
@@ -2351,6 +2563,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/math-numerical-stability/numerical-euler-stability/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/math-numerical-stability/numerical-euler-stability/index.md#lesson-sources)
 
 </div>
@@ -2358,7 +2577,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-numerical-damped-inverse" data-reading="numerical-damped-inverse" data-alias="阻尼逆解如何压住弱方向的速度" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Damped least-squares inverse</span>
@@ -2417,6 +2636,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/math-numerical-stability/numerical-damped-inverse/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/math-numerical-stability/numerical-damped-inverse/index.md#lesson-sources)
 
 </div>
@@ -2427,7 +2653,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-robot-coordinate-frames" data-reading="robot-coordinate-frames" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Coordinate frames and transform chains</span>
@@ -2441,7 +2667,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-frames-direction-contract" data-reading="frames-direction-contract" data-alias="下标要说明坐标从哪里变到哪里" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Transform direction</span>
@@ -2500,6 +2726,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/robot-coordinate-frames/frames-direction-contract/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/robot-coordinate-frames/frames-direction-contract/index.md#lesson-sources)
 
 </div>
@@ -2507,7 +2740,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-frames-inverse-translation" data-reading="frames-inverse-translation" data-alias="逆变换要先减平移，再转回去" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Inverse rigid transform</span>
@@ -2566,6 +2799,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/robot-coordinate-frames/frames-inverse-translation/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/robot-coordinate-frames/frames-inverse-translation/index.md#lesson-sources)
 
 </div>
@@ -2573,7 +2813,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-frames-chain-order" data-reading="frames-chain-order" data-alias="变换链的中间 frame 必须接得上" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Transform composition</span>
@@ -2632,6 +2872,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/robot-coordinate-frames/frames-chain-order/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/robot-coordinate-frames/frames-chain-order/index.md#lesson-sources)
 
 </div>
@@ -2639,7 +2886,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-frames-point-versus-vector" data-reading="frames-point-versus-vector" data-alias="点要加平移，自由向量不加" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Points and free vectors</span>
@@ -2698,6 +2945,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/robot-coordinate-frames/frames-point-versus-vector/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/robot-coordinate-frames/frames-point-versus-vector/index.md#lesson-sources)
 
 </div>
@@ -2708,7 +2962,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-robot-so3-se3" data-reading="robot-so3-se3" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">SO(3), SE(3), and rotation representations</span>
@@ -2722,7 +2976,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-rotation-so3-invariants" data-reading="rotation-so3-invariants" data-alias="旋转矩阵必须保长度并保持右手性" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">SO(3) invariants</span>
@@ -2781,6 +3035,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/robot-so3-se3/rotation-so3-invariants/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/robot-so3-se3/rotation-so3-invariants/index.md#lesson-sources)
 
 </div>
@@ -2788,7 +3049,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-rotation-euler-order" data-reading="rotation-euler-order" data-alias="欧拉角必须同时声明旋转顺序" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Euler angles and noncommutativity</span>
@@ -2847,6 +3108,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/robot-so3-se3/rotation-euler-order/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/robot-so3-se3/rotation-euler-order/index.md#lesson-sources)
 
 </div>
@@ -2854,7 +3122,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-rotation-quaternion-cover" data-reading="rotation-quaternion-cover" data-alias="四元数先核对分量顺序，再处理正负等价" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Quaternion conventions and double cover</span>
@@ -2913,6 +3181,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/robot-so3-se3/rotation-quaternion-cover/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/robot-so3-se3/rotation-quaternion-cover/index.md#lesson-sources)
 
 </div>
@@ -2920,7 +3195,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-rotation-axis-angle-local" data-reading="rotation-axis-angle-local" data-alias="小角度向量是局部近似，不是全局加法坐标" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Rotation vectors and small-angle approximation</span>
@@ -2979,6 +3254,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/robot-so3-se3/rotation-axis-angle-local/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/robot-so3-se3/rotation-axis-angle-local/index.md#lesson-sources)
 
 </div>
@@ -2986,7 +3268,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-rotation-slerp-path" data-reading="rotation-slerp-path" data-alias="姿态插值要沿旋转空间行走" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Spherical linear interpolation</span>
@@ -3045,6 +3327,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/robot-so3-se3/rotation-slerp-path/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/robot-so3-se3/rotation-slerp-path/index.md#lesson-sources)
 
 </div>
@@ -3065,7 +3354,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <span class="project-tree__toggle" aria-hidden="true"></span>
 </summary>
 <ul class="project-tree__children" markdown="block">
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-robot-kinematics" data-reading="robot-kinematics" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Forward kinematics, Jacobians, and IK</span>
@@ -3079,7 +3368,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-kinematics-planar-fk" data-reading="kinematics-planar-fk" data-alias="正运动学要累加连杆的全局方向" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Forward kinematics of a planar arm</span>
@@ -3138,6 +3427,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/robot-kinematics/kinematics-planar-fk/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/robot-kinematics/kinematics-planar-fk/index.md#lesson-sources)
 
 </div>
@@ -3145,7 +3441,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-kinematics-jacobian-columns" data-reading="kinematics-jacobian-columns" data-alias="Jacobian 每列是一个关节的局部影响" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Velocity Jacobian</span>
@@ -3204,6 +3500,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/robot-kinematics/kinematics-jacobian-columns/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/robot-kinematics/kinematics-jacobian-columns/index.md#lesson-sources)
 
 </div>
@@ -3211,7 +3514,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-kinematics-ik-reachability" data-reading="kinematics-ik-reachability" data-alias="IK 先问可达，再问选择哪一个解" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Inverse kinematics and reachability</span>
@@ -3270,6 +3573,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/robot-kinematics/kinematics-ik-reachability/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/robot-kinematics/kinematics-ik-reachability/index.md#lesson-sources)
 
 </div>
@@ -3277,7 +3587,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-kinematics-singularity-local" data-reading="kinematics-singularity-local" data-alias="奇异点丢失的是局部速度方向" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Kinematic singularity</span>
@@ -3336,6 +3646,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/robot-kinematics/kinematics-singularity-local/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/robot-kinematics/kinematics-singularity-local/index.md#lesson-sources)
 
 </div>
@@ -3346,7 +3663,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-robot-rigid-body-dynamics" data-reading="robot-rigid-body-dynamics" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Rigid-body dynamics and integration</span>
@@ -3360,7 +3677,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-dynamics-force-acceleration" data-reading="dynamics-force-acceleration" data-alias="净力决定加速度，不直接决定位置" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Force, acceleration and state</span>
@@ -3419,6 +3736,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/robot-rigid-body-dynamics/dynamics-force-acceleration/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/robot-rigid-body-dynamics/dynamics-force-acceleration/index.md#lesson-sources)
 
 </div>
@@ -3426,7 +3750,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-dynamics-mass-matrix-coupling" data-reading="dynamics-mass-matrix-coupling" data-alias="质量矩阵说明关节加速为什么互相影响" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Mass matrix coupling</span>
@@ -3485,6 +3809,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/robot-rigid-body-dynamics/dynamics-mass-matrix-coupling/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/robot-rigid-body-dynamics/dynamics-mass-matrix-coupling/index.md#lesson-sources)
 
 </div>
@@ -3492,7 +3823,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-dynamics-integration-energy" data-reading="dynamics-integration-energy" data-alias="积分器会改变离散能量表现" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Integration and energy diagnostics</span>
@@ -3551,6 +3882,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/robot-rigid-body-dynamics/dynamics-integration-energy/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/robot-rigid-body-dynamics/dynamics-integration-energy/index.md#lesson-sources)
 
 </div>
@@ -3558,7 +3896,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-dynamics-inverse-gravity" data-reading="dynamics-inverse-gravity" data-alias="逆动力学先问需要什么力，再核对能否提供" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Inverse dynamics and gravity compensation</span>
@@ -3617,6 +3955,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/robot-rigid-body-dynamics/dynamics-inverse-gravity/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/robot-rigid-body-dynamics/dynamics-inverse-gravity/index.md#lesson-sources)
 
 </div>
@@ -3627,7 +3972,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-robot-contact-friction" data-reading="robot-contact-friction" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Contact, friction, and grasp stability</span>
@@ -3641,7 +3986,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-contact-unilateral-constraint" data-reading="contact-unilateral-constraint" data-alias="普通接触可以推，不能凭空拉" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Unilateral contact and complementarity</span>
@@ -3700,6 +4045,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/robot-contact-friction/contact-unilateral-constraint/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/robot-contact-friction/contact-unilateral-constraint/index.md#lesson-sources)
 
 </div>
@@ -3707,7 +4059,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-contact-friction-cone" data-reading="contact-friction-cone" data-alias="静摩擦上限不是每时每刻的摩擦力" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Coulomb friction cone</span>
@@ -3766,6 +4118,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/robot-contact-friction/contact-friction-cone/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/robot-contact-friction/contact-friction-cone/index.md#lesson-sources)
 
 </div>
@@ -3773,7 +4132,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-contact-pinch-force-balance" data-reading="contact-pinch-force-balance" data-alias="夹住与能托住重量是两项条件" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Grasp force balance</span>
@@ -3832,6 +4191,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/robot-contact-friction/contact-pinch-force-balance/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/robot-contact-friction/contact-pinch-force-balance/index.md#lesson-sources)
 
 </div>
@@ -3839,7 +4205,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-contact-retention-evidence" data-reading="contact-retention-evidence" data-alias="接触、抬升、保持必须分别记录" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Contact, lift and retention evidence</span>
@@ -3898,6 +4264,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/robot-contact-friction/contact-retention-evidence/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/robot-contact-friction/contact-retention-evidence/index.md#lesson-sources)
 
 </div>
@@ -3908,7 +4281,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-robot-actuation-transmission" data-reading="robot-actuation-transmission" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Actuation, transmission, and limits</span>
@@ -3922,7 +4295,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-actuation-gear-power" data-reading="actuation-gear-power" data-alias="减速器放大力矩，同时降低转速" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Gearing and power</span>
@@ -3981,6 +4354,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/robot-actuation-transmission/actuation-gear-power/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/robot-actuation-transmission/actuation-gear-power/index.md#lesson-sources)
 
 </div>
@@ -3988,7 +4368,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-actuation-reflected-inertia" data-reading="actuation-reflected-inertia" data-alias="高减速比还会放大电机反射惯量" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Reflected rotor inertia</span>
@@ -4047,6 +4427,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/robot-actuation-transmission/actuation-reflected-inertia/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/robot-actuation-transmission/actuation-reflected-inertia/index.md#lesson-sources)
 
 </div>
@@ -4054,7 +4441,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-actuation-tendon-moment-arm" data-reading="actuation-tendon-moment-arm" data-alias="一根腱绳可能同时驱动多个关节" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Tendon moment arms and underactuation</span>
@@ -4113,6 +4500,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/robot-actuation-transmission/actuation-tendon-moment-arm/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/robot-actuation-transmission/actuation-tendon-moment-arm/index.md#lesson-sources)
 
 </div>
@@ -4120,7 +4514,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-actuation-saturation-contract" data-reading="actuation-saturation-contract" data-alias="请求力矩与实际可提供力矩分开记" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Actuator saturation</span>
@@ -4179,6 +4573,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/robot-actuation-transmission/actuation-saturation-contract/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/robot-actuation-transmission/actuation-saturation-contract/index.md#lesson-sources)
 
 </div>
@@ -4189,7 +4590,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-system-sensor-models" data-reading="system-sensor-models" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Sensor models and observation semantics</span>
@@ -4203,7 +4604,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-sensor-pinhole-projection" data-reading="sensor-pinhole-projection" data-alias="像素位置来自横向距离除以深度" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Pinhole camera projection</span>
@@ -4262,6 +4663,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/system-sensor-models/sensor-pinhole-projection/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/system-sensor-models/sensor-pinhole-projection/index.md#lesson-sources)
 
 </div>
@@ -4269,7 +4677,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-sensor-depth-versus-range" data-reading="sensor-depth-versus-range" data-alias="轴向深度与射线距离不能混用" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Depth versus range</span>
@@ -4328,6 +4736,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/system-sensor-models/sensor-depth-versus-range/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/system-sensor-models/sensor-depth-versus-range/index.md#lesson-sources)
 
 </div>
@@ -4335,7 +4750,153 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
+<li class="project-tree__node" id="read-sensor-point-cloud" data-reading="sensor-point-cloud" data-alias="从深度图反投影得到点云" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Point clouds from depth images</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
 <li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Paper and exercise](knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" id="read-sensor-triangle-mesh" data-reading="sensor-triangle-mesh" data-alias="用顶点编号拼出三角网格" markdown="block">
+<details class="project-tree__branch" markdown="block">
+<summary class="project-tree__summary">
+<span class="project-tree__title">Triangle meshes and face orientation</span>
+<span class="project-tree__toggle" aria-hidden="true"></span>
+</summary>
+<ul class="project-tree__children" markdown="block">
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Read this section](knowledge-atlas/system-sensor-models/sensor-triangle-mesh/index.md)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Prerequisites](knowledge-atlas/system-sensor-models/sensor-triangle-mesh/index.md#lesson-prerequisites)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Principle](knowledge-atlas/system-sensor-models/sensor-triangle-mesh/index.md#lesson-principle)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Worked example](knowledge-atlas/system-sensor-models/sensor-triangle-mesh/index.md#lesson-example)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Diagram](knowledge-atlas/system-sensor-models/sensor-triangle-mesh/index.md#lesson-diagram)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Misconception](knowledge-atlas/system-sensor-models/sensor-triangle-mesh/index.md#lesson-misconception)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Self-check](knowledge-atlas/system-sensor-models/sensor-triangle-mesh/index.md#lesson-self-check)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Paper and exercise](knowledge-atlas/system-sensor-models/sensor-triangle-mesh/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
+[Primary sources](knowledge-atlas/system-sensor-models/sensor-triangle-mesh/index.md#lesson-sources)
+
+</div>
+</li>
+</ul>
+</details>
+</li>
+<li class="project-tree__node" id="read-sensor-bias-noise" data-reading="sensor-bias-noise" data-alias="平均能减噪，却不能自动去偏差" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Bias and measurement noise</span>
@@ -4394,6 +4955,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/system-sensor-models/sensor-bias-noise/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/system-sensor-models/sensor-bias-noise/index.md#lesson-sources)
 
 </div>
@@ -4401,7 +4969,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-sensor-sampling-aliasing" data-reading="sensor-sampling-aliasing" data-alias="采样太慢会把真实振荡看成静止" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Sampling and aliasing</span>
@@ -4460,6 +5028,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/system-sensor-models/sensor-sampling-aliasing/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/system-sensor-models/sensor-sampling-aliasing/index.md#lesson-sources)
 
 </div>
@@ -4470,7 +5045,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-system-calibration-synchronization" data-reading="system-calibration-synchronization" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Calibration and time synchronization</span>
@@ -4484,7 +5059,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-calibration-intrinsics-resize" data-reading="calibration-intrinsics-resize" data-alias="图像缩放后，像素内参也必须缩放" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Intrinsic calibration and image resizing</span>
@@ -4543,6 +5118,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/system-calibration-synchronization/calibration-intrinsics-resize/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/system-calibration-synchronization/calibration-intrinsics-resize/index.md#lesson-sources)
 
 </div>
@@ -4550,7 +5132,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-calibration-extrinsic-observability" data-reading="calibration-extrinsic-observability" data-alias="外参拟合先问数据能约束哪些自由度" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Extrinsic calibration and observability</span>
@@ -4609,6 +5191,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/system-calibration-synchronization/calibration-extrinsic-observability/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/system-calibration-synchronization/calibration-extrinsic-observability/index.md#lesson-sources)
 
 </div>
@@ -4616,7 +5205,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-calibration-timestamp-alignment" data-reading="calibration-timestamp-alignment" data-alias="消息同时到达，不代表同时采集" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Acquisition time and synchronization</span>
@@ -4675,6 +5264,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/system-calibration-synchronization/calibration-timestamp-alignment/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/system-calibration-synchronization/calibration-timestamp-alignment/index.md#lesson-sources)
 
 </div>
@@ -4682,7 +5278,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-calibration-reprojection-validation" data-reading="calibration-reprojection-validation" data-alias="重投影误差低，也要验证尺度和未见姿态" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Reprojection error and held-out validation</span>
@@ -4741,6 +5337,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/system-calibration-synchronization/calibration-reprojection-validation/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/system-calibration-synchronization/calibration-reprojection-validation/index.md#lesson-sources)
 
 </div>
@@ -4751,7 +5354,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-system-state-estimation" data-reading="system-state-estimation" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Filtering, fusion, and state estimation</span>
@@ -4765,7 +5368,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-estimate-motion-prediction" data-reading="estimate-motion-prediction" data-alias="预测步骤：两次测量之间发生了什么" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Motion prediction</span>
@@ -4824,6 +5427,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/system-state-estimation/estimate-motion-prediction/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/system-state-estimation/estimate-motion-prediction/index.md#lesson-sources)
 
 </div>
@@ -4831,7 +5441,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-estimate-innovation" data-reading="estimate-innovation" data-alias="创新量：新读数与预测差多少" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Innovation and residual</span>
@@ -4890,6 +5500,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/system-state-estimation/estimate-innovation/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/system-state-estimation/estimate-innovation/index.md#lesson-sources)
 
 </div>
@@ -4897,7 +5514,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-estimate-kalman-gain" data-reading="estimate-kalman-gain" data-alias="卡尔曼增益：该信测量多少" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Scalar Kalman gain</span>
@@ -4956,6 +5573,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/system-state-estimation/estimate-kalman-gain/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/system-state-estimation/estimate-kalman-gain/index.md#lesson-sources)
 
 </div>
@@ -4963,7 +5587,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-estimate-observability" data-reading="estimate-observability" data-alias="可观测性：看不到的量能否推出来" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Observability</span>
@@ -5022,6 +5646,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/system-state-estimation/estimate-observability/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/system-state-estimation/estimate-observability/index.md#lesson-sources)
 
 </div>
@@ -5032,7 +5663,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-system-feedback-control" data-reading="system-feedback-control" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Feedback, trajectories, and saturation</span>
@@ -5046,7 +5677,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-control-negative-feedback" data-reading="control-negative-feedback" data-alias="负反馈：为什么要减去实际状态" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Negative feedback</span>
@@ -5105,6 +5736,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/system-feedback-control/control-negative-feedback/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/system-feedback-control/control-negative-feedback/index.md#lesson-sources)
 
 </div>
@@ -5112,7 +5750,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-control-pd-damping" data-reading="control-pd-damping" data-alias="P与D：拉回目标和抑制运动" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Proportional derivative control</span>
@@ -5171,6 +5809,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/system-feedback-control/control-pd-damping/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/system-feedback-control/control-pd-damping/index.md#lesson-sources)
 
 </div>
@@ -5178,7 +5823,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-control-actuator-saturation" data-reading="control-actuator-saturation" data-alias="饱和：请求的动作不是执行的动作" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Actuator saturation</span>
@@ -5237,6 +5882,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/system-feedback-control/control-actuator-saturation/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/system-feedback-control/control-actuator-saturation/index.md#lesson-sources)
 
 </div>
@@ -5244,7 +5896,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-control-trajectory-time-scaling" data-reading="control-trajectory-time-scaling" data-alias="轨迹不是终点：给路径加上时间" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Trajectory time scaling</span>
@@ -5303,6 +5955,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/system-feedback-control/control-trajectory-time-scaling/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/system-feedback-control/control-trajectory-time-scaling/index.md#lesson-sources)
 
 </div>
@@ -5313,7 +5972,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-system-force-compliance" data-reading="system-force-compliance" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Force, impedance, and compliant interaction</span>
@@ -5327,7 +5986,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-force-impedance-spring" data-reading="force-impedance-spring" data-alias="阻抗：把偏离变成弹簧与阻尼力" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Impedance control</span>
@@ -5386,6 +6045,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/system-force-compliance/force-impedance-spring/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/system-force-compliance/force-impedance-spring/index.md#lesson-sources)
 
 </div>
@@ -5393,7 +6059,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-force-admittance-motion" data-reading="force-admittance-motion" data-alias="导纳：把外力变成运动参考" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Admittance control</span>
@@ -5452,6 +6118,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/system-force-compliance/force-admittance-motion/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/system-force-compliance/force-admittance-motion/index.md#lesson-sources)
 
 </div>
@@ -5459,7 +6132,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-force-hybrid-directions" data-reading="force-hybrid-directions" data-alias="混合力位控制：不同方向做不同事情" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Hybrid motion-force control</span>
@@ -5518,6 +6191,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/system-force-compliance/force-hybrid-directions/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/system-force-compliance/force-hybrid-directions/index.md#lesson-sources)
 
 </div>
@@ -5525,7 +6205,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-force-frame-and-bias" data-reading="force-frame-and-bias" data-alias="读力之前：坐标系、偏置与重力" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Force frames and bias compensation</span>
@@ -5584,6 +6264,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/system-force-compliance/force-frame-and-bias/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/system-force-compliance/force-frame-and-bias/index.md#lesson-sources)
 
 </div>
@@ -5594,7 +6281,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-system-realtime-safety" data-reading="system-realtime-safety" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Rates, watchdogs, state machines, and safety</span>
@@ -5608,7 +6295,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-realtime-deadline-jitter" data-reading="realtime-deadline-jitter" data-alias="实时性：看截止时间，不只看平均速度" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Deadlines and jitter</span>
@@ -5667,6 +6354,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/system-realtime-safety/realtime-deadline-jitter/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/system-realtime-safety/realtime-deadline-jitter/index.md#lesson-sources)
 
 </div>
@@ -5674,7 +6368,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-realtime-watchdog-freshness" data-reading="realtime-watchdog-freshness" data-alias="看门狗：不把旧命令当成新命令" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Watchdog and command freshness</span>
@@ -5733,6 +6427,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/system-realtime-safety/realtime-watchdog-freshness/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/system-realtime-safety/realtime-watchdog-freshness/index.md#lesson-sources)
 
 </div>
@@ -5740,7 +6441,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-realtime-state-machine" data-reading="realtime-state-machine" data-alias="状态机：什么时候允许动作" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Safety-oriented state machine</span>
@@ -5799,6 +6500,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/system-realtime-safety/realtime-state-machine/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/system-realtime-safety/realtime-state-machine/index.md#lesson-sources)
 
 </div>
@@ -5806,7 +6514,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-realtime-stop-distance" data-reading="realtime-stop-distance" data-alias="停止有过程：延迟距离与制动距离" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Latency and stopping distance</span>
@@ -5865,6 +6573,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/system-realtime-safety/realtime-stop-distance/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/system-realtime-safety/realtime-stop-distance/index.md#lesson-sources)
 
 </div>
@@ -5875,7 +6590,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-sim-model-formats" data-reading="sim-model-formats" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">URDF, MJCF, assets, and model provenance</span>
@@ -5889,7 +6604,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-model-body-joint-tree" data-reading="model-body-joint-tree" data-alias="连杆与关节：模型首先是一张结构图" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Bodies, links and joints</span>
@@ -5948,6 +6663,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/sim-model-formats/model-body-joint-tree/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/sim-model-formats/model-body-joint-tree/index.md#lesson-sources)
 
 </div>
@@ -5955,7 +6677,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-model-inertial-properties" data-reading="model-inertial-properties" data-alias="质量与惯量：外观相同不代表动力学相同" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Mass and rotational inertia</span>
@@ -6014,6 +6736,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/sim-model-formats/model-inertial-properties/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/sim-model-formats/model-inertial-properties/index.md#lesson-sources)
 
 </div>
@@ -6021,7 +6750,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-model-visual-collision" data-reading="model-visual-collision" data-alias="视觉网格与碰撞几何：两个不同接口" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Visual and collision geometry</span>
@@ -6080,6 +6809,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/sim-model-formats/model-visual-collision/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/sim-model-formats/model-visual-collision/index.md#lesson-sources)
 
 </div>
@@ -6087,7 +6823,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-model-assets-provenance" data-reading="model-assets-provenance" data-alias="资源溯源：场景文件不等于完整模型" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Asset provenance and model conversion</span>
@@ -6146,6 +6882,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/sim-model-formats/model-assets-provenance/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/sim-model-formats/model-assets-provenance/index.md#lesson-sources)
 
 </div>
@@ -6156,7 +6899,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-sim-scene-dynamics" data-reading="sim-scene-dynamics" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Scene dynamics, contacts, and observability</span>
@@ -6170,7 +6913,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-sim-integration-step" data-reading="sim-integration-step" data-alias="积分步长：连续动力学如何变成下一帧" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Numerical integration</span>
@@ -6229,6 +6972,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/sim-scene-dynamics/sim-integration-step/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/sim-scene-dynamics/sim-integration-step/index.md#lesson-sources)
 
 </div>
@@ -6236,7 +6986,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-sim-contact-friction-cone" data-reading="sim-contact-friction-cone" data-alias="接触与摩擦：不是任意方向都能施力" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Contact and friction constraints</span>
@@ -6295,6 +7045,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/sim-scene-dynamics/sim-contact-friction-cone/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/sim-scene-dynamics/sim-contact-friction-cone/index.md#lesson-sources)
 
 </div>
@@ -6302,7 +7059,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-sim-ground-truth-observation" data-reading="sim-ground-truth-observation" data-alias="真值与观测：策略究竟看见了什么" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Simulator state versus observations</span>
@@ -6361,6 +7118,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/sim-scene-dynamics/sim-ground-truth-observation/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/sim-scene-dynamics/sim-ground-truth-observation/index.md#lesson-sources)
 
 </div>
@@ -6368,7 +7132,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-sim-substeps-control-rate" data-reading="sim-substeps-control-rate" data-alias="物理步与策略步：一条动作保持多久" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Physics steps and control decimation</span>
@@ -6427,6 +7191,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/sim-scene-dynamics/sim-substeps-control-rate/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/sim-scene-dynamics/sim-substeps-control-rate/index.md#lesson-sources)
 
 </div>
@@ -6447,7 +7218,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <span class="project-tree__toggle" aria-hidden="true"></span>
 </summary>
 <ul class="project-tree__children" markdown="block">
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-sim-task-randomization" data-reading="sim-task-randomization" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Task definition, reset, perturbation, and randomization</span>
@@ -6461,7 +7232,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-task-reset-distribution" data-reading="task-reset-distribution" data-alias="复位：每回合从哪个分布开始" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Reset distribution</span>
@@ -6520,6 +7291,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/sim-task-randomization/task-reset-distribution/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/sim-task-randomization/task-reset-distribution/index.md#lesson-sources)
 
 </div>
@@ -6527,7 +7305,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-task-success-predicate" data-reading="task-success-predicate" data-alias="成功条件：把看起来完成变成可检查规则" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Success predicates</span>
@@ -6586,6 +7364,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/sim-task-randomization/task-success-predicate/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/sim-task-randomization/task-success-predicate/index.md#lesson-sources)
 
 </div>
@@ -6593,7 +7378,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-task-domain-randomization" data-reading="task-domain-randomization" data-alias="域随机化：覆盖可能变化的因素" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Domain randomization</span>
@@ -6652,6 +7437,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/sim-task-randomization/task-domain-randomization/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/sim-task-randomization/task-domain-randomization/index.md#lesson-sources)
 
 </div>
@@ -6659,7 +7451,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-task-seed-reproducibility" data-reading="task-seed-reproducibility" data-alias="种子：复现采样不等于复现整个系统" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Seeds and reproducibility</span>
@@ -6718,6 +7510,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/sim-task-randomization/task-seed-reproducibility/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/sim-task-randomization/task-seed-reproducibility/index.md#lesson-sources)
 
 </div>
@@ -6728,7 +7527,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-data-episode-schema" data-reading="data-episode-schema" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Episode schema and multimodal alignment</span>
@@ -6742,7 +7541,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-episode-transition-schema" data-reading="episode-transition-schema" data-alias="转移记录：动作作用在哪两个状态之间" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Transition schema</span>
@@ -6801,6 +7600,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/data-episode-schema/episode-transition-schema/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/data-episode-schema/episode-transition-schema/index.md#lesson-sources)
 
 </div>
@@ -6808,7 +7614,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-episode-timestamp-alignment" data-reading="episode-timestamp-alignment" data-alias="多模态对齐：对的是采样时刻而非文件序号" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Multimodal timestamp alignment</span>
@@ -6867,6 +7673,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/data-episode-schema/episode-timestamp-alignment/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/data-episode-schema/episode-timestamp-alignment/index.md#lesson-sources)
 
 </div>
@@ -6874,7 +7687,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-episode-causal-alignment" data-reading="episode-causal-alignment" data-alias="因果对齐：训练时也不能偷看未来" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Causal observation alignment</span>
@@ -6933,6 +7746,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/data-episode-schema/episode-causal-alignment/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/data-episode-schema/episode-causal-alignment/index.md#lesson-sources)
 
 </div>
@@ -6940,7 +7760,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-episode-termination-truncation" data-reading="episode-termination-truncation" data-alias="终止与截断：回合结束为什么不同" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Termination versus truncation</span>
@@ -6999,6 +7819,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/data-episode-schema/episode-termination-truncation/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/data-episode-schema/episode-termination-truncation/index.md#lesson-sources)
 
 </div>
@@ -7009,7 +7836,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-data-quality-splits" data-reading="data-quality-splits" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Data quality, coverage, and leakage-free splits</span>
@@ -7023,7 +7850,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-data-grouped-splits" data-reading="data-grouped-splits" data-alias="切分单位：相邻帧不能伪装成独立测试" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Grouped data splits</span>
@@ -7082,6 +7909,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/data-quality-splits/data-grouped-splits/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/data-quality-splits/data-grouped-splits/index.md#lesson-sources)
 
 </div>
@@ -7089,7 +7923,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-data-train-only-normalization" data-reading="data-train-only-normalization" data-alias="归一化统计：只能从训练集学习" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Train-only normalization</span>
@@ -7148,6 +7982,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/data-quality-splits/data-train-only-normalization/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/data-quality-splits/data-train-only-normalization/index.md#lesson-sources)
 
 </div>
@@ -7155,7 +7996,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-data-coverage-versus-count" data-reading="data-coverage-versus-count" data-alias="覆盖与数量：一千段相似视频缺少什么" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Coverage versus sample count</span>
@@ -7214,6 +8055,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/data-quality-splits/data-coverage-versus-count/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/data-quality-splits/data-coverage-versus-count/index.md#lesson-sources)
 
 </div>
@@ -7221,7 +8069,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-data-quality-validation" data-reading="data-quality-validation" data-alias="质量门槛：异常不应静默混入训练" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Data validation and anomaly review</span>
@@ -7280,6 +8128,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/data-quality-splits/data-quality-validation/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/data-quality-splits/data-quality-validation/index.md#lesson-sources)
 
 </div>
@@ -7290,7 +8145,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-learning-neural-networks" data-reading="learning-neural-networks" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Neural networks and optimization loops</span>
@@ -7304,7 +8159,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-nn-linear-layer" data-reading="nn-linear-layer" data-alias="线性层：每个输出是输入的加权组合" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Affine linear layer</span>
@@ -7363,6 +8218,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-neural-networks/nn-linear-layer/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-neural-networks/nn-linear-layer/index.md#lesson-sources)
 
 </div>
@@ -7370,7 +8232,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-nn-nonlinear-activation" data-reading="nn-nonlinear-activation" data-alias="非线性：为什么堆线性层还不够" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Nonlinear activation</span>
@@ -7429,6 +8291,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-neural-networks/nn-nonlinear-activation/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-neural-networks/nn-nonlinear-activation/index.md#lesson-sources)
 
 </div>
@@ -7436,7 +8305,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-nn-loss-function" data-reading="nn-loss-function" data-alias="损失：把预测差异变成优化目标" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Loss function</span>
@@ -7495,6 +8364,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-neural-networks/nn-loss-function/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-neural-networks/nn-loss-function/index.md#lesson-sources)
 
 </div>
@@ -7502,7 +8378,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-nn-chain-rule" data-reading="nn-chain-rule" data-alias="链式法则：参数怎样影响最终损失" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Chain rule</span>
@@ -7561,6 +8437,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-neural-networks/nn-chain-rule/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-neural-networks/nn-chain-rule/index.md#lesson-sources)
 
 </div>
@@ -7568,7 +8451,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-nn-backprop-accumulation" data-reading="nn-backprop-accumulation" data-alias="反向传播：分支梯度要相加" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Backpropagation and gradient accumulation</span>
@@ -7627,6 +8510,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-neural-networks/nn-backprop-accumulation/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-neural-networks/nn-backprop-accumulation/index.md#lesson-sources)
 
 </div>
@@ -7634,7 +8524,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-nn-optimizer-learning-rate" data-reading="nn-optimizer-learning-rate" data-alias="优化器：沿梯度走多大一步" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Optimizer and learning rate</span>
@@ -7693,6 +8583,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-neural-networks/nn-optimizer-learning-rate/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-neural-networks/nn-optimizer-learning-rate/index.md#lesson-sources)
 
 </div>
@@ -7700,7 +8597,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-nn-validation-generalization" data-reading="nn-validation-generalization" data-alias="验证：训练损失下降之后还要问什么" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Validation and generalization</span>
@@ -7759,6 +8656,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-neural-networks/nn-validation-generalization/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-neural-networks/nn-validation-generalization/index.md#lesson-sources)
 
 </div>
@@ -7769,7 +8673,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-learning-transformers-multimodal" data-reading="learning-transformers-multimodal" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Transformers and multimodal representations</span>
@@ -7783,7 +8687,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-transformer-token-embedding" data-reading="transformer-token-embedding" data-alias="Token与Embedding：编号不等于语义距离" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Tokenization and embeddings</span>
@@ -7842,6 +8746,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-transformers-multimodal/transformer-token-embedding/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-transformers-multimodal/transformer-token-embedding/index.md#lesson-sources)
 
 </div>
@@ -7849,7 +8760,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-transformer-tensor-shapes" data-reading="transformer-tensor-shapes" data-alias="形状追踪：注意力在哪个维度混合" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Attention tensor shapes</span>
@@ -7908,6 +8819,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-transformers-multimodal/transformer-tensor-shapes/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-transformers-multimodal/transformer-tensor-shapes/index.md#lesson-sources)
 
 </div>
@@ -7915,7 +8833,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-transformer-query-key-value" data-reading="transformer-query-key-value" data-alias="Q、K、V：怎样匹配与取回信息" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Query, key and value projections</span>
@@ -7974,6 +8892,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-transformers-multimodal/transformer-query-key-value/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-transformers-multimodal/transformer-query-key-value/index.md#lesson-sources)
 
 </div>
@@ -7981,7 +8906,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-transformer-scaled-softmax" data-reading="transformer-scaled-softmax" data-alias="缩放点积：从分数到加权输出" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Scaled dot-product attention</span>
@@ -8040,6 +8965,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-transformers-multimodal/transformer-scaled-softmax/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-transformers-multimodal/transformer-scaled-softmax/index.md#lesson-sources)
 
 </div>
@@ -8047,7 +8979,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-transformer-causal-mask" data-reading="transformer-causal-mask" data-alias="Mask：哪些信息此刻不允许看" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Causal and padding masks</span>
@@ -8106,6 +9038,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-transformers-multimodal/transformer-causal-mask/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-transformers-multimodal/transformer-causal-mask/index.md#lesson-sources)
 
 </div>
@@ -8113,7 +9052,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-transformer-position-information" data-reading="transformer-position-information" data-alias="位置信息：交换顺序为什么不该无所谓" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Positional information</span>
@@ -8172,6 +9111,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-transformers-multimodal/transformer-position-information/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-transformers-multimodal/transformer-position-information/index.md#lesson-sources)
 
 </div>
@@ -8179,7 +9125,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-transformer-multimodal-projection" data-reading="transformer-multimodal-projection" data-alias="多模态：维度对齐之后还要语义对齐" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Multimodal projection and fusion</span>
@@ -8238,6 +9184,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-transformers-multimodal/transformer-multimodal-projection/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-transformers-multimodal/transformer-multimodal-projection/index.md#lesson-sources)
 
 </div>
@@ -8248,7 +9201,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-learning-behavior-cloning" data-reading="learning-behavior-cloning" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Behavior cloning and covariate shift</span>
@@ -8262,7 +9215,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-bc-supervised-policy" data-reading="bc-supervised-policy" data-alias="行为克隆：把演示动作当作监督目标" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Behavior cloning objective</span>
@@ -8321,6 +9274,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-behavior-cloning/bc-supervised-policy/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-behavior-cloning/bc-supervised-policy/index.md#lesson-sources)
 
 </div>
@@ -8328,7 +9288,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-bc-multimodal-actions" data-reading="bc-multimodal-actions" data-alias="多解动作：平均两条好路线可能走向障碍" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Multimodal action distributions</span>
@@ -8387,6 +9347,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-behavior-cloning/bc-multimodal-actions/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-behavior-cloning/bc-multimodal-actions/index.md#lesson-sources)
 
 </div>
@@ -8394,7 +9361,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-bc-covariate-shift" data-reading="bc-covariate-shift" data-alias="协变量偏移：自己的错误会改变后续输入" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Covariate shift in imitation learning</span>
@@ -8453,6 +9420,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-behavior-cloning/bc-covariate-shift/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-behavior-cloning/bc-covariate-shift/index.md#lesson-sources)
 
 </div>
@@ -8460,7 +9434,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-bc-dagger-corrections" data-reading="bc-dagger-corrections" data-alias="DAgger：在学习者会到达的状态补标注" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Dataset Aggregation</span>
@@ -8519,6 +9493,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-behavior-cloning/bc-dagger-corrections/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-behavior-cloning/bc-dagger-corrections/index.md#lesson-sources)
 
 </div>
@@ -8529,7 +9510,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-learning-action-representations" data-reading="learning-action-representations" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Action spaces, chunks, tokens, and diffusion</span>
@@ -8543,7 +9524,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-action-absolute-delta-frame" data-reading="action-absolute-delta-frame" data-alias="绝对动作与增量动作：同一个数可能去向不同" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Absolute and delta action conventions</span>
@@ -8602,6 +9583,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-action-representations/action-absolute-delta-frame/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-action-representations/action-absolute-delta-frame/index.md#lesson-sources)
 
 </div>
@@ -8609,7 +9597,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-action-chunk-horizon" data-reading="action-chunk-horizon" data-alias="动作分块：预测长度与执行长度分开" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Action chunks and execution horizon</span>
@@ -8668,6 +9656,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-action-representations/action-chunk-horizon/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-action-representations/action-chunk-horizon/index.md#lesson-sources)
 
 </div>
@@ -8675,7 +9670,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-action-quantization" data-reading="action-quantization" data-alias="动作Token：离散编号如何还原连续量" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Action quantization and tokenization</span>
@@ -8734,6 +9729,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-action-representations/action-quantization/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-action-representations/action-quantization/index.md#lesson-sources)
 
 </div>
@@ -8741,7 +9743,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-action-diffusion-denoising" data-reading="action-diffusion-denoising" data-alias="扩散动作：逐步去噪得到一个动作序列" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Diffusion action generation</span>
@@ -8800,6 +9802,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-action-representations/action-diffusion-denoising/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-action-representations/action-diffusion-denoising/index.md#lesson-sources)
 
 </div>
@@ -8810,7 +9819,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-learning-vla" data-reading="learning-vla" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Vision-language-action policies</span>
@@ -8824,7 +9833,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-vla-language-conditioning" data-reading="vla-language-conditioning" data-alias="指令条件：同一画面为什么选择不同动作" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Language-conditioned visuomotor policy</span>
@@ -8883,6 +9892,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-vla/vla-language-conditioning/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-vla/vla-language-conditioning/index.md#lesson-sources)
 
 </div>
@@ -8890,7 +9906,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-vla-action-decoding-contract" data-reading="vla-action-decoding-contract" data-alias="动作解码：模型输出到机器人接口之间" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Action decoding and embodiment contracts</span>
@@ -8949,6 +9965,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-vla/vla-action-decoding-contract/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-vla/vla-action-decoding-contract/index.md#lesson-sources)
 
 </div>
@@ -8956,7 +9979,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-vla-hierarchical-closed-loop" data-reading="vla-hierarchical-closed-loop" data-alias="闭环层级：VLA不是全部控制系统" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Policy and low-level control loops</span>
@@ -9015,6 +10038,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-vla/vla-hierarchical-closed-loop/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-vla/vla-hierarchical-closed-loop/index.md#lesson-sources)
 
 </div>
@@ -9022,7 +10052,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-vla-adaptation-evaluation" data-reading="vla-adaptation-evaluation" data-alias="适配与评估：预训练能力不能直接当成本机证据" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">VLA adaptation and evidence boundaries</span>
@@ -9081,6 +10111,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-vla/vla-adaptation-evaluation/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-vla/vla-adaptation-evaluation/index.md#lesson-sources)
 
 </div>
@@ -9091,7 +10128,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-learning-reinforcement-learning" data-reading="learning-reinforcement-learning" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Reinforcement learning and post-training</span>
@@ -9105,7 +10142,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-rl-mdp-transition" data-reading="rl-mdp-transition" data-alias="MDP：动作改变状态，再得到奖励" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Markov decision process</span>
@@ -9164,6 +10201,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-reinforcement-learning/rl-mdp-transition/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-reinforcement-learning/rl-mdp-transition/index.md#lesson-sources)
 
 </div>
@@ -9171,7 +10215,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-rl-discounted-return" data-reading="rl-discounted-return" data-alias="回报与折扣：不只看眼前奖励" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Discounted return</span>
@@ -9230,6 +10274,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-reinforcement-learning/rl-discounted-return/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-reinforcement-learning/rl-discounted-return/index.md#lesson-sources)
 
 </div>
@@ -9237,7 +10288,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-rl-bellman-bootstrap" data-reading="rl-bellman-bootstrap" data-alias="Bellman目标：一步经验如何连接长期价值" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Bellman targets and bootstrapping</span>
@@ -9296,6 +10347,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-reinforcement-learning/rl-bellman-bootstrap/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-reinforcement-learning/rl-bellman-bootstrap/index.md#lesson-sources)
 
 </div>
@@ -9303,7 +10361,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-rl-on-policy-off-policy" data-reading="rl-on-policy-off-policy" data-alias="同策略与异策略：数据是谁采来的" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">On-policy and off-policy learning</span>
@@ -9362,6 +10420,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-reinforcement-learning/rl-on-policy-off-policy/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-reinforcement-learning/rl-on-policy-off-policy/index.md#lesson-sources)
 
 </div>
@@ -9369,7 +10434,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-rl-policy-gradient-advantage" data-reading="rl-policy-gradient-advantage" data-alias="策略梯度：提高比预期更好的动作概率" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Policy gradient and advantage</span>
@@ -9428,6 +10493,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-reinforcement-learning/rl-policy-gradient-advantage/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-reinforcement-learning/rl-policy-gradient-advantage/index.md#lesson-sources)
 
 </div>
@@ -9435,7 +10507,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-rl-ppo-clipping" data-reading="rl-ppo-clipping" data-alias="PPO裁剪：限制目标的更新激励" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">PPO clipped surrogate objective</span>
@@ -9494,6 +10566,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-reinforcement-learning/rl-ppo-clipping/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-reinforcement-learning/rl-ppo-clipping/index.md#lesson-sources)
 
 </div>
@@ -9504,7 +10583,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-planning-mdp-pomdp" data-reading="planning-mdp-pomdp" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">MDP, POMDP, reward, and belief</span>
@@ -9518,7 +10597,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-mdp-state-sufficiency" data-reading="mdp-state-sufficiency" data-alias="状态必须保留预测下一步需要的信息" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Markov state</span>
@@ -9577,6 +10656,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/planning-mdp-pomdp/mdp-state-sufficiency/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/planning-mdp-pomdp/mdp-state-sufficiency/index.md#lesson-sources)
 
 </div>
@@ -9584,7 +10670,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-pomdp-belief-update" data-reading="pomdp-belief-update" data-alias="信念是对隐藏状态的概率，而不是猜测标签" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Belief update</span>
@@ -9643,6 +10729,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/planning-mdp-pomdp/pomdp-belief-update/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/planning-mdp-pomdp/pomdp-belief-update/index.md#lesson-sources)
 
 </div>
@@ -9650,7 +10743,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-mdp-reward-return" data-reading="mdp-reward-return" data-alias="即时奖励与长期回报可能给出相反选择" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Reward and return</span>
@@ -9709,6 +10802,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/planning-mdp-pomdp/mdp-reward-return/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/planning-mdp-pomdp/mdp-reward-return/index.md#lesson-sources)
 
 </div>
@@ -9716,7 +10816,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-mdp-termination-truncation" data-reading="mdp-termination-truncation" data-alias="结束任务与结束采样不是同一件事" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Termination versus truncation</span>
@@ -9775,6 +10875,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/planning-mdp-pomdp/mdp-termination-truncation/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/planning-mdp-pomdp/mdp-termination-truncation/index.md#lesson-sources)
 
 </div>
@@ -9785,7 +10892,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-planning-motion-trajectory" data-reading="planning-motion-trajectory" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Motion planning and trajectory optimization</span>
@@ -9799,7 +10906,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-planning-path-timing" data-reading="planning-path-timing" data-alias="路径规定去哪，轨迹还规定何时到" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Path versus trajectory</span>
@@ -9858,6 +10965,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/planning-motion-trajectory/planning-path-timing/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/planning-motion-trajectory/planning-path-timing/index.md#lesson-sources)
 
 </div>
@@ -9865,7 +10979,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-planning-configuration-obstacles" data-reading="planning-configuration-obstacles" data-alias="机器人有体积，障碍要在构型空间检查" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Configuration-space collision</span>
@@ -9924,6 +11038,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/planning-motion-trajectory/planning-configuration-obstacles/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/planning-motion-trajectory/planning-configuration-obstacles/index.md#lesson-sources)
 
 </div>
@@ -9931,7 +11052,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-planning-cost-constraints" data-reading="planning-cost-constraints" data-alias="软代价不能代替硬约束" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Cost versus feasibility</span>
@@ -9990,6 +11111,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/planning-motion-trajectory/planning-cost-constraints/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/planning-motion-trajectory/planning-cost-constraints/index.md#lesson-sources)
 
 </div>
@@ -9997,7 +11125,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-planning-local-minima" data-reading="planning-local-minima" data-alias="局部优化与全局搜索解决不同困难" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Local minima and initialization</span>
@@ -10056,6 +11184,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/planning-motion-trajectory/planning-local-minima/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/planning-motion-trajectory/planning-local-minima/index.md#lesson-sources)
 
 </div>
@@ -10066,7 +11201,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-planning-world-models" data-reading="planning-world-models" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">World models and predictive rollouts</span>
@@ -10080,7 +11215,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-world-state-representation" data-reading="world-state-representation" data-alias="预测状态要保留与动作后果有关的信息" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Predictive state representation</span>
@@ -10139,6 +11274,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/planning-world-models/world-state-representation/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/planning-world-models/world-state-representation/index.md#lesson-sources)
 
 </div>
@@ -10146,7 +11288,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-world-action-conditioning" data-reading="world-action-conditioning" data-alias="没有动作条件，就不能可靠比较行动后果" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Action-conditioned prediction</span>
@@ -10205,6 +11347,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/planning-world-models/world-action-conditioning/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/planning-world-models/world-action-conditioning/index.md#lesson-sources)
 
 </div>
@@ -10212,7 +11361,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-world-one-step-rollout" data-reading="world-one-step-rollout" data-alias="一步误差很小，也可能多步漂移" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">One-step error versus rollout error</span>
@@ -10271,6 +11420,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/planning-world-models/world-one-step-rollout/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/planning-world-models/world-one-step-rollout/index.md#lesson-sources)
 
 </div>
@@ -10278,7 +11434,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-world-open-closed-evaluation" data-reading="world-open-closed-evaluation" data-alias="开放预测与真实闭环评测回答不同问题" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Open-loop and closed-loop evaluation</span>
@@ -10337,6 +11493,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/planning-world-models/world-open-closed-evaluation/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/planning-world-models/world-open-closed-evaluation/index.md#lesson-sources)
 
 </div>
@@ -10344,7 +11507,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-world-uncertainty-types" data-reading="world-uncertainty-types" data-alias="区分环境随机性与模型不知道" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Aleatoric and epistemic uncertainty</span>
@@ -10403,6 +11566,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/planning-world-models/world-uncertainty-types/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/planning-world-models/world-uncertainty-types/index.md#lesson-sources)
 
 </div>
@@ -10410,7 +11580,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-world-model-exploitation" data-reading="world-model-exploitation" data-alias="优化器会利用模型的错误" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Model exploitation</span>
@@ -10469,6 +11639,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/planning-world-models/world-model-exploitation/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/planning-world-models/world-model-exploitation/index.md#lesson-sources)
 
 </div>
@@ -10476,7 +11653,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-world-mpc" data-reading="world-mpc" data-alias="MPC只执行当前一步，再用新状态重算" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Model predictive control</span>
@@ -10535,6 +11712,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/planning-world-models/world-mpc/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/planning-world-models/world-mpc/index.md#lesson-sources)
 
 </div>
@@ -10542,7 +11726,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-world-wam-contract" data-reading="world-wam-contract" data-alias="世界模型与WAM先看输入输出合同" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">World model versus world-action model</span>
@@ -10601,6 +11785,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/planning-world-models/world-wam-contract/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/planning-world-models/world-wam-contract/index.md#lesson-sources)
 
 </div>
@@ -10621,7 +11812,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <span class="project-tree__toggle" aria-hidden="true"></span>
 </summary>
 <ul class="project-tree__children" markdown="block">
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-learning-cross-embodiment" data-reading="learning-cross-embodiment" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Cross-embodiment adaptation and robot foundation models</span>
@@ -10635,7 +11826,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-cross-action-semantics" data-reading="cross-action-semantics" data-alias="动作向量相同，不代表动作含义相同" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Action semantics</span>
@@ -10694,6 +11885,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-cross-embodiment/cross-action-semantics/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-cross-embodiment/cross-action-semantics/index.md#lesson-sources)
 
 </div>
@@ -10701,7 +11899,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-cross-observation-mask" data-reading="cross-observation-mask" data-alias="缺失模态必须与真实零值区分" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Missing-modality mask</span>
@@ -10760,6 +11958,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-cross-embodiment/cross-observation-mask/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-cross-embodiment/cross-observation-mask/index.md#lesson-sources)
 
 </div>
@@ -10767,7 +11972,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-cross-rate-resampling" data-reading="cross-rate-resampling" data-alias="跨机器人采样率不能靠复制帧对齐" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Temporal alignment</span>
@@ -10826,6 +12031,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-cross-embodiment/cross-rate-resampling/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-cross-embodiment/cross-rate-resampling/index.md#lesson-sources)
 
 </div>
@@ -10833,7 +12045,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-cross-normalize-feasibility" data-reading="cross-normalize-feasibility" data-alias="归一化动作仍需检查本体可行域" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Normalization and embodiment limits</span>
@@ -10892,6 +12104,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/learning-cross-embodiment/cross-normalize-feasibility/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/learning-cross-embodiment/cross-normalize-feasibility/index.md#lesson-sources)
 
 </div>
@@ -10902,7 +12121,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-planning-task-and-motion" data-reading="planning-task-and-motion" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Task and motion composition</span>
@@ -10916,7 +12135,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-tamp-precondition-effect" data-reading="tamp-precondition-effect" data-alias="技能先检查前置条件，再验证实际效果" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Preconditions and effects</span>
@@ -10975,6 +12194,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/planning-task-and-motion/tamp-precondition-effect/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/planning-task-and-motion/tamp-precondition-effect/index.md#lesson-sources)
 
 </div>
@@ -10982,7 +12208,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-tamp-geometric-binding" data-reading="tamp-geometric-binding" data-alias="符号计划必须绑定真实抓取位姿" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Geometric grounding</span>
@@ -11041,6 +12267,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/planning-task-and-motion/tamp-geometric-binding/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/planning-task-and-motion/tamp-geometric-binding/index.md#lesson-sources)
 
 </div>
@@ -11048,7 +12281,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-tamp-affordance-ranking" data-reading="tamp-affordance-ranking" data-alias="有用的技能还必须在当前状态可做" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Affordance-weighted skill selection</span>
@@ -11107,6 +12340,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/planning-task-and-motion/tamp-affordance-ranking/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/planning-task-and-motion/tamp-affordance-ranking/index.md#lesson-sources)
 
 </div>
@@ -11114,7 +12354,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-tamp-blocker-reordering" data-reading="tamp-blocker-reordering" data-alias="几何阻挡会迫使任务顺序改变" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Task-motion coupling</span>
@@ -11173,6 +12413,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/planning-task-and-motion/tamp-blocker-reordering/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/planning-task-and-motion/tamp-blocker-reordering/index.md#lesson-sources)
 
 </div>
@@ -11183,7 +12430,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-planning-reasoning-recovery" data-reading="planning-reasoning-recovery" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Embodied reasoning, monitoring, and recovery</span>
@@ -11197,7 +12444,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-recovery-state-grounding" data-reading="recovery-state-grounding" data-alias="计划应引用带时间戳的当前证据" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Grounded state and freshness</span>
@@ -11256,6 +12503,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/planning-reasoning-recovery/recovery-state-grounding/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/planning-reasoning-recovery/recovery-state-grounding/index.md#lesson-sources)
 
 </div>
@@ -11263,7 +12517,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-recovery-monitor-hysteresis" data-reading="recovery-monitor-hysteresis" data-alias="成功监控需要持续条件，避免瞬间抖动" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Persistence and hysteresis</span>
@@ -11322,6 +12576,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/planning-reasoning-recovery/recovery-monitor-hysteresis/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/planning-reasoning-recovery/recovery-monitor-hysteresis/index.md#lesson-sources)
 
 </div>
@@ -11329,7 +12590,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-recovery-bounded-retries" data-reading="recovery-bounded-retries" data-alias="恢复要有预算和退出状态" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Bounded recovery</span>
@@ -11388,6 +12649,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/planning-reasoning-recovery/recovery-bounded-retries/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/planning-reasoning-recovery/recovery-bounded-retries/index.md#lesson-sources)
 
 </div>
@@ -11395,7 +12663,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-recovery-causal-diagnosis" data-reading="recovery-causal-diagnosis" data-alias="先找到首次失效环节，再选择恢复" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Failure localization</span>
@@ -11454,6 +12722,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/planning-reasoning-recovery/recovery-causal-diagnosis/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/planning-reasoning-recovery/recovery-causal-diagnosis/index.md#lesson-sources)
 
 </div>
@@ -11464,7 +12739,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-task-manipulation" data-reading="task-manipulation" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Manipulation and imitation-learning systems</span>
@@ -11478,7 +12753,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-manipulation-pregrasp" data-reading="manipulation-pregrasp" data-alias="抓取位姿与接近路径必须一起设计" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Pre-grasp approach</span>
@@ -11537,6 +12812,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/task-manipulation/manipulation-pregrasp/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/task-manipulation/manipulation-pregrasp/index.md#lesson-sources)
 
 </div>
@@ -11544,7 +12826,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-manipulation-friction-grasp" data-reading="manipulation-friction-grasp" data-alias="夹持是否防滑取决于摩擦与负载" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Frictional grasp support</span>
@@ -11603,6 +12885,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/task-manipulation/manipulation-friction-grasp/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/task-manipulation/manipulation-friction-grasp/index.md#lesson-sources)
 
 </div>
@@ -11610,7 +12899,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-manipulation-compliance" data-reading="manipulation-compliance" data-alias="接触时位置误差会通过刚度变成力" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Compliance and impedance</span>
@@ -11669,6 +12958,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/task-manipulation/manipulation-compliance/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/task-manipulation/manipulation-compliance/index.md#lesson-sources)
 
 </div>
@@ -11676,7 +12972,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-manipulation-release-verification" data-reading="manipulation-release-verification" data-alias="放到目标附近与完成放置不同" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Placement and release verification</span>
@@ -11735,6 +13031,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/task-manipulation/manipulation-release-verification/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/task-manipulation/manipulation-release-verification/index.md#lesson-sources)
 
 </div>
@@ -11745,7 +13048,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-task-dexterity-teleoperation" data-reading="task-dexterity-teleoperation" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Dexterity, retargeting, and teleoperation</span>
@@ -11759,7 +13062,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-dex-retarget-objective" data-reading="dex-retarget-objective" data-alias="重定向不是复制人手关节角" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Kinematic retargeting objective</span>
@@ -11818,6 +13121,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/task-dexterity-teleoperation/dex-retarget-objective/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/task-dexterity-teleoperation/dex-retarget-objective/index.md#lesson-sources)
 
 </div>
@@ -11825,7 +13135,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-dex-constraint-projection" data-reading="dex-constraint-projection" data-alias="可实现性要先于外观相似" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Joint and self-collision feasibility</span>
@@ -11884,6 +13194,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/task-dexterity-teleoperation/dex-constraint-projection/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/task-dexterity-teleoperation/dex-constraint-projection/index.md#lesson-sources)
 
 </div>
@@ -11891,7 +13208,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-dex-filter-lag" data-reading="dex-filter-lag" data-alias="滤波降低抖动，同时引入跟随滞后" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Smoothing versus lag</span>
@@ -11950,6 +13267,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/task-dexterity-teleoperation/dex-filter-lag/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/task-dexterity-teleoperation/dex-filter-lag/index.md#lesson-sources)
 
 </div>
@@ -11957,7 +13281,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-dex-end-to-end-latency" data-reading="dex-end-to-end-latency" data-alias="求解器耗时不是端到端延迟" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">End-to-end teleoperation latency</span>
@@ -12016,6 +13340,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/task-dexterity-teleoperation/dex-end-to-end-latency/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/task-dexterity-teleoperation/dex-end-to-end-latency/index.md#lesson-sources)
 
 </div>
@@ -12026,7 +13357,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-task-navigation" data-reading="task-navigation" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Navigation and mobile embodied agents</span>
@@ -12040,7 +13371,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-navigation-occupancy-unknown" data-reading="navigation-occupancy-unknown" data-alias="未知栅格不是空闲栅格" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Occupancy and unknown space</span>
@@ -12099,6 +13430,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/task-navigation/navigation-occupancy-unknown/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/task-navigation/navigation-occupancy-unknown/index.md#lesson-sources)
 
 </div>
@@ -12106,7 +13444,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-navigation-odometry-drift" data-reading="navigation-odometry-drift" data-alias="里程计连续不等于全局位置准确" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Odometry drift and localization</span>
@@ -12165,6 +13503,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/task-navigation/navigation-odometry-drift/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/task-navigation/navigation-odometry-drift/index.md#lesson-sources)
 
 </div>
@@ -12172,7 +13517,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-navigation-footprint-inflation" data-reading="navigation-footprint-inflation" data-alias="膨胀半径要反映车体和定位误差" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Footprint and clearance</span>
@@ -12231,6 +13576,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/task-navigation/navigation-footprint-inflation/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/task-navigation/navigation-footprint-inflation/index.md#lesson-sources)
 
 </div>
@@ -12238,7 +13590,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-navigation-global-local" data-reading="navigation-global-local" data-alias="全局路线与局部避障分别处理不同尺度" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Global planning and local control</span>
@@ -12297,6 +13649,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/task-navigation/navigation-global-local/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/task-navigation/navigation-global-local/index.md#lesson-sources)
 
 </div>
@@ -12304,7 +13663,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-navigation-stopping-distance" data-reading="navigation-stopping-distance" data-alias="反应延迟会直接增加停车距离" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Reaction and braking distance</span>
@@ -12363,6 +13722,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/task-navigation/navigation-stopping-distance/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/task-navigation/navigation-stopping-distance/index.md#lesson-sources)
 
 </div>
@@ -12373,7 +13739,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-task-locomotion-humanoids" data-reading="task-locomotion-humanoids" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Locomotion, balance, and humanoid systems</span>
@@ -12387,7 +13753,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-locomotion-support-polygon" data-reading="locomotion-support-polygon" data-alias="静态支撑多边形只回答静态问题" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Static support polygon</span>
@@ -12446,6 +13812,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/task-locomotion-humanoids/locomotion-support-polygon/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/task-locomotion-humanoids/locomotion-support-polygon/index.md#lesson-sources)
 
 </div>
@@ -12453,7 +13826,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-locomotion-capture-point" data-reading="locomotion-capture-point" data-alias="捕获点把重心速度也纳入平衡判断" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Capture point in the LIP model</span>
@@ -12512,6 +13885,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/task-locomotion-humanoids/locomotion-capture-point/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/task-locomotion-humanoids/locomotion-capture-point/index.md#lesson-sources)
 
 </div>
@@ -12519,7 +13899,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-locomotion-friction-cone" data-reading="locomotion-friction-cone" data-alias="足底接触力不能任意指向" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Friction cone</span>
@@ -12578,6 +13958,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/task-locomotion-humanoids/locomotion-friction-cone/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/task-locomotion-humanoids/locomotion-friction-cone/index.md#lesson-sources)
 
 </div>
@@ -12585,7 +13972,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-locomotion-contact-schedule" data-reading="locomotion-contact-schedule" data-alias="摆动相与支撑相遵守不同约束" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Hybrid contact phases</span>
@@ -12644,6 +14031,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/task-locomotion-humanoids/locomotion-contact-schedule/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/task-locomotion-humanoids/locomotion-contact-schedule/index.md#lesson-sources)
 
 </div>
@@ -12651,7 +14045,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-locomotion-actuator-limits" data-reading="locomotion-actuator-limits" data-alias="关节跟踪与电机可实现性是两道门" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Actuator saturation and tracking</span>
@@ -12710,6 +14104,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/task-locomotion-humanoids/locomotion-actuator-limits/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/task-locomotion-humanoids/locomotion-actuator-limits/index.md#lesson-sources)
 
 </div>
@@ -12730,7 +14131,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <span class="project-tree__toggle" aria-hidden="true"></span>
 </summary>
 <ul class="project-tree__children" markdown="block">
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-eval-task-metrics" data-reading="eval-task-metrics" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Task metrics and failure taxonomies</span>
@@ -12744,7 +14145,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-metric-success-definition" data-reading="metric-success-definition" data-alias="成功标准要在看结果之前固定" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Operational success criterion</span>
@@ -12803,6 +14204,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/eval-task-metrics/metric-success-definition/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/eval-task-metrics/metric-success-definition/index.md#lesson-sources)
 
 </div>
@@ -12810,7 +14218,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-metric-stage-failures" data-reading="metric-stage-failures" data-alias="失败分类要说明是否互斥" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Failure taxonomy</span>
@@ -12869,6 +14277,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/eval-task-metrics/metric-stage-failures/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/eval-task-metrics/metric-stage-failures/index.md#lesson-sources)
 
 </div>
@@ -12876,7 +14291,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-metric-success-efficiency" data-reading="metric-success-efficiency" data-alias="成功率与路径效率要联合解释" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Success weighted by path length</span>
@@ -12935,6 +14350,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/eval-task-metrics/metric-success-efficiency/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/eval-task-metrics/metric-success-efficiency/index.md#lesson-sources)
 
 </div>
@@ -12942,7 +14364,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-metric-tail-latency" data-reading="metric-tail-latency" data-alias="平均延迟会掩盖少量严重卡顿" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Tail latency and deadlines</span>
@@ -13001,6 +14423,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/eval-task-metrics/metric-tail-latency/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/eval-task-metrics/metric-tail-latency/index.md#lesson-sources)
 
 </div>
@@ -13011,7 +14440,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-eval-generalization-robustness" data-reading="eval-generalization-robustness" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Generalization, robustness, and distribution shift</span>
@@ -13025,7 +14454,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-generalization-holdout-axis" data-reading="generalization-holdout-axis" data-alias="泛化必须说明留出的到底是什么" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Holdout factors</span>
@@ -13084,6 +14513,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/eval-generalization-robustness/generalization-holdout-axis/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/eval-generalization-robustness/generalization-holdout-axis/index.md#lesson-sources)
 
 </div>
@@ -13091,7 +14527,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-generalization-interpolation-ood" data-reading="generalization-interpolation-ood" data-alias="范围内插值与范围外外推分开报告" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Interpolation versus extrapolation</span>
@@ -13150,6 +14586,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/eval-generalization-robustness/generalization-interpolation-ood/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/eval-generalization-robustness/generalization-interpolation-ood/index.md#lesson-sources)
 
 </div>
@@ -13157,7 +14600,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-generalization-robustness-curve" data-reading="generalization-robustness-curve" data-alias="鲁棒性需要随扰动强度的曲线" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Perturbation response</span>
@@ -13216,6 +14659,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/eval-generalization-robustness/generalization-robustness-curve/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/eval-generalization-robustness/generalization-robustness-curve/index.md#lesson-sources)
 
 </div>
@@ -13223,7 +14673,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-generalization-leakage" data-reading="generalization-leakage" data-alias="相邻帧拆分会把记忆误当泛化" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Episode-level data leakage</span>
@@ -13282,6 +14732,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/eval-generalization-robustness/generalization-leakage/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/eval-generalization-robustness/generalization-leakage/index.md#lesson-sources)
 
 </div>
@@ -13292,7 +14749,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-eval-statistics-ablations" data-reading="eval-statistics-ablations" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Statistics, ablations, and negative results</span>
@@ -13306,7 +14763,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-statistics-denominator-unit" data-reading="statistics-denominator-unit" data-alias="成功率分母应是独立任务回合，而不是视频帧" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Unit of analysis</span>
@@ -13365,6 +14822,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/eval-statistics-ablations/statistics-denominator-unit/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/eval-statistics-ablations/statistics-denominator-unit/index.md#lesson-sources)
 
 </div>
@@ -13372,7 +14836,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-statistics-wilson-interval" data-reading="statistics-wilson-interval" data-alias="有限成功次数要配不确定性区间" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Binomial uncertainty and Wilson interval</span>
@@ -13431,6 +14895,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/eval-statistics-ablations/statistics-wilson-interval/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/eval-statistics-ablations/statistics-wilson-interval/index.md#lesson-sources)
 
 </div>
@@ -13438,7 +14909,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-statistics-paired-seeds" data-reading="statistics-paired-seeds" data-alias="比较方法时保留同初始条件的配对关系" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Paired evaluation</span>
@@ -13497,6 +14968,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/eval-statistics-ablations/statistics-paired-seeds/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/eval-statistics-ablations/statistics-paired-seeds/index.md#lesson-sources)
 
 </div>
@@ -13504,7 +14982,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-statistics-factorial-ablation" data-reading="statistics-factorial-ablation" data-alias="消融要分清单独贡献与交互作用" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Factorial ablation and interaction</span>
@@ -13563,6 +15041,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/eval-statistics-ablations/statistics-factorial-ablation/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/eval-statistics-ablations/statistics-factorial-ablation/index.md#lesson-sources)
 
 </div>
@@ -13570,7 +15055,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-statistics-multiple-testing" data-reading="statistics-multiple-testing" data-alias="试得越多，偶然显著越容易出现" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Multiple comparisons</span>
@@ -13629,6 +15114,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/eval-statistics-ablations/statistics-multiple-testing/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/eval-statistics-ablations/statistics-multiple-testing/index.md#lesson-sources)
 
 </div>
@@ -13636,7 +15128,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-statistics-negative-runs" data-reading="statistics-negative-runs" data-alias="失败运行和计算预算不能从报告中消失" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Negative results and survivor bias</span>
@@ -13695,6 +15187,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/eval-statistics-ablations/statistics-negative-runs/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/eval-statistics-ablations/statistics-negative-runs/index.md#lesson-sources)
 
 </div>
@@ -13705,7 +15204,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-deploy-sim-to-real" data-reading="deploy-sim-to-real" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">System identification and Sim-to-Real</span>
@@ -13719,7 +15218,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-simreal-identification" data-reading="simreal-identification" data-alias="先估计能解释观测的参数，再调策略" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">System identification</span>
@@ -13778,6 +15277,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/deploy-sim-to-real/simreal-identification/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/deploy-sim-to-real/simreal-identification/index.md#lesson-sources)
 
 </div>
@@ -13785,7 +15291,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-simreal-delay-identification" data-reading="simreal-delay-identification" data-alias="把延迟当动力学参数纳入模型" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Delay identification</span>
@@ -13844,6 +15350,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/deploy-sim-to-real/simreal-delay-identification/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/deploy-sim-to-real/simreal-delay-identification/index.md#lesson-sources)
 
 </div>
@@ -13851,7 +15364,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-simreal-domain-randomization" data-reading="simreal-domain-randomization" data-alias="域随机化是训练分布设计，不是任意加噪" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Domain randomization</span>
@@ -13910,6 +15423,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/deploy-sim-to-real/simreal-domain-randomization/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/deploy-sim-to-real/simreal-domain-randomization/index.md#lesson-sources)
 
 </div>
@@ -13917,7 +15437,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-simreal-residual-validation" data-reading="simreal-residual-validation" data-alias="校准改善要用未参与调参的数据验证" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Held-out sim-to-real residuals</span>
@@ -13976,6 +15496,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/deploy-sim-to-real/simreal-residual-validation/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/deploy-sim-to-real/simreal-residual-validation/index.md#lesson-sources)
 
 </div>
@@ -13986,7 +15513,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-deploy-hardware-gates" data-reading="deploy-hardware-gates" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Hardware evidence and operational safety</span>
@@ -14000,7 +15527,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-hardware-evidence-axes" data-reading="hardware-evidence-axes" data-alias="运行环境与证据等级不能混成一个标签" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Evidence level and execution environment</span>
@@ -14059,6 +15586,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/deploy-hardware-gates/hardware-evidence-axes/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/deploy-hardware-gates/hardware-evidence-axes/index.md#lesson-sources)
 
 </div>
@@ -14066,7 +15600,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-hardware-command-admission" data-reading="hardware-command-admission" data-alias="预测命令必须经过独立准入检查" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Command admission</span>
@@ -14125,6 +15659,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/deploy-hardware-gates/hardware-command-admission/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/deploy-hardware-gates/hardware-command-admission/index.md#lesson-sources)
 
 </div>
@@ -14132,7 +15673,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-hardware-watchdog" data-reading="hardware-watchdog" data-alias="看门狗处理的是控制链失联，而不是任务失败" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Watchdog and fail-safe transition</span>
@@ -14191,6 +15732,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/deploy-hardware-gates/hardware-watchdog/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/deploy-hardware-gates/hardware-watchdog/index.md#lesson-sources)
 
 </div>
@@ -14198,7 +15746,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-hardware-change-provenance" data-reading="hardware-change-provenance" data-alias="模型或标定改变后，旧证据不能自动沿用" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Change control and evidence provenance</span>
@@ -14257,6 +15805,13 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <li class="project-tree__node" markdown="block">
 <div class="project-tree__link" markdown="block">
 
+[Paper and exercise](knowledge-atlas/deploy-hardware-gates/hardware-change-provenance/index.md#lesson-paper)
+
+</div>
+</li>
+<li class="project-tree__node" markdown="block">
+<div class="project-tree__link" markdown="block">
+
 [Primary sources](knowledge-atlas/deploy-hardware-gates/hardware-change-provenance/index.md#lesson-sources)
 
 </div>
@@ -14291,7 +15846,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-01-machine-learning" data-reading="lab-01-machine-learning" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Machine learning and data</span>
@@ -14384,7 +15939,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-02-gradients" data-reading="lab-02-gradients" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Gradients and backpropagation</span>
@@ -14443,7 +15998,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-03-training" data-reading="lab-03-training" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Training engineering</span>
@@ -14502,7 +16057,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-04-representations" data-reading="lab-04-representations" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Representations and models</span>
@@ -14571,7 +16126,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-05-imitation" data-reading="lab-05-imitation" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Imitation learning</span>
@@ -14630,7 +16185,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-06-generative-policies" data-reading="lab-06-generative-policies" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Generative policies</span>
@@ -14689,7 +16244,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-07-rl-evaluation" data-reading="lab-07-rl-evaluation" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Reinforcement learning and evaluation</span>
@@ -14765,7 +16320,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-08-contact-retargeting" data-reading="lab-08-contact-retargeting" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Contact, retargeting, and residuals</span>
@@ -14872,7 +16427,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-09-vla-systems" data-reading="lab-09-vla-systems" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">VLA systems and evaluation</span>
@@ -14983,7 +16538,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-frames-guide" data-reading="lab-frames-guide" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Coordinate frames</span>
@@ -15028,7 +16583,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-kinematics-guide" data-reading="lab-kinematics-guide" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Arm kinematics</span>
@@ -15073,7 +16628,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-control-guide" data-reading="lab-control-guide" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Feedback control</span>
@@ -15118,7 +16673,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-timing-guide" data-reading="lab-timing-guide" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Action timing</span>
@@ -15163,7 +16718,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-evaluation-guide" data-reading="lab-evaluation-guide" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Statistical evaluation</span>
@@ -15208,7 +16763,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-contact-guide" data-reading="lab-contact-guide" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Contact and residual correction</span>
@@ -15260,7 +16815,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-vla-guide" data-reading="lab-vla-guide" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">VLA action contract and timing</span>
@@ -15305,7 +16860,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-32-vla-attention-lab" data-reading="lab-32-vla-attention-lab" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Token and attention (Chinese)</span>
@@ -15371,7 +16926,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-33-il-action-generation" data-reading="lab-33-il-action-generation" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">ACT, diffusion and flow matching (Chinese)</span>
@@ -15553,7 +17108,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-34-vla-chunk-handoff" data-reading="lab-34-vla-chunk-handoff" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">VLA chunk handoff</span>
@@ -15622,7 +17177,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-01-simulation-data" data-reading="lab-01-simulation-data" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Simulation and Data Generation</span>
@@ -15733,7 +17288,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-02-vla-policy" data-reading="lab-02-vla-policy" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Vision-Language-Action Policy</span>
@@ -15851,7 +17406,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-03-world-model-planning" data-reading="lab-03-world-model-planning" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">World Model and Model-Predictive Planning</span>
@@ -15969,7 +17524,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-04-rl-post-training" data-reading="lab-04-rl-post-training" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Reinforcement Learning and Post-training</span>
@@ -16087,7 +17642,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-05-rfm-cross-embodiment" data-reading="lab-05-rfm-cross-embodiment" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Robot Foundation Models and Cross-embodiment Adaptation</span>
@@ -16205,7 +17760,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-06-embodied-reasoning" data-reading="lab-06-embodied-reasoning" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Embodied Reasoning and Task Planning</span>
@@ -16323,7 +17878,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-07-sim-to-real" data-reading="lab-07-sim-to-real" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Simulation-to-Real Deployment</span>
@@ -16441,7 +17996,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-08-dexterous-retargeting" data-reading="lab-08-dexterous-retargeting" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Dexterous Hand Retargeting</span>
@@ -16566,7 +18121,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-09-perception-state-estimation" data-reading="lab-09-perception-state-estimation" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Multimodal Perception and State Estimation</span>
@@ -16698,7 +18253,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-10-navigation-locomotion" data-reading="lab-10-navigation-locomotion" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Navigation and Locomotion</span>
@@ -16830,7 +18385,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-11-dexterous-manipulation" data-reading="lab-11-dexterous-manipulation" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Dexterous Grasping and Fine Manipulation</span>
@@ -17076,7 +18631,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-vla-zero-to-one-cn" data-reading="lab-vla-zero-to-one-cn" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">VLA specialization</span>
@@ -17090,7 +18645,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-01-what-is-vla" data-reading="lab-01-what-is-vla" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">VLA introduction</span>
@@ -17121,7 +18676,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-31-vla-concept-map" data-reading="lab-31-vla-concept-map" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">VLA concept map</span>
@@ -17412,7 +18967,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-24-action-representation-and-tokenization" data-reading="lab-24-action-representation-and-tokenization" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Action representation and tokenization</span>
@@ -17516,7 +19071,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-21-vla-dataset-organization" data-reading="lab-21-vla-dataset-organization" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">VLA dataset organization</span>
@@ -17617,7 +19172,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-28-smolvla-gpu-finetuning-runbook" data-reading="lab-28-smolvla-gpu-finetuning-runbook" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Fine-tuning SmolVLA</span>
@@ -17721,7 +19276,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-23-robot-foundation-models" data-reading="lab-23-robot-foundation-models" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Robot foundation model interfaces</span>
@@ -17832,7 +19387,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-20-vla-deployment-guide" data-reading="lab-20-vla-deployment-guide" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">VLA deployment and latency</span>
@@ -17912,7 +19467,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-30-vla-research-guide" data-reading="lab-30-vla-research-guide" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">VLA research reading guide</span>
@@ -18203,7 +19758,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-wam-zero-to-one-cn" data-reading="lab-wam-zero-to-one-cn" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">WAM specialization</span>
@@ -18439,7 +19994,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </div>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-foundation-models-vla" data-reading="lab-foundation-models-vla" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Foundation Models and VLA</span>
@@ -18498,7 +20053,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-manipulation-imitation" data-reading="lab-manipulation-imitation" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Manipulation and Imitation Learning</span>
@@ -18557,7 +20112,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-dexterity-teleoperation" data-reading="lab-dexterity-teleoperation" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Dexterity, Retargeting, and Teleoperation</span>
@@ -18616,7 +20171,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-navigation-embodied-agents" data-reading="lab-navigation-embodied-agents" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Navigation and Embodied Agents</span>
@@ -18675,7 +20230,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-humanoids-locomotion" data-reading="lab-humanoids-locomotion" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Humanoids and Locomotion</span>
@@ -18734,7 +20289,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-perception-world-models" data-reading="lab-perception-world-models" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Perception and World Models</span>
@@ -18793,7 +20348,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 </ul>
 </details>
 </li>
-<li class="project-tree__node" markdown="block">
+<li class="project-tree__node" id="read-lab-simulation-data-evaluation" data-reading="lab-simulation-data-evaluation" markdown="block">
 <details class="project-tree__branch" markdown="block">
 <summary class="project-tree__summary">
 <span class="project-tree__title">Simulation, Data, and Evaluation</span>
@@ -19831,7 +21386,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 <button type="button" data-move="1" aria-label="Next stage">→</button></div>
 
-<section class="stage-card" data-stage="stage-0" markdown="block">
+<section class="stage-card" data-topic="numpy-axis-semantics" data-stage="stage-0" markdown="block">
 
 <p class="stage-name">L0 Orientation and tools</p>
 
@@ -19857,7 +21412,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </section>
 
-<section class="stage-card" data-stage="stage-1" markdown="block">
+<section class="stage-card" data-topic="frames-direction-contract" data-stage="stage-1" markdown="block">
 
 <p class="stage-name">L1 Mathematical models</p>
 
@@ -19883,7 +21438,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </section>
 
-<section class="stage-card" data-stage="stage-2" markdown="block">
+<section class="stage-card" data-topic="control-actuator-saturation" data-stage="stage-2" markdown="block">
 
 <p class="stage-name">L2 Robot closed loop</p>
 
@@ -19909,7 +21464,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </section>
 
-<section class="stage-card" data-stage="stage-3" markdown="block">
+<section class="stage-card" data-topic="action-chunk-horizon" data-stage="stage-3" markdown="block">
 
 <p class="stage-name">L3 Data and learning</p>
 
@@ -19935,7 +21490,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </section>
 
-<section class="stage-card" data-stage="stage-4" markdown="block">
+<section class="stage-card" data-topic="dex-retarget-objective" data-stage="stage-4" markdown="block">
 
 <p class="stage-name">L4 Task intelligence</p>
 
@@ -19961,7 +21516,7 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 
 </section>
 
-<section class="stage-card" data-stage="stage-5" markdown="block">
+<section class="stage-card" data-topic="statistics-wilson-interval" data-stage="stage-5" markdown="block">
 
 <p class="stage-name">L5 Evidence and deployment</p>
 
@@ -19990,6 +21545,8 @@ Pick a stage from L0 to L5 to explore a question, try an experiment and check yo
 <p class="stage-progress" role="status" hidden></p>
 
 </aside>
+
+<div id="map-readings" hidden data-search-exclude data-catalog="{&quot;computing-python-numpy&quot;:{&quot;name&quot;:&quot;Python, NumPy, and tensor shapes&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Array Programming with NumPy&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2006.10256&quot;,&quot;year&quot;:2020,&quot;focus&quot;:&quot;Follow Fig. 1a, b, e and f from array metadata through slicing, broadcasting and reduction.&quot;,&quot;boundary&quot;:&quot;The paper explains array operations. Joint order, time axes and depth units come from the dataset interface.&quot;}],&quot;topics&quot;:[[&quot;numpy-axis-semantics&quot;,&quot;Tensor axis semantics&quot;,0,&quot;Using Fig. 1f, circle the axis to reduce in the 3 × 2 joint table. How many means remain after averaging over time, and which joint does each describe?&quot;],[&quot;numpy-broadcast-alignment&quot;,&quot;Broadcasting&quot;,0,&quot;Adapt Fig. 1e to addition. Use (1, 2) first as a row and then as a column. Compare row 2, column 1 to identify a per-joint versus a per-time offset.&quot;],[&quot;numpy-dtype-physical-unit&quot;,&quot;Data type and units&quot;,0,&quot;Locate dtype in Fig. 1a. Cast a 500 mm reading to float, then divide by 1000. Which operation changes the type and which converts the reading to metres?&quot;],[&quot;numpy-copy-aliasing&quot;,&quot;Copies and views&quot;,0,&quot;Compare Fig. 1b with 1c. Select the first two elements by slicing and by integer-array indexing, set the first result element to 9, and inspect the original observation in each trial.&quot;]]},&quot;computing-software-contracts&quot;:{&quot;name&quot;:&quot;Interfaces, configuration, and tests&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Gymnasium: A Standard Interface for Reinforcement Learning Environments&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2407.17032&quot;,&quot;year&quot;:2024,&quot;focus&quot;:&quot;Trace reset, step, observation space and action space in the environment API example. Mark what goes in and what comes back.&quot;,&quot;boundary&quot;:&quot;Spaces describe admissible data. Units, sampling period and actuator semantics depend on the environment.&quot;},{&quot;title&quot;:&quot;Robot Operating System 2: Design, Architecture, and Uses In The Wild&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2211.07752&quot;,&quot;year&quot;:2022,&quot;focus&quot;:&quot;Trace a perception-to-decision message through the modular ROS 2 architecture and identify its producer and consumer.&quot;,&quot;boundary&quot;:&quot;The field checks and configuration precedence are classroom choices. Check the actual node interface when deploying.&quot;}],&quot;topics&quot;:[[&quot;contract-required-fields&quot;,&quot;Schema validation&quot;,1,&quot;Draw a message from a localization node to a planner. Include position, frame and measurement time. Hide the frame and ask whether the receiver can still place that pair of numbers uniquely on the map.&quot;],[&quot;contract-action-rate&quot;,&quot;Action semantics and rate&quot;,0,&quot;Give two environments identical action bounds. Interpret 0.1 as 0.1 m per step in one and 0.1 m/s in the other. Compute both displacements after five 20 ms steps.&quot;],[&quot;contract-config-resolution&quot;,&quot;Resolved configuration&quot;,1,&quot;Suppose the publisher runs at the command-line rate of 50 Hz while the subscriber integrates using 20 Hz from a file. Compute both assumed periods and record each node’s effective settings.&quot;],[&quot;contract-boundary-tests&quot;,&quot;Boundary and negative tests&quot;,0,&quot;Define the action interval as [−1, 1] rad. Test both endpoints, 1.01 and NaN. Which inputs should a validator reject before step, and why?&quot;]]},&quot;computing-experiment-workflow&quot;:{&quot;name&quot;:&quot;Experiment workflow and provenance&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Improving Reproducibility in Machine Learning Research (A Report from the NeurIPS 2019 Reproducibility Program)&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2003.12206&quot;,&quot;year&quot;:2020,&quot;focus&quot;:&quot;Read the reproducibility checklist and separate the information needed to rerun code, identify data and interpret results.&quot;,&quot;boundary&quot;:&quot;The checklist supports disclosure. Hashes, record formats and numerical tolerances are implementation choices in this lesson.&quot;},{&quot;title&quot;:&quot;Deep Reinforcement Learning that Matters&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1709.06560&quot;,&quot;year&quot;:2017,&quot;focus&quot;:&quot;Compare reinforcement learning results across random seeds and hyperparameters to distinguish run variation from algorithm differences.&quot;,&quot;boundary&quot;:&quot;Variance on these tasks does not determine how many runs a different robot task requires.&quot;}],&quot;topics&quot;:[[&quot;workflow-run-receipt&quot;,&quot;Experiment provenance&quot;,0,&quot;Audit an 8/10 grasp report using the checklist. With only model M1 and no dataset D1 or control period, which conditions can a peer reproduce? Complete the run record.&quot;],[&quot;workflow-random-stream&quot;,&quot;Random streams and reproducibility&quot;,1,&quot;Sketch a shared random stream for resets and policy sampling. Insert an extra draw, mark the first affected reset, then design separate streams.&quot;],[&quot;workflow-content-identity&quot;,&quot;Content hashes&quot;,0,&quot;Apply dataset traceability to two identically named files. Compare their bytes and hashes, then explain why the preprocessing code version still matters.&quot;],[&quot;workflow-numerical-tolerance&quot;,&quot;Numerical reproducibility tolerance&quot;,0,&quot;Record the absolute error and allowed error for 1.000 m versus 1.001 m. Which tolerance must change if both positions are expressed in millimetres?&quot;]]},&quot;math-linear-algebra&quot;:{&quot;name&quot;:&quot;Linear algebra and least squares&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;A Unified Approach for Motion and Force Control of Robot Manipulators: The Operational Space Formulation&quot;,&quot;url&quot;:&quot;https://khatib.stanford.edu/publications/pdfs/Khatib_1987_RA.pdf&quot;,&quot;year&quot;:1987,&quot;focus&quot;:&quot;Find the velocity map from joints to end effector and the force map back to the joints. Explain the transpose by equating instantaneous power.&quot;,&quot;boundary&quot;:&quot;The planar exercises isolate individual geometric relations. Full operational-space control also accounts for inertia and constraints.&quot;},{&quot;title&quot;:&quot;Singular Value Decomposition and Least Squares Solutions&quot;,&quot;url&quot;:&quot;https://people.duke.edu/~hpgavin/SystemID/References/Golub%2BReinsch-NM-1970.pdf&quot;,&quot;year&quot;:1970,&quot;focus&quot;:&quot;Start with the SVD and follow the construction of the least-squares solution. Trace how each singular direction contributes to the answer.&quot;,&quot;boundary&quot;:&quot;Connecting linear residuals to task error requires a model. Numerical rank depends on scaling and tolerance.&quot;}],&quot;topics&quot;:[[&quot;linear-vector-magnitude&quot;,&quot;Vectors and norms&quot;,0,&quot;Factor a (3, 4) m end-effector displacement into length and unit direction. What velocity components give 0.2 m/s along this direction?&quot;],[&quot;linear-matrix-shape&quot;,&quot;Matrix product and shape&quot;,0,&quot;For a planar task with three joints, draw a 2 × 3 Jacobian. Label the dimensions of joint rates, tip velocity, tip force and joint torques, then check each multiplication.&quot;],[&quot;linear-dot-projection&quot;,&quot;Dot product and projection&quot;,0,&quot;Project a (3, 2) N tip force onto the contact normal (1, 0). Separate normal and tangential forces and explain why the full magnitude cannot stand in for the normal component.&quot;],[&quot;linear-cross-torque&quot;,&quot;Cross product and torque&quot;,0,&quot;Apply 5 N along y at the tip of a 0.2 m link along x. Compute the torque about z using both a cross product and the revolute joint Jacobian transpose. Compare signs.&quot;],[&quot;linear-map-basis&quot;,&quot;Linear maps and basis vectors&quot;,0,&quot;Hold the arm configuration fixed and give one joint at a time unit angular speed. Place the tip velocities side by side and explain why they form the Jacobian columns.&quot;],[&quot;linear-rank-nullspace&quot;,&quot;Rank and null space&quot;,1,&quot;Apply the lesson’s rank-one matrix to (1, −1), then add that vector to a solution. Does the observation change? Identify the corresponding zero singular value.&quot;],[&quot;linear-least-squares-residual&quot;,&quot;Least squares and residuals&quot;,1,&quot;Model the 1, 2 and 3 m readings with a column of ones times an unknown position. Solve the least-squares problem and verify that its residual is orthogonal to that column.&quot;],[&quot;linear-svd-conditioning&quot;,&quot;Singular values and conditioning&quot;,1,&quot;For diagonal entries 1 and 0.01, add 0.001 to one observation at a time. Record the solution changes and relate the amplification factors to the singular values.&quot;]]},&quot;math-probability-statistics&quot;:{&quot;name&quot;:&quot;Probability, estimation, and uncertainty&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;A New Approach to Linear Filtering and Prediction Problems&quot;,&quot;url&quot;:&quot;https://doi.org/10.1115/1.3662552&quot;,&quot;year&quot;:1960,&quot;focus&quot;:&quot;Follow the recursion for estimation-error covariance and its role in determining filter coefficients. Separate the state estimate from the uncertainty attached to it.&quot;,&quot;boundary&quot;:&quot;The filtering derivation relies on system and noise models. Sample mean and variance alone cannot qualify a physical sensor.&quot;},{&quot;title&quot;:&quot;Using Occupancy Grids for Mobile Robot Perception and Navigation&quot;,&quot;url&quot;:&quot;https://doi.org/10.1109/2.30720&quot;,&quot;year&quot;:1989,&quot;focus&quot;:&quot;Track how range evidence updates one cell’s occupancy probability. Separate measurement likelihood from posterior occupancy.&quot;,&quot;boundary&quot;:&quot;The fault-alarm example is a binary Bayesian exercise with its own sensor parameters.&quot;},{&quot;title&quot;:&quot;Probable Inference, the Law of Succession, and Statistical Inference&quot;,&quot;url&quot;:&quot;https://doi.org/10.1080/01621459.1927.10502953&quot;,&quot;year&quot;:1927,&quot;focus&quot;:&quot;Examine how the paper treats uncertainty in a binomial proportion. Ask which candidate probabilities are compatible with the counts and locate the interval endpoints.&quot;,&quot;boundary&quot;:&quot;Each independent episode contributes one binary outcome here. Consecutive video frames cannot substitute for independent trials.&quot;}],&quot;topics&quot;:[[&quot;probability-mean-variance&quot;,&quot;Random variables, expectation and variance&quot;,0,&quot;Assume a true distance of 1 m. A reports 0 or 2 m with equal probability and B always reports 1 m. Compute both error means and variances. What is lost if only the means are reported?&quot;],[&quot;probability-bayes-base-rate&quot;,&quot;Conditional probability and Bayes rule&quot;,1,&quot;Treat an alarm as a positive occupancy reading. Keep detection at 90% and false positives at 10%. Compute posterior occupancy for priors of 10% and 1%.&quot;],[&quot;probability-covariance-direction&quot;,&quot;Covariance and correlated errors&quot;,0,&quot;Flip the second coordinate in both error samples (−1, −1) and (1, 1). Recompute the covariance matrix. Which entries stay fixed, and how does the direction of greatest uncertainty change?&quot;],[&quot;probability-confidence-denominator&quot;,&quot;Binomial confidence intervals&quot;,2,&quot;Plot the 95% Wilson intervals for 8/10 and 80/100 and mark their shared point estimate. If all ten grasps use one object, what generalization evidence is still missing?&quot;]]},&quot;math-optimization&quot;:{&quot;name&quot;:&quot;Objectives, constraints, and optimization&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Adam: A Method for Stochastic Optimization&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1412.6980&quot;,&quot;year&quot;:2014,&quot;focus&quot;:&quot;Follow Algorithm 1 from gradients through first and second raw moments and bias correction to the parameter update. Locate the learning-rate multiplier.&quot;,&quot;boundary&quot;:&quot;Fixed-step gradient descent is the classroom baseline. Adam also uses gradient history to adapt updates per coordinate.&quot;},{&quot;title&quot;:&quot;OSQP: An Operator Splitting Solver for Quadratic Programs&quot;,&quot;url&quot;:&quot;https://web.stanford.edu/~boyd/papers/osqp.html&quot;,&quot;year&quot;:2020,&quot;focus&quot;:&quot;Start with the convex quadratic objective and linear constraints. Find the primal and dual stopping tests and the infeasibility checks.&quot;,&quot;boundary&quot;:&quot;Solver status concerns the stated objective and constraints. Unmodelled requirements such as contact stability require separate checks.&quot;},{&quot;title&quot;:&quot;Ridge Regression: Biased Estimation for Nonorthogonal Problems&quot;,&quot;url&quot;:&quot;https://www.stat.cmu.edu/technometrics/70-79/VOL-12-01/v1201055.pdf&quot;,&quot;year&quot;:1970,&quot;focus&quot;:&quot;Inspect the positive diagonal shift in the normal equations and follow the ridge trace to see how sensitive the coefficients are to that shift.&quot;,&quot;boundary&quot;:&quot;Shrinkage introduces bias. A scalar example illustrates the trade-off but cannot choose the best penalty for a new dataset.&quot;}],&quot;topics&quot;:[[&quot;optimization-gradient-step&quot;,&quot;Gradient descent&quot;,0,&quot;Start at zero with gradient −3 and learning rate 0.5. Compute one plain gradient step, then one bias-corrected Adam step from zero moments using Algorithm 1. Compare update sizes.&quot;],[&quot;optimization-hard-constraints&quot;,&quot;Constrained optimization&quot;,1,&quot;Write a scalar quadratic program targeting 2 rad with limits −1 and 1 rad. Identify the objective and the constraint, then explain why the optimum lies on the boundary.&quot;],[&quot;optimization-regularization-tradeoff&quot;,&quot;Regularization&quot;,2,&quot;Minimize (0.1x − 1)² + λx² for λ equal to 0, 0.01 and 0.1. Tabulate each optimum and data residual, then draw a one-parameter ridge trace.&quot;],[&quot;optimization-termination-evidence&quot;,&quot;Stationarity and termination criteria&quot;,1,&quot;Constrain one joint to be at least 2 rad and at most 1 rad. Find how the paper detects infeasibility, then log it separately from an iteration limit and a failed grasp.&quot;]]},&quot;math-numerical-stability&quot;:{&quot;name&quot;:&quot;Numerical stability and discretization&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;What Every Computer Scientist Should Know About Floating-Point Arithmetic&quot;,&quot;url&quot;:&quot;https://docs.oracle.com/cd/E19059-01/stud.10/819-0499/ncg_goldberg.html&quot;,&quot;year&quot;:1991,&quot;focus&quot;:&quot;Read the discussion of rounding, then the cancellation examples. Separate information lost before a subtraction from error exposed by that subtraction.&quot;,&quot;boundary&quot;:&quot;This is an authorized edited reprint. Actual rounding depends on precision, rounding mode and evaluation order.&quot;},{&quot;title&quot;:&quot;Large Steps in Cloth Simulation&quot;,&quot;url&quot;:&quot;https://www.cs.cmu.edu/~baraff/papers/sig98.pdf&quot;,&quot;year&quot;:1998,&quot;focus&quot;:&quot;Study how stiffness limits time steps in cloth simulation, then trace how implicit integration leads to a linear system for the next state.&quot;,&quot;boundary&quot;:&quot;The paper simulates cloth. This lesson uses scalar decay to compare integrators, with bounds specific to the chosen equation and scheme.&quot;},{&quot;title&quot;:&quot;Manipulator Inverse Kinematic Solutions Based on Vector Formulations and Damped Least-Squares Methods&quot;,&quot;url&quot;:&quot;https://doi.org/10.1109/TSMC.1986.289285&quot;,&quot;year&quot;:1986,&quot;focus&quot;:&quot;Identify the trade-off between tracking error and joint solution magnitude. Follow the effect of damping along a direction with a small singular value.&quot;,&quot;boundary&quot;:&quot;Damping reduces amplification near a singularity. Joint-rate limits and collision constraints still require explicit modelling.&quot;}],&quot;topics&quot;:[[&quot;numerical-cancellation&quot;,&quot;Floating-point cancellation&quot;,0,&quot;Estimate the float64 spacing near 10¹⁶. Mark where the 1 is first lost in (10¹⁶ + 1) − 10¹⁶, then regroup the expression to test your explanation.&quot;],[&quot;numerical-finite-difference-step&quot;,&quot;Finite differences&quot;,0,&quot;Estimate the derivative of x² at 1 by forward differences. Sweep h from 10⁻¹ to 10⁻¹⁶ and plot absolute error. Why can the smallest step miss the true value 2?&quot;],[&quot;numerical-euler-stability&quot;,&quot;Explicit Euler stability&quot;,1,&quot;For dx/dt = −4x and a 0.6 s step, derive the amplification factors for explicit and implicit Euler. Predict oscillation and decay, then test five steps.&quot;],[&quot;numerical-damped-inverse&quot;,&quot;Damped least-squares inverse&quot;,2,&quot;Along the second Jacobian direction, change damping from 0 to 0.1 m/rad. Compare joint speed with achieved tip speed and quantify the tracking cost of reduced amplification.&quot;]]},&quot;robot-coordinate-frames&quot;:{&quot;name&quot;:&quot;Coordinate frames and transform chains&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;A micro Lie theory for state estimation in robotics&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1812.01537&quot;,&quot;year&quot;:2018,&quot;focus&quot;:&quot;Start with SE(3) in Appendix D. Write a pose, its inverse, a composition and the action on a point, then draw the corresponding arrows between frames.&quot;,&quot;boundary&quot;:&quot;This course uses column vectors and reads T_AB as B to A. The planar example preserves the order of rotation and translation with fewer degrees of freedom.&quot;}],&quot;topics&quot;:[[&quot;frames-direction-contract&quot;,&quot;Transform direction&quot;,0,&quot;Lift the sensor point (1, 0) m to (1, 0, 0) m. Label the input and output frames of T_WS, rotate 90° about z and add the translation. Check against the planar result.&quot;],[&quot;frames-inverse-translation&quot;,&quot;Inverse rigid transform&quot;,0,&quot;Recover the sensor point from (0.5, 1.5) m in world coordinates. Compare subtracting the translation before inverse rotation with subtracting the original translation afterwards. Which order closes the loop?&quot;],[&quot;frames-chain-order&quot;,&quot;Transform composition&quot;,0,&quot;Let C, B and A denote camera, wrist and base. Compose T_AB and T_BC as in Appendix D. Use the camera origin as a test point and identify how the B-frame translation is rotated into A.&quot;],[&quot;frames-point-versus-vector&quot;,&quot;Points and free vectors&quot;,0,&quot;Transform two camera-frame points by the same pose and subtract them. Compare the result with rotating their original difference alone. Circle the translations that cancel.&quot;]]},&quot;robot-so3-se3&quot;:{&quot;name&quot;:&quot;SO(3), SE(3), and rotation representations&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Quaternion kinematics for the error-state Kalman filter&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1711.02508&quot;,&quot;year&quot;:2017,&quot;focus&quot;:&quot;Read §2.3 on rotation matrices, §2.4.6 on double coverage and §2.7 on spherical interpolation. Compare matrix and quaternion representations of the same orientation.&quot;,&quot;boundary&quot;:&quot;Align component order, rotation direction and multiplication conventions first. Orientation interpolation describes geometry. Execution also requires angular-rate and torque checks.&quot;}],&quot;topics&quot;:[[&quot;rotation-so3-invariants&quot;,&quot;SO(3) invariants&quot;,0,&quot;Check the 90° rotation matrix using §2.3. Negate its first column and recompute the orthogonality product and determinant. What transformation escapes a length-only test?&quot;],[&quot;rotation-euler-order&quot;,&quot;Euler angles and noncommutativity&quot;,0,&quot;Use active rotations about fixed world axes. Rotate 90° about x and then z. Write the product and apply both orders to the unit x vector. Compare the endpoints.&quot;],[&quot;rotation-quaternion-cover&quot;,&quot;Quaternion conventions and double cover&quot;,0,&quot;Following §2.4.6, convert q and −q into matrices. Compare matrix differences with Euclidean quaternion distance. When would a component loss place identical orientations far apart?&quot;],[&quot;rotation-axis-angle-local&quot;,&quot;Rotation vectors and small-angle approximation&quot;,0,&quot;For rotations of 0.1 and 1 rad about z, transform the unit x vector using Rodrigues’ formula and its first-order approximation. Compare length and direction errors.&quot;],[&quot;rotation-slerp-path&quot;,&quot;Spherical linear interpolation&quot;,0,&quot;Follow the short arc in §2.7 from 0° to 90° about z. Compare SLERP with normalized linear interpolation at one quarter of the duration. Why would a midpoint-only check miss their difference?&quot;]]},&quot;robot-kinematics&quot;:{&quot;name&quot;:&quot;Forward kinematics, Jacobians, and IK&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;A Kinematic Notation for Lower-Pair Mechanisms Based on Matrices&quot;,&quot;url&quot;:&quot;https://doi.org/10.1115/1.4011045&quot;,&quot;year&quot;:1955,&quot;focus&quot;:&quot;Follow the product of adjacent frame transforms. Locate where a revolute joint variable enters the end pose.&quot;,&quot;boundary&quot;:&quot;Different frame assignments give different parameter tables. Align base and tool frames before comparing them.&quot;},{&quot;title&quot;:&quot;Manipulability of Robotic Mechanisms&quot;,&quot;url&quot;:&quot;https://doi.org/10.1177/027836498500400201&quot;,&quot;year&quot;:1985,&quot;focus&quot;:&quot;Trace how the Jacobian maps a unit ball of joint velocities into an end-effector velocity ellipsoid. Inspect its shortest axis.&quot;,&quot;boundary&quot;:&quot;Manipulability is local to a posture. Global reachability also depends on the chain and joint limits.&quot;}],&quot;topics&quot;:[[&quot;kinematics-planar-fk&quot;,&quot;Forward kinematics of a planar arm&quot;,0,&quot;Set both joints to 45° and compose the transforms. How much extra horizontal reach would you predict by using 45° as the second link’s global angle?&quot;],[&quot;kinematics-jacobian-columns&quot;,&quot;Velocity Jacobian&quot;,1,&quot;At the right-angle pose, turn one joint at a time at 1 rad/s. Sketch the tip velocities and match them to the two Jacobian columns.&quot;],[&quot;kinematics-ik-reachability&quot;,&quot;Inverse kinematics and reachability&quot;,0,&quot;Substitute the elbow-up and elbow-down solutions into forward kinematics. Compare tip positions and orientations. Does position alone select one solution?&quot;],[&quot;kinematics-singularity-local&quot;,&quot;Kinematic singularity&quot;,1,&quot;Straighten the elbow and sketch the velocity ellipse collapsing to a line. Identify the missing instantaneous direction and explain how bending the elbow restores it.&quot;]]},&quot;robot-rigid-body-dynamics&quot;:{&quot;name&quot;:&quot;Rigid-body dynamics and integration&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;The Calculation of Robot Dynamics Using Articulated-Body Inertias&quot;,&quot;url&quot;:&quot;https://doi.org/10.1177/027836498300200102&quot;,&quot;year&quot;:1983,&quot;focus&quot;:&quot;Trace how actuator forces yield accelerations recursively and how distal inertia enters the calculation at a proximal joint.&quot;,&quot;boundary&quot;:&quot;Computing accelerations and integrating them are separate tasks. Accurate accelerations still require a step-size check.&quot;},{&quot;title&quot;:&quot;Geometric numerical integration illustrated by the Störmer–Verlet method&quot;,&quot;url&quot;:&quot;https://doi.org/10.1017/S0962492902000144&quot;,&quot;year&quot;:2003,&quot;focus&quot;:&quot;Read the discussions of reversibility and symplectic structure. Trace why energy error can remain bounded over long runs.&quot;,&quot;boundary&quot;:&quot;Long-run behavior depends on the system and step size. Friction, impacts and external controls change the energy balance.&quot;},{&quot;title&quot;:&quot;On-Line Computational Scheme for Mechanical Manipulators&quot;,&quot;url&quot;:&quot;https://doi.org/10.1115/1.3149599&quot;,&quot;year&quot;:1980,&quot;focus&quot;:&quot;Draw both Newton–Euler passes. Propagate motion from base to tip, then forces and moments back to the base.&quot;,&quot;boundary&quot;:&quot;The calculated joint torque is a model requirement. Sustained output at the current motor speed needs independent verification.&quot;}],&quot;topics&quot;:[[&quot;dynamics-force-acceleration&quot;,&quot;Force, acceleration and state&quot;,0,&quot;Treat a slider as a one-joint chain. Combine opposing forces of 6 N and 2 N, then change the mass from 2 to 4 kg. Which output halves?&quot;],[&quot;dynamics-mass-matrix-coupling&quot;,&quot;Mass matrix coupling&quot;,0,&quot;Ignore gravity and velocity terms. Apply (2, 0) N·m and solve with the full mass matrix and its diagonal approximation. Check the sign at joint two.&quot;],[&quot;dynamics-integration-energy&quot;,&quot;Integration and energy diagnostics&quot;,1,&quot;Compare explicit Euler and Verlet on the same undamped oscillator. Halve the step at fixed duration and plot energy error to distinguish drift from bounded oscillation.&quot;],[&quot;dynamics-inverse-gravity&quot;,&quot;Inverse dynamics and gravity compensation&quot;,2,&quot;Switch a 2 kg load from steady ascent to 1 m/s² upward acceleration. Separate gravity from inertia. What acceleration is attainable with a 20 N force limit?&quot;]]},&quot;robot-contact-friction&quot;:{&quot;name&quot;:&quot;Contact, friction, and grasp stability&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;A direct method for trajectory optimization of rigid bodies through contact&quot;,&quot;url&quot;:&quot;https://doi.org/10.1177/0278364913506757&quot;,&quot;year&quot;:2014,&quot;focus&quot;:&quot;Trace the planar complementarity constraints. Identify gap, normal load and tangential friction components, then follow how the solver selects contact modes.&quot;,&quot;boundary&quot;:&quot;The rigid-contact assumptions leave soft-pad deformation, patch area and torsional friction to separate models.&quot;},{&quot;title&quot;:&quot;Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1703.09312&quot;,&quot;year&quot;:2017,&quot;focus&quot;:&quot;Compare synthetic grasp-quality labels with Figure 5. Does the physical gripper retain the object after lifting, transport and shaking?&quot;,&quot;boundary&quot;:&quot;The study uses a parallel-jaw gripper. A multifinger hand also needs checks on contact locations, load sharing and joint limits.&quot;}],&quot;topics&quot;:[[&quot;contact-unilateral-constraint&quot;,&quot;Unilateral contact and complementarity&quot;,0,&quot;Sketch separation, unloaded touching and loaded contact. Fill in the gap and normal force for each. Which two allow zero gap?&quot;],[&quot;contact-friction-cone&quot;,&quot;Coulomb friction cone&quot;,0,&quot;Use a 10 N normal force and friction coefficient 0.5. Plot tangential demands of 2, 5 and 6 N. Which sit inside, on and outside the cone?&quot;],[&quot;contact-pinch-force-balance&quot;,&quot;Grasp force balance&quot;,0,&quot;Draw a friction cone at each fingertip. Shift the center of mass 20 mm right at fixed weight and use moment balance to identify the first overloaded finger.&quot;],[&quot;contact-retention-evidence&quot;,&quot;Contact, lift and retention evidence&quot;,1,&quot;Score a lift followed by a drop at contact, lift and post-transport retention. Which failure is hidden by a maximum-height metric?&quot;]]},&quot;robot-actuation-transmission&quot;:{&quot;name&quot;:&quot;Actuation, transmission, and limits&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Proprioceptive Actuator Design in the MIT Cheetah: Impact Mitigation and High-Bandwidth Physical Interaction for Dynamic Legged Robots&quot;,&quot;url&quot;:&quot;https://doi.org/10.1109/TRO.2016.2640183&quot;,&quot;year&quot;:2017,&quot;focus&quot;:&quot;Study the low-ratio design trade-off. Relate transmission ratio to output torque, reflected inertia, heating and backdrivability.&quot;,&quot;boundary&quot;:&quot;A leg has a particular speed and load envelope. Finger actuators also face packaging, friction and duty-cycle constraints.&quot;},{&quot;title&quot;:&quot;Decoupled torque control of tendon-driven fingers with tension management&quot;,&quot;url&quot;:&quot;https://doi.org/10.1177/0278364912468302&quot;,&quot;year&quot;:2013,&quot;focus&quot;:&quot;Compare tendon-space and joint-space control on Robonaut 2. Locate each tendon’s limits in the tension allocation step.&quot;,&quot;boundary&quot;:&quot;The paper studies multiple tendons. A single-tendon exercise shows coupling but lacks the allocation freedom of a redundant drive.&quot;}],&quot;topics&quot;:[[&quot;actuation-gear-power&quot;,&quot;Gearing and power&quot;,0,&quot;With efficiency 0.8 and ratio 10, compute output torque and speed, then multiply them. Does power change if the ratio doubles at fixed efficiency?&quot;],[&quot;actuation-reflected-inertia&quot;,&quot;Reflected rotor inertia&quot;,0,&quot;Write rotor kinetic energy at a fixed output speed for ratios 5 and 10. By what factor does joint-side reflected rotor inertia grow?&quot;],[&quot;actuation-tendon-moment-arm&quot;,&quot;Tendon moment arms and underactuation&quot;,1,&quot;Plot the torque pair for 20 N tension and moment arms of 1 and 2 cm. Can this tendon alone change only the first joint torque?&quot;],[&quot;actuation-saturation-contract&quot;,&quot;Actuator saturation&quot;,1,&quot;Map target torques to tendon tensions. Clip each tension to its upper limit and map back to torques. Compare the torque-vector directions before and after clipping.&quot;]]},&quot;system-sensor-models&quot;:{&quot;name&quot;:&quot;Sensor models and observation semantics&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Accuracy and Resolution of Kinect Depth Data for Indoor Mapping Applications&quot;,&quot;url&quot;:&quot;https://doi.org/10.3390/s120201437&quot;,&quot;year&quot;:2012,&quot;focus&quot;:&quot;Read the disparity-to-depth geometry, then compare plane-fit residuals, predicted random error and depth resolution in Figure 10.&quot;,&quot;boundary&quot;:&quot;The measurements concern a particular Kinect. Recheck the error-versus-distance curve for a different depth camera.&quot;},{&quot;title&quot;:&quot;Communication in the Presence of Noise&quot;,&quot;url&quot;:&quot;https://doi.org/10.1109/JRPROC.1949.232969&quot;,&quot;year&quot;:1949,&quot;focus&quot;:&quot;Read the sampling theorem for band-limited signals. Match the highest frequency to the spacing between samples.&quot;,&quot;boundary&quot;:&quot;Band limitation and uniform sampling matter. Real sensors also introduce exposure effects, timing jitter and filtering delay.&quot;},{&quot;title&quot;:&quot;PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1612.00593&quot;,&quot;year&quot;:2016,&quot;focus&quot;:&quot;Follow the classification branch in Figure 2. Trace the shared network applied to each point and the maximum taken across points per channel. Where does row order disappear?&quot;,&quot;boundary&quot;:&quot;Shuffling preserves all sampled positions. Removing points changes the available evidence. Permutation invariance alone gives no guarantee of recovering hidden surfaces.&quot;},{&quot;title&quot;:&quot;MeshCNN: A Network with an Edge&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1809.05910&quot;,&quot;year&quot;:2018,&quot;focus&quot;:&quot;Start at one interior edge. Find its two incident triangles and their four other edges. Trace how convolution uses that neighborhood and how edge-collapse pooling changes connectivity.&quot;,&quot;boundary&quot;:&quot;MeshCNN learns features from an existing triangle mesh. Inferring hidden surfaces from one depth frame, filling holes and choosing connectivity belong to reconstruction.&quot;}],&quot;topics&quot;:[[&quot;sensor-pinhole-projection&quot;,&quot;Pinhole camera projection&quot;,0,&quot;Keep the intrinsics, X and Y fixed. Double Z from 2 to 4 m. Does the pixel coordinate halve, or its offset from the principal point?&quot;],[&quot;sensor-depth-versus-range&quot;,&quot;Depth versus range&quot;,0,&quot;Draw the axial depth and ray length for (0.6, 0, 0.8) m. If the ray length replaces Z in back-projection, how far does X shift?&quot;],[&quot;sensor-point-cloud&quot;,&quot;Point clouds from depth images&quot;,2,&quot;Use X and Y as two toy feature channels. Take the maximum of each over all nine points. Repeat after shuffling the rows, then after removing the three rightmost points. Which operation changes the result?&quot;],[&quot;sensor-triangle-mesh&quot;,&quot;Triangle meshes and face orientation&quot;,3,&quot;Circle the near-face diagonal 0–2. List its four neighboring edges from the face table, then switch to diagonal 1–3. Which edges remain? Why can the vertex coordinates alone not identify the chosen diagonal?&quot;],[&quot;sensor-bias-noise&quot;,&quot;Bias and measurement noise&quot;,0,&quot;Subtract 0.10 m from each of the three readings. Track the mean and standard deviation. Can the dispersion plotted in Figure 10 reveal a constant bias on its own?&quot;],[&quot;sensor-sampling-aliasing&quot;,&quot;Sampling and aliasing&quot;,1,&quot;Sample a zero-phase 10 Hz sine from time zero at 10, 20 and 40 Hz. List the first four samples and explain why the boundary rate can also yield all zeros.&quot;]]},&quot;system-calibration-synchronization&quot;:{&quot;name&quot;:&quot;Calibration and time synchronization&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;A Flexible New Technique for Camera Calibration&quot;,&quot;url&quot;:&quot;https://doi.org/10.1109/34.888718&quot;,&quot;year&quot;:2000,&quot;focus&quot;:&quot;Trace how homographies of a planar target initialize intrinsics, then identify the image residuals used in nonlinear refinement.&quot;,&quot;boundary&quot;:&quot;Reprojection error depends on target geometry and sampled views. Check metric scale against a separate known length.&quot;},{&quot;title&quot;:&quot;Unified temporal and spatial calibration for multi-sensor systems&quot;,&quot;url&quot;:&quot;https://doi.org/10.1109/IROS.2013.6696514&quot;,&quot;year&quot;:2013,&quot;focus&quot;:&quot;Compare sequential and joint estimation of time offsets and extrinsics. Trace how a continuous-time trajectory connects measurements stamped at different times.&quot;,&quot;boundary&quot;:&quot;Joint estimation still requires informative motion. At rest, changing the time offset may leave predictions identical.&quot;}],&quot;topics&quot;:[[&quot;calibration-intrinsics-resize&quot;,&quot;Intrinsic calibration and image resizing&quot;,0,&quot;Use a direct 0.5 pixel-coordinate scaling convention. Scale focal lengths and the principal point, then verify that one 3D point projects to half its original coordinates.&quot;],[&quot;calibration-extrinsic-observability&quot;,&quot;Extrinsic calibration and observability&quot;,1,&quot;Keep one 2D point correspondence and fit a translation for each of two rotations. Add a second distinct correspondence. Which freedom disappears?&quot;],[&quot;calibration-timestamp-alignment&quot;,&quot;Acquisition time and synchronization&quot;,1,&quot;Order camera and encoder readings by arrival and then capture time. Compute both signed offsets. Which timestamps belong in trajectory interpolation?&quot;],[&quot;calibration-reprojection-validation&quot;,&quot;Reprojection error and held-out validation&quot;,0,&quot;Double the target square size and every view’s translation. Check whether normalized projections change. Design a held-out measurement using a ruler and a new view.&quot;]]},&quot;system-state-estimation&quot;:{&quot;name&quot;:&quot;Filtering, fusion, and state estimation&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;A New Approach to Linear Filtering and Prediction Problems&quot;,&quot;url&quot;:&quot;https://doi.org/10.1115/1.3662552&quot;,&quot;year&quot;:1960,&quot;focus&quot;:&quot;Follow state transition into the error-covariance recursion, then trace how covariance sets the filter coefficients in a scalar update.&quot;,&quot;boundary&quot;:&quot;Optimality relies on the linear model and noise assumptions. Calibration bias and unmodeled correlations affect the interpretation of weights.&quot;},{&quot;title&quot;:&quot;Observing the State of a Linear System&quot;,&quot;url&quot;:&quot;https://doi.org/10.1109/TME.1964.4323124&quot;,&quot;year&quot;:1964,&quot;focus&quot;:&quot;Follow how the observer combines known inputs with measured outputs to reconstruct remaining states. Separate measured from inferred variables.&quot;,&quot;boundary&quot;:&quot;Recoverability depends on the dynamics and measurement equation. Repeating a measurement at the same instant adds no motion information.&quot;}],&quot;topics&quot;:[[&quot;estimate-motion-prediction&quot;,&quot;Motion prediction&quot;,0,&quot;Skip one measurement in the scalar model with known constant velocity. Add the same process variance Q per step. Compute position and variance before the next reading.&quot;],[&quot;estimate-innovation&quot;,&quot;Innovation and residual&quot;,0,&quot;Subtract the prediction from each measurement and divide by the innovation standard deviation. Compare these scores with residuals in meters. Why report uncertainty too?&quot;],[&quot;estimate-kalman-gain&quot;,&quot;Scalar Kalman gain&quot;,0,&quot;Swap prior variance 0.04 and measurement variance 0.01, keeping the two positions fixed. Recompute the gain and updated position. Which endpoint is closer now?&quot;],[&quot;estimate-observability&quot;,&quot;Observability&quot;,1,&quot;Use two position observations in a constant-velocity model, first one second apart and then simultaneous. Write the two observation equations. When is velocity uniquely determined?&quot;]]},&quot;system-feedback-control&quot;:{&quot;name&quot;:&quot;Feedback, trajectories, and saturation&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;The future of PID control&quot;,&quot;url&quot;:&quot;https://doi.org/10.1016/S0967-0661(01)00062-4&quot;,&quot;year&quot;:2001,&quot;focus&quot;:&quot;Use this review to separate proportional, integral and derivative action. Draw reference and feedback paths and mark which signal is differentiated.&quot;,&quot;boundary&quot;:&quot;The lesson uses a scalar discrete model. The plant, sampling interval and delay affect oscillation and stability limits.&quot;},{&quot;title&quot;:&quot;Integrator Windup and How to Avoid It&quot;,&quot;url&quot;:&quot;https://doi.org/10.23919/ACC.1989.4790464&quot;,&quot;year&quot;:1989,&quot;focus&quot;:&quot;Align controller output and integral-state traces. Identify periods when the actuator saturates while the integral state continues growing.&quot;,&quot;boundary&quot;:&quot;A PD controller can saturate without the delayed recovery caused by integral accumulation.&quot;},{&quot;title&quot;:&quot;Time-Optimal Control of Robotic Manipulators Along Specified Paths&quot;,&quot;url&quot;:&quot;https://doi.org/10.1177/027836498500400301&quot;,&quot;year&quot;:1985,&quot;focus&quot;:&quot;Fix the geometric path and inspect how actuator torque limits constrain switching between acceleration and deceleration.&quot;,&quot;boundary&quot;:&quot;The time-scaling exercise compares durations. A time-optimality claim requires dynamics, constraints and boundary conditions.&quot;}],&quot;topics&quot;:[[&quot;control-negative-feedback&quot;,&quot;Negative feedback&quot;,0,&quot;Starting from the same value, simulate two steps with reference minus measurement and then the opposite sign. Which wiring reduces absolute error?&quot;],[&quot;control-pd-damping&quot;,&quot;Proportional derivative control&quot;,0,&quot;Fix the target and position. Reverse velocity from 0.2 to −0.2 m/s. Compute the proportional and damping forces separately. Which one reverses sign?&quot;],[&quot;control-actuator-saturation&quot;,&quot;Actuator saturation&quot;,1,&quot;Tabulate requested and clipped force and their difference for all five commands. With an integrator added, when would continued accumulation deserve scrutiny?&quot;],[&quot;control-trajectory-time-scaling&quot;,&quot;Trajectory time scaling&quot;,2,&quot;Keep the normalized path and shorten its duration from 2 s to 1 s. At equal path progress, calculate the speed and acceleration factors and list actuator limits to recheck.&quot;]]},&quot;system-force-compliance&quot;:{&quot;name&quot;:&quot;Force, impedance, and compliant interaction&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Impedance Control: An Approach to Manipulation: Part I—Theory&quot;,&quot;url&quot;:&quot;https://doi.org/10.1115/1.3140702&quot;,&quot;year&quot;:1985,&quot;focus&quot;:&quot;Draw hand and object as coupled systems. Distinguish impedance from admittance by tracing the force and motion input-output directions.&quot;,&quot;boundary&quot;:&quot;A linear spring and damper capture a local relation. Contact transitions, latency and force saturation change the closed loop.&quot;},{&quot;title&quot;:&quot;Hybrid Position/Force Control of Manipulators&quot;,&quot;url&quot;:&quot;https://doi.org/10.1115/1.3139652&quot;,&quot;year&quot;:1981,&quot;focus&quot;:&quot;Use the constraint frame to separate constrained and free directions. Trace wrist-force feedback and joint-position feedback through their respective loops.&quot;,&quot;boundary&quot;:&quot;The split depends on contact geometry. A rotated surface changes the frame and the projections.&quot;}],&quot;topics&quot;:[[&quot;force-impedance-spring&quot;,&quot;Impedance control&quot;,0,&quot;Raise stiffness from 100 to 200 N/m at a fixed 0.02 m displacement and zero speed. Compute the restoring force magnitudes and draw their directions.&quot;],[&quot;force-admittance-motion&quot;,&quot;Admittance control&quot;,0,&quot;Apply a constant 2 N to the virtual mass. Find acceleration from rest and the steady speed at which damping balances force. Which changes if only mass doubles?&quot;],[&quot;force-hybrid-directions&quot;,&quot;Hybrid motion-force control&quot;,1,&quot;Sketch a wiping path on a slope with tangential velocity and normal contact force. Where does coupling appear if the controller keeps horizontal and vertical world axes?&quot;],[&quot;force-frame-and-bias&quot;,&quot;Force frames and bias compensation&quot;,1,&quot;Subtract a (0.5, 0) N bias in sensor coordinates, then rotate by 90°. If you rotate the reading but subtract the unrotated bias, how much does the world-y normal force change?&quot;]]},&quot;system-realtime-safety&quot;:{&quot;name&quot;:&quot;Rates, watchdogs, state machines, and safety&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Response-Time Analysis of ROS 2 Processing Chains Under Reservation-Based Scheduling&quot;,&quot;url&quot;:&quot;https://doi.org/10.4230/LIPIcs.ECRTS.2019.6&quot;,&quot;year&quot;:2019,&quot;focus&quot;:&quot;Trace a sensor-to-control callback chain. Mark execution, waiting and scheduling budgets to separate a single callback’s runtime from chain response time.&quot;,&quot;boundary&quot;:&quot;The analysis assumes a particular ROS 2 release and scheduling model. Other executors and schedulers require fresh assumptions.&quot;},{&quot;title&quot;:&quot;Real-Time Reachability for Verified Simplex Design&quot;,&quot;url&quot;:&quot;https://doi.org/10.1109/RTSS.2014.21&quot;,&quot;year&quot;:2014,&quot;focus&quot;:&quot;Draw the high-performance controller, supervisor and fallback controller. Trace how reachability analysis informs switching.&quot;,&quot;boundary&quot;:&quot;A timeout checks freshness. The classroom state diagram has no reachability verification of the kind used in this paper.&quot;},{&quot;title&quot;:&quot;Implementing speed and separation monitoring in collaborative robot workcells&quot;,&quot;url&quot;:&quot;https://doi.org/10.1016/j.rcim.2016.08.001&quot;,&quot;year&quot;:2017,&quot;focus&quot;:&quot;Separate reaction and braking contributions to protective separation. Identify the terms for human motion and measurement uncertainty.&quot;,&quot;boundary&quot;:&quot;The scalar constant-deceleration exercise describes only robot displacement. It cannot set hardware safety distances or establish compliance.&quot;}],&quot;topics&quot;:[[&quot;realtime-deadline-jitter&quot;,&quot;Deadlines and jitter&quot;,0,&quot;Place runs of 4, 4 and 14 ms on a 10 ms timeline. Count missed deadlines and the largest overrun. Why does the mean hide the event?&quot;],[&quot;realtime-watchdog-freshness&quot;,&quot;Watchdog and command freshness&quot;,1,&quot;The last valid command arrived at 20 ms. With the example 30 ms budget, tabulate its age at 49, 50 and 51 ms. State your rule at the exact boundary.&quot;],[&quot;realtime-state-machine&quot;,&quot;Safety-oriented state machine&quot;,1,&quot;Map configuration, validation, start and stale observations to events. Inject one failed validation in simulation and mark which transitions must be denied.&quot;],[&quot;realtime-stop-distance&quot;,&quot;Latency and stopping distance&quot;,2,&quot;On paper, increase response time from 0.1 to 0.2 s at fixed initial speed and deceleration. Calculate reaction and braking distances separately and list missing separation terms.&quot;]]},&quot;sim-model-formats&quot;:{&quot;name&quot;:&quot;URDF, MJCF, assets, and model provenance&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;MuJoCo: A physics engine for model-based control&quot;,&quot;url&quot;:&quot;https://doi.org/10.1109/IROS.2012.6386109&quot;,&quot;year&quot;:2012,&quot;focus&quot;:&quot;Trace model compilation and recursive multijoint dynamics. Label the body hierarchy, generalized coordinates and dynamic parameters on one diagram.&quot;,&quot;boundary&quot;:&quot;The paper describes the engine design. URDF and MJCF fields and defaults depend on the software version.&quot;},{&quot;title&quot;:&quot;Yale-CMU-Berkeley dataset for robotic manipulation research&quot;,&quot;url&quot;:&quot;https://doi.org/10.1177/0278364917700714&quot;,&quot;year&quot;:2017,&quot;focus&quot;:&quot;Choose a YCB object. Trace the geometry retained from physical object through images, 3D model and URDF generation tools.&quot;,&quot;boundary&quot;:&quot;An appearance model supports recognition. Contact simulation also needs checks on collision geometry, units and inertia.&quot;}],&quot;topics&quot;:[[&quot;model-body-joint-tree&quot;,&quot;Bodies, links and joints&quot;,0,&quot;Draw the parent relationships among base, upper arm, forearm and tool. Fix the tool to the forearm, then count bodies, connections and independent joint variables.&quot;],[&quot;model-inertial-properties&quot;,&quot;Mass and rotational inertia&quot;,0,&quot;For a uniform 2 kg, 0.6 m rod, compare perpendicular axes through its center and end. Use the parallel-axis theorem to explain the inertia difference.&quot;],[&quot;model-visual-collision&quot;,&quot;Visual and collision geometry&quot;,1,&quot;Overlay a cup’s rendered outline and a solid cylindrical collision proxy. Draw a probe entering through the rim and mark first contact for each geometry.&quot;],[&quot;model-assets-provenance&quot;,&quot;Asset provenance and model conversion&quot;,1,&quot;Log the version, mesh hash, length unit and scale of one object. If 100 mm is read as 100 m, by what factors are bounding-box length and volume wrong?&quot;]]},&quot;sim-scene-dynamics&quot;:{&quot;name&quot;:&quot;Scene dynamics, contacts, and observability&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Simulation tools for model-based robotics: Comparison of Bullet, Havok, MuJoCo, ODE and PhysX&quot;,&quot;url&quot;:&quot;https://doi.org/10.1109/ICRA.2015.7139807&quot;,&quot;year&quot;:2015,&quot;focus&quot;:&quot;Compare speed and consistency across time steps. Contrast error sources in free motion with those in grasping contact.&quot;,&quot;boundary&quot;:&quot;Agreement as the time step shrinks addresses numerical convergence. Physical accuracy needs independent measurements.&quot;},{&quot;title&quot;:&quot;robosuite: A Modular Simulation Framework and Benchmark for Robot Learning&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2009.12293&quot;,&quot;year&quot;:2020,&quot;focus&quot;:&quot;Trace a policy decision through the environment, controller and sensor modules. Mark when the action is written and the observation is returned.&quot;,&quot;boundary&quot;:&quot;The preprint first appeared in 2020. Record the revision, observation settings, control rate and physics step for replication.&quot;}],&quot;topics&quot;:[[&quot;sim-integration-step&quot;,&quot;Numerical integration&quot;,0,&quot;Start at rest with constant acceleration 2 m/s². Compare one explicit Euler step and two half steps over 0.1 s against the exact displacement of 0.01 m.&quot;],[&quot;sim-contact-friction-cone&quot;,&quot;Contact and friction constraints&quot;,0,&quot;Keep a 10 N normal force and friction coefficient 0.5. Simulate tangential loads of 4 and 6 N. Halve the time step and compare slip predictions.&quot;],[&quot;sim-ground-truth-observation&quot;,&quot;Simulator state versus observations&quot;,1,&quot;Plot true position, biased camera reading and delayed observation on one timeline. After removing ground truth from the policy inputs, which quantities remain evaluation-only?&quot;],[&quot;sim-substeps-control-rate&quot;,&quot;Physics steps and control decimation&quot;,1,&quot;The original simulator integrates every 2 ms and holds each action for 10 steps. With a 1 ms step, how many substeps preserve the policy rate?&quot;]]},&quot;sim-task-randomization&quot;:{&quot;name&quot;:&quot;Task definition, reset, perturbation, and randomization&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;ManiSkill2: A Unified Benchmark for Generalizable Manipulation Skills&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2302.04659&quot;,&quot;year&quot;:2023,&quot;focus&quot;:&quot;Compare the PickCube and StackCube definitions. One gives a target position and the other asks for stacking. List the observations needed to judge each task.&quot;,&quot;boundary&quot;:&quot;Define pose error, speed limits and hold time separately. The consecutive-step rule belongs to the exercise.&quot;},{&quot;title&quot;:&quot;Sim-to-Real Transfer of Robotic Control with Dynamics Randomization&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1710.06537&quot;,&quot;year&quot;:2017,&quot;focus&quot;:&quot;In the puck-pushing study, sort the randomized parameters into robot links, object properties and control-loop settings.&quot;,&quot;boundary&quot;:&quot;The transfer experiment concerns a specific pushing setup. A dexterous hand needs its own measured ranges.&quot;},{&quot;title&quot;:&quot;Deep Reinforcement Learning that Matters&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1709.06560&quot;,&quot;year&quot;:2017,&quot;focus&quot;:&quot;Read Random Seeds and Trials. Compare learning curves from different seed groups with identical hyperparameters.&quot;,&quot;boundary&quot;:&quot;Seed variation estimates run-to-run spread. A fixed seed alone cannot freeze the full software and hardware stack.&quot;}],&quot;topics&quot;:[[&quot;task-reset-distribution&quot;,&quot;Reset distribution&quot;,0,&quot;Replace uniform cube resets with just the midpoint. Which edge grasps disappear from the evaluation?&quot;],[&quot;task-success-predicate&quot;,&quot;Success predicates&quot;,0,&quot;Write separate tests for correct placement and stable stacking. Run both on the trace whose speed exceeds the limit on step five.&quot;],[&quot;task-domain-randomization&quot;,&quot;Domain randomization&quot;,1,&quot;Vary only object mass and compute three accelerations under a fixed net force. What would also change if friction were randomized?&quot;],[&quot;task-seed-reproducibility&quot;,&quot;Seeds and reproducibility&quot;,2,&quot;Give both policies the same reset list and log training seeds separately. Plot within-policy spread next to the gap between policies.&quot;]]},&quot;data-episode-schema&quot;:{&quot;name&quot;:&quot;Episode schema and multimodal alignment&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;RLDS: an Ecosystem to Generate, Share and Use Datasets in Reinforcement Learning&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2111.02767&quot;,&quot;year&quot;:2021,&quot;focus&quot;:&quot;Read the Step schema. Trace the observation, action, reward and next observation across adjacent records, then compare is_last and is_terminal.&quot;,&quot;boundary&quot;:&quot;A final observation can be valid while its action is undefined. Check the exporter’s reward alignment separately.&quot;},{&quot;title&quot;:&quot;Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2402.10329&quot;,&quot;year&quot;:2024,&quot;focus&quot;:&quot;Compare PD1.1, PD1.2 and Figure 5. Trace how streams are aligned to a common observation time and how actuation delay affects the action sequence.&quot;,&quot;boundary&quot;:&quot;Recorded logs allow look-ahead. An online decision can only use measurements already received.&quot;},{&quot;title&quot;:&quot;Time Limits in Reinforcement Learning&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1712.00378&quot;,&quot;year&quot;:2017,&quot;focus&quot;:&quot;Compare a finite-horizon task with a continuing task reset for sampling. Trace the continuation value on each final transition.&quot;,&quot;boundary&quot;:&quot;Continuation depends on task semantics and a valid final state. The observation after reset belongs to the next episode.&quot;}],&quot;topics&quot;:[[&quot;episode-transition-schema&quot;,&quot;Transition schema&quot;,0,&quot;Draw the records for 0.20 m and 0.23 m, place the displacement on the correct row and mask the undefined final action.&quot;],[&quot;episode-timestamp-alignment&quot;,&quot;Multimodal timestamp alignment&quot;,1,&quot;On a Figure 5 style timeline, mark an image at 6 ms and joint readings at 0 and 10 ms. Interpolate the angle at exposure.&quot;],[&quot;episode-causal-alignment&quot;,&quot;Causal observation alignment&quot;,1,&quot;Draw the 100 ms decision deadline. Mark capture and arrival for each frame and flag a frame captured before the deadline but received too late.&quot;],[&quot;episode-termination-truncation&quot;,&quot;Termination versus truncation&quot;,2,&quot;For reward 1, discount 0.9 and next value 5, compute both the terminal and cutoff targets. Account for the 4.5-point difference.&quot;]]},&quot;data-quality-splits&quot;:{&quot;name&quot;:&quot;Data quality, coverage, and leakage-free splits&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Leakage and the Reproducibility Crisis in ML-based Science&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2207.07048&quot;,&quot;year&quot;:2022,&quot;focus&quot;:&quot;Use the leakage taxonomy to trace two routes from test to training data, dependence among examples and shared preprocessing statistics.&quot;,&quot;boundary&quot;:&quot;The survey spans scientific domains. Group robot episodes, cameras or scenes according to the specific generalization question.&quot;},{&quot;title&quot;:&quot;DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2403.12945&quot;,&quot;year&quot;:2024,&quot;focus&quot;:&quot;Read the definition of a scene in Table I, then find the comparison that holds trajectory count at 7,000 while varying scene diversity.&quot;,&quot;boundary&quot;:&quot;Scene diversity is one dimension of coverage. Camera calibration, action units and annotation errors require separate checks.&quot;}],&quot;topics&quot;:[[&quot;data-grouped-splits&quot;,&quot;Grouped data splits&quot;,0,&quot;Assign two episode IDs to each of scenes A and B. Split by frame and by scene, then count episode IDs on both sides.&quot;],[&quot;data-train-only-normalization&quot;,&quot;Train-only normalization&quot;,0,&quot;Fit scaling on 0 and 2 m, then include an extreme test value. Compare the normalized value of the same training sample.&quot;],[&quot;data-coverage-versus-count&quot;,&quot;Coverage versus sample count&quot;,1,&quot;Hold the budget at 100 episodes. Compare repeating common lighting with covering dim side poses. Count empty cells in both tables.&quot;],[&quot;data-quality-validation&quot;,&quot;Data validation and anomaly review&quot;,1,&quot;Add a unit check to a multi-scene collection. Quarantine the 10 m displacement and inspect raw units and timestamps before correcting or discarding it.&quot;]]},&quot;learning-neural-networks&quot;:{&quot;name&quot;:&quot;Neural networks and optimization loops&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Learning representations by back-propagating errors&quot;,&quot;url&quot;:&quot;https://doi.org/10.1038/323533a0&quot;,&quot;year&quot;:1986,&quot;focus&quot;:&quot;Follow weighted sums, output error, hidden error signals and weight changes. Separate neuron outputs from parameter gradients.&quot;,&quot;boundary&quot;:&quot;The paper uses differentiable activations. ReLU and the branched loss are extensions in this lesson.&quot;},{&quot;title&quot;:&quot;Adam: A Method for Stochastic Optimization&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1412.6980&quot;,&quot;year&quot;:2014,&quot;focus&quot;:&quot;Follow the first and second raw gradient moments in Algorithm 1. Check how bias correction changes the first update.&quot;,&quot;boundary&quot;:&quot;Adam uses squared gradients for its second raw moment. This quantity differs from the loss Hessian.&quot;},{&quot;title&quot;:&quot;What Matters in Learning from Offline Human Demonstrations for Robot Manipulation&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2108.03298&quot;,&quot;year&quot;:2021,&quot;focus&quot;:&quot;Compare checkpoints chosen by minimum validation loss, final training epoch and task performance in the model-selection study.&quot;,&quot;boundary&quot;:&quot;Task outcomes can reveal metric mismatch. Selecting on final test episodes compromises independent evaluation.&quot;}],&quot;topics&quot;:[[&quot;nn-linear-layer&quot;,&quot;Affine linear layer&quot;,0,&quot;Dot each weight row with the input and add bias. Zero the second input and find each output’s decrease.&quot;],[&quot;nn-nonlinear-activation&quot;,&quot;Nonlinear activation&quot;,0,&quot;Evaluate sigmoid and ReLU at −2, 0 and 3. Compare their gradients at the negative input.&quot;],[&quot;nn-loss-function&quot;,&quot;Loss function&quot;,0,&quot;Square both position residuals. Compare gradient scales for sum and mean reduction. How does the squared loss scale in centimetres?&quot;],[&quot;nn-chain-rule&quot;,&quot;Chain rule&quot;,0,&quot;Label each edge with its local derivative, multiply back to the weight and check the sign with a small perturbation.&quot;],[&quot;nn-backprop-accumulation&quot;,&quot;Backpropagation and gradient accumulation&quot;,0,&quot;Backpropagate down each loss branch and sum contributions at the shared weight. Check against differentiating the total loss.&quot;],[&quot;nn-optimizer-learning-rate&quot;,&quot;Optimizer and learning rate&quot;,1,&quot;With initial gradient 2 and equal learning rates, compare the first gradient-descent and Adam updates. Explain the corrected denominator.&quot;],[&quot;nn-validation-generalization&quot;,&quot;Validation and generalization&quot;,2,&quot;Select one of the four epochs by validation loss. Design an independent rollout check and specify what would challenge the loss ranking.&quot;]]},&quot;learning-transformers-multimodal&quot;:{&quot;name&quot;:&quot;Transformers and multimodal representations&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Attention Is All You Need&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1706.03762&quot;,&quot;year&quot;:2017,&quot;focus&quot;:&quot;Trace how queries and keys produce weights in Figure 2 and Equation 1. Identify the axis mixing values and locate the three attention roles in Figure 1.&quot;,&quot;boundary&quot;:&quot;The main experiments concern translation. Robot vision sequences and masks depend on what observations are available.&quot;},{&quot;title&quot;:&quot;PaLM-E: An Embodied Multimodal Language Model&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2303.03378&quot;,&quot;year&quot;:2023,&quot;focus&quot;:&quot;Find Token embedding space. Trace sensor observations into continuous vectors interleaved with word embeddings.&quot;,&quot;boundary&quot;:&quot;Multimodal inputs support language reasoning and planning. Text output still needs an execution interface.&quot;}],&quot;topics&quot;:[[&quot;transformer-token-embedding&quot;,&quot;Tokenization and embeddings&quot;,0,&quot;Swap the token IDs for two words and the matching embedding rows. Check each vector entering attention.&quot;],[&quot;transformer-tensor-shapes&quot;,&quot;Attention tensor shapes&quot;,0,&quot;Split two batches of three tokens and four channels into two heads. Give the per-head feature and attention-score shapes.&quot;],[&quot;transformer-query-key-value&quot;,&quot;Query, key and value projections&quot;,0,&quot;Keep queries and keys fixed and swap only the two values. Compare the weights and the retrieved content.&quot;],[&quot;transformer-scaled-softmax&quot;,&quot;Scaled dot-product attention&quot;,0,&quot;Compute softmax on scores 2 and 0 before and after scaling. Track how the first weight depends on key dimension.&quot;],[&quot;transformer-causal-mask&quot;,&quot;Causal and padding masks&quot;,0,&quot;Draw a three-token causal mask. Change only the third value and test its effect on position two with and without masking.&quot;],[&quot;transformer-position-information&quot;,&quot;Positional information&quot;,0,&quot;Place identical content at positions 0 and 1. Add sinusoidal encodings and identify differences due to position alone.&quot;],[&quot;transformer-multimodal-projection&quot;,&quot;Multimodal projection and fusion&quot;,1,&quot;Project two visual tokens to four dimensions and join three text tokens. Shuffle image–text pairings and explain why shapes still match.&quot;]]},&quot;learning-behavior-cloning&quot;:{&quot;name&quot;:&quot;Behavior cloning and covariate shift&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning&quot;,&quot;url&quot;:&quot;https://proceedings.mlr.press/v15/ross11a.html&quot;,&quot;year&quot;:2011,&quot;focus&quot;:&quot;Compare supervised learning on fixed demonstrations with DAgger pseudocode. Mark who visits states, who labels them and what trains the next policy.&quot;,&quot;boundary&quot;:&quot;The analysis assumes access to expert labels. Merely collecting off-course trajectories cannot supply missing corrections.&quot;},{&quot;title&quot;:&quot;Diffusion Policy: Visuomotor Policy Learning via Action Diffusion&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2303.04137&quot;,&quot;year&quot;:2023,&quot;focus&quot;:&quot;Read Section 4.1 on multimodal actions. Distinguish plausible alternatives for one observation from their average.&quot;,&quot;boundary&quot;:&quot;A generator can represent several modes. Collision avoidance still needs a task-level check.&quot;}],&quot;topics&quot;:[[&quot;bc-supervised-policy&quot;,&quot;Behavior cloning objective&quot;,0,&quot;Fit a constant policy by squared error on three demonstrations. Name a deployment observation missing from that training table.&quot;],[&quot;bc-multimodal-actions&quot;,&quot;Multimodal action distributions&quot;,1,&quot;Plot the two detour labels, mark both peaks and their mean, then check each resulting path against the obstacle.&quot;],[&quot;bc-covariate-shift&quot;,&quot;Covariate shift in imitation learning&quot;,0,&quot;Plot ten steps with 0.01 m lateral drift per step. Identify the first observation outside demonstration coverage.&quot;],[&quot;bc-dagger-corrections&quot;,&quot;Dataset Aggregation&quot;,0,&quot;Label 20 drifted states with expert actions and merge them with 100 original pairs. Why must the learner roll out again?&quot;]]},&quot;learning-action-representations&quot;:{&quot;name&quot;:&quot;Action spaces, chunks, tokens, and diffusion&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2304.13705&quot;,&quot;year&quot;:2023,&quot;focus&quot;:&quot;Read ACT Figures 4 and 5 together. Separate the training-only CVAE encoder from the chunk policy, then trace how predictions for one execution instant are blended.&quot;,&quot;boundary&quot;:&quot;One forward pass predicts several steps. Temporal ensembling combines overlapping predictions, so chunk length alone does not determine replanning rate.&quot;},{&quot;title&quot;:&quot;OpenVLA: An Open-Source Vision-Language-Action Model&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2406.09246&quot;,&quot;year&quot;:2024,&quot;focus&quot;:&quot;Find action discretization. Each action dimension uses 256 uniform bins across the first to 99th training percentiles, mapped to tokens.&quot;,&quot;boundary&quot;:&quot;Ranges differ across dimensions. The same bin index can represent different physical quantities for translation and rotation.&quot;},{&quot;title&quot;:&quot;Diffusion Policy: Visuomotor Policy Learning via Action Diffusion&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2303.04137&quot;,&quot;year&quot;:2023,&quot;focus&quot;:&quot;Trace observations, noisy action sequences and predicted noise through conditional denoising. Locate the executed prefix in receding-horizon control.&quot;,&quot;boundary&quot;:&quot;A single subtraction illustrates direction only. Sampling also depends on the noise schedule and update coefficients.&quot;}],&quot;topics&quot;:[[&quot;action-absolute-delta-frame&quot;,&quot;Absolute and delta action conventions&quot;,0,&quot;Read ACT’s joint-position target definition. Decode 0.1 m as an absolute target and as a displacement. Why can neither be sent directly as a joint angle?&quot;],[&quot;action-chunk-horizon&quot;,&quot;Action chunks and execution horizon&quot;,0,&quot;Draw the overlap for eight-step chunks replanned every two steps. Circle two predictions for the same instant and compare with ACT Figure 5.&quot;],[&quot;action-quantization&quot;,&quot;Action quantization and tokenization&quot;,1,&quot;Encode and decode 0.04 m with four bin centres. Switch to 256 bins at fixed range and compare bin width and worst in-range rounding error.&quot;],[&quot;action-diffusion-denoising&quot;,&quot;Diffusion action generation&quot;,2,&quot;Sketch two denoising iterations beside an execution timeline. Mark image conditioning, whole-sequence updates and the first command actually issued.&quot;]]},&quot;learning-vla&quot;:{&quot;name&quot;:&quot;Vision-language-action policies&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2307.15818&quot;,&quot;year&quot;:2023,&quot;focus&quot;:&quot;Follow image and instruction inputs to action tokens. Contrast the supervision from web vision-language data and robot trajectories during co-fine-tuning.&quot;,&quot;boundary&quot;:&quot;Semantic transfer can aid target selection. Reachability and execution precision require separate tests.&quot;},{&quot;title&quot;:&quot;OpenVLA: An Open-Source Vision-Language-Action Model&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2406.09246&quot;,&quot;year&quot;:2024,&quot;focus&quot;:&quot;Trace how training data determines action bins. Then compare fine-tuning settings, trainable parameters, data and evaluation conditions.&quot;,&quot;boundary&quot;:&quot;Pretraining, adaptation and deployment provide different evidence. Success rates do not transfer automatically to another camera and controller.&quot;}],&quot;topics&quot;:[[&quot;vla-language-conditioning&quot;,&quot;Language-conditioned visuomotor policy&quot;,0,&quot;Keep the red and blue cups fixed and swap only the colour word. Score target choice and grasp outcome separately.&quot;],[&quot;vla-action-decoding-contract&quot;,&quot;Action decoding and embodiment contracts&quot;,1,&quot;Trace token to bin index, bin centre and physical unit. Decode one normalized value under two displacement ranges and compare targets.&quot;],[&quot;vla-hierarchical-closed-loop&quot;,&quot;Policy and low-level control loops&quot;,0,&quot;Connect RT-2’s decoded action to the example low-level loop. Count 2 ms ticks in 100 ms and mark ticks that get a new image-based decision.&quot;],[&quot;vla-adaptation-evaluation&quot;,&quot;VLA adaptation and evidence boundaries&quot;,1,&quot;Design matched pre- and post-adaptation trials with identical tasks and initial states. Report successes and denominators for common and rare conditions separately.&quot;]]},&quot;learning-reinforcement-learning&quot;:{&quot;name&quot;:&quot;Reinforcement learning and post-training&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Playing Atari with Deep Reinforcement Learning&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1312.5602&quot;,&quot;year&quot;:2013,&quot;focus&quot;:&quot;Follow a replay transition into the Q-learning target. Identify immediate reward, the maximum next-state action value and the terminal case.&quot;,&quot;boundary&quot;:&quot;The paper estimates action values Q. The lesson’s state-value example bootstraps V without maximizing over actions.&quot;},{&quot;title&quot;:&quot;Proximal Policy Optimization Algorithms&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1707.06347&quot;,&quot;year&quot;:2017,&quot;focus&quot;:&quot;Fix the sign of the advantage and plot the clipped surrogate against the new-to-old policy probability ratio.&quot;,&quot;boundary&quot;:&quot;Clipping alters each sample’s optimization incentive. It imposes no hard bound on the entire policy change.&quot;}],&quot;topics&quot;:[[&quot;rl-mdp-transition&quot;,&quot;Markov decision process&quot;,0,&quot;Write two replay records for different outcomes of moving closer. Mark the shared state and action and each resulting reward and next state.&quot;],[&quot;rl-discounted-return&quot;,&quot;Discounted return&quot;,0,&quot;Discount the final reward of 10 back along the three-step sequence. Compare returns at the start for discounts 0.9 and 1.&quot;],[&quot;rl-bellman-bootstrap&quot;,&quot;Bellman targets and bootstrapping&quot;,0,&quot;Use next-state value 5 to compute a one-step target and subtract 3. Identify the action values DQN would instead read at the next state.&quot;],[&quot;rl-on-policy-off-policy&quot;,&quot;On-policy and off-policy learning&quot;,0,&quot;Label one old replay sample with behaviour and target policies. Compute target-to-behaviour probability ratios for left and right actions.&quot;],[&quot;rl-policy-gradient-advantage&quot;,&quot;Policy gradient and advantage&quot;,1,&quot;For a sampled left action, flip the advantage sign while keeping the old policy fixed. Compare gradient directions at ratio one.&quot;],[&quot;rl-ppo-clipping&quot;,&quot;PPO clipped surrogate objective&quot;,1,&quot;For ratio 1.4 and clip width 0.2, substitute advantages 2 and −2. Compute both terms and identify which case retains a gradient after taking the minimum.&quot;]]},&quot;planning-mdp-pomdp&quot;:{&quot;name&quot;:&quot;MDP, POMDP, reward, and belief&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Planning and acting in partially observable stochastic domains&quot;,&quot;url&quot;:&quot;https://doi.org/10.1016/S0004-3702(98)00023-X&quot;,&quot;year&quot;:1998,&quot;focus&quot;:&quot;Locate the transition, observation and belief-update models. Predict hidden states after an action, then weight by observation likelihood and normalize.&quot;,&quot;boundary&quot;:&quot;Exact belief updates rely on specified models. Real sensor likelihoods require calibration.&quot;},{&quot;title&quot;:&quot;Time Limits in Reinforcement Learning&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1712.00378&quot;,&quot;year&quot;:2017,&quot;focus&quot;:&quot;Compare time remaining in a finite-horizon task with a sampling limit in a continuing task. Trace their effects on state and value updates.&quot;,&quot;boundary&quot;:&quot;A timeout flag alone cannot determine bootstrapping. Specify the objective horizon first.&quot;}],&quot;topics&quot;:[[&quot;mdp-state-sufficiency&quot;,&quot;Markov state&quot;,0,&quot;Apply an identical action to objects at the same position with opposite velocities. Which missing state variable explains different predictions?&quot;],[&quot;pomdp-belief-update&quot;,&quot;Belief update&quot;,0,&quot;Update a 0.5 open-door prior using both likelihoods. Repeat with both likelihoods set to 0.5 and check the information gained.&quot;],[&quot;mdp-reward-return&quot;,&quot;Reward and return&quot;,0,&quot;Rank both two-step paths by immediate reward and by return at discount 0.9. Solve for the discount at which they tie.&quot;],[&quot;mdp-termination-truncation&quot;,&quot;Termination versus truncation&quot;,1,&quot;With reward 1 and next value 4, compute targets at a task deadline and a sampling cutoff. Which state representation needs time remaining?&quot;]]},&quot;planning-motion-trajectory&quot;:{&quot;name&quot;:&quot;Motion planning and trajectory optimization&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;A New Approach to Time-Optimal Path Parameterization based on Reachability Analysis&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1707.07239&quot;,&quot;year&quot;:2017,&quot;focus&quot;:&quot;Trace reachability along a fixed discretized path. See how downstream braking limits allowable speeds before the forward speed pass.&quot;,&quot;boundary&quot;:&quot;The algorithm times a given path. Retiming alone cannot remove an intersection with a fixed obstacle.&quot;},{&quot;title&quot;:&quot;Motion planning with sequential convex optimization and convex collision checking&quot;,&quot;url&quot;:&quot;https://doi.org/10.1177/0278364914528132&quot;,&quot;year&quot;:2014,&quot;focus&quot;:&quot;Trace a local TrajOpt update through sequential convex optimization, growing collision penalties and continuous-time collision checking.&quot;,&quot;boundary&quot;:&quot;Local optimization can depend on initialization. Verify final constraint residuals separately.&quot;}],&quot;topics&quot;:[[&quot;planning-path-timing&quot;,&quot;Path versus trajectory&quot;,0,&quot;Halve the duration of a 1 rad path. Compute the cruise speed change and list constraints that enter when acceleration and braking are restored.&quot;],[&quot;planning-configuration-obstacles&quot;,&quot;Configuration-space collision&quot;,1,&quot;Construct the forbidden region from the sum of two radii. Compute signed clearance at 0.45 m separation and explain what a centre-only check misses.&quot;],[&quot;planning-cost-constraints&quot;,&quot;Cost versus feasibility&quot;,1,&quot;Penalize penetration depth for both candidates. Find the weight at which the longer clear path wins, then independently verify minimum clearance.&quot;],[&quot;planning-local-minima&quot;,&quot;Local minima and initialization&quot;,1,&quot;Initialize one local solver with paths above and below the obstacle. Compare cost and clearance and identify sensitivity to initialization.&quot;]]},&quot;planning-world-models&quot;:{&quot;name&quot;:&quot;World models and predictive rollouts&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Learning Latent Dynamics for Planning from Pixels&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1811.04551&quot;,&quot;year&quot;:2018,&quot;focus&quot;:&quot;Trace observation updates and latent predictions in PlaNet. Find how the planner scores candidate sequences and which action it returns.&quot;,&quot;boundary&quot;:&quot;The planner compares imagined futures. Real execution also depends on correcting the state with fresh observations.&quot;},{&quot;title&quot;:&quot;Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1805.12114&quot;,&quot;year&quot;:2018,&quot;focus&quot;:&quot;Separate within-model predictive distributions from disagreement across PETS ensemble members. Follow sampled trajectories into planning.&quot;,&quot;boundary&quot;:&quot;Ensemble members can share biases. Agreement cannot certify accuracy outside the training distribution.&quot;},{&quot;title&quot;:&quot;Unleashing Large-Scale Video Generative Pre-training for Visual Robot Manipulation&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2312.13139&quot;,&quot;year&quot;:2023,&quot;focus&quot;:&quot;Match the language, image history and robot-state inputs of GR-1 to its future-image and action predictions.&quot;,&quot;boundary&quot;:&quot;Joint action and image prediction does not automatically provide a planner that scores arbitrary candidate actions.&quot;}],&quot;topics&quot;:[[&quot;world-state-representation&quot;,&quot;Predictive state representation&quot;,0,&quot;End two histories with the ball at the same position. Predict its next direction from the final frame alone and then from the full history.&quot;],[&quot;world-action-conditioning&quot;,&quot;Action-conditioned prediction&quot;,0,&quot;Fix the slider’s initial latent state and supply opposite displacements. If predictions coincide, design a control to test the action input.&quot;],[&quot;world-one-step-rollout&quot;,&quot;One-step error versus rollout error&quot;,0,&quot;Roll out a model overshooting by 0.1 m per step for 1, 5 and 10 steps. Compare state resets at every step with recursive predictions.&quot;],[&quot;world-open-closed-evaluation&quot;,&quot;Open-loop and closed-loop evaluation&quot;,0,&quot;With 80% command realization, compare a single command with feedback correcting the residual. Find the remaining distance after two time steps.&quot;],[&quot;world-uncertainty-types&quot;,&quot;Aleatoric and epistemic uncertainty&quot;,1,&quot;Estimate disagreement from three model means, then add each model’s predictive variance. Which part cannot be recovered from means alone?&quot;],[&quot;world-model-exploitation&quot;,&quot;Model exploitation&quot;,1,&quot;Rank candidates A and B by model score and environment score. Design a held-out test for whether the ensemble detects overestimation of B.&quot;],[&quot;world-mpc&quot;,&quot;Model predictive control&quot;,0,&quot;Choose a two-step sequence and execute only the first action. Replan the remaining displacement to 2 m from a measured position of 0.8 m.&quot;],[&quot;world-wam-contract&quot;,&quot;World model versus world-action model&quot;,2,&quot;Diagram GR-1 and a predictor conditioned on candidate actions. Mark whether actions enter or leave each model and which can issue the next command.&quot;]]},&quot;learning-cross-embodiment&quot;:{&quot;name&quot;:&quot;Cross-embodiment adaptation and robot foundation models&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Open X-Embodiment: Robotic Learning Datasets and RT-X Models&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2310.08864&quot;,&quot;year&quot;:2023,&quot;focus&quot;:&quot;Trace one transition from each of two robots into the training format. Compare the evaluation setups for cross-robot and single-robot training.&quot;,&quot;boundary&quot;:&quot;A shared schema leaves frame conventions, control rates and gripper interfaces to be checked separately.&quot;},{&quot;title&quot;:&quot;Octo: An Open-Source Generalist Robot Policy&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2405.12213&quot;,&quot;year&quot;:2024,&quot;focus&quot;:&quot;Locate observation tokenizers, the shared Transformer and action readouts. Track which components need adaptation for a different camera or controller.&quot;,&quot;boundary&quot;:&quot;Flexible inputs and outputs do not establish tolerance to arbitrary missing sensors at deployment.&quot;}],&quot;topics&quot;:[[&quot;cross-action-semantics&quot;,&quot;Action semantics&quot;,0,&quot;Label the quantity, frame and unit of the first action component on two robots. Which missing convention would prevent pooling them?&quot;],[&quot;cross-observation-mask&quot;,&quot;Missing-modality mask&quot;,1,&quot;Sketch a missing wrist camera and a valid black frame. Mark where a sensor-availability flag should be preserved.&quot;],[&quot;cross-rate-resampling&quot;,&quot;Temporal alignment&quot;,0,&quot;Compare 0.2 s at 5 and 20 Hz. Count action intervals and explain how repeating a displacement increment changes total travel.&quot;],[&quot;cross-normalize-feasibility&quot;,&quot;Normalization and embodiment limits&quot;,1,&quot;Follow a readout through inverse normalization, unit conversion and range checks. Mark parameters that depend on the target robot.&quot;]]},&quot;planning-task-and-motion&quot;:{&quot;name&quot;:&quot;Task and motion composition&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;PDDLStream: Integrating Symbolic Planners and Blackbox Samplers via Optimistic Adaptive Planning&quot;,&quot;url&quot;:&quot;https://ojs.aaai.org/index.php/ICAPS/article/view/6739&quot;,&quot;year&quot;:2020,&quot;focus&quot;:&quot;Pair a symbolic pick action with a sampler that supplies a pose or trajectory. Trace how the planner uses a certified fact.&quot;,&quot;boundary&quot;:&quot;Feasibility depends on the sampler and model. A finite sequence of failed samples cannot rule out a solution.&quot;},{&quot;title&quot;:&quot;Do As I Can, Not As I Say: Grounding Language in Robotic Affordances&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2204.01691&quot;,&quot;year&quot;:2022,&quot;focus&quot;:&quot;Follow how SayCan combines language relevance with a value estimate of skill feasibility to select the next skill.&quot;,&quot;boundary&quot;:&quot;The score ranks skills. Completion must still be observed after the selected skill runs.&quot;}],&quot;topics&quot;:[[&quot;tamp-precondition-effect&quot;,&quot;Preconditions and effects&quot;,0,&quot;Write two preconditions for picking up a cup and one observable effect. Identify the fact that requires a geometric check.&quot;],[&quot;tamp-geometric-binding&quot;,&quot;Geometric grounding&quot;,0,&quot;Decompose a feasible pick into grasp pose, IK and collision-free motion. Specify what each sampler returns.&quot;],[&quot;tamp-affordance-ranking&quot;,&quot;Affordance-weighted skill selection&quot;,1,&quot;Assign relevance scores of 0.9 and 0.5 and feasibility scores of 0.2 and 0.8. Multiply each pair and inspect the ranking.&quot;],[&quot;tamp-blocker-reordering&quot;,&quot;Task-motion coupling&quot;,0,&quot;A box blocks the cup. Compare a direct pick with moving the box first and mark the geometric check that changes the order.&quot;]]},&quot;planning-reasoning-recovery&quot;:{&quot;name&quot;:&quot;Embodied reasoning, monitoring, and recovery&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Inner Monologue: Embodied Reasoning through Planning with Language Models&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2207.05608&quot;,&quot;year&quot;:2022,&quot;focus&quot;:&quot;Follow a failure example. Separate the instruction, scene description and success feedback, then see how feedback changes the next plan.&quot;,&quot;boundary&quot;:&quot;Feedback may change a plan even when a detector is wrong. The timing and retry rules below are design exercises.&quot;}],&quot;topics&quot;:[[&quot;recovery-state-grounding&quot;,&quot;Grounded state and freshness&quot;,0,&quot;Write feedback from an old frame and a post-grasp frame. Which observation supports the claim that the cup was lifted?&quot;],[&quot;recovery-monitor-hysteresis&quot;,&quot;Persistence and hysteresis&quot;,0,&quot;Given 0, 1, 0, 1, 1, 1, compare the first trigger for one-frame success and three consecutive positives.&quot;],[&quot;recovery-bounded-retries&quot;,&quot;Bounded recovery&quot;,0,&quot;Give the failure branch two retries. Draw the point where unchanged observations lead to relocalization or termination.&quot;],[&quot;recovery-causal-diagnosis&quot;,&quot;Failure localization&quot;,0,&quot;Inject one error each in perception, skill selection and execution. Identify the earliest signal that distinguishes them.&quot;]]},&quot;task-manipulation&quot;:{&quot;name&quot;:&quot;Manipulation and imitation-learning systems&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1703.09312&quot;,&quot;year&quot;:2017,&quot;focus&quot;:&quot;Trace synthetic depth observations, parallel-jaw grasps and analytic labels. Distinguish label generation from candidate scoring at inference.&quot;,&quot;boundary&quot;:&quot;A grasp score is tied to the gripper and task. Approach, transport and release need separate tests.&quot;},{&quot;title&quot;:&quot;Integrating and Evaluating Visuo-tactile Sensing with Haptic Feedback for Teleoperated Robot Manipulation&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2404.19585&quot;,&quot;year&quot;:2024,&quot;focus&quot;:&quot;Trace feedback from tactile sensing to the operator. Separate normal force, shear and slip in the evaluation.&quot;,&quot;boundary&quot;:&quot;These haptic feedback experiments do not determine stiffness gains for an autonomous controller.&quot;},{&quot;title&quot;:&quot;What Matters in Learning from Offline Human Demonstrations for Robot Manipulation&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2108.03298&quot;,&quot;year&quot;:2021,&quot;focus&quot;:&quot;Choose a placement in a multistage task. Separate demonstration quality, training objective and episode success.&quot;,&quot;boundary&quot;:&quot;One correct stage leaves subsequent steps of the episode untested.&quot;}],&quot;topics&quot;:[[&quot;manipulation-pregrasp&quot;,&quot;Pre-grasp approach&quot;,0,&quot;Draw identical final grasps with one approach blocked by a table edge. What feasibility test is missing after scoring?&quot;],[&quot;manipulation-friction-grasp&quot;,&quot;Frictional grasp support&quot;,0,&quot;Hold grip force fixed and lower friction from 0.5 to 0.3 in the lesson model. Compare the tangential load limit with the unchanged pose.&quot;],[&quot;manipulation-compliance&quot;,&quot;Compliance and impedance&quot;,1,&quot;Double linear contact stiffness at the same indentation. Predict the normal force change and name the extra observation needed to detect slip.&quot;],[&quot;manipulation-release-verification&quot;,&quot;Placement and release verification&quot;,2,&quot;Split placement into arrival, release and settling. Score an episode where the gripper arrives but the object rolls away.&quot;]]},&quot;task-dexterity-teleoperation&quot;:{&quot;name&quot;:&quot;Dexterity, retargeting, and teleoperation&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;DexMachina: Functional Retargeting for Bimanual Dexterous Manipulation&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2505.24853&quot;,&quot;year&quot;:2025,&quot;focus&quot;:&quot;Start with the target articulated-object state. Track the curriculum as virtual object controllers weaken and the policy takes over.&quot;,&quot;boundary&quot;:&quot;Functional tracking concerns object states. Report any remaining assistance and distinguish simulation from hardware.&quot;},{&quot;title&quot;:&quot;SPIDER: Scalable Physics-Informed Dexterous Retargeting&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2511.09484&quot;,&quot;year&quot;:2025,&quot;focus&quot;:&quot;Separate the task reference from human motion and the robot trajectory produced by sampling. Locate where physics changes the candidates.&quot;,&quot;boundary&quot;:&quot;A physics-based trajectory and a feedback policy are different outputs. Execution errors need their own evaluation.&quot;},{&quot;title&quot;:&quot;AnyTeleop: A General Vision-Based Dexterous Robot Arm-Hand Teleoperation System&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2307.04577&quot;,&quot;year&quot;:2023,&quot;focus&quot;:&quot;Trace camera input through hand estimation, retargeting and arm motion to execution. Identify what can be shared when the hand changes.&quot;,&quot;boundary&quot;:&quot;Tracking, communication and execution also affect teleoperation. System performance does not isolate a joint solver.&quot;}],&quot;topics&quot;:[[&quot;dex-retarget-objective&quot;,&quot;Kinematic retargeting objective&quot;,0,&quot;For opening a box, list fingertip and lid-angle errors. Construct a case where fingertips follow the demonstration but the lid stays shut.&quot;],[&quot;dex-constraint-projection&quot;,&quot;Joint and self-collision feasibility&quot;,1,&quot;Check contact and object tracking on two trajectories with similar geometric error. Identify the first penetration, slip or lost contact.&quot;],[&quot;dex-filter-lag&quot;,&quot;Smoothing versus lag&quot;,2,&quot;Smooth the same pinch with two coefficients. Measure stationary jitter and first closure time. Do both improve?&quot;],[&quot;dex-end-to-end-latency&quot;,&quot;End-to-end teleoperation latency&quot;,2,&quot;Timestamp exposure, pose completion, retargeting completion and actuator response. How much delay does solver time omit?&quot;]]},&quot;task-navigation&quot;:{&quot;name&quot;:&quot;Navigation and mobile embodied agents&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Efficient Dense Frontier Detection for 2D Graph SLAM Based on Occupancy Grid Submaps&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1902.11061&quot;,&quot;year&quot;:2019,&quot;focus&quot;:&quot;Inspect the frontier between explored and unknown cells. Compare submap poses and frontier validity before and after loop closure.&quot;,&quot;boundary&quot;:&quot;A frontier still needs a feasible route from the robot.&quot;},{&quot;title&quot;:&quot;The Dynamic Window Approach to Collision Avoidance&quot;,&quot;url&quot;:&quot;https://publications.ri.cmu.edu/the-dynamic-window-approach-to-collision-avoidance&quot;,&quot;year&quot;:1997,&quot;focus&quot;:&quot;Separate velocities reachable in a short interval from those admitting a stop before an obstacle. Trace heading and clearance into scoring.&quot;,&quot;boundary&quot;:&quot;Local velocity selection depends on current models and observations. It does not establish global reachability.&quot;}],&quot;topics&quot;:[[&quot;navigation-occupancy-unknown&quot;,&quot;Occupancy and unknown space&quot;,0,&quot;Draw a three-state grid. Mark known free cells adjacent to unknown space. Explain why relabeling unknown cells as free erases frontiers.&quot;],[&quot;navigation-odometry-drift&quot;,&quot;Odometry drift and localization&quot;,0,&quot;Draw a loop with residual odometry drift. Distinguish the submap poses to update from measurements inside each submap.&quot;],[&quot;navigation-footprint-inflation&quot;,&quot;Footprint and clearance&quot;,1,&quot;Compare two circular bases following the same centerline. Mark a velocity candidate lost to the larger footprint.&quot;],[&quot;navigation-global-local&quot;,&quot;Global planning and local control&quot;,1,&quot;Draw a U-shaped obstacle. Compare the global detour with the velocities available now and explain the conflict.&quot;],[&quot;navigation-stopping-distance&quot;,&quot;Reaction and braking distance&quot;,1,&quot;In the worked example, add travel during a 0.1 s sensing delay to ideal braking distance. Compare the surviving candidates.&quot;]]},&quot;task-locomotion-humanoids&quot;:{&quot;name&quot;:&quot;Locomotion, balance, and humanoid systems&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Capture Point: A Step toward Humanoid Push Recovery&quot;,&quot;url&quot;:&quot;https://doi.org/10.1109/ICHR.2006.321385&quot;,&quot;year&quot;:2006,&quot;focus&quot;:&quot;Compare states with equal center-of-mass positions but different velocities. Trace why the simplified pendulum may need a recovery step.&quot;,&quot;boundary&quot;:&quot;Capture depends on model assumptions. Foot placement also depends on reach, contact and joint limits.&quot;},{&quot;title&quot;:&quot;Learning agile and dynamic motor skills for legged robots&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1901.08652&quot;,&quot;year&quot;:2019,&quot;focus&quot;:&quot;Follow the ANYmal actuator model from simulation training to real execution. Compare policy targets with joint responses.&quot;,&quot;boundary&quot;:&quot;Quadruped results need separate validation for a biped. The contact exercises use the course model.&quot;}],&quot;topics&quot;:[[&quot;locomotion-support-polygon&quot;,&quot;Static support polygon&quot;,0,&quot;Keep the center projection inside support and increase horizontal speed. Compare static support with the capture point.&quot;],[&quot;locomotion-capture-point&quot;,&quot;Capture point in the LIP model&quot;,0,&quot;Hold height and position fixed and reverse horizontal velocity. Draw both capture points relative to the support foot.&quot;],[&quot;locomotion-friction-cone&quot;,&quot;Friction cone&quot;,1,&quot;Resolve a stance contact force into normal and tangential parts. Which inequality should be checked after reducing friction?&quot;],[&quot;locomotion-contact-schedule&quot;,&quot;Hybrid contact phases&quot;,1,&quot;Mark stance and swing for each foot over a gait cycle. Remove any fictitious support from swing feet and recompute net force.&quot;],[&quot;locomotion-actuator-limits&quot;,&quot;Actuator saturation and tracking&quot;,1,&quot;Align target and measured joint traces. What additional log would distinguish lag from torque saturation?&quot;]]},&quot;eval-task-metrics&quot;:{&quot;name&quot;:&quot;Task metrics and failure taxonomies&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;On Evaluation of Embodied Navigation Agents&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1807.06757&quot;,&quot;year&quot;:2018,&quot;focus&quot;:&quot;Identify the success indicator, shortest path and actual path in SPL. Score success first and then the efficiency of successful paths.&quot;,&quot;boundary&quot;:&quot;Navigation metrics depend on the task. Manipulation needs its own definition of success and cost.&quot;},{&quot;title&quot;:&quot;The Tail at Scale&quot;,&quot;url&quot;:&quot;https://research.google/pubs/the-tail-at-scale/&quot;,&quot;year&quot;:2013,&quot;focus&quot;:&quot;Study how slow responses affect a request involving many components. Time the segments of a robot observation-to-action path.&quot;,&quot;boundary&quot;:&quot;The paper concerns large services. Estimate robot-cycle percentiles and deadlines from your own logs.&quot;}],&quot;topics&quot;:[[&quot;metric-success-definition&quot;,&quot;Operational success criterion&quot;,0,&quot;Compare stopping inside the goal radius with merely passing through. Specify whether a stop is required before counting successes.&quot;],[&quot;metric-stage-failures&quot;,&quot;Failure taxonomy&quot;,0,&quot;Partition episodes into never arrived, arrived without stopping and stopped successfully. Check whether counts sum to the episode count.&quot;],[&quot;metric-success-efficiency&quot;,&quot;Success weighted by path length&quot;,0,&quot;Both trials succeed. The shortest path is 4 m and the actual paths are 4 and 8 m. Calculate each contribution and mean SPL.&quot;],[&quot;metric-tail-latency&quot;,&quot;Tail latency and deadlines&quot;,1,&quot;Create 98 frames at 10 ms and two at 200 ms. Compare the mean with nearest-rank P99 and count frames over 50 ms.&quot;]]},&quot;eval-generalization-robustness&quot;:{&quot;name&quot;:&quot;Generalization, robustness, and distribution shift&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;THE COLOSSEUM: A Benchmark for Evaluating Generalization for Robotic Manipulation&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2402.08191&quot;,&quot;year&quot;:2024,&quot;focus&quot;:&quot;Choose a variation axis. Trace how standard and perturbed scenes are compared and inspect the differences across tasks.&quot;,&quot;boundary&quot;:&quot;The simulated variations bound the test. Results depend on the scenes, models and protocol.&quot;},{&quot;title&quot;:&quot;What Matters in Learning from Offline Human Demonstrations for Robot Manipulation&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2108.03298&quot;,&quot;year&quot;:2021,&quot;focus&quot;:&quot;Record tasks, demonstrators and data quality before examining closed-loop scores. Separate task difficulty from demonstration quality.&quot;,&quot;boundary&quot;:&quot;Frames within a demonstration are correlated. The episode-level split below is a course audit exercise.&quot;}],&quot;topics&quot;:[[&quot;generalization-holdout-axis&quot;,&quot;Holdout factors&quot;,0,&quot;Make separate tests for a new color and a new object of the same color. State the generalization claim each supports.&quot;],[&quot;generalization-interpolation-ood&quot;,&quot;Interpolation versus extrapolation&quot;,0,&quot;Draw the position range used for training. Place a new point inside and outside that range and report the groups separately.&quot;],[&quot;generalization-robustness-curve&quot;,&quot;Perturbation response&quot;,0,&quot;Pick one continuous variation and fix tasks and initial states. Plot successes and denominators over four levels. Where does performance drop?&quot;],[&quot;generalization-leakage&quot;,&quot;Episode-level data leakage&quot;,1,&quot;Check if neighboring frames from one demonstration cross splits. Split by episode ID and compare validation error.&quot;]]},&quot;eval-statistics-ablations&quot;:{&quot;name&quot;:&quot;Statistics, ablations, and negative results&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Probable Inference, the Law of Succession, and Statistical Inference&quot;,&quot;url&quot;:&quot;https://doi.org/10.1080/01621459.1927.10502953&quot;,&quot;year&quot;:1927,&quot;focus&quot;:&quot;Start from successes and independent trials. Compare the sample proportion with the inverted score interval, especially near perfect success.&quot;,&quot;boundary&quot;:&quot;The binomial model assumes independent trials with a common probability. Consecutive video frames share an episode.&quot;},{&quot;title&quot;:&quot;Deep Reinforcement Learning at the Edge of the Statistical Precipice&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2108.13264&quot;,&quot;year&quot;:2021,&quot;focus&quot;:&quot;Count runs per task. Inspect interval estimates from stratified bootstrapping, performance profiles and the interquartile mean alongside point scores.&quot;,&quot;boundary&quot;:&quot;Aggregate uncertainty across tasks and a binomial interval for one task estimate different quantities.&quot;},{&quot;title&quot;:&quot;Deep Reinforcement Learning that Matters&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1709.06560&quot;,&quot;year&quot;:2017,&quot;focus&quot;:&quot;Inspect variation due to seeds, hyperparameters and implementations. Compare budgets before attributing score gaps to algorithms.&quot;,&quot;boundary&quot;:&quot;The two-factor and repeated-selection exercises below use course examples.&quot;}],&quot;topics&quot;:[[&quot;statistics-denominator-unit&quot;,&quot;Unit of analysis&quot;,0,&quot;Ten independent grasps each produce 100 frames and eight grasps succeed. Explain the denominator in the Wilson interval.&quot;],[&quot;statistics-wilson-interval&quot;,&quot;Binomial uncertainty and Wilson interval&quot;,0,&quot;Compare 95% intervals for 8/10 and 80/100. Change the first to 10/10 and inspect whether its lower bound reaches one.&quot;],[&quot;statistics-paired-seeds&quot;,&quot;Paired evaluation&quot;,1,&quot;Evaluate two methods on matched initial scenes. Compute within-scene differences and explain why resampling should preserve pairs.&quot;],[&quot;statistics-factorial-ablation&quot;,&quot;Factorial ablation and interaction&quot;,2,&quot;Cross data augmentation with residual correction in four runs. Compare the residual gain with and without augmentation.&quot;],[&quot;statistics-multiple-testing&quot;,&quot;Multiple comparisons&quot;,2,&quot;Assume ten independent tests with true nulls and a 0.05 false positive rate. Evaluate 1 − 0.95¹⁰ for at least one false positive.&quot;],[&quot;statistics-negative-runs&quot;,&quot;Negative results and survivor bias&quot;,2,&quot;Record budget, seed, exit reason and score per run. Contrast what the best run and the full set allow you to conclude.&quot;]]},&quot;deploy-sim-to-real&quot;:{&quot;name&quot;:&quot;System identification and Sim-to-Real&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Sim-to-Real: Learning Agile Locomotion For Quadruped Robots&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1804.10332&quot;,&quot;year&quot;:2018,&quot;focus&quot;:&quot;Separate system identification, actuator modeling and latency simulation from randomization and perturbation training. Match each to an error source.&quot;,&quot;boundary&quot;:&quot;The evaluated quadruped and gaits bound the reported results. Other embodiments require new identification and evaluation.&quot;},{&quot;title&quot;:&quot;Sim-to-Real Transfer of Robotic Control with Dynamics Randomization&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1710.06537&quot;,&quot;year&quot;:2017,&quot;focus&quot;:&quot;Trace changes in simulated dynamics during training and the policy evaluation on a real task. List variables directly visible to the policy.&quot;,&quot;boundary&quot;:&quot;The distribution covers finite variation. Wider training ranges may also make learning harder.&quot;}],&quot;topics&quot;:[[&quot;simreal-identification&quot;,&quot;System identification&quot;,0,&quot;Replay one input sequence. Compare rising edges and steady values across simulation and hardware and list parameters to identify.&quot;],[&quot;simreal-delay-identification&quot;,&quot;Delay identification&quot;,0,&quot;Align command and response. For an offset of three 10 ms samples, estimate delay before comparing amplitudes.&quot;],[&quot;simreal-domain-randomization&quot;,&quot;Domain randomization&quot;,1,&quot;Choose a dynamics parameter. Specify its nominal value, training range and held-out test range. Identify observations supporting the bounds.&quot;],[&quot;simreal-residual-validation&quot;,&quot;Held-out sim-to-real residuals&quot;,0,&quot;Fit latency on one trace. Compare phase and magnitude residuals before and after correction on a separate trace.&quot;]]},&quot;deploy-hardware-gates&quot;:{&quot;name&quot;:&quot;Hardware evidence and operational safety&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Evaluating Real-World Robot Manipulation Policies in Simulation&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2405.05941&quot;,&quot;year&quot;:2024,&quot;focus&quot;:&quot;Follow SIMPLER&#x27;s paired simulated and real evaluations. Distinguish agreement in policy ranking from agreement in absolute success rates.&quot;,&quot;boundary&quot;:&quot;Observed correlations apply within the evaluation scope. Camera, robot or task changes call for a new comparison.&quot;},{&quot;title&quot;:&quot;safe-control-gym: a Unified Benchmark Suite for Safe Learning-based Control and Reinforcement Learning in Robotics&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2109.06325&quot;,&quot;year&quot;:2021,&quot;focus&quot;:&quot;List objectives, constraints and disturbances separately. Check how a high-return controller might still violate a constraint.&quot;,&quot;boundary&quot;:&quot;Simulated benchmarks compare constraint behavior. They cannot authorize hardware operation.&quot;},{&quot;title&quot;:&quot;Challenges of Real-World Reinforcement Learning&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1904.12901&quot;,&quot;year&quot;:2019,&quot;focus&quot;:&quot;Separate sensing delays, actuation delays and environment changes. Check which metrics expose tail behavior and violations.&quot;,&quot;boundary&quot;:&quot;The paper frames real-world challenges. The log exercise below is limited to simulated events.&quot;}],&quot;topics&quot;:[[&quot;hardware-evidence-axes&quot;,&quot;Evidence level and execution environment&quot;,0,&quot;Label a simulated replay and a hardware run by environment, control mode and success criterion. Which fields determine comparability?&quot;],[&quot;hardware-command-admission&quot;,&quot;Command admission&quot;,1,&quot;Find a high-return action violating a constraint in an offline log. Record policy output, constraint result and applied value separately.&quot;],[&quot;hardware-watchdog&quot;,&quot;Watchdog and fail-safe transition&quot;,2,&quot;Compare a missed grasp with a stale observation or command in simulated logs. Which timestamps distinguish task failure from a communication fault?&quot;],[&quot;hardware-change-provenance&quot;,&quot;Change control and evidence provenance&quot;,0,&quot;Change the camera calibration in a paired evaluation. Identify records tied to the old projection and list comparisons that need repeating.&quot;]]},&quot;lab-01-machine-learning&quot;:{&quot;name&quot;:&quot;Machine learning and data&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;WILDS: A Benchmark of in-the-Wild Distribution Shifts&quot;,&quot;url&quot;:&quot;https://proceedings.mlr.press/v139/koh21a.html&quot;,&quot;year&quot;:2021,&quot;focus&quot;:&quot;See how WILDS splits data by conditions such as collection site and separates in-domain performance from generalization.&quot;,&quot;boundary&quot;:&quot;Splitting robot demonstrations by room adapts the benchmark’s evaluation idea to robotics.&quot;}],&quot;topics&quot;:[[&quot;lab-01-machine-learning&quot;,&quot;Machine learning and data&quot;,0,&quot;Given ten demonstrations in each of three rooms, compare a random trajectory split with a held-out room. State what each test measures.&quot;]]},&quot;lab-02-gradients&quot;:{&quot;name&quot;:&quot;Gradients and backpropagation&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Learning representations by back-propagating errors&quot;,&quot;url&quot;:&quot;https://doi.org/10.1038/323533a0&quot;,&quot;year&quot;:1986,&quot;focus&quot;:&quot;Trace output error back one layer and see how downstream weights affect a hidden unit’s gradient.&quot;,&quot;boundary&quot;:&quot;Finite differences can spot-check backpropagation but are costly for every parameter in a large model.&quot;}],&quot;topics&quot;:[[&quot;lab-02-gradients&quot;,&quot;Gradients and backpropagation&quot;,0,&quot;For y = b × a × x with x = 2, a = 1 and b = 3, perturb a by ±0.001. Check the derivative of y with respect to a by a central difference.&quot;]]},&quot;lab-03-training&quot;:{&quot;name&quot;:&quot;Training engineering&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Decoupled Weight Decay Regularization&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1711.05101&quot;,&quot;year&quot;:2017,&quot;focus&quot;:&quot;Compare the Adam and AdamW updates and locate whether the decay term passes through adaptive gradient scaling.&quot;,&quot;boundary&quot;:&quot;Identical regularization coefficients can produce different parameter changes across optimizers.&quot;}],&quot;topics&quot;:[[&quot;lab-03-training&quot;,&quot;Training engineering&quot;,0,&quot;Sketch two equal weights with different gradient histories. Mark where the L2 penalty and decoupled decay enter each update.&quot;]]},&quot;lab-04-representations&quot;:{&quot;name&quot;:&quot;Representations and models&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Learning Transferable Visual Models From Natural Language Supervision&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2103.00020&quot;,&quot;year&quot;:2021,&quot;focus&quot;:&quot;Read CLIP’s batch similarity matrix and trace a matched pair through image-to-text and text-to-image retrieval.&quot;,&quot;boundary&quot;:&quot;Image–text scores capture semantic alignment. Grasp poses require additional spatial information and control signals.&quot;}],&quot;topics&quot;:[[&quot;lab-04-representations&quot;,&quot;Representations and models&quot;,0,&quot;Pair red and blue cup images with captions in a 2 × 2 similarity table. Swap the caption columns and relabel the correct match in each row.&quot;]]},&quot;lab-05-imitation&quot;:{&quot;name&quot;:&quot;Imitation learning&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning&quot;,&quot;url&quot;:&quot;https://proceedings.mlr.press/v15/ross11a.html&quot;,&quot;year&quot;:2011,&quot;focus&quot;:&quot;Trace how DAgger collects states visited with learner participation, queries expert labels and aggregates them for retraining.&quot;,&quot;boundary&quot;:&quot;Recovery labels for states off the demonstration path require a reliable expert.&quot;}],&quot;topics&quot;:[[&quot;lab-05-imitation&quot;,&quot;Imitation learning&quot;,0,&quot;Offset a simulated gripper 2 cm from the cup center. Write the learner and expert actions and circle the state and label to add to training.&quot;]]},&quot;lab-06-generative-policies&quot;:{&quot;name&quot;:&quot;Generative policies&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Diffusion Policy: Visuomotor Policy Learning via Action Diffusion&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2303.04137&quot;,&quot;year&quot;:2023,&quot;focus&quot;:&quot;Trace conditional denoising into a full action sequence and locate the next observation in receding-horizon execution.&quot;,&quot;boundary&quot;:&quot;Denoising iterations, predicted actions and executed actions count different processes.&quot;}],&quot;topics&quot;:[[&quot;lab-06-generative-policies&quot;,&quot;Generative policies&quot;,0,&quot;Suppose 10 denoising iterations produce 8 actions and only 3 execute. Draw computation and control timelines, marking the next observation and the 5 unused actions.&quot;]]},&quot;lab-07-rl-evaluation&quot;:{&quot;name&quot;:&quot;Reinforcement learning and evaluation&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Time Limits in Reinforcement Learning&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1712.00378&quot;,&quot;year&quot;:2017,&quot;focus&quot;:&quot;Compare a task-defined deadline with a training cutoff and see how they affect value targets.&quot;,&quot;boundary&quot;:&quot;Whether to bootstrap depends on the task definition. A single end flag can hide the distinction.&quot;}],&quot;topics&quot;:[[&quot;lab-07-rl-evaluation&quot;,&quot;Reinforcement learning and evaluation&quot;,0,&quot;Use reward 1, discount 0.9 and next-state value 4. Compute one-step targets for true termination and a sampling cutoff in a continuing task.&quot;]]},&quot;lab-08-contact-retargeting&quot;:{&quot;name&quot;:&quot;Contact, retargeting, and residuals&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Residual Reinforcement Learning for Robot Control&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1812.03201&quot;,&quot;year&quot;:2018,&quot;focus&quot;:&quot;Trace how a base controller and a learned residual combine into a command during contact-rich manipulation.&quot;,&quot;boundary&quot;:&quot;Using a retargeted human trajectory as the base is a course extension requiring separate contact and stability tests.&quot;}],&quot;topics&quot;:[[&quot;lab-08-contact-retargeting&quot;,&quot;Contact, retargeting, and residuals&quot;,0,&quot;In one frame, combine a 5 mm base displacement with a −2 mm residual. Design a slip comparison with the residual disabled.&quot;]]},&quot;lab-09-vla-systems&quot;:{&quot;name&quot;:&quot;VLA systems and evaluation&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2307.15818&quot;,&quot;year&quot;:2023,&quot;focus&quot;:&quot;See how RT-2 tokenizes actions and co-fine-tunes on web vision–language data and robot demonstrations.&quot;,&quot;boundary&quot;:&quot;Semantic understanding and reliable grasp execution need separate evaluation.&quot;}],&quot;topics&quot;:[[&quot;lab-09-vla-systems&quot;,&quot;VLA systems and evaluation&quot;,0,&quot;For “place the red cup on the left tray,” score object choice, pickup and placement separately. Grade a run that picks the correct cup but misses the tray.&quot;]]},&quot;lab-frames-guide&quot;:{&quot;name&quot;:&quot;Coordinate frames&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;A micro Lie theory for state estimation in robotics&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1812.01537&quot;,&quot;year&quot;:2018,&quot;focus&quot;:&quot;Read the rigid transform of a point and its inverse. Use the sensor origin to see why the inverse rotates the translation term too.&quot;,&quot;boundary&quot;:&quot;With a fixed transform both frames describe one point. Turning the sensor also moves a point attached to it.&quot;}],&quot;topics&quot;:[[&quot;lab-frames-guide&quot;,&quot;Coordinate frames&quot;,0,&quot;Keep the default translation and turn from 90° to 0°. For each world point, subtract the origin offset and undo the rotation. Check that both recover (1, 0) m locally.&quot;]]},&quot;lab-kinematics-guide&quot;:{&quot;name&quot;:&quot;Arm kinematics&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Manipulability of Robotic Mechanisms&quot;,&quot;url&quot;:&quot;https://doi.org/10.1177/027836498500400201&quot;,&quot;year&quot;:1985,&quot;focus&quot;:&quot;Follow the unit ball of joint rates through the Jacobian. Sketch its planar ellipse and distinguish a rotation from a shortening of the minor axis.&quot;,&quot;boundary&quot;:&quot;For this two-by-two position Jacobian the absolute determinant scales area. Its value alone cannot identify the hardest direction of motion.&quot;}],&quot;topics&quot;:[[&quot;lab-kinematics-guide&quot;,&quot;Arm kinematics&quot;,0,&quot;Hold the elbow at 90° and turn the shoulder from 0° to 90°. Compare tip position and determinant. Then straighten the elbow and draw the surviving line of instantaneous motion.&quot;]]},&quot;lab-control-guide&quot;:{&quot;name&quot;:&quot;Feedback control&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Integrator Windup and How to Avoid It&quot;,&quot;url&quot;:&quot;https://doi.org/10.23919/ACC.1989.4790464&quot;,&quot;year&quot;:1989,&quot;focus&quot;:&quot;Trace the anti-windup loop. Locate the difference between controller demand and actuator output and follow its effect on the integral state.&quot;,&quot;boundary&quot;:&quot;The lab uses PD control with no integral term. It shows force clipping. Integral buildup and anti-windup recovery require an additional state.&quot;}],&quot;topics&quot;:[[&quot;lab-control-guide&quot;,&quot;Feedback control&quot;,0,&quot;Set zero delay and keep Kd at 7.8. Raise Kp from 16 to 64. Compute how far each initial demand exceeds the 10 N cap and compare the percentage of time in saturation.&quot;]]},&quot;lab-timing-guide&quot;:{&quot;name&quot;:&quot;Action timing&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Diffusion Policy: Visuomotor Policy Learning via Action Diffusion&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2303.04137&quot;,&quot;year&quot;:2023,&quot;focus&quot;:&quot;In the receding-horizon diagram, circle the generated sequence and its executed prefix. Mark when the next observation enters planning.&quot;,&quot;boundary&quot;:&quot;The lab schedules inference and execution sequentially with fixed inference latency. Its observation ages apply to that schedule.&quot;}],&quot;topics&quot;:[[&quot;lab-timing-guide&quot;,&quot;Action timing&quot;,0,&quot;Keep 16 predicted steps, 100 ms of inference and 50 ms per step. Execute 8 steps instead of 4. Explain why observation age at the last step’s start rises from 250 to 450 ms.&quot;]]},&quot;lab-evaluation-guide&quot;:{&quot;name&quot;:&quot;Statistical evaluation&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Probable Inference, the Law of Succession, and Statistical Inference&quot;,&quot;url&quot;:&quot;https://doi.org/10.1080/01621459.1927.10502953&quot;,&quot;year&quot;:1927,&quot;focus&quot;:&quot;Follow Wilson’s inversion from a candidate success probability to a range compatible with the observed counts. Examine why a perfect run still has a lower bound below 100%.&quot;,&quot;boundary&quot;:&quot;The width captures sampling uncertainty under independent trials with a common success probability. Counting frames from one episode inflates the trial count.&quot;}],&quot;topics&quot;:[[&quot;lab-evaluation-guide&quot;,&quot;Statistical evaluation&quot;,0,&quot;Enter 10 wins in 10 trials, then 100 in 100. Record both 95% lower bounds. Which interval excludes a 90% success probability?&quot;]]},&quot;lab-contact-guide&quot;:{&quot;name&quot;:&quot;Contact and residual correction&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;A direct method for trajectory optimization of rigid bodies through contact&quot;,&quot;url&quot;:&quot;https://doi.org/10.1177/0278364913506757&quot;,&quot;year&quot;:2014,&quot;focus&quot;:&quot;Read the planar contact constraints and pair each normal load with its tangential friction bound. Predict which finger reaches its bound first under an eccentric load.&quot;,&quot;boundary&quot;:&quot;The lab sets the residual by hand and assumes both contacts exist. Static margins test one grasp pose. The paper also solves for contact modes along a trajectory.&quot;}],&quot;topics&quot;:[[&quot;lab-contact-guide&quot;,&quot;Contact and residual correction&quot;,0,&quot;Use the default residual to get 2.3 N per finger. In the offset example shift the center of mass 20 mm right. Explain why the right finger lacks about 0.322 N of friction despite a positive total margin.&quot;]]},&quot;lab-vla-guide&quot;:{&quot;name&quot;:&quot;VLA action contract and timing&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;OpenVLA: An Open-Source Vision-Language-Action Model&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2406.09246&quot;,&quot;year&quot;:2024,&quot;focus&quot;:&quot;Read how OpenVLA uses per-dimension training quantiles to set action bins. Track a translation channel from a bin index to physical displacement.&quot;,&quot;boundary&quot;:&quot;The lab rescales a continuous value over symmetric bounds. Decoding a discrete action also requires model bins, dataset statistics and a coordinate frame.&quot;}],&quot;topics&quot;:[[&quot;lab-vla-guide&quot;,&quot;VLA action contract and timing&quot;,0,&quot;Hold uₓ at 0.5 and widen the range from ±20 to ±40 mm. Verify that displacement doubles from 10 to 20 mm. Then increase only inference latency and identify which timing readings change.&quot;]]},&quot;lab-32-vla-attention-lab&quot;:{&quot;name&quot;:&quot;Token and attention (Chinese)&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Attention Is All You Need&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1706.03762&quot;,&quot;year&quot;:2017,&quot;focus&quot;:&quot;Follow scaled dot-product attention in Section 3.2.1 from queries and keys to weights and value vectors.&quot;,&quot;boundary&quot;:&quot;The three-position example isolates one weighted sum. A full model combines several heads across layers.&quot;}],&quot;topics&quot;:[[&quot;lab-32-vla-attention-lab&quot;,&quot;Token and attention (Chinese)&quot;,0,&quot;Set scaled scores to 0, 0, 0 and values to 1, 2, 6. Compute the output, mask the third position, renormalize and compare.&quot;]]},&quot;lab-33-il-action-generation&quot;:{&quot;name&quot;:&quot;ACT, diffusion and flow matching (Chinese)&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2304.13705&quot;,&quot;year&quot;:2023,&quot;focus&quot;:&quot;See how ACT predicts a chunk from one observation and combines predictions for the same execution time across observations.&quot;,&quot;boundary&quot;:&quot;ACT ensembles overlapping predictions. Diffusion denoising and flow integration take place within their respective generators.&quot;}],&quot;topics&quot;:[[&quot;lab-33-il-action-generation&quot;,&quot;ACT, diffusion and flow matching (Chinese)&quot;,0,&quot;Draw two three-step chunks starting one step apart. Circle two predictions for one instant, then show where a diffusion policy’s internal denoising step would occur.&quot;]]},&quot;lab-34-vla-chunk-handoff&quot;:{&quot;name&quot;:&quot;VLA chunk handoff&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Real-Time Execution of Action Chunking Flow Policies&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2506.07339&quot;,&quot;year&quot;:2025,&quot;focus&quot;:&quot;See how RTC generates a new chunk while executing the previous one and constrains inpainting with the committed prefix.&quot;,&quot;boundary&quot;:&quot;Timestamps identify stale actions. Smooth handoffs also depend on agreement between the two trajectories.&quot;}],&quot;topics&quot;:[[&quot;lab-34-vla-chunk-handoff&quot;,&quot;VLA chunk handoff&quot;,0,&quot;Draw a timeline with 50 ms control steps and 200 ms inference. Circle the steps covered by the old chunk and mark the earliest handoff.&quot;]]},&quot;lab-01-simulation-data&quot;:{&quot;name&quot;:&quot;Simulation and Data Generation&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;RLBench: The Robot Learning Benchmark &amp; Learning Environment&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1909.12271&quot;,&quot;year&quot;:2019,&quot;focus&quot;:&quot;Trace how the planner connects task waypoints to produce a demonstration with multiple camera views.&quot;,&quot;boundary&quot;:&quot;Multiple views of one demonstration share a single execution and count as one trial.&quot;}],&quot;topics&quot;:[[&quot;lab-01-simulation-data&quot;,&quot;Simulation and Data Generation&quot;,0,&quot;Reset one task twice and record three views per run. Give the six videos trajectory IDs and split by trajectory.&quot;]]},&quot;lab-02-vla-policy&quot;:{&quot;name&quot;:&quot;Vision-Language-Action Policy&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;OpenVLA: An Open-Source Vision-Language-Action Model&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2406.09246&quot;,&quot;year&quot;:2024,&quot;focus&quot;:&quot;Follow the image and instruction to discrete action tokens, then decode each dimension into a continuous command.&quot;,&quot;boundary&quot;:&quot;The same token can map to different physical commands under different dataset statistics and controllers.&quot;}],&quot;topics&quot;:[[&quot;lab-02-vla-policy&quot;,&quot;Vision-Language-Action Policy&quot;,0,&quot;Decode a bin centered at 0.5 using symmetric ranges of ±2 cm and ±6 cm. Compare the displacements.&quot;]]},&quot;lab-03-world-model-planning&quot;:{&quot;name&quot;:&quot;World Model and Model-Predictive Planning&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Learning Latent Dynamics for Planning from Pixels&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1811.04551&quot;,&quot;year&quot;:2018,&quot;focus&quot;:&quot;See how PlaNet rolls out candidate action sequences in latent space and refines them with the cross-entropy method.&quot;,&quot;boundary&quot;:&quot;Predicted returns can drift away from observed returns as the rollout horizon grows.&quot;}],&quot;topics&quot;:[[&quot;lab-03-world-model-planning&quot;,&quot;World Model and Model-Predictive Planning&quot;,0,&quot;Assign three candidates predicted returns of 4, 7 and 5. Mark the first action to execute and where the next observation enters replanning.&quot;]]},&quot;lab-04-rl-post-training&quot;:{&quot;name&quot;:&quot;Reinforcement Learning and Post-training&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Proximal Policy Optimization Algorithms&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1707.06347&quot;,&quot;year&quot;:2017,&quot;focus&quot;:&quot;Compare the two terms in the PPO clipped objective and track how the advantage sign changes which side clips.&quot;,&quot;boundary&quot;:&quot;Clipping limits the incentive from a sample without guaranteeing a bound on the policy’s KL divergence.&quot;}],&quot;topics&quot;:[[&quot;lab-04-rl-post-training&quot;,&quot;Reinforcement Learning and Post-training&quot;,0,&quot;Set the probability ratio to 1.3 and the clip width to 0.2. Try advantages of 1 and −1 and identify which term survives the minimum.&quot;]]},&quot;lab-05-rfm-cross-embodiment&quot;:{&quot;name&quot;:&quot;Robot Foundation Models and Cross-embodiment Adaptation&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Open X-Embodiment: Robotic Learning Datasets and RT-X Models&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2310.08864&quot;,&quot;year&quot;:2023,&quot;focus&quot;:&quot;Trace multi-robot data into RT-X training and inspect how different platforms represent end-effector and gripper actions.&quot;,&quot;boundary&quot;:&quot;Equal-length vectors can use different frames, units and gripper conventions.&quot;}],&quot;topics&quot;:[[&quot;lab-05-rfm-cross-embodiment&quot;,&quot;Robot Foundation Models and Cross-embodiment Adaptation&quot;,0,&quot;Encode “move forward 2 cm and open the gripper” for two arms. Label each frame, distance unit and gripper sign.&quot;]]},&quot;lab-06-embodied-reasoning&quot;:{&quot;name&quot;:&quot;Embodied Reasoning and Task Planning&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Do As I Can, Not As I Say: Grounding Language in Robotic Affordances&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2204.01691&quot;,&quot;year&quot;:2022,&quot;focus&quot;:&quot;See how SayCan scores a step’s relevance with language and estimates its feasibility with a skill value function.&quot;,&quot;boundary&quot;:&quot;Selection is constrained by the available skills and the quality of feasibility estimates.&quot;}],&quot;topics&quot;:[[&quot;lab-06-embodied-reasoning&quot;,&quot;Embodied Reasoning and Task Planning&quot;,0,&quot;Two skills have language scores of 0.9 and 0.6 and feasibility scores of 0.2 and 0.8. Multiply each pair and explain the ranking change.&quot;]]},&quot;lab-07-sim-to-real&quot;:{&quot;name&quot;:&quot;Simulation-to-Real Deployment&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1703.06907&quot;,&quot;year&quot;:2017,&quot;focus&quot;:&quot;Inspect the randomized rendering conditions and the object localization errors on real images.&quot;,&quot;boundary&quot;:&quot;Visual transfer alone leaves friction and actuator dynamics unverified.&quot;}],&quot;topics&quot;:[[&quot;lab-07-sim-to-real&quot;,&quot;Simulation-to-Real Deployment&quot;,0,&quot;Fix the object and camera and vary lighting alone. Compare simulated and real localization errors to see whether their gap narrows.&quot;]]},&quot;lab-08-dexterous-retargeting&quot;:{&quot;name&quot;:&quot;Dexterous Hand Retargeting&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;SPIDER: Scalable Physics-Informed Dexterous Retargeting&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2511.09484&quot;,&quot;year&quot;:2025,&quot;focus&quot;:&quot;Trace how SPIDER’s sampling solver exploits task structure to convert human demonstrations into robot trajectories in simulation.&quot;,&quot;boundary&quot;:&quot;A feasible trajectory leaves policy performance from new initial states untested.&quot;}],&quot;topics&quot;:[[&quot;lab-08-dexterous-retargeting&quot;,&quot;Dexterous Hand Retargeting&quot;,0,&quot;Align the grasp and lift frames. Record fingertip distances, contact persistence and object pose error to spot a dropped object despite a close hand pose.&quot;]]},&quot;lab-09-perception-state-estimation&quot;:{&quot;name&quot;:&quot;Multimodal Perception and State Estimation&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;VINS-Mono: A Robust and Versatile Monocular Visual-Inertial State Estimator&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1708.03852&quot;,&quot;year&quot;:2017,&quot;focus&quot;:&quot;Trace how feature observations and preintegrated IMU measurements jointly constrain poses between keyframes.&quot;,&quot;boundary&quot;:&quot;Pose accuracy also depends on camera–IMU synchronization and extrinsic calibration.&quot;}],&quot;topics&quot;:[[&quot;lab-09-perception-state-estimation&quot;,&quot;Multimodal Perception and State Estimation&quot;,0,&quot;Draw 200 Hz IMU samples in a 50 ms camera interval. Shift camera timestamps by 5 ms and mark which samples enter and leave the integration window.&quot;]]},&quot;lab-10-navigation-locomotion&quot;:{&quot;name&quot;:&quot;Navigation and Locomotion&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Learning to Explore using Active Neural SLAM&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2004.05155&quot;,&quot;year&quot;:2020,&quot;focus&quot;:&quot;Follow map and pose estimates into the global exploration goal, path planner and local action policy.&quot;,&quot;boundary&quot;:&quot;Exploration coverage measures area visited and says little about legged gait stability.&quot;}],&quot;topics&quot;:[[&quot;lab-10-navigation-locomotion&quot;,&quot;Navigation and Locomotion&quot;,0,&quot;Pick an unexplored goal on a grid and block the nearest passage. Keep the goal, redraw the short-term route and identify which module must update.&quot;]]},&quot;lab-11-dexterous-manipulation&quot;:{&quot;name&quot;:&quot;Dexterous Grasping and Fine Manipulation&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;DexMachina: Functional Retargeting for Bimanual Dexterous Manipulation&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2505.24853&quot;,&quot;year&quot;:2025,&quot;focus&quot;:&quot;Track how virtual object controller assistance fades during curriculum training for bimanual manipulation of articulated objects.&quot;,&quot;boundary&quot;:&quot;Object tracking under assistance does not establish independent manipulation.&quot;}],&quot;topics&quot;:[[&quot;lab-11-dexterous-manipulation&quot;,&quot;Dexterous Grasping and Fine Manipulation&quot;,0,&quot;Compare assisted and unassisted lid opening at the same initial angle. Record lid angle error, base drift and the first frame of contact loss.&quot;]]},&quot;lab-vla-zero-to-one-cn&quot;:{&quot;name&quot;:&quot;VLA specialization&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;π₀.₅: a Vision-Language-Action Model with Open-World Generalization&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2504.16054&quot;,&quot;year&quot;:2025,&quot;focus&quot;:&quot;Follow co-training across data sources into tests in unseen homes. Separate high-level subtask prediction from continuous action generation.&quot;,&quot;boundary&quot;:&quot;Results in unseen homes depend on the evaluated settings and tasks. Transfer to another robot requires fresh tests.&quot;}],&quot;topics&quot;:[[&quot;lab-vla-zero-to-one-cn&quot;,&quot;VLA specialization&quot;,0,&quot;Split “clear the table” into two subtasks. For the first, list the camera observation, subtask text and action chunk. Define wrong-object and failed-grasp errors separately.&quot;]]},&quot;lab-01-what-is-vla&quot;:{&quot;name&quot;:&quot;VLA introduction&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;RT-1: Robotics Transformer for Real-World Control at Scale&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2212.06817&quot;,&quot;year&quot;:2022,&quot;focus&quot;:&quot;Trace how the instruction conditions features from recent images and how the RT-1 Transformer produces discrete actions.&quot;,&quot;boundary&quot;:&quot;RT-1 uses recent images and language. Check each policy’s input specification before adding joint state.&quot;}],&quot;topics&quot;:[[&quot;lab-01-what-is-vla&quot;,&quot;VLA introduction&quot;,0,&quot;Keep the red and blue cups in place and change only the requested color. Mark the input that changed and the grasp outcome that would distinguish the commands.&quot;]]},&quot;lab-31-vla-concept-map&quot;:{&quot;name&quot;:&quot;VLA concept map&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;π₀: A Vision-Language-Action Flow Model for General Robot Control&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2410.24164&quot;,&quot;year&quot;:2024,&quot;focus&quot;:&quot;Trace how images, language and robot state condition the action expert in the π₀ architecture.&quot;,&quot;boundary&quot;:&quot;π₀ uses flow matching for continuous actions. Other VLAs can use different representations and training objectives.&quot;}],&quot;topics&quot;:[[&quot;lab-31-vla-concept-map&quot;,&quot;VLA concept map&quot;,0,&quot;Place the vision–language backbone, action expert, flow matching and numerical integration on the map. Identify the components, training method and inference step.&quot;]]},&quot;lab-24-action-representation-and-tokenization&quot;:{&quot;name&quot;:&quot;Action representation and tokenization&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;FAST: Efficient Action Tokenization for Vision-Language-Action Models&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2501.09747&quot;,&quot;year&quot;:2025,&quot;focus&quot;:&quot;Follow Fig. 4 from the temporal discrete cosine transform of a normalized action chunk through quantization, ordering and byte-pair encoding.&quot;,&quot;boundary&quot;:&quot;Coefficient quantization can lose precision. Byte-pair encoding preserves the resulting integer sequence exactly.&quot;}],&quot;topics&quot;:[[&quot;lab-24-action-representation-and-tokenization&quot;,&quot;Action representation and tokenization&quot;,0,&quot;Transform eight constant actions and eight alternating-sign actions. Quantize at the same precision, reconstruct and compare nonzero counts and maximum errors.&quot;]]},&quot;lab-21-vla-dataset-organization&quot;:{&quot;name&quot;:&quot;VLA dataset organization&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2403.12945&quot;,&quot;year&quot;:2024,&quot;focus&quot;:&quot;Use Appendix B to separate per-step camera streams, robot states and commands from trajectory-level instructions and collection metadata.&quot;,&quot;boundary&quot;:&quot;A trajectory can have several captions. Paraphrases add language variety while sharing a single execution.&quot;}],&quot;topics&quot;:[[&quot;lab-21-vla-dataset-organization&quot;,&quot;VLA dataset organization&quot;,0,&quot;Design trajectory and step tables for one demo with three camera views and two instructions. Name the join key and check that all views and captions stay in one split.&quot;]]},&quot;lab-28-smolvla-gpu-finetuning-runbook&quot;:{&quot;name&quot;:&quot;Fine-tuning SmolVLA&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2506.01844&quot;,&quot;year&quot;:2025,&quot;focus&quot;:&quot;Inspect the simulation setup and identify the frozen vision–language backbone and the trainable action expert.&quot;,&quot;boundary&quot;:&quot;The reported parameter count describes a specific setup. Software version, projection settings and optimizer groups determine the actual update scope.&quot;}],&quot;topics&quot;:[[&quot;lab-28-smolvla-gpu-finetuning-runbook&quot;,&quot;Fine-tuning SmolVLA&quot;,0,&quot;Before training, count total, trainable and optimizer-managed parameters by module. Check the configuration if those counts differ for the state projection.&quot;]]},&quot;lab-23-robot-foundation-models&quot;:{&quot;name&quot;:&quot;Robot foundation model interfaces&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Octo: An Open-Source Generalist Robot Policy&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2405.12213&quot;,&quot;year&quot;:2024,&quot;focus&quot;:&quot;Use Fig. 2 to trace task and observation tokens into the shared backbone and follow readout tokens to the action head.&quot;,&quot;boundary&quot;:&quot;Pretraining supplies initial weights. New sensor inputs and action spaces still require adaptation and closed-loop testing.&quot;}],&quot;topics&quot;:[[&quot;lab-23-robot-foundation-models&quot;,&quot;Robot foundation model interfaces&quot;,0,&quot;Add a wrist depth camera and replace end-effector deltas with joint targets. Mark the modules to add or adapt in Fig. 2 and specify one interface check for each.&quot;]]},&quot;lab-20-vla-deployment-guide&quot;:{&quot;name&quot;:&quot;VLA deployment and latency&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;VLALagBench: Understanding When and Why VLA Inference Latency Matters&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2611.03103&quot;,&quot;year&quot;:2026,&quot;focus&quot;:&quot;See how VLALagBench varies target speed and inference latency, then compare task success and inference requests under synchronous and asynchronous execution.&quot;,&quot;boundary&quot;:&quot;Latency sensitivity varies by task. Asynchronous execution can also change the load on the inference service.&quot;}],&quot;topics&quot;:[[&quot;lab-20-vla-deployment-guide&quot;,&quot;VLA deployment and latency&quot;,0,&quot;For 100 ms of inference, calculate the displacement of a stationary cup and one moving at 20 cm/s. List timestamps needed to compare execution modes.&quot;]]},&quot;lab-30-vla-research-guide&quot;:{&quot;name&quot;:&quot;VLA research reading guide&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;SLA: Scaling Spatial-Language-Action Model via Continual Pre-training&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2611.08373&quot;,&quot;year&quot;:2026,&quot;focus&quot;:&quot;Read Section 3.2 to see how gates combine visual features across layers and how a frozen 3D teacher supplies spatial alignment targets.&quot;,&quot;boundary&quot;:&quot;The teacher and alignment modules provide training supervision only. Deployment retains the original policy’s inference architecture.&quot;}],&quot;topics&quot;:[[&quot;lab-30-vla-research-guide&quot;,&quot;VLA research reading guide&quot;,0,&quot;Draw one row each for π₀.₅ and SLA from visible inputs through actions to evaluation. Add the training teacher as a dashed branch and mark the connections removed at deployment.&quot;]]},&quot;lab-wam-zero-to-one-cn&quot;:{&quot;name&quot;:&quot;WAM specialization&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;World Action Models are Zero-shot Policies&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2602.15922&quot;,&quot;year&quot;:2026,&quot;focus&quot;:&quot;See how DreamZero uses a pretrained video diffusion backbone to jointly predict future frames and robot actions.&quot;,&quot;boundary&quot;:&quot;Even plausible generated video needs an execution check against actual object motion.&quot;}],&quot;topics&quot;:[[&quot;lab-wam-zero-to-one-cn&quot;,&quot;WAM specialization&quot;,0,&quot;For a pushing task, align predicted and measured object centers at the start, contact and finish. Compute the distance between their endpoints.&quot;]]},&quot;lab-foundation-models-vla&quot;:{&quot;name&quot;:&quot;Foundation Models and VLA&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;π₀: A Vision-Language-Action Flow Model for General Robot Control&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2410.24164&quot;,&quot;year&quot;:2024,&quot;focus&quot;:&quot;Start with the action expert in Fig. 1 of π₀. Trace images, instructions and robot state to a continuous action chunk. Which inputs change at the next prediction?&quot;,&quot;boundary&quot;:&quot;Passing shape and unit checks establishes interface compatibility. Testing language use also requires varying the instruction within the same scene.&quot;}],&quot;topics&quot;:[[&quot;lab-foundation-models-vla&quot;,&quot;Foundation Models and VLA&quot;,0,&quot;Fix red and blue blocks in simulation. Ask the policy to push each color in turn. Repeat from identical starts with the instruction masked, score against the original goals and report the success gap and inference latency.&quot;]]},&quot;lab-manipulation-imitation&quot;:{&quot;name&quot;:&quot;Manipulation and Imitation Learning&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;What Matters in Learning from Offline Human Demonstrations for Robot Manipulation&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2108.03298&quot;,&quot;year&quot;:2021,&quot;focus&quot;:&quot;Compare Can demonstrations from operators of different skill levels. Track approach, grasp and placement to see which pauses and corrections enter the training set.&quot;,&quot;boundary&quot;:&quot;Operator identity can vary with skill. Equal demonstration counts can still yield different trajectory lengths and numbers of training samples.&quot;}],&quot;topics&quot;:[[&quot;lab-manipulation-imitation&quot;,&quot;Manipulation and Imitation Learning&quot;,0,&quot;Split successful PushCube demonstrations into direct pushes and pushes with corrections. Match training steps, test starts and seeds. Compare success and collision rates, then label failures by the first phase that went off course.&quot;]]},&quot;lab-dexterity-teleoperation&quot;:{&quot;name&quot;:&quot;Dexterity, Retargeting, and Teleoperation&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;SPIDER: Scalable Physics-Informed Dexterous Retargeting&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2511.09484&quot;,&quot;year&quot;:2025,&quot;focus&quot;:&quot;Compare Fig. 2 and Section 2.3 of SPIDER. Mark the human reference, candidate robot trajectories and virtual contact guidance. Where does guidance affect the search?&quot;,&quot;boundary&quot;:&quot;Virtual contacts can guide trajectory search. Assess retention by removing extra assistance and measuring object motion. A successful simulated hold still leaves hardware transfer untested.&quot;}],&quot;topics&quot;:[[&quot;lab-dexterity-teleoperation&quot;,&quot;Dexterity, Retargeting, and Teleoperation&quot;,0,&quot;Replay one grasp in simulation without assistance. Align fingertip error, joint-limit violations and latency with lift height, hold duration and maximum lateral slip. Mark the first slip despite a close hand pose, if any.&quot;]]},&quot;lab-navigation-embodied-agents&quot;:{&quot;name&quot;:&quot;Navigation and Embodied Agents&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Learning to Explore using Active Neural SLAM&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2004.05155&quot;,&quot;year&quot;:2020,&quot;focus&quot;:&quot;Trace the map and pose through Active Neural SLAM to the global policy’s long-term goal, the planner’s short-term goal and the local policy’s action.&quot;,&quot;boundary&quot;:&quot;The paper studies exploration coverage. Reaching a fixed goal after a blockage needs a separate test. A grid isolates planning and recovery while leaving visual mapping untested.&quot;}],&quot;topics&quot;:[[&quot;lab-navigation-embodied-agents&quot;,&quot;Navigation and Embodied Agents&quot;,0,&quot;Complete a route on a fixed grid, then block the next cell at the same step in two runs. Enable replanning in only one run. Log local goal changes, collisions, replan counts and whether the agent reaches the destination.&quot;]]},&quot;lab-humanoids-locomotion&quot;:{&quot;name&quot;:&quot;Humanoids and Locomotion&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Learning agile and dynamic motor skills for legged robots&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1901.08652&quot;,&quot;year&quot;:2019,&quot;focus&quot;:&quot;Read the ANYmal velocity tracking and fall recovery experiments separately. Write down each starting posture, desired motion and success criterion to distinguish sustained tracking from recovery.&quot;,&quot;boundary&quot;:&quot;Quadrupeds and bipeds have different support conditions. A humanoid study needs its own fall, recovery and termination criteria.&quot;}],&quot;topics&quot;:[[&quot;lab-humanoids-locomotion&quot;,&quot;Humanoids and Locomotion&quot;,0,&quot;In simulation, command a constant forward speed and add a lateral disturbance at a fixed time. Define the speed tolerance and dwell time for recovery in advance. Compare tracking error, fall rate and recovery time against an undisturbed run.&quot;]]},&quot;lab-perception-world-models&quot;:{&quot;name&quot;:&quot;Perception and World Models&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/1805.12114&quot;,&quot;year&quot;:2018,&quot;focus&quot;:&quot;Trace both the randomness of individual predictions and disagreement across ensemble members in PETS. Why can a single action sequence yield many future trajectories?&quot;,&quot;boundary&quot;:&quot;Prediction interval coverage is conditional on the inputs. Camera calibration errors and timestamp offsets can shift the initial state and need separate checks.&quot;}],&quot;topics&quot;:[[&quot;lab-perception-world-models&quot;,&quot;Perception and World Models&quot;,0,&quot;On held-out trajectories, replay fixed actions. Measure position error and empirical coverage of 90% prediction intervals at steps 1, 5 and 10. Shift observations by one frame, repeat the measurements and retest planning success in simulation.&quot;]]},&quot;lab-simulation-data-evaluation&quot;:{&quot;name&quot;:&quot;Simulation, Data, and Evaluation&quot;,&quot;papers&quot;:[{&quot;title&quot;:&quot;Evaluating Real-World Robot Manipulation Policies in Simulation&quot;,&quot;url&quot;:&quot;https://arxiv.org/abs/2405.05941&quot;,&quot;year&quot;:2024,&quot;focus&quot;:&quot;Compare Visual Matching and Variant Aggregation in Section VI of SIMPLER. Check the simulation-to-real success gap for each policy and whether the policies keep the same ranking.&quot;,&quot;boundary&quot;:&quot;Even with the same ranking, simulation can systematically overestimate success. Tasks without paired real measurements support simulation results alone and have no measured sim-to-real gap.&quot;}],&quot;topics&quot;:[[&quot;lab-simulation-data-evaluation&quot;,&quot;Simulation, Data, and Evaluation&quot;,0,&quot;Choose one task with paired results for two policies. Record the table, task version, test conditions and availability of failure logs. Compute each success-rate gap, check the ranking and list evidence still needed for a deployment decision.&quot;]]}}"></div>
 
 </div>
 

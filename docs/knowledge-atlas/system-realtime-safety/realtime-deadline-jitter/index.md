@@ -1,4 +1,5 @@
 ---
+title: "实时性：看截止时间，不只看平均速度"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 平均计算很快也可能偶尔错过控制窗口；延迟尾部会影响闭环使用的观测年龄。
 </div>
+
+[范式论文 · 2019 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-realtime-deadline-jitter)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>三次教学执行时间；周期为10 ms。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;平均达标但单次超时&quot;,&quot;caption&quot;:&quot;三次教学执行时间；周期为10 ms。&quot;,&quot;labels&quot;:[&quot;第1次&quot;,&quot;第2次&quot;,&quot;第3次&quot;],&quot;values&quot;:[4,4,14],&quot;axis_label&quot;:&quot;执行时长（ms）&quot;,&quot;note&quot;:&quot;第三次超过10 ms截止预算；没有表示完整真机链路。&quot;}"></div>
+
 - 比较最高柱与10 ms预算，而不只比较柱高平均值。
 - 三个样本不足以估计可靠的尾延迟分布。
 
@@ -118,6 +123,37 @@ GPU推理4 ms、相机等待8 ms、传输2 ms，可直接称4 ms闭环吗？
 不能；若三段串行则为14 ms，还未包括执行生效延迟。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2019</p>
+
+## 6 · 带着问题读论文
+
+[Response-Time Analysis of ROS 2 Processing Chains Under Reservation-Based Scheduling ↗](https://doi.org/10.4230/LIPIcs.ECRTS.2019.6)
+
+**原文看哪里**　从传感器回调追到控制回调，标记各段执行、等待与调度预算，再区分单个回调耗时和整条链的响应时间。
+
+<div class="field-task"><b>迁移练习</b><p>把 4、4、14 ms 三次运行画在 10 ms 周期线上。标出超期次数与最大超期量，再解释为什么均值会漏掉这次事件。</p></div>
+
+**结论边界**　文中分析对应特定 ROS 2 版本与调度模型。换用其他执行器或调度策略需要重建假设。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace a sensor-to-control callback chain. Mark execution, waiting and scheduling budgets to separate a single callback’s runtime from chain response time.
+
+**Try**　Place runs of 4, 4 and 14 ms on a 10 ms timeline. Count missed deadlines and the largest overrun. Why does the mean hide the event?
+
+**Scope**　The analysis assumes a particular ROS 2 release and scheduling model. Other executors and schedulers require fresh assumptions.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-system-realtime-safety)
 
 </section>
 

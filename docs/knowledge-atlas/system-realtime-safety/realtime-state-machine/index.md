@@ -1,4 +1,5 @@
 ---
+title: "状态机：什么时候允许动作"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 连接设备、模型加载完成和允许机器人运动不是同一个状态，需要显式区分。
 </div>
+
+[范式论文 · 2014 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-realtime-state-machine)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学软件逻辑示例，不是认证安全控制器。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;动作资格的显式状态转换&quot;,&quot;caption&quot;:&quot;教学软件逻辑示例，不是认证安全控制器。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;DISABLED&quot;,&quot;detail&quot;:&quot;不允许动作&quot;},{&quot;label&quot;:&quot;READY&quot;,&quot;detail&quot;:&quot;检查通过待启动&quot;},{&quot;label&quot;:&quot;RUNNING&quot;,&quot;detail&quot;:&quot;持续检查条件&quot;},{&quot;label&quot;:&quot;FAULT&quot;,&quot;detail&quot;:&quot;撤销资格待复位&quot;}],&quot;edges&quot;:[{&quot;from&quot;:0,&quot;to&quot;:1,&quot;label&quot;:&quot;校验通过&quot;},{&quot;from&quot;:1,&quot;to&quot;:2,&quot;label&quot;:&quot;明确启动&quot;},{&quot;from&quot;:2,&quot;to&quot;:3,&quot;label&quot;:&quot;故障或过期&quot;}]}"></div>
+
 - READY不是RUNNING，中间保留明确的启动门槛。
 - 图未给出完整安全设计，不能替代风险评估和独立保护。
 
@@ -107,6 +112,37 @@ hide:
 不可以；未知保护条件不能视为通过，软件状态机也不能替代硬件急停。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2014</p>
+
+## 6 · 带着问题读论文
+
+[Real-Time Reachability for Verified Simplex Design ↗](https://doi.org/10.1109/RTSS.2014.21)
+
+**原文看哪里**　画出高性能控制器、监督逻辑与后备控制器，追踪可达性分析如何参与切换决策。
+
+<div class="field-task"><b>迁移练习</b><p>把配置加载、校验、启动和观测过期画成事件序列。只在仿真中插入一次校验失败，标明哪些状态迁移必须被拒绝。</p></div>
+
+**结论边界**　超时检测只检查信息新鲜度。课堂状态图未进行论文中的可达性验证。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Draw the high-performance controller, supervisor and fallback controller. Trace how reachability analysis informs switching.
+
+**Try**　Map configuration, validation, start and stale observations to events. Inject one failed validation in simulation and mark which transitions must be denied.
+
+**Scope**　A timeout checks freshness. The classroom state diagram has no reachability verification of the kind used in this paper.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-system-realtime-safety)
 
 </section>
 

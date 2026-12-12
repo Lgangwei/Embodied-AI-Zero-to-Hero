@@ -1,4 +1,5 @@
 ---
+title: "硬件证据与运行安全"
 hide:
   - toc
 ---
@@ -60,6 +61,14 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [Evaluating Real-World Robot Manipulation Policies in Simulation ↗](https://arxiv.org/abs/2405.05941) · 2024　看 SIMPLER 怎样为策略配对仿真评测和真机评测，比较方法排名与绝对成功率这两个问题。
+- [safe-control-gym: a Unified Benchmark Suite for Safe Learning-based Control and Reinforcement Learning in Robotics ↗](https://arxiv.org/abs/2109.06325) · 2021　把任务目标、显式约束和扰动分列。跟踪控制器得到高回报时仍可能在哪一项约束上出现违例。
+- [Challenges of Real-World Reinforcement Learning ↗](https://arxiv.org/abs/1904.12901) · 2019　区分感知延迟、动作延迟和环境变化，再检查评估指标有没有体现长尾行为和约束违反。
+
+[按问题对照阅读](../../paper-guide.md#papers-deploy-hardware-gates)
 
 ## 前置知识
 

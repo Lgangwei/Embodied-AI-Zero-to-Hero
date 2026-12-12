@@ -1,5 +1,7 @@
 # 06 · 生成式策略：ACT、扩散、流匹配与动作时间尺度
 
+[论文导读与练习 · Diffusion Policy 的动作生成与滚动执行](../paper-guide.md#papers-lab-06-generative-policies)
+
 上一章：[模仿学习](05-imitation.md) · 下一章：[强化学习与评估](07-rl-evaluation.md)
 
 先修：[行为克隆与多峰动作](05-imitation.md)。这一章要交付一份推理预算，写清预测多长、执行几步，以及一次模型生成需要多少内部计算。ACT、扩散和流匹配的训练推导、抓杯算例与动画集中在[动作生成图解](../33-il-action-generation.md)。

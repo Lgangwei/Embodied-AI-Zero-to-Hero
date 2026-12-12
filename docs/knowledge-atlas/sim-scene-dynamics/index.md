@@ -1,4 +1,5 @@
 ---
+title: "场景动力学、接触与可观测性"
 hide:
   - toc
 ---
@@ -60,6 +61,13 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [Simulation tools for model-based robotics: Comparison of Bullet, Havok, MuJoCo, ODE and PhysX ↗](https://doi.org/10.1109/ICRA.2015.7139807) · 2015　对照不同步长下的速度与一致性曲线，比较自由运动和抓取接触在误差来源上的差异。
+- [robosuite: A Modular Simulation Framework and Benchmark for Robot Learning ↗](https://arxiv.org/abs/2009.12293) · 2020　从仿真环境、控制器与传感器模块追踪一次策略决策，分别列出动作写入和观测返回的时刻。
+
+[按问题对照阅读](../../paper-guide.md#papers-sim-scene-dynamics)
 
 ## 前置知识
 

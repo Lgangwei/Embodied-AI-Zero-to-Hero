@@ -58,6 +58,8 @@ Motion planning and trajectory optimization · 本页拆成 **4 个小知识点*
 <figcaption>教学恒速段，起停瞬间尚未建模。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;相同终点的两种时间安排&quot;,&quot;caption&quot;:&quot;教学恒速段，起停瞬间尚未建模。&quot;,&quot;x_label&quot;:&quot;时间（s）&quot;,&quot;y_label&quot;:&quot;关节角（rad）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;1 s路径&quot;,&quot;points&quot;:[[0,0],[1,1]]},{&quot;label&quot;:&quot;0.25 s路径&quot;,&quot;points&quot;:[[0,0],[0.25,1]]}]}"></div>
+
 - 斜率表示速度，陡线触犯题设速度上限。
 - 两条直线都省略起停加速度，不能当可执行硬件轨迹。
 
@@ -93,6 +95,10 @@ Motion planning and trajectory optimization · 本页拆成 **4 个小知识点*
 没有；瞬间从静止切到恒速会产生理想无限加速度，必须加入有限起停段。
 
 </details>
+
+**范式论文 · 2017**　[A New Approach to Time-Optimal Path Parameterization based on Reachability Analysis ↗](https://arxiv.org/abs/1707.07239)
+
+把同一条 1 rad 路径的执行时长减半，计算恒速段速度如何变化，再列出补上起停段后需要检查的约束。 [查看导读与适用范围](../planning-path-timing/index.md#lesson-paper)
 
 **原始资料：**[MIT Manipulation：Motion Planning](https://manipulation.mit.edu/trajectories.html)
 
@@ -130,6 +136,8 @@ Motion planning and trajectory optimization · 本页拆成 **4 个小知识点*
 <figcaption>教学圆形几何距离。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;为什么中心没碰也算碰撞&quot;,&quot;caption&quot;:&quot;教学圆形几何距离。&quot;,&quot;labels&quot;:[&quot;实际距离&quot;,&quot;半径之和&quot;,&quot;再加余量&quot;],&quot;values&quot;:[0.45,0.5,0.6],&quot;axis_label&quot;:&quot;中心距离（m）&quot;,&quot;note&quot;:&quot;机器人0.3 m、障碍0.2 m，额外余量0.1 m。&quot;}"></div>
+
 - 实际距离柱低于半径和，表示两个圆发生重叠。
 - 柱状图不是地图；非圆轮廓与旋转碰撞不能靠本图判断。
 
@@ -164,6 +172,10 @@ Motion planning and trajectory optimization · 本页拆成 **4 个小知识点*
 0.6 m；这只是题设静态几何余量，没有覆盖定位误差或制动距离。
 
 </details>
+
+**范式论文 · 2014**　[Motion planning with sequential convex optimization and convex collision checking ↗](https://doi.org/10.1177/0278364914528132)
+
+用两圆半径之和构造禁入区。中心距为 0.45 m 时计算有符号间距，再解释只检查机器人中心会漏掉什么。 [查看导读与适用范围](../planning-configuration-obstacles/index.md#lesson-paper)
 
 **原始资料：**[MIT Manipulation：Motion Planning](https://manipulation.mit.edu/trajectories.html) · [Nav2：Inflation Layer Parameters](https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/costmap_2d/costmap_plugins/inflation/)
 
@@ -201,6 +213,8 @@ Motion planning and trajectory optimization · 本页拆成 **4 个小知识点*
 <figcaption>教学候选表。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;候选分数与可行性分开看&quot;,&quot;caption&quot;:&quot;教学候选表。&quot;,&quot;values&quot;:[[1,0.02,0],[1.4,0,1]],&quot;row_labels&quot;:[&quot;候选A&quot;,&quot;候选B&quot;],&quot;column_labels&quot;:[&quot;长度m&quot;,&quot;穿透m&quot;,&quot;可行1/0&quot;],&quot;note&quot;:&quot;列有不同单位，颜色只辅助读数，不可跨列比较强弱。&quot;}"></div>
+
 - A长度较小却可行性为0；不能只按第一列排序。
 - 采样点可行仍不保证点间连续运动无碰撞。
 
@@ -234,6 +248,10 @@ Motion planning and trajectory optimization · 本页拆成 **4 个小知识点*
 不能；状态通常表示优化器停止条件，需核查残差、离散间隙和执行容差。
 
 </details>
+
+**范式论文 · 2014**　[Motion planning with sequential convex optimization and convex collision checking ↗](https://doi.org/10.1177/0278364914528132)
+
+给两条候选路径加入与穿透深度成正比的罚项，求何时较长的无碰撞路径胜出。再单独检查最小间距。 [查看导读与适用范围](../planning-cost-constraints/index.md#lesson-paper)
 
 **原始资料：**[MIT Manipulation：Motion Planning](https://manipulation.mit.edu/trajectories.html)
 
@@ -271,6 +289,8 @@ Motion planning and trajectory optimization · 本页拆成 **4 个小知识点*
 <figcaption>教学代价变化，代价单位由题设定义。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;两种初值落入不同解&quot;,&quot;caption&quot;:&quot;教学代价变化，代价单位由题设定义。&quot;,&quot;labels&quot;:[&quot;上绕初值&quot;,&quot;上绕终值&quot;,&quot;下绕初值&quot;,&quot;下绕终值&quot;],&quot;values&quot;:[6,5.5,4,3.8],&quot;axis_label&quot;:&quot;路径代价（示意单位）&quot;,&quot;note&quot;:&quot;数值为构造案例，不是规划器跑分。&quot;}"></div>
+
 - 每条通道都改善了，但不同终值说明初值影响结果。
 - 柱子不展示障碍具体形状，也不提供全局最优证据。
 
@@ -306,6 +326,10 @@ Motion planning and trajectory optimization · 本页拆成 **4 个小知识点*
 一般不能；它增加搜索覆盖，但没有穷尽或下界证明。
 
 </details>
+
+**范式论文 · 2014**　[Motion planning with sequential convex optimization and convex collision checking ↗](https://doi.org/10.1177/0278364914528132)
+
+分别以上绕和下绕路径初始化同一局部求解器，比较最终代价与最小间距。哪种差异需要更换初值来解释？ [查看导读与适用范围](../planning-local-minima/index.md#lesson-paper)
 
 **原始资料：**[MIT Manipulation：Motion Planning](https://manipulation.mit.edu/trajectories.html) · [LaValle：Planning Algorithms](https://www.lavalle.pl/planning/)
 

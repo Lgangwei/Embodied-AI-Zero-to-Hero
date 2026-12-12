@@ -1,4 +1,5 @@
 ---
+title: "预测命令必须经过独立准入检查"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 策略输出只是候选命令，不应直接等同允许硬件执行的命令。
 </div>
+
+[范式论文 · 2021 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-hardware-command-admission)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学离线接口测试，不连接机器人。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;三条候选命令的初步检查&quot;,&quot;caption&quot;:&quot;教学离线接口测试，不连接机器人。&quot;,&quot;values&quot;:[[1,1],[1,0],[0,0]],&quot;row_labels&quot;:[&quot;A：0.6&quot;,&quot;B：1.2&quot;,&quot;C：NaN&quot;],&quot;column_labels&quot;:[&quot;有限数值&quot;,&quot;范围通过&quot;],&quot;note&quot;:&quot;1=通过，0=未通过；C范围项不进入后续准入。&quot;}"></div>
+
 - 检查顺序让非法数值在更早阶段停止。
 - 矩阵仅覆盖两个项目，全为1也不表示硬件已获运行授权。
 
@@ -118,6 +123,37 @@ hide:
 不是；clip可能破坏动作语义，应根据设备专用合同选择拒绝、限幅或受控降级并记录。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2021</p>
+
+## 6 · 带着问题读论文
+
+[safe-control-gym: a Unified Benchmark Suite for Safe Learning-based Control and Reinforcement Learning in Robotics ↗](https://arxiv.org/abs/2109.06325)
+
+**原文看哪里**　把任务目标、显式约束和扰动分列。跟踪控制器得到高回报时仍可能在哪一项约束上出现违例。
+
+<div class="field-task"><b>迁移练习</b><p>在离线日志中找一条回报较高但越过约束的动作。分别记录策略输出、约束检查结果和实际采用值。</p></div>
+
+**结论边界**　仿真基准可比较约束行为。真实硬件的运行许可需要单独的工程验证。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　List objectives, constraints and disturbances separately. Check how a high-return controller might still violate a constraint.
+
+**Try**　Find a high-return action violating a constraint in an offline log. Record policy output, constraint result and applied value separately.
+
+**Scope**　Simulated benchmarks compare constraint behavior. They cannot authorize hardware operation.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-deploy-hardware-gates)
 
 </section>
 

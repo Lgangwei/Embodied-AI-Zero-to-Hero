@@ -58,6 +58,8 @@ Actuation, transmission, and limits · 本页拆成 **4 个小知识点**。
 <figcaption>教学示意，非实测；效率被假设为常数。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;力矩放大不创造功率&quot;,&quot;caption&quot;:&quot;教学示意，非实测；效率被假设为常数。&quot;,&quot;labels&quot;:[&quot;电机输入&quot;,&quot;关节输出&quot;,&quot;传动损耗&quot;],&quot;values&quot;:[20,16,4],&quot;axis_label&quot;:&quot;机械功率 (W)&quot;,&quot;note&quot;:&quot;损耗为两端功率差，不代表特定减速器实测发热。&quot;}"></div>
+
 - 输出与损耗相加等于输入，体现本例功率账本。
 - 真实效率随负载与速度变化，不能把 0.8 当通用产品规格。
 
@@ -92,6 +94,10 @@ Actuation, transmission, and limits · 本页拆成 **4 个小知识点**。
 不会；力矩为 3.2 N·m、速度为 5 rad/s，乘积仍为 16 W，前提是效率仍假定 0.8。
 
 </details>
+
+**范式论文 · 2017**　[Proprioceptive Actuator Design in the MIT Cheetah: Impact Mitigation and High-Bandwidth Physical Interaction for Dynamic Legged Robots ↗](https://doi.org/10.1109/TRO.2016.2640183)
+
+取效率 0.8、减速比 10，分别算输出力矩和转速，再乘回机械功率。若减速比加倍且效率不变，功率会变吗？ [查看导读与适用范围](../actuation-gear-power/index.md#lesson-paper)
 
 **原始资料：**[Modern Robotics: actuation, gearing and friction](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-9-actuation-gearing-and-friction/)
 
@@ -129,6 +135,8 @@ Actuation, transmission, and limits · 本页拆成 **4 个小知识点**。
 <figcaption>教学示意，非实测；使用同一转子惯量。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;反射惯量随减速比平方增长&quot;,&quot;caption&quot;:&quot;教学示意，非实测；使用同一转子惯量。&quot;,&quot;labels&quot;:[&quot;N=5&quot;,&quot;N=10&quot;,&quot;N=20&quot;],&quot;values&quot;:[0.025,0.1,0.4],&quot;axis_label&quot;:&quot;关节侧反射惯量 (kg·m²)&quot;,&quot;note&quot;:&quot;这里只计算转子贡献，未加连杆惯量或摩擦。&quot;}"></div>
+
 - N 翻倍时柱高变为 4 倍，而不是 2 倍。
 - 惯量不是回驱性能的全部，图不能单独评价真实传动透明度。
 
@@ -163,6 +171,10 @@ N 从 10 改成 5，反射惯量是多少？
 为 25×0.001=0.025 kg·m²，是 N=10 时的四分之一。
 
 </details>
+
+**范式论文 · 2017**　[Proprioceptive Actuator Design in the MIT Cheetah: Impact Mitigation and High-Bandwidth Physical Interaction for Dynamic Legged Robots ↗](https://doi.org/10.1109/TRO.2016.2640183)
+
+用相同输出角速度写两次转子动能。减速比从 5 提到 10 时，折算到关节端的转子惯量增加几倍？ [查看导读与适用范围](../actuation-reflected-inertia/index.md#lesson-paper)
 
 **原始资料：**[Modern Robotics: gearing and reflected inertia](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-9-actuation-gearing-and-friction/)
 
@@ -200,6 +212,8 @@ N 从 10 改成 5，反射惯量是多少？
 <figcaption>教学示意，非实测；两个力臂与正方向已明确。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;相同拉力产生固定力矩比例&quot;,&quot;caption&quot;:&quot;教学示意，非实测；两个力臂与正方向已明确。&quot;,&quot;labels&quot;:[&quot;关节 1&quot;,&quot;关节 2&quot;],&quot;values&quot;:[0.2,0.4],&quot;axis_label&quot;:&quot;屈曲力矩 (N·m)&quot;,&quot;note&quot;:&quot;同一个 20 N 输入产生两根柱；不能独立拖动其中一根。&quot;}"></div>
+
 - 2:1 的力矩比来自力臂比，不来自算法偏好。
 - 真实腱路可能随姿态改变力臂，还可能存在松弛和摩擦。
 
@@ -233,6 +247,10 @@ F 翻倍到 40 N 时，能否只让 τ1 翻倍？
 不能；在本常力臂模型下两者都翻倍，变成 (0.4,0.8) N·m。
 
 </details>
+
+**范式论文 · 2013**　[Decoupled torque control of tendon-driven fingers with tension management ↗](https://doi.org/10.1177/0278364912468302)
+
+用 20 N 张力和 1、2 cm 力臂画出两关节的力矩对。若只想改变第一个关节的力矩，单独调整这一条腱够吗？ [查看导读与适用范围](../actuation-tendon-moment-arm/index.md#lesson-paper)
 
 **原始资料：**[MuJoCo actuator transmission model](https://mujoco.readthedocs.io/en/stable/computation/index.html#actuation-model)
 
@@ -269,6 +287,8 @@ F 翻倍到 40 N 时，能否只让 τ1 翻倍？
 </picture>
 <figcaption>教学示意，非实测；折线精确表示本例 clip 函数。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;限幅把两端请求截平&quot;,&quot;caption&quot;:&quot;教学示意，非实测；折线精确表示本例 clip 函数。&quot;,&quot;x_label&quot;:&quot;请求力矩 (N·m)&quot;,&quot;y_label&quot;:&quot;实际力矩 (N·m)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;±2 N·m 限幅&quot;,&quot;points&quot;:[[-3,-2],[-2,-2],[-1,-1],[0,0],[1,1],[2,2],[3,2]]}]}"></div>
 
 - 中间斜率为 1，两端斜率为 0，继续增加请求不再增加实际输出。
 - 这是一张静态输入输出图，不含电机达到该力矩的时间动态。
@@ -308,6 +328,10 @@ F 翻倍到 40 N 时，能否只让 τ1 翻倍？
 为 4/0.01=400 N·m/s；即使两端幅值合法，也可能违反独立变化率限制。
 
 </details>
+
+**范式论文 · 2013**　[Decoupled torque control of tendon-driven fingers with tension management ↗](https://doi.org/10.1177/0278364912468302)
+
+先把目标关节力矩换成所需张力，再逐条裁剪到张力上限并反算关节力矩。比较裁剪前后的力矩方向。 [查看导读与适用范围](../actuation-saturation-contract/index.md#lesson-paper)
 
 **原始资料：**[MuJoCo actuation model and clamping](https://mujoco.readthedocs.io/en/stable/computation/index.html#actuation-model)
 

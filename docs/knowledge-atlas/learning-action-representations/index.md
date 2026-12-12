@@ -1,4 +1,5 @@
 ---
+title: "动作空间、分块、Token 与扩散"
 hide:
   - toc
 ---
@@ -60,6 +61,14 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware ↗](https://arxiv.org/abs/2304.13705) · 2023　把 ACT 的图 4 和图 5 连起来读。区分训练时编码示范动作的 CVAE 编码器与预测动作块的策略，再找同一执行时刻的多次预测如何融合。
+- [OpenVLA: An Open-Source Vision-Language-Action Model ↗](https://arxiv.org/abs/2406.09246) · 2024　找到动作离散化段落。每个动作维度使用训练数据第 1 至第 99 百分位的区间，均匀划成 256 档，再映射到词元。
+- [Diffusion Policy: Visuomotor Policy Learning via Action Diffusion ↗](https://arxiv.org/abs/2303.04137) · 2023　沿条件去噪过程标出观测、带噪动作序列和网络预测的噪声。对照滚动时域控制，找到生成后实际执行的前缀。
+
+[按问题对照阅读](../../paper-guide.md#papers-learning-action-representations)
 
 ## 前置知识
 

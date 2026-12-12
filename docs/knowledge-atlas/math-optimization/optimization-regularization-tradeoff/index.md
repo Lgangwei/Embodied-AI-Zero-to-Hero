@@ -1,4 +1,5 @@
 ---
+title: "正则化用偏差换取受控的解"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 弱观测方向要求很大的输入才能精确拟合，正则项会主动放弃部分拟合，避免过大解。
 </div>
+
+[范式论文 · 1970 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-optimization-regularization-tradeoff)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；三值由同一闭式解计算。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;正则权重改变解幅度&quot;,&quot;caption&quot;:&quot;教学示意，非实测；三值由同一闭式解计算。&quot;,&quot;labels&quot;:[&quot;λ=0&quot;,&quot;λ=0.01&quot;,&quot;λ=0.09&quot;],&quot;values&quot;:[10,5,1],&quot;axis_label&quot;:&quot;最优 x (无量纲)&quot;,&quot;note&quot;:&quot;较低柱只代表较小输入，不代表较低预测误差。&quot;}"></div>
+
 - 第一到第三根柱递减，对应对大解的惩罚增强。
 - 判断效果还需读取正文中的输出 1、0.5、0.1，不能只看柱高。
 
@@ -118,6 +123,37 @@ hide:
 不能默认沿用；数据项和惩罚项的相对尺度改变了，需要重新无量纲化或调整权重。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1970</p>
+
+## 6 · 带着问题读论文
+
+[Ridge Regression: Biased Estimation for Nonorthogonal Problems ↗](https://www.stat.cmu.edu/technometrics/70-79/VOL-12-01/v1201055.pdf)
+
+**原文看哪里**　看正规方程的对角线如何加入正数，再沿岭迹图跟踪回归系数对这一参数的敏感度。
+
+<div class="field-task"><b>迁移练习</b><p>对损失 (0.1x − 1)² + λx²，分别取 λ 为 0、0.01、0.1。列出最优 x 和数据残差，画出一条单参数岭迹。</p></div>
+
+**结论边界**　参数收缩会引入偏差。一个标量例子只能展示权衡，不能确定新数据集的最佳惩罚强度。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Inspect the positive diagonal shift in the normal equations and follow the ridge trace to see how sensitive the coefficients are to that shift.
+
+**Try**　Minimize (0.1x − 1)² + λx² for λ equal to 0, 0.01 and 0.1. Tabulate each optimum and data residual, then draw a one-parameter ridge trace.
+
+**Scope**　Shrinkage introduces bias. A scalar example illustrates the trade-off but cannot choose the best penalty for a new dataset.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-math-optimization)
 
 </section>
 

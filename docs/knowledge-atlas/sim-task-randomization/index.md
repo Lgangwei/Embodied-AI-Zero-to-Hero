@@ -1,4 +1,5 @@
 ---
+title: "任务定义、复位、扰动与随机化"
 hide:
   - toc
 ---
@@ -60,6 +61,14 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [ManiSkill2: A Unified Benchmark for Generalizable Manipulation Skills ↗](https://arxiv.org/abs/2302.04659) · 2023　并排读 PickCube 和 StackCube 的任务定义。前者给定目标位置，后者要求把一个方块叠到另一个上面。记录两种任务各自需要观察哪些量。
+- [Sim-to-Real Transfer of Robotic Control with Dynamics Randomization ↗](https://arxiv.org/abs/1710.06537) · 2017　在推圆盘实验中找出随机化参数表，分开标注机器人连杆、被推物体和控制环里变化的量。
+- [Deep Reinforcement Learning that Matters ↗](https://arxiv.org/abs/1709.06560) · 2017　读 Random Seeds and Trials，观察相同超参数下，两组不同种子的学习曲线能相差多大。
+
+[按问题对照阅读](../../paper-guide.md#papers-sim-task-randomization)
 
 ## 前置知识
 

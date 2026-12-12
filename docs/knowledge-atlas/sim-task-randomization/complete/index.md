@@ -58,6 +58,8 @@ Task definition, reset, perturbation, and randomization · 本页拆成 **4 个�
 <figcaption>教学均匀采样变换，不是实际初态样本频率。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;从单位随机数映射到初始位置&quot;,&quot;caption&quot;:&quot;教学均匀采样变换，不是实际初态样本频率。&quot;,&quot;x_label&quot;:&quot;u（无量纲）&quot;,&quot;y_label&quot;:&quot;初始x（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;x=0.2+0.2u&quot;,&quot;points&quot;:[[0,0.2],[0.5,0.3],[1,0.4]]}]}"></div>
+
 - 映射的斜率决定位置区间宽度。
 - 这条线没有验证碰撞、可达性或任务公平性。
 
@@ -92,6 +94,10 @@ Task definition, reset, perturbation, and randomization · 本页拆成 **4 个�
 不能；初态难度也变了，需要在相同测试初态上比较。
 
 </details>
+
+**范式论文 · 2023**　[ManiSkill2: A Unified Benchmark for Generalizable Manipulation Skills ↗](https://arxiv.org/abs/2302.04659)
+
+把方块初始横坐标从均匀分布改成只采区间中点，列出因此消失的边缘抓取情形。 [查看导读与适用范围](../task-reset-distribution/index.md#lesson-paper)
 
 **原始资料：**[Gymnasium Env: reset](https://gymnasium.farama.org/api/env/#gymnasium.Env.reset)
 
@@ -129,6 +135,8 @@ Task definition, reset, perturbation, and randomization · 本页拆成 **4 个�
 <figcaption>教学成功判据，时间按完整采样区间累计。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;短暂满足与持续满足&quot;,&quot;caption&quot;:&quot;教学成功判据，时间按完整采样区间累计。&quot;,&quot;unit&quot;:&quot;s&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;满足但仅0.4 s&quot;,&quot;start&quot;:0,&quot;end&quot;:0.4},{&quot;label&quot;:&quot;条件失效&quot;,&quot;start&quot;:0.4,&quot;end&quot;:0.5},{&quot;label&quot;:&quot;重新保持0.5 s&quot;,&quot;start&quot;:0.5,&quot;end&quot;:1}],&quot;note&quot;:&quot;0为首次进入条件区间的教学时刻；真实检测还受采样分辨率影响。&quot;}"></div>
+
 - 前一段累计不能跨过失败间隔直接拼接。
 - 时间轴只解释规则，不构成某模型已经完成任务的证据。
 
@@ -163,6 +171,10 @@ Task definition, reset, perturbation, and randomization · 本页拆成 **4 个�
 不满足速度条件；即使位置正确，也必须重新满足连续保持要求。
 
 </details>
+
+**范式论文 · 2023**　[ManiSkill2: A Unified Benchmark for Generalizable Manipulation Skills ↗](https://arxiv.org/abs/2302.04659)
+
+为叠方块分别写出位置到位和稳定保持的判据，用第 5 步速度超限的记录检查两者何时分歧。 [查看导读与适用范围](../task-success-predicate/index.md#lesson-paper)
 
 **原始资料：**[Gymnasium: Environment Step Contract](https://gymnasium.farama.org/api/env/#gymnasium.Env.step)
 
@@ -200,6 +212,8 @@ Task definition, reset, perturbation, and randomization · 本页拆成 **4 个�
 <figcaption>F=1 N的无摩擦教学模型。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;质量改变同一力的响应&quot;,&quot;caption&quot;:&quot;F=1 N的无摩擦教学模型。&quot;,&quot;labels&quot;:[&quot;0.8 kg&quot;,&quot;1 kg&quot;,&quot;1.2 kg&quot;],&quot;values&quot;:[1.25,1,0.833333],&quot;axis_label&quot;:&quot;加速度（m/s²）&quot;,&quot;note&quot;:&quot;只改变质量，其余假设相同；不是域随机化训练收益曲线。&quot;}"></div>
+
 - 轻物体在同样净力下加速更大。
 - 三个模型响应不说明学到的策略是否真的适应这些变化。
 
@@ -234,6 +248,10 @@ Task definition, reset, perturbation, and randomization · 本页拆成 **4 个�
 通常不合理；恒定物体质量应按回合或对象采样，除非任务真实包含相应变化。
 
 </details>
+
+**范式论文 · 2017**　[Sim-to-Real Transfer of Robotic Control with Dynamics Randomization ↗](https://arxiv.org/abs/1710.06537)
+
+选原文中的物体质量，只改变质量，计算同一净力下三种加速度。再列出同时随机化摩擦会混入的影响。 [查看导读与适用范围](../task-domain-randomization/index.md#lesson-paper)
 
 **原始资料：**[Tobin et al.: Domain Randomization for Transferring Deep Neural Networks](https://arxiv.org/abs/1703.06907)
 
@@ -271,6 +289,8 @@ Task definition, reset, perturbation, and randomization · 本页拆成 **4 个�
 <figcaption>教学评估索引，不是成功率表。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;配对初态让策略比较更可控&quot;,&quot;caption&quot;:&quot;教学评估索引，不是成功率表。&quot;,&quot;values&quot;:[[0.2,0.3,0.4],[0.2,0.3,0.4]],&quot;row_labels&quot;:[&quot;策略A&quot;,&quot;策略B&quot;],&quot;column_labels&quot;:[&quot;回合1&quot;,&quot;回合2&quot;,&quot;回合3&quot;],&quot;note&quot;:&quot;单元为初始位置m；同一列使用相同起点，不表示两策略输出相同。&quot;}"></div>
+
 - 先按列比较初态是否一致，再比较策略结果。
 - 相同初态控制了一个因素，不能控制全部计算与物理随机性。
 
@@ -304,6 +324,10 @@ Task definition, reset, perturbation, and randomization · 本页拆成 **4 个�
 可能；生成器状态已向前推进，说明实际采样轨迹比seed字符串更具体。
 
 </details>
+
+**范式论文 · 2017**　[Deep Reinforcement Learning that Matters ↗](https://arxiv.org/abs/1709.06560)
+
+让两个策略共享初态清单，但分别记录训练种子。将同一策略跨种子的波动与两个策略之间的差距并排画出。 [查看导读与适用范围](../task-seed-reproducibility/index.md#lesson-paper)
 
 **原始资料：**[PyTorch: Reproducibility](https://docs.pytorch.org/docs/stable/notes/randomness.html)
 

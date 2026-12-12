@@ -1,4 +1,5 @@
 ---
+title: "导纳：把外力变成运动参考"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 一些系统只能接收位置或速度命令；导纳先根据测得的外力生成应该让开的运动。
 </div>
+
+[范式论文 · 1985 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-force-admittance-motion)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>解析教学模型的稀疏采样，点间连线是示意。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;恒力下的导纳速度&quot;,&quot;caption&quot;:&quot;解析教学模型的稀疏采样，点间连线是示意。&quot;,&quot;x_label&quot;:&quot;时间（s）&quot;,&quot;y_label&quot;:&quot;参考速度（m/s）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;M=2、B=4、F=2&quot;,&quot;points&quot;:[[0,0],[0.5,0.3161],[1,0.4323],[2,0.4908]]}]}"></div>
+
 - 速度逐渐接近0.5 m/s而不是立即跳变。
 - 这是虚拟参考速度，不是已测得的机器人末端响应。
 
@@ -119,6 +124,37 @@ hide:
 没有；理想质量将持续加速，所以必须重新分析模型与限制。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1985</p>
+
+## 6 · 带着问题读论文
+
+[Impedance Control: An Approach to Manipulation: Part I—Theory ↗](https://doi.org/10.1115/1.3140702)
+
+**原文看哪里**　把手和物体看成两个耦合系统，沿力与运动两种输入输出关系区分阻抗和导纳。
+
+<div class="field-task"><b>迁移练习</b><p>给虚拟质量施加 2 N 恒力，先算静止瞬间的加速度，再算阻尼抵消外力时的稳态速度。只把质量加倍，哪个结果改变？</p></div>
+
+**结论边界**　线性弹簧与阻尼只保留了局部关系。接触切换、时延和力饱和会改变闭环行为。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Draw hand and object as coupled systems. Distinguish impedance from admittance by tracing the force and motion input-output directions.
+
+**Try**　Apply a constant 2 N to the virtual mass. Find acceleration from rest and the steady speed at which damping balances force. Which changes if only mass doubles?
+
+**Scope**　A linear spring and damper capture a local relation. Contact transitions, latency and force saturation change the closed loop.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-system-force-compliance)
 
 </section>
 

@@ -1,4 +1,5 @@
 ---
+title: "先找到首次失效环节，再选择恢复"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 “放置失败”可能是抓取时就没拿住，不能只修最后一个动作。
 </div>
+
+[范式论文 · 2022 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-recovery-causal-diagnosis)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学二值阶段证据。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;阶段结果定位首次失效&quot;,&quot;caption&quot;:&quot;教学二值阶段证据。&quot;,&quot;labels&quot;:[&quot;定位&quot;,&quot;接近&quot;,&quot;持有&quot;,&quot;搬运&quot;,&quot;放置&quot;],&quot;values&quot;:[1,1,0,0,0],&quot;axis_label&quot;:&quot;阶段通过（1/0）&quot;,&quot;note&quot;:&quot;后续0可能是未满足上游前提，不一定是独立新故障。&quot;}"></div>
+
 - 第三柱首次从1变0，是优先调查位置。
 - 图描述顺序证据，不凭它独立证明物理因果。
 
@@ -120,6 +125,37 @@ hide:
 不能；要用视频、夹爪状态或独立传感器交叉核验检测器。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2022</p>
+
+## 6 · 带着问题读论文
+
+[Inner Monologue: Embodied Reasoning through Planning with Language Models ↗](https://arxiv.org/abs/2207.05608)
+
+**原文看哪里**　顺着一次失败案例，区分任务指令、场景描述和成功反馈。检查环境反馈如何改变下一次规划。
+
+<div class="field-task"><b>迁移练习</b><p>让场景识别、技能选择、抓取执行各错一次。写出最早能区分三种故障的反馈信号。</p></div>
+
+**结论边界**　反馈可以改变规划，但成功检测本身也会出错。下面的时间窗和重试预算是课程设计练习。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow a failure example. Separate the instruction, scene description and success feedback, then see how feedback changes the next plan.
+
+**Try**　Inject one error each in perception, skill selection and execution. Identify the earliest signal that distinguishes them.
+
+**Scope**　Feedback may change a plan even when a detector is wrong. The timing and retry rules below are design exercises.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-planning-reasoning-recovery)
 
 </section>
 

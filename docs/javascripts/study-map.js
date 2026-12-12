@@ -59,7 +59,9 @@
         renderProgress();
       });
     }
+    const papers = scope.coursePapers?.(home, t, id => reveal({node: id}));
     function select(id) {
+      papers?.clear();
       if (!ids.includes(id)) return;
       stage = ids.indexOf(id);
       cards.forEach((card, i) => { card.hidden = i !== stage; });
@@ -85,6 +87,14 @@
     }
     function followHash() {
       const id = location.hash.slice(1);
+      if (id.startsWith("read-") && papers?.open(id.slice(5))) {
+        requestAnimationFrame(() => {
+          if (home.isConnected && location.hash === "#" + id) {
+            get(".map-layout").scrollIntoView({block: "start", behavior: "instant"});
+          }
+        });
+        return;
+      }
       const exercise = cards.find(card => card.querySelector("h3").id === id);
       if (exercise) activate(exercise.dataset.stage);
       else if (branches.some(node => node.id === id)) activate(id);
@@ -121,6 +131,7 @@
     listen(outline, "click", () => listMode(!root.classList.contains("is-outline")));
     listen(get("[data-map-reset]"), "click", () => {
       collapse();
+      select(ids[stage]);
       input.value = "";
       results.hidden = true;
       hash("");
@@ -130,7 +141,9 @@
       if (!summary) return;
       const branch = summary.closest(".project-tree__branches > li");
       select(branch.id);
-      hash(branch.id);
+      const node = summary.closest("[data-reading]");
+      const paper = summary.parentElement.open ? node?.parentElement.closest("[data-reading]") : node;
+      if (!papers?.show(paper?.dataset.reading)) hash(branch.id);
       // Keep the clicked fork and its next column in view without moving the page.
       requestAnimationFrame(() => {
         if (!summary.parentElement.open || root.classList.contains("is-outline")) return;
@@ -153,7 +166,9 @@
         const title = node.textContent.trim();
         if (node.tagName === "SUMMARY") path.pop();
         const href = node.getAttribute("href") || "";
-        return {node, title: normalize(title), path, depth: path.length, keywords: normalize(title + " " + href)};
+        const alias = node.closest("li")?.dataset.alias || "";
+        const paper = papers?.keywords(node) || "";
+        return {node, title: normalize(title), path, paper, depth: path.length, keywords: normalize(title + " " + alias + " " + href + " " + paper)};
       });
     }
     const close = () => { results.hidden = true; };
@@ -164,9 +179,12 @@
       while (detail) { detail.open = true; detail = detail.parentElement.closest("details"); }
       const id = item.node.closest(".project-tree__branches > li").id;
       select(id);
-      hash(id);
+      const reading = item.node.closest("[data-reading]");
+      if (!papers?.show(reading?.dataset.reading)) hash(id);
       item.node.focus({preventScroll: true});
       item.node.scrollIntoView({block: "nearest", inline: "center", behavior: "instant"});
+      const box = item.node.getBoundingClientRect();
+      root.scrollTop += box.top + box.height/2 - root.getBoundingClientRect().top - root.clientHeight/2;
     }
     function search() {
       if (!input.value.trim()) { close(); return; }
@@ -185,6 +203,7 @@
           button.type = "button";
           const path = document.createElement("small");
           path.textContent = match.path.join(" › ");
+          if (match.paper && !match.title.includes(normalize(input.value))) path.textContent += " · " + match.paper;
           button.append(match.node.textContent.trim(), path);
           button.addEventListener("click", () => reveal(match));
           results.append(button);

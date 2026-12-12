@@ -1,4 +1,5 @@
 ---
+title: "绝对动作与增量动作：同一个数可能去向不同"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 数值0.1可能表示去到0.1 m，也可能表示再前进0.1 m；接口歧义会造成完全不同的运动。
 </div>
+
+[范式论文 · 2023 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-action-absolute-delta-frame)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>一维教学动作接口对比。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;同一0.1 m输出的两种目标&quot;,&quot;caption&quot;:&quot;一维教学动作接口对比。&quot;,&quot;labels&quot;:[&quot;当前位置&quot;,&quot;绝对目标解释&quot;,&quot;增量目标解释&quot;],&quot;values&quot;:[0.4,0.1,0.5],&quot;axis_label&quot;:&quot;世界位置（m）&quot;,&quot;note&quot;:&quot;示例仅改变动作语义，不代表控制器已执行到目标。&quot;}"></div>
+
 - 数值相同不意味着物理目标相同。
 - 图中没有速度、轨迹或安全约束，不能直接发送给硬件。
 
@@ -118,6 +123,37 @@ hide:
 不是；必须先按当前姿态旋转到世界坐标，不能仅复制数值。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2023</p>
+
+## 6 · 带着问题读论文
+
+[Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware ↗](https://arxiv.org/abs/2304.13705)
+
+**原文看哪里**　把 ACT 的图 4 和图 5 连起来读。区分训练时编码示范动作的 CVAE 编码器与预测动作块的策略，再找同一执行时刻的多次预测如何融合。
+
+<div class="field-task"><b>迁移练习</b><p>阅读 ACT 关节位置目标的定义。把本课的 0.1 m 分别写成绝对目标与相对位移指令，再说明为何不能直接填入关节角字段。</p></div>
+
+**结论边界**　一次前向可以给出多步预测。时序集成 会融合重叠预测，不能按块长直接推算重规划间隔。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Read ACT Figures 4 and 5 together. Separate the training-only CVAE encoder from the chunk policy, then trace how predictions for one execution instant are blended.
+
+**Try**　Read ACT’s joint-position target definition. Decode 0.1 m as an absolute target and as a displacement. Why can neither be sent directly as a joint angle?
+
+**Scope**　One forward pass predicts several steps. Temporal ensembling combines overlapping predictions, so chunk length alone does not determine replanning rate.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-action-representations)
 
 </section>
 

@@ -1,4 +1,5 @@
 ---
+title: "状态必须保留预测下一步需要的信息"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 一张位置照片无法区分正在向左还是向右运动的物体。
 </div>
+
+[范式论文 · 1998 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-mdp-state-sufficiency)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学匀速轨迹；连线由本例匀速假设给出。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;同位置、不同未来&quot;,&quot;caption&quot;:&quot;教学匀速轨迹；连线由本例匀速假设给出。&quot;,&quot;x_label&quot;:&quot;时间（s）&quot;,&quot;y_label&quot;:&quot;位置x（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;v=+0.5&quot;,&quot;points&quot;:[[0,1],[1,1.5],[2,2]]},{&quot;label&quot;:&quot;v=−0.5&quot;,&quot;points&quot;:[[0,1],[1,0.5],[2,0]]}]}"></div>
+
 - 两条线在t=0重合，说明位置观测无法区分状态。
 - 匀速模型不含加速度；实际状态设计需根据动力学重新判断。
 
@@ -121,6 +126,37 @@ hide:
 可通过位移除以时间估计速度，但噪声、遮挡和非匀速仍会留下不确定性。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1998</p>
+
+## 6 · 带着问题读论文
+
+[Planning and acting in partially observable stochastic domains ↗](https://doi.org/10.1016/S0004-3702%2898%2900023-X)
+
+**原文看哪里**　找出状态转移、观测模型与信念更新。先根据动作预测隐状态分布，再用新观测的似然修正并归一化。
+
+<div class="field-task"><b>迁移练习</b><p>给同位置、反向速度的两个物体施加相同动作。若一步后的预测不同，说明状态里还缺哪个变量。</p></div>
+
+**结论边界**　精确信念更新依赖给定模型。真实传感器的似然需要校准。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Locate the transition, observation and belief-update models. Predict hidden states after an action, then weight by observation likelihood and normalize.
+
+**Try**　Apply an identical action to objects at the same position with opposite velocities. Which missing state variable explains different predictions?
+
+**Scope**　Exact belief updates rely on specified models. Real sensor likelihoods require calibration.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-planning-mdp-pomdp)
 
 </section>
 

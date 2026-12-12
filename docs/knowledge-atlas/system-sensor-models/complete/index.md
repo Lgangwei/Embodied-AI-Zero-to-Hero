@@ -9,7 +9,7 @@ search:
 
 [按小节学习](../index.md) · [全部知识点](../../index.md) · [返回原课程](../../../foundations/12-perception-and-sensors.md)
 
-Sensor models and observation semantics · 本页拆成 **4 个小知识点**。
+Sensor models and observation semantics · 本页拆成 **6 个小知识点**。
 
 先阅读直觉和原理，再独立完成算例、自测；图是解释工具，不是已掌握或真机验证的证明。
 
@@ -21,8 +21,10 @@ Sensor models and observation semantics · 本页拆成 **4 个小知识点**。
 
 1. [像素位置来自横向距离除以深度](#sensor-pinhole-projection)
 2. [轴向深度与射线距离不能混用](#sensor-depth-versus-range)
-3. [平均能减噪，却不能自动去偏差](#sensor-bias-noise)
-4. [采样太慢会把真实振荡看成静止](#sensor-sampling-aliasing)
+3. [从深度图反投影得到点云](#sensor-point-cloud)
+4. [用顶点编号拼出三角网格](#sensor-triangle-mesh)
+5. [平均能减噪，却不能自动去偏差](#sensor-bias-noise)
+6. [采样太慢会把真实振荡看成静止](#sensor-sampling-aliasing)
 
 <a id="sensor-pinhole-projection"></a>
 
@@ -57,6 +59,8 @@ Sensor models and observation semantics · 本页拆成 **4 个小知识点**。
 </picture>
 <figcaption>教学示意，非实测；稀疏点间连线仅辅助阅读，真实关系为反比例曲线。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;深度增加，像素偏移减小&quot;,&quot;caption&quot;:&quot;教学示意，非实测；稀疏点间连线仅辅助阅读，真实关系为反比例曲线。&quot;,&quot;x_label&quot;:&quot;轴向深度 Z (m)&quot;,&quot;y_label&quot;:&quot;相对主点偏移 (px)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;u-cx&quot;,&quot;points&quot;:[[1,100],[2,50],[4,25]]},{&quot;label&quot;:&quot;v-cy&quot;,&quot;points&quot;:[[1,50],[2,25],[4,12.5]]}]}"></div>
 
 - Z 翻倍时偏移减半，但这要求 X、Y 固定而不是整个三维点同比缩放。
 - 图不包含畸变、遮挡和深度噪声，不能直接评价相机精度。
@@ -96,6 +100,10 @@ Sensor models and observation semantics · 本页拆成 **4 个小知识点**。
 
 </details>
 
+**范式论文 · 2012**　[Accuracy and Resolution of Kinect Depth Data for Indoor Mapping Applications ↗](https://doi.org/10.3390/s120201437)
+
+固定焦距和主点，保持 X、Y 不变并把 Z 从 2 m 改成 4 m。检查减半的是像素坐标还是到主点的偏移。 [查看导读与适用范围](../sensor-pinhole-projection/index.md#lesson-paper)
+
 **原始资料：**[OpenCV camera calibration and pinhole model](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html)
 
 <a id="sensor-depth-versus-range"></a>
@@ -132,6 +140,8 @@ Sensor models and observation semantics · 本页拆成 **4 个小知识点**。
 <figcaption>教学示意，非实测；第三根柱为错误反投影结果。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;同一个点的两种距离定义&quot;,&quot;caption&quot;:&quot;教学示意，非实测；第三根柱为错误反投影结果。&quot;,&quot;labels&quot;:[&quot;真实轴向 Z&quot;,&quot;真实射线距离&quot;,&quot;误用后的射线距离&quot;],&quot;values&quot;:[0.8,1,1.25],&quot;axis_label&quot;:&quot;距离 (m)&quot;,&quot;note&quot;:&quot;不同柱对应不同定义，不能把前两者的差称为传感器误差。&quot;}"></div>
+
 - 0.8 与 1 同时正确，因为测量方向不同。
 - 1.25 才来自本例语义混用；更远并不代表更高分辨率。
 
@@ -167,11 +177,210 @@ Sensor models and observation semantics · 本页拆成 **4 个小知识点**。
 
 </details>
 
+**范式论文 · 2012**　[Accuracy and Resolution of Kinect Depth Data for Indoor Mapping Applications ↗](https://doi.org/10.3390/s120201437)
+
+在相机侧视图上标出点 (0.6, 0, 0.8) m 的轴向深度和射线长度。把射线长度误填为 Z 后，反投影的 X 会偏多少？ [查看导读与适用范围](../sensor-depth-versus-range/index.md#lesson-paper)
+
 **原始资料：**[OpenCV camera coordinate and projection model](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html)
+
+<a id="sensor-point-cloud"></a>
+
+## 3. 从深度图反投影得到点云
+
+**Point clouds from depth images**
+
+**需要先懂：**针孔投影、轴向深度与射线距离
+
+### 一句话直觉
+
+正对相机放一个不透明方块。深度图告诉你每个像素沿视线最先碰到哪里。把这些位置放回三维空间，就得到可见表面的点云。
+
+### 原理拆开看
+
+1. 相机坐标 X 向右、Y 向下、Z 向前。使用已校正畸变的像素 (u,v)，先剔除无效读数，再将轴向深度 Z 换成米。
+2. 先减去主点 (cx,cy)，再除以像素焦距 fx、fy，得到射线方向 ((u−cx)/fx, (v−cy)/fy, 1)。
+3. 用 Z 乘这三个分量，得到 X=(u−cx)Z/fx、Y=(v−cy)Z/fy 和 Z。每个有效像素贡献一个点。
+4. 把 N 个点排成 N×3 的坐标表，每行存一个 (X,Y,Z)。只保留坐标时，换行序不改变点集，表中也没有指定哪些点连成面。
+
+### 手算或追踪一个例子
+
+1. 方块边长 0.10 m，近面 Z=0.50 m，远面 Z=0.60 m，X、Y 都从 −0.05 到 +0.05 m。设 fx=fy=500 px，主点为 (320,240) px。
+2. 在近面取三列 u=270、320、370 和三行 v=190、240、290。每个交点都取 Z=0.50 m，共得到 3×3=9 个采样点。
+3. 左上角 (270,190) 的 X=(270−320)×0.50/500=−0.05 m，Y=(190−240)×0.50/500=−0.05 m。中心点是 (0,0,0.50) m。
+4. 相邻两列相差 50 px，横向间距是 50×0.50/500=0.05 m。跨两格正好是方块的边长 0.10 m。
+
+### 用图理解
+
+<a id="geometry-cloud"></a>
+
+<div class="geometry-lab" data-mode="cloud"></div>
+
+<details class="cube-preview" open markdown="block">
+<summary>三种表示并排看 · 动图</summary>
+
+![近面采样、全表面点云和可移除三角面的方块](../../../assets/point-cloud-mesh.gif)
+
+左侧在近面取 3 × 3 个点。中间改用已知的完整方块，每条棱采 5 个点，去掉重复的棱和角，表面共有 5³ − 3³ = 98 个点。右侧保留 8 个顶点，移除一个三角面后，面数从 12 变为 11。
+
+</details>
+
+**先预测再操作**　把近面的采样密度调高，旋转视角，看看背面有没有点。切到完整表面，再移除一个面，观察点数和顶点数有无变化。
+
+[下载同一算例的 Python 源码，导出 PLY 与 OBJ](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/examples/point_cloud_mesh.py)
+
+<figure class="atlas-visual" tabindex="0" aria-label="近面九个采样点中的四角和中心；窄屏可在图内横向滚动">
+<picture>
+<source media="(max-width: 600px)" srcset="../../../assets/knowledge-atlas/sensor-point-cloud-mobile.svg">
+<img src="../../../assets/knowledge-atlas/sensor-point-cloud.svg" alt="近面九个采样点中的四角和中心：教学算例。每行是一个三维点，列依次为相机坐标 X、Y、Z，单位为米。" loading="lazy">
+</picture>
+<figcaption>教学算例。每行是一个三维点，列依次为相机坐标 X、Y、Z，单位为米。</figcaption>
+</figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;近面九个采样点中的四角和中心&quot;,&quot;caption&quot;:&quot;教学算例。每行是一个三维点，列依次为相机坐标 X、Y、Z，单位为米。&quot;,&quot;values&quot;:[[-0.05,-0.05,0.5],[0.05,-0.05,0.5],[0.05,0.05,0.5],[-0.05,0.05,0.5],[0,0,0.5]],&quot;row_labels&quot;:[&quot;左上&quot;,&quot;右上&quot;,&quot;右下&quot;,&quot;左下&quot;,&quot;中心&quot;],&quot;column_labels&quot;:[&quot;X (m)&quot;,&quot;Y (m)&quot;,&quot;Z (m)&quot;],&quot;note&quot;:&quot;沿边中点还有四个样本。色深表示各分量的绝对值，橙色表示负值。&quot;}"></div>
+
+- 沿 Z 列向下看，五个点都落在同一深度平面。比较左上与右上两行，只有 X 改变。
+- 补上四个边中点，坐标表从 5×3 扩为 9×3。右边中点应为 (0.05,0,0.50) m。
+
+<details class="atlas-data" markdown="1">
+<summary>查看作图数据，自己复算</summary>
+
+图上数值可能为便于阅读而取近似值，以下保留作图输入。
+
+| 行 / 列 | X (m) | Y (m) | Z (m) |
+| --- | --- | --- | --- |
+| 左上 | -0.05 | -0.05 | 0.5 |
+| 右上 | 0.05 | -0.05 | 0.5 |
+| 右下 | 0.05 | 0.05 | 0.5 |
+| 左下 | -0.05 | 0.05 | 0.5 |
+| 中心 | 0 | 0 | 0.5 |
+
+</details>
+
+### 容易混淆的地方
+
+**常见误解：**把近面采得足够密，就能从这张深度图量出方块厚度。
+
+**为什么不成立：**从正面观察时，远面被近面遮挡。增加近面的采样点也无法看到被遮挡的部分。
+
+**正确理解：**0.60 m 来自已知方块模型。要测远面，可从背后再拍一帧，并把两帧点云变换到同一坐标系。
+
+### 自测
+
+近面右上角的像素是 (370,190)。它在相机坐标系中位于哪里？为什么 Y 为负？
+
+<details class="atlas-answer" markdown="1">
+<summary>展开答案与推理</summary>
+
+坐标是 (0.05,−0.05,0.50) m。该点在主点上方，v 比 240 小 50 px，而相机 Y 轴向下。
+
+</details>
+
+**范式论文 · 2016**　[PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation ↗](https://arxiv.org/abs/1612.00593)
+
+用 X 和 Y 两列代替学习特征，分别对九个点取最大值。打乱行序后重算，再删掉最右一列的三个点重算。哪次操作改变了结果？ [查看导读与适用范围](../sensor-point-cloud/index.md#lesson-paper)
+
+**原始资料：**[Open3D PointCloud · create_from_depth_image](https://www.open3d.org/docs/release/python_api/open3d.geometry.PointCloud.html#open3d.geometry.PointCloud.create_from_depth_image) · [PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation](https://arxiv.org/abs/1612.00593)
+
+<a id="sensor-triangle-mesh"></a>
+
+## 4. 用顶点编号拼出三角网格
+
+**Triangle meshes and face orientation**
+
+**需要先懂：**点云与三维坐标、向量叉积
+
+### 一句话直觉
+
+在方块的一个正方形面上画一条对角线，就得到两个三角形。三角网格把角点的位置和每块三角形用到的角点编号分别存起来。
+
+### 原理拆开看
+
+1. 沿用相机 X 向右、Y 向下、Z 向前的约定。这里使用已知的完整方块模型，单帧近面点云只覆盖其中一面。
+2. 顶点表 V 每行存一个角点的 (X,Y,Z)，编号从 0 开始。面表 F 每行存三个顶点编号 (i,j,k)，按顺序连接这三个点再回到起点。
+3. 若两个三角形共享一对顶点编号，它们就沿这条边相邻。相邻面朝向一致时，沿公共边的遍历方向相反。
+4. 对非退化三角形，先从起点构造两条边 Vj−Vi 和 Vk−Vi，按此顺序做叉积。结果垂直于三角面，除以自身长度便得到单位法向量。
+
+### 手算或追踪一个例子
+
+1. 边长 0.10 m，近面 Z=0.50 m。按左上、右上、右下、左下编号 0、1、2、3，对应的 (X,Y) 依次是 (−0.05,−0.05)、(0.05,−0.05)、(0.05,0.05)、(−0.05,0.05) m。
+2. 远面 Z=0.60 m，保持相同的 X、Y 顺序，编号 4、5、6、7。六个正方形面各分为两个三角形，所以 V 有 8 行 3 列，F 有 12 行 3 列。
+3. 用 (0,2,1) 和 (0,3,2) 拼近面。第一个三角形沿 0 到 2 走，第二个沿 2 到 0 走，公共边正是对角线。
+4. 对 (0,2,1)，两条边为 (0.10,0.10,0) m 和 (0.10,0,0) m。叉积的 Z 分量是 0.10×0−0.10×0.10=−0.01 m²，归一化得 (0,0,−1)，朝向相机。
+
+### 用图理解
+
+<a id="geometry-mesh"></a>
+
+<div class="geometry-lab" data-mode="mesh"></div>
+
+<details class="cube-preview" open markdown="block">
+<summary>三种表示并排看 · 动图</summary>
+
+![近面采样、全表面点云和可移除三角面的方块](../../../assets/point-cloud-mesh.gif)
+
+左侧在近面取 3 × 3 个点。中间改用已知的完整方块，每条棱采 5 个点，去掉重复的棱和角，表面共有 5³ − 3³ = 98 个点。右侧保留 8 个顶点，移除一个三角面后，面数从 12 变为 11。
+
+</details>
+
+**先预测再操作**　把近面的采样密度调高，旋转视角，看看背面有没有点。切到完整表面，再移除一个面，观察点数和顶点数有无变化。
+
+[下载同一算例的 Python 源码，导出 PLY 与 OBJ](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/examples/point_cloud_mesh.py)
+
+<figure class="atlas-visual" tabindex="0" aria-label="近面和远面的三角形索引表；窄屏可在图内横向滚动">
+<picture>
+<source media="(max-width: 600px)" srcset="../../../assets/knowledge-atlas/sensor-triangle-mesh-mobile.svg">
+<img src="../../../assets/knowledge-atlas/sensor-triangle-mesh.svg" alt="近面和远面的三角形索引表：教学算例。面表 F 共十二行，此处列出近面和远面的四行，另八行属于四个侧面。" loading="lazy">
+</picture>
+<figcaption>教学算例。面表 F 共十二行，此处列出近面和远面的四行，另八行属于四个侧面。</figcaption>
+</figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;近面和远面的三角形索引表&quot;,&quot;caption&quot;:&quot;教学算例。面表 F 共十二行，此处列出近面和远面的四行，另八行属于四个侧面。&quot;,&quot;values&quot;:[[0,2,1],[0,3,2],[4,5,6],[4,6,7]],&quot;row_labels&quot;:[&quot;近面 A&quot;,&quot;近面 B&quot;,&quot;远面 A&quot;,&quot;远面 B&quot;],&quot;column_labels&quot;:[&quot;起点 i&quot;,&quot;顶点 j&quot;,&quot;顶点 k&quot;],&quot;note&quot;:&quot;每格是顶点编号，按行查表 V 才能得到坐标。颜色仅随编号变化，无距离含义。&quot;}"></div>
+
+- 前两行都含 0 和 2，后两行都含 4 和 6。分别描出这两条对角线，检查同一条边在相邻三角形中的方向。
+- 远面 A 的顶点顺序为 (4,5,6)。用同样的叉积计算，单位法向为 (0,0,1)，与近面的外法向相反。
+
+<details class="atlas-data" markdown="1">
+<summary>查看作图数据，自己复算</summary>
+
+图上数值可能为便于阅读而取近似值，以下保留作图输入。
+
+| 行 / 列 | 起点 i | 顶点 j | 顶点 k |
+| --- | --- | --- | --- |
+| 近面 A | 0 | 2 | 1 |
+| 近面 B | 0 | 3 | 2 |
+| 远面 A | 4 | 5 | 6 |
+| 远面 B | 4 | 6 | 7 |
+
+</details>
+
+### 容易混淆的地方
+
+**常见误解：**把近面的九个采样点按行依次连接，就能得到整个方块的网格。
+
+**为什么不成立：**九点都在近面，缺少远面顶点。存储顺序也没有规定哪些点共用一条边。
+
+**正确理解：**已知模型可以直接给出八个角点和十二个三角面。从测量重建时，需要额外的几何证据或明确的形状假设。
+
+### 自测
+
+把近面的 (0,2,1) 改成 (0,1,2)，这块三角形的位置、面积和法向各有什么变化？
+
+<details class="atlas-answer" markdown="1">
+<summary>展开答案与推理</summary>
+
+三个顶点相同，位置和面积都不变，面积仍是叉积长度的一半，即 0.005 m²。两条边交换顺序，单位法向翻成 (0,0,1)，指向方块内部。
+
+</details>
+
+**范式论文 · 2018**　[MeshCNN: A Network with an Edge ↗](https://arxiv.org/abs/1809.05910)
+
+圈出近面对角线 0–2。用面表写出它的四条邻边，再把对角线换成 1–3。哪些边保留了？为何仅凭顶点坐标无法知道选了哪条对角线？ [查看导读与适用范围](../sensor-triangle-mesh/index.md#lesson-paper)
+
+**原始资料：**[Open3D · Mesh](https://www.open3d.org/docs/release/tutorial/geometry/mesh.html) · [MeshCNN: A Network with an Edge](https://arxiv.org/abs/1809.05910)
 
 <a id="sensor-bias-noise"></a>
 
-## 3. 平均能减噪，却不能自动去偏差
+## 5. 平均能减噪，却不能自动去偏差
 
 **Bias and measurement noise**
 
@@ -202,6 +411,8 @@ Sensor models and observation semantics · 本页拆成 **4 个小知识点**。
 </picture>
 <figcaption>教学示意，非实测；编号之间的连线不表示连续运动。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;围绕错误中心的稳定读数&quot;,&quot;caption&quot;:&quot;教学示意，非实测；编号之间的连线不表示连续运动。&quot;,&quot;x_label&quot;:&quot;测量编号 (次)&quot;,&quot;y_label&quot;:&quot;距离 (m)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;三次读数&quot;,&quot;points&quot;:[[1,1.08],[2,1.1],[3,1.12]]},{&quot;label&quot;:&quot;参考值&quot;,&quot;points&quot;:[[1,1],[3,1]]},{&quot;label&quot;:&quot;读数均值&quot;,&quot;points&quot;:[[1,1.1],[3,1.1]]}]}"></div>
 
 - 读数到均值的差是波动，均值到参考线的差是偏差估计。
 - 仅三个教学读数不足以描述长时间漂移或真实误差分布。
@@ -242,11 +453,15 @@ Sensor models and observation semantics · 本页拆成 **4 个小知识点**。
 
 </details>
 
+**范式论文 · 2012**　[Accuracy and Resolution of Kinect Depth Data for Indoor Mapping Applications ↗](https://doi.org/10.3390/s120201437)
+
+把本节三次测距都减去 0.10 m。记录均值与标准差各自如何变化，再判断图 10 中的标准差能否单独揭示恒定偏差。 [查看导读与适用范围](../sensor-bias-noise/index.md#lesson-paper)
+
 **原始资料：**[NIST: bias and accuracy](https://www.itl.nist.gov/div898/handbook/mpc/section1/mpc113.htm)
 
 <a id="sensor-sampling-aliasing"></a>
 
-## 4. 采样太慢会把真实振荡看成静止
+## 6. 采样太慢会把真实振荡看成静止
 
 **Sampling and aliasing**
 
@@ -277,6 +492,8 @@ Sensor models and observation semantics · 本页拆成 **4 个小知识点**。
 </picture>
 <figcaption>教学示意，非实测；连线连接离散样本，不是原正弦的精确曲线。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;同一信号的两种采样结果&quot;,&quot;caption&quot;:&quot;教学示意，非实测；连线连接离散样本，不是原正弦的精确曲线。&quot;,&quot;x_label&quot;:&quot;时间 (s)&quot;,&quot;y_label&quot;:&quot;信号值 (无量纲)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;40 Hz 采样&quot;,&quot;points&quot;:[[0,0],[0.025,1],[0.05,0],[0.075,-1],[0.1,0],[0.125,1],[0.15,0],[0.175,-1],[0.2,0]]},{&quot;label&quot;:&quot;10 Hz 采样&quot;,&quot;points&quot;:[[0,0],[0.1,0],[0.2,0]]}]}"></div>
 
 - 慢采样线是平的，但快采样已经揭示其中的正负峰值。
 - 这只展示一个无噪声正弦，真实多频信号需要频谱和滤波设计。
@@ -321,6 +538,10 @@ Sensor models and observation semantics · 本页拆成 **4 个小知识点**。
 不一定，本例仍会采在每半周期的零点；采样恰好等于两倍频率并不能对任意相位稳健重建。
 
 </details>
+
+**范式论文 · 1949**　[Communication in the Presence of Noise ↗](https://doi.org/10.1109/JRPROC.1949.232969)
+
+对初相位为零的 10 Hz 正弦信号，分别按 10、20、40 Hz 从零时刻开始采样。写出前四个样本，解释为何临界采样也可能全为零。 [查看导读与适用范围](../sensor-sampling-aliasing/index.md#lesson-paper)
 
 **原始资料：**[MIT Signals and Systems: Sampling](https://ocw.mit.edu/courses/res-6-007-signals-and-systems-spring-2011/resources/lecture-16-sampling/)
 

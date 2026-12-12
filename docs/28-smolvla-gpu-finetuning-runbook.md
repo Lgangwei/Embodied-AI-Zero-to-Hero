@@ -1,5 +1,7 @@
 # SmolVLA 微调：版本、数据、训练与重载验收
 
+[论文导读与练习 · SmolVLA 微调时更新哪些参数](paper-guide.md#papers-lab-28-smolvla-gpu-finetuning-runbook)
+
 **更新与来源核查：2026-11-15。** 本页核对官方配置与训练接口，整理一条可逐关检查的实验路线。此次没有安装训练栈、下载完整权重、运行 GPU 微调或重跑历史评估。命令是待在目标环境验证的步骤，不能当作训练成功回执。
 
 先读 [VLA 系统课](learning-core/09-vla-systems.md)、[数据组织](21-vla-dataset-organization.md)与 [部署测量](20-vla-deployment-guide.md)。所有本仓库路径命令从仓库根目录执行；安装 LeRobot 的命令在独立环境执行。

@@ -1,4 +1,5 @@
 ---
+title: "缺失模态必须与真实零值区分"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 没有腕部相机不是“看见一张全黑图片”，缺失信息要单独告诉模型。
 </div>
+
+[范式论文 · 2024 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-cross-observation-mask)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学二值有效性矩阵。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;读数相同，观测有效性不同&quot;,&quot;caption&quot;:&quot;教学二值有效性矩阵。&quot;,&quot;values&quot;:[[1,1],[1,0]],&quot;row_labels&quot;:[&quot;机器人A&quot;,&quot;机器人B&quot;],&quot;column_labels&quot;:[&quot;传感器1&quot;,&quot;传感器2&quot;],&quot;note&quot;:&quot;1=有效观测，0=缺失；颜色不代表距离大小。&quot;}"></div>
+
 - 先读B右下角的0：这里是缺失，不是零距离。
 - 矩阵不证明模型已学会鲁棒处理mask，需要单独评测。
 
@@ -117,6 +122,37 @@ hide:
 只有接口严格保证-1不可能出现且所有下游统一识别时才可作特殊编码；显式mask更清楚。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2024</p>
+
+## 6 · 带着问题读论文
+
+[Octo: An Open-Source Generalist Robot Policy ↗](https://arxiv.org/abs/2405.12213)
+
+**原文看哪里**　在架构图中找到观测分词器、共享 Transformer 和动作读出。看换相机或换控制接口时哪些组件需要适配。
+
+<div class="field-task"><b>迁移练习</b><p>画出腕部相机缺失和相机拍到全黑画面两种输入。指出应在哪一步保留传感器可用标志。</p></div>
+
+**结论边界**　可适配多种输入输出不保证任意缺失模态都能在部署时被正确处理。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Locate observation tokenizers, the shared Transformer and action readouts. Track which components need adaptation for a different camera or controller.
+
+**Try**　Sketch a missing wrist camera and a valid black frame. Mark where a sensor-availability flag should be preserved.
+
+**Scope**　Flexible inputs and outputs do not establish tolerance to arbitrary missing sensors at deployment.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-cross-embodiment)
 
 </section>
 

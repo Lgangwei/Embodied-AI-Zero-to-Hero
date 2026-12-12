@@ -1,4 +1,5 @@
 ---
+title: "把延迟当动力学参数纳入模型"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 命令方向是对的，但到达时已经过时，也会使控制失效。
 </div>
+
+[范式论文 · 2018 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-simreal-delay-identification)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学起始响应检测，不是设备实测。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;两拍延迟换算成时间&quot;,&quot;caption&quot;:&quot;教学起始响应检测，不是设备实测。&quot;,&quot;unit&quot;:&quot;ms&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;命令变化&quot;,&quot;start&quot;:30,&quot;end&quot;:31},{&quot;label&quot;:&quot;等待响应&quot;,&quot;start&quot;:30,&quot;end&quot;:50},{&quot;label&quot;:&quot;观测开始变化&quot;,&quot;start&quot;:50,&quot;end&quot;:51}],&quot;note&quot;:&quot;同一时间基准，10 ms采样；窄事件宽度只用于可视化标记。&quot;}"></div>
+
 - 等待区间宽20 ms，来自两个10 ms采样间隔。
 - 标记不能把采样间隔内的真实响应时刻精确定位。
 
@@ -118,6 +123,37 @@ hide:
 不是，名义值为40 ms；拍数必须乘对应采样周期。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2018</p>
+
+## 6 · 带着问题读论文
+
+[Sim-to-Real: Learning Agile Locomotion For Quadruped Robots ↗](https://arxiv.org/abs/1804.10332)
+
+**原文看哪里**　把系统辨识、执行器建模和时延模拟放在一边，把随机化、扰动训练放在另一边。分别找出它们试图缩小的误差。
+
+<div class="field-task"><b>迁移练习</b><p>把指令与实测响应放在同一时间轴。若两者错开 3 个 10 ms 样本，先估计延迟，再检查幅值差。</p></div>
+
+**结论边界**　论文评估了特定四足平台和步态。把同样的方法用于其他本体需要重新辨识和评测。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Separate system identification, actuator modeling and latency simulation from randomization and perturbation training. Match each to an error source.
+
+**Try**　Align command and response. For an offset of three 10 ms samples, estimate delay before comparing amplitudes.
+
+**Scope**　The evaluated quadruped and gaits bound the reported results. Other embodiments require new identification and evaluation.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-deploy-sim-to-real)
 
 </section>
 

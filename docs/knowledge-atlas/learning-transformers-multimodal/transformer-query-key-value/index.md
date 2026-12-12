@@ -1,4 +1,5 @@
 ---
+title: "Q、K、V：怎样匹配与取回信息"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 匹配用的描述与最终取回的内容可以不同，就像用书名检索但取回的是正文。
 </div>
+
+[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-transformer-query-key-value)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>一个query对两个key的原始点积，不是归一化概率。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;匹配分数与取回内容分开&quot;,&quot;caption&quot;:&quot;一个query对两个key的原始点积，不是归一化概率。&quot;,&quot;values&quot;:[[1,0]],&quot;row_labels&quot;:[&quot;query=(1,0)&quot;],&quot;column_labels&quot;:[&quot;key1=(1,0)&quot;,&quot;key2=(0,1)&quot;],&quot;note&quot;:&quot;单元是无量纲点积分数；value另为(10,0)和(0,20)。&quot;}"></div>
+
 - 第一列分数高，表示本query与key1更匹配。
 - 不能把1和0直接当作最终权重，仍需缩放、mask与归一化。
 
@@ -116,6 +121,37 @@ hide:
 在此标准注意力计算中不会，但加权输出会改变，因为取回的内容不同。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2017</p>
+
+## 6 · 带着问题读论文
+
+[Attention Is All You Need ↗](https://arxiv.org/abs/1706.03762)
+
+**原文看哪里**　结合图 2 和公式 1 跟踪查询与键如何生成权重，再看权重在哪个轴上混合值向量。回到图 1 区分三类注意力。
+
+<div class="field-task"><b>迁移练习</b><p>保持查询和键不变，只交换两个值向量。比较交换前后的注意力权重和最终读出的内容。</p></div>
+
+**结论边界**　原文的主要任务是机器翻译。机器人使用的视觉序列与掩码要依据可见信息重新设计。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace how queries and keys produce weights in Figure 2 and Equation 1. Identify the axis mixing values and locate the three attention roles in Figure 1.
+
+**Try**　Keep queries and keys fixed and swap only the two values. Compare the weights and the retrieved content.
+
+**Scope**　The main experiments concern translation. Robot vision sequences and masks depend on what observations are available.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-transformers-multimodal)
 
 </section>
 

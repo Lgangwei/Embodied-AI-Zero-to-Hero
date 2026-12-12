@@ -1,4 +1,5 @@
 ---
+title: "行为克隆：把演示动作当作监督目标"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 演示者已经给出在某个观测下做什么，行为克隆学习从观测预测这些动作。
 </div>
+
+[范式论文 · 2011 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-bc-supervised-policy)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>同一观测附近的教学动作标签。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;单输出MSE回归到动作均值&quot;,&quot;caption&quot;:&quot;同一观测附近的教学动作标签。&quot;,&quot;labels&quot;:[&quot;演示1&quot;,&quot;演示2&quot;,&quot;演示3&quot;,&quot;MSE最优常数&quot;],&quot;values&quot;:[0.01,0.02,0.03,0.02],&quot;axis_label&quot;:&quot;位移动作（m）&quot;,&quot;note&quot;:&quot;最后一柱是模型约束下的最优常数，不是新演示。&quot;}"></div>
+
 - 输出位于三个标签中心，反映均方误差目标。
 - 没有环境转移或碰撞信息，无法证明这个动作可执行。
 
@@ -119,6 +124,37 @@ hide:
 不必然；误差时序、危险方向及访问状态分布都会影响闭环结果。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2011</p>
+
+## 6 · 带着问题读论文
+
+[A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning ↗](https://proceedings.mlr.press/v15/ross11a.html)
+
+**原文看哪里**　对照独立示范上的监督学习和 DAgger 的伪代码，标记谁访问状态、谁提供标签、下一轮使用哪些样本。
+
+<div class="field-task"><b>迁移练习</b><p>用三条示范解出常数策略的平方损失最优值，另列部署时能访问、训练表里却没有的观测。</p></div>
+
+**结论边界**　论文分析依赖专家可查询等条件。采集到偏离轨迹但没有可靠纠正标签时，数据聚合本身无法补齐监督。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Compare supervised learning on fixed demonstrations with DAgger pseudocode. Mark who visits states, who labels them and what trains the next policy.
+
+**Try**　Fit a constant policy by squared error on three demonstrations. Name a deployment observation missing from that training table.
+
+**Scope**　The analysis assumes access to expert labels. Merely collecting off-course trajectories cannot supply missing corrections.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-behavior-cloning)
 
 </section>
 

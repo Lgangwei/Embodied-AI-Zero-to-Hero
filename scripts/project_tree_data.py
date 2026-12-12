@@ -76,6 +76,7 @@ def project_branches(graph: dict, *, zh: bool) -> list[dict]:
         path = f"knowledge-atlas/{atom['node_id']}/{atom['id']}/index.md"
         atoms_by_chapter[atom["node_id"]].append({
             "title": atom["title" if zh else "english"],
+            "alias": atom["english" if zh else "title"],
             "path": path,
             "children": [
                 link(chinese, english, f"{path}#{fragment}")

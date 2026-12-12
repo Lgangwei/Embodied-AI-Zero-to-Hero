@@ -1,0 +1,751 @@
+{
+  "sim-task-randomization": {
+    "papers": [
+      {
+        "title": "ManiSkill2: A Unified Benchmark for Generalizable Manipulation Skills",
+        "year": 2023,
+        "url": "https://arxiv.org/abs/2302.04659",
+        "focus": [
+          "并排读 PickCube 和 StackCube 的任务定义。前者给定目标位置，后者要求把一个方块叠到另一个上面。记录两种任务各自需要观察哪些量。",
+          "Compare the PickCube and StackCube definitions. One gives a target position and the other asks for stacking. List the observations needed to judge each task."
+        ],
+        "boundary": [
+          "位置误差、速度阈值和持续时间要分开定义。本课的连续步数是练习设定。",
+          "Define pose error, speed limits and hold time separately. The consecutive-step rule belongs to the exercise."
+        ]
+      },
+      {
+        "title": "Sim-to-Real Transfer of Robotic Control with Dynamics Randomization",
+        "year": 2017,
+        "url": "https://arxiv.org/abs/1710.06537",
+        "focus": [
+          "在推圆盘实验中找出随机化参数表，分开标注机器人连杆、被推物体和控制环里变化的量。",
+          "In the puck-pushing study, sort the randomized parameters into robot links, object properties and control-loop settings."
+        ],
+        "boundary": [
+          "推圆盘的迁移结果只覆盖对应装置与任务。换成灵巧手时要重新测量参数范围。",
+          "The transfer experiment concerns a specific pushing setup. A dexterous hand needs its own measured ranges."
+        ]
+      },
+      {
+        "title": "Deep Reinforcement Learning that Matters",
+        "year": 2017,
+        "url": "https://arxiv.org/abs/1709.06560",
+        "focus": [
+          "读 Random Seeds and Trials，观察相同超参数下，两组不同种子的学习曲线能相差多大。",
+          "Read Random Seeds and Trials. Compare learning curves from different seed groups with identical hyperparameters."
+        ],
+        "boundary": [
+          "不同种子展示运行间变异，单一种子也无法固定整个软件与硬件栈。",
+          "Seed variation estimates run-to-run spread. A fixed seed alone cannot freeze the full software and hardware stack."
+        ]
+      }
+    ],
+    "links": {
+      "task-reset-distribution": [
+        0,
+        "把方块初始横坐标从均匀分布改成只采区间中点，列出因此消失的边缘抓取情形。",
+        "Replace uniform cube resets with just the midpoint. Which edge grasps disappear from the evaluation?"
+      ],
+      "task-success-predicate": [
+        0,
+        "为叠方块分别写出位置到位和稳定保持的判据，用第 5 步速度超限的记录检查两者何时分歧。",
+        "Write separate tests for correct placement and stable stacking. Run both on the trace whose speed exceeds the limit on step five."
+      ],
+      "task-domain-randomization": [
+        1,
+        "选原文中的物体质量，只改变质量，计算同一净力下三种加速度。再列出同时随机化摩擦会混入的影响。",
+        "Vary only object mass and compute three accelerations under a fixed net force. What would also change if friction were randomized?"
+      ],
+      "task-seed-reproducibility": [
+        2,
+        "让两个策略共享初态清单，但分别记录训练种子。将同一策略跨种子的波动与两个策略之间的差距并排画出。",
+        "Give both policies the same reset list and log training seeds separately. Plot within-policy spread next to the gap between policies."
+      ]
+    }
+  },
+  "data-episode-schema": {
+    "papers": [
+      {
+        "title": "RLDS: an Ecosystem to Generate, Share and Use Datasets in Reinforcement Learning",
+        "year": 2021,
+        "url": "https://arxiv.org/abs/2111.02767",
+        "focus": [
+          "看 Step 的字段说明。沿相邻两条记录找出当前观测、动作、奖励和下一观测，再对照 is_last 与 is_terminal。",
+          "Read the Step schema. Trace the observation, action, reward and next observation across adjacent records, then compare is_last and is_terminal."
+        ],
+        "boundary": [
+          "末条观测可以有效，而该处的动作可能未定义。导出器的奖励对齐方式也要单独核对。",
+          "A final observation can be valid while its action is undefined. Check the exporter’s reward alignment separately."
+        ]
+      },
+      {
+        "title": "Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots",
+        "year": 2024,
+        "url": "https://arxiv.org/abs/2402.10329",
+        "focus": [
+          "对照 PD1.1、PD1.2 与图 5。先看各路传感器如何对齐到共同的观测时刻，再看执行延迟如何影响动作序列的使用。",
+          "Compare PD1.1, PD1.2 and Figure 5. Trace how streams are aligned to a common observation time and how actuation delay affects the action sequence."
+        ],
+        "boundary": [
+          "已完成采集的日志可以回看未来样本。在线控制只能用决策前已到达的数据。",
+          "Recorded logs allow look-ahead. An online decision can only use measurements already received."
+        ]
+      },
+      {
+        "title": "Time Limits in Reinforcement Learning",
+        "year": 2017,
+        "url": "https://arxiv.org/abs/1712.00378",
+        "focus": [
+          "区分带倒计时的有限时域任务和为便于采样而强制复位的持续任务。追踪两者在最后一条转移上如何计算后续价值。",
+          "Compare a finite-horizon task with a continuing task reset for sampling. Trace the continuation value on each final transition."
+        ],
+        "boundary": [
+          "是否保留后续价值取决于任务语义与可用的末状态。复位后的新观测属于下一回合。",
+          "Continuation depends on task semantics and a valid final state. The observation after reset belongs to the next episode."
+        ]
+      }
+    ],
+    "links": {
+      "episode-transition-schema": [
+        0,
+        "画出位置从 0.20 m 到 0.23 m 的两条记录，把位移标签放到正确的行，再遮住最后一行不存在的动作。",
+        "Draw the records for 0.20 m and 0.23 m, place the displacement on the correct row and mask the undefined final action."
+      ],
+      "episode-timestamp-alignment": [
+        1,
+        "按图 5 的时间轴标记 6 ms 图像及 0、10 ms 关节读数，用线性插值计算曝光时的关节角。",
+        "On a Figure 5 style timeline, mark an image at 6 ms and joint readings at 0 and 10 ms. Interpolate the angle at exposure."
+      ],
+      "episode-causal-alignment": [
+        1,
+        "把 100 ms 画成决策截止线。对每帧同时标注采集与到达时间，圈出采集更早却来不及使用的帧。",
+        "Draw the 100 ms decision deadline. Mark capture and arrival for each frame and flag a frame captured before the deadline but received too late."
+      ],
+      "episode-termination-truncation": [
+        2,
+        "对奖励 1、折扣 0.9、后继价值 5 的记录，分别填入自然终止和采样截断的目标值，解释差出的 4.5 分。",
+        "For reward 1, discount 0.9 and next value 5, compute both the terminal and cutoff targets. Account for the 4.5-point difference."
+      ]
+    }
+  },
+  "data-quality-splits": {
+    "papers": [
+      {
+        "title": "Leakage and the Reproducibility Crisis in ML-based Science",
+        "year": 2022,
+        "url": "https://arxiv.org/abs/2207.07048",
+        "focus": [
+          "查找文中的泄漏分类，分别追踪样本相关性和预处理统计量如何让测试信息进入训练。",
+          "Use the leakage taxonomy to trace two routes from test to training data, dependence among examples and shared preprocessing statistics."
+        ],
+        "boundary": [
+          "文章跨多个科学领域。机器人回合、相机和场景的分组方案要依据实际泛化问题确定。",
+          "The survey spans scientific domains. Group robot episodes, cameras or scenes according to the specific generalization question."
+        ]
+      },
+      {
+        "title": "DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset",
+        "year": 2024,
+        "url": "https://arxiv.org/abs/2403.12945",
+        "focus": [
+          "先读表 I 对场景的定义，再找固定 7,000 条轨迹、改变场景多样性的对照。比较采集量与覆盖面的作用。",
+          "Read the definition of a scene in Table I, then find the comparison that holds trajectory count at 7,000 while varying scene diversity."
+        ],
+        "boundary": [
+          "场景多样性只是覆盖的一维。相机标定、动作单位和标签错误仍需另行检查。",
+          "Scene diversity is one dimension of coverage. Camera calibration, action units and annotation errors require separate checks."
+        ]
+      }
+    ],
+    "links": {
+      "data-grouped-splits": [
+        0,
+        "给场景 A、B 各分配两个回合编号。分别按帧和按场景切分，数一数有多少回合同时出现在两侧。",
+        "Assign two episode IDs to each of scenes A and B. Split by frame and by scene, then count episode IDs on both sides."
+      ],
+      "data-train-only-normalization": [
+        0,
+        "先用训练值 0、2 m 算均值和标准差，再混入一个极端测试值。比较同一训练样本在两种归一化下的位置。",
+        "Fit scaling on 0 and 2 m, then include an extreme test value. Compare the normalized value of the same training sample."
+      ],
+      "data-coverage-versus-count": [
+        1,
+        "仿照等量数据对照，固定 100 回合预算。分别列出重复常见光照和补齐暗光侧放两种采样表，检查空单元格。",
+        "Hold the budget at 100 episodes. Compare repeating common lighting with covering dim side poses. Count empty cells in both tables."
+      ],
+      "data-quality-validation": [
+        1,
+        "给多场景采集增加一项单位检查。隔离 10 m 的异常位移，回查原始单位与时间戳，再决定修正或剔除。",
+        "Add a unit check to a multi-scene collection. Quarantine the 10 m displacement and inspect raw units and timestamps before correcting or discarding it."
+      ]
+    }
+  },
+  "learning-neural-networks": {
+    "papers": [
+      {
+        "title": "Learning representations by back-propagating errors",
+        "year": 1986,
+        "url": "https://doi.org/10.1038/323533a0",
+        "focus": [
+          "沿前向加权求和、输出误差、隐层误差信号、权重变化四步读反向传播，区分神经元的输出与参数的梯度。",
+          "Follow weighted sums, output error, hidden error signals and weight changes. Separate neuron outputs from parameter gradients."
+        ],
+        "boundary": [
+          "原文用可微激活说明学习过程。本课的 ReLU 与分支损失是迁移练习。",
+          "The paper uses differentiable activations. ReLU and the branched loss are extensions in this lesson."
+        ]
+      },
+      {
+        "title": "Adam: A Method for Stochastic Optimization",
+        "year": 2014,
+        "url": "https://arxiv.org/abs/1412.6980",
+        "focus": [
+          "对照算法 1 追踪梯度的一阶矩和二阶原点矩，再看偏差校正如何影响第一步更新。",
+          "Follow the first and second raw gradient moments in Algorithm 1. Check how bias correction changes the first update."
+        ],
+        "boundary": [
+          "Adam 的二阶原点矩来自梯度平方。它与损失函数的 Hessian 含义不同。",
+          "Adam uses squared gradients for its second raw moment. This quantity differs from the loss Hessian."
+        ]
+      },
+      {
+        "title": "What Matters in Learning from Offline Human Demonstrations for Robot Manipulation",
+        "year": 2021,
+        "url": "https://arxiv.org/abs/2108.03298",
+        "focus": [
+          "看模型选择对照，比较最低验证损失、最后一次训练和实际任务表现所选的检查点。",
+          "Compare checkpoints chosen by minimum validation loss, final training epoch and task performance in the model-selection study."
+        ],
+        "boundary": [
+          "任务结果可以揭示指标错位。把最终测试回合用于挑模型会使评估失去独立性。",
+          "Task outcomes can reveal metric mismatch. Selecting on final test episodes compromises independent evaluation."
+        ]
+      }
+    ],
+    "links": {
+      "nn-linear-layer": [
+        0,
+        "用权重矩阵每一行分别与输入向量点乘，再加偏置。把第二个输入置零，指出两个输出各减少多少。",
+        "Dot each weight row with the input and add bias. Zero the second input and find each output’s decrease."
+      ],
+      "nn-nonlinear-activation": [
+        0,
+        "对 −2、0、3 分别计算 sigmoid 与 ReLU 的输出，标出负输入处两种激活的梯度差异。",
+        "Evaluate sigmoid and ReLU at −2, 0 and 3. Compare their gradients at the negative input."
+      ],
+      "nn-loss-function": [
+        0,
+        "把两个位置残差分别平方，比较求和与取均值时的梯度倍率。若位置改用厘米，平方损失如何缩放？",
+        "Square both position residuals. Compare gradient scales for sum and mean reduction. How does the squared loss scale in centimetres?"
+      ],
+      "nn-chain-rule": [
+        0,
+        "给计算图每条边标上局部导数，从损失沿路径乘回权重，再用微小扰动核对梯度符号。",
+        "Label each edge with its local derivative, multiply back to the weight and check the sign with a small perturbation."
+      ],
+      "nn-backprop-accumulation": [
+        0,
+        "沿两条损失分支各走一次反向传播，把到达共享权重的贡献相加。与直接对总损失求导核对。",
+        "Backpropagate down each loss branch and sum contributions at the shared weight. Check against differentiating the total loss."
+      ],
+      "nn-optimizer-learning-rate": [
+        1,
+        "令初始梯度为 2，在同一学习率下手算普通梯度下降与 Adam 第一步，说明偏差校正后分母有何作用。",
+        "With initial gradient 2 and equal learning rates, compare the first gradient-descent and Adam updates. Explain the corrected denominator."
+      ],
+      "nn-validation-generalization": [
+        2,
+        "按四轮验证损失选一次模型，再写出用独立机器人回合检验它的方案。哪项结果会让你质疑损失排序？",
+        "Select one of the four epochs by validation loss. Design an independent rollout check and specify what would challenge the loss ranking."
+      ]
+    }
+  },
+  "learning-transformers-multimodal": {
+    "papers": [
+      {
+        "title": "Attention Is All You Need",
+        "year": 2017,
+        "url": "https://arxiv.org/abs/1706.03762",
+        "focus": [
+          "结合图 2 和公式 1 跟踪查询与键如何生成权重，再看权重在哪个轴上混合值向量。回到图 1 区分三类注意力。",
+          "Trace how queries and keys produce weights in Figure 2 and Equation 1. Identify the axis mixing values and locate the three attention roles in Figure 1."
+        ],
+        "boundary": [
+          "原文的主要任务是机器翻译。机器人使用的视觉序列与掩码要依据可见信息重新设计。",
+          "The main experiments concern translation. Robot vision sequences and masks depend on what observations are available."
+        ]
+      },
+      {
+        "title": "PaLM-E: An Embodied Multimodal Language Model",
+        "year": 2023,
+        "url": "https://arxiv.org/abs/2303.03378",
+        "focus": [
+          "查找 Token embedding space，沿传感器输入、连续向量、与词嵌入交错的序列追踪数据流。",
+          "Find Token embedding space. Trace sensor observations into continuous vectors interleaved with word embeddings."
+        ],
+        "boundary": [
+          "多模态输入能支持文本推理与规划。语言输出还需要执行接口才能驱动机器人。",
+          "Multimodal inputs support language reasoning and planning. Text output still needs an execution interface."
+        ]
+      }
+    ],
+    "links": {
+      "transformer-token-embedding": [
+        0,
+        "交换“拿”和“杯”的词表编号，同时交换嵌入矩阵对应行。逐词检查送入注意力的向量是否变化。",
+        "Swap the token IDs for two words and the matching embedding rows. Check each vector entering attention."
+      ],
+      "transformer-tensor-shapes": [
+        0,
+        "将两个批次各 3 个词元、4 个通道的输入拆成两头。分别写出每头的特征形状和注意力分数形状。",
+        "Split two batches of three tokens and four channels into two heads. Give the per-head feature and attention-score shapes."
+      ],
+      "transformer-query-key-value": [
+        0,
+        "保持查询和键不变，只交换两个值向量。比较交换前后的注意力权重和最终读出的内容。",
+        "Keep queries and keys fixed and swap only the two values. Compare the weights and the retrieved content."
+      ],
+      "transformer-scaled-softmax": [
+        0,
+        "对分数 2 和 0 分别计算缩放前后的 softmax，记录第一项的权重如何随键维度变化。",
+        "Compute softmax on scores 2 and 0 before and after scaling. Track how the first weight depends on key dimension."
+      ],
+      "transformer-causal-mask": [
+        0,
+        "画出三词元的下三角可见矩阵。只改第三个值，验证第二个位置在掩码前后的输出是否受影响。",
+        "Draw a three-token causal mask. Change only the third value and test its effect on position two with and without masking."
+      ],
+      "transformer-position-information": [
+        0,
+        "把同一内容向量放在第 0 和第 1 位，分别加上对应正弦位置编码。圈出由位置引入的差值。",
+        "Place identical content at positions 0 and 1. Add sinusoidal encodings and identify differences due to position alone."
+      ],
+      "transformer-multimodal-projection": [
+        1,
+        "将两个视觉词元投到四维，与三个文本词元拼接。打乱图文配对后再查形状，解释为何语义可能已错位。",
+        "Project two visual tokens to four dimensions and join three text tokens. Shuffle image–text pairings and explain why shapes still match."
+      ]
+    }
+  },
+  "learning-behavior-cloning": {
+    "papers": [
+      {
+        "title": "A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning",
+        "year": 2011,
+        "url": "https://proceedings.mlr.press/v15/ross11a.html",
+        "focus": [
+          "对照独立示范上的监督学习和 DAgger 的伪代码，标记谁访问状态、谁提供标签、下一轮使用哪些样本。",
+          "Compare supervised learning on fixed demonstrations with DAgger pseudocode. Mark who visits states, who labels them and what trains the next policy."
+        ],
+        "boundary": [
+          "论文分析依赖专家可查询等条件。采集到偏离轨迹但没有可靠纠正标签时，数据聚合本身无法补齐监督。",
+          "The analysis assumes access to expert labels. Merely collecting off-course trajectories cannot supply missing corrections."
+        ]
+      },
+      {
+        "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+        "year": 2023,
+        "url": "https://arxiv.org/abs/2303.04137",
+        "focus": [
+          "看第 4.1 节对多峰动作分布的分析，区分给定观测下的一组可行动作与这些动作的平均值。",
+          "Read Section 4.1 on multimodal actions. Distinguish plausible alternatives for one observation from their average."
+        ],
+        "boundary": [
+          "生成模型能表示多个模式，样本是否避开障碍仍需用任务约束来验证。",
+          "A generator can represent several modes. Collision avoidance still needs a task-level check."
+        ]
+      }
+    ],
+    "links": {
+      "bc-supervised-policy": [
+        0,
+        "用三条示范解出常数策略的平方损失最优值，另列部署时能访问、训练表里却没有的观测。",
+        "Fit a constant policy by squared error on three demonstrations. Name a deployment observation missing from that training table."
+      ],
+      "bc-multimodal-actions": [
+        1,
+        "把左右两条绕行标签画成直方图，标出均值和两个峰。分别沿三条路线检查哪一条穿过障碍。",
+        "Plot the two detour labels, mark both peaks and their mean, then check each resulting path against the obstacle."
+      ],
+      "bc-covariate-shift": [
+        0,
+        "画出每步横向误差 0.01 m 时的十步轨迹，找出首次离开示范覆盖区的时刻。",
+        "Plot ten steps with 0.01 m lateral drift per step. Identify the first observation outside demonstration coverage."
+      ],
+      "bc-dagger-corrections": [
+        0,
+        "将 20 个偏移状态交给专家补标，与原有 100 对样本合并。说明下一轮还要重新运行学习者的原因。",
+        "Label 20 drifted states with expert actions and merge them with 100 original pairs. Why must the learner roll out again?"
+      ]
+    }
+  },
+  "learning-action-representations": {
+    "papers": [
+      {
+        "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
+        "year": 2023,
+        "url": "https://arxiv.org/abs/2304.13705",
+        "focus": [
+          "把 ACT 的图 4 和图 5 连起来读。区分训练时编码示范动作的 CVAE 编码器与预测动作块的策略，再找同一执行时刻的多次预测如何融合。",
+          "Read ACT Figures 4 and 5 together. Separate the training-only CVAE encoder from the chunk policy, then trace how predictions for one execution instant are blended."
+        ],
+        "boundary": [
+          "一次前向可以给出多步预测。时序集成 会融合重叠预测，不能按块长直接推算重规划间隔。",
+          "One forward pass predicts several steps. Temporal ensembling combines overlapping predictions, so chunk length alone does not determine replanning rate."
+        ]
+      },
+      {
+        "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+        "year": 2024,
+        "url": "https://arxiv.org/abs/2406.09246",
+        "focus": [
+          "找到动作离散化段落。每个动作维度使用训练数据第 1 至第 99 百分位的区间，均匀划成 256 档，再映射到词元。",
+          "Find action discretization. Each action dimension uses 256 uniform bins across the first to 99th training percentiles, mapped to tokens."
+        ],
+        "boundary": [
+          "不同维度有各自的范围。相同档号在平移和旋转维度上代表不同物理量。",
+          "Ranges differ across dimensions. The same bin index can represent different physical quantities for translation and rotation."
+        ]
+      },
+      {
+        "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+        "year": 2023,
+        "url": "https://arxiv.org/abs/2303.04137",
+        "focus": [
+          "沿条件去噪过程标出观测、带噪动作序列和网络预测的噪声。对照滚动时域控制，找到生成后实际执行的前缀。",
+          "Trace observations, noisy action sequences and predicted noise through conditional denoising. Locate the executed prefix in receding-horizon control."
+        ],
+        "boundary": [
+          "一次简化减法仅演示方向。完整采样还依赖噪声日程和更新系数。",
+          "A single subtraction illustrates direction only. Sampling also depends on the noise schedule and update coefficients."
+        ]
+      }
+    ],
+    "links": {
+      "action-absolute-delta-frame": [
+        0,
+        "阅读 ACT 关节位置目标的定义。把本课的 0.1 m 分别写成绝对目标与相对位移指令，再说明为何不能直接填入关节角字段。",
+        "Read ACT’s joint-position target definition. Decode 0.1 m as an absolute target and as a displacement. Why can neither be sent directly as a joint angle?"
+      ],
+      "action-chunk-horizon": [
+        0,
+        "对长度 8、每 2 步重算的课堂例子，画出两块重叠区。圈出同一时刻的两条预测并与 ACT 图 5 对照。",
+        "Draw the overlap for eight-step chunks replanned every two steps. Circle two predictions for the same instant and compare with ACT Figure 5."
+      ],
+      "action-quantization": [
+        1,
+        "用四档中心编码再解码一个 0.04 m 位移。保持区间不变改成 256 档，比较两种档宽与最大区间内舍入误差。",
+        "Encode and decode 0.04 m with four bin centres. Switch to 256 bins at fixed range and compare bin width and worst in-range rounding error."
+      ],
+      "action-diffusion-denoising": [
+        2,
+        "在两步去噪草图旁单独画一条执行时间线。标出网络何时读入图像、何时更新整段动作、何时才发出首条命令。",
+        "Sketch two denoising iterations beside an execution timeline. Mark image conditioning, whole-sequence updates and the first command actually issued."
+      ]
+    }
+  },
+  "learning-vla": {
+    "papers": [
+      {
+        "title": "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",
+        "year": 2023,
+        "url": "https://arxiv.org/abs/2307.15818",
+        "focus": [
+          "沿图像和语言指令追到动作词元。对照网页视觉语言数据与机器人轨迹在联合微调时分别提供的监督。",
+          "Follow image and instruction inputs to action tokens. Contrast the supervision from web vision-language data and robot trajectories during co-fine-tuning."
+        ],
+        "boundary": [
+          "语义迁移可以帮助选择目标，动作可达性和执行精度需要单独验证。",
+          "Semantic transfer can aid target selection. Reachability and execution precision require separate tests."
+        ]
+      },
+      {
+        "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+        "year": 2024,
+        "url": "https://arxiv.org/abs/2406.09246",
+        "focus": [
+          "先看训练数据如何决定动作量化范围，再读微调对照，记录改变了哪些参数、训练数据与评测条件。",
+          "Trace how training data determines action bins. Then compare fine-tuning settings, trainable parameters, data and evaluation conditions."
+        ],
+        "boundary": [
+          "预训练、适配和实机部署产生不同证据。一次任务的成功率不能移植到另一套相机与控制器。",
+          "Pretraining, adaptation and deployment provide different evidence. Success rates do not transfer automatically to another camera and controller."
+        ]
+      }
+    ],
+    "links": {
+      "vla-language-conditioning": [
+        0,
+        "固定红杯和蓝杯图像，只交换指令中的颜色。分别记录选中对象与最终抓取结果，区分指令理解和操作失败。",
+        "Keep the red and blue cups fixed and swap only the colour word. Score target choice and grasp outcome separately."
+      ],
+      "vla-action-decoding-contract": [
+        1,
+        "写出动作词元到档号、档中心、物理单位的逆变换。把同一归一化值放进两套位移范围，对比目标位置。",
+        "Trace token to bin index, bin centre and physical unit. Decode one normalized value under two displacement ranges and compare targets."
+      ],
+      "vla-hierarchical-closed-loop": [
+        0,
+        "把 RT-2 解码出的动作接到课堂低层回路。100 ms 内有多少个 2 ms 控制周期？标出哪些周期能获得新图像决策。",
+        "Connect RT-2’s decoded action to the example low-level loop. Count 2 ms ticks in 100 ms and mark ticks that get a new image-based decision."
+      ],
+      "vla-adaptation-evaluation": [
+        1,
+        "按原文适配对照设计同任务、同初态的两组评测，分别报告常见和稀有条件的成功数与分母。",
+        "Design matched pre- and post-adaptation trials with identical tasks and initial states. Report successes and denominators for common and rare conditions separately."
+      ]
+    }
+  },
+  "learning-reinforcement-learning": {
+    "papers": [
+      {
+        "title": "Playing Atari with Deep Reinforcement Learning",
+        "year": 2013,
+        "url": "https://arxiv.org/abs/1312.5602",
+        "focus": [
+          "从经验回放中的一条转移读到 Q 学习目标，找出即时奖励、下一状态的最大动作价值和终止分支。",
+          "Follow a replay transition into the Q-learning target. Identify immediate reward, the maximum next-state action value and the terminal case."
+        ],
+        "boundary": [
+          "原文估计动作价值 Q。本课用状态价值 V 演示自举时，不再对动作取最大值。",
+          "The paper estimates action values Q. The lesson’s state-value example bootstraps V without maximizing over actions."
+        ]
+      },
+      {
+        "title": "Proximal Policy Optimization Algorithms",
+        "year": 2017,
+        "url": "https://arxiv.org/abs/1707.06347",
+        "focus": [
+          "在裁剪替代目标中先固定优势符号，分别画出新旧策略概率比与两项取小值后的目标。",
+          "Fix the sign of the advantage and plot the clipped surrogate against the new-to-old policy probability ratio."
+        ],
+        "boundary": [
+          "裁剪改变样本对优化目标的激励。它没有给整条策略的变化幅度提供硬约束。",
+          "Clipping alters each sample’s optimization incentive. It imposes no hard bound on the entire policy change."
+        ]
+      }
+    ],
+    "links": {
+      "rl-mdp-transition": [
+        0,
+        "把靠近目标的两种随机后果写成两条回放记录，标出共同的状态动作和各自的奖励、后继状态。",
+        "Write two replay records for different outcomes of moving closer. Mark the shared state and action and each resulting reward and next state."
+      ],
+      "rl-discounted-return": [
+        0,
+        "将末步奖励 10 沿三步序列向前折算，比较折扣 0.9 与 1 时起点的回报。",
+        "Discount the final reward of 10 back along the three-step sequence. Compare returns at the start for discounts 0.9 and 1."
+      ],
+      "rl-bellman-bootstrap": [
+        0,
+        "先用状态价值 5 算一步目标并减去当前估计 3，再写出换成 DQN 时要从下一状态读取的动作价值集合。",
+        "Use next-state value 5 to compute a one-step target and subtract 3. Identify the action values DQN would instead read at the next state."
+      ],
+      "rl-on-policy-off-policy": [
+        0,
+        "给一条旧回放样本标记行为策略和当前目标策略，分别计算左右动作的目标概率与行为概率之比。",
+        "Label one old replay sample with behaviour and target policies. Compute target-to-behaviour probability ratios for left and right actions."
+      ],
+      "rl-policy-gradient-advantage": [
+        1,
+        "选定向左的样本，把优势从正数改成负数，保持旧策略不变。比较概率比为 1 时的梯度方向。",
+        "For a sampled left action, flip the advantage sign while keeping the old policy fixed. Compare gradient directions at ratio one."
+      ],
+      "rl-ppo-clipping": [
+        1,
+        "用概率比 1.4、裁剪半宽 0.2，分别代入优势 2 和 −2，逐项计算取小值后哪一侧仍有梯度。",
+        "For ratio 1.4 and clip width 0.2, substitute advantages 2 and −2. Compute both terms and identify which case retains a gradient after taking the minimum."
+      ]
+    }
+  },
+  "planning-mdp-pomdp": {
+    "papers": [
+      {
+        "title": "Planning and acting in partially observable stochastic domains",
+        "year": 1998,
+        "url": "https://doi.org/10.1016/S0004-3702(98)00023-X",
+        "focus": [
+          "找出状态转移、观测模型与信念更新。先根据动作预测隐状态分布，再用新观测的似然修正并归一化。",
+          "Locate the transition, observation and belief-update models. Predict hidden states after an action, then weight by observation likelihood and normalize."
+        ],
+        "boundary": [
+          "精确信念更新依赖给定模型。真实传感器的似然需要校准。",
+          "Exact belief updates rely on specified models. Real sensor likelihoods require calibration."
+        ]
+      },
+      {
+        "title": "Time Limits in Reinforcement Learning",
+        "year": 2017,
+        "url": "https://arxiv.org/abs/1712.00378",
+        "focus": [
+          "对照有限时域问题中的剩余时间与持续任务的采样时限，观察它们分别如何影响状态和价值更新。",
+          "Compare time remaining in a finite-horizon task with a sampling limit in a continuing task. Trace their effects on state and value updates."
+        ],
+        "boundary": [
+          "超时标记本身不能确定该不该自举，要先说明优化的目标时域。",
+          "A timeout flag alone cannot determine bootstrapping. Specify the objective horizon first."
+        ]
+      }
+    ],
+    "links": {
+      "mdp-state-sufficiency": [
+        0,
+        "给同位置、反向速度的两个物体施加相同动作。若一步后的预测不同，说明状态里还缺哪个变量。",
+        "Apply an identical action to objects at the same position with opposite velocities. Which missing state variable explains different predictions?"
+      ],
+      "pomdp-belief-update": [
+        0,
+        "用门开先验 0.5 和两种报告概率算出归一化后验。把传感器两种似然都改成 0.5，再查信息增益。",
+        "Update a 0.5 open-door prior using both likelihoods. Repeat with both likelihoods set to 0.5 and check the information gained."
+      ],
+      "mdp-reward-return": [
+        0,
+        "比较两条两步路径在只看第一步和折扣 0.9 时的排序，求出两条路径回报相等时的折扣。",
+        "Rank both two-step paths by immediate reward and by return at discount 0.9. Solve for the discount at which they tie."
+      ],
+      "mdp-termination-truncation": [
+        1,
+        "固定一步奖励 1 和后继价值 4。分别为倒计时任务和持续任务的采样截断计算目标，并说明哪一种需要剩余时间。",
+        "With reward 1 and next value 4, compute targets at a task deadline and a sampling cutoff. Which state representation needs time remaining?"
+      ]
+    }
+  },
+  "planning-motion-trajectory": {
+    "papers": [
+      {
+        "title": "A New Approach to Time-Optimal Path Parameterization based on Reachability Analysis",
+        "year": 2017,
+        "url": "https://arxiv.org/abs/1707.07239",
+        "focus": [
+          "沿固定路径的离散点阅读可达性分析。追踪允许的路径速度如何受后续制动需求限制，再看前向选速。",
+          "Trace reachability along a fixed discretized path. See how downstream braking limits allowable speeds before the forward speed pass."
+        ],
+        "boundary": [
+          "算法给已有路径安排时间。若路径本身穿过障碍，仅靠改变速度无法绕开静止障碍。",
+          "The algorithm times a given path. Retiming alone cannot remove an intersection with a fixed obstacle."
+        ]
+      },
+      {
+        "title": "Motion planning with sequential convex optimization and convex collision checking",
+        "year": 2014,
+        "url": "https://doi.org/10.1177/0278364914528132",
+        "focus": [
+          "对照 TrajOpt 的顺序凸优化、逐步提高的碰撞罚项和连续时间碰撞检查，追踪一次局部轨迹修正。",
+          "Trace a local TrajOpt update through sequential convex optimization, growing collision penalties and continuous-time collision checking."
+        ],
+        "boundary": [
+          "局部求解可能依赖初值。最终轨迹仍需独立检查约束残差。",
+          "Local optimization can depend on initialization. Verify final constraint residuals separately."
+        ]
+      }
+    ],
+    "links": {
+      "planning-path-timing": [
+        0,
+        "把同一条 1 rad 路径的执行时长减半，计算恒速段速度如何变化，再列出补上起停段后需要检查的约束。",
+        "Halve the duration of a 1 rad path. Compute the cruise speed change and list constraints that enter when acceleration and braking are restored."
+      ],
+      "planning-configuration-obstacles": [
+        1,
+        "用两圆半径之和构造禁入区。中心距为 0.45 m 时计算有符号间距，再解释只检查机器人中心会漏掉什么。",
+        "Construct the forbidden region from the sum of two radii. Compute signed clearance at 0.45 m separation and explain what a centre-only check misses."
+      ],
+      "planning-cost-constraints": [
+        1,
+        "给两条候选路径加入与穿透深度成正比的罚项，求何时较长的无碰撞路径胜出。再单独检查最小间距。",
+        "Penalize penetration depth for both candidates. Find the weight at which the longer clear path wins, then independently verify minimum clearance."
+      ],
+      "planning-local-minima": [
+        1,
+        "分别以上绕和下绕路径初始化同一局部求解器，比较最终代价与最小间距。哪种差异需要更换初值来解释？",
+        "Initialize one local solver with paths above and below the obstacle. Compare cost and clearance and identify sensitivity to initialization."
+      ]
+    }
+  },
+  "planning-world-models": {
+    "papers": [
+      {
+        "title": "Learning Latent Dynamics for Planning from Pixels",
+        "year": 2018,
+        "url": "https://arxiv.org/abs/1811.04551",
+        "focus": [
+          "沿 PlaNet 的观测更新与隐空间预测两条路径追踪状态。阅读规划伪代码，找出候选动作序列如何评分，以及实际返回哪一步。",
+          "Trace observation updates and latent predictions in PlaNet. Find how the planner scores candidate sequences and which action it returns."
+        ],
+        "boundary": [
+          "规划器在模型里比较未来。真实执行误差还取决于新观测如何修正状态。",
+          "The planner compares imagined futures. Real execution also depends on correcting the state with fresh observations."
+        ]
+      },
+      {
+        "title": "Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models",
+        "year": 2018,
+        "url": "https://arxiv.org/abs/1805.12114",
+        "focus": [
+          "在 PETS 中区分单个概率模型输出的分布与多个模型之间的分歧，追踪采样轨迹如何进入规划。",
+          "Separate within-model predictive distributions from disagreement across PETS ensemble members. Follow sampled trajectories into planning."
+        ],
+        "boundary": [
+          "多个模型可能共享偏差。意见一致也不能证明模型在分布外正确。",
+          "Ensemble members can share biases. Agreement cannot certify accuracy outside the training distribution."
+        ]
+      },
+      {
+        "title": "Unleashing Large-Scale Video Generative Pre-training for Visual Robot Manipulation",
+        "year": 2023,
+        "url": "https://arxiv.org/abs/2312.13139",
+        "focus": [
+          "对照 GR-1 的语言、历史图像与机器人状态输入，分别找到未来图像和动作两个预测输出。",
+          "Match the language, image history and robot-state inputs of GR-1 to its future-image and action predictions."
+        ],
+        "boundary": [
+          "联合预测动作与图像并不自动提供一个能给任意候选动作打分的规划器。",
+          "Joint action and image prediction does not automatically provide a planner that scores arbitrary candidate actions."
+        ]
+      }
+    ],
+    "links": {
+      "world-state-representation": [
+        0,
+        "给两段历史的最后一帧都放上同位置的小球。只看末帧和加入历史后，分别预测下一时刻的运动方向。",
+        "End two histories with the ball at the same position. Predict its next direction from the final frame alone and then from the full history."
+      ],
+      "world-action-conditioning": [
+        0,
+        "固定滑块的初始隐状态，分别输入相反位移。若预测完全相同，列出检查动作输入是否接入的对照实验。",
+        "Fix the slider’s initial latent state and supply opposite displacements. If predictions coincide, design a control to test the action input."
+      ],
+      "world-one-step-rollout": [
+        0,
+        "用每步多走 0.1 m 的模型分别预测 1、5、10 步，比较每步补入真实状态和连续使用模型输出的误差。",
+        "Roll out a model overshooting by 0.1 m per step for 1, 5 and 10 steps. Compare state resets at every step with recursive predictions."
+      ],
+      "world-open-closed-evaluation": [
+        0,
+        "执行器只完成命令的 80%。比较发一次命令和每步重测后补偿剩余误差，两次动作后的目标距离各是多少？",
+        "With 80% command realization, compare a single command with feedback correcting the residual. Find the remaining distance after two time steps."
+      ],
+      "world-uncertainty-types": [
+        1,
+        "由三个模型均值估计模型间分歧，再给每个模型补上输出方差。指出哪一部分信息从均值列表中无法恢复。",
+        "Estimate disagreement from three model means, then add each model’s predictive variance. Which part cannot be recovered from means alone?"
+      ],
+      "world-model-exploitation": [
+        1,
+        "把候选 A、B 按模型分数和环境分数分别排序。若 B 被高估，设计一个留出试验检查模型集成能否发现它。",
+        "Rank candidates A and B by model score and environment score. Design a held-out test for whether the ensemble detects overestimation of B."
+      ],
+      "world-mpc": [
+        0,
+        "选出两步最优序列，只执行首步。把实测位置替换为 0.8 m，重算到 2 m 目标还需移动多少。",
+        "Choose a two-step sequence and execute only the first action. Replan the remaining displacement to 2 m from a measured position of 0.8 m."
+      ],
+      "world-wam-contract": [
+        2,
+        "为 GR-1 和接收候选动作的预测模型各画一张输入输出图，标出动作在哪一端出现，谁能直接给出下一条命令。",
+        "Diagram GR-1 and a predictor conditioned on candidate actions. Mark whether actions enter or leave each model and which can issue the next command."
+      ]
+    }
+  }
+}

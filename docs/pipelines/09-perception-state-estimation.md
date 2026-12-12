@@ -1,5 +1,7 @@
 # 多模态感知与状态估计 / Multimodal Perception and State Estimation
 
+[VINS-Mono](https://arxiv.org/abs/1708.03852) · [论文导读与练习](../paper-guide.md#papers-lab-09-perception-state-estimation) · [Paper guide and exercise](../paper-guide-en.md#papers-lab-09-perception-state-estimation)
+
 > **逐点图解 / Concept close-ups：**[标定与时间同步](../knowledge-atlas/system-calibration-synchronization/index.md) · [滤波、融合与状态估计](../knowledge-atlas/system-state-estimation/index.md)。每个小点配原理、算例、图、自测；这是中文细解，保留英文术语。
 
 <a id="learn-english-contract" data-tree-zh="英文合同"></a>

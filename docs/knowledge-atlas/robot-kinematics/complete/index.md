@@ -64,6 +64,8 @@ Forward kinematics, Jacobians, and IK · 本页拆成 **4 个小知识点**。
 <figcaption>教学示意，非实测；第二连杆位移平移到公共原点以便相加。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;vectors&quot;,&quot;title&quot;:&quot;两段位移相加得到末端&quot;,&quot;caption&quot;:&quot;教学示意，非实测；第二连杆位移平移到公共原点以便相加。&quot;,&quot;vectors&quot;:[{&quot;label&quot;:&quot;连杆 1 位移&quot;,&quot;x&quot;:1,&quot;y&quot;:0},{&quot;label&quot;:&quot;连杆 2 位移&quot;,&quot;x&quot;:0,&quot;y&quot;:0.7},{&quot;label&quot;:&quot;末端位置向量&quot;,&quot;x&quot;:1,&quot;y&quot;:0.7}],&quot;unit&quot;:&quot;m&quot;,&quot;note&quot;:&quot;真实第二连杆从 (1,0) 出发；这里画的是自由位移，不是三根实体连杆。&quot;}"></div>
+
 - 末端向量等于两个连杆位移之和，可逐分量核对。
 - 该模型忽略关节限位、碰撞和连杆变形，只描述几何位置。
 
@@ -98,6 +100,10 @@ q1=0°、q2=0°时末端在哪里？
 两根连杆都沿 x 正向，末端为 (1.7,0) m；这是检查零位配置的基准。
 
 </details>
+
+**范式论文 · 1955**　[A Kinematic Notation for Lower-Pair Mechanisms Based on Matrices ↗](https://doi.org/10.1115/1.4011045)
+
+把两段连杆各转 45°，逐段相乘。若把第二段的全局方向误写成 45°，末端横坐标会多出多少？ [查看导读与适用范围](../kinematics-planar-fk/index.md#lesson-paper)
 
 **原始资料：**[Modern Robotics: forward kinematics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/4-1-1-product-of-exponentials-formula-in-the-space-frame/)
 
@@ -135,6 +141,8 @@ q1=0°、q2=0°时末端在哪里？
 <figcaption>教学示意，非实测；q1=0°、q2=90°。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;当前位形下的局部速度映射&quot;,&quot;caption&quot;:&quot;教学示意，非实测；q1=0°、q2=90°。&quot;,&quot;values&quot;:[[-0.7,-0.7],[1,0]],&quot;row_labels&quot;:[&quot;x 速度&quot;,&quot;y 速度&quot;],&quot;column_labels&quot;:[&quot;q1 速度&quot;,&quot;q2 速度&quot;],&quot;note&quot;:&quot;单元单位 m/rad；乘以 rad/s 得 m/s。负格子表示对应速度沿负方向。&quot;}"></div>
+
 - 第二列的 y 项为零，因此本位形中第二关节瞬时不改变末端 y。
 - 零项是局部结论，转过一段角度后一般会改变。
 
@@ -168,6 +176,10 @@ q1=0°、q2=0°时末端在哪里？
 取第二列乘 0.2，得到 (-0.14,0) m/s；不能读取第一行当作一个关节。
 
 </details>
+
+**范式论文 · 1985**　[Manipulability of Robotic Mechanisms ↗](https://doi.org/10.1177/027836498500400201)
+
+在直角构型中，每次只让一个关节以 1 rad/s 转动。画出两个末端速度向量，再与雅可比的两列逐一核对。 [查看导读与适用范围](../kinematics-jacobian-columns/index.md#lesson-paper)
 
 **原始资料：**[Modern Robotics: space Jacobian](https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-1-1-space-jacobian/)
 
@@ -205,6 +217,8 @@ q1=0°、q2=0°时末端在哪里？
 <figcaption>教学示意，非实测；第二支角度为近似值。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;两个关节解对应同一末端&quot;,&quot;caption&quot;:&quot;教学示意，非实测；第二支角度为近似值。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;肘部支路 1&quot;,&quot;lines&quot;:[&quot;q1=0°&quot;,&quot;q2=90°&quot;,&quot;末端 (1,0.7) m&quot;]},{&quot;title&quot;:&quot;肘部支路 2&quot;,&quot;lines&quot;:[&quot;q1≈69.984°&quot;,&quot;q2=-90°&quot;,&quot;末端 (1,0.7) m&quot;]}]}"></div>
+
 - 末端位置相同不能说明关节状态相同，解的分支需要明确选择。
 - 图只针对位置任务，若额外指定末端朝向，解集可能缩小或消失。
 
@@ -228,6 +242,10 @@ q1=0°、q2=0°时末端在哪里？
 r=0.2 m 小于最短可达半径 |1-0.7|=0.3 m，落在内侧空洞；增加迭代次数无济于事。
 
 </details>
+
+**范式论文 · 1955**　[A Kinematic Notation for Lower-Pair Mechanisms Based on Matrices ↗](https://doi.org/10.1115/1.4011045)
+
+把肘上和肘下两组解分别代回正运动学，核对末端位置，再比较末端朝向。只给位置时能选定唯一解吗？ [查看导读与适用范围](../kinematics-ik-reachability/index.md#lesson-paper)
 
 **原始资料：**[Modern Robotics: inverse kinematics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/6-2-numerical-inverse-kinematics-part-1-of-2/)
 
@@ -265,6 +283,8 @@ r=0.2 m 小于最短可达半径 |1-0.7|=0.3 m，落在内侧空洞；增加迭�
 <figcaption>教学示意，非实测；系数与两根连杆长度一致。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;完全伸直时 x 方向整行为零&quot;,&quot;caption&quot;:&quot;教学示意，非实测；系数与两根连杆长度一致。&quot;,&quot;values&quot;:[[0,0],[1.7,0.7]],&quot;row_labels&quot;:[&quot;x 速度&quot;,&quot;y 速度&quot;],&quot;column_labels&quot;:[&quot;q1 速度&quot;,&quot;q2 速度&quot;],&quot;note&quot;:&quot;单位 m/rad；两列共线，秩从一般位形的 2 降为 1。&quot;}"></div>
+
 - x 行全零说明所有有限关节速度都不能在此刻产生一阶 x 速度。
 - 矩阵不能描述下一段有限角度运动，不能据此判定全部未来位置。
 
@@ -298,6 +318,10 @@ r=0.2 m 小于最短可达半径 |1-0.7|=0.3 m，落在内侧空洞；增加迭�
 不一定；若该机构最大可达秩就是 4，此时可为非奇异，只是不能完成任意六维速度任务。
 
 </details>
+
+**范式论文 · 1985**　[Manipulability of Robotic Mechanisms ↗](https://doi.org/10.1177/027836498500400201)
+
+从弯肘改为完全伸直，画出速度椭圆如何退化成线段。标出消失的瞬时速度方向，再解释为什么弯肘后又能沿该方向移动。 [查看导读与适用范围](../kinematics-singularity-local/index.md#lesson-paper)
 
 **原始资料：**[Modern Robotics: singularities](https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-3-singularities/)
 

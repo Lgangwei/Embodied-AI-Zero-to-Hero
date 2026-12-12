@@ -1,4 +1,5 @@
 ---
+title: "非线性：为什么堆线性层还不够"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 多层纯线性变换仍可以合并成一层；非线性让网络能够表达弯折和条件变化。
 </div>
+
+[范式论文 · 1986 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-nn-nonlinear-activation)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>确切的分段线性函数，不是训练结果。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;ReLU在零点改变斜率&quot;,&quot;caption&quot;:&quot;确切的分段线性函数，不是训练结果。&quot;,&quot;x_label&quot;:&quot;预激活z（无量纲）&quot;,&quot;y_label&quot;:&quot;ReLU输出（无量纲）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;max(0,z)&quot;,&quot;points&quot;:[[-2,0],[-1,0],[0,0],[1,1],[3,3]]}]}"></div>
+
 - 负半轴平坦，正半轴斜率为1。
 - 这张单元曲线不能说明整个网络是否学会复杂任务。
 
@@ -120,6 +125,37 @@ hide:
 不能；它们仍合并为一个仿射变换，必须加入非线性或其他结构。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1986</p>
+
+## 6 · 带着问题读论文
+
+[Learning representations by back-propagating errors ↗](https://doi.org/10.1038/323533a0)
+
+**原文看哪里**　沿前向加权求和、输出误差、隐层误差信号、权重变化四步读反向传播，区分神经元的输出与参数的梯度。
+
+<div class="field-task"><b>迁移练习</b><p>对 −2、0、3 分别计算 sigmoid 与 ReLU 的输出，标出负输入处两种激活的梯度差异。</p></div>
+
+**结论边界**　原文用可微激活说明学习过程。本课的 ReLU 与分支损失是迁移练习。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow weighted sums, output error, hidden error signals and weight changes. Separate neuron outputs from parameter gradients.
+
+**Try**　Evaluate sigmoid and ReLU at −2, 0 and 3. Compare their gradients at the negative input.
+
+**Scope**　The paper uses differentiable activations. ReLU and the branched loss are extensions in this lesson.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-neural-networks)
 
 </section>
 

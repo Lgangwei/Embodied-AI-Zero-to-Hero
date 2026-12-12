@@ -20,10 +20,18 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Read the full text](../knowledge-atlas/learning-cross-embodiment/index.md)
 
+[Paper study](../paper-guide-en.md#papers-learning-cross-embodiment)
+
 <details>
 <summary>Action semantics</summary>
 
 - [Read the full text](../knowledge-atlas/learning-cross-embodiment/cross-action-semantics/index.md)
+
+![Action semantics](../assets/knowledge-atlas/cross-action-semantics.svg)
+
+**Try it**　Label the quantity, frame and unit of the first action component on two robots. Which missing convention would prevent pooling them?
+
+**Paper**　[Open X-Embodiment: Robotic Learning Datasets and RT-X Models ↗](https://arxiv.org/abs/2310.08864)
 
 - [Prerequisites](../knowledge-atlas/learning-cross-embodiment/cross-action-semantics/index.md#lesson-prerequisites)
 
@@ -37,6 +45,8 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Self-check](../knowledge-atlas/learning-cross-embodiment/cross-action-semantics/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-cross-embodiment/cross-action-semantics/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-cross-embodiment/cross-action-semantics/index.md#lesson-sources)
 
 </details>
@@ -45,6 +55,12 @@ Check the retargeting error and each finger’s friction margin separately.
 <summary>Missing-modality mask</summary>
 
 - [Read the full text](../knowledge-atlas/learning-cross-embodiment/cross-observation-mask/index.md)
+
+![Missing-modality mask](../assets/knowledge-atlas/cross-observation-mask.svg)
+
+**Try it**　Sketch a missing wrist camera and a valid black frame. Mark where a sensor-availability flag should be preserved.
+
+**Paper**　[Octo: An Open-Source Generalist Robot Policy ↗](https://arxiv.org/abs/2405.12213)
 
 - [Prerequisites](../knowledge-atlas/learning-cross-embodiment/cross-observation-mask/index.md#lesson-prerequisites)
 
@@ -58,6 +74,8 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Self-check](../knowledge-atlas/learning-cross-embodiment/cross-observation-mask/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-cross-embodiment/cross-observation-mask/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-cross-embodiment/cross-observation-mask/index.md#lesson-sources)
 
 </details>
@@ -66,6 +84,12 @@ Check the retargeting error and each finger’s friction margin separately.
 <summary>Temporal alignment</summary>
 
 - [Read the full text](../knowledge-atlas/learning-cross-embodiment/cross-rate-resampling/index.md)
+
+![Temporal alignment](../assets/knowledge-atlas/cross-rate-resampling.svg)
+
+**Try it**　Compare 0.2 s at 5 and 20 Hz. Count action intervals and explain how repeating a displacement increment changes total travel.
+
+**Paper**　[Open X-Embodiment: Robotic Learning Datasets and RT-X Models ↗](https://arxiv.org/abs/2310.08864)
 
 - [Prerequisites](../knowledge-atlas/learning-cross-embodiment/cross-rate-resampling/index.md#lesson-prerequisites)
 
@@ -79,6 +103,8 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Self-check](../knowledge-atlas/learning-cross-embodiment/cross-rate-resampling/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-cross-embodiment/cross-rate-resampling/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-cross-embodiment/cross-rate-resampling/index.md#lesson-sources)
 
 </details>
@@ -87,6 +113,12 @@ Check the retargeting error and each finger’s friction margin separately.
 <summary>Normalization and embodiment limits</summary>
 
 - [Read the full text](../knowledge-atlas/learning-cross-embodiment/cross-normalize-feasibility/index.md)
+
+![Normalization and embodiment limits](../assets/knowledge-atlas/cross-normalize-feasibility.svg)
+
+**Try it**　Follow a readout through inverse normalization, unit conversion and range checks. Mark parameters that depend on the target robot.
+
+**Paper**　[Octo: An Open-Source Generalist Robot Policy ↗](https://arxiv.org/abs/2405.12213)
 
 - [Prerequisites](../knowledge-atlas/learning-cross-embodiment/cross-normalize-feasibility/index.md#lesson-prerequisites)
 
@@ -100,6 +132,8 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Self-check](../knowledge-atlas/learning-cross-embodiment/cross-normalize-feasibility/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/learning-cross-embodiment/cross-normalize-feasibility/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/learning-cross-embodiment/cross-normalize-feasibility/index.md#lesson-sources)
 
 </details>
@@ -110,10 +144,18 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Read the full text](../knowledge-atlas/planning-task-and-motion/index.md)
 
+[Paper study](../paper-guide-en.md#papers-planning-task-and-motion)
+
 <details>
 <summary>Preconditions and effects</summary>
 
 - [Read the full text](../knowledge-atlas/planning-task-and-motion/tamp-precondition-effect/index.md)
+
+![Preconditions and effects](../assets/knowledge-atlas/tamp-precondition-effect.svg)
+
+**Try it**　Write two preconditions for picking up a cup and one observable effect. Identify the fact that requires a geometric check.
+
+**Paper**　[PDDLStream: Integrating Symbolic Planners and Blackbox Samplers via Optimistic Adaptive Planning ↗](https://ojs.aaai.org/index.php/ICAPS/article/view/6739)
 
 - [Prerequisites](../knowledge-atlas/planning-task-and-motion/tamp-precondition-effect/index.md#lesson-prerequisites)
 
@@ -127,6 +169,8 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Self-check](../knowledge-atlas/planning-task-and-motion/tamp-precondition-effect/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/planning-task-and-motion/tamp-precondition-effect/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/planning-task-and-motion/tamp-precondition-effect/index.md#lesson-sources)
 
 </details>
@@ -135,6 +179,12 @@ Check the retargeting error and each finger’s friction margin separately.
 <summary>Geometric grounding</summary>
 
 - [Read the full text](../knowledge-atlas/planning-task-and-motion/tamp-geometric-binding/index.md)
+
+![Geometric grounding](../assets/knowledge-atlas/tamp-geometric-binding.svg)
+
+**Try it**　Decompose a feasible pick into grasp pose, IK and collision-free motion. Specify what each sampler returns.
+
+**Paper**　[PDDLStream: Integrating Symbolic Planners and Blackbox Samplers via Optimistic Adaptive Planning ↗](https://ojs.aaai.org/index.php/ICAPS/article/view/6739)
 
 - [Prerequisites](../knowledge-atlas/planning-task-and-motion/tamp-geometric-binding/index.md#lesson-prerequisites)
 
@@ -148,6 +198,8 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Self-check](../knowledge-atlas/planning-task-and-motion/tamp-geometric-binding/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/planning-task-and-motion/tamp-geometric-binding/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/planning-task-and-motion/tamp-geometric-binding/index.md#lesson-sources)
 
 </details>
@@ -156,6 +208,12 @@ Check the retargeting error and each finger’s friction margin separately.
 <summary>Affordance-weighted skill selection</summary>
 
 - [Read the full text](../knowledge-atlas/planning-task-and-motion/tamp-affordance-ranking/index.md)
+
+![Affordance-weighted skill selection](../assets/knowledge-atlas/tamp-affordance-ranking.svg)
+
+**Try it**　Assign relevance scores of 0.9 and 0.5 and feasibility scores of 0.2 and 0.8. Multiply each pair and inspect the ranking.
+
+**Paper**　[Do As I Can, Not As I Say: Grounding Language in Robotic Affordances ↗](https://arxiv.org/abs/2204.01691)
 
 - [Prerequisites](../knowledge-atlas/planning-task-and-motion/tamp-affordance-ranking/index.md#lesson-prerequisites)
 
@@ -169,6 +227,8 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Self-check](../knowledge-atlas/planning-task-and-motion/tamp-affordance-ranking/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/planning-task-and-motion/tamp-affordance-ranking/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/planning-task-and-motion/tamp-affordance-ranking/index.md#lesson-sources)
 
 </details>
@@ -177,6 +237,12 @@ Check the retargeting error and each finger’s friction margin separately.
 <summary>Task-motion coupling</summary>
 
 - [Read the full text](../knowledge-atlas/planning-task-and-motion/tamp-blocker-reordering/index.md)
+
+![Task-motion coupling](../assets/knowledge-atlas/tamp-blocker-reordering.svg)
+
+**Try it**　A box blocks the cup. Compare a direct pick with moving the box first and mark the geometric check that changes the order.
+
+**Paper**　[PDDLStream: Integrating Symbolic Planners and Blackbox Samplers via Optimistic Adaptive Planning ↗](https://ojs.aaai.org/index.php/ICAPS/article/view/6739)
 
 - [Prerequisites](../knowledge-atlas/planning-task-and-motion/tamp-blocker-reordering/index.md#lesson-prerequisites)
 
@@ -190,6 +256,8 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Self-check](../knowledge-atlas/planning-task-and-motion/tamp-blocker-reordering/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/planning-task-and-motion/tamp-blocker-reordering/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/planning-task-and-motion/tamp-blocker-reordering/index.md#lesson-sources)
 
 </details>
@@ -200,10 +268,18 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Read the full text](../knowledge-atlas/planning-reasoning-recovery/index.md)
 
+[Paper study](../paper-guide-en.md#papers-planning-reasoning-recovery)
+
 <details>
 <summary>Grounded state and freshness</summary>
 
 - [Read the full text](../knowledge-atlas/planning-reasoning-recovery/recovery-state-grounding/index.md)
+
+![Grounded state and freshness](../assets/knowledge-atlas/recovery-state-grounding.svg)
+
+**Try it**　Write feedback from an old frame and a post-grasp frame. Which observation supports the claim that the cup was lifted?
+
+**Paper**　[Inner Monologue: Embodied Reasoning through Planning with Language Models ↗](https://arxiv.org/abs/2207.05608)
 
 - [Prerequisites](../knowledge-atlas/planning-reasoning-recovery/recovery-state-grounding/index.md#lesson-prerequisites)
 
@@ -217,6 +293,8 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Self-check](../knowledge-atlas/planning-reasoning-recovery/recovery-state-grounding/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/planning-reasoning-recovery/recovery-state-grounding/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/planning-reasoning-recovery/recovery-state-grounding/index.md#lesson-sources)
 
 </details>
@@ -225,6 +303,12 @@ Check the retargeting error and each finger’s friction margin separately.
 <summary>Persistence and hysteresis</summary>
 
 - [Read the full text](../knowledge-atlas/planning-reasoning-recovery/recovery-monitor-hysteresis/index.md)
+
+![Persistence and hysteresis](../assets/knowledge-atlas/recovery-monitor-hysteresis.svg)
+
+**Try it**　Given 0, 1, 0, 1, 1, 1, compare the first trigger for one-frame success and three consecutive positives.
+
+**Paper**　[Inner Monologue: Embodied Reasoning through Planning with Language Models ↗](https://arxiv.org/abs/2207.05608)
 
 - [Prerequisites](../knowledge-atlas/planning-reasoning-recovery/recovery-monitor-hysteresis/index.md#lesson-prerequisites)
 
@@ -238,6 +322,8 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Self-check](../knowledge-atlas/planning-reasoning-recovery/recovery-monitor-hysteresis/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/planning-reasoning-recovery/recovery-monitor-hysteresis/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/planning-reasoning-recovery/recovery-monitor-hysteresis/index.md#lesson-sources)
 
 </details>
@@ -246,6 +332,12 @@ Check the retargeting error and each finger’s friction margin separately.
 <summary>Bounded recovery</summary>
 
 - [Read the full text](../knowledge-atlas/planning-reasoning-recovery/recovery-bounded-retries/index.md)
+
+![Bounded recovery](../assets/knowledge-atlas/recovery-bounded-retries.svg)
+
+**Try it**　Give the failure branch two retries. Draw the point where unchanged observations lead to relocalization or termination.
+
+**Paper**　[Inner Monologue: Embodied Reasoning through Planning with Language Models ↗](https://arxiv.org/abs/2207.05608)
 
 - [Prerequisites](../knowledge-atlas/planning-reasoning-recovery/recovery-bounded-retries/index.md#lesson-prerequisites)
 
@@ -259,6 +351,8 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Self-check](../knowledge-atlas/planning-reasoning-recovery/recovery-bounded-retries/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/planning-reasoning-recovery/recovery-bounded-retries/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/planning-reasoning-recovery/recovery-bounded-retries/index.md#lesson-sources)
 
 </details>
@@ -267,6 +361,12 @@ Check the retargeting error and each finger’s friction margin separately.
 <summary>Failure localization</summary>
 
 - [Read the full text](../knowledge-atlas/planning-reasoning-recovery/recovery-causal-diagnosis/index.md)
+
+![Failure localization](../assets/knowledge-atlas/recovery-causal-diagnosis.svg)
+
+**Try it**　Inject one error each in perception, skill selection and execution. Identify the earliest signal that distinguishes them.
+
+**Paper**　[Inner Monologue: Embodied Reasoning through Planning with Language Models ↗](https://arxiv.org/abs/2207.05608)
 
 - [Prerequisites](../knowledge-atlas/planning-reasoning-recovery/recovery-causal-diagnosis/index.md#lesson-prerequisites)
 
@@ -280,6 +380,8 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Self-check](../knowledge-atlas/planning-reasoning-recovery/recovery-causal-diagnosis/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/planning-reasoning-recovery/recovery-causal-diagnosis/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/planning-reasoning-recovery/recovery-causal-diagnosis/index.md#lesson-sources)
 
 </details>
@@ -290,10 +392,18 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Read the full text](../knowledge-atlas/task-manipulation/index.md)
 
+[Paper study](../paper-guide-en.md#papers-task-manipulation)
+
 <details>
 <summary>Pre-grasp approach</summary>
 
 - [Read the full text](../knowledge-atlas/task-manipulation/manipulation-pregrasp/index.md)
+
+![Pre-grasp approach](../assets/knowledge-atlas/manipulation-pregrasp.svg)
+
+**Try it**　Draw identical final grasps with one approach blocked by a table edge. What feasibility test is missing after scoring?
+
+**Paper**　[Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics ↗](https://arxiv.org/abs/1703.09312)
 
 - [Prerequisites](../knowledge-atlas/task-manipulation/manipulation-pregrasp/index.md#lesson-prerequisites)
 
@@ -307,6 +417,8 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Self-check](../knowledge-atlas/task-manipulation/manipulation-pregrasp/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/task-manipulation/manipulation-pregrasp/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/task-manipulation/manipulation-pregrasp/index.md#lesson-sources)
 
 </details>
@@ -315,6 +427,12 @@ Check the retargeting error and each finger’s friction margin separately.
 <summary>Frictional grasp support</summary>
 
 - [Read the full text](../knowledge-atlas/task-manipulation/manipulation-friction-grasp/index.md)
+
+![Frictional grasp support](../assets/knowledge-atlas/manipulation-friction-grasp.svg)
+
+**Try it**　Hold grip force fixed and lower friction from 0.5 to 0.3 in the lesson model. Compare the tangential load limit with the unchanged pose.
+
+**Paper**　[Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics ↗](https://arxiv.org/abs/1703.09312)
 
 - [Prerequisites](../knowledge-atlas/task-manipulation/manipulation-friction-grasp/index.md#lesson-prerequisites)
 
@@ -328,6 +446,8 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Self-check](../knowledge-atlas/task-manipulation/manipulation-friction-grasp/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/task-manipulation/manipulation-friction-grasp/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/task-manipulation/manipulation-friction-grasp/index.md#lesson-sources)
 
 </details>
@@ -336,6 +456,12 @@ Check the retargeting error and each finger’s friction margin separately.
 <summary>Compliance and impedance</summary>
 
 - [Read the full text](../knowledge-atlas/task-manipulation/manipulation-compliance/index.md)
+
+![Compliance and impedance](../assets/knowledge-atlas/manipulation-compliance.svg)
+
+**Try it**　Double linear contact stiffness at the same indentation. Predict the normal force change and name the extra observation needed to detect slip.
+
+**Paper**　[Integrating and Evaluating Visuo-tactile Sensing with Haptic Feedback for Teleoperated Robot Manipulation ↗](https://arxiv.org/abs/2404.19585)
 
 - [Prerequisites](../knowledge-atlas/task-manipulation/manipulation-compliance/index.md#lesson-prerequisites)
 
@@ -349,6 +475,8 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Self-check](../knowledge-atlas/task-manipulation/manipulation-compliance/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/task-manipulation/manipulation-compliance/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/task-manipulation/manipulation-compliance/index.md#lesson-sources)
 
 </details>
@@ -357,6 +485,12 @@ Check the retargeting error and each finger’s friction margin separately.
 <summary>Placement and release verification</summary>
 
 - [Read the full text](../knowledge-atlas/task-manipulation/manipulation-release-verification/index.md)
+
+![Placement and release verification](../assets/knowledge-atlas/manipulation-release-verification.svg)
+
+**Try it**　Split placement into arrival, release and settling. Score an episode where the gripper arrives but the object rolls away.
+
+**Paper**　[What Matters in Learning from Offline Human Demonstrations for Robot Manipulation ↗](https://arxiv.org/abs/2108.03298)
 
 - [Prerequisites](../knowledge-atlas/task-manipulation/manipulation-release-verification/index.md#lesson-prerequisites)
 
@@ -370,6 +504,8 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Self-check](../knowledge-atlas/task-manipulation/manipulation-release-verification/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/task-manipulation/manipulation-release-verification/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/task-manipulation/manipulation-release-verification/index.md#lesson-sources)
 
 </details>
@@ -380,10 +516,18 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Read the full text](../knowledge-atlas/task-dexterity-teleoperation/index.md)
 
+[Paper study](../paper-guide-en.md#papers-task-dexterity-teleoperation)
+
 <details>
 <summary>Kinematic retargeting objective</summary>
 
 - [Read the full text](../knowledge-atlas/task-dexterity-teleoperation/dex-retarget-objective/index.md)
+
+![Kinematic retargeting objective](../assets/knowledge-atlas/dex-retarget-objective.svg)
+
+**Try it**　For opening a box, list fingertip and lid-angle errors. Construct a case where fingertips follow the demonstration but the lid stays shut.
+
+**Paper**　[DexMachina: Functional Retargeting for Bimanual Dexterous Manipulation ↗](https://arxiv.org/abs/2505.24853)
 
 - [Prerequisites](../knowledge-atlas/task-dexterity-teleoperation/dex-retarget-objective/index.md#lesson-prerequisites)
 
@@ -397,6 +541,8 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Self-check](../knowledge-atlas/task-dexterity-teleoperation/dex-retarget-objective/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/task-dexterity-teleoperation/dex-retarget-objective/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/task-dexterity-teleoperation/dex-retarget-objective/index.md#lesson-sources)
 
 </details>
@@ -405,6 +551,12 @@ Check the retargeting error and each finger’s friction margin separately.
 <summary>Joint and self-collision feasibility</summary>
 
 - [Read the full text](../knowledge-atlas/task-dexterity-teleoperation/dex-constraint-projection/index.md)
+
+![Joint and self-collision feasibility](../assets/knowledge-atlas/dex-constraint-projection.svg)
+
+**Try it**　Check contact and object tracking on two trajectories with similar geometric error. Identify the first penetration, slip or lost contact.
+
+**Paper**　[SPIDER: Scalable Physics-Informed Dexterous Retargeting ↗](https://arxiv.org/abs/2511.09484)
 
 - [Prerequisites](../knowledge-atlas/task-dexterity-teleoperation/dex-constraint-projection/index.md#lesson-prerequisites)
 
@@ -418,6 +570,8 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Self-check](../knowledge-atlas/task-dexterity-teleoperation/dex-constraint-projection/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/task-dexterity-teleoperation/dex-constraint-projection/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/task-dexterity-teleoperation/dex-constraint-projection/index.md#lesson-sources)
 
 </details>
@@ -426,6 +580,12 @@ Check the retargeting error and each finger’s friction margin separately.
 <summary>Smoothing versus lag</summary>
 
 - [Read the full text](../knowledge-atlas/task-dexterity-teleoperation/dex-filter-lag/index.md)
+
+![Smoothing versus lag](../assets/knowledge-atlas/dex-filter-lag.svg)
+
+**Try it**　Smooth the same pinch with two coefficients. Measure stationary jitter and first closure time. Do both improve?
+
+**Paper**　[AnyTeleop: A General Vision-Based Dexterous Robot Arm-Hand Teleoperation System ↗](https://arxiv.org/abs/2307.04577)
 
 - [Prerequisites](../knowledge-atlas/task-dexterity-teleoperation/dex-filter-lag/index.md#lesson-prerequisites)
 
@@ -439,6 +599,8 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Self-check](../knowledge-atlas/task-dexterity-teleoperation/dex-filter-lag/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/task-dexterity-teleoperation/dex-filter-lag/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/task-dexterity-teleoperation/dex-filter-lag/index.md#lesson-sources)
 
 </details>
@@ -447,6 +609,12 @@ Check the retargeting error and each finger’s friction margin separately.
 <summary>End-to-end teleoperation latency</summary>
 
 - [Read the full text](../knowledge-atlas/task-dexterity-teleoperation/dex-end-to-end-latency/index.md)
+
+![End-to-end teleoperation latency](../assets/knowledge-atlas/dex-end-to-end-latency.svg)
+
+**Try it**　Timestamp exposure, pose completion, retargeting completion and actuator response. How much delay does solver time omit?
+
+**Paper**　[AnyTeleop: A General Vision-Based Dexterous Robot Arm-Hand Teleoperation System ↗](https://arxiv.org/abs/2307.04577)
 
 - [Prerequisites](../knowledge-atlas/task-dexterity-teleoperation/dex-end-to-end-latency/index.md#lesson-prerequisites)
 
@@ -460,6 +628,8 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Self-check](../knowledge-atlas/task-dexterity-teleoperation/dex-end-to-end-latency/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/task-dexterity-teleoperation/dex-end-to-end-latency/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/task-dexterity-teleoperation/dex-end-to-end-latency/index.md#lesson-sources)
 
 </details>
@@ -470,10 +640,18 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Read the full text](../knowledge-atlas/task-navigation/index.md)
 
+[Paper study](../paper-guide-en.md#papers-task-navigation)
+
 <details>
 <summary>Occupancy and unknown space</summary>
 
 - [Read the full text](../knowledge-atlas/task-navigation/navigation-occupancy-unknown/index.md)
+
+![Occupancy and unknown space](../assets/knowledge-atlas/navigation-occupancy-unknown.svg)
+
+**Try it**　Draw a three-state grid. Mark known free cells adjacent to unknown space. Explain why relabeling unknown cells as free erases frontiers.
+
+**Paper**　[Efficient Dense Frontier Detection for 2D Graph SLAM Based on Occupancy Grid Submaps ↗](https://arxiv.org/abs/1902.11061)
 
 - [Prerequisites](../knowledge-atlas/task-navigation/navigation-occupancy-unknown/index.md#lesson-prerequisites)
 
@@ -487,6 +665,8 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Self-check](../knowledge-atlas/task-navigation/navigation-occupancy-unknown/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/task-navigation/navigation-occupancy-unknown/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/task-navigation/navigation-occupancy-unknown/index.md#lesson-sources)
 
 </details>
@@ -495,6 +675,12 @@ Check the retargeting error and each finger’s friction margin separately.
 <summary>Odometry drift and localization</summary>
 
 - [Read the full text](../knowledge-atlas/task-navigation/navigation-odometry-drift/index.md)
+
+![Odometry drift and localization](../assets/knowledge-atlas/navigation-odometry-drift.svg)
+
+**Try it**　Draw a loop with residual odometry drift. Distinguish the submap poses to update from measurements inside each submap.
+
+**Paper**　[Efficient Dense Frontier Detection for 2D Graph SLAM Based on Occupancy Grid Submaps ↗](https://arxiv.org/abs/1902.11061)
 
 - [Prerequisites](../knowledge-atlas/task-navigation/navigation-odometry-drift/index.md#lesson-prerequisites)
 
@@ -508,6 +694,8 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Self-check](../knowledge-atlas/task-navigation/navigation-odometry-drift/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/task-navigation/navigation-odometry-drift/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/task-navigation/navigation-odometry-drift/index.md#lesson-sources)
 
 </details>
@@ -516,6 +704,12 @@ Check the retargeting error and each finger’s friction margin separately.
 <summary>Footprint and clearance</summary>
 
 - [Read the full text](../knowledge-atlas/task-navigation/navigation-footprint-inflation/index.md)
+
+![Footprint and clearance](../assets/knowledge-atlas/navigation-footprint-inflation.svg)
+
+**Try it**　Compare two circular bases following the same centerline. Mark a velocity candidate lost to the larger footprint.
+
+**Paper**　[The Dynamic Window Approach to Collision Avoidance ↗](https://publications.ri.cmu.edu/the-dynamic-window-approach-to-collision-avoidance)
 
 - [Prerequisites](../knowledge-atlas/task-navigation/navigation-footprint-inflation/index.md#lesson-prerequisites)
 
@@ -529,6 +723,8 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Self-check](../knowledge-atlas/task-navigation/navigation-footprint-inflation/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/task-navigation/navigation-footprint-inflation/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/task-navigation/navigation-footprint-inflation/index.md#lesson-sources)
 
 </details>
@@ -537,6 +733,12 @@ Check the retargeting error and each finger’s friction margin separately.
 <summary>Global planning and local control</summary>
 
 - [Read the full text](../knowledge-atlas/task-navigation/navigation-global-local/index.md)
+
+![Global planning and local control](../assets/knowledge-atlas/navigation-global-local.svg)
+
+**Try it**　Draw a U-shaped obstacle. Compare the global detour with the velocities available now and explain the conflict.
+
+**Paper**　[The Dynamic Window Approach to Collision Avoidance ↗](https://publications.ri.cmu.edu/the-dynamic-window-approach-to-collision-avoidance)
 
 - [Prerequisites](../knowledge-atlas/task-navigation/navigation-global-local/index.md#lesson-prerequisites)
 
@@ -550,6 +752,8 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Self-check](../knowledge-atlas/task-navigation/navigation-global-local/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/task-navigation/navigation-global-local/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/task-navigation/navigation-global-local/index.md#lesson-sources)
 
 </details>
@@ -558,6 +762,12 @@ Check the retargeting error and each finger’s friction margin separately.
 <summary>Reaction and braking distance</summary>
 
 - [Read the full text](../knowledge-atlas/task-navigation/navigation-stopping-distance/index.md)
+
+![Reaction and braking distance](../assets/knowledge-atlas/navigation-stopping-distance.svg)
+
+**Try it**　In the worked example, add travel during a 0.1 s sensing delay to ideal braking distance. Compare the surviving candidates.
+
+**Paper**　[The Dynamic Window Approach to Collision Avoidance ↗](https://publications.ri.cmu.edu/the-dynamic-window-approach-to-collision-avoidance)
 
 - [Prerequisites](../knowledge-atlas/task-navigation/navigation-stopping-distance/index.md#lesson-prerequisites)
 
@@ -571,6 +781,8 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Self-check](../knowledge-atlas/task-navigation/navigation-stopping-distance/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/task-navigation/navigation-stopping-distance/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/task-navigation/navigation-stopping-distance/index.md#lesson-sources)
 
 </details>
@@ -581,10 +793,18 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Read the full text](../knowledge-atlas/task-locomotion-humanoids/index.md)
 
+[Paper study](../paper-guide-en.md#papers-task-locomotion-humanoids)
+
 <details>
 <summary>Static support polygon</summary>
 
 - [Read the full text](../knowledge-atlas/task-locomotion-humanoids/locomotion-support-polygon/index.md)
+
+![Static support polygon](../assets/knowledge-atlas/locomotion-support-polygon.svg)
+
+**Try it**　Keep the center projection inside support and increase horizontal speed. Compare static support with the capture point.
+
+**Paper**　[Capture Point: A Step toward Humanoid Push Recovery ↗](https://doi.org/10.1109/ICHR.2006.321385)
 
 - [Prerequisites](../knowledge-atlas/task-locomotion-humanoids/locomotion-support-polygon/index.md#lesson-prerequisites)
 
@@ -598,6 +818,8 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Self-check](../knowledge-atlas/task-locomotion-humanoids/locomotion-support-polygon/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/task-locomotion-humanoids/locomotion-support-polygon/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/task-locomotion-humanoids/locomotion-support-polygon/index.md#lesson-sources)
 
 </details>
@@ -606,6 +828,12 @@ Check the retargeting error and each finger’s friction margin separately.
 <summary>Capture point in the LIP model</summary>
 
 - [Read the full text](../knowledge-atlas/task-locomotion-humanoids/locomotion-capture-point/index.md)
+
+![Capture point in the LIP model](../assets/knowledge-atlas/locomotion-capture-point.svg)
+
+**Try it**　Hold height and position fixed and reverse horizontal velocity. Draw both capture points relative to the support foot.
+
+**Paper**　[Capture Point: A Step toward Humanoid Push Recovery ↗](https://doi.org/10.1109/ICHR.2006.321385)
 
 - [Prerequisites](../knowledge-atlas/task-locomotion-humanoids/locomotion-capture-point/index.md#lesson-prerequisites)
 
@@ -619,6 +847,8 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Self-check](../knowledge-atlas/task-locomotion-humanoids/locomotion-capture-point/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/task-locomotion-humanoids/locomotion-capture-point/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/task-locomotion-humanoids/locomotion-capture-point/index.md#lesson-sources)
 
 </details>
@@ -627,6 +857,12 @@ Check the retargeting error and each finger’s friction margin separately.
 <summary>Friction cone</summary>
 
 - [Read the full text](../knowledge-atlas/task-locomotion-humanoids/locomotion-friction-cone/index.md)
+
+![Friction cone](../assets/knowledge-atlas/locomotion-friction-cone.svg)
+
+**Try it**　Resolve a stance contact force into normal and tangential parts. Which inequality should be checked after reducing friction?
+
+**Paper**　[Learning agile and dynamic motor skills for legged robots ↗](https://arxiv.org/abs/1901.08652)
 
 - [Prerequisites](../knowledge-atlas/task-locomotion-humanoids/locomotion-friction-cone/index.md#lesson-prerequisites)
 
@@ -640,6 +876,8 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Self-check](../knowledge-atlas/task-locomotion-humanoids/locomotion-friction-cone/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/task-locomotion-humanoids/locomotion-friction-cone/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/task-locomotion-humanoids/locomotion-friction-cone/index.md#lesson-sources)
 
 </details>
@@ -648,6 +886,12 @@ Check the retargeting error and each finger’s friction margin separately.
 <summary>Hybrid contact phases</summary>
 
 - [Read the full text](../knowledge-atlas/task-locomotion-humanoids/locomotion-contact-schedule/index.md)
+
+![Hybrid contact phases](../assets/knowledge-atlas/locomotion-contact-schedule.svg)
+
+**Try it**　Mark stance and swing for each foot over a gait cycle. Remove any fictitious support from swing feet and recompute net force.
+
+**Paper**　[Learning agile and dynamic motor skills for legged robots ↗](https://arxiv.org/abs/1901.08652)
 
 - [Prerequisites](../knowledge-atlas/task-locomotion-humanoids/locomotion-contact-schedule/index.md#lesson-prerequisites)
 
@@ -661,6 +905,8 @@ Check the retargeting error and each finger’s friction margin separately.
 
 - [Self-check](../knowledge-atlas/task-locomotion-humanoids/locomotion-contact-schedule/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/task-locomotion-humanoids/locomotion-contact-schedule/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/task-locomotion-humanoids/locomotion-contact-schedule/index.md#lesson-sources)
 
 </details>
@@ -669,6 +915,12 @@ Check the retargeting error and each finger’s friction margin separately.
 <summary>Actuator saturation and tracking</summary>
 
 - [Read the full text](../knowledge-atlas/task-locomotion-humanoids/locomotion-actuator-limits/index.md)
+
+![Actuator saturation and tracking](../assets/knowledge-atlas/locomotion-actuator-limits.svg)
+
+**Try it**　Align target and measured joint traces. What additional log would distinguish lag from torque saturation?
+
+**Paper**　[Learning agile and dynamic motor skills for legged robots ↗](https://arxiv.org/abs/1901.08652)
 
 - [Prerequisites](../knowledge-atlas/task-locomotion-humanoids/locomotion-actuator-limits/index.md#lesson-prerequisites)
 
@@ -681,6 +933,8 @@ Check the retargeting error and each finger’s friction margin separately.
 - [Misconception](../knowledge-atlas/task-locomotion-humanoids/locomotion-actuator-limits/index.md#lesson-misconception)
 
 - [Self-check](../knowledge-atlas/task-locomotion-humanoids/locomotion-actuator-limits/index.md#lesson-self-check)
+
+- [Paper and exercise](../knowledge-atlas/task-locomotion-humanoids/locomotion-actuator-limits/index.md#lesson-paper)
 
 - [Primary sources](../knowledge-atlas/task-locomotion-humanoids/locomotion-actuator-limits/index.md#lesson-sources)
 

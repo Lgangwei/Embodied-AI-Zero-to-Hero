@@ -1,4 +1,5 @@
 ---
+title: "数值稳定性与离散化"
 hide:
   - toc
 ---
@@ -60,6 +61,14 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [What Every Computer Scientist Should Know About Floating-Point Arithmetic ↗](https://docs.oracle.com/cd/E19059-01/stud.10/819-0499/ncg_goldberg.html) · 1991　先读舍入误差，再看相消的例子，区分相减之前已丢失的有效位和相减后暴露出来的误差。
+- [Large Steps in Cloth Simulation ↗](https://www.cs.cmu.edu/~baraff/papers/sig98.pdf) · 1998　看布料中的高刚度为什么限制时间步长，再追踪隐式积分如何把下一步状态的求解转为线性系统。
+- [Manipulator Inverse Kinematic Solutions Based on Vector Formulations and Damped Least-Squares Methods ↗](https://doi.org/10.1109/TSMC.1986.289285) · 1986　找出末端跟踪误差与关节解大小之间的权衡。沿一个小奇异值方向考察加入阻尼后的变化。
+
+[按问题对照阅读](../../paper-guide.md#papers-math-numerical-stability)
 
 ## 前置知识
 

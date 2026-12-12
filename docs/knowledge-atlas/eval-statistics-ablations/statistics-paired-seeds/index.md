@@ -1,4 +1,5 @@
 ---
+title: "比较方法时保留同初始条件的配对关系"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 方法A碰到容易场景、B碰到困难场景，直接比较平均值会混入任务难度。
 </div>
+
+[范式论文 · 2021 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-statistics-paired-seeds)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学三组得分，连线仅帮助对应同组。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;配对线保留场景难度&quot;,&quot;caption&quot;:&quot;教学三组得分，连线仅帮助对应同组。&quot;,&quot;x_label&quot;:&quot;匹配任务组（组号）&quot;,&quot;y_label&quot;:&quot;任务得分（0–1）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;A&quot;,&quot;points&quot;:[[1,0.2],[2,0.5],[3,0.8]]},{&quot;label&quot;:&quot;B&quot;,&quot;points&quot;:[[1,0.3],[2,0.6],[3,0.9]]}]}"></div>
+
 - 两条曲线随难度共同变化，而纵向差保持0.1。
 - 这不是三个独立训练种子的充分统计分析，训练方差还需另测。
 
@@ -121,6 +126,37 @@ hide:
 会产生选择偏差；除非按预先规定且与结果无关的规则排除，并完整披露。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2021</p>
+
+## 6 · 带着问题读论文
+
+[Deep Reinforcement Learning at the Edge of the Statistical Precipice ↗](https://arxiv.org/abs/2108.13264)
+
+**原文看哪里**　先找每项任务运行了几次，再看分层自助法的区间、性能剖面和四分位均值如何补充单个平均分。
+
+<div class="field-task"><b>迁移练习</b><p>让两种方法共享初始化场景。先按场景计算差值，说明重采样时为什么要保留配对。</p></div>
+
+**结论边界**　跨任务汇总的置信区间与单任务二项成功率区间估计的对象不同。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Count runs per task. Inspect interval estimates from stratified bootstrapping, performance profiles and the interquartile mean alongside point scores.
+
+**Try**　Evaluate two methods on matched initial scenes. Compute within-scene differences and explain why resampling should preserve pairs.
+
+**Scope**　Aggregate uncertainty across tasks and a binomial interval for one task estimate different quantities.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-eval-statistics-ablations)
 
 </section>
 

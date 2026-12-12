@@ -1,4 +1,5 @@
 ---
+title: "SO(3)、SE(3) 与旋转表示"
 hide:
   - toc
 ---
@@ -70,6 +71,12 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [Quaternion kinematics for the error-state Kalman filter ↗](https://arxiv.org/abs/1711.02508) · 2017　读第 2.3 节的旋转矩阵、第 2.4.6 节的双覆盖和第 2.7 节的球面插值。对照同一姿态的矩阵与四元数表示。
+
+[按问题对照阅读](../../paper-guide.md#papers-robot-so3-se3)
 
 ## 前置知识
 

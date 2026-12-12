@@ -1,4 +1,5 @@
 ---
+title: "阻尼逆解如何压住弱方向的速度"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 末端希望移动一点点，关节却被要求转得很快，往往因为 Jacobian 的某个方向非常弱。
 </div>
+
+[范式论文 · 1986 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-numerical-damped-inverse)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ SVD 与病态、正则化
 <figcaption>教学示意，非实测；仅比较第二个关节方向。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;弱方向关节速度被限制&quot;,&quot;caption&quot;:&quot;教学示意，非实测；仅比较第二个关节方向。&quot;,&quot;labels&quot;:[&quot;普通逆解&quot;,&quot;λ=0.1 的 DLS&quot;],&quot;values&quot;:[10,0.09901],&quot;axis_label&quot;:&quot;关节速度 (rad/s)&quot;,&quot;note&quot;:&quot;更低关节速度伴随更大的任务残差；图不是安全控制认证。&quot;}"></div>
+
 - 阻尼把 10 rad/s 降到约 0.099 rad/s，没有保证请求末端速度仍被实现。
 - 完整任务还需碰撞、加速度和力矩检查，不能只盯这一根柱。
 
@@ -117,6 +122,37 @@ SVD 与病态、正则化
 λ>0 时为 0；输出被压掉，说明此局部方向无法靠逆解恢复。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1986</p>
+
+## 6 · 带着问题读论文
+
+[Manipulator Inverse Kinematic Solutions Based on Vector Formulations and Damped Least-Squares Methods ↗](https://doi.org/10.1109/TSMC.1986.289285)
+
+**原文看哪里**　找出末端跟踪误差与关节解大小之间的权衡。沿一个小奇异值方向考察加入阻尼后的变化。
+
+<div class="field-task"><b>迁移练习</b><p>沿本课雅可比的第二方向，把阻尼从 0 调到 0.1 m/rad。并排列出关节速度和实际末端速度，说明抑制放大付出的跟踪代价。</p></div>
+
+**结论边界**　阻尼可减弱近奇异方向的放大效应。具体的关节限速和碰撞条件仍需单独建模。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Identify the trade-off between tracking error and joint solution magnitude. Follow the effect of damping along a direction with a small singular value.
+
+**Try**　Along the second Jacobian direction, change damping from 0 to 0.1 m/rad. Compare joint speed with achieved tip speed and quantify the tracking cost of reduced amplification.
+
+**Scope**　Damping reduces amplification near a singularity. Joint-rate limits and collision constraints still require explicit modelling.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-math-numerical-stability)
 
 </section>
 

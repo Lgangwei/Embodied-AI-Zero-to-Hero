@@ -61,6 +61,8 @@ Transformers and multimodal representations · 本页拆成 **7 个小知识点*
 <figcaption>人为指定Embedding，不是训练出的中文语义表示。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;两个教学token的向量查表&quot;,&quot;caption&quot;:&quot;人为指定Embedding，不是训练出的中文语义表示。&quot;,&quot;values&quot;:[[1,0],[0,1]],&quot;row_labels&quot;:[&quot;拿：ID4&quot;,&quot;杯：ID9&quot;],&quot;column_labels&quot;:[&quot;特征1&quot;,&quot;特征2&quot;],&quot;note&quot;:&quot;单元为无量纲特征值；行号ID与特征坐标是不同概念。&quot;}"></div>
+
 - 每一行是一条token表示，不是一个句子概率。
 - 正交向量只为算例方便，不能据此解释真实词义关系。
 
@@ -94,6 +96,10 @@ Transformers and multimodal representations · 本页拆成 **7 个小知识点*
 不能假定兼容；相同ID可能指向不同token，必须保持词表与模型匹配。
 
 </details>
+
+**范式论文 · 2017**　[Attention Is All You Need ↗](https://arxiv.org/abs/1706.03762)
+
+交换“拿”和“杯”的词表编号，同时交换嵌入矩阵对应行。逐词检查送入注意力的向量是否变化。 [查看导读与适用范围](../transformer-token-embedding/index.md#lesson-paper)
 
 **原始资料：**[Attention Is All You Need: Embeddings](https://arxiv.org/html/1706.03762v7)
 
@@ -131,6 +137,8 @@ Transformers and multimodal representations · 本页拆成 **7 个小知识点*
 <figcaption>教学X样本；另一个batch具有同样形状但独立数据。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;一个batch中的token特征矩阵&quot;,&quot;caption&quot;:&quot;教学X样本；另一个batch具有同样形状但独立数据。&quot;,&quot;values&quot;:[[1,2,0,0],[0,1,3,0],[2,0,0,1]],&quot;row_labels&quot;:[&quot;token1&quot;,&quot;token2&quot;,&quot;token3&quot;],&quot;column_labels&quot;:[&quot;特征1&quot;,&quot;特征2&quot;,&quot;特征3&quot;,&quot;特征4&quot;],&quot;note&quot;:&quot;行是token，列是特征；数值仅为无量纲教学输入。&quot;}"></div>
+
 - 沿行读一个token的四维表示，而不是沿列拼出token。
 - 这不是注意力权重图；QK转置后才得到3×3分数。
 
@@ -165,6 +173,10 @@ Transformers and multimodal representations · 本页拆成 **7 个小知识点*
 从2×3²=18变成2×6²=72，变为四倍。
 
 </details>
+
+**范式论文 · 2017**　[Attention Is All You Need ↗](https://arxiv.org/abs/1706.03762)
+
+将两个批次各 3 个词元、4 个通道的输入拆成两头。分别写出每头的特征形状和注意力分数形状。 [查看导读与适用范围](../transformer-tensor-shapes/index.md#lesson-paper)
 
 **原始资料：**[PyTorch: Scaled Dot Product Attention](https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html)
 
@@ -202,6 +214,8 @@ Transformers and multimodal representations · 本页拆成 **7 个小知识点*
 <figcaption>一个query对两个key的原始点积，不是归一化概率。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;匹配分数与取回内容分开&quot;,&quot;caption&quot;:&quot;一个query对两个key的原始点积，不是归一化概率。&quot;,&quot;values&quot;:[[1,0]],&quot;row_labels&quot;:[&quot;query=(1,0)&quot;],&quot;column_labels&quot;:[&quot;key1=(1,0)&quot;,&quot;key2=(0,1)&quot;],&quot;note&quot;:&quot;单元是无量纲点积分数；value另为(10,0)和(0,20)。&quot;}"></div>
+
 - 第一列分数高，表示本query与key1更匹配。
 - 不能把1和0直接当作最终权重，仍需缩放、mask与归一化。
 
@@ -234,6 +248,10 @@ Transformers and multimodal representations · 本页拆成 **7 个小知识点*
 在此标准注意力计算中不会，但加权输出会改变，因为取回的内容不同。
 
 </details>
+
+**范式论文 · 2017**　[Attention Is All You Need ↗](https://arxiv.org/abs/1706.03762)
+
+保持查询和键不变，只交换两个值向量。比较交换前后的注意力权重和最终读出的内容。 [查看导读与适用范围](../transformer-query-key-value/index.md#lesson-paper)
 
 **原始资料：**[Attention Is All You Need: Attention](https://arxiv.org/html/1706.03762v7)
 
@@ -271,6 +289,8 @@ Transformers and multimodal representations · 本页拆成 **7 个小知识点*
 <figcaption>两key教学注意力计算。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;分数1与0经softmax变成权重&quot;,&quot;caption&quot;:&quot;两key教学注意力计算。&quot;,&quot;labels&quot;:[&quot;key1权重&quot;,&quot;key2权重&quot;],&quot;values&quot;:[0.7310585786,0.2689414214],&quot;axis_label&quot;:&quot;注意力权重（无量纲）&quot;,&quot;note&quot;:&quot;两柱之和为1；它们加权的是value，不是任务类别标签。&quot;}"></div>
+
 - 较低分数仍获得非零权重，输出不是硬选择。
 - 图不能证明高权重token是任务成功的因果原因。
 
@@ -304,6 +324,10 @@ Transformers and multimodal representations · 本页拆成 **7 个小知识点*
 不改变，公共因子会约去；稳定实现常减去最大分数以避免指数溢出。
 
 </details>
+
+**范式论文 · 2017**　[Attention Is All You Need ↗](https://arxiv.org/abs/1706.03762)
+
+对分数 2 和 0 分别计算缩放前后的 softmax，记录第一项的权重如何随键维度变化。 [查看导读与适用范围](../transformer-scaled-softmax/index.md#lesson-paper)
 
 **原始资料：**[Attention Is All You Need: Scaled Dot-Product Attention](https://arxiv.org/html/1706.03762v7)
 
@@ -341,6 +365,8 @@ Transformers and multimodal representations · 本页拆成 **7 个小知识点*
 <figcaption>逻辑可见性图，不是点积分数。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;三token的因果可见矩阵&quot;,&quot;caption&quot;:&quot;逻辑可见性图，不是点积分数。&quot;,&quot;values&quot;:[[1,0,0],[1,1,0],[1,1,1]],&quot;row_labels&quot;:[&quot;query1&quot;,&quot;query2&quot;,&quot;query3&quot;],&quot;column_labels&quot;:[&quot;key1&quot;,&quot;key2&quot;,&quot;key3&quot;],&quot;note&quot;:&quot;1表示允许查看，0表示禁止；实际代码的布尔约定必须另行核对。&quot;}"></div>
+
 - 右上角为零，未来信息不能流入较早query。
 - 该图不处理相机时间戳泄漏，输入序列的因果构造仍需验证。
 
@@ -375,6 +401,10 @@ Transformers and multimodal representations · 本页拆成 **7 个小知识点*
 在此自回归因果约定下不能；非因果视觉编码器可能采用不同规则，需看具体结构。
 
 </details>
+
+**范式论文 · 2017**　[Attention Is All You Need ↗](https://arxiv.org/abs/1706.03762)
+
+画出三词元的下三角可见矩阵。只改第三个值，验证第二个位置在掩码前后的输出是否受影响。 [查看导读与适用范围](../transformer-causal-mask/index.md#lesson-paper)
 
 **原始资料：**[PyTorch: Scaled Dot Product Attention Masks](https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html)
 
@@ -412,6 +442,8 @@ Transformers and multimodal representations · 本页拆成 **7 个小知识点*
 <figcaption>二维教学位置编码，不是某模型的完整位置实现。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;同一内容加上不同位置向量&quot;,&quot;caption&quot;:&quot;二维教学位置编码，不是某模型的完整位置实现。&quot;,&quot;values&quot;:[[1,1],[1.8414709848,0.5403023059]],&quot;row_labels&quot;:[&quot;位置0&quot;,&quot;位置1&quot;],&quot;column_labels&quot;:[&quot;特征1&quot;,&quot;特征2&quot;],&quot;note&quot;:&quot;单元为内容向量加位置向量后的无量纲数值；颜色不表示时间距离。&quot;}"></div>
+
 - 内容相同但两行不同，差异由位置信息产生。
 - 二维示意不能证明真实模型已理解语言的时间逻辑。
 
@@ -445,6 +477,10 @@ Transformers and multimodal representations · 本页拆成 **7 个小知识点*
 不是，它是token位置索引；时间序列若需要真实采样间隔，必须另外编码或定义。
 
 </details>
+
+**范式论文 · 2017**　[Attention Is All You Need ↗](https://arxiv.org/abs/1706.03762)
+
+把同一内容向量放在第 0 和第 1 位，分别加上对应正弦位置编码。圈出由位置引入的差值。 [查看导读与适用范围](../transformer-position-information/index.md#lesson-paper)
 
 **原始资料：**[Attention Is All You Need: Positional Encoding](https://arxiv.org/html/1706.03762v7)
 
@@ -482,6 +518,8 @@ Transformers and multimodal representations · 本页拆成 **7 个小知识点*
 <figcaption>教学融合结构；并非所有VLA都按此方式拼接。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;投影后拼接的形状账本&quot;,&quot;caption&quot;:&quot;教学融合结构；并非所有VLA都按此方式拼接。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;视觉2×3&quot;,&quot;detail&quot;:&quot;投影3×4→2×4&quot;},{&quot;label&quot;:&quot;文本3×4&quot;,&quot;detail&quot;:&quot;保留共同隐藏维4&quot;},{&quot;label&quot;:&quot;序列5×4&quot;,&quot;detail&quot;:&quot;沿token轴拼接&quot;}],&quot;edges&quot;:[{&quot;from&quot;:0,&quot;to&quot;:2,&quot;label&quot;:&quot;2个视觉token&quot;},{&quot;from&quot;:1,&quot;to&quot;:2,&quot;label&quot;:&quot;3个文本token&quot;}]}"></div>
+
 - 两路输入汇入同一隐藏维，token数量相加。
 - 箭头只表达计算接口，不证明视觉对象与指令已正确关联。
 
@@ -505,6 +543,10 @@ Transformers and multimodal representations · 本页拆成 **7 个小知识点*
 不一定；常见设计增加视觉token数量N_v，隐藏维可以不变，具体看编码与融合接口。
 
 </details>
+
+**范式论文 · 2023**　[PaLM-E: An Embodied Multimodal Language Model ↗](https://arxiv.org/abs/2303.03378)
+
+将两个视觉词元投到四维，与三个文本词元拼接。打乱图文配对后再查形状，解释为何语义可能已错位。 [查看导读与适用范围](../transformer-multimodal-projection/index.md#lesson-paper)
 
 **原始资料：**[OpenVLA: An Open-Source Vision-Language-Action Model](https://arxiv.org/abs/2406.09246)
 

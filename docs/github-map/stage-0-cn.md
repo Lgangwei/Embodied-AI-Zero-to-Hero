@@ -20,10 +20,22 @@
 
 - [阅读全文](../knowledge-atlas/computing-python-numpy/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-computing-python-numpy)
+
 <details>
 <summary>先给每根轴命名，再看 shape</summary>
 
 - [阅读全文](../knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md)
+
+![Tensor axis semantics](../assets/knowledge-atlas/numpy-axis-semantics.svg)
+
+**跟着算一遍**
+
+1. 教学输入 q=[[0,1],[1,2],[2,3]] rad，行对应 t=0、1、2 s。
+2. 时间均值分别为 (0+1+2)/3=1、(1+2+3)/3=2 rad。
+3. 结果 shape=(2,)，不是 (3,)；若得到 [0.5,1.5,2.5]，说明平均了关节轴。
+
+**论文练习**　对照图 1f，在三行两列的关节表上先圈出要消去的轴。沿时间取均值后，应留下几个量，各代表哪个关节？　[Array Programming with NumPy ↗](https://arxiv.org/abs/2006.10256)
 
 - [前置知识](../knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md#lesson-prerequisites)
 
@@ -37,6 +49,8 @@
 
 - [自测](../knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md#lesson-sources)
 
 </details>
@@ -45,6 +59,16 @@
 <summary>广播是对齐轴，不是猜测意图</summary>
 
 - [阅读全文](../knowledge-atlas/computing-python-numpy/numpy-broadcast-alignment/index.md)
+
+![Broadcasting](../assets/knowledge-atlas/numpy-broadcast-alignment.svg)
+
+**跟着算一遍**
+
+1. 教学输入 q=[[1,2],[3,4]] rad，b=[1,1] rad。
+2. 逐行相减得到 [[0,1],[2,3]] rad。
+3. 若把 [1,3] 误写为列向量，再减 [1,1]，则得到 [[0,0],[2,2]]，并非长度为 2 的逐项差。
+
+**论文练习**　把图 1e 的广播改成加偏置。将本课偏置改为 (1, 2)，分别排成一行和一列，比较第二行第一列的读数，辨认偏置是按关节还是按时刻生效。　[Array Programming with NumPy ↗](https://arxiv.org/abs/2006.10256)
 
 - [前置知识](../knowledge-atlas/computing-python-numpy/numpy-broadcast-alignment/index.md#lesson-prerequisites)
 
@@ -58,6 +82,8 @@
 
 - [自测](../knowledge-atlas/computing-python-numpy/numpy-broadcast-alignment/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/computing-python-numpy/numpy-broadcast-alignment/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/computing-python-numpy/numpy-broadcast-alignment/index.md#lesson-sources)
 
 </details>
@@ -66,6 +92,16 @@
 <summary>dtype 和物理单位是两份合同</summary>
 
 - [阅读全文](../knowledge-atlas/computing-python-numpy/numpy-dtype-physical-unit/index.md)
+
+![Data type and units](../assets/knowledge-atlas/numpy-dtype-physical-unit.svg)
+
+**跟着算一遍**
+
+1. 教学输入 depth=[500,1000,1500]，dtype=uint16，单位 mm。
+2. 转浮点并乘 0.001，得到 [0.5,1.0,1.5] m。
+3. 只执行 astype(float32) 仍得到 [500,1000,1500]；若误标为 m，距离将放大 1000 倍。
+
+**论文练习**　找出图 1a 中的 dtype。把 500 mm 先转成浮点数，再除以 1000。哪一步改变了数值类型，哪一步才把读数换成米？　[Array Programming with NumPy ↗](https://arxiv.org/abs/2006.10256)
 
 - [前置知识](../knowledge-atlas/computing-python-numpy/numpy-dtype-physical-unit/index.md#lesson-prerequisites)
 
@@ -79,6 +115,8 @@
 
 - [自测](../knowledge-atlas/computing-python-numpy/numpy-dtype-physical-unit/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/computing-python-numpy/numpy-dtype-physical-unit/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/computing-python-numpy/numpy-dtype-physical-unit/index.md#lesson-sources)
 
 </details>
@@ -87,6 +125,16 @@
 <summary>切片可能仍共享原始观测</summary>
 
 - [阅读全文](../knowledge-atlas/computing-python-numpy/numpy-copy-aliasing/index.md)
+
+![Copies and views](../assets/knowledge-atlas/numpy-copy-aliasing.svg)
+
+**跟着算一遍**
+
+1. 先执行 import numpy as np；教学输入 a=np.array([1,2,3])，令 v=a[:2]，另令 c=a[:2].copy()。这里 a 是 ndarray，不是 Python list。
+2. 执行 v[0]=9，会使 a 的元素变为 [9,2,3]；c 仍为 [1,2]。
+3. 再执行 c[1]=8，只改变 c 的元素为 [1,8]，a 保持 [9,2,3]。
+
+**论文练习**　按图 1b 与 1c 分别用切片和整数数组取前两个元素。把结果的首元素改成 9，检查原始观测和副本中各自发生了什么。　[Array Programming with NumPy ↗](https://arxiv.org/abs/2006.10256)
 
 - [前置知识](../knowledge-atlas/computing-python-numpy/numpy-copy-aliasing/index.md#lesson-prerequisites)
 
@@ -100,6 +148,8 @@
 
 - [自测](../knowledge-atlas/computing-python-numpy/numpy-copy-aliasing/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/computing-python-numpy/numpy-copy-aliasing/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/computing-python-numpy/numpy-copy-aliasing/index.md#lesson-sources)
 
 </details>
@@ -110,10 +160,22 @@
 
 - [阅读全文](../knowledge-atlas/computing-software-contracts/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-computing-software-contracts)
+
 <details>
 <summary>接口要拒绝缺字段，而非静默猜值</summary>
 
 - [阅读全文](../knowledge-atlas/computing-software-contracts/contract-required-fields/index.md)
+
+![Schema validation](../assets/knowledge-atlas/contract-required-fields.svg)
+
+**跟着算一遍**
+
+1. 教学合同要求 position 有 2 个有限数，frame='world'，timestamp 是秒。
+2. 输入 position=[0.2,0.3]、frame='world' 却缺 timestamp，解析成功但合同失败。
+3. 补入 timestamp=1.25 后通过结构检查；是否太旧仍需与接收时钟比较。
+
+**论文练习**　给定位节点和规划节点画一条消息边，写上位置、坐标系与采样时间。遮住坐标系后，接收端还能把同一对数字唯一地放到地图上吗？　[Robot Operating System 2: Design, Architecture, and Uses In The Wild ↗](https://arxiv.org/abs/2211.07752)
 
 - [前置知识](../knowledge-atlas/computing-software-contracts/contract-required-fields/index.md#lesson-prerequisites)
 
@@ -127,6 +189,8 @@
 
 - [自测](../knowledge-atlas/computing-software-contracts/contract-required-fields/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/computing-software-contracts/contract-required-fields/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/computing-software-contracts/contract-required-fields/index.md#lesson-sources)
 
 </details>
@@ -135,6 +199,16 @@
 <summary>动作是位置、增量还是速度</summary>
 
 - [阅读全文](../knowledge-atlas/computing-software-contracts/contract-action-rate/index.md)
+
+![Action semantics and rate](../assets/knowledge-atlas/contract-action-rate.svg)
+
+**跟着算一遍**
+
+1. 教学输入起点 x=0，速度 0.1 m/s，执行 5 步，每步 0.02 s。
+2. 总时长 0.1 s；正确位置为 0.1×0.1=0.01 m。
+3. 若每步把 0.1 当作位置增量，5 步会得到 0.5 m，偏大 50 倍。
+
+**论文练习**　为两个环境声明相同的动作区间，让 0.1 分别表示每步 0.1 m 和 0.1 m/s。每步 20 ms，连续调用五次 step，算出两种位移。　[Gymnasium: A Standard Interface for Reinforcement Learning Environments ↗](https://arxiv.org/abs/2407.17032)
 
 - [前置知识](../knowledge-atlas/computing-software-contracts/contract-action-rate/index.md#lesson-prerequisites)
 
@@ -148,6 +222,8 @@
 
 - [自测](../knowledge-atlas/computing-software-contracts/contract-action-rate/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/computing-software-contracts/contract-action-rate/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/computing-software-contracts/contract-action-rate/index.md#lesson-sources)
 
 </details>
@@ -156,6 +232,16 @@
 <summary>保存最终配置，不只保存配置文件</summary>
 
 - [阅读全文](../knowledge-atlas/computing-software-contracts/contract-config-resolution/index.md)
+
+![Resolved configuration](../assets/knowledge-atlas/contract-config-resolution.svg)
+
+**跟着算一遍**
+
+1. 教学默认 rate=10 Hz，文件设 rate=20 Hz，命令行设 rate=50 Hz。
+2. 依次合并后最终 rate=50 Hz，对应周期 0.02 s。
+3. 回执应保存 50 Hz 及覆盖来源；仅抄文件的 20 Hz 会把周期错记为 0.05 s。
+
+**论文练习**　假设发布节点最终采用命令行的 50 Hz，订阅节点仍按文件里的 20 Hz 积分。计算各自假定的时间间隔，并在运行记录里补上两端的实际配置。　[Robot Operating System 2: Design, Architecture, and Uses In The Wild ↗](https://arxiv.org/abs/2211.07752)
 
 - [前置知识](../knowledge-atlas/computing-software-contracts/contract-config-resolution/index.md#lesson-prerequisites)
 
@@ -169,6 +255,8 @@
 
 - [自测](../knowledge-atlas/computing-software-contracts/contract-config-resolution/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/computing-software-contracts/contract-config-resolution/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/computing-software-contracts/contract-config-resolution/index.md#lesson-sources)
 
 </details>
@@ -177,6 +265,16 @@
 <summary>边界测试要证明错误被挡住</summary>
 
 - [阅读全文](../knowledge-atlas/computing-software-contracts/contract-boundary-tests/index.md)
+
+![Boundary and negative tests](../assets/knowledge-atlas/contract-boundary-tests.svg)
+
+**跟着算一遍**
+
+1. 教学输入分别为 -1、0、1、1.01 rad 及 NaN。
+2. 有限性和上下界检查使前三个通过，后两个拒绝。
+3. 预期结果为 [1,1,1,0,0]；若 1 被拒绝，则实现误用了开区间。
+
+**论文练习**　把动作空间定义为闭区间 [−1, 1] rad。用端点、1.01 和 NaN 做接口测试，逐一写出哪项应在 step 调用前被拒绝及理由。　[Gymnasium: A Standard Interface for Reinforcement Learning Environments ↗](https://arxiv.org/abs/2407.17032)
 
 - [前置知识](../knowledge-atlas/computing-software-contracts/contract-boundary-tests/index.md#lesson-prerequisites)
 
@@ -190,6 +288,8 @@
 
 - [自测](../knowledge-atlas/computing-software-contracts/contract-boundary-tests/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/computing-software-contracts/contract-boundary-tests/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/computing-software-contracts/contract-boundary-tests/index.md#lesson-sources)
 
 </details>
@@ -200,10 +300,22 @@
 
 - [阅读全文](../knowledge-atlas/computing-experiment-workflow/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-computing-experiment-workflow)
+
 <details>
 <summary>实验回执把结果连回产生它的条件</summary>
 
 - [阅读全文](../knowledge-atlas/computing-experiment-workflow/workflow-run-receipt/index.md)
+
+![Experiment provenance](../assets/knowledge-atlas/workflow-run-receipt.svg)
+
+**跟着算一遍**
+
+1. 教学运行 A 用数据 D1、配置 dt=0.02 s、模型 M1，记录 8/10 次成功。
+2. 另一运行 B 只把数据改为 D2，得到 9/10；两者需使用不同 run_id。
+3. 差异只能表明两个条件不同的结果，不能单凭 80% 与 90% 宣布算法改进。
+
+**论文练习**　用清单追问一次 8/10 的抓取报告。若只保留模型 M1，缺少数据 D1 与控制周期，另一位同学能复现哪些条件？补写运行记录。　[Improving Reproducibility in Machine Learning Research (A Report from the NeurIPS 2019 Reproducibility Program) ↗](https://arxiv.org/abs/2003.12206)
 
 - [前置知识](../knowledge-atlas/computing-experiment-workflow/workflow-run-receipt/index.md#lesson-prerequisites)
 
@@ -217,6 +329,8 @@
 
 - [自测](../knowledge-atlas/computing-experiment-workflow/workflow-run-receipt/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/computing-experiment-workflow/workflow-run-receipt/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/computing-experiment-workflow/workflow-run-receipt/index.md#lesson-sources)
 
 </details>
@@ -225,6 +339,16 @@
 <summary>随机种子固定的是生成过程的一部分</summary>
 
 - [阅读全文](../knowledge-atlas/computing-experiment-workflow/workflow-random-stream/index.md)
+
+![Random streams and reproducibility](../assets/knowledge-atlas/workflow-random-stream.svg)
+
+**跟着算一遍**
+
+1. 教学序列假定为 [0.2,0.8,0.4]，不是任何具体 seed 的实测输出。
+2. 程序 A 直接取前两项作目标，得到 [0.2,0.8]；程序 B 先取一项作日志示例。
+3. B 的目标变成 [0.8,0.4]；相同初始状态不能抵消调用次数变化。
+
+**论文练习**　先画出环境复位与策略采样共用一条随机序列的顺序。插入一次额外采样，标出哪次复位先受影响，再设计分开的随机流。　[Deep Reinforcement Learning that Matters ↗](https://arxiv.org/abs/1709.06560)
 
 - [前置知识](../knowledge-atlas/computing-experiment-workflow/workflow-random-stream/index.md#lesson-prerequisites)
 
@@ -238,6 +362,8 @@
 
 - [自测](../knowledge-atlas/computing-experiment-workflow/workflow-random-stream/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/computing-experiment-workflow/workflow-random-stream/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/computing-experiment-workflow/workflow-random-stream/index.md#lesson-sources)
 
 </details>
@@ -246,6 +372,16 @@
 <summary>同名文件不等于同一份数据</summary>
 
 - [阅读全文](../knowledge-atlas/computing-experiment-workflow/workflow-content-identity/index.md)
+
+![Content hashes](../assets/knowledge-atlas/workflow-content-identity.svg)
+
+**跟着算一遍**
+
+1. 教学文件 A 含字节 abc，文件 B 含 abcd，两者文件名都可叫 data.txt。
+2. 比较长度分别为 3 与 4 字节，随后比较 SHA-256 摘要，会得到不同身份。
+3. 把 A 改名而不改字节，其摘要保持不变；路径变化不等于内容变化。
+
+**论文练习**　将论文的数据可追溯要求落到两份同名文件上。比较字节内容与摘要值，再说明为何还要记录预处理脚本版本。　[Improving Reproducibility in Machine Learning Research (A Report from the NeurIPS 2019 Reproducibility Program) ↗](https://arxiv.org/abs/2003.12206)
 
 - [前置知识](../knowledge-atlas/computing-experiment-workflow/workflow-content-identity/index.md#lesson-prerequisites)
 
@@ -259,6 +395,8 @@
 
 - [自测](../knowledge-atlas/computing-experiment-workflow/workflow-content-identity/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/computing-experiment-workflow/workflow-content-identity/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/computing-experiment-workflow/workflow-content-identity/index.md#lesson-sources)
 
 </details>
@@ -267,6 +405,16 @@
 <summary>复现要先声明比较什么误差</summary>
 
 - [阅读全文](../knowledge-atlas/computing-experiment-workflow/workflow-numerical-tolerance/index.md)
+
+![Numerical reproducibility tolerance](../assets/knowledge-atlas/workflow-numerical-tolerance.svg)
+
+**跟着算一遍**
+
+1. 教学参考位置 b=1.000 m，复现 a=1.001 m；设 atol=0.0005 m，rtol=0.001。
+2. 允许误差为 0.0005+0.001×1=0.0015 m，实际误差 0.001 m，故通过。
+3. 若 b=0 m、a=0.001 m，相同设置只允许 0.0005 m，故拒绝。
+
+**论文练习**　为参考位置 1.000 m 和复现位置 1.001 m 写下绝对误差与允许误差。只改变显示单位为毫米时，哪项容差必须同步换算？　[Improving Reproducibility in Machine Learning Research (A Report from the NeurIPS 2019 Reproducibility Program) ↗](https://arxiv.org/abs/2003.12206)
 
 - [前置知识](../knowledge-atlas/computing-experiment-workflow/workflow-numerical-tolerance/index.md#lesson-prerequisites)
 
@@ -279,6 +427,8 @@
 - [误区](../knowledge-atlas/computing-experiment-workflow/workflow-numerical-tolerance/index.md#lesson-misconception)
 
 - [自测](../knowledge-atlas/computing-experiment-workflow/workflow-numerical-tolerance/index.md#lesson-self-check)
+
+- [范式论文与迁移练习](../knowledge-atlas/computing-experiment-workflow/workflow-numerical-tolerance/index.md#lesson-paper)
 
 - [一手来源](../knowledge-atlas/computing-experiment-workflow/workflow-numerical-tolerance/index.md#lesson-sources)
 

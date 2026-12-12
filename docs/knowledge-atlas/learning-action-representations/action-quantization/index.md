@@ -1,4 +1,5 @@
 ---
+title: "动作Token：离散编号如何还原连续量"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 语言模型可输出离散token，但机器人要连续动作；需要清楚的编码与反解码规则。
 </div>
+
+[范式论文 · 2024 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-action-quantization)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>自定义均匀量化教学示例，不是OpenVLA实际词表配置。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;四个动作Token的解码中心&quot;,&quot;caption&quot;:&quot;自定义均匀量化教学示例，不是OpenVLA实际词表配置。&quot;,&quot;labels&quot;:[&quot;ID0&quot;,&quot;ID1&quot;,&quot;ID2&quot;,&quot;ID3&quot;],&quot;values&quot;:[-0.075,-0.025,0.025,0.075],&quot;axis_label&quot;:&quot;解码位移（m）&quot;,&quot;note&quot;:&quot;柱值是动作中心，不是概率；每个bin宽0.05 m。&quot;}"></div>
+
 - 相邻索引对应0.05 m间隔，需通过表解码。
 - 图未显示分类误差，也不证明更细量化能提高闭环成功率。
 
@@ -119,6 +124,37 @@ hide:
 bin宽0.025 m，最大误差0.0125 m；只减少量化误差，不保证策略更准。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2024</p>
+
+## 6 · 带着问题读论文
+
+[OpenVLA: An Open-Source Vision-Language-Action Model ↗](https://arxiv.org/abs/2406.09246)
+
+**原文看哪里**　找到动作离散化段落。每个动作维度使用训练数据第 1 至第 99 百分位的区间，均匀划成 256 档，再映射到词元。
+
+<div class="field-task"><b>迁移练习</b><p>用四档中心编码再解码一个 0.04 m 位移。保持区间不变改成 256 档，比较两种档宽与最大区间内舍入误差。</p></div>
+
+**结论边界**　不同维度有各自的范围。相同档号在平移和旋转维度上代表不同物理量。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Find action discretization. Each action dimension uses 256 uniform bins across the first to 99th training percentiles, mapped to tokens.
+
+**Try**　Encode and decode 0.04 m with four bin centres. Switch to 256 bins at fixed range and compare bin width and worst in-range rounding error.
+
+**Scope**　Ranges differ across dimensions. The same bin index can represent different physical quantities for translation and rotation.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-action-representations)
 
 </section>
 

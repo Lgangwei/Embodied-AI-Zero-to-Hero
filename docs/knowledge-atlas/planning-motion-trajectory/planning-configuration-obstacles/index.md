@@ -1,4 +1,5 @@
 ---
+title: "机器人有体积，障碍要在构型空间检查"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 只让机器人中心不碰墙，车身仍可能刮过去。
 </div>
+
+[范式论文 · 2014 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-planning-configuration-obstacles)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学圆形几何距离。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;为什么中心没碰也算碰撞&quot;,&quot;caption&quot;:&quot;教学圆形几何距离。&quot;,&quot;labels&quot;:[&quot;实际距离&quot;,&quot;半径之和&quot;,&quot;再加余量&quot;],&quot;values&quot;:[0.45,0.5,0.6],&quot;axis_label&quot;:&quot;中心距离（m）&quot;,&quot;note&quot;:&quot;机器人0.3 m、障碍0.2 m，额外余量0.1 m。&quot;}"></div>
+
 - 实际距离柱低于半径和，表示两个圆发生重叠。
 - 柱状图不是地图；非圆轮廓与旋转碰撞不能靠本图判断。
 
@@ -118,6 +123,37 @@ hide:
 0.6 m；这只是题设静态几何余量，没有覆盖定位误差或制动距离。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2014</p>
+
+## 6 · 带着问题读论文
+
+[Motion planning with sequential convex optimization and convex collision checking ↗](https://doi.org/10.1177/0278364914528132)
+
+**原文看哪里**　对照 TrajOpt 的顺序凸优化、逐步提高的碰撞罚项和连续时间碰撞检查，追踪一次局部轨迹修正。
+
+<div class="field-task"><b>迁移练习</b><p>用两圆半径之和构造禁入区。中心距为 0.45 m 时计算有符号间距，再解释只检查机器人中心会漏掉什么。</p></div>
+
+**结论边界**　局部求解可能依赖初值。最终轨迹仍需独立检查约束残差。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace a local TrajOpt update through sequential convex optimization, growing collision penalties and continuous-time collision checking.
+
+**Try**　Construct the forbidden region from the sum of two radii. Compute signed clearance at 0.45 m separation and explain what a centre-only check misses.
+
+**Scope**　Local optimization can depend on initialization. Verify final constraint residuals separately.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-planning-motion-trajectory)
 
 </section>
 

@@ -64,6 +64,8 @@ Rigid-body dynamics and integration · 本页拆成 **4 个小知识点**。
 <figcaption>教学示意，非实测；这里的直线是恒加速度模型的精确关系。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;恒定净力使速度线性增长&quot;,&quot;caption&quot;:&quot;教学示意，非实测；这里的直线是恒加速度模型的精确关系。&quot;,&quot;x_label&quot;:&quot;时间 (s)&quot;,&quot;y_label&quot;:&quot;速度 (m/s)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;m=2 kg，净力 4 N&quot;,&quot;points&quot;:[[0,0],[0.1,0.2],[0.2,0.4],[0.3,0.6]]}]}"></div>
+
 - 斜率 2 m/s² 是加速度，不是位置。
 - 图中反向力被假定恒定，不应读成真实空气阻力或库仑摩擦测量。
 
@@ -99,6 +101,10 @@ Rigid-body dynamics and integration · 本页拆成 **4 个小知识点**。
 加速度降为 1 m/s²，若仍从静止开始，速度为 0.1 m/s。
 
 </details>
+
+**范式论文 · 1983**　[The Calculation of Robot Dynamics Using Articulated-Body Inertias ↗](https://doi.org/10.1177/027836498300200102)
+
+把单轴滑块当作最小运动链。先从 6 N 和反向 2 N 算净力，再将 2 kg 改为 4 kg，检查哪一个输出减半。 [查看导读与适用范围](../dynamics-force-acceleration/index.md#lesson-paper)
 
 **原始资料：**[Modern Robotics: forward dynamics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-5-forward-dynamics-of-open-chains/)
 
@@ -136,6 +142,8 @@ Rigid-body dynamics and integration · 本页拆成 **4 个小知识点**。
 <figcaption>教学示意，非实测；只代表某一固定位形的简化惯量。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;非对角项产生关节耦合&quot;,&quot;caption&quot;:&quot;教学示意，非实测；只代表某一固定位形的简化惯量。&quot;,&quot;values&quot;:[[2,1],[1,2]],&quot;row_labels&quot;:[&quot;τ1 方程&quot;,&quot;τ2 方程&quot;],&quot;column_labels&quot;:[&quot;q1 加速度&quot;,&quot;q2 加速度&quot;],&quot;note&quot;:&quot;系数单位 kg·m²；弧度按 SI 无量纲处理，非对角数值不能理解为概率。&quot;}"></div>
+
 - 第一列为 (2,1)，所以只要求 q1 加速也会贡献 τ2。
 - 真实 M(q) 随姿态变化，这个常矩阵不能替代完整机器人模型。
 
@@ -169,6 +177,10 @@ Rigid-body dynamics and integration · 本页拆成 **4 个小知识点**。
 是，特征值为 3 与 1，均为正；对任意非零关节速度，动能 0.5 q̇ᵀMq̇ 为正。
 
 </details>
+
+**范式论文 · 1983**　[The Calculation of Robot Dynamics Using Articulated-Body Inertias ↗](https://doi.org/10.1177/027836498300200102)
+
+忽略重力和速度项，给两关节施加力矩 (2, 0) N·m。分别用原质量矩阵和去掉非对角项的矩阵求加速度，检查第二关节的符号。 [查看导读与适用范围](../dynamics-mass-matrix-coupling/index.md#lesson-paper)
 
 **原始资料：**[Modern Robotics: understanding the mass matrix](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-1-3-understanding-the-mass-matrix/)
 
@@ -206,6 +218,8 @@ Rigid-body dynamics and integration · 本页拆成 **4 个小知识点**。
 <figcaption>教学示意，非实测；各数值由一步更新计算。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;同一步长，两种能量误差&quot;,&quot;caption&quot;:&quot;教学示意，非实测；各数值由一步更新计算。&quot;,&quot;labels&quot;:[&quot;初始&quot;,&quot;显式 Euler&quot;,&quot;半隐式 Euler&quot;],&quot;values&quot;:[0.5,0.505,0.49505],&quot;axis_label&quot;:&quot;总机械能 (J)&quot;,&quot;note&quot;:&quot;纵轴为绝对能量，细小差异应结合正文数值读取。&quot;}"></div>
+
 - 显式方法此步增加 0.005 J，半隐式此步减少 0.00495 J。
 - 没有画后续时刻，所以不能依据三根柱宣称任一方法长期守恒。
 
@@ -240,6 +254,10 @@ Rigid-body dynamics and integration · 本页拆成 **4 个小知识点**。
 不一定；阻尼会物理耗散能量，必须先核对模型中的能量输入与损耗再判断。
 
 </details>
+
+**范式论文 · 2003**　[Geometric numerical integration illustrated by the Störmer–Verlet method ↗](https://doi.org/10.1017/S0962492902000144)
+
+在同一无阻尼振子上比较显式欧拉与 Verlet。固定总时长、将步长减半，分别画出能量误差，分辨持续漂移和有界振荡。 [查看导读与适用范围](../dynamics-integration-energy/index.md#lesson-paper)
 
 **原始资料：**[MuJoCo computation: numerical integration](https://mujoco.readthedocs.io/en/stable/computation/index.html#numerical-integration)
 
@@ -277,6 +295,8 @@ Rigid-body dynamics and integration · 本页拆成 **4 个小知识点**。
 <figcaption>教学示意，非实测；柱均表示力的大小，方向由标签和正文规定。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;重力与加速需求共同组成执行力&quot;,&quot;caption&quot;:&quot;教学示意，非实测；柱均表示力的大小，方向由标签和正文规定。&quot;,&quot;labels&quot;:[&quot;向下重力&quot;,&quot;额外向上净力&quot;,&quot;所需向上执行力&quot;],&quot;values&quot;:[19.62,2,21.62],&quot;axis_label&quot;:&quot;力的大小 (N)&quot;,&quot;note&quot;:&quot;第三根等于前两根大小之和；不是把三种力同向叠加。&quot;}"></div>
+
 - 21.62 N 中大部分用于平衡重力，只有 2 N 用于所需加速。
 - 图未计入摩擦、接触和执行延迟，真实需求可能不同。
 
@@ -311,6 +331,10 @@ Rigid-body dynamics and integration · 本页拆成 **4 个小知识点**。
 不能；最大净加速度为 (20-19.62)/2=0.19 m/s²，低于 1 m/s²。
 
 </details>
+
+**范式论文 · 1980**　[On-Line Computational Scheme for Mechanical Manipulators ↗](https://doi.org/10.1115/1.3149599)
+
+把 2 kg 负载从匀速上升改成向上加速 1 m/s²，分开计算重力项与惯性项。若执行器上限为 20 N，实际能达到多大加速度？ [查看导读与适用范围](../dynamics-inverse-gravity/index.md#lesson-paper)
 
 **原始资料：**[Modern Robotics: Newton-Euler inverse dynamics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/8-3-newton-euler-inverse-dynamics/)
 

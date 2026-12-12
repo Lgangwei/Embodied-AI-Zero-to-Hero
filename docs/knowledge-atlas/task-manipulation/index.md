@@ -1,4 +1,5 @@
 ---
+title: "操作与模仿学习系统"
 hide:
   - toc
 ---
@@ -60,6 +61,14 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics ↗](https://arxiv.org/abs/1703.09312) · 2017　追踪合成深度观测、候选平行夹爪抓取和解析质量标签，区分训练时如何生成标签与推理时如何给候选打分。
+- [Integrating and Evaluating Visuo-tactile Sensing with Haptic Feedback for Teleoperated Robot Manipulation ↗](https://arxiv.org/abs/2404.19585) · 2024　沿触觉传感器到操作者的反馈链，分清法向力、剪切力和滑移各描述哪种接触变化。
+- [What Matters in Learning from Offline Human Demonstrations for Robot Manipulation ↗](https://arxiv.org/abs/2108.03298) · 2021　从多阶段操作任务中挑一次放置，区分示范质量、训练目标与整回合成功条件。
+
+[按问题对照阅读](../../paper-guide.md#papers-task-manipulation)
 
 ## 前置知识
 

@@ -1,4 +1,5 @@
 ---
+title: "指令条件：同一画面为什么选择不同动作"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 画面里有多个可操作对象，语言告诉策略当前要完成哪个任务，而不是只描述画面。
 </div>
+
+[范式论文 · 2023 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-vla-language-conditioning)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学测试设计，不是OpenVLA已测性能。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;固定视觉场景，只改变语言条件&quot;,&quot;caption&quot;:&quot;教学测试设计，不是OpenVLA已测性能。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;指令A&quot;,&quot;lines&quot;:[&quot;拿红杯&quot;,&quot;相同视觉：红左蓝右&quot;,&quot;预期目标：左侧红杯&quot;]},{&quot;title&quot;:&quot;指令B&quot;,&quot;lines&quot;:[&quot;拿蓝杯&quot;,&quot;相同视觉：红左蓝右&quot;,&quot;预期目标：右侧蓝杯&quot;]}]}"></div>
+
 - 两个面板只让指令变化，便于归因目标选择差异。
 - 预期目标是任务标签，不是模型已经产生的真实结果。
 
@@ -107,6 +112,37 @@ hide:
 不能；多个因素混在一起，应固定其他因素再检验语言干预。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2023</p>
+
+## 6 · 带着问题读论文
+
+[RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control ↗](https://arxiv.org/abs/2307.15818)
+
+**原文看哪里**　沿图像和语言指令追到动作词元。对照网页视觉语言数据与机器人轨迹在联合微调时分别提供的监督。
+
+<div class="field-task"><b>迁移练习</b><p>固定红杯和蓝杯图像，只交换指令中的颜色。分别记录选中对象与最终抓取结果，区分指令理解和操作失败。</p></div>
+
+**结论边界**　语义迁移可以帮助选择目标，动作可达性和执行精度需要单独验证。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow image and instruction inputs to action tokens. Contrast the supervision from web vision-language data and robot trajectories during co-fine-tuning.
+
+**Try**　Keep the red and blue cups fixed and swap only the colour word. Score target choice and grasp outcome separately.
+
+**Scope**　Semantic transfer can aid target selection. Reachability and execution precision require separate tests.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-vla)
 
 </section>
 

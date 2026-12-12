@@ -1,4 +1,5 @@
 ---
+title: "传感器模型与观测语义"
 hide:
   - toc
 ---
@@ -7,7 +8,7 @@ hide:
 
 [← 全部知识点](../index.md)
 
-<p class="study-eyebrow">L2 · 4 个小节 · 章节目录</p>
+<p class="study-eyebrow">L2 · 6 个小节 · 章节目录</p>
 
 # 传感器模型与观测语义
 
@@ -39,11 +40,31 @@ hide:
 
 </section>
 
+<a id="sensor-point-cloud"></a>
+
+<section class="study-syllabus-item" markdown="1">
+
+### 03 · [从深度图反投影得到点云](sensor-point-cloud/index.md)
+
+正对相机放一个不透明方块。深度图告诉你每个像素沿视线最先碰到哪里。把这些位置放回三维空间，就得到可见表面的点云。
+
+</section>
+
+<a id="sensor-triangle-mesh"></a>
+
+<section class="study-syllabus-item" markdown="1">
+
+### 04 · [用顶点编号拼出三角网格](sensor-triangle-mesh/index.md)
+
+在方块的一个正方形面上画一条对角线，就得到两个三角形。三角网格把角点的位置和每块三角形用到的角点编号分别存起来。
+
+</section>
+
 <a id="sensor-bias-noise"></a>
 
 <section class="study-syllabus-item" markdown="1">
 
-### 03 · [平均能减噪，却不能自动去偏差](sensor-bias-noise/index.md)
+### 05 · [平均能减噪，却不能自动去偏差](sensor-bias-noise/index.md)
 
 每次测量都很接近，却总比尺子长 0.1 m，说明重复性好不等于测量准确。
 
@@ -53,13 +74,22 @@ hide:
 
 <section class="study-syllabus-item" markdown="1">
 
-### 04 · [采样太慢会把真实振荡看成静止](sensor-sampling-aliasing/index.md)
+### 06 · [采样太慢会把真实振荡看成静止](sensor-sampling-aliasing/index.md)
 
 视频里轮子似乎倒转，或传感器看不到振动，可能是采样造成的假象。
 
 </section>
 
 </div>
+
+## 范式论文
+
+- [Accuracy and Resolution of Kinect Depth Data for Indoor Mapping Applications ↗](https://doi.org/10.3390/s120201437) · 2012　先读视差到深度的几何模型，再对照图 10 的平面拟合残差、理论随机误差和深度分辨率。
+- [Communication in the Presence of Noise ↗](https://doi.org/10.1109/JRPROC.1949.232969) · 1949　读带限信号的采样定理，把信号最高频率与相邻样本之间的时间间隔对应起来。
+- [PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation ↗](https://arxiv.org/abs/1612.00593) · 2016　沿图 2 的分类分支，先看每个点如何经过共享网络，再看每个特征通道如何跨点取最大值。找出行序信息在哪一步消失。
+- [MeshCNN: A Network with an Edge ↗](https://arxiv.org/abs/1809.05910) · 2018　从一条内部边出发，找到它两侧的三角形和另外四条边。追踪卷积如何使用这个邻域，再看池化折叠边时连接关系怎样更新。
+
+[按问题对照阅读](../../paper-guide.md#papers-system-sensor-models)
 
 ## 前置知识
 

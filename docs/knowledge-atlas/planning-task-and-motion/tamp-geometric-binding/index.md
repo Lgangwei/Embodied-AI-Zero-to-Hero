@@ -1,4 +1,5 @@
 ---
+title: "符号计划必须绑定真实抓取位姿"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 一句“从左边拿杯子”还缺少机器人能到达的具体位置和姿态。
 </div>
+
+[范式论文 · 2020 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-tamp-geometric-binding)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学二值可行性筛选。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;同一技能的不同几何候选&quot;,&quot;caption&quot;:&quot;教学二值可行性筛选。&quot;,&quot;values&quot;:[[0,0],[1,0],[1,1]],&quot;row_labels&quot;:[&quot;g1&quot;,&quot;g2&quot;,&quot;g3&quot;],&quot;column_labels&quot;:[&quot;IK通过&quot;,&quot;碰撞通过&quot;],&quot;note&quot;:&quot;1=该项通过，0=未通过；g1的碰撞项未进入后续准入。&quot;}"></div>
+
 - 先看IK再看碰撞，g2说明IK成功并不充分。
 - 通过这两列仍不证明动态或硬件安全。
 
@@ -118,6 +123,37 @@ g3只在起止姿态无碰撞，足够吗？
 不够；中间轨迹及携带物体后的几何也必须检查。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2020</p>
+
+## 6 · 带着问题读论文
+
+[PDDLStream: Integrating Symbolic Planners and Blackbox Samplers via Optimistic Adaptive Planning ↗](https://ojs.aaai.org/index.php/ICAPS/article/view/6739)
+
+**原文看哪里**　从抓取任务找一条符号动作，再找到为它提供具体姿态或轨迹的采样器。看规划器怎样利用采样得到的事实。
+
+<div class="field-task"><b>迁移练习</b><p>将“可抓取”拆成抓取姿态、逆解和无碰路径。为每一项写出采样器要返回的量。</p></div>
+
+**结论边界**　规划中的可行性依赖采样器与模型。有限次采样失败不能证明不存在可行解。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Pair a symbolic pick action with a sampler that supplies a pose or trajectory. Trace how the planner uses a certified fact.
+
+**Try**　Decompose a feasible pick into grasp pose, IK and collision-free motion. Specify what each sampler returns.
+
+**Scope**　Feasibility depends on the sampler and model. A finite sequence of failed samples cannot rule out a solution.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-planning-task-and-motion)
 
 </section>
 

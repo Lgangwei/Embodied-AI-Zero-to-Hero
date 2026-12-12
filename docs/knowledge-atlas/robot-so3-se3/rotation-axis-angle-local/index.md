@@ -1,4 +1,5 @@
 ---
+title: "小角度向量是局部近似，不是全局加法坐标"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 用三个小数描述姿态修正很方便，但把大角度一直直接相加，会忽略旋转的非线性。
 </div>
+
+[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-rotation-axis-angle-local)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；相同输入和 0.1 rad 转角。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;精确旋转与一阶近似&quot;,&quot;caption&quot;:&quot;教学示意，非实测；相同输入和 0.1 rad 转角。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;精确&quot;,&quot;lines&quot;:[&quot;p′≈(0.995004,0.0998334) m&quot;,&quot;长度 1 m&quot;,&quot;RᵀR=I&quot;]},{&quot;title&quot;:&quot;一阶近似&quot;,&quot;lines&quot;:[&quot;p′=(1,0.1) m&quot;,&quot;长度约 1.00499 m&quot;,&quot;只在局部近似成立&quot;]}]}"></div>
+
 - 两栏数值接近，但是否严格保长度是不同的问题。
 - 这里没有展示三维不同轴旋转的组合误差，不能推广为任意大姿态更新。
 
@@ -107,6 +112,37 @@ hide:
 不能：三角函数近似要求小弧度；90° 为约 1.571 rad，本来就不在小角度范围。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2017</p>
+
+## 6 · 带着问题读论文
+
+[Quaternion kinematics for the error-state Kalman filter ↗](https://arxiv.org/abs/1711.02508)
+
+**原文看哪里**　读第 2.3 节的旋转矩阵、第 2.4.6 节的双覆盖和第 2.7 节的球面插值。对照同一姿态的矩阵与四元数表示。
+
+<div class="field-task"><b>迁移练习</b><p>对绕 z 轴的 0.1 rad 和 1 rad 旋转，分别用 Rodrigues 公式和一阶近似变换单位 x 向量。比较两种结果的长度及方向误差。</p></div>
+
+**结论边界**　先统一分量顺序、旋转方向和乘法约定。姿态插值描述几何路径，实际执行还要检查角速度和力矩。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Read §2.3 on rotation matrices, §2.4.6 on double coverage and §2.7 on spherical interpolation. Compare matrix and quaternion representations of the same orientation.
+
+**Try**　For rotations of 0.1 and 1 rad about z, transform the unit x vector using Rodrigues’ formula and its first-order approximation. Compare length and direction errors.
+
+**Scope**　Align component order, rotation direction and multiplication conventions first. Orientation interpolation describes geometry. Execution also requires angular-rate and torque checks.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-robot-so3-se3)
 
 </section>
 

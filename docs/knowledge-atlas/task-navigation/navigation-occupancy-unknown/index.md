@@ -1,4 +1,5 @@
 ---
+title: "未知栅格不是空闲栅格"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 传感器没看见墙，不等于已证明那里没有墙。
 </div>
+
+[范式论文 · 2019 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-navigation-occupancy-unknown)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学栅格图，非真实导航地图。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;三种地图状态不要混合&quot;,&quot;caption&quot;:&quot;教学栅格图，非真实导航地图。&quot;,&quot;values&quot;:[[0,0,-1],[0,1,-1],[0,0,-1]],&quot;row_labels&quot;:[&quot;上&quot;,&quot;中&quot;,&quot;下&quot;],&quot;column_labels&quot;:[&quot;左&quot;,&quot;中&quot;,&quot;右&quot;],&quot;note&quot;:&quot;0=已知空闲，1=占据，−1=未知；数值不是统一概率刻度。&quot;}"></div>
+
 - 右列负值只表示未知，不表示更安全或更低碰撞概率。
 - 一个格子的状态不能表达窄障碍细节，分辨率仍是限制。
 
@@ -118,6 +123,37 @@ hide:
 会把未观测伪装成已确认空闲，之后无法辨别规划依赖了哪些假设。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2019</p>
+
+## 6 · 带着问题读论文
+
+[Efficient Dense Frontier Detection for 2D Graph SLAM Based on Occupancy Grid Submaps ↗](https://arxiv.org/abs/1902.11061)
+
+**原文看哪里**　看已观测区域与未知区域之间如何形成探索边界。对照回环优化前后，判断子图位姿改变时哪些边界仍有效。
+
+<div class="field-task"><b>迁移练习</b><p>画一张三色小栅格。只标出与未知区相邻的已知空闲格，再解释把未知格填为空闲格后边界为何消失。</p></div>
+
+**结论边界**　找到探索边界后还要计算到达该处的可行路径。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Inspect the frontier between explored and unknown cells. Compare submap poses and frontier validity before and after loop closure.
+
+**Try**　Draw a three-state grid. Mark known free cells adjacent to unknown space. Explain why relabeling unknown cells as free erases frontiers.
+
+**Scope**　A frontier still needs a feasible route from the robot.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-task-navigation)
 
 </section>
 

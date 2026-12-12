@@ -1,4 +1,5 @@
 ---
+title: "减速器放大力矩，同时降低转速"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 齿轮能让小电机输出更大关节力矩，却不能凭空创造更多机械功率。
 </div>
+
+[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-actuation-gear-power)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；效率被假设为常数。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;力矩放大不创造功率&quot;,&quot;caption&quot;:&quot;教学示意，非实测；效率被假设为常数。&quot;,&quot;labels&quot;:[&quot;电机输入&quot;,&quot;关节输出&quot;,&quot;传动损耗&quot;],&quot;values&quot;:[20,16,4],&quot;axis_label&quot;:&quot;机械功率 (W)&quot;,&quot;note&quot;:&quot;损耗为两端功率差，不代表特定减速器实测发热。&quot;}"></div>
+
 - 输出与损耗相加等于输入，体现本例功率账本。
 - 真实效率随负载与速度变化，不能把 0.8 当通用产品规格。
 
@@ -118,6 +123,37 @@ hide:
 不会；力矩为 3.2 N·m、速度为 5 rad/s，乘积仍为 16 W，前提是效率仍假定 0.8。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2017</p>
+
+## 6 · 带着问题读论文
+
+[Proprioceptive Actuator Design in the MIT Cheetah: Impact Mitigation and High-Bandwidth Physical Interaction for Dynamic Legged Robots ↗](https://doi.org/10.1109/TRO.2016.2640183)
+
+**原文看哪里**　读低减速比设计的取舍，比较传动比对输出力矩、反射惯量、发热和反驱能力的影响。
+
+<div class="field-task"><b>迁移练习</b><p>取效率 0.8、减速比 10，分别算输出力矩和转速，再乘回机械功率。若减速比加倍且效率不变，功率会变吗？</p></div>
+
+**结论边界**　腿式机器人有特定速度和载荷需求。选择手指驱动器还需结合体积、传动摩擦及持续工作时间。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Study the low-ratio design trade-off. Relate transmission ratio to output torque, reflected inertia, heating and backdrivability.
+
+**Try**　With efficiency 0.8 and ratio 10, compute output torque and speed, then multiply them. Does power change if the ratio doubles at fixed efficiency?
+
+**Scope**　A leg has a particular speed and load envelope. Finger actuators also face packaging, friction and duty-cycle constraints.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-robot-actuation-transmission)
 
 </section>
 

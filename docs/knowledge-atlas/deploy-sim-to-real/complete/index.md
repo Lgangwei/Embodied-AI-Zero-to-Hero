@@ -58,6 +58,8 @@ System identification and Sim-to-Real · 本页拆成 **4 个小知识点**。
 <figcaption>教学加速度预测与留出观测。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;拟合点通过，留出点仍需检查&quot;,&quot;caption&quot;:&quot;教学加速度预测与留出观测。&quot;,&quot;labels&quot;:[&quot;留出模型预测&quot;,&quot;留出观测&quot;],&quot;values&quot;:[0.8,0.6],&quot;axis_label&quot;:&quot;加速度（m/s²）&quot;,&quot;note&quot;:&quot;m由另一段5 N与2 m/s²数据估计；本图留出输入2 N。&quot;}"></div>
+
 - 柱差0.2是未参与拟合数据上的预测残差。
 - 残差不能单独区分质量、摩擦或测量误差，需要更丰富的验证。
 
@@ -91,6 +93,10 @@ System identification and Sim-to-Real · 本页拆成 **4 个小知识点**。
 不能保证；F应是净力，忽略摩擦会把摩擦影响混入质量估计。
 
 </details>
+
+**范式论文 · 2018**　[Sim-to-Real: Learning Agile Locomotion For Quadruped Robots ↗](https://arxiv.org/abs/1804.10332)
+
+保持同一输入序列，对照仿真与真实响应的上升沿和稳态值，分别列出可能需要辨识的参数。 [查看导读与适用范围](../simreal-identification/index.md#lesson-paper)
 
 **原始资料：**[Sim-to-Real：Learning Agile Locomotion 原论文](https://arxiv.org/abs/1804.10332)
 
@@ -128,6 +134,8 @@ System identification and Sim-to-Real · 本页拆成 **4 个小知识点**。
 <figcaption>教学起始响应检测，不是设备实测。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;两拍延迟换算成时间&quot;,&quot;caption&quot;:&quot;教学起始响应检测，不是设备实测。&quot;,&quot;unit&quot;:&quot;ms&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;命令变化&quot;,&quot;start&quot;:30,&quot;end&quot;:31},{&quot;label&quot;:&quot;等待响应&quot;,&quot;start&quot;:30,&quot;end&quot;:50},{&quot;label&quot;:&quot;观测开始变化&quot;,&quot;start&quot;:50,&quot;end&quot;:51}],&quot;note&quot;:&quot;同一时间基准，10 ms采样；窄事件宽度只用于可视化标记。&quot;}"></div>
+
 - 等待区间宽20 ms，来自两个10 ms采样间隔。
 - 标记不能把采样间隔内的真实响应时刻精确定位。
 
@@ -162,6 +170,10 @@ System identification and Sim-to-Real · 本页拆成 **4 个小知识点**。
 不是，名义值为40 ms；拍数必须乘对应采样周期。
 
 </details>
+
+**范式论文 · 2018**　[Sim-to-Real: Learning Agile Locomotion For Quadruped Robots ↗](https://arxiv.org/abs/1804.10332)
+
+把指令与实测响应放在同一时间轴。若两者错开 3 个 10 ms 样本，先估计延迟，再检查幅值差。 [查看导读与适用范围](../simreal-delay-identification/index.md#lesson-paper)
 
 **原始资料：**[Sim-to-Real：Learning Agile Locomotion 原论文](https://arxiv.org/abs/1804.10332) · [ROS REP-103：单位与坐标约定](https://github.com/ros-infrastructure/rep/blob/master/rep-0103.rst)
 
@@ -199,6 +211,8 @@ System identification and Sim-to-Real · 本页拆成 **4 个小知识点**。
 <figcaption>教学单因素范围示意。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;真实条件可能移出训练覆盖&quot;,&quot;caption&quot;:&quot;教学单因素范围示意。&quot;,&quot;x_label&quot;:&quot;质量（kg）&quot;,&quot;y_label&quot;:&quot;标记层（无单位）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;训练随机化范围&quot;,&quot;points&quot;:[[1,1],[2,1]]},{&quot;label&quot;:&quot;原目标与新负载&quot;,&quot;points&quot;:[[1.5,0],[2.4,0]]}]}"></div>
+
 - 新负载点落在线段之外，清楚显示哪一因素失去覆盖。
 - 图没有表示质量在界内就保证迁移，其他参数和联合组合仍重要。
 
@@ -234,6 +248,10 @@ System identification and Sim-to-Real · 本页拆成 **4 个小知识点**。
 真实物体质量通常不会这样变化；逐步跳变会训练不同动力学问题，除非任务确实含相应变化。
 
 </details>
+
+**范式论文 · 2017**　[Sim-to-Real Transfer of Robotic Control with Dynamics Randomization ↗](https://arxiv.org/abs/1710.06537)
+
+选择一个动力学参数，分别写出标称值、训练范围和留出的测试范围。解释上下界来自哪一份观测。 [查看导读与适用范围](../simreal-domain-randomization/index.md#lesson-paper)
 
 **原始资料：**[Domain Randomization 原论文](https://arxiv.org/abs/1703.06907) · [Sim-to-Real：Learning Agile Locomotion 原论文](https://arxiv.org/abs/1804.10332)
 
@@ -271,6 +289,8 @@ System identification and Sim-to-Real · 本页拆成 **4 个小知识点**。
 <figcaption>教学三个留出采样点，连线仅为阅读辅助。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;有符号残差不要只看均值&quot;,&quot;caption&quot;:&quot;教学三个留出采样点，连线仅为阅读辅助。&quot;,&quot;x_label&quot;:&quot;留出样本（序号）&quot;,&quot;y_label&quot;:&quot;位置残差（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;仿真减观测&quot;,&quot;points&quot;:[[1,0.01],[2,-0.01],[3,0.02]]},{&quot;label&quot;:&quot;零误差&quot;,&quot;points&quot;:[[1,0],[3,0]]}]}"></div>
+
 - 跨过零线会抵消均值，但误差幅值没有消失。
 - 三个点不能覆盖所有接触、速度和负载条件。
 
@@ -307,6 +327,10 @@ System identification and Sim-to-Real · 本页拆成 **4 个小知识点**。
 不能；预测拟合与闭环任务性能是不同评估目标。
 
 </details>
+
+**范式论文 · 2018**　[Sim-to-Real: Learning Agile Locomotion For Quadruped Robots ↗](https://arxiv.org/abs/1804.10332)
+
+在一条轨迹上拟合时延，用未参与拟合的另一条轨迹比较校正前后的相位和幅值残差。 [查看导读与适用范围](../simreal-residual-validation/index.md#lesson-paper)
 
 **原始资料：**[Sim-to-Real：Learning Agile Locomotion 原论文](https://arxiv.org/abs/1804.10332) · [Henderson 等：Deep Reinforcement Learning that Matters](https://arxiv.org/abs/1709.06560)
 

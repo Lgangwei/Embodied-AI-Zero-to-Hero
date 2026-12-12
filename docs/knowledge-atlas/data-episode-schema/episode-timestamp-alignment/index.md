@@ -1,4 +1,5 @@
 ---
+title: "多模态对齐：对的是采样时刻而非文件序号"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 相机30 Hz、关节传感器100 Hz时，第10帧和第10条关节记录不是同一时刻。
 </div>
+
+[范式论文 · 2024 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-episode-timestamp-alignment)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学线性变化假设，不适用于任意冲击信号。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;把关节状态插值到图像时刻&quot;,&quot;caption&quot;:&quot;教学线性变化假设，不适用于任意冲击信号。&quot;,&quot;x_label&quot;:&quot;采集时间（ms）&quot;,&quot;y_label&quot;:&quot;关节角（rad）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;已知关节样本&quot;,&quot;points&quot;:[[0,0],[10,0.1]]},{&quot;label&quot;:&quot;6 ms插值点&quot;,&quot;points&quot;:[[6,0.06],[6,0.06]]}]}"></div>
+
 - 插值点位于两个已知采样之间，与6 ms图像对应。
 - 连线是线性假设，不是对真实关节连续轨迹的完整观测。
 
@@ -119,6 +124,37 @@ hide:
 不能；应先处理时钟偏差，否则插值目标本身就错了。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2024</p>
+
+## 6 · 带着问题读论文
+
+[Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots ↗](https://arxiv.org/abs/2402.10329)
+
+**原文看哪里**　对照 PD1.1、PD1.2 与图 5。先看各路传感器如何对齐到共同的观测时刻，再看执行延迟如何影响动作序列的使用。
+
+<div class="field-task"><b>迁移练习</b><p>按图 5 的时间轴标记 6 ms 图像及 0、10 ms 关节读数，用线性插值计算曝光时的关节角。</p></div>
+
+**结论边界**　已完成采集的日志可以回看未来样本。在线控制只能用决策前已到达的数据。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Compare PD1.1, PD1.2 and Figure 5. Trace how streams are aligned to a common observation time and how actuation delay affects the action sequence.
+
+**Try**　On a Figure 5 style timeline, mark an image at 6 ms and joint readings at 0 and 10 ms. Interpolate the angle at exposure.
+
+**Scope**　Recorded logs allow look-ahead. An online decision can only use measurements already received.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-data-episode-schema)
 
 </section>
 

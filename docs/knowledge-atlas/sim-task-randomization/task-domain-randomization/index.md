@@ -1,4 +1,5 @@
 ---
+title: "域随机化：覆盖可能变化的因素"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 训练时只见一种质量或光照，策略可能依赖偶然细节；随机化让它接触多种设定。
 </div>
+
+[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-task-domain-randomization)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>F=1 N的无摩擦教学模型。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;质量改变同一力的响应&quot;,&quot;caption&quot;:&quot;F=1 N的无摩擦教学模型。&quot;,&quot;labels&quot;:[&quot;0.8 kg&quot;,&quot;1 kg&quot;,&quot;1.2 kg&quot;],&quot;values&quot;:[1.25,1,0.833333],&quot;axis_label&quot;:&quot;加速度（m/s²）&quot;,&quot;note&quot;:&quot;只改变质量，其余假设相同；不是域随机化训练收益曲线。&quot;}"></div>
+
 - 轻物体在同样净力下加速更大。
 - 三个模型响应不说明学到的策略是否真的适应这些变化。
 
@@ -118,6 +123,37 @@ hide:
 通常不合理；恒定物体质量应按回合或对象采样，除非任务真实包含相应变化。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2017</p>
+
+## 6 · 带着问题读论文
+
+[Sim-to-Real Transfer of Robotic Control with Dynamics Randomization ↗](https://arxiv.org/abs/1710.06537)
+
+**原文看哪里**　在推圆盘实验中找出随机化参数表，分开标注机器人连杆、被推物体和控制环里变化的量。
+
+<div class="field-task"><b>迁移练习</b><p>选原文中的物体质量，只改变质量，计算同一净力下三种加速度。再列出同时随机化摩擦会混入的影响。</p></div>
+
+**结论边界**　推圆盘的迁移结果只覆盖对应装置与任务。换成灵巧手时要重新测量参数范围。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　In the puck-pushing study, sort the randomized parameters into robot links, object properties and control-loop settings.
+
+**Try**　Vary only object mass and compute three accelerations under a fixed net force. What would also change if friction were randomized?
+
+**Scope**　The transfer experiment concerns a specific pushing setup. A dexterous hand needs its own measured ranges.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-sim-task-randomization)
 
 </section>
 

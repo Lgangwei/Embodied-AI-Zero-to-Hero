@@ -1,4 +1,5 @@
 ---
+title: "具身推理、监控与恢复"
 hide:
   - toc
 ---
@@ -60,6 +61,12 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [Inner Monologue: Embodied Reasoning through Planning with Language Models ↗](https://arxiv.org/abs/2207.05608) · 2022　顺着一次失败案例，区分任务指令、场景描述和成功反馈。检查环境反馈如何改变下一次规划。
+
+[按问题对照阅读](../../paper-guide.md#papers-planning-reasoning-recovery)
 
 ## 前置知识
 

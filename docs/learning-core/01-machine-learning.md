@@ -1,5 +1,7 @@
 # 01 · 机器学习：从样本到可检验的规律
 
+[论文导读与练习 · WILDS 的跨域测试](../paper-guide.md#papers-lab-01-machine-learning)
+
 [课程入口](README.md) · 下一章：[梯度与反传](02-gradients.md)
 
 先修：数组、平均数、函数。学完要能定义样本、区分训练与泛化，并设计没有信息泄漏的数据划分。

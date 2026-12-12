@@ -1,4 +1,5 @@
 ---
+title: "运动控制、平衡与人形系统"
 hide:
   - toc
 ---
@@ -70,6 +71,13 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [Capture Point: A Step toward Humanoid Push Recovery ↗](https://doi.org/10.1109/ICHR.2006.321385) · 2006　比较质心位置相同、速度不同的两种状态。从简化倒立摆出发，追踪为什么恢复平衡可能需要跨出一步。
+- [Learning agile and dynamic motor skills for legged robots ↗](https://arxiv.org/abs/1901.08652) · 2019　看 ANYmal 的执行器模型如何连接仿真训练与真机执行。对照策略给出的目标和真实关节响应。
+
+[按问题对照阅读](../../paper-guide.md#papers-task-locomotion-humanoids)
 
 ## 前置知识
 

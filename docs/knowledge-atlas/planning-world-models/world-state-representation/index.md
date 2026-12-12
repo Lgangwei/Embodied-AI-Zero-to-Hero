@@ -1,4 +1,5 @@
 ---
+title: "预测状态要保留与动作后果有关的信息"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 压缩图像不是目的，压缩后仍能推断动作会造成什么变化才有用。
 </div>
+
+[范式论文 · 2018 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-world-state-representation)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学信息丢失比较。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;位置编码与动力状态编码&quot;,&quot;caption&quot;:&quot;教学信息丢失比较。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;只编码位置&quot;,&quot;lines&quot;:[&quot;两例z都等于0&quot;,&quot;下一位置可能±1 m&quot;,&quot;平均值不是实际分支&quot;]},{&quot;title&quot;:&quot;编码位置与速度&quot;,&quot;lines&quot;:[&quot;z分别为[0,+1]、[0,−1]&quot;,&quot;按分支预测±1 m&quot;,&quot;仍依赖匀速假设&quot;]}]}"></div>
+
 - 差别在于状态是否区分分支，而不是向量越长越好。
 - 这个例子不证明某个神经编码器实际学到了速度。
 
@@ -107,6 +112,37 @@ hide:
 不能；输入历史和训练目标也必须提供速度相关的信息与学习压力。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2018</p>
+
+## 6 · 带着问题读论文
+
+[Learning Latent Dynamics for Planning from Pixels ↗](https://arxiv.org/abs/1811.04551)
+
+**原文看哪里**　沿 PlaNet 的观测更新与隐空间预测两条路径追踪状态。阅读规划伪代码，找出候选动作序列如何评分，以及实际返回哪一步。
+
+<div class="field-task"><b>迁移练习</b><p>给两段历史的最后一帧都放上同位置的小球。只看末帧和加入历史后，分别预测下一时刻的运动方向。</p></div>
+
+**结论边界**　规划器在模型里比较未来。真实执行误差还取决于新观测如何修正状态。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace observation updates and latent predictions in PlaNet. Find how the planner scores candidate sequences and which action it returns.
+
+**Try**　End two histories with the ball at the same position. Predict its next direction from the final frame alone and then from the full history.
+
+**Scope**　The planner compares imagined futures. Real execution also depends on correcting the state with fresh observations.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-planning-world-models)
 
 </section>
 

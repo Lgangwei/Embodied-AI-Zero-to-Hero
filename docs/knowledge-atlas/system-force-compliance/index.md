@@ -1,4 +1,5 @@
 ---
+title: "力、阻抗与柔顺交互"
 hide:
   - toc
 ---
@@ -60,6 +61,13 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [Impedance Control: An Approach to Manipulation: Part I—Theory ↗](https://doi.org/10.1115/1.3140702) · 1985　把手和物体看成两个耦合系统，沿力与运动两种输入输出关系区分阻抗和导纳。
+- [Hybrid Position/Force Control of Manipulators ↗](https://doi.org/10.1115/1.3139652) · 1981　沿约束坐标系划分受力方向与自由运动方向，比较腕部力反馈与关节位置反馈各走哪条路径。
+
+[按问题对照阅读](../../paper-guide.md#papers-system-force-compliance)
 
 ## 前置知识
 

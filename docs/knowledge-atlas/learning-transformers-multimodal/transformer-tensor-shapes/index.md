@@ -1,4 +1,5 @@
 ---
+title: "形状追踪：注意力在哪个维度混合"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 注意力错误常来自把batch、token和feature维混淆；先画形状可以在运行前发现问题。
 </div>
+
+[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-transformer-tensor-shapes)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学X样本；另一个batch具有同样形状但独立数据。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;一个batch中的token特征矩阵&quot;,&quot;caption&quot;:&quot;教学X样本；另一个batch具有同样形状但独立数据。&quot;,&quot;values&quot;:[[1,2,0,0],[0,1,3,0],[2,0,0,1]],&quot;row_labels&quot;:[&quot;token1&quot;,&quot;token2&quot;,&quot;token3&quot;],&quot;column_labels&quot;:[&quot;特征1&quot;,&quot;特征2&quot;,&quot;特征3&quot;,&quot;特征4&quot;],&quot;note&quot;:&quot;行是token，列是特征；数值仅为无量纲教学输入。&quot;}"></div>
+
 - 沿行读一个token的四维表示，而不是沿列拼出token。
 - 这不是注意力权重图；QK转置后才得到3×3分数。
 
@@ -118,6 +123,37 @@ hide:
 从2×3²=18变成2×6²=72，变为四倍。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2017</p>
+
+## 6 · 带着问题读论文
+
+[Attention Is All You Need ↗](https://arxiv.org/abs/1706.03762)
+
+**原文看哪里**　结合图 2 和公式 1 跟踪查询与键如何生成权重，再看权重在哪个轴上混合值向量。回到图 1 区分三类注意力。
+
+<div class="field-task"><b>迁移练习</b><p>将两个批次各 3 个词元、4 个通道的输入拆成两头。分别写出每头的特征形状和注意力分数形状。</p></div>
+
+**结论边界**　原文的主要任务是机器翻译。机器人使用的视觉序列与掩码要依据可见信息重新设计。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace how queries and keys produce weights in Figure 2 and Equation 1. Identify the axis mixing values and locate the three attention roles in Figure 1.
+
+**Try**　Split two batches of three tokens and four channels into two heads. Give the per-head feature and attention-score shapes.
+
+**Scope**　The main experiments concern translation. Robot vision sequences and masks depend on what observations are available.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-transformers-multimodal)
 
 </section>
 

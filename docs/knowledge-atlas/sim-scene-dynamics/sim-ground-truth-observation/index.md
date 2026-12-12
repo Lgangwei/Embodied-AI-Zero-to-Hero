@@ -1,4 +1,5 @@
 ---
+title: "真值与观测：策略究竟看见了什么"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 仿真器知道物体精确位置，真实相机通常不知道；把真值喂给策略会改变任务难度。
 </div>
+
+[范式论文 · 2020 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-sim-ground-truth-observation)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>匀速与固定偏差的教学算例。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;状态与测量链路的数值差异&quot;,&quot;caption&quot;:&quot;匀速与固定偏差的教学算例。&quot;,&quot;labels&quot;:[&quot;当前真值&quot;,&quot;延迟状态&quot;,&quot;含偏差观测&quot;],&quot;values&quot;:[1,0.98,0.96],&quot;axis_label&quot;:&quot;位置（m）&quot;,&quot;note&quot;:&quot;图中差异有确定性来源，不代表真实传感器噪声分布。&quot;}"></div>
+
 - 先看延迟造成的差，再看测量偏差造成的差。
 - 不能从这三根柱推断真实相机的精度指标。
 
@@ -118,6 +123,37 @@ hide:
 可以用于诊断；关键是明确哪些字段进入策略，避免评估时偷偷使用部署没有的真值。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2020</p>
+
+## 6 · 带着问题读论文
+
+[robosuite: A Modular Simulation Framework and Benchmark for Robot Learning ↗](https://arxiv.org/abs/2009.12293)
+
+**原文看哪里**　从仿真环境、控制器与传感器模块追踪一次策略决策，分别列出动作写入和观测返回的时刻。
+
+<div class="field-task"><b>迁移练习</b><p>在同一时间轴上画出真实位置、带偏差的相机读数与延迟到达的观测。把真值字段从策略输入中删除后，哪些量只能用于评估？</p></div>
+
+**结论边界**　2020 年为预印本首发年。复现实验时需注明所读版本及其观测配置、控制频率与物理步长。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace a policy decision through the environment, controller and sensor modules. Mark when the action is written and the observation is returned.
+
+**Try**　Plot true position, biased camera reading and delayed observation on one timeline. After removing ground truth from the policy inputs, which quantities remain evaluation-only?
+
+**Scope**　The preprint first appeared in 2020. Record the revision, observation settings, control rate and physics step for replication.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-sim-scene-dynamics)
 
 </section>
 

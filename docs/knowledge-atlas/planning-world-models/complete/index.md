@@ -62,6 +62,8 @@ World models and predictive rollouts · 本页拆成 **8 个小知识点**。
 <figcaption>教学信息丢失比较。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;位置编码与动力状态编码&quot;,&quot;caption&quot;:&quot;教学信息丢失比较。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;只编码位置&quot;,&quot;lines&quot;:[&quot;两例z都等于0&quot;,&quot;下一位置可能±1 m&quot;,&quot;平均值不是实际分支&quot;]},{&quot;title&quot;:&quot;编码位置与速度&quot;,&quot;lines&quot;:[&quot;z分别为[0,+1]、[0,−1]&quot;,&quot;按分支预测±1 m&quot;,&quot;仍依赖匀速假设&quot;]}]}"></div>
+
 - 差别在于状态是否区分分支，而不是向量越长越好。
 - 这个例子不证明某个神经编码器实际学到了速度。
 
@@ -85,6 +87,10 @@ World models and predictive rollouts · 本页拆成 **8 个小知识点**。
 不能；输入历史和训练目标也必须提供速度相关的信息与学习压力。
 
 </details>
+
+**范式论文 · 2018**　[Learning Latent Dynamics for Planning from Pixels ↗](https://arxiv.org/abs/1811.04551)
+
+给两段历史的最后一帧都放上同位置的小球。只看末帧和加入历史后，分别预测下一时刻的运动方向。 [查看导读与适用范围](../world-state-representation/index.md#lesson-paper)
 
 **原始资料：**[Ha 与 Schmidhuber：World Models](https://worldmodels.github.io/) · [DreamerV3 作者项目](https://danijar.com/project/dreamerv3/)
 
@@ -121,6 +127,8 @@ World models and predictive rollouts · 本页拆成 **8 个小知识点**。
 </picture>
 <figcaption>教学理想滑块，直线来自x下一步=x+a。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;固定状态，改变动作&quot;,&quot;caption&quot;:&quot;教学理想滑块，直线来自x下一步=x+a。&quot;,&quot;x_label&quot;:&quot;候选动作a（m）&quot;,&quot;y_label&quot;:&quot;下一位置（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;正确条件响应&quot;,&quot;points&quot;:[[-0.1,-0.1],[0,0],[0.1,0.1]]},{&quot;label&quot;:&quot;忽略动作的例子&quot;,&quot;points&quot;:[[-0.1,0.1],[0,0.1],[0.1,0.1]]}]}"></div>
 
 - 倾斜线表示动作改变会改变预测，水平线在此测试中不响应动作。
 - 线形只对题设转移成立，接触任务可能分段或不连续。
@@ -160,6 +168,10 @@ World models and predictive rollouts · 本页拆成 **8 个小知识点**。
 
 </details>
 
+**范式论文 · 2018**　[Learning Latent Dynamics for Planning from Pixels ↗](https://arxiv.org/abs/1811.04551)
+
+固定滑块的初始隐状态，分别输入相反位移。若预测完全相同，列出检查动作输入是否接入的对照实验。 [查看导读与适用范围](../world-action-conditioning/index.md#lesson-paper)
+
 **原始资料：**[Ha 与 Schmidhuber：World Models](https://worldmodels.github.io/)
 
 <a id="world-one-step-rollout"></a>
@@ -195,6 +207,8 @@ World models and predictive rollouts · 本页拆成 **8 个小知识点**。
 </picture>
 <figcaption>教学恒定偏差递推，不是模型实测。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;误差随rollout长度增长&quot;,&quot;caption&quot;:&quot;教学恒定偏差递推，不是模型实测。&quot;,&quot;x_label&quot;:&quot;预测步数（步）&quot;,&quot;y_label&quot;:&quot;位置误差（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;开放rollout误差&quot;,&quot;points&quot;:[[0,0],[1,0.1],[2,0.2],[3,0.3]]},{&quot;label&quot;:&quot;逐步真实输入误差&quot;,&quot;points&quot;:[[1,0.1],[2,0.1],[3,0.1]]}]}"></div>
 
 - 开放预测的误差曲线增长，逐步真实输入把历史误差重置。
 - 真实系统误差不一定平滑；这里连线只对应教学递推。
@@ -235,6 +249,10 @@ World models and predictive rollouts · 本页拆成 **8 个小知识点**。
 
 </details>
 
+**范式论文 · 2018**　[Learning Latent Dynamics for Planning from Pixels ↗](https://arxiv.org/abs/1811.04551)
+
+用每步多走 0.1 m 的模型分别预测 1、5、10 步，比较每步补入真实状态和连续使用模型输出的误差。 [查看导读与适用范围](../world-one-step-rollout/index.md#lesson-paper)
+
 **原始资料：**[Ha 与 Schmidhuber：World Models](https://worldmodels.github.io/) · [DreamerV3 作者项目](https://danijar.com/project/dreamerv3/)
 
 <a id="world-open-closed-evaluation"></a>
@@ -271,6 +289,8 @@ World models and predictive rollouts · 本页拆成 **8 个小知识点**。
 <figcaption>教学顺序，时长仅为流程示意。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;真正改变动作的新观测&quot;,&quot;caption&quot;:&quot;教学顺序，时长仅为流程示意。&quot;,&quot;unit&quot;:&quot;s&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;第一次动作&quot;,&quot;start&quot;:0,&quot;end&quot;:1},{&quot;label&quot;:&quot;实测位置0.8&quot;,&quot;start&quot;:1,&quot;end&quot;:1.1},{&quot;label&quot;:&quot;修正动作0.2&quot;,&quot;start&quot;:1.1,&quot;end&quot;:2.1}],&quot;note&quot;:&quot;t=0为首个命令开始；图中时长不代表硬件延迟。&quot;}"></div>
+
 - 中间必须有来自环境的新信息，才能把执行偏差纳入下一动作。
 - 时间线展示信息流，不证明某个系统已经实时运行。
 
@@ -305,6 +325,10 @@ World models and predictive rollouts · 本页拆成 **8 个小知识点**。
 不算；只是模型内部闭环或想象rollout，尚未检验真实执行偏差。
 
 </details>
+
+**范式论文 · 2018**　[Learning Latent Dynamics for Planning from Pixels ↗](https://arxiv.org/abs/1811.04551)
+
+执行器只完成命令的 80%。比较发一次命令和每步重测后补偿剩余误差，两次动作后的目标距离各是多少？ [查看导读与适用范围](../world-open-closed-evaluation/index.md#lesson-paper)
 
 **原始资料：**[DreamerV3 作者项目](https://danijar.com/project/dreamerv3/) · [Ha 与 Schmidhuber：World Models](https://worldmodels.github.io/)
 
@@ -342,6 +366,8 @@ World models and predictive rollouts · 本页拆成 **8 个小知识点**。
 <figcaption>教学集成输出，不是置信区间。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;三个预测器的分歧&quot;,&quot;caption&quot;:&quot;教学集成输出，不是置信区间。&quot;,&quot;labels&quot;:[&quot;预测器1&quot;,&quot;预测器2&quot;,&quot;预测器3&quot;],&quot;values&quot;:[0.9,1,1.1],&quot;axis_label&quot;:&quot;下一位置（m）&quot;,&quot;note&quot;:&quot;均值1 m；总体标准差约0.0816 m。&quot;}"></div>
+
 - 柱间距离显示模型之间的差异，而非环境重复试验的随机波动。
 - 没有真实标签时，无法从分歧直接判断绝对预测误差。
 
@@ -376,6 +402,10 @@ World models and predictive rollouts · 本页拆成 **8 个小知识点**。
 通常不能；复制没有提供新的状态、动作或独立结果信息。
 
 </details>
+
+**范式论文 · 2018**　[Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models ↗](https://arxiv.org/abs/1805.12114)
+
+由三个模型均值估计模型间分歧，再给每个模型补上输出方差。指出哪一部分信息从均值列表中无法恢复。 [查看导读与适用范围](../world-uncertainty-types/index.md#lesson-paper)
 
 **原始资料：**[Ha 与 Schmidhuber：World Models](https://worldmodels.github.io/) · [Kendall 与 Gal：What Uncertainties Do We Need in Bayesian Deep Learning for Computer Vision?](https://arxiv.org/abs/1703.04977) · [Lakshminarayanan 等：Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles](https://arxiv.org/abs/1612.01474)
 
@@ -413,6 +443,8 @@ World models and predictive rollouts · 本页拆成 **8 个小知识点**。
 <figcaption>教学回报错配表。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;预测最优不等于环境最优&quot;,&quot;caption&quot;:&quot;教学回报错配表。&quot;,&quot;values&quot;:[[8,7],[12,-3]],&quot;row_labels&quot;:[&quot;动作A&quot;,&quot;动作B&quot;],&quot;column_labels&quot;:[&quot;模型分&quot;,&quot;环境分&quot;],&quot;note&quot;:&quot;同一题设回报单位；负值代表本例失败代价。&quot;}"></div>
+
 - B在模型列最高，却在环境列最低，列间反转是关键信号。
 - 只有两个动作不能刻画整体模型质量，更不是真机安全验证。
 
@@ -446,6 +478,10 @@ World models and predictive rollouts · 本页拆成 **8 个小知识点**。
 不一定；错误模型下更充分搜索可能更稳定地找到虚假高分动作。
 
 </details>
+
+**范式论文 · 2018**　[Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models ↗](https://arxiv.org/abs/1805.12114)
+
+把候选 A、B 按模型分数和环境分数分别排序。若 B 被高估，设计一个留出试验检查模型集成能否发现它。 [查看导读与适用范围](../world-model-exploitation/index.md#lesson-paper)
 
 **原始资料：**[Ha 与 Schmidhuber：World Models](https://worldmodels.github.io/)
 
@@ -483,6 +519,8 @@ World models and predictive rollouts · 本页拆成 **8 个小知识点**。
 <figcaption>教学两步MPC的信息顺序。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;预测窗口随观测前移&quot;,&quot;caption&quot;:&quot;教学两步MPC的信息顺序。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;当前状态&quot;,&quot;detail&quot;:&quot;x=0&quot;},{&quot;label&quot;:&quot;比较两序列&quot;,&quot;detail&quot;:&quot;A代价0.2，B代价1.05&quot;},{&quot;label&quot;:&quot;仅执行首步&quot;,&quot;detail&quot;:&quot;命令a=1&quot;},{&quot;label&quot;:&quot;实测并重算&quot;,&quot;detail&quot;:&quot;从x=0.8开始新窗口&quot;}]}"></div>
+
 - “仅执行首步”与“预测两步”是两个独立长度。
 - 图没有保证候选集完备、优化实时或约束在真实环境成立。
 
@@ -506,6 +544,10 @@ World models and predictive rollouts · 本页拆成 **8 个小知识点**。
 前者重观测更稀疏、后段依据更旧状态；后者算力开销更频繁，但更早利用反馈。
 
 </details>
+
+**范式论文 · 2018**　[Learning Latent Dynamics for Planning from Pixels ↗](https://arxiv.org/abs/1811.04551)
+
+选出两步最优序列，只执行首步。把实测位置替换为 0.8 m，重算到 2 m 目标还需移动多少。 [查看导读与适用范围](../world-mpc/index.md#lesson-paper)
 
 **原始资料：**[MIT Manipulation：Motion Planning](https://manipulation.mit.edu/trajectories.html) · [MIT Underactuated：Linear Quadratic Regulators](https://underactuated.mit.edu/lqr.html)
 
@@ -543,6 +585,8 @@ World models and predictive rollouts · 本页拆成 **8 个小知识点**。
 <figcaption>教学接口，不表示所有WAM都采用同一架构。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;两种不同的模块合同&quot;,&quot;caption&quot;:&quot;教学接口，不表示所有WAM都采用同一架构。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;条件世界模型&quot;,&quot;lines&quot;:[&quot;输入：状态+候选动作&quot;,&quot;输出：未来状态分布&quot;,&quot;动作由其他模块选择&quot;]},{&quot;title&quot;:&quot;DreamZero式WAM&quot;,&quot;lines&quot;:[&quot;输入：观测+指令&quot;,&quot;输出：对齐视觉未来+动作&quot;,&quot;动作仍需本体解码&quot;]}]}"></div>
+
 - 先读动作在哪一侧：作为输入还是作为生成输出。
 - 图不能推导性能排名；联合生成也不自动保证物理一致性。
 
@@ -566,6 +610,10 @@ World models and predictive rollouts · 本页拆成 **8 个小知识点**。
 不能；还缺少把视觉目标映射为可执行动作的求解与验证层。
 
 </details>
+
+**范式论文 · 2023**　[Unleashing Large-Scale Video Generative Pre-training for Visual Robot Manipulation ↗](https://arxiv.org/abs/2312.13139)
+
+为 GR-1 和接收候选动作的预测模型各画一张输入输出图，标出动作在哪一端出现，谁能直接给出下一条命令。 [查看导读与适用范围](../world-wam-contract/index.md#lesson-paper)
 
 **原始资料：**[Ha 与 Schmidhuber：World Models](https://worldmodels.github.io/) · [DreamZero：World Action Models are Zero-shot Policies](https://arxiv.org/abs/2602.15922)
 

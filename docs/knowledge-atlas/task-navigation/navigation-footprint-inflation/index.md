@@ -1,4 +1,5 @@
 ---
+title: "膨胀半径要反映车体和定位误差"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 中心线路径能通过的门，机器人本体可能进不去。
 </div>
+
+[范式论文 · 1997 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-navigation-footprint-inflation)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学圆形机器人居中通过门。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;门缝间隙与误差预算&quot;,&quot;caption&quot;:&quot;教学圆形机器人居中通过门。&quot;,&quot;labels&quot;:[&quot;每侧间隙&quot;,&quot;定位误差界&quot;],&quot;values&quot;:[0.1,0.12],&quot;axis_label&quot;:&quot;横向距离（m）&quot;,&quot;note&quot;:&quot;车直径0.6 m，门宽0.8 m；误差界为题设。&quot;}"></div>
+
 - 误差柱超过间隙柱，意味着该模型无法保证无碰撞。
 - 不等式通过也只对列出的误差模型有效。
 
@@ -117,6 +122,37 @@ hide:
 居中间隙0.15 m，扣0.12 m误差剩0.03 m；仍未包含其他未建模误差。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1997</p>
+
+## 6 · 带着问题读论文
+
+[The Dynamic Window Approach to Collision Avoidance ↗](https://publications.ri.cmu.edu/the-dynamic-window-approach-to-collision-avoidance)
+
+**原文看哪里**　在速度空间区分短时间可达的候选和能在障碍前停下的候选，再看目标方向与通行空间怎样参与评分。
+
+<div class="field-task"><b>迁移练习</b><p>用同一条中心线比较两个不同半径的圆形底盘。标出轮廓变化使哪条速度候选失效。</p></div>
+
+**结论边界**　局部速度选择依赖当前模型和观测。它不能保证全局可达性。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Separate velocities reachable in a short interval from those admitting a stop before an obstacle. Trace heading and clearance into scoring.
+
+**Try**　Compare two circular bases following the same centerline. Mark a velocity candidate lost to the larger footprint.
+
+**Scope**　Local velocity selection depends on current models and observations. It does not establish global reachability.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-task-navigation)
 
 </section>
 

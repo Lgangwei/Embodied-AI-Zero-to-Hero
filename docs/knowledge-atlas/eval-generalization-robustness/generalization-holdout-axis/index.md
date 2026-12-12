@@ -1,4 +1,5 @@
 ---
+title: "泛化必须说明留出的到底是什么"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 新图片不一定是新场景，新场景也不一定包含新任务。
 </div>
+
+[范式论文 · 2024 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-generalization-holdout-axis)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学训练测试分组。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;对象留出不等于随机帧留出&quot;,&quot;caption&quot;:&quot;教学训练测试分组。&quot;,&quot;values&quot;:[[1,1],[1,1],[0,0]],&quot;row_labels&quot;:[&quot;对象A&quot;,&quot;对象B&quot;,&quot;对象C&quot;],&quot;column_labels&quot;:[&quot;房间1&quot;,&quot;房间2&quot;],&quot;note&quot;:&quot;1=可进入训练，0=整体留作测试；每格包含10回合。&quot;}"></div>
+
 - C整行留出，才能针对该数据设计讨论新对象。
 - 两房间均见过时，这个划分不测试新场景泛化。
 
@@ -118,6 +123,37 @@ hide:
 保留同类已知对象，但把完整测试场景及其轨迹从训练中排除，并核查跨场景重复资产。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2024</p>
+
+## 6 · 带着问题读论文
+
+[THE COLOSSEUM: A Benchmark for Evaluating Generalization for Robotic Manipulation ↗](https://arxiv.org/abs/2402.08191)
+
+**原文看哪里**　从环境扰动轴中选一个，跟踪标准场景和扰动场景如何配对，再读不同任务的性能变化。
+
+<div class="field-task"><b>迁移练习</b><p>分别设计新颜色、同色新物体两个测试集，每个测试只改一个因素。说明各自能支持哪一种泛化结论。</p></div>
+
+**结论边界**　仿真扰动轴限定了可检验的变化。结论仍取决于所用场景、模型和评测协议。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Choose a variation axis. Trace how standard and perturbed scenes are compared and inspect the differences across tasks.
+
+**Try**　Make separate tests for a new color and a new object of the same color. State the generalization claim each supports.
+
+**Scope**　The simulated variations bound the test. Results depend on the scenes, models and protocol.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-eval-generalization-robustness)
 
 </section>
 

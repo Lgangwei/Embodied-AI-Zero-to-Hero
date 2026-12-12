@@ -1,4 +1,5 @@
 ---
+title: "信念是对隐藏状态的概率，而不是猜测标签"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 传感器不可靠时，机器人应该保留多个可能解释。
 </div>
+
+[范式论文 · 1998 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-pomdp-belief-update)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学Bayes更新。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;一次观测怎样改变信念&quot;,&quot;caption&quot;:&quot;教学Bayes更新。&quot;,&quot;labels&quot;:[&quot;先验：门开&quot;,&quot;后验：门开&quot;,&quot;后验：门关&quot;],&quot;values&quot;:[0.5,0.8,0.2],&quot;axis_label&quot;:&quot;概率（0–1）&quot;,&quot;note&quot;:&quot;传感器似然来自题设，不是设备标定结果。&quot;}"></div>
+
 - 后验两种门状态仍都有质量，不要只看最高柱。
 - 概率可信度依赖传感器似然是否正确，图本身不校准模型。
 
@@ -118,6 +123,37 @@ hide:
 0.8×0.8/(0.8×0.8+0.2×0.2)=16/17≈0.941；重复同一帧不满足独立新证据假设。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1998</p>
+
+## 6 · 带着问题读论文
+
+[Planning and acting in partially observable stochastic domains ↗](https://doi.org/10.1016/S0004-3702%2898%2900023-X)
+
+**原文看哪里**　找出状态转移、观测模型与信念更新。先根据动作预测隐状态分布，再用新观测的似然修正并归一化。
+
+<div class="field-task"><b>迁移练习</b><p>用门开先验 0.5 和两种报告概率算出归一化后验。把传感器两种似然都改成 0.5，再查信息增益。</p></div>
+
+**结论边界**　精确信念更新依赖给定模型。真实传感器的似然需要校准。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Locate the transition, observation and belief-update models. Predict hidden states after an action, then weight by observation likelihood and normalize.
+
+**Try**　Update a 0.5 open-door prior using both likelihoods. Repeat with both likelihoods set to 0.5 and check the information gained.
+
+**Scope**　Exact belief updates rely on specified models. Real sensor likelihoods require calibration.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-planning-mdp-pomdp)
 
 </section>
 

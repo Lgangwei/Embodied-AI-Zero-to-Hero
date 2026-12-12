@@ -1,4 +1,5 @@
 ---
+title: "运行环境与证据等级不能混成一个标签"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 在仿真里看到机器人动，与在真实机器人上完成受控评测，不是同一类证据。
 </div>
+
+[范式论文 · 2024 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-hardware-evidence-axes)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学报告边界。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;两条不同证据，不能偷换&quot;,&quot;caption&quot;:&quot;教学报告边界。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;A：仿真benchmark&quot;,&quot;lines&quot;:[&quot;固定协议100回合&quot;,&quot;80次成功&quot;,&quot;只支持该仿真协议&quot;]},{&quot;title&quot;:&quot;B：实机接口导入&quot;,&quot;lines&quot;:[&quot;模块导入与通信可用&quot;,&quot;未运行任务回合&quot;,&quot;任务成功率未评测&quot;]}]}"></div>
+
 - A有任务分母，B没有；硬件一词无法补出缺失分母。
 - 两者都不能自动获得真实运行安全认证。
 
@@ -107,6 +112,37 @@ hide:
 不能；应标明仿真环境和场景，真实执行需要单独硬件报告与回合证据。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2024</p>
+
+## 6 · 带着问题读论文
+
+[Evaluating Real-World Robot Manipulation Policies in Simulation ↗](https://arxiv.org/abs/2405.05941)
+
+**原文看哪里**　看 SIMPLER 怎样为策略配对仿真评测和真机评测，比较方法排名与绝对成功率这两个问题。
+
+<div class="field-task"><b>迁移练习</b><p>给一份仿真回放和一份真机执行记录分别标注环境、控制方式和成功条件。哪几列决定两行能否直接比较？</p></div>
+
+**结论边界**　已有平台上的相关性只能支持给定评测范围。更换相机、机器人或任务后要重新确认。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow SIMPLER&#x27;s paired simulated and real evaluations. Distinguish agreement in policy ranking from agreement in absolute success rates.
+
+**Try**　Label a simulated replay and a hardware run by environment, control mode and success criterion. Which fields determine comparability?
+
+**Scope**　Observed correlations apply within the evaluation scope. Camera, robot or task changes call for a new comparison.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-deploy-hardware-gates)
 
 </section>
 

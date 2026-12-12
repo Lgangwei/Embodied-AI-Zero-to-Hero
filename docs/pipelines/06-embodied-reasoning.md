@@ -1,5 +1,7 @@
 # 具身推理与任务规划 / Embodied Reasoning and Task Planning
 
+[SayCan](https://arxiv.org/abs/2204.01691) · [论文导读与练习](../paper-guide.md#papers-lab-06-embodied-reasoning) · [Paper guide and exercise](../paper-guide-en.md#papers-lab-06-embodied-reasoning)
+
 > **逐点图解 / Concept close-ups：**[具身推理、监控与恢复](../knowledge-atlas/planning-reasoning-recovery/index.md)。每个小点配原理、算例、图、自测；这是中文细解，保留英文术语。
 
 <a id="learn-english-contract" data-tree-zh="英文合同"></a>

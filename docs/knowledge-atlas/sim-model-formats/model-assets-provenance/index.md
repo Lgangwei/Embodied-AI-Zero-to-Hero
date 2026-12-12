@@ -1,4 +1,5 @@
 ---
+title: "资源溯源：场景文件不等于完整模型"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 只复制一个XML可能丢失网格、材质或缩放参数；模型需要完整资源与来源才能被复现。
 </div>
+
+[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-model-assets-provenance)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学模型交付链，不涉及运行硬件。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;从源资产到可复现模型&quot;,&quot;caption&quot;:&quot;教学模型交付链，不涉及运行硬件。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;源资产&quot;,&quot;detail&quot;:&quot;提交、许可证、哈希&quot;},{&quot;label&quot;:&quot;转换配置&quot;,&quot;detail&quot;:&quot;mm到m：乘0.001&quot;},{&quot;label&quot;:&quot;结构检查&quot;,&quot;detail&quot;:&quot;关节、零位姿、质量&quot;},{&quot;label&quot;:&quot;响应核对&quot;,&quot;detail&quot;:&quot;记录误差和限制&quot;}]}"></div>
+
 - 单位换算是显式转换步骤，不应隐藏在脚本默认值里。
 - 链条通过仍不证明仿真与真实机器人完全一致。
 
@@ -107,6 +112,37 @@ hide:
 链接指向的资源可能更新，后续运行未必获得同一模型；需要版本或哈希与许可证记录。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2017</p>
+
+## 6 · 带着问题读论文
+
+[Yale-CMU-Berkeley dataset for robotic manipulation research ↗](https://doi.org/10.1177/0278364917700714)
+
+**原文看哪里**　选择一个 YCB 物体，沿实物、图像、三维模型和 URDF 生成工具追踪每一步保留的几何信息。
+
+<div class="field-task"><b>迁移练习</b><p>为同一个物体记录模型版本、网格散列、长度单位与缩放。若 100 mm 被直接当成 100 m，包围盒边长和体积各错多少倍？</p></div>
+
+**结论边界**　外观模型能辅助识别。用于接触仿真时，还需核对碰撞几何、单位与惯性参数。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Choose a YCB object. Trace the geometry retained from physical object through images, 3D model and URDF generation tools.
+
+**Try**　Log the version, mesh hash, length unit and scale of one object. If 100 mm is read as 100 m, by what factors are bounding-box length and volume wrong?
+
+**Scope**　An appearance model supports recognition. Contact simulation also needs checks on collision geometry, units and inertia.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-sim-model-formats)
 
 </section>
 

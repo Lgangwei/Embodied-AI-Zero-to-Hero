@@ -58,6 +58,8 @@ Behavior cloning and covariate shift · 本页拆成 **4 个小知识点**。
 <figcaption>同一观测附近的教学动作标签。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;单输出MSE回归到动作均值&quot;,&quot;caption&quot;:&quot;同一观测附近的教学动作标签。&quot;,&quot;labels&quot;:[&quot;演示1&quot;,&quot;演示2&quot;,&quot;演示3&quot;,&quot;MSE最优常数&quot;],&quot;values&quot;:[0.01,0.02,0.03,0.02],&quot;axis_label&quot;:&quot;位移动作（m）&quot;,&quot;note&quot;:&quot;最后一柱是模型约束下的最优常数，不是新演示。&quot;}"></div>
+
 - 输出位于三个标签中心，反映均方误差目标。
 - 没有环境转移或碰撞信息，无法证明这个动作可执行。
 
@@ -93,6 +95,10 @@ Behavior cloning and covariate shift · 本页拆成 **4 个小知识点**。
 不必然；误差时序、危险方向及访问状态分布都会影响闭环结果。
 
 </details>
+
+**范式论文 · 2011**　[A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning ↗](https://proceedings.mlr.press/v15/ross11a.html)
+
+用三条示范解出常数策略的平方损失最优值，另列部署时能访问、训练表里却没有的观测。 [查看导读与适用范围](../bc-supervised-policy/index.md#lesson-paper)
 
 **原始资料：**[Ross et al.: Imitation Learning and Dataset Aggregation](https://proceedings.mlr.press/v15/ross11a.html)
 
@@ -130,6 +136,8 @@ Behavior cloning and covariate shift · 本页拆成 **4 个小知识点**。
 <figcaption>教学分布，不是实际避障数据。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;两种演示模式与空缺的中间动作&quot;,&quot;caption&quot;:&quot;教学分布，不是实际避障数据。&quot;,&quot;labels&quot;:[&quot;向左−0.1 m&quot;,&quot;中间0 m&quot;,&quot;向右+0.1 m&quot;],&quot;values&quot;:[0.5,0,0.5],&quot;axis_label&quot;:&quot;演示动作概率（无量纲）&quot;,&quot;note&quot;:&quot;均值是0 m，但该动作在教学演示分布中概率为零。&quot;}"></div>
+
 - 两端都有质量，中间没有，显示双峰结构。
 - 柱状概率不包含完整轨迹动力学，不能单独规划安全路线。
 
@@ -164,6 +172,10 @@ Behavior cloning and covariate shift · 本页拆成 **4 个小知识点**。
 未必；连续左右切换可能破坏路线一致性，需要合适的时间相关性或动作块设计。
 
 </details>
+
+**范式论文 · 2023**　[Diffusion Policy: Visuomotor Policy Learning via Action Diffusion ↗](https://arxiv.org/abs/2303.04137)
+
+把左右两条绕行标签画成直方图，标出均值和两个峰。分别沿三条路线检查哪一条穿过障碍。 [查看导读与适用范围](../bc-multimodal-actions/index.md#lesson-paper)
 
 **原始资料：**[Diffusion Policy: Multimodal Action Distributions](https://diffusion-policy.cs.columbia.edu/)
 
@@ -200,6 +212,8 @@ Behavior cloning and covariate shift · 本页拆成 **4 个小知识点**。
 </picture>
 <figcaption>人为假定每步同向误差0.01 m；连线只连接离散步骤。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;教学偏移逐步离开演示范围&quot;,&quot;caption&quot;:&quot;人为假定每步同向误差0.01 m；连线只连接离散步骤。&quot;,&quot;x_label&quot;:&quot;执行步（步）&quot;,&quot;y_label&quot;:&quot;横向偏移（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;学习策略教学偏移&quot;,&quot;points&quot;:[[0,0],[1,0.01],[2,0.02],[3,0.03],[4,0.04],[5,0.05]]},{&quot;label&quot;:&quot;演示覆盖上界&quot;,&quot;points&quot;:[[0,0.02],[5,0.02]]}]}"></div>
 
 - 轨迹在第3步超过示例覆盖上界。
 - 该图未训练任何策略，不能作为BC实际误差速度的证据。
@@ -241,6 +255,10 @@ Behavior cloning and covariate shift · 本页拆成 **4 个小知识点**。
 
 </details>
 
+**范式论文 · 2011**　[A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning ↗](https://proceedings.mlr.press/v15/ross11a.html)
+
+画出每步横向误差 0.01 m 时的十步轨迹，找出首次离开示范覆盖区的时刻。 [查看导读与适用范围](../bc-covariate-shift/index.md#lesson-paper)
+
 **原始资料：**[Ross et al.: Distribution Shift in Imitation Learning](https://proceedings.mlr.press/v15/ross11a.html)
 
 <a id="bc-dagger-corrections"></a>
@@ -277,6 +295,8 @@ Behavior cloning and covariate shift · 本页拆成 **4 个小知识点**。
 <figcaption>教学DAgger循环；不授权真实机器人试错。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;状态分布随策略迭代补齐&quot;,&quot;caption&quot;:&quot;教学DAgger循环；不授权真实机器人试错。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;当前策略&quot;,&quot;detail&quot;:&quot;受控访问20新状态&quot;},{&quot;label&quot;:&quot;专家补标&quot;,&quot;detail&quot;:&quot;为新状态给纠正动作&quot;},{&quot;label&quot;:&quot;聚合120对&quot;,&quot;detail&quot;:&quot;保留100旧对与20新对&quot;},{&quot;label&quot;:&quot;再训练评估&quot;,&quot;detail&quot;:&quot;独立初态检验恢复&quot;}],&quot;edges&quot;:[{&quot;from&quot;:0,&quot;to&quot;:1,&quot;label&quot;:&quot;状态&quot;},{&quot;from&quot;:1,&quot;to&quot;:2,&quot;label&quot;:&quot;专家标签&quot;},{&quot;from&quot;:2,&quot;to&quot;:3,&quot;label&quot;:&quot;数据&quot;},{&quot;from&quot;:3,&quot;to&quot;:0,&quot;label&quot;:&quot;更新策略&quot;}]}"></div>
+
 - 关键新增信息是新状态上的专家动作，而不只是更多帧。
 - 闭环箭头表示算法迭代，不证明具体任务已经成功。
 
@@ -300,6 +320,10 @@ Behavior cloning and covariate shift · 本页拆成 **4 个小知识点**。
 不应；采集受安全边界约束，可先在仿真、离线复核或受控专家介入流程中进行。
 
 </details>
+
+**范式论文 · 2011**　[A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning ↗](https://proceedings.mlr.press/v15/ross11a.html)
+
+将 20 个偏移状态交给专家补标，与原有 100 对样本合并。说明下一轮还要重新运行学习者的原因。 [查看导读与适用范围](../bc-dagger-corrections/index.md#lesson-paper)
 
 **原始资料：**[Ross, Gordon and Bagnell: DAgger](https://proceedings.mlr.press/v15/ross11a.html)
 

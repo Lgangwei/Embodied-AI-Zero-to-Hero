@@ -1,4 +1,5 @@
 ---
+title: "轨迹不是终点：给路径加上时间"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 相同起终点可以慢慢经过，也可以突然跳转；控制器需要知道每一时刻应在哪里。
 </div>
+
+[范式论文 · 1985 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-control-trajectory-time-scaling)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>标注点来自教学三次函数；点间连线仅辅助读数。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;同一路径的三次时间标度&quot;,&quot;caption&quot;:&quot;标注点来自教学三次函数；点间连线仅辅助读数。&quot;,&quot;x_label&quot;:&quot;时间（s）&quot;,&quot;y_label&quot;:&quot;目标位置（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;T=2 s&quot;,&quot;points&quot;:[[0,0],[0.5,0.15625],[1,0.5],[1.5,0.84375],[2,1]]}]}"></div>
+
 - 中段位置变化快于两端，对应不同目标速度。
 - 稀疏位置点不能替代连续时间导数与限制检查。
 
@@ -120,6 +125,37 @@ hide:
 0.375 m/s；时间放大两倍使速度缩小两倍，加速度缩小四倍。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1985</p>
+
+## 6 · 带着问题读论文
+
+[Time-Optimal Control of Robotic Manipulators Along Specified Paths ↗](https://doi.org/10.1177/027836498500400301)
+
+**原文看哪里**　固定几何路径，观察执行器力矩上下限如何限制路径上的加减速切换。
+
+<div class="field-task"><b>迁移练习</b><p>保持同一归一化路径，把总时长从 2 s 缩到 1 s。在同一进度处比较速度与加速度各放大几倍，再标出要重新核对的执行器约束。</p></div>
+
+**结论边界**　本节时间缩放只比较快慢。证明时间最优还需给出动力学、约束与边界条件。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Fix the geometric path and inspect how actuator torque limits constrain switching between acceleration and deceleration.
+
+**Try**　Keep the normalized path and shorten its duration from 2 s to 1 s. At equal path progress, calculate the speed and acceleration factors and list actuator limits to recheck.
+
+**Scope**　The time-scaling exercise compares durations. A time-optimality claim requires dynamics, constraints and boundary conditions.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-system-feedback-control)
 
 </section>
 

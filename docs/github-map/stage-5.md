@@ -20,10 +20,18 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 
 - [Read the full text](../knowledge-atlas/eval-task-metrics/index.md)
 
+[Paper study](../paper-guide-en.md#papers-eval-task-metrics)
+
 <details>
 <summary>Operational success criterion</summary>
 
 - [Read the full text](../knowledge-atlas/eval-task-metrics/metric-success-definition/index.md)
+
+![Operational success criterion](../assets/knowledge-atlas/metric-success-definition.svg)
+
+**Try it**　Compare stopping inside the goal radius with merely passing through. Specify whether a stop is required before counting successes.
+
+**Paper**　[On Evaluation of Embodied Navigation Agents ↗](https://arxiv.org/abs/1807.06757)
 
 - [Prerequisites](../knowledge-atlas/eval-task-metrics/metric-success-definition/index.md#lesson-prerequisites)
 
@@ -37,6 +45,8 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 
 - [Self-check](../knowledge-atlas/eval-task-metrics/metric-success-definition/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/eval-task-metrics/metric-success-definition/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/eval-task-metrics/metric-success-definition/index.md#lesson-sources)
 
 </details>
@@ -45,6 +55,12 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 <summary>Failure taxonomy</summary>
 
 - [Read the full text](../knowledge-atlas/eval-task-metrics/metric-stage-failures/index.md)
+
+![Failure taxonomy](../assets/knowledge-atlas/metric-stage-failures.svg)
+
+**Try it**　Partition episodes into never arrived, arrived without stopping and stopped successfully. Check whether counts sum to the episode count.
+
+**Paper**　[On Evaluation of Embodied Navigation Agents ↗](https://arxiv.org/abs/1807.06757)
 
 - [Prerequisites](../knowledge-atlas/eval-task-metrics/metric-stage-failures/index.md#lesson-prerequisites)
 
@@ -58,6 +74,8 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 
 - [Self-check](../knowledge-atlas/eval-task-metrics/metric-stage-failures/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/eval-task-metrics/metric-stage-failures/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/eval-task-metrics/metric-stage-failures/index.md#lesson-sources)
 
 </details>
@@ -66,6 +84,12 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 <summary>Success weighted by path length</summary>
 
 - [Read the full text](../knowledge-atlas/eval-task-metrics/metric-success-efficiency/index.md)
+
+![Success weighted by path length](../assets/knowledge-atlas/metric-success-efficiency.svg)
+
+**Try it**　Both trials succeed. The shortest path is 4 m and the actual paths are 4 and 8 m. Calculate each contribution and mean SPL.
+
+**Paper**　[On Evaluation of Embodied Navigation Agents ↗](https://arxiv.org/abs/1807.06757)
 
 - [Prerequisites](../knowledge-atlas/eval-task-metrics/metric-success-efficiency/index.md#lesson-prerequisites)
 
@@ -79,6 +103,8 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 
 - [Self-check](../knowledge-atlas/eval-task-metrics/metric-success-efficiency/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/eval-task-metrics/metric-success-efficiency/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/eval-task-metrics/metric-success-efficiency/index.md#lesson-sources)
 
 </details>
@@ -87,6 +113,12 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 <summary>Tail latency and deadlines</summary>
 
 - [Read the full text](../knowledge-atlas/eval-task-metrics/metric-tail-latency/index.md)
+
+![Tail latency and deadlines](../assets/knowledge-atlas/metric-tail-latency.svg)
+
+**Try it**　Create 98 frames at 10 ms and two at 200 ms. Compare the mean with nearest-rank P99 and count frames over 50 ms.
+
+**Paper**　[The Tail at Scale ↗](https://research.google/pubs/the-tail-at-scale/)
 
 - [Prerequisites](../knowledge-atlas/eval-task-metrics/metric-tail-latency/index.md#lesson-prerequisites)
 
@@ -100,6 +132,8 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 
 - [Self-check](../knowledge-atlas/eval-task-metrics/metric-tail-latency/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/eval-task-metrics/metric-tail-latency/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/eval-task-metrics/metric-tail-latency/index.md#lesson-sources)
 
 </details>
@@ -110,10 +144,18 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 
 - [Read the full text](../knowledge-atlas/eval-generalization-robustness/index.md)
 
+[Paper study](../paper-guide-en.md#papers-eval-generalization-robustness)
+
 <details>
 <summary>Holdout factors</summary>
 
 - [Read the full text](../knowledge-atlas/eval-generalization-robustness/generalization-holdout-axis/index.md)
+
+![Holdout factors](../assets/knowledge-atlas/generalization-holdout-axis.svg)
+
+**Try it**　Make separate tests for a new color and a new object of the same color. State the generalization claim each supports.
+
+**Paper**　[THE COLOSSEUM: A Benchmark for Evaluating Generalization for Robotic Manipulation ↗](https://arxiv.org/abs/2402.08191)
 
 - [Prerequisites](../knowledge-atlas/eval-generalization-robustness/generalization-holdout-axis/index.md#lesson-prerequisites)
 
@@ -127,6 +169,8 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 
 - [Self-check](../knowledge-atlas/eval-generalization-robustness/generalization-holdout-axis/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/eval-generalization-robustness/generalization-holdout-axis/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/eval-generalization-robustness/generalization-holdout-axis/index.md#lesson-sources)
 
 </details>
@@ -135,6 +179,12 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 <summary>Interpolation versus extrapolation</summary>
 
 - [Read the full text](../knowledge-atlas/eval-generalization-robustness/generalization-interpolation-ood/index.md)
+
+![Interpolation versus extrapolation](../assets/knowledge-atlas/generalization-interpolation-ood.svg)
+
+**Try it**　Draw the position range used for training. Place a new point inside and outside that range and report the groups separately.
+
+**Paper**　[THE COLOSSEUM: A Benchmark for Evaluating Generalization for Robotic Manipulation ↗](https://arxiv.org/abs/2402.08191)
 
 - [Prerequisites](../knowledge-atlas/eval-generalization-robustness/generalization-interpolation-ood/index.md#lesson-prerequisites)
 
@@ -148,6 +198,8 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 
 - [Self-check](../knowledge-atlas/eval-generalization-robustness/generalization-interpolation-ood/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/eval-generalization-robustness/generalization-interpolation-ood/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/eval-generalization-robustness/generalization-interpolation-ood/index.md#lesson-sources)
 
 </details>
@@ -156,6 +208,12 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 <summary>Perturbation response</summary>
 
 - [Read the full text](../knowledge-atlas/eval-generalization-robustness/generalization-robustness-curve/index.md)
+
+![Perturbation response](../assets/knowledge-atlas/generalization-robustness-curve.svg)
+
+**Try it**　Pick one continuous variation and fix tasks and initial states. Plot successes and denominators over four levels. Where does performance drop?
+
+**Paper**　[THE COLOSSEUM: A Benchmark for Evaluating Generalization for Robotic Manipulation ↗](https://arxiv.org/abs/2402.08191)
 
 - [Prerequisites](../knowledge-atlas/eval-generalization-robustness/generalization-robustness-curve/index.md#lesson-prerequisites)
 
@@ -169,6 +227,8 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 
 - [Self-check](../knowledge-atlas/eval-generalization-robustness/generalization-robustness-curve/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/eval-generalization-robustness/generalization-robustness-curve/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/eval-generalization-robustness/generalization-robustness-curve/index.md#lesson-sources)
 
 </details>
@@ -177,6 +237,12 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 <summary>Episode-level data leakage</summary>
 
 - [Read the full text](../knowledge-atlas/eval-generalization-robustness/generalization-leakage/index.md)
+
+![Episode-level data leakage](../assets/knowledge-atlas/generalization-leakage.svg)
+
+**Try it**　Check if neighboring frames from one demonstration cross splits. Split by episode ID and compare validation error.
+
+**Paper**　[What Matters in Learning from Offline Human Demonstrations for Robot Manipulation ↗](https://arxiv.org/abs/2108.03298)
 
 - [Prerequisites](../knowledge-atlas/eval-generalization-robustness/generalization-leakage/index.md#lesson-prerequisites)
 
@@ -190,6 +256,8 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 
 - [Self-check](../knowledge-atlas/eval-generalization-robustness/generalization-leakage/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/eval-generalization-robustness/generalization-leakage/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/eval-generalization-robustness/generalization-leakage/index.md#lesson-sources)
 
 </details>
@@ -200,10 +268,18 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 
 - [Read the full text](../knowledge-atlas/eval-statistics-ablations/index.md)
 
+[Paper study](../paper-guide-en.md#papers-eval-statistics-ablations)
+
 <details>
 <summary>Unit of analysis</summary>
 
 - [Read the full text](../knowledge-atlas/eval-statistics-ablations/statistics-denominator-unit/index.md)
+
+![Unit of analysis](../assets/knowledge-atlas/statistics-denominator-unit.svg)
+
+**Try it**　Ten independent grasps each produce 100 frames and eight grasps succeed. Explain the denominator in the Wilson interval.
+
+**Paper**　[Probable Inference, the Law of Succession, and Statistical Inference ↗](https://doi.org/10.1080/01621459.1927.10502953)
 
 - [Prerequisites](../knowledge-atlas/eval-statistics-ablations/statistics-denominator-unit/index.md#lesson-prerequisites)
 
@@ -217,6 +293,8 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 
 - [Self-check](../knowledge-atlas/eval-statistics-ablations/statistics-denominator-unit/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/eval-statistics-ablations/statistics-denominator-unit/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/eval-statistics-ablations/statistics-denominator-unit/index.md#lesson-sources)
 
 </details>
@@ -225,6 +303,12 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 <summary>Binomial uncertainty and Wilson interval</summary>
 
 - [Read the full text](../knowledge-atlas/eval-statistics-ablations/statistics-wilson-interval/index.md)
+
+![Binomial uncertainty and Wilson interval](../assets/knowledge-atlas/statistics-wilson-interval.svg)
+
+**Try it**　Compare 95% intervals for 8/10 and 80/100. Change the first to 10/10 and inspect whether its lower bound reaches one.
+
+**Paper**　[Probable Inference, the Law of Succession, and Statistical Inference ↗](https://doi.org/10.1080/01621459.1927.10502953)
 
 - [Prerequisites](../knowledge-atlas/eval-statistics-ablations/statistics-wilson-interval/index.md#lesson-prerequisites)
 
@@ -238,6 +322,8 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 
 - [Self-check](../knowledge-atlas/eval-statistics-ablations/statistics-wilson-interval/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/eval-statistics-ablations/statistics-wilson-interval/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/eval-statistics-ablations/statistics-wilson-interval/index.md#lesson-sources)
 
 </details>
@@ -246,6 +332,12 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 <summary>Paired evaluation</summary>
 
 - [Read the full text](../knowledge-atlas/eval-statistics-ablations/statistics-paired-seeds/index.md)
+
+![Paired evaluation](../assets/knowledge-atlas/statistics-paired-seeds.svg)
+
+**Try it**　Evaluate two methods on matched initial scenes. Compute within-scene differences and explain why resampling should preserve pairs.
+
+**Paper**　[Deep Reinforcement Learning at the Edge of the Statistical Precipice ↗](https://arxiv.org/abs/2108.13264)
 
 - [Prerequisites](../knowledge-atlas/eval-statistics-ablations/statistics-paired-seeds/index.md#lesson-prerequisites)
 
@@ -259,6 +351,8 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 
 - [Self-check](../knowledge-atlas/eval-statistics-ablations/statistics-paired-seeds/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/eval-statistics-ablations/statistics-paired-seeds/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/eval-statistics-ablations/statistics-paired-seeds/index.md#lesson-sources)
 
 </details>
@@ -267,6 +361,12 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 <summary>Factorial ablation and interaction</summary>
 
 - [Read the full text](../knowledge-atlas/eval-statistics-ablations/statistics-factorial-ablation/index.md)
+
+![Factorial ablation and interaction](../assets/knowledge-atlas/statistics-factorial-ablation.svg)
+
+**Try it**　Cross data augmentation with residual correction in four runs. Compare the residual gain with and without augmentation.
+
+**Paper**　[Deep Reinforcement Learning that Matters ↗](https://arxiv.org/abs/1709.06560)
 
 - [Prerequisites](../knowledge-atlas/eval-statistics-ablations/statistics-factorial-ablation/index.md#lesson-prerequisites)
 
@@ -280,6 +380,8 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 
 - [Self-check](../knowledge-atlas/eval-statistics-ablations/statistics-factorial-ablation/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/eval-statistics-ablations/statistics-factorial-ablation/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/eval-statistics-ablations/statistics-factorial-ablation/index.md#lesson-sources)
 
 </details>
@@ -288,6 +390,12 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 <summary>Multiple comparisons</summary>
 
 - [Read the full text](../knowledge-atlas/eval-statistics-ablations/statistics-multiple-testing/index.md)
+
+![Multiple comparisons](../assets/knowledge-atlas/statistics-multiple-testing.svg)
+
+**Try it**　Assume ten independent tests with true nulls and a 0.05 false positive rate. Evaluate 1 − 0.95¹⁰ for at least one false positive.
+
+**Paper**　[Deep Reinforcement Learning that Matters ↗](https://arxiv.org/abs/1709.06560)
 
 - [Prerequisites](../knowledge-atlas/eval-statistics-ablations/statistics-multiple-testing/index.md#lesson-prerequisites)
 
@@ -301,6 +409,8 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 
 - [Self-check](../knowledge-atlas/eval-statistics-ablations/statistics-multiple-testing/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/eval-statistics-ablations/statistics-multiple-testing/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/eval-statistics-ablations/statistics-multiple-testing/index.md#lesson-sources)
 
 </details>
@@ -309,6 +419,12 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 <summary>Negative results and survivor bias</summary>
 
 - [Read the full text](../knowledge-atlas/eval-statistics-ablations/statistics-negative-runs/index.md)
+
+![Negative results and survivor bias](../assets/knowledge-atlas/statistics-negative-runs.svg)
+
+**Try it**　Record budget, seed, exit reason and score per run. Contrast what the best run and the full set allow you to conclude.
+
+**Paper**　[Deep Reinforcement Learning that Matters ↗](https://arxiv.org/abs/1709.06560)
 
 - [Prerequisites](../knowledge-atlas/eval-statistics-ablations/statistics-negative-runs/index.md#lesson-prerequisites)
 
@@ -322,6 +438,8 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 
 - [Self-check](../knowledge-atlas/eval-statistics-ablations/statistics-negative-runs/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/eval-statistics-ablations/statistics-negative-runs/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/eval-statistics-ablations/statistics-negative-runs/index.md#lesson-sources)
 
 </details>
@@ -332,10 +450,18 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 
 - [Read the full text](../knowledge-atlas/deploy-sim-to-real/index.md)
 
+[Paper study](../paper-guide-en.md#papers-deploy-sim-to-real)
+
 <details>
 <summary>System identification</summary>
 
 - [Read the full text](../knowledge-atlas/deploy-sim-to-real/simreal-identification/index.md)
+
+![System identification](../assets/knowledge-atlas/simreal-identification.svg)
+
+**Try it**　Replay one input sequence. Compare rising edges and steady values across simulation and hardware and list parameters to identify.
+
+**Paper**　[Sim-to-Real: Learning Agile Locomotion For Quadruped Robots ↗](https://arxiv.org/abs/1804.10332)
 
 - [Prerequisites](../knowledge-atlas/deploy-sim-to-real/simreal-identification/index.md#lesson-prerequisites)
 
@@ -349,6 +475,8 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 
 - [Self-check](../knowledge-atlas/deploy-sim-to-real/simreal-identification/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/deploy-sim-to-real/simreal-identification/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/deploy-sim-to-real/simreal-identification/index.md#lesson-sources)
 
 </details>
@@ -357,6 +485,12 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 <summary>Delay identification</summary>
 
 - [Read the full text](../knowledge-atlas/deploy-sim-to-real/simreal-delay-identification/index.md)
+
+![Delay identification](../assets/knowledge-atlas/simreal-delay-identification.svg)
+
+**Try it**　Align command and response. For an offset of three 10 ms samples, estimate delay before comparing amplitudes.
+
+**Paper**　[Sim-to-Real: Learning Agile Locomotion For Quadruped Robots ↗](https://arxiv.org/abs/1804.10332)
 
 - [Prerequisites](../knowledge-atlas/deploy-sim-to-real/simreal-delay-identification/index.md#lesson-prerequisites)
 
@@ -370,6 +504,8 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 
 - [Self-check](../knowledge-atlas/deploy-sim-to-real/simreal-delay-identification/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/deploy-sim-to-real/simreal-delay-identification/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/deploy-sim-to-real/simreal-delay-identification/index.md#lesson-sources)
 
 </details>
@@ -378,6 +514,12 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 <summary>Domain randomization</summary>
 
 - [Read the full text](../knowledge-atlas/deploy-sim-to-real/simreal-domain-randomization/index.md)
+
+![Domain randomization](../assets/knowledge-atlas/simreal-domain-randomization.svg)
+
+**Try it**　Choose a dynamics parameter. Specify its nominal value, training range and held-out test range. Identify observations supporting the bounds.
+
+**Paper**　[Sim-to-Real Transfer of Robotic Control with Dynamics Randomization ↗](https://arxiv.org/abs/1710.06537)
 
 - [Prerequisites](../knowledge-atlas/deploy-sim-to-real/simreal-domain-randomization/index.md#lesson-prerequisites)
 
@@ -391,6 +533,8 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 
 - [Self-check](../knowledge-atlas/deploy-sim-to-real/simreal-domain-randomization/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/deploy-sim-to-real/simreal-domain-randomization/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/deploy-sim-to-real/simreal-domain-randomization/index.md#lesson-sources)
 
 </details>
@@ -399,6 +543,12 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 <summary>Held-out sim-to-real residuals</summary>
 
 - [Read the full text](../knowledge-atlas/deploy-sim-to-real/simreal-residual-validation/index.md)
+
+![Held-out sim-to-real residuals](../assets/knowledge-atlas/simreal-residual-validation.svg)
+
+**Try it**　Fit latency on one trace. Compare phase and magnitude residuals before and after correction on a separate trace.
+
+**Paper**　[Sim-to-Real: Learning Agile Locomotion For Quadruped Robots ↗](https://arxiv.org/abs/1804.10332)
 
 - [Prerequisites](../knowledge-atlas/deploy-sim-to-real/simreal-residual-validation/index.md#lesson-prerequisites)
 
@@ -412,6 +562,8 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 
 - [Self-check](../knowledge-atlas/deploy-sim-to-real/simreal-residual-validation/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/deploy-sim-to-real/simreal-residual-validation/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/deploy-sim-to-real/simreal-residual-validation/index.md#lesson-sources)
 
 </details>
@@ -422,10 +574,18 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 
 - [Read the full text](../knowledge-atlas/deploy-hardware-gates/index.md)
 
+[Paper study](../paper-guide-en.md#papers-deploy-hardware-gates)
+
 <details>
 <summary>Evidence level and execution environment</summary>
 
 - [Read the full text](../knowledge-atlas/deploy-hardware-gates/hardware-evidence-axes/index.md)
+
+![Evidence level and execution environment](../assets/knowledge-atlas/hardware-evidence-axes.svg)
+
+**Try it**　Label a simulated replay and a hardware run by environment, control mode and success criterion. Which fields determine comparability?
+
+**Paper**　[Evaluating Real-World Robot Manipulation Policies in Simulation ↗](https://arxiv.org/abs/2405.05941)
 
 - [Prerequisites](../knowledge-atlas/deploy-hardware-gates/hardware-evidence-axes/index.md#lesson-prerequisites)
 
@@ -439,6 +599,8 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 
 - [Self-check](../knowledge-atlas/deploy-hardware-gates/hardware-evidence-axes/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/deploy-hardware-gates/hardware-evidence-axes/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/deploy-hardware-gates/hardware-evidence-axes/index.md#lesson-sources)
 
 </details>
@@ -447,6 +609,12 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 <summary>Command admission</summary>
 
 - [Read the full text](../knowledge-atlas/deploy-hardware-gates/hardware-command-admission/index.md)
+
+![Command admission](../assets/knowledge-atlas/hardware-command-admission.svg)
+
+**Try it**　Find a high-return action violating a constraint in an offline log. Record policy output, constraint result and applied value separately.
+
+**Paper**　[safe-control-gym: a Unified Benchmark Suite for Safe Learning-based Control and Reinforcement Learning in Robotics ↗](https://arxiv.org/abs/2109.06325)
 
 - [Prerequisites](../knowledge-atlas/deploy-hardware-gates/hardware-command-admission/index.md#lesson-prerequisites)
 
@@ -460,6 +628,8 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 
 - [Self-check](../knowledge-atlas/deploy-hardware-gates/hardware-command-admission/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/deploy-hardware-gates/hardware-command-admission/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/deploy-hardware-gates/hardware-command-admission/index.md#lesson-sources)
 
 </details>
@@ -468,6 +638,12 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 <summary>Watchdog and fail-safe transition</summary>
 
 - [Read the full text](../knowledge-atlas/deploy-hardware-gates/hardware-watchdog/index.md)
+
+![Watchdog and fail-safe transition](../assets/knowledge-atlas/hardware-watchdog.svg)
+
+**Try it**　Compare a missed grasp with a stale observation or command in simulated logs. Which timestamps distinguish task failure from a communication fault?
+
+**Paper**　[Challenges of Real-World Reinforcement Learning ↗](https://arxiv.org/abs/1904.12901)
 
 - [Prerequisites](../knowledge-atlas/deploy-hardware-gates/hardware-watchdog/index.md#lesson-prerequisites)
 
@@ -481,6 +657,8 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 
 - [Self-check](../knowledge-atlas/deploy-hardware-gates/hardware-watchdog/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/deploy-hardware-gates/hardware-watchdog/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/deploy-hardware-gates/hardware-watchdog/index.md#lesson-sources)
 
 </details>
@@ -489,6 +667,12 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 <summary>Change control and evidence provenance</summary>
 
 - [Read the full text](../knowledge-atlas/deploy-hardware-gates/hardware-change-provenance/index.md)
+
+![Change control and evidence provenance](../assets/knowledge-atlas/hardware-change-provenance.svg)
+
+**Try it**　Change the camera calibration in a paired evaluation. Identify records tied to the old projection and list comparisons that need repeating.
+
+**Paper**　[Evaluating Real-World Robot Manipulation Policies in Simulation ↗](https://arxiv.org/abs/2405.05941)
 
 - [Prerequisites](../knowledge-atlas/deploy-hardware-gates/hardware-change-provenance/index.md#lesson-prerequisites)
 
@@ -501,6 +685,8 @@ Quantify sampling uncertainty and check whether the trials cover deployment cond
 - [Misconception](../knowledge-atlas/deploy-hardware-gates/hardware-change-provenance/index.md#lesson-misconception)
 
 - [Self-check](../knowledge-atlas/deploy-hardware-gates/hardware-change-provenance/index.md#lesson-self-check)
+
+- [Paper and exercise](../knowledge-atlas/deploy-hardware-gates/hardware-change-provenance/index.md#lesson-paper)
 
 - [Primary sources](../knowledge-atlas/deploy-hardware-gates/hardware-change-provenance/index.md#lesson-sources)
 

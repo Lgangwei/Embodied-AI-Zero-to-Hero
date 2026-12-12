@@ -1,4 +1,5 @@
 ---
+title: "归一化动作仍需检查本体可行域"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 网络输出都在[-1,1]，并不表示两个机器人能做同样的事。
 </div>
+
+[范式论文 · 2024 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-cross-normalize-feasibility)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学线性解码结果，不代表性能比较。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;同一个u产生不同关节角&quot;,&quot;caption&quot;:&quot;教学线性解码结果，不代表性能比较。&quot;,&quot;labels&quot;:[&quot;A：u=0.5&quot;,&quot;B：u=0.5&quot;],&quot;values&quot;:[45,90],&quot;axis_label&quot;:&quot;解码角度（°）&quot;,&quot;note&quot;:&quot;A范围[-90,90]°，B范围[0,120]°。&quot;}"></div>
+
 - 两根柱子的差异来自解码范围，不是预测错误。
 - 即使角度相同，不同几何机器人也不一定到达同一末端位置。
 
@@ -117,6 +122,37 @@ u=1.2应直接发给目标机器人吗？
 不应；先标记超域。是否截断或拒绝必须由已定义的准入策略决定，不能静默掩盖策略异常。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2024</p>
+
+## 6 · 带着问题读论文
+
+[Octo: An Open-Source Generalist Robot Policy ↗](https://arxiv.org/abs/2405.12213)
+
+**原文看哪里**　在架构图中找到观测分词器、共享 Transformer 和动作读出。看换相机或换控制接口时哪些组件需要适配。
+
+<div class="field-task"><b>迁移练习</b><p>从动作读出向后画出反归一化、单位转换和关节范围检查。标出需要从目标机器人取得的参数。</p></div>
+
+**结论边界**　可适配多种输入输出不保证任意缺失模态都能在部署时被正确处理。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Locate observation tokenizers, the shared Transformer and action readouts. Track which components need adaptation for a different camera or controller.
+
+**Try**　Follow a readout through inverse normalization, unit conversion and range checks. Mark parameters that depend on the target robot.
+
+**Scope**　Flexible inputs and outputs do not establish tolerance to arbitrary missing sensors at deployment.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-cross-embodiment)
 
 </section>
 

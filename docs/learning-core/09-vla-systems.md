@@ -1,5 +1,7 @@
 # 09 · VLA：从图像和指令到可检查的动作闭环
 
+[论文导读与练习 · RT-2 如何将动作编码成词元](../paper-guide.md#papers-lab-09-vla-systems)
+
 **名词太多时先看：** [VLA 十维概念地图](../31-vla-concept-map.md)，再用[Token 与 Attention 数值实验](../32-vla-attention-lab.md)区分参数、特征和注意力权重。
 
 上一章：[接触、重定向与残差修正](08-contact-retargeting.md) · 返回：[桥梁课目录](README.md) · [VLA 学习入口](../01-what-is-vla.md)

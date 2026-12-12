@@ -58,6 +58,8 @@ Interfaces, configuration, and tests · 本页拆成 **4 个小知识点**。
 <figcaption>教学示意，非实测；补齐 timestamp 只完成其中一层。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;结构通过之后还有语义门&quot;,&quot;caption&quot;:&quot;教学示意，非实测；补齐 timestamp 只完成其中一层。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;解析&quot;,&quot;detail&quot;:&quot;JSON 语法可读&quot;},{&quot;label&quot;:&quot;结构&quot;,&quot;detail&quot;:&quot;缺 timestamp 则拒绝&quot;},{&quot;label&quot;:&quot;语义&quot;,&quot;detail&quot;:&quot;坐标、有限值、长度&quot;},{&quot;label&quot;:&quot;时效&quot;,&quot;detail&quot;:&quot;比较采集与接收时间&quot;}]}"></div>
+
 - 原始输入停在第二步，不能因为第一步通过就继续控制。
 - 图只描述验证顺序，不代表已实现独立硬件安全系统。
 
@@ -81,6 +83,10 @@ position 长度正确但含 NaN，能否只检查 shape？
 不能；还要检查有限性。否则 NaN 可能传播到距离、限幅和执行指令中。
 
 </details>
+
+**范式论文 · 2022**　[Robot Operating System 2: Design, Architecture, and Uses In The Wild ↗](https://arxiv.org/abs/2211.07752)
+
+给定位节点和规划节点画一条消息边，写上位置、坐标系与采样时间。遮住坐标系后，接收端还能把同一对数字唯一地放到地图上吗？ [查看导读与适用范围](../contract-required-fields/index.md#lesson-paper)
 
 **原始资料：**[JSON Schema object validation](https://json-schema.org/understanding-json-schema/reference/object)
 
@@ -117,6 +123,8 @@ position 长度正确但含 NaN，能否只检查 shape？
 </picture>
 <figcaption>教学示意，非实测；按恒速离散模型连接采样点。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;相同数字造成不同位移&quot;,&quot;caption&quot;:&quot;教学示意，非实测；按恒速离散模型连接采样点。&quot;,&quot;x_label&quot;:&quot;时间 (s)&quot;,&quot;y_label&quot;:&quot;位置 (m)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;正确速度语义&quot;,&quot;points&quot;:[[0,0],[0.02,0.002],[0.04,0.004],[0.1,0.01]]},{&quot;label&quot;:&quot;误作每步增量&quot;,&quot;points&quot;:[[0,0],[0.02,0.1],[0.04,0.2],[0.1,0.5]]}]}"></div>
 
 - 两条线斜率的差来自单位误解，不是不同策略能力。
 - 此图忽略加速度和执行器动态，不能直接作为运动许可。
@@ -158,6 +166,10 @@ position 长度正确但含 NaN，能否只检查 shape？
 
 </details>
 
+**范式论文 · 2024**　[Gymnasium: A Standard Interface for Reinforcement Learning Environments ↗](https://arxiv.org/abs/2407.17032)
+
+为两个环境声明相同的动作区间，让 0.1 分别表示每步 0.1 m 和 0.1 m/s。每步 20 ms，连续调用五次 step，算出两种位移。 [查看导读与适用范围](../contract-action-rate/index.md#lesson-paper)
+
 **原始资料：**[Modern Robotics: control system overview](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-1-control-system-overview/)
 
 <a id="contract-config-resolution"></a>
@@ -194,6 +206,8 @@ position 长度正确但含 NaN，能否只检查 shape？
 <figcaption>教学示意，非实测；优先级为本例自行规定。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;逐级覆盖得到唯一周期&quot;,&quot;caption&quot;:&quot;教学示意，非实测；优先级为本例自行规定。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;默认&quot;,&quot;detail&quot;:&quot;10 Hz&quot;},{&quot;label&quot;:&quot;文件&quot;,&quot;detail&quot;:&quot;覆盖为 20 Hz&quot;},{&quot;label&quot;:&quot;命令行&quot;,&quot;detail&quot;:&quot;覆盖为 50 Hz&quot;},{&quot;label&quot;:&quot;最终回执&quot;,&quot;detail&quot;:&quot;50 Hz / 0.02 s&quot;}]}"></div>
+
 - 箭头表示覆盖顺序，不是四个同时工作的控制器。
 - 其他项目可能使用不同优先级，必须查看其配置合同。
 
@@ -217,6 +231,10 @@ position 长度正确但含 NaN，能否只检查 shape？
 不应。初始化前拒绝非法频率，避免计算 1/rate 或进入没有定义的周期。
 
 </details>
+
+**范式论文 · 2022**　[Robot Operating System 2: Design, Architecture, and Uses In The Wild ↗](https://arxiv.org/abs/2211.07752)
+
+假设发布节点最终采用命令行的 50 Hz，订阅节点仍按文件里的 20 Hz 积分。计算各自假定的时间间隔，并在运行记录里补上两端的实际配置。 [查看导读与适用范围](../contract-config-resolution/index.md#lesson-paper)
 
 **原始资料：**[Python argparse](https://docs.python.org/3/library/argparse.html)
 
@@ -254,6 +272,8 @@ position 长度正确但含 NaN，能否只检查 shape？
 <figcaption>教学示意，非实测；1=通过、0=拒绝。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;五个输入的期望判定&quot;,&quot;caption&quot;:&quot;教学示意，非实测；1=通过、0=拒绝。&quot;,&quot;labels&quot;:[&quot;-1&quot;,&quot;0&quot;,&quot;1&quot;,&quot;1.01&quot;,&quot;NaN&quot;],&quot;values&quot;:[1,1,1,0,0],&quot;axis_label&quot;:&quot;期望通过标记 (无量纲)&quot;,&quot;note&quot;:&quot;横轴输入单位 rad；标记不是成功率。&quot;}"></div>
+
 - 端点通过体现闭区间，1.01 被拒绝体现越界检查。
 - 这些例子只能证明指定输入行为，不能覆盖所有物理风险。
 
@@ -290,6 +310,10 @@ position 长度正确但含 NaN，能否只检查 shape？
 不能；与 NaN 的普通大小比较通常为假，所以还必须显式检查有限性。
 
 </details>
+
+**范式论文 · 2024**　[Gymnasium: A Standard Interface for Reinforcement Learning Environments ↗](https://arxiv.org/abs/2407.17032)
+
+把动作空间定义为闭区间 [−1, 1] rad。用端点、1.01 和 NaN 做接口测试，逐一写出哪项应在 step 调用前被拒绝及理由。 [查看导读与适用范围](../contract-boundary-tests/index.md#lesson-paper)
 
 **原始资料：**[pytest parametrization](https://docs.pytest.org/en/stable/how-to/parametrize.html)
 

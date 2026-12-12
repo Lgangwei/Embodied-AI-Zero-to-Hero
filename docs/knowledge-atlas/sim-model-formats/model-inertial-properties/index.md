@@ -1,4 +1,5 @@
 ---
+title: "质量与惯量：外观相同不代表动力学相同"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 相同形状可以很轻或很重，转动难度还取决于质量离转轴多远。
 </div>
+
+[范式论文 · 2012 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-model-inertial-properties)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>匀质细杆教学计算。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;长度和转轴都会改变惯量&quot;,&quot;caption&quot;:&quot;匀质细杆教学计算。&quot;,&quot;labels&quot;:[&quot;0.6 m中心轴&quot;,&quot;1.2 m中心轴&quot;,&quot;0.6 m端点轴&quot;],&quot;values&quot;:[0.06,0.24,0.24],&quot;axis_label&quot;:&quot;转动惯量（kg·m²）&quot;,&quot;note&quot;:&quot;三种情况质量均为2 kg，转轴均垂直于杆。&quot;}"></div>
+
 - 第一、二柱比较长度平方的影响。
 - 第二、三柱数值相等是本例巧合，并不表示模型或转轴相同。
 
@@ -118,6 +123,37 @@ hide:
 不是；平行轴定理给0.06+2×0.3²=0.24 kg·m²。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2012</p>
+
+## 6 · 带着问题读论文
+
+[MuJoCo: A physics engine for model-based control ↗](https://doi.org/10.1109/IROS.2012.6386109)
+
+**原文看哪里**　沿模型编译与多关节递推的描述，把刚体层级、广义坐标和动力学参数分别标到一张结构图上。
+
+<div class="field-task"><b>迁移练习</b><p>对 2 kg、0.6 m 的均匀细杆，分别取穿过中心和端点且垂直杆身的转轴。用平行轴定理解释两次惯量的差。</p></div>
+
+**结论边界**　论文描述引擎设计。具体 URDF、MJCF 字段和默认值取决于使用的工具版本。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace model compilation and recursive multijoint dynamics. Label the body hierarchy, generalized coordinates and dynamic parameters on one diagram.
+
+**Try**　For a uniform 2 kg, 0.6 m rod, compare perpendicular axes through its center and end. Use the parallel-axis theorem to explain the inertia difference.
+
+**Scope**　The paper describes the engine design. URDF and MJCF fields and defaults depend on the software version.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-sim-model-formats)
 
 </section>
 

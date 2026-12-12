@@ -1,4 +1,5 @@
 ---
+title: "跨机器人采样率不能靠复制帧对齐"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 不同控制频率会让同样长度的动作块覆盖不同真实时间。
 </div>
+
+[范式论文 · 2023 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-cross-rate-resampling)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学动作块覆盖时间，不表示实测延迟。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;相同步数，不同时长&quot;,&quot;caption&quot;:&quot;教学动作块覆盖时间，不表示实测延迟。&quot;,&quot;unit&quot;:&quot;s&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;A：4步×0.1&quot;,&quot;start&quot;:0,&quot;end&quot;:0.4},{&quot;label&quot;:&quot;B：4步×0.05&quot;,&quot;start&quot;:0,&quot;end&quot;:0.2},{&quot;label&quot;:&quot;B：8步×0.05&quot;,&quot;start&quot;:0,&quot;end&quot;:0.4}],&quot;note&quot;:&quot;时间零点为首个命令开始；每条命令零阶保持。&quot;}"></div>
+
 - A和B的8步区间对齐，B的4步区间只覆盖一半。
 - 时间对齐不保证执行器带宽、延迟和接触行为相同。
 
@@ -118,6 +123,37 @@ A的夹爪关闭事件可用线性插值成半关闭事件吗？
 不能默认这样做；离散事件应保留发生时刻，并依据目标夹爪协议映射。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2023</p>
+
+## 6 · 带着问题读论文
+
+[Open X-Embodiment: Robotic Learning Datasets and RT-X Models ↗](https://arxiv.org/abs/2310.08864)
+
+**原文看哪里**　从两个机器人的演示各取一步，跟踪数据如何变成可共同训练的观测与动作。比较跨本体训练与单一机器人训练的评估设置。
+
+<div class="field-task"><b>迁移练习</b><p>同一个 0.2 秒片段分别以 5 Hz 和 20 Hz 控制。计算动作区间数，再说明复制增量会怎样改变总位移。</p></div>
+
+**结论边界**　统一数据结构只解决了一部分对齐问题。坐标系、控制频率和末端接口仍需逐一核对。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace one transition from each of two robots into the training format. Compare the evaluation setups for cross-robot and single-robot training.
+
+**Try**　Compare 0.2 s at 5 and 20 Hz. Count action intervals and explain how repeating a displacement increment changes total travel.
+
+**Scope**　A shared schema leaves frame conventions, control rates and gripper interfaces to be checked separately.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-cross-embodiment)
 
 </section>
 

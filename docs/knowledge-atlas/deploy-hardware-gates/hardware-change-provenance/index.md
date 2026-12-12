@@ -1,4 +1,5 @@
 ---
+title: "模型或标定改变后，旧证据不能自动沿用"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 昨天的合格测试对应的是昨天那套模型、标定与硬件配置。
 </div>
+
+[范式论文 · 2024 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-hardware-change-provenance)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学两次配置记录。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;权重不变，证据条件也可能变化&quot;,&quot;caption&quot;:&quot;教学两次配置记录。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;已验证记录R&quot;,&quot;lines&quot;:[&quot;模型a1&quot;,&quot;标定c1&quot;,&quot;对应检查结果保留&quot;]},{&quot;title&quot;:&quot;当前待验证配置&quot;,&quot;lines&quot;:[&quot;模型a1&quot;,&quot;标定c2&quot;,&quot;重新检查受影响映射&quot;]}]}"></div>
+
 - 相同模型哈希不能掩盖第二行标定差异。
 - 图仅示例两个字段，真实配置指纹还需包含设备、软件和限值等。
 
@@ -107,6 +112,37 @@ hide:
 通常不需要；应做变更影响分析，避免无关修改触发不必要运动，但不能因此忽略控制相关变更。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2024</p>
+
+## 6 · 带着问题读论文
+
+[Evaluating Real-World Robot Manipulation Policies in Simulation ↗](https://arxiv.org/abs/2405.05941)
+
+**原文看哪里**　看 SIMPLER 怎样为策略配对仿真评测和真机评测，比较方法排名与绝对成功率这两个问题。
+
+<div class="field-task"><b>迁移练习</b><p>在一组配对评测中替换相机标定。标出依赖旧投影关系的记录，列出恢复可比性所需的复测。</p></div>
+
+**结论边界**　已有平台上的相关性只能支持给定评测范围。更换相机、机器人或任务后要重新确认。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow SIMPLER&#x27;s paired simulated and real evaluations. Distinguish agreement in policy ranking from agreement in absolute success rates.
+
+**Try**　Change the camera calibration in a paired evaluation. Identify records tied to the old projection and list comparisons that need repeating.
+
+**Scope**　Observed correlations apply within the evaluation scope. Camera, robot or task changes call for a new comparison.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-deploy-hardware-gates)
 
 </section>
 

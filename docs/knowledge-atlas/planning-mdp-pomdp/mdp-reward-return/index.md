@@ -1,4 +1,5 @@
 ---
+title: "即时奖励与长期回报可能给出相反选择"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 为了眼前少走一步而抓坏物体，可能让整个任务失败。
 </div>
+
+[范式论文 · 1998 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-mdp-reward-return)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学折扣计算。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;两种方案的奖励与回报&quot;,&quot;caption&quot;:&quot;教学折扣计算。&quot;,&quot;labels&quot;:[&quot;A即时&quot;,&quot;B即时&quot;,&quot;A回报&quot;,&quot;B回报&quot;],&quot;values&quot;:[3,0,-1.5,3.6],&quot;axis_label&quot;:&quot;题设奖励单位&quot;,&quot;note&quot;:&quot;γ=0.9；没有加入本例之外的奖励。&quot;}"></div>
+
 - 先比较即时两柱，再比较回报两柱，排序发生反转。
 - 柱高不能代表真实机器人安全性，奖励未覆盖的风险仍存在。
 
@@ -119,6 +124,37 @@ hide:
 选A，因为只看第一步3对0；这不是证明A真实更好，而是目标改变了。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1998</p>
+
+## 6 · 带着问题读论文
+
+[Planning and acting in partially observable stochastic domains ↗](https://doi.org/10.1016/S0004-3702%2898%2900023-X)
+
+**原文看哪里**　找出状态转移、观测模型与信念更新。先根据动作预测隐状态分布，再用新观测的似然修正并归一化。
+
+<div class="field-task"><b>迁移练习</b><p>比较两条两步路径在只看第一步和折扣 0.9 时的排序，求出两条路径回报相等时的折扣。</p></div>
+
+**结论边界**　精确信念更新依赖给定模型。真实传感器的似然需要校准。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Locate the transition, observation and belief-update models. Predict hidden states after an action, then weight by observation likelihood and normalize.
+
+**Try**　Rank both two-step paths by immediate reward and by return at discount 0.9. Solve for the discount at which they tie.
+
+**Scope**　Exact belief updates rely on specified models. Real sensor likelihoods require calibration.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-planning-mdp-pomdp)
 
 </section>
 

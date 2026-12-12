@@ -62,6 +62,8 @@ Linear algebra and least squares · 本页拆成 **8 个小知识点**。
 <figcaption>教学示意，非实测；两箭头均从同一原点出发。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;vectors&quot;,&quot;title&quot;:&quot;同方向，两种行走距离&quot;,&quot;caption&quot;:&quot;教学示意，非实测；两箭头均从同一原点出发。&quot;,&quot;vectors&quot;:[{&quot;label&quot;:&quot;目标位移&quot;,&quot;x&quot;:3,&quot;y&quot;:4},{&quot;label&quot;:&quot;先走 1 m&quot;,&quot;x&quot;:0.6,&quot;y&quot;:0.8}],&quot;unit&quot;:&quot;m&quot;,&quot;note&quot;:&quot;长箭头 5 m，短箭头 1 m；图中短箭头是有单位的步长，不是无量纲单位向量。&quot;}"></div>
+
 - 两箭头共线说明方向相同，长度比 5:1 说明步长不同。
 - 只知道位移不能判断途中是否有障碍物。
 
@@ -95,6 +97,10 @@ Linear algebra and least squares · 本页拆成 **8 个小知识点**。
 长度仍为 5 m，单位方向变成 (-0.6,0.8)；负号表示朝 x 负方向，不是负距离。
 
 </details>
+
+**范式论文 · 1987**　[A Unified Approach for Motion and Force Control of Robot Manipulators: The Operational Space Formulation ↗](https://khatib.stanford.edu/publications/pdfs/Khatib_1987_RA.pdf)
+
+把末端位移 (3, 4) m 写成长度与单位方向的乘积。若末端以 0.2 m/s 沿此方向运动，两轴速度各是多少？ [查看导读与适用范围](../linear-vector-magnitude/index.md#lesson-paper)
 
 **原始资料：**[MIT 18.06 Linear Algebra](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/)
 
@@ -132,6 +138,8 @@ Linear algebra and least squares · 本页拆成 **8 个小知识点**。
 <figcaption>教学示意，非实测；图为 AB 而不是 A。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;两种输出、两组输入&quot;,&quot;caption&quot;:&quot;教学示意，非实测；图为 AB 而不是 A。&quot;,&quot;values&quot;:[[11,14],[18,22]],&quot;row_labels&quot;:[&quot;输出 1&quot;,&quot;输出 2&quot;],&quot;column_labels&quot;:[&quot;输入组 1&quot;,&quot;输入组 2&quot;],&quot;note&quot;:&quot;每格单位 m，颜色编码计算结果大小；每格需要对 3 个中间分量求和。&quot;}"></div>
+
 - 横向换列是在换输入组，纵向换行是在换输出定义。
 - 较大的数值不表示更优，它只是给定权重组合的结果。
 
@@ -165,6 +173,10 @@ A 为 2×3，输入向量为长度 2，能否直接计算 Ax？
 不能；A 需要 3 个输入分量。不能为了不报错就随意补零，需先核对变量语义。
 
 </details>
+
+**范式论文 · 1987**　[A Unified Approach for Motion and Force Control of Robot Manipulators: The Operational Space Formulation ↗](https://khatib.stanford.edu/publications/pdfs/Khatib_1987_RA.pdf)
+
+设二维任务有三个关节，把雅可比画成 2 × 3 的格子。分别给关节速度、末端速度、末端力和关节力矩标维度，检查两个乘法的内维。 [查看导读与适用范围](../linear-matrix-shape/index.md#lesson-paper)
 
 **原始资料：**[NumPy matmul](https://numpy.org/doc/stable/reference/generated/numpy.matmul.html)
 
@@ -202,6 +214,8 @@ A 为 2×3，输入向量为长度 2，能否直接计算 Ax？
 <figcaption>教学示意，非实测；箭头都从公共原点画出。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;vectors&quot;,&quot;title&quot;:&quot;位移分成前向与横向&quot;,&quot;caption&quot;:&quot;教学示意，非实测；箭头都从公共原点画出。&quot;,&quot;vectors&quot;:[{&quot;label&quot;:&quot;a&quot;,&quot;x&quot;:3,&quot;y&quot;:2},{&quot;label&quot;:&quot;前向投影&quot;,&quot;x&quot;:3,&quot;y&quot;:0},{&quot;label&quot;:&quot;横向残差&quot;,&quot;x&quot;:0,&quot;y&quot;:2}],&quot;unit&quot;:&quot;m&quot;,&quot;note&quot;:&quot;投影与残差之和为 a；残差箭头为了比较被平移到公共原点。&quot;}"></div>
+
 - 横向残差垂直前向轴；两分量的平方和等于总长度平方。
 - 图是位移分解，不描述真实行走顺序。
 
@@ -236,6 +250,10 @@ A 为 2×3，输入向量为长度 2，能否直接计算 Ax？
 标量为 -3 m；乘 u 后投影向量仍为 (3,0) m。改变轴的正向会改标量符号，但不改变投影直线。
 
 </details>
+
+**范式论文 · 1987**　[A Unified Approach for Motion and Force Control of Robot Manipulators: The Operational Space Formulation ↗](https://khatib.stanford.edu/publications/pdfs/Khatib_1987_RA.pdf)
+
+用指向接触面法向的单位向量 (1, 0) 投影末端力 (3, 2) N。分离法向和切向分量，再解释为什么总力的长度不能直接当作法向力。 [查看导读与适用范围](../linear-dot-projection/index.md#lesson-paper)
 
 **原始资料：**[MIT 18.06: orthogonal projections](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/)
 
@@ -273,6 +291,8 @@ A 为 2×3，输入向量为长度 2，能否直接计算 Ax？
 <figcaption>教学示意，非实测；所有情形保持 F=5 N 且垂直。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;垂直力臂越长，力矩越大&quot;,&quot;caption&quot;:&quot;教学示意，非实测；所有情形保持 F=5 N 且垂直。&quot;,&quot;labels&quot;:[&quot;r=0.1 m&quot;,&quot;r=0.2 m&quot;,&quot;r=0.3 m&quot;],&quot;values&quot;:[0.5,1,1.5],&quot;axis_label&quot;:&quot;正向力矩 (N·m)&quot;,&quot;note&quot;:&quot;只比较绕 z 轴的正力矩；并非电机额定能力。&quot;}"></div>
+
 - 柱高与垂直力臂成正比，中心柱对应完整算例。
 - 如果改变夹角，这条比例关系中的有效力臂也会改变。
 
@@ -307,6 +327,10 @@ A 为 2×3，输入向量为长度 2，能否直接计算 Ax？
 为零，因为 r 与 F 平行，作用线经过参考点；有力不一定有绕该点的力矩。
 
 </details>
+
+**范式论文 · 1987**　[A Unified Approach for Motion and Force Control of Robot Manipulators: The Operational Space Formulation ↗](https://khatib.stanford.edu/publications/pdfs/Khatib_1987_RA.pdf)
+
+对长 0.2 m、沿 x 轴的单杆，在末端沿 y 轴施加 5 N。分别用力臂叉乘和转动关节雅可比的转置求绕 z 轴力矩，核对符号。 [查看导读与适用范围](../linear-cross-torque/index.md#lesson-paper)
 
 **原始资料：**[Modern Robotics: wrenches](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-4-wrenches/)
 
@@ -344,6 +368,8 @@ A 为 2×3，输入向量为长度 2，能否直接计算 Ax？
 <figcaption>教学示意，非实测；同一坐标系比较输入和输出。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;vectors&quot;,&quot;title&quot;:&quot;只拉伸 x 分量&quot;,&quot;caption&quot;:&quot;教学示意，非实测；同一坐标系比较输入和输出。&quot;,&quot;vectors&quot;:[{&quot;label&quot;:&quot;v&quot;,&quot;x&quot;:1,&quot;y&quot;:1},{&quot;label&quot;:&quot;Av&quot;,&quot;x&quot;:2,&quot;y&quot;:1}],&quot;unit&quot;:&quot;m&quot;,&quot;note&quot;:&quot;A 的缩放因子无量纲，输出仍是长度；变换不是物体轨迹。&quot;}"></div>
+
 - 两个箭头末端 y 相同而 x 不同，说明只拉伸了第一轴。
 - 图并未把坐标平移；仿射平移不能仅靠这个 2×2 线性矩阵表达。
 
@@ -377,6 +403,10 @@ A(0,3) 是什么？
 为 (0,3)，因为这个输入只有第二基方向分量；不能把整个向量都乘 2。
 
 </details>
+
+**范式论文 · 1987**　[A Unified Approach for Motion and Force Control of Robot Manipulators: The Operational Space Formulation ↗](https://khatib.stanford.edu/publications/pdfs/Khatib_1987_RA.pdf)
+
+固定机械臂姿态，依次只让一个关节以单位角速度转动。把每次末端速度并排写下，解释为何这正好给出雅可比的各列。 [查看导读与适用范围](../linear-map-basis/index.md#lesson-paper)
 
 **原始资料：**[MIT 18.06: linear transformations](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/)
 
@@ -414,6 +444,8 @@ A(0,3) 是什么？
 <figcaption>教学示意，非实测；显示 A 的全部系数。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;两列重复，只保留一个输出方向&quot;,&quot;caption&quot;:&quot;教学示意，非实测；显示 A 的全部系数。&quot;,&quot;values&quot;:[[1,1],[2,2]],&quot;row_labels&quot;:[&quot;输出 1&quot;,&quot;输出 2&quot;],&quot;column_labels&quot;:[&quot;输入 1&quot;,&quot;输入 2&quot;],&quot;note&quot;:&quot;系数无量纲；两列颜色完全相同意味着输入方向作用相同，不代表两个独立方向。&quot;}"></div>
+
 - 第二行始终是第一行的两倍，输出被限制在 y2=2y1。
 - 秩的结论针对给定矩阵，非线性机器人在不同位形可能有不同秩。
 
@@ -447,6 +479,10 @@ x=(0,3) 会得到不同输出吗？
 不会，仍为 (3,6)；因为此模型只观察 x1+x2，无法区分总和相同的输入。
 
 </details>
+
+**范式论文 · 1970**　[Singular Value Decomposition and Least Squares Solutions ↗](https://people.duke.edu/~hpgavin/SystemID/References/Golub%2BReinsch-NM-1970.pdf)
+
+将本课秩为 1 的矩阵作用于 (1, −1)，再把该向量加到任意解上。观测有变化吗？在分解中找出对应的零奇异值。 [查看导读与适用范围](../linear-rank-nullspace/index.md#lesson-paper)
 
 **原始资料：**[MIT 18.06: column space and nullspace](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/)
 
@@ -483,6 +519,8 @@ x=(0,3) 会得到不同输出吗？
 </picture>
 <figcaption>教学示意，非实测；连接观测点只是辅助阅读，不表示连续运动。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;一个常数拟合三个观测&quot;,&quot;caption&quot;:&quot;教学示意，非实测；连接观测点只是辅助阅读，不表示连续运动。&quot;,&quot;x_label&quot;:&quot;观测编号 (无量纲)&quot;,&quot;y_label&quot;:&quot;位置 (m)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;观测&quot;,&quot;points&quot;:[[1,1],[2,2],[3,3]]},{&quot;label&quot;:&quot;最小二乘常数&quot;,&quot;points&quot;:[[1,2],[2,2],[3,2]]}]}"></div>
 
 - 每个观测到水平拟合线的竖向差就是残差。
 - 图不能证明目标真的静止；若目标在运动，常数模型本身不合适。
@@ -522,6 +560,10 @@ x=(0,3) 会得到不同输出吗？
 
 </details>
 
+**范式论文 · 1970**　[Singular Value Decomposition and Least Squares Solutions ↗](https://people.duke.edu/~hpgavin/SystemID/References/Golub%2BReinsch-NM-1970.pdf)
+
+把 1、2、3 m 三次测量写成一个全 1 列向量乘未知位置。求最小二乘解，再验证残差向量与这一列正交。 [查看导读与适用范围](../linear-least-squares-residual/index.md#lesson-paper)
+
 **原始资料：**[NumPy least-squares solver](https://numpy.org/doc/stable/reference/generated/numpy.linalg.lstsq.html)
 
 <a id="linear-svd-conditioning"></a>
@@ -558,6 +600,8 @@ x=(0,3) 会得到不同输出吗？
 <figcaption>教学示意，非实测；线性纵轴保留 100 倍差距。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;弱方向的缩放只有 0.01&quot;,&quot;caption&quot;:&quot;教学示意，非实测；线性纵轴保留 100 倍差距。&quot;,&quot;labels&quot;:[&quot;σ1&quot;,&quot;σ2&quot;],&quot;values&quot;:[1,0.01],&quot;axis_label&quot;:&quot;奇异值 (无量纲)&quot;,&quot;note&quot;:&quot;柱表示 A 的方向缩放，不是训练准确率；逆运算使用其倒数。&quot;}"></div>
+
 - 第二根柱几乎贴近零，意味着反解特别敏感，而不是这一方向完全不存在。
 - 条件数取决于变量缩放；混用不同单位时应先合理无量纲化。
 
@@ -591,6 +635,10 @@ x=(0,3) 会得到不同输出吗？
 第二输出恒为零；非零第二目标不可精确满足，零目标则无法唯一确定第二输入。
 
 </details>
+
+**范式论文 · 1970**　[Singular Value Decomposition and Least Squares Solutions ↗](https://people.duke.edu/~hpgavin/SystemID/References/Golub%2BReinsch-NM-1970.pdf)
+
+在对角元为 1 和 0.01 的系统中，分别给观测第一项和第二项加 0.001。记录解的改变量，解释放大倍数与奇异值的关系。 [查看导读与适用范围](../linear-svd-conditioning/index.md#lesson-paper)
 
 **原始资料：**[NumPy SVD](https://numpy.org/doc/stable/reference/generated/numpy.linalg.svd.html)
 

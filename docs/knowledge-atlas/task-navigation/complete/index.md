@@ -59,6 +59,8 @@ Navigation and mobile embodied agents · 本页拆成 **5 个小知识点**。
 <figcaption>教学栅格图，非真实导航地图。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;三种地图状态不要混合&quot;,&quot;caption&quot;:&quot;教学栅格图，非真实导航地图。&quot;,&quot;values&quot;:[[0,0,-1],[0,1,-1],[0,0,-1]],&quot;row_labels&quot;:[&quot;上&quot;,&quot;中&quot;,&quot;下&quot;],&quot;column_labels&quot;:[&quot;左&quot;,&quot;中&quot;,&quot;右&quot;],&quot;note&quot;:&quot;0=已知空闲，1=占据，−1=未知；数值不是统一概率刻度。&quot;}"></div>
+
 - 右列负值只表示未知，不表示更安全或更低碰撞概率。
 - 一个格子的状态不能表达窄障碍细节，分辨率仍是限制。
 
@@ -93,6 +95,10 @@ Navigation and mobile embodied agents · 本页拆成 **5 个小知识点**。
 会把未观测伪装成已确认空闲，之后无法辨别规划依赖了哪些假设。
 
 </details>
+
+**范式论文 · 2019**　[Efficient Dense Frontier Detection for 2D Graph SLAM Based on Occupancy Grid Submaps ↗](https://arxiv.org/abs/1902.11061)
+
+画一张三色小栅格。只标出与未知区相邻的已知空闲格，再解释把未知格填为空闲格后边界为何消失。 [查看导读与适用范围](../navigation-occupancy-unknown/index.md#lesson-paper)
 
 **原始资料：**[Nav2：Inflation Layer Parameters](https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/costmap_2d/costmap_plugins/inflation/)
 
@@ -129,6 +135,8 @@ Navigation and mobile embodied agents · 本页拆成 **5 个小知识点**。
 </picture>
 <figcaption>教学固定比例里程计误差。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;平滑曲线也能逐渐偏离&quot;,&quot;caption&quot;:&quot;教学固定比例里程计误差。&quot;,&quot;x_label&quot;:&quot;真实距离（m）&quot;,&quot;y_label&quot;:&quot;里程计距离（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;理想&quot;,&quot;points&quot;:[[0,0],[5,5],[10,10]]},{&quot;label&quot;:&quot;高估1%&quot;,&quot;points&quot;:[[0,0],[5,5.05],[10,10.1]]}]}"></div>
 
 - 两条线都平滑，终点差才揭示累计偏差。
 - 实际误差还受打滑、转弯和地面变化影响，不一定固定比例。
@@ -168,6 +176,10 @@ Navigation and mobile embodied agents · 本页拆成 **5 个小知识点**。
 
 </details>
 
+**范式论文 · 2019**　[Efficient Dense Frontier Detection for 2D Graph SLAM Based on Occupancy Grid Submaps ↗](https://arxiv.org/abs/1902.11061)
+
+模拟一次回到原点但里程计仍有偏差的回环。区分需要更新的子图位姿和子图内部的测量。 [查看导读与适用范围](../navigation-odometry-drift/index.md#lesson-paper)
+
 **原始资料：**[ROS REP-103：单位与坐标约定](https://github.com/ros-infrastructure/rep/blob/master/rep-0103.rst) · [Sim-to-Real：Learning Agile Locomotion 原论文](https://arxiv.org/abs/1804.10332)
 
 <a id="navigation-footprint-inflation"></a>
@@ -204,6 +216,8 @@ Navigation and mobile embodied agents · 本页拆成 **5 个小知识点**。
 <figcaption>教学圆形机器人居中通过门。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;门缝间隙与误差预算&quot;,&quot;caption&quot;:&quot;教学圆形机器人居中通过门。&quot;,&quot;labels&quot;:[&quot;每侧间隙&quot;,&quot;定位误差界&quot;],&quot;values&quot;:[0.1,0.12],&quot;axis_label&quot;:&quot;横向距离（m）&quot;,&quot;note&quot;:&quot;车直径0.6 m，门宽0.8 m；误差界为题设。&quot;}"></div>
+
 - 误差柱超过间隙柱，意味着该模型无法保证无碰撞。
 - 不等式通过也只对列出的误差模型有效。
 
@@ -237,6 +251,10 @@ Navigation and mobile embodied agents · 本页拆成 **5 个小知识点**。
 居中间隙0.15 m，扣0.12 m误差剩0.03 m；仍未包含其他未建模误差。
 
 </details>
+
+**范式论文 · 1997**　[The Dynamic Window Approach to Collision Avoidance ↗](https://publications.ri.cmu.edu/the-dynamic-window-approach-to-collision-avoidance)
+
+用同一条中心线比较两个不同半径的圆形底盘。标出轮廓变化使哪条速度候选失效。 [查看导读与适用范围](../navigation-footprint-inflation/index.md#lesson-paper)
 
 **原始资料：**[Nav2：Inflation Layer Parameters](https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/costmap_2d/costmap_plugins/inflation/)
 
@@ -274,6 +292,8 @@ Navigation and mobile embodied agents · 本页拆成 **5 个小知识点**。
 <figcaption>教学分层导航仲裁。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;路线建议服从新鲜障碍信息&quot;,&quot;caption&quot;:&quot;教学分层导航仲裁。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;全局路线&quot;,&quot;detail&quot;:&quot;前往目标，剩6 m&quot;},{&quot;label&quot;:&quot;局部新观测&quot;,&quot;detail&quot;:&quot;行人在前方0.5 m&quot;},{&quot;label&quot;:&quot;命令仲裁&quot;,&quot;detail&quot;:&quot;停止优先于前进&quot;},{&quot;label&quot;:&quot;恢复或重规划&quot;,&quot;detail&quot;:&quot;依照进度与预算&quot;}]}"></div>
+
 - 路线目标没有消失，但当前执行命令会改变。
 - 图没有提供停止距离保证，需另查延迟和制动能力。
 
@@ -297,6 +317,10 @@ Navigation and mobile embodied agents · 本页拆成 **5 个小知识点**。
 不应；达到进度或等待门限后，应把阻塞信息反馈给全局层。
 
 </details>
+
+**范式论文 · 1997**　[The Dynamic Window Approach to Collision Avoidance ↗](https://publications.ri.cmu.edu/the-dynamic-window-approach-to-collision-avoidance)
+
+画一个 U 形障碍，分别标出全局绕行方向和当前周期可选的速度，解释二者为何可能冲突。 [查看导读与适用范围](../navigation-global-local/index.md#lesson-paper)
 
 **原始资料：**[Nav2：Collision Monitor Node](https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/collision_monitor/configuring_collision_monitor_node/) · [LaValle：Planning Algorithms](https://www.lavalle.pl/planning/)
 
@@ -334,6 +358,8 @@ Navigation and mobile embodied agents · 本页拆成 **5 个小知识点**。
 <figcaption>教学理想模型，不替代硬件制动测试。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;停车距离由两段组成&quot;,&quot;caption&quot;:&quot;教学理想模型，不替代硬件制动测试。&quot;,&quot;labels&quot;:[&quot;反应段&quot;,&quot;制动段&quot;,&quot;总距离&quot;],&quot;values&quot;:[0.1,0.125,0.225],&quot;axis_label&quot;:&quot;距离（m）&quot;,&quot;note&quot;:&quot;v=0.5 m/s，τ=0.2 s，a=1 m/s²。&quot;}"></div>
+
 - 总距离必须包括前两柱，不能只报告制动段。
 - 实际减速度不是固定常数时，应使用测量轨迹与保守边界。
 
@@ -368,6 +394,10 @@ Navigation and mobile embodied agents · 本页拆成 **5 个小知识点**。
 0.25×0.2+0.25²/2=0.08125 m；反应项线性下降，制动项按速度平方下降。
 
 </details>
+
+**范式论文 · 1997**　[The Dynamic Window Approach to Collision Avoidance ↗](https://publications.ri.cmu.edu/the-dynamic-window-approach-to-collision-avoidance)
+
+在课程算例中给理想制动距离加上 0.1 秒感知延迟对应的行程。比较两次筛选保留的候选。 [查看导读与适用范围](../navigation-stopping-distance/index.md#lesson-paper)
 
 **原始资料：**[Nav2：Collision Monitor Node](https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/collision_monitor/configuring_collision_monitor_node/)
 

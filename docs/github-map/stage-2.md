@@ -20,10 +20,18 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Read the full text](../knowledge-atlas/robot-kinematics/index.md)
 
+[Paper study](../paper-guide-en.md#papers-robot-kinematics)
+
 <details>
 <summary>Forward kinematics of a planar arm</summary>
 
 - [Read the full text](../knowledge-atlas/robot-kinematics/kinematics-planar-fk/index.md)
+
+![Forward kinematics of a planar arm](../assets/knowledge-atlas/kinematics-planar-fk.svg)
+
+**Try it**　Set both joints to 45° and compose the transforms. How much extra horizontal reach would you predict by using 45° as the second link’s global angle?
+
+**Paper**　[A Kinematic Notation for Lower-Pair Mechanisms Based on Matrices ↗](https://doi.org/10.1115/1.4011045)
 
 - [Prerequisites](../knowledge-atlas/robot-kinematics/kinematics-planar-fk/index.md#lesson-prerequisites)
 
@@ -37,6 +45,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/robot-kinematics/kinematics-planar-fk/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/robot-kinematics/kinematics-planar-fk/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/robot-kinematics/kinematics-planar-fk/index.md#lesson-sources)
 
 </details>
@@ -45,6 +55,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Velocity Jacobian</summary>
 
 - [Read the full text](../knowledge-atlas/robot-kinematics/kinematics-jacobian-columns/index.md)
+
+![Velocity Jacobian](../assets/knowledge-atlas/kinematics-jacobian-columns.svg)
+
+**Try it**　At the right-angle pose, turn one joint at a time at 1 rad/s. Sketch the tip velocities and match them to the two Jacobian columns.
+
+**Paper**　[Manipulability of Robotic Mechanisms ↗](https://doi.org/10.1177/027836498500400201)
 
 - [Prerequisites](../knowledge-atlas/robot-kinematics/kinematics-jacobian-columns/index.md#lesson-prerequisites)
 
@@ -58,6 +74,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/robot-kinematics/kinematics-jacobian-columns/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/robot-kinematics/kinematics-jacobian-columns/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/robot-kinematics/kinematics-jacobian-columns/index.md#lesson-sources)
 
 </details>
@@ -66,6 +84,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Inverse kinematics and reachability</summary>
 
 - [Read the full text](../knowledge-atlas/robot-kinematics/kinematics-ik-reachability/index.md)
+
+![Inverse kinematics and reachability](../assets/knowledge-atlas/kinematics-ik-reachability.svg)
+
+**Try it**　Substitute the elbow-up and elbow-down solutions into forward kinematics. Compare tip positions and orientations. Does position alone select one solution?
+
+**Paper**　[A Kinematic Notation for Lower-Pair Mechanisms Based on Matrices ↗](https://doi.org/10.1115/1.4011045)
 
 - [Prerequisites](../knowledge-atlas/robot-kinematics/kinematics-ik-reachability/index.md#lesson-prerequisites)
 
@@ -79,6 +103,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/robot-kinematics/kinematics-ik-reachability/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/robot-kinematics/kinematics-ik-reachability/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/robot-kinematics/kinematics-ik-reachability/index.md#lesson-sources)
 
 </details>
@@ -87,6 +113,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Kinematic singularity</summary>
 
 - [Read the full text](../knowledge-atlas/robot-kinematics/kinematics-singularity-local/index.md)
+
+![Kinematic singularity](../assets/knowledge-atlas/kinematics-singularity-local.svg)
+
+**Try it**　Straighten the elbow and sketch the velocity ellipse collapsing to a line. Identify the missing instantaneous direction and explain how bending the elbow restores it.
+
+**Paper**　[Manipulability of Robotic Mechanisms ↗](https://doi.org/10.1177/027836498500400201)
 
 - [Prerequisites](../knowledge-atlas/robot-kinematics/kinematics-singularity-local/index.md#lesson-prerequisites)
 
@@ -100,6 +132,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/robot-kinematics/kinematics-singularity-local/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/robot-kinematics/kinematics-singularity-local/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/robot-kinematics/kinematics-singularity-local/index.md#lesson-sources)
 
 </details>
@@ -110,10 +144,18 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Read the full text](../knowledge-atlas/robot-rigid-body-dynamics/index.md)
 
+[Paper study](../paper-guide-en.md#papers-robot-rigid-body-dynamics)
+
 <details>
 <summary>Force, acceleration and state</summary>
 
 - [Read the full text](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-force-acceleration/index.md)
+
+![Force, acceleration and state](../assets/knowledge-atlas/dynamics-force-acceleration.svg)
+
+**Try it**　Treat a slider as a one-joint chain. Combine opposing forces of 6 N and 2 N, then change the mass from 2 to 4 kg. Which output halves?
+
+**Paper**　[The Calculation of Robot Dynamics Using Articulated-Body Inertias ↗](https://doi.org/10.1177/027836498300200102)
 
 - [Prerequisites](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-force-acceleration/index.md#lesson-prerequisites)
 
@@ -127,6 +169,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-force-acceleration/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-force-acceleration/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-force-acceleration/index.md#lesson-sources)
 
 </details>
@@ -135,6 +179,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Mass matrix coupling</summary>
 
 - [Read the full text](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-mass-matrix-coupling/index.md)
+
+![Mass matrix coupling](../assets/knowledge-atlas/dynamics-mass-matrix-coupling.svg)
+
+**Try it**　Ignore gravity and velocity terms. Apply (2, 0) N·m and solve with the full mass matrix and its diagonal approximation. Check the sign at joint two.
+
+**Paper**　[The Calculation of Robot Dynamics Using Articulated-Body Inertias ↗](https://doi.org/10.1177/027836498300200102)
 
 - [Prerequisites](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-mass-matrix-coupling/index.md#lesson-prerequisites)
 
@@ -148,6 +198,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-mass-matrix-coupling/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-mass-matrix-coupling/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-mass-matrix-coupling/index.md#lesson-sources)
 
 </details>
@@ -156,6 +208,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Integration and energy diagnostics</summary>
 
 - [Read the full text](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-integration-energy/index.md)
+
+![Integration and energy diagnostics](../assets/knowledge-atlas/dynamics-integration-energy.svg)
+
+**Try it**　Compare explicit Euler and Verlet on the same undamped oscillator. Halve the step at fixed duration and plot energy error to distinguish drift from bounded oscillation.
+
+**Paper**　[Geometric numerical integration illustrated by the Störmer–Verlet method ↗](https://doi.org/10.1017/S0962492902000144)
 
 - [Prerequisites](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-integration-energy/index.md#lesson-prerequisites)
 
@@ -169,6 +227,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-integration-energy/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-integration-energy/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-integration-energy/index.md#lesson-sources)
 
 </details>
@@ -177,6 +237,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Inverse dynamics and gravity compensation</summary>
 
 - [Read the full text](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-inverse-gravity/index.md)
+
+![Inverse dynamics and gravity compensation](../assets/knowledge-atlas/dynamics-inverse-gravity.svg)
+
+**Try it**　Switch a 2 kg load from steady ascent to 1 m/s² upward acceleration. Separate gravity from inertia. What acceleration is attainable with a 20 N force limit?
+
+**Paper**　[On-Line Computational Scheme for Mechanical Manipulators ↗](https://doi.org/10.1115/1.3149599)
 
 - [Prerequisites](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-inverse-gravity/index.md#lesson-prerequisites)
 
@@ -190,6 +256,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-inverse-gravity/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-inverse-gravity/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-inverse-gravity/index.md#lesson-sources)
 
 </details>
@@ -200,10 +268,18 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Read the full text](../knowledge-atlas/robot-contact-friction/index.md)
 
+[Paper study](../paper-guide-en.md#papers-robot-contact-friction)
+
 <details>
 <summary>Unilateral contact and complementarity</summary>
 
 - [Read the full text](../knowledge-atlas/robot-contact-friction/contact-unilateral-constraint/index.md)
+
+![Unilateral contact and complementarity](../assets/knowledge-atlas/contact-unilateral-constraint.svg)
+
+**Try it**　Sketch separation, unloaded touching and loaded contact. Fill in the gap and normal force for each. Which two allow zero gap?
+
+**Paper**　[A direct method for trajectory optimization of rigid bodies through contact ↗](https://doi.org/10.1177/0278364913506757)
 
 - [Prerequisites](../knowledge-atlas/robot-contact-friction/contact-unilateral-constraint/index.md#lesson-prerequisites)
 
@@ -217,6 +293,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/robot-contact-friction/contact-unilateral-constraint/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/robot-contact-friction/contact-unilateral-constraint/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/robot-contact-friction/contact-unilateral-constraint/index.md#lesson-sources)
 
 </details>
@@ -225,6 +303,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Coulomb friction cone</summary>
 
 - [Read the full text](../knowledge-atlas/robot-contact-friction/contact-friction-cone/index.md)
+
+![Coulomb friction cone](../assets/knowledge-atlas/contact-friction-cone.svg)
+
+**Try it**　Use a 10 N normal force and friction coefficient 0.5. Plot tangential demands of 2, 5 and 6 N. Which sit inside, on and outside the cone?
+
+**Paper**　[A direct method for trajectory optimization of rigid bodies through contact ↗](https://doi.org/10.1177/0278364913506757)
 
 - [Prerequisites](../knowledge-atlas/robot-contact-friction/contact-friction-cone/index.md#lesson-prerequisites)
 
@@ -238,6 +322,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/robot-contact-friction/contact-friction-cone/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/robot-contact-friction/contact-friction-cone/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/robot-contact-friction/contact-friction-cone/index.md#lesson-sources)
 
 </details>
@@ -246,6 +332,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Grasp force balance</summary>
 
 - [Read the full text](../knowledge-atlas/robot-contact-friction/contact-pinch-force-balance/index.md)
+
+![Grasp force balance](../assets/knowledge-atlas/contact-pinch-force-balance.svg)
+
+**Try it**　Draw a friction cone at each fingertip. Shift the center of mass 20 mm right at fixed weight and use moment balance to identify the first overloaded finger.
+
+**Paper**　[A direct method for trajectory optimization of rigid bodies through contact ↗](https://doi.org/10.1177/0278364913506757)
 
 - [Prerequisites](../knowledge-atlas/robot-contact-friction/contact-pinch-force-balance/index.md#lesson-prerequisites)
 
@@ -259,6 +351,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/robot-contact-friction/contact-pinch-force-balance/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/robot-contact-friction/contact-pinch-force-balance/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/robot-contact-friction/contact-pinch-force-balance/index.md#lesson-sources)
 
 </details>
@@ -267,6 +361,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Contact, lift and retention evidence</summary>
 
 - [Read the full text](../knowledge-atlas/robot-contact-friction/contact-retention-evidence/index.md)
+
+![Contact, lift and retention evidence](../assets/knowledge-atlas/contact-retention-evidence.svg)
+
+**Try it**　Score a lift followed by a drop at contact, lift and post-transport retention. Which failure is hidden by a maximum-height metric?
+
+**Paper**　[Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics ↗](https://arxiv.org/abs/1703.09312)
 
 - [Prerequisites](../knowledge-atlas/robot-contact-friction/contact-retention-evidence/index.md#lesson-prerequisites)
 
@@ -280,6 +380,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/robot-contact-friction/contact-retention-evidence/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/robot-contact-friction/contact-retention-evidence/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/robot-contact-friction/contact-retention-evidence/index.md#lesson-sources)
 
 </details>
@@ -290,10 +392,18 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Read the full text](../knowledge-atlas/robot-actuation-transmission/index.md)
 
+[Paper study](../paper-guide-en.md#papers-robot-actuation-transmission)
+
 <details>
 <summary>Gearing and power</summary>
 
 - [Read the full text](../knowledge-atlas/robot-actuation-transmission/actuation-gear-power/index.md)
+
+![Gearing and power](../assets/knowledge-atlas/actuation-gear-power.svg)
+
+**Try it**　With efficiency 0.8 and ratio 10, compute output torque and speed, then multiply them. Does power change if the ratio doubles at fixed efficiency?
+
+**Paper**　[Proprioceptive Actuator Design in the MIT Cheetah: Impact Mitigation and High-Bandwidth Physical Interaction for Dynamic Legged Robots ↗](https://doi.org/10.1109/TRO.2016.2640183)
 
 - [Prerequisites](../knowledge-atlas/robot-actuation-transmission/actuation-gear-power/index.md#lesson-prerequisites)
 
@@ -307,6 +417,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/robot-actuation-transmission/actuation-gear-power/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/robot-actuation-transmission/actuation-gear-power/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/robot-actuation-transmission/actuation-gear-power/index.md#lesson-sources)
 
 </details>
@@ -315,6 +427,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Reflected rotor inertia</summary>
 
 - [Read the full text](../knowledge-atlas/robot-actuation-transmission/actuation-reflected-inertia/index.md)
+
+![Reflected rotor inertia](../assets/knowledge-atlas/actuation-reflected-inertia.svg)
+
+**Try it**　Write rotor kinetic energy at a fixed output speed for ratios 5 and 10. By what factor does joint-side reflected rotor inertia grow?
+
+**Paper**　[Proprioceptive Actuator Design in the MIT Cheetah: Impact Mitigation and High-Bandwidth Physical Interaction for Dynamic Legged Robots ↗](https://doi.org/10.1109/TRO.2016.2640183)
 
 - [Prerequisites](../knowledge-atlas/robot-actuation-transmission/actuation-reflected-inertia/index.md#lesson-prerequisites)
 
@@ -328,6 +446,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/robot-actuation-transmission/actuation-reflected-inertia/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/robot-actuation-transmission/actuation-reflected-inertia/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/robot-actuation-transmission/actuation-reflected-inertia/index.md#lesson-sources)
 
 </details>
@@ -336,6 +456,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Tendon moment arms and underactuation</summary>
 
 - [Read the full text](../knowledge-atlas/robot-actuation-transmission/actuation-tendon-moment-arm/index.md)
+
+![Tendon moment arms and underactuation](../assets/knowledge-atlas/actuation-tendon-moment-arm.svg)
+
+**Try it**　Plot the torque pair for 20 N tension and moment arms of 1 and 2 cm. Can this tendon alone change only the first joint torque?
+
+**Paper**　[Decoupled torque control of tendon-driven fingers with tension management ↗](https://doi.org/10.1177/0278364912468302)
 
 - [Prerequisites](../knowledge-atlas/robot-actuation-transmission/actuation-tendon-moment-arm/index.md#lesson-prerequisites)
 
@@ -349,6 +475,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/robot-actuation-transmission/actuation-tendon-moment-arm/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/robot-actuation-transmission/actuation-tendon-moment-arm/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/robot-actuation-transmission/actuation-tendon-moment-arm/index.md#lesson-sources)
 
 </details>
@@ -357,6 +485,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Actuator saturation</summary>
 
 - [Read the full text](../knowledge-atlas/robot-actuation-transmission/actuation-saturation-contract/index.md)
+
+![Actuator saturation](../assets/knowledge-atlas/actuation-saturation-contract.svg)
+
+**Try it**　Map target torques to tendon tensions. Clip each tension to its upper limit and map back to torques. Compare the torque-vector directions before and after clipping.
+
+**Paper**　[Decoupled torque control of tendon-driven fingers with tension management ↗](https://doi.org/10.1177/0278364912468302)
 
 - [Prerequisites](../knowledge-atlas/robot-actuation-transmission/actuation-saturation-contract/index.md#lesson-prerequisites)
 
@@ -370,6 +504,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/robot-actuation-transmission/actuation-saturation-contract/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/robot-actuation-transmission/actuation-saturation-contract/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/robot-actuation-transmission/actuation-saturation-contract/index.md#lesson-sources)
 
 </details>
@@ -380,10 +516,18 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Read the full text](../knowledge-atlas/system-sensor-models/index.md)
 
+[Paper study](../paper-guide-en.md#papers-system-sensor-models)
+
 <details>
 <summary>Pinhole camera projection</summary>
 
 - [Read the full text](../knowledge-atlas/system-sensor-models/sensor-pinhole-projection/index.md)
+
+![Pinhole camera projection](../assets/knowledge-atlas/sensor-pinhole-projection.svg)
+
+**Try it**　Keep the intrinsics, X and Y fixed. Double Z from 2 to 4 m. Does the pixel coordinate halve, or its offset from the principal point?
+
+**Paper**　[Accuracy and Resolution of Kinect Depth Data for Indoor Mapping Applications ↗](https://doi.org/10.3390/s120201437)
 
 - [Prerequisites](../knowledge-atlas/system-sensor-models/sensor-pinhole-projection/index.md#lesson-prerequisites)
 
@@ -397,6 +541,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/system-sensor-models/sensor-pinhole-projection/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/system-sensor-models/sensor-pinhole-projection/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/system-sensor-models/sensor-pinhole-projection/index.md#lesson-sources)
 
 </details>
@@ -405,6 +551,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Depth versus range</summary>
 
 - [Read the full text](../knowledge-atlas/system-sensor-models/sensor-depth-versus-range/index.md)
+
+![Depth versus range](../assets/knowledge-atlas/sensor-depth-versus-range.svg)
+
+**Try it**　Draw the axial depth and ray length for (0.6, 0, 0.8) m. If the ray length replaces Z in back-projection, how far does X shift?
+
+**Paper**　[Accuracy and Resolution of Kinect Depth Data for Indoor Mapping Applications ↗](https://doi.org/10.3390/s120201437)
 
 - [Prerequisites](../knowledge-atlas/system-sensor-models/sensor-depth-versus-range/index.md#lesson-prerequisites)
 
@@ -418,7 +570,67 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/system-sensor-models/sensor-depth-versus-range/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/system-sensor-models/sensor-depth-versus-range/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/system-sensor-models/sensor-depth-versus-range/index.md#lesson-sources)
+
+</details>
+
+<details>
+<summary>Point clouds from depth images</summary>
+
+- [Read the full text](../knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md)
+
+![Point clouds from depth images](../assets/knowledge-atlas/sensor-point-cloud.svg)
+
+**Try it**　Use X and Y as two toy feature channels. Take the maximum of each over all nine points. Repeat after shuffling the rows, then after removing the three rightmost points. Which operation changes the result?
+
+**Paper**　[PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation ↗](https://arxiv.org/abs/1612.00593)
+
+- [Prerequisites](../knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md#lesson-prerequisites)
+
+- [Principle](../knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md#lesson-principle)
+
+- [Worked example](../knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md#lesson-example)
+
+- [Diagram](../knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md#lesson-diagram)
+
+- [Misconception](../knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md#lesson-misconception)
+
+- [Self-check](../knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md#lesson-self-check)
+
+- [Paper and exercise](../knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md#lesson-paper)
+
+- [Primary sources](../knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md#lesson-sources)
+
+</details>
+
+<details>
+<summary>Triangle meshes and face orientation</summary>
+
+- [Read the full text](../knowledge-atlas/system-sensor-models/sensor-triangle-mesh/index.md)
+
+![Triangle meshes and face orientation](../assets/knowledge-atlas/sensor-triangle-mesh.svg)
+
+**Try it**　Circle the near-face diagonal 0–2. List its four neighboring edges from the face table, then switch to diagonal 1–3. Which edges remain? Why can the vertex coordinates alone not identify the chosen diagonal?
+
+**Paper**　[MeshCNN: A Network with an Edge ↗](https://arxiv.org/abs/1809.05910)
+
+- [Prerequisites](../knowledge-atlas/system-sensor-models/sensor-triangle-mesh/index.md#lesson-prerequisites)
+
+- [Principle](../knowledge-atlas/system-sensor-models/sensor-triangle-mesh/index.md#lesson-principle)
+
+- [Worked example](../knowledge-atlas/system-sensor-models/sensor-triangle-mesh/index.md#lesson-example)
+
+- [Diagram](../knowledge-atlas/system-sensor-models/sensor-triangle-mesh/index.md#lesson-diagram)
+
+- [Misconception](../knowledge-atlas/system-sensor-models/sensor-triangle-mesh/index.md#lesson-misconception)
+
+- [Self-check](../knowledge-atlas/system-sensor-models/sensor-triangle-mesh/index.md#lesson-self-check)
+
+- [Paper and exercise](../knowledge-atlas/system-sensor-models/sensor-triangle-mesh/index.md#lesson-paper)
+
+- [Primary sources](../knowledge-atlas/system-sensor-models/sensor-triangle-mesh/index.md#lesson-sources)
 
 </details>
 
@@ -426,6 +638,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Bias and measurement noise</summary>
 
 - [Read the full text](../knowledge-atlas/system-sensor-models/sensor-bias-noise/index.md)
+
+![Bias and measurement noise](../assets/knowledge-atlas/sensor-bias-noise.svg)
+
+**Try it**　Subtract 0.10 m from each of the three readings. Track the mean and standard deviation. Can the dispersion plotted in Figure 10 reveal a constant bias on its own?
+
+**Paper**　[Accuracy and Resolution of Kinect Depth Data for Indoor Mapping Applications ↗](https://doi.org/10.3390/s120201437)
 
 - [Prerequisites](../knowledge-atlas/system-sensor-models/sensor-bias-noise/index.md#lesson-prerequisites)
 
@@ -439,6 +657,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/system-sensor-models/sensor-bias-noise/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/system-sensor-models/sensor-bias-noise/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/system-sensor-models/sensor-bias-noise/index.md#lesson-sources)
 
 </details>
@@ -447,6 +667,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Sampling and aliasing</summary>
 
 - [Read the full text](../knowledge-atlas/system-sensor-models/sensor-sampling-aliasing/index.md)
+
+![Sampling and aliasing](../assets/knowledge-atlas/sensor-sampling-aliasing.svg)
+
+**Try it**　Sample a zero-phase 10 Hz sine from time zero at 10, 20 and 40 Hz. List the first four samples and explain why the boundary rate can also yield all zeros.
+
+**Paper**　[Communication in the Presence of Noise ↗](https://doi.org/10.1109/JRPROC.1949.232969)
 
 - [Prerequisites](../knowledge-atlas/system-sensor-models/sensor-sampling-aliasing/index.md#lesson-prerequisites)
 
@@ -460,6 +686,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/system-sensor-models/sensor-sampling-aliasing/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/system-sensor-models/sensor-sampling-aliasing/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/system-sensor-models/sensor-sampling-aliasing/index.md#lesson-sources)
 
 </details>
@@ -470,10 +698,18 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Read the full text](../knowledge-atlas/system-calibration-synchronization/index.md)
 
+[Paper study](../paper-guide-en.md#papers-system-calibration-synchronization)
+
 <details>
 <summary>Intrinsic calibration and image resizing</summary>
 
 - [Read the full text](../knowledge-atlas/system-calibration-synchronization/calibration-intrinsics-resize/index.md)
+
+![Intrinsic calibration and image resizing](../assets/knowledge-atlas/calibration-intrinsics-resize.svg)
+
+**Try it**　Use a direct 0.5 pixel-coordinate scaling convention. Scale focal lengths and the principal point, then verify that one 3D point projects to half its original coordinates.
+
+**Paper**　[A Flexible New Technique for Camera Calibration ↗](https://doi.org/10.1109/34.888718)
 
 - [Prerequisites](../knowledge-atlas/system-calibration-synchronization/calibration-intrinsics-resize/index.md#lesson-prerequisites)
 
@@ -487,6 +723,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/system-calibration-synchronization/calibration-intrinsics-resize/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/system-calibration-synchronization/calibration-intrinsics-resize/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/system-calibration-synchronization/calibration-intrinsics-resize/index.md#lesson-sources)
 
 </details>
@@ -495,6 +733,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Extrinsic calibration and observability</summary>
 
 - [Read the full text](../knowledge-atlas/system-calibration-synchronization/calibration-extrinsic-observability/index.md)
+
+![Extrinsic calibration and observability](../assets/knowledge-atlas/calibration-extrinsic-observability.svg)
+
+**Try it**　Keep one 2D point correspondence and fit a translation for each of two rotations. Add a second distinct correspondence. Which freedom disappears?
+
+**Paper**　[Unified temporal and spatial calibration for multi-sensor systems ↗](https://doi.org/10.1109/IROS.2013.6696514)
 
 - [Prerequisites](../knowledge-atlas/system-calibration-synchronization/calibration-extrinsic-observability/index.md#lesson-prerequisites)
 
@@ -508,6 +752,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/system-calibration-synchronization/calibration-extrinsic-observability/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/system-calibration-synchronization/calibration-extrinsic-observability/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/system-calibration-synchronization/calibration-extrinsic-observability/index.md#lesson-sources)
 
 </details>
@@ -516,6 +762,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Acquisition time and synchronization</summary>
 
 - [Read the full text](../knowledge-atlas/system-calibration-synchronization/calibration-timestamp-alignment/index.md)
+
+![Acquisition time and synchronization](../assets/knowledge-atlas/calibration-timestamp-alignment.svg)
+
+**Try it**　Order camera and encoder readings by arrival and then capture time. Compute both signed offsets. Which timestamps belong in trajectory interpolation?
+
+**Paper**　[Unified temporal and spatial calibration for multi-sensor systems ↗](https://doi.org/10.1109/IROS.2013.6696514)
 
 - [Prerequisites](../knowledge-atlas/system-calibration-synchronization/calibration-timestamp-alignment/index.md#lesson-prerequisites)
 
@@ -529,6 +781,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/system-calibration-synchronization/calibration-timestamp-alignment/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/system-calibration-synchronization/calibration-timestamp-alignment/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/system-calibration-synchronization/calibration-timestamp-alignment/index.md#lesson-sources)
 
 </details>
@@ -537,6 +791,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Reprojection error and held-out validation</summary>
 
 - [Read the full text](../knowledge-atlas/system-calibration-synchronization/calibration-reprojection-validation/index.md)
+
+![Reprojection error and held-out validation](../assets/knowledge-atlas/calibration-reprojection-validation.svg)
+
+**Try it**　Double the target square size and every view’s translation. Check whether normalized projections change. Design a held-out measurement using a ruler and a new view.
+
+**Paper**　[A Flexible New Technique for Camera Calibration ↗](https://doi.org/10.1109/34.888718)
 
 - [Prerequisites](../knowledge-atlas/system-calibration-synchronization/calibration-reprojection-validation/index.md#lesson-prerequisites)
 
@@ -550,6 +810,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/system-calibration-synchronization/calibration-reprojection-validation/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/system-calibration-synchronization/calibration-reprojection-validation/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/system-calibration-synchronization/calibration-reprojection-validation/index.md#lesson-sources)
 
 </details>
@@ -560,10 +822,18 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Read the full text](../knowledge-atlas/system-state-estimation/index.md)
 
+[Paper study](../paper-guide-en.md#papers-system-state-estimation)
+
 <details>
 <summary>Motion prediction</summary>
 
 - [Read the full text](../knowledge-atlas/system-state-estimation/estimate-motion-prediction/index.md)
+
+![Motion prediction](../assets/knowledge-atlas/estimate-motion-prediction.svg)
+
+**Try it**　Skip one measurement in the scalar model with known constant velocity. Add the same process variance Q per step. Compute position and variance before the next reading.
+
+**Paper**　[A New Approach to Linear Filtering and Prediction Problems ↗](https://doi.org/10.1115/1.3662552)
 
 - [Prerequisites](../knowledge-atlas/system-state-estimation/estimate-motion-prediction/index.md#lesson-prerequisites)
 
@@ -577,6 +847,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/system-state-estimation/estimate-motion-prediction/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/system-state-estimation/estimate-motion-prediction/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/system-state-estimation/estimate-motion-prediction/index.md#lesson-sources)
 
 </details>
@@ -585,6 +857,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Innovation and residual</summary>
 
 - [Read the full text](../knowledge-atlas/system-state-estimation/estimate-innovation/index.md)
+
+![Innovation and residual](../assets/knowledge-atlas/estimate-innovation.svg)
+
+**Try it**　Subtract the prediction from each measurement and divide by the innovation standard deviation. Compare these scores with residuals in meters. Why report uncertainty too?
+
+**Paper**　[A New Approach to Linear Filtering and Prediction Problems ↗](https://doi.org/10.1115/1.3662552)
 
 - [Prerequisites](../knowledge-atlas/system-state-estimation/estimate-innovation/index.md#lesson-prerequisites)
 
@@ -598,6 +876,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/system-state-estimation/estimate-innovation/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/system-state-estimation/estimate-innovation/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/system-state-estimation/estimate-innovation/index.md#lesson-sources)
 
 </details>
@@ -606,6 +886,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Scalar Kalman gain</summary>
 
 - [Read the full text](../knowledge-atlas/system-state-estimation/estimate-kalman-gain/index.md)
+
+![Scalar Kalman gain](../assets/knowledge-atlas/estimate-kalman-gain.svg)
+
+**Try it**　Swap prior variance 0.04 and measurement variance 0.01, keeping the two positions fixed. Recompute the gain and updated position. Which endpoint is closer now?
+
+**Paper**　[A New Approach to Linear Filtering and Prediction Problems ↗](https://doi.org/10.1115/1.3662552)
 
 - [Prerequisites](../knowledge-atlas/system-state-estimation/estimate-kalman-gain/index.md#lesson-prerequisites)
 
@@ -619,6 +905,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/system-state-estimation/estimate-kalman-gain/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/system-state-estimation/estimate-kalman-gain/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/system-state-estimation/estimate-kalman-gain/index.md#lesson-sources)
 
 </details>
@@ -627,6 +915,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Observability</summary>
 
 - [Read the full text](../knowledge-atlas/system-state-estimation/estimate-observability/index.md)
+
+![Observability](../assets/knowledge-atlas/estimate-observability.svg)
+
+**Try it**　Use two position observations in a constant-velocity model, first one second apart and then simultaneous. Write the two observation equations. When is velocity uniquely determined?
+
+**Paper**　[Observing the State of a Linear System ↗](https://doi.org/10.1109/TME.1964.4323124)
 
 - [Prerequisites](../knowledge-atlas/system-state-estimation/estimate-observability/index.md#lesson-prerequisites)
 
@@ -640,6 +934,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/system-state-estimation/estimate-observability/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/system-state-estimation/estimate-observability/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/system-state-estimation/estimate-observability/index.md#lesson-sources)
 
 </details>
@@ -650,10 +946,18 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Read the full text](../knowledge-atlas/system-feedback-control/index.md)
 
+[Paper study](../paper-guide-en.md#papers-system-feedback-control)
+
 <details>
 <summary>Negative feedback</summary>
 
 - [Read the full text](../knowledge-atlas/system-feedback-control/control-negative-feedback/index.md)
+
+![Negative feedback](../assets/knowledge-atlas/control-negative-feedback.svg)
+
+**Try it**　Starting from the same value, simulate two steps with reference minus measurement and then the opposite sign. Which wiring reduces absolute error?
+
+**Paper**　[The future of PID control ↗](https://doi.org/10.1016/S0967-0661%2801%2900062-4)
 
 - [Prerequisites](../knowledge-atlas/system-feedback-control/control-negative-feedback/index.md#lesson-prerequisites)
 
@@ -667,6 +971,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/system-feedback-control/control-negative-feedback/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/system-feedback-control/control-negative-feedback/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/system-feedback-control/control-negative-feedback/index.md#lesson-sources)
 
 </details>
@@ -675,6 +981,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Proportional derivative control</summary>
 
 - [Read the full text](../knowledge-atlas/system-feedback-control/control-pd-damping/index.md)
+
+![Proportional derivative control](../assets/knowledge-atlas/control-pd-damping.svg)
+
+**Try it**　Fix the target and position. Reverse velocity from 0.2 to −0.2 m/s. Compute the proportional and damping forces separately. Which one reverses sign?
+
+**Paper**　[The future of PID control ↗](https://doi.org/10.1016/S0967-0661%2801%2900062-4)
 
 - [Prerequisites](../knowledge-atlas/system-feedback-control/control-pd-damping/index.md#lesson-prerequisites)
 
@@ -688,6 +1000,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/system-feedback-control/control-pd-damping/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/system-feedback-control/control-pd-damping/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/system-feedback-control/control-pd-damping/index.md#lesson-sources)
 
 </details>
@@ -696,6 +1010,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Actuator saturation</summary>
 
 - [Read the full text](../knowledge-atlas/system-feedback-control/control-actuator-saturation/index.md)
+
+![Actuator saturation](../assets/knowledge-atlas/control-actuator-saturation.svg)
+
+**Try it**　Tabulate requested and clipped force and their difference for all five commands. With an integrator added, when would continued accumulation deserve scrutiny?
+
+**Paper**　[Integrator Windup and How to Avoid It ↗](https://doi.org/10.23919/ACC.1989.4790464)
 
 - [Prerequisites](../knowledge-atlas/system-feedback-control/control-actuator-saturation/index.md#lesson-prerequisites)
 
@@ -709,6 +1029,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/system-feedback-control/control-actuator-saturation/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/system-feedback-control/control-actuator-saturation/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/system-feedback-control/control-actuator-saturation/index.md#lesson-sources)
 
 </details>
@@ -717,6 +1039,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Trajectory time scaling</summary>
 
 - [Read the full text](../knowledge-atlas/system-feedback-control/control-trajectory-time-scaling/index.md)
+
+![Trajectory time scaling](../assets/knowledge-atlas/control-trajectory-time-scaling.svg)
+
+**Try it**　Keep the normalized path and shorten its duration from 2 s to 1 s. At equal path progress, calculate the speed and acceleration factors and list actuator limits to recheck.
+
+**Paper**　[Time-Optimal Control of Robotic Manipulators Along Specified Paths ↗](https://doi.org/10.1177/027836498500400301)
 
 - [Prerequisites](../knowledge-atlas/system-feedback-control/control-trajectory-time-scaling/index.md#lesson-prerequisites)
 
@@ -730,6 +1058,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/system-feedback-control/control-trajectory-time-scaling/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/system-feedback-control/control-trajectory-time-scaling/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/system-feedback-control/control-trajectory-time-scaling/index.md#lesson-sources)
 
 </details>
@@ -740,10 +1070,18 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Read the full text](../knowledge-atlas/system-force-compliance/index.md)
 
+[Paper study](../paper-guide-en.md#papers-system-force-compliance)
+
 <details>
 <summary>Impedance control</summary>
 
 - [Read the full text](../knowledge-atlas/system-force-compliance/force-impedance-spring/index.md)
+
+![Impedance control](../assets/knowledge-atlas/force-impedance-spring.svg)
+
+**Try it**　Raise stiffness from 100 to 200 N/m at a fixed 0.02 m displacement and zero speed. Compute the restoring force magnitudes and draw their directions.
+
+**Paper**　[Impedance Control: An Approach to Manipulation: Part I—Theory ↗](https://doi.org/10.1115/1.3140702)
 
 - [Prerequisites](../knowledge-atlas/system-force-compliance/force-impedance-spring/index.md#lesson-prerequisites)
 
@@ -757,6 +1095,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/system-force-compliance/force-impedance-spring/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/system-force-compliance/force-impedance-spring/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/system-force-compliance/force-impedance-spring/index.md#lesson-sources)
 
 </details>
@@ -765,6 +1105,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Admittance control</summary>
 
 - [Read the full text](../knowledge-atlas/system-force-compliance/force-admittance-motion/index.md)
+
+![Admittance control](../assets/knowledge-atlas/force-admittance-motion.svg)
+
+**Try it**　Apply a constant 2 N to the virtual mass. Find acceleration from rest and the steady speed at which damping balances force. Which changes if only mass doubles?
+
+**Paper**　[Impedance Control: An Approach to Manipulation: Part I—Theory ↗](https://doi.org/10.1115/1.3140702)
 
 - [Prerequisites](../knowledge-atlas/system-force-compliance/force-admittance-motion/index.md#lesson-prerequisites)
 
@@ -778,6 +1124,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/system-force-compliance/force-admittance-motion/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/system-force-compliance/force-admittance-motion/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/system-force-compliance/force-admittance-motion/index.md#lesson-sources)
 
 </details>
@@ -786,6 +1134,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Hybrid motion-force control</summary>
 
 - [Read the full text](../knowledge-atlas/system-force-compliance/force-hybrid-directions/index.md)
+
+![Hybrid motion-force control](../assets/knowledge-atlas/force-hybrid-directions.svg)
+
+**Try it**　Sketch a wiping path on a slope with tangential velocity and normal contact force. Where does coupling appear if the controller keeps horizontal and vertical world axes?
+
+**Paper**　[Hybrid Position/Force Control of Manipulators ↗](https://doi.org/10.1115/1.3139652)
 
 - [Prerequisites](../knowledge-atlas/system-force-compliance/force-hybrid-directions/index.md#lesson-prerequisites)
 
@@ -799,6 +1153,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/system-force-compliance/force-hybrid-directions/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/system-force-compliance/force-hybrid-directions/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/system-force-compliance/force-hybrid-directions/index.md#lesson-sources)
 
 </details>
@@ -807,6 +1163,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Force frames and bias compensation</summary>
 
 - [Read the full text](../knowledge-atlas/system-force-compliance/force-frame-and-bias/index.md)
+
+![Force frames and bias compensation](../assets/knowledge-atlas/force-frame-and-bias.svg)
+
+**Try it**　Subtract a (0.5, 0) N bias in sensor coordinates, then rotate by 90°. If you rotate the reading but subtract the unrotated bias, how much does the world-y normal force change?
+
+**Paper**　[Hybrid Position/Force Control of Manipulators ↗](https://doi.org/10.1115/1.3139652)
 
 - [Prerequisites](../knowledge-atlas/system-force-compliance/force-frame-and-bias/index.md#lesson-prerequisites)
 
@@ -820,6 +1182,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/system-force-compliance/force-frame-and-bias/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/system-force-compliance/force-frame-and-bias/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/system-force-compliance/force-frame-and-bias/index.md#lesson-sources)
 
 </details>
@@ -830,10 +1194,18 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Read the full text](../knowledge-atlas/system-realtime-safety/index.md)
 
+[Paper study](../paper-guide-en.md#papers-system-realtime-safety)
+
 <details>
 <summary>Deadlines and jitter</summary>
 
 - [Read the full text](../knowledge-atlas/system-realtime-safety/realtime-deadline-jitter/index.md)
+
+![Deadlines and jitter](../assets/knowledge-atlas/realtime-deadline-jitter.svg)
+
+**Try it**　Place runs of 4, 4 and 14 ms on a 10 ms timeline. Count missed deadlines and the largest overrun. Why does the mean hide the event?
+
+**Paper**　[Response-Time Analysis of ROS 2 Processing Chains Under Reservation-Based Scheduling ↗](https://doi.org/10.4230/LIPIcs.ECRTS.2019.6)
 
 - [Prerequisites](../knowledge-atlas/system-realtime-safety/realtime-deadline-jitter/index.md#lesson-prerequisites)
 
@@ -847,6 +1219,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/system-realtime-safety/realtime-deadline-jitter/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/system-realtime-safety/realtime-deadline-jitter/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/system-realtime-safety/realtime-deadline-jitter/index.md#lesson-sources)
 
 </details>
@@ -855,6 +1229,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Watchdog and command freshness</summary>
 
 - [Read the full text](../knowledge-atlas/system-realtime-safety/realtime-watchdog-freshness/index.md)
+
+![Watchdog and command freshness](../assets/knowledge-atlas/realtime-watchdog-freshness.svg)
+
+**Try it**　The last valid command arrived at 20 ms. With the example 30 ms budget, tabulate its age at 49, 50 and 51 ms. State your rule at the exact boundary.
+
+**Paper**　[Real-Time Reachability for Verified Simplex Design ↗](https://doi.org/10.1109/RTSS.2014.21)
 
 - [Prerequisites](../knowledge-atlas/system-realtime-safety/realtime-watchdog-freshness/index.md#lesson-prerequisites)
 
@@ -868,6 +1248,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/system-realtime-safety/realtime-watchdog-freshness/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/system-realtime-safety/realtime-watchdog-freshness/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/system-realtime-safety/realtime-watchdog-freshness/index.md#lesson-sources)
 
 </details>
@@ -876,6 +1258,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Safety-oriented state machine</summary>
 
 - [Read the full text](../knowledge-atlas/system-realtime-safety/realtime-state-machine/index.md)
+
+![Safety-oriented state machine](../assets/knowledge-atlas/realtime-state-machine.svg)
+
+**Try it**　Map configuration, validation, start and stale observations to events. Inject one failed validation in simulation and mark which transitions must be denied.
+
+**Paper**　[Real-Time Reachability for Verified Simplex Design ↗](https://doi.org/10.1109/RTSS.2014.21)
 
 - [Prerequisites](../knowledge-atlas/system-realtime-safety/realtime-state-machine/index.md#lesson-prerequisites)
 
@@ -889,6 +1277,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/system-realtime-safety/realtime-state-machine/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/system-realtime-safety/realtime-state-machine/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/system-realtime-safety/realtime-state-machine/index.md#lesson-sources)
 
 </details>
@@ -897,6 +1287,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Latency and stopping distance</summary>
 
 - [Read the full text](../knowledge-atlas/system-realtime-safety/realtime-stop-distance/index.md)
+
+![Latency and stopping distance](../assets/knowledge-atlas/realtime-stop-distance.svg)
+
+**Try it**　On paper, increase response time from 0.1 to 0.2 s at fixed initial speed and deceleration. Calculate reaction and braking distances separately and list missing separation terms.
+
+**Paper**　[Implementing speed and separation monitoring in collaborative robot workcells ↗](https://doi.org/10.1016/j.rcim.2016.08.001)
 
 - [Prerequisites](../knowledge-atlas/system-realtime-safety/realtime-stop-distance/index.md#lesson-prerequisites)
 
@@ -910,6 +1306,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/system-realtime-safety/realtime-stop-distance/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/system-realtime-safety/realtime-stop-distance/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/system-realtime-safety/realtime-stop-distance/index.md#lesson-sources)
 
 </details>
@@ -920,10 +1318,18 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Read the full text](../knowledge-atlas/sim-model-formats/index.md)
 
+[Paper study](../paper-guide-en.md#papers-sim-model-formats)
+
 <details>
 <summary>Bodies, links and joints</summary>
 
 - [Read the full text](../knowledge-atlas/sim-model-formats/model-body-joint-tree/index.md)
+
+![Bodies, links and joints](../assets/knowledge-atlas/model-body-joint-tree.svg)
+
+**Try it**　Draw the parent relationships among base, upper arm, forearm and tool. Fix the tool to the forearm, then count bodies, connections and independent joint variables.
+
+**Paper**　[MuJoCo: A physics engine for model-based control ↗](https://doi.org/10.1109/IROS.2012.6386109)
 
 - [Prerequisites](../knowledge-atlas/sim-model-formats/model-body-joint-tree/index.md#lesson-prerequisites)
 
@@ -937,6 +1343,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/sim-model-formats/model-body-joint-tree/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/sim-model-formats/model-body-joint-tree/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/sim-model-formats/model-body-joint-tree/index.md#lesson-sources)
 
 </details>
@@ -945,6 +1353,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Mass and rotational inertia</summary>
 
 - [Read the full text](../knowledge-atlas/sim-model-formats/model-inertial-properties/index.md)
+
+![Mass and rotational inertia](../assets/knowledge-atlas/model-inertial-properties.svg)
+
+**Try it**　For a uniform 2 kg, 0.6 m rod, compare perpendicular axes through its center and end. Use the parallel-axis theorem to explain the inertia difference.
+
+**Paper**　[MuJoCo: A physics engine for model-based control ↗](https://doi.org/10.1109/IROS.2012.6386109)
 
 - [Prerequisites](../knowledge-atlas/sim-model-formats/model-inertial-properties/index.md#lesson-prerequisites)
 
@@ -958,6 +1372,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/sim-model-formats/model-inertial-properties/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/sim-model-formats/model-inertial-properties/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/sim-model-formats/model-inertial-properties/index.md#lesson-sources)
 
 </details>
@@ -966,6 +1382,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Visual and collision geometry</summary>
 
 - [Read the full text](../knowledge-atlas/sim-model-formats/model-visual-collision/index.md)
+
+![Visual and collision geometry](../assets/knowledge-atlas/model-visual-collision.svg)
+
+**Try it**　Overlay a cup’s rendered outline and a solid cylindrical collision proxy. Draw a probe entering through the rim and mark first contact for each geometry.
+
+**Paper**　[Yale-CMU-Berkeley dataset for robotic manipulation research ↗](https://doi.org/10.1177/0278364917700714)
 
 - [Prerequisites](../knowledge-atlas/sim-model-formats/model-visual-collision/index.md#lesson-prerequisites)
 
@@ -979,6 +1401,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/sim-model-formats/model-visual-collision/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/sim-model-formats/model-visual-collision/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/sim-model-formats/model-visual-collision/index.md#lesson-sources)
 
 </details>
@@ -987,6 +1411,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Asset provenance and model conversion</summary>
 
 - [Read the full text](../knowledge-atlas/sim-model-formats/model-assets-provenance/index.md)
+
+![Asset provenance and model conversion](../assets/knowledge-atlas/model-assets-provenance.svg)
+
+**Try it**　Log the version, mesh hash, length unit and scale of one object. If 100 mm is read as 100 m, by what factors are bounding-box length and volume wrong?
+
+**Paper**　[Yale-CMU-Berkeley dataset for robotic manipulation research ↗](https://doi.org/10.1177/0278364917700714)
 
 - [Prerequisites](../knowledge-atlas/sim-model-formats/model-assets-provenance/index.md#lesson-prerequisites)
 
@@ -1000,6 +1430,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/sim-model-formats/model-assets-provenance/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/sim-model-formats/model-assets-provenance/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/sim-model-formats/model-assets-provenance/index.md#lesson-sources)
 
 </details>
@@ -1010,10 +1442,18 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Read the full text](../knowledge-atlas/sim-scene-dynamics/index.md)
 
+[Paper study](../paper-guide-en.md#papers-sim-scene-dynamics)
+
 <details>
 <summary>Numerical integration</summary>
 
 - [Read the full text](../knowledge-atlas/sim-scene-dynamics/sim-integration-step/index.md)
+
+![Numerical integration](../assets/knowledge-atlas/sim-integration-step.svg)
+
+**Try it**　Start at rest with constant acceleration 2 m/s². Compare one explicit Euler step and two half steps over 0.1 s against the exact displacement of 0.01 m.
+
+**Paper**　[Simulation tools for model-based robotics: Comparison of Bullet, Havok, MuJoCo, ODE and PhysX ↗](https://doi.org/10.1109/ICRA.2015.7139807)
 
 - [Prerequisites](../knowledge-atlas/sim-scene-dynamics/sim-integration-step/index.md#lesson-prerequisites)
 
@@ -1027,6 +1467,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/sim-scene-dynamics/sim-integration-step/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/sim-scene-dynamics/sim-integration-step/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/sim-scene-dynamics/sim-integration-step/index.md#lesson-sources)
 
 </details>
@@ -1035,6 +1477,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Contact and friction constraints</summary>
 
 - [Read the full text](../knowledge-atlas/sim-scene-dynamics/sim-contact-friction-cone/index.md)
+
+![Contact and friction constraints](../assets/knowledge-atlas/sim-contact-friction-cone.svg)
+
+**Try it**　Keep a 10 N normal force and friction coefficient 0.5. Simulate tangential loads of 4 and 6 N. Halve the time step and compare slip predictions.
+
+**Paper**　[Simulation tools for model-based robotics: Comparison of Bullet, Havok, MuJoCo, ODE and PhysX ↗](https://doi.org/10.1109/ICRA.2015.7139807)
 
 - [Prerequisites](../knowledge-atlas/sim-scene-dynamics/sim-contact-friction-cone/index.md#lesson-prerequisites)
 
@@ -1048,6 +1496,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/sim-scene-dynamics/sim-contact-friction-cone/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/sim-scene-dynamics/sim-contact-friction-cone/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/sim-scene-dynamics/sim-contact-friction-cone/index.md#lesson-sources)
 
 </details>
@@ -1056,6 +1506,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Simulator state versus observations</summary>
 
 - [Read the full text](../knowledge-atlas/sim-scene-dynamics/sim-ground-truth-observation/index.md)
+
+![Simulator state versus observations](../assets/knowledge-atlas/sim-ground-truth-observation.svg)
+
+**Try it**　Plot true position, biased camera reading and delayed observation on one timeline. After removing ground truth from the policy inputs, which quantities remain evaluation-only?
+
+**Paper**　[robosuite: A Modular Simulation Framework and Benchmark for Robot Learning ↗](https://arxiv.org/abs/2009.12293)
 
 - [Prerequisites](../knowledge-atlas/sim-scene-dynamics/sim-ground-truth-observation/index.md#lesson-prerequisites)
 
@@ -1069,6 +1525,8 @@ Compute the force request from position error. Separate clipping from feedback d
 
 - [Self-check](../knowledge-atlas/sim-scene-dynamics/sim-ground-truth-observation/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/sim-scene-dynamics/sim-ground-truth-observation/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/sim-scene-dynamics/sim-ground-truth-observation/index.md#lesson-sources)
 
 </details>
@@ -1077,6 +1535,12 @@ Compute the force request from position error. Separate clipping from feedback d
 <summary>Physics steps and control decimation</summary>
 
 - [Read the full text](../knowledge-atlas/sim-scene-dynamics/sim-substeps-control-rate/index.md)
+
+![Physics steps and control decimation](../assets/knowledge-atlas/sim-substeps-control-rate.svg)
+
+**Try it**　The original simulator integrates every 2 ms and holds each action for 10 steps. With a 1 ms step, how many substeps preserve the policy rate?
+
+**Paper**　[robosuite: A Modular Simulation Framework and Benchmark for Robot Learning ↗](https://arxiv.org/abs/2009.12293)
 
 - [Prerequisites](../knowledge-atlas/sim-scene-dynamics/sim-substeps-control-rate/index.md#lesson-prerequisites)
 
@@ -1089,6 +1553,8 @@ Compute the force request from position error. Separate clipping from feedback d
 - [Misconception](../knowledge-atlas/sim-scene-dynamics/sim-substeps-control-rate/index.md#lesson-misconception)
 
 - [Self-check](../knowledge-atlas/sim-scene-dynamics/sim-substeps-control-rate/index.md#lesson-self-check)
+
+- [Paper and exercise](../knowledge-atlas/sim-scene-dynamics/sim-substeps-control-rate/index.md#lesson-paper)
 
 - [Primary sources](../knowledge-atlas/sim-scene-dynamics/sim-substeps-control-rate/index.md#lesson-sources)
 

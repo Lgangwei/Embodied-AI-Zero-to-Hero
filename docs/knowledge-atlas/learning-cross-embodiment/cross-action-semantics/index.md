@@ -1,4 +1,5 @@
 ---
+title: "动作向量相同，不代表动作含义相同"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 先确认每个数命令的是位置、位移还是速度，再讨论机器人之间迁移。
 </div>
+
+[范式论文 · 2023 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-cross-action-semantics)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学单位转换；每一步都保留物理语义。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;速度到位移的适配&quot;,&quot;caption&quot;:&quot;教学单位转换；每一步都保留物理语义。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;A：速度&quot;,&quot;detail&quot;:&quot;0.2 m/s&quot;},{&quot;label&quot;:&quot;乘周期&quot;,&quot;detail&quot;:&quot;×0.1 s = 0.02 m&quot;},{&quot;label&quot;:&quot;B：位移&quot;,&quot;detail&quot;:&quot;20 mm&quot;}]}"></div>
+
 - 箭头表示解码与单位转换，不是神经网络自动理解单位。
 - 图只比较单轴，旋转、夹爪和参考坐标系还需单独定义。
 
@@ -107,6 +112,37 @@ hide:
 10 mm；同一速度下周期减半，每步位移也减半，不能沿用20。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2023</p>
+
+## 6 · 带着问题读论文
+
+[Open X-Embodiment: Robotic Learning Datasets and RT-X Models ↗](https://arxiv.org/abs/2310.08864)
+
+**原文看哪里**　从两个机器人的演示各取一步，跟踪数据如何变成可共同训练的观测与动作。比较跨本体训练与单一机器人训练的评估设置。
+
+<div class="field-task"><b>迁移练习</b><p>为两台机器人的第一个动作分量标注物理量、参考系和单位。三项中哪一项缺失时无法直接合并？</p></div>
+
+**结论边界**　统一数据结构只解决了一部分对齐问题。坐标系、控制频率和末端接口仍需逐一核对。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace one transition from each of two robots into the training format. Compare the evaluation setups for cross-robot and single-robot training.
+
+**Try**　Label the quantity, frame and unit of the first action component on two robots. Which missing convention would prevent pooling them?
+
+**Scope**　A shared schema leaves frame conventions, control rates and gripper interfaces to be checked separately.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-cross-embodiment)
 
 </section>
 

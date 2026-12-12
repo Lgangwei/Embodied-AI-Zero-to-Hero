@@ -1,4 +1,5 @@
 ---
+title: "里程计连续不等于全局位置准确"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 局部看起来每一步都很顺，走远后却可能整体偏离地图。
 </div>
+
+[范式论文 · 2019 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-navigation-odometry-drift)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学固定比例里程计误差。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;平滑曲线也能逐渐偏离&quot;,&quot;caption&quot;:&quot;教学固定比例里程计误差。&quot;,&quot;x_label&quot;:&quot;真实距离（m）&quot;,&quot;y_label&quot;:&quot;里程计距离（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;理想&quot;,&quot;points&quot;:[[0,0],[5,5],[10,10]]},{&quot;label&quot;:&quot;高估1%&quot;,&quot;points&quot;:[[0,0],[5,5.05],[10,10.1]]}]}"></div>
+
 - 两条线都平滑，终点差才揭示累计偏差。
 - 实际误差还受打滑、转弯和地面变化影响，不一定固定比例。
 
@@ -121,6 +126,37 @@ hide:
 不能直接消除；需要标定、建模或独立观测修正。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2019</p>
+
+## 6 · 带着问题读论文
+
+[Efficient Dense Frontier Detection for 2D Graph SLAM Based on Occupancy Grid Submaps ↗](https://arxiv.org/abs/1902.11061)
+
+**原文看哪里**　看已观测区域与未知区域之间如何形成探索边界。对照回环优化前后，判断子图位姿改变时哪些边界仍有效。
+
+<div class="field-task"><b>迁移练习</b><p>模拟一次回到原点但里程计仍有偏差的回环。区分需要更新的子图位姿和子图内部的测量。</p></div>
+
+**结论边界**　找到探索边界后还要计算到达该处的可行路径。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Inspect the frontier between explored and unknown cells. Compare submap poses and frontier validity before and after loop closure.
+
+**Try**　Draw a loop with residual odometry drift. Distinguish the submap poses to update from measurements inside each submap.
+
+**Scope**　A frontier still needs a feasible route from the robot.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-task-navigation)
 
 </section>
 

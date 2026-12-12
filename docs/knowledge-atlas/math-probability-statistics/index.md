@@ -1,4 +1,5 @@
 ---
+title: "概率、估计与不确定性"
 hide:
   - toc
 ---
@@ -60,6 +61,14 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [A New Approach to Linear Filtering and Prediction Problems ↗](https://doi.org/10.1115/1.3662552) · 1960　关注估计误差协方差的递推，以及它怎样参与决定滤波系数。区分状态估计值与对误差大小的描述。
+- [Using Occupancy Grids for Mobile Robot Perception and Navigation ↗](https://doi.org/10.1109/2.30720) · 1989　跟踪一格地图的占用概率如何随测距证据更新，区分观测的似然与更新后的占用概率。
+- [Probable Inference, the Law of Succession, and Statistical Inference ↗](https://doi.org/10.1080/01621459.1927.10502953) · 1927　阅读对二项比例不确定性的处理，考察哪些候选成功概率与观测次数相容，再看区间的上下限。
+
+[按问题对照阅读](../../paper-guide.md#papers-math-probability-statistics)
 
 ## 前置知识
 

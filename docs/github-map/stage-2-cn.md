@@ -20,10 +20,22 @@
 
 - [阅读全文](../knowledge-atlas/robot-kinematics/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-robot-kinematics)
+
 <details>
 <summary>正运动学要累加连杆的全局方向</summary>
 
 - [阅读全文](../knowledge-atlas/robot-kinematics/kinematics-planar-fk/index.md)
+
+![Forward kinematics of a planar arm](../assets/knowledge-atlas/kinematics-planar-fk.svg)
+
+**跟着算一遍**
+
+1. 教学 q1=0°、q2=90°。
+2. 第一连杆位移为 (1,0) m，第二为 (0,0.7) m。
+3. 末端位置为 (1,0.7) m；若把 q1 改为 90°且 q2 保持 90°，末端变为 (-0.7,1) m。
+
+**论文练习**　把两段连杆各转 45°，逐段相乘。若把第二段的全局方向误写成 45°，末端横坐标会多出多少？　[A Kinematic Notation for Lower-Pair Mechanisms Based on Matrices ↗](https://doi.org/10.1115/1.4011045)
 
 - [前置知识](../knowledge-atlas/robot-kinematics/kinematics-planar-fk/index.md#lesson-prerequisites)
 
@@ -37,6 +49,8 @@
 
 - [自测](../knowledge-atlas/robot-kinematics/kinematics-planar-fk/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/robot-kinematics/kinematics-planar-fk/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/robot-kinematics/kinematics-planar-fk/index.md#lesson-sources)
 
 </details>
@@ -45,6 +59,16 @@
 <summary>Jacobian 每列是一个关节的局部影响</summary>
 
 - [阅读全文](../knowledge-atlas/robot-kinematics/kinematics-jacobian-columns/index.md)
+
+![Velocity Jacobian](../assets/knowledge-atlas/kinematics-jacobian-columns.svg)
+
+**跟着算一遍**
+
+1. 教学 l1=1 m、l2=0.7 m，q1=0°、q2=90°，J=[[-0.7,-0.7],[1,0]] m/rad。
+2. 输入 q̇=(0.1,0.2) rad/s，x 速度为 -0.7×0.1-0.7×0.2=-0.21 m/s。
+3. y 速度为 1×0.1+0×0.2=0.1 m/s，因此末端瞬时向左上方移动。
+
+**论文练习**　在直角构型中，每次只让一个关节以 1 rad/s 转动。画出两个末端速度向量，再与雅可比的两列逐一核对。　[Manipulability of Robotic Mechanisms ↗](https://doi.org/10.1177/027836498500400201)
 
 - [前置知识](../knowledge-atlas/robot-kinematics/kinematics-jacobian-columns/index.md#lesson-prerequisites)
 
@@ -58,6 +82,8 @@
 
 - [自测](../knowledge-atlas/robot-kinematics/kinematics-jacobian-columns/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/robot-kinematics/kinematics-jacobian-columns/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/robot-kinematics/kinematics-jacobian-columns/index.md#lesson-sources)
 
 </details>
@@ -66,6 +92,16 @@
 <summary>IK 先问可达，再问选择哪一个解</summary>
 
 - [阅读全文](../knowledge-atlas/robot-kinematics/kinematics-ik-reachability/index.md)
+
+![Inverse kinematics and reachability](../assets/knowledge-atlas/kinematics-ik-reachability.svg)
+
+**跟着算一遍**
+
+1. 教学 l1=1 m、l2=0.7 m，目标 (1,0.7) m，r²=1.49 m²。
+2. cosq2=(1.49-1-0.49)/1.4=0，所以 q2 可取 ±90°。
+3. 一支为 q1=0°、q2=90°；另一支约为 q1=69.984°、q2=-90°，两者 FK 都返回同一目标。
+
+**论文练习**　把肘上和肘下两组解分别代回正运动学，核对末端位置，再比较末端朝向。只给位置时能选定唯一解吗？　[A Kinematic Notation for Lower-Pair Mechanisms Based on Matrices ↗](https://doi.org/10.1115/1.4011045)
 
 - [前置知识](../knowledge-atlas/robot-kinematics/kinematics-ik-reachability/index.md#lesson-prerequisites)
 
@@ -79,6 +115,8 @@
 
 - [自测](../knowledge-atlas/robot-kinematics/kinematics-ik-reachability/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/robot-kinematics/kinematics-ik-reachability/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/robot-kinematics/kinematics-ik-reachability/index.md#lesson-sources)
 
 </details>
@@ -87,6 +125,16 @@
 <summary>奇异点丢失的是局部速度方向</summary>
 
 - [阅读全文](../knowledge-atlas/robot-kinematics/kinematics-singularity-local/index.md)
+
+![Kinematic singularity](../assets/knowledge-atlas/kinematics-singularity-local.svg)
+
+**跟着算一遍**
+
+1. 教学 l1=1 m、l2=0.7 m，q1=q2=0，J=[[0,0],[1.7,0.7]] m/rad。
+2. 任意有限 q̇ 经过 J，都只能得到 x 速度为 0 的瞬时末端速度。
+3. 取 q̇=(0.1,0.2) rad/s，得到 (0,0.31) m/s；而一般弯曲位形可有二维速度。
+
+**论文练习**　从弯肘改为完全伸直，画出速度椭圆如何退化成线段。标出消失的瞬时速度方向，再解释为什么弯肘后又能沿该方向移动。　[Manipulability of Robotic Mechanisms ↗](https://doi.org/10.1177/027836498500400201)
 
 - [前置知识](../knowledge-atlas/robot-kinematics/kinematics-singularity-local/index.md#lesson-prerequisites)
 
@@ -100,6 +148,8 @@
 
 - [自测](../knowledge-atlas/robot-kinematics/kinematics-singularity-local/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/robot-kinematics/kinematics-singularity-local/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/robot-kinematics/kinematics-singularity-local/index.md#lesson-sources)
 
 </details>
@@ -110,10 +160,22 @@
 
 - [阅读全文](../knowledge-atlas/robot-rigid-body-dynamics/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-robot-rigid-body-dynamics)
+
 <details>
 <summary>净力决定加速度，不直接决定位置</summary>
 
 - [阅读全文](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-force-acceleration/index.md)
+
+![Force, acceleration and state](../assets/knowledge-atlas/dynamics-force-acceleration.svg)
+
+**跟着算一遍**
+
+1. 教学质量 m=2 kg，沿 x 正向力 6 N、反向恒力 2 N，初始 x=v=0。
+2. 净力 4 N，所以 a=2 m/s²。
+3. 0.1 s 后 v=0.2 m/s、x=0.01 m；0.3 s 后 v=0.6 m/s、x=0.09 m。
+
+**论文练习**　把单轴滑块当作最小运动链。先从 6 N 和反向 2 N 算净力，再将 2 kg 改为 4 kg，检查哪一个输出减半。　[The Calculation of Robot Dynamics Using Articulated-Body Inertias ↗](https://doi.org/10.1177/027836498300200102)
 
 - [前置知识](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-force-acceleration/index.md#lesson-prerequisites)
 
@@ -127,6 +189,8 @@
 
 - [自测](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-force-acceleration/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-force-acceleration/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-force-acceleration/index.md#lesson-sources)
 
 </details>
@@ -135,6 +199,16 @@
 <summary>质量矩阵说明关节加速为什么互相影响</summary>
 
 - [阅读全文](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-mass-matrix-coupling/index.md)
+
+![Mass matrix coupling](../assets/knowledge-atlas/dynamics-mass-matrix-coupling.svg)
+
+**跟着算一遍**
+
+1. 教学 M=[[2,1],[1,2]] kg·m²，希望 q̈=(1,0) rad/s²。
+2. 矩阵相乘得到 τ=(2,1) N·m，第二关节虽不加速也需要力矩。
+3. 若只给 τ=(2,0) N·m，解出 q̈=(4/3,-2/3) rad/s²，第二关节反而会加速。
+
+**论文练习**　忽略重力和速度项，给两关节施加力矩 (2, 0) N·m。分别用原质量矩阵和去掉非对角项的矩阵求加速度，检查第二关节的符号。　[The Calculation of Robot Dynamics Using Articulated-Body Inertias ↗](https://doi.org/10.1177/027836498300200102)
 
 - [前置知识](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-mass-matrix-coupling/index.md#lesson-prerequisites)
 
@@ -148,6 +222,8 @@
 
 - [自测](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-mass-matrix-coupling/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-mass-matrix-coupling/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-mass-matrix-coupling/index.md#lesson-sources)
 
 </details>
@@ -156,6 +232,16 @@
 <summary>积分器会改变离散能量表现</summary>
 
 - [阅读全文](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-integration-energy/index.md)
+
+![Integration and energy diagnostics](../assets/knowledge-atlas/dynamics-integration-energy.svg)
+
+**跟着算一遍**
+
+1. 教学 x0=1 m、v0=0、h=0.1 s，初始能量 0.5 J。
+2. 显式 Euler 得 x1=1、v1=-0.1，能量 0.505 J。
+3. 半隐式得 v1=-0.1、x1=0.99，能量 0.49505 J；两者都不在该步精确守恒。
+
+**论文练习**　在同一无阻尼振子上比较显式欧拉与 Verlet。固定总时长、将步长减半，分别画出能量误差，分辨持续漂移和有界振荡。　[Geometric numerical integration illustrated by the Störmer–Verlet method ↗](https://doi.org/10.1017/S0962492902000144)
 
 - [前置知识](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-integration-energy/index.md#lesson-prerequisites)
 
@@ -169,6 +255,8 @@
 
 - [自测](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-integration-energy/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-integration-energy/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-integration-energy/index.md#lesson-sources)
 
 </details>
@@ -177,6 +265,16 @@
 <summary>逆动力学先问需要什么力，再核对能否提供</summary>
 
 - [阅读全文](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-inverse-gravity/index.md)
+
+![Inverse dynamics and gravity compensation](../assets/knowledge-atlas/dynamics-inverse-gravity.svg)
+
+**跟着算一遍**
+
+1. 教学 m=2 kg、g=9.81 m/s²，希望向上加速度 1 m/s²。
+2. 重力为 19.62 N，额外加速净力为 2 N。
+3. 需要向上执行力 21.62 N；若只提供 19.62 N，加速度为 0，但已有速度不一定为 0。
+
+**论文练习**　把 2 kg 负载从匀速上升改成向上加速 1 m/s²，分开计算重力项与惯性项。若执行器上限为 20 N，实际能达到多大加速度？　[On-Line Computational Scheme for Mechanical Manipulators ↗](https://doi.org/10.1115/1.3149599)
 
 - [前置知识](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-inverse-gravity/index.md#lesson-prerequisites)
 
@@ -190,6 +288,8 @@
 
 - [自测](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-inverse-gravity/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-inverse-gravity/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/robot-rigid-body-dynamics/dynamics-inverse-gravity/index.md#lesson-sources)
 
 </details>
@@ -200,10 +300,22 @@
 
 - [阅读全文](../knowledge-atlas/robot-contact-friction/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-robot-contact-friction)
+
 <details>
 <summary>普通接触可以推，不能凭空拉</summary>
 
 - [阅读全文](../knowledge-atlas/robot-contact-friction/contact-unilateral-constraint/index.md)
+
+![Unilateral contact and complementarity](../assets/knowledge-atlas/contact-unilateral-constraint.svg)
+
+**跟着算一遍**
+
+1. 教学物体质量 0.2 kg，地面水平，重力 9.81 m/s²。
+2. 底部离地 g=0.01 m 时，Fn=0，物体在无其他力时会向下加速。
+3. 落地后若处于静止支撑状态，g=0 且 Fn=1.962 N；这两个状态满足同一互补规则。
+
+**论文练习**　画出物体悬空、刚好接触但未受压、压在桌上三种状态。为每种状态填入间隙和法向力，检查哪两种都允许零间隙。　[A direct method for trajectory optimization of rigid bodies through contact ↗](https://doi.org/10.1177/0278364913506757)
 
 - [前置知识](../knowledge-atlas/robot-contact-friction/contact-unilateral-constraint/index.md#lesson-prerequisites)
 
@@ -217,6 +329,8 @@
 
 - [自测](../knowledge-atlas/robot-contact-friction/contact-unilateral-constraint/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/robot-contact-friction/contact-unilateral-constraint/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/robot-contact-friction/contact-unilateral-constraint/index.md#lesson-sources)
 
 </details>
@@ -225,6 +339,16 @@
 <summary>静摩擦上限不是每时每刻的摩擦力</summary>
 
 - [阅读全文](../knowledge-atlas/robot-contact-friction/contact-friction-cone/index.md)
+
+![Coulomb friction cone](../assets/knowledge-atlas/contact-friction-cone.svg)
+
+**跟着算一遍**
+
+1. 教学 Fn=10 N、μs=0.5，最大静摩擦大小为 5 N。
+2. 外部向右推 3 N 时，静止条件下摩擦向左 3 N，而不是 5 N。
+3. 若向右推 6 N，需求超过 5 N，理想静止平衡不再可行。
+
+**论文练习**　将法向力固定为 10 N、摩擦系数设为 0.5，依次标出 2、5、6 N 的切向需求。哪些落在锥内、边界和锥外？　[A direct method for trajectory optimization of rigid bodies through contact ↗](https://doi.org/10.1177/0278364913506757)
 
 - [前置知识](../knowledge-atlas/robot-contact-friction/contact-friction-cone/index.md#lesson-prerequisites)
 
@@ -238,6 +362,8 @@
 
 - [自测](../knowledge-atlas/robot-contact-friction/contact-friction-cone/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/robot-contact-friction/contact-friction-cone/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/robot-contact-friction/contact-friction-cone/index.md#lesson-sources)
 
 </details>
@@ -246,6 +372,16 @@
 <summary>夹住与能托住重量是两项条件</summary>
 
 - [阅读全文](../knowledge-atlas/robot-contact-friction/contact-pinch-force-balance/index.md)
+
+![Grasp force balance](../assets/knowledge-atlas/contact-pinch-force-balance.svg)
+
+**跟着算一遍**
+
+1. 教学物体质量 0.2 kg，重量为 0.2×9.81=1.962 N。
+2. 两指均分重量时，每指所需摩擦为 0.981 N，小于 1.5 N。
+3. 理想总力余量为 3-1.962=1.038 N；若质量增至 0.4 kg，重量 3.924 N 则超出上限。
+
+**论文练习**　给两指各画一个局部摩擦锥。保持总重量不变，把质心从中点右移 20 mm，联立力矩平衡后判断哪根手指先超限。　[A direct method for trajectory optimization of rigid bodies through contact ↗](https://doi.org/10.1177/0278364913506757)
 
 - [前置知识](../knowledge-atlas/robot-contact-friction/contact-pinch-force-balance/index.md#lesson-prerequisites)
 
@@ -259,6 +395,8 @@
 
 - [自测](../knowledge-atlas/robot-contact-friction/contact-pinch-force-balance/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/robot-contact-friction/contact-pinch-force-balance/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/robot-contact-friction/contact-pinch-force-balance/index.md#lesson-sources)
 
 </details>
@@ -267,6 +405,16 @@
 <summary>接触、抬升、保持必须分别记录</summary>
 
 - [阅读全文](../knowledge-atlas/robot-contact-friction/contact-retention-evidence/index.md)
+
+![Contact, lift and retention evidence](../assets/knowledge-atlas/contact-retention-evidence.svg)
+
+**跟着算一遍**
+
+1. 教学假想轨迹在 t=0 高度 0，t=0.5 s 达到 0.10 m。
+2. 之后 t=1.0 s 降到 0.08 m，t=1.5 s 降到 0.04 m。
+3. 它完成了抬升，却在保持窗口内低于 0.09 m，不能判为保持成功。
+
+**论文练习**　把一条抬高后滑落的轨迹分别按接触、抬升、搬运后保持评分。只看最高点会把哪类失败计为成功？　[Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics ↗](https://arxiv.org/abs/1703.09312)
 
 - [前置知识](../knowledge-atlas/robot-contact-friction/contact-retention-evidence/index.md#lesson-prerequisites)
 
@@ -280,6 +428,8 @@
 
 - [自测](../knowledge-atlas/robot-contact-friction/contact-retention-evidence/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/robot-contact-friction/contact-retention-evidence/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/robot-contact-friction/contact-retention-evidence/index.md#lesson-sources)
 
 </details>
@@ -290,10 +440,22 @@
 
 - [阅读全文](../knowledge-atlas/robot-actuation-transmission/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-robot-actuation-transmission)
+
 <details>
 <summary>减速器放大力矩，同时降低转速</summary>
 
 - [阅读全文](../knowledge-atlas/robot-actuation-transmission/actuation-gear-power/index.md)
+
+![Gearing and power](../assets/knowledge-atlas/actuation-gear-power.svg)
+
+**跟着算一遍**
+
+1. 教学 N=10、η=0.8，电机 τm=0.2 N·m、ωm=100 rad/s。
+2. 得到 τj=1.6 N·m、ωj=10 rad/s。
+3. 输入功率 20 W，输出 16 W，损耗 4 W；力矩变大并不意味着输出功率变大。
+
+**论文练习**　取效率 0.8、减速比 10，分别算输出力矩和转速，再乘回机械功率。若减速比加倍且效率不变，功率会变吗？　[Proprioceptive Actuator Design in the MIT Cheetah: Impact Mitigation and High-Bandwidth Physical Interaction for Dynamic Legged Robots ↗](https://doi.org/10.1109/TRO.2016.2640183)
 
 - [前置知识](../knowledge-atlas/robot-actuation-transmission/actuation-gear-power/index.md#lesson-prerequisites)
 
@@ -307,6 +469,8 @@
 
 - [自测](../knowledge-atlas/robot-actuation-transmission/actuation-gear-power/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/robot-actuation-transmission/actuation-gear-power/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/robot-actuation-transmission/actuation-gear-power/index.md#lesson-sources)
 
 </details>
@@ -315,6 +479,16 @@
 <summary>高减速比还会放大电机反射惯量</summary>
 
 - [阅读全文](../knowledge-atlas/robot-actuation-transmission/actuation-reflected-inertia/index.md)
+
+![Reflected rotor inertia](../assets/knowledge-atlas/actuation-reflected-inertia.svg)
+
+**跟着算一遍**
+
+1. 教学电机转子惯量 Im=0.001 kg·m²。
+2. N=10 时反射惯量为 100×0.001=0.1 kg·m²。
+3. N=20 时变成 400×0.001=0.4 kg·m²，是前者 4 倍；还未加连杆自身惯量。
+
+**论文练习**　用相同输出角速度写两次转子动能。减速比从 5 提到 10 时，折算到关节端的转子惯量增加几倍？　[Proprioceptive Actuator Design in the MIT Cheetah: Impact Mitigation and High-Bandwidth Physical Interaction for Dynamic Legged Robots ↗](https://doi.org/10.1109/TRO.2016.2640183)
 
 - [前置知识](../knowledge-atlas/robot-actuation-transmission/actuation-reflected-inertia/index.md#lesson-prerequisites)
 
@@ -328,6 +502,8 @@
 
 - [自测](../knowledge-atlas/robot-actuation-transmission/actuation-reflected-inertia/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/robot-actuation-transmission/actuation-reflected-inertia/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/robot-actuation-transmission/actuation-reflected-inertia/index.md#lesson-sources)
 
 </details>
@@ -336,6 +512,16 @@
 <summary>一根腱绳可能同时驱动多个关节</summary>
 
 - [阅读全文](../knowledge-atlas/robot-actuation-transmission/actuation-tendon-moment-arm/index.md)
+
+![Tendon moment arms and underactuation](../assets/knowledge-atlas/actuation-tendon-moment-arm.svg)
+
+**跟着算一遍**
+
+1. 教学 r1=0.01 m、r2=0.02 m，腱绳拉力 F=20 N。
+2. 得到 τ1=0.2 N·m、τ2=0.4 N·m。
+3. 要求 τ1=0.2 而 τ2=0，不能仅靠改变这一个 F 实现；需要其他驱动或约束作用。
+
+**论文练习**　用 20 N 张力和 1、2 cm 力臂画出两关节的力矩对。若只想改变第一个关节的力矩，单独调整这一条腱够吗？　[Decoupled torque control of tendon-driven fingers with tension management ↗](https://doi.org/10.1177/0278364912468302)
 
 - [前置知识](../knowledge-atlas/robot-actuation-transmission/actuation-tendon-moment-arm/index.md#lesson-prerequisites)
 
@@ -349,6 +535,8 @@
 
 - [自测](../knowledge-atlas/robot-actuation-transmission/actuation-tendon-moment-arm/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/robot-actuation-transmission/actuation-tendon-moment-arm/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/robot-actuation-transmission/actuation-tendon-moment-arm/index.md#lesson-sources)
 
 </details>
@@ -357,6 +545,16 @@
 <summary>请求力矩与实际可提供力矩分开记</summary>
 
 - [阅读全文](../knowledge-atlas/robot-actuation-transmission/actuation-saturation-contract/index.md)
+
+![Actuator saturation](../assets/knowledge-atlas/actuation-saturation-contract.svg)
+
+**跟着算一遍**
+
+1. 教学请求依次为 [-3,-1,0,1,3] N·m。
+2. 限幅后得到 [-2,-1,0,1,2] N·m，中间范围不改变。
+3. 若惯量为 1 kg·m²且无其他力矩，最后请求对应实际加速度 2 rad/s²，而不是 3 rad/s²。
+
+**论文练习**　先把目标关节力矩换成所需张力，再逐条裁剪到张力上限并反算关节力矩。比较裁剪前后的力矩方向。　[Decoupled torque control of tendon-driven fingers with tension management ↗](https://doi.org/10.1177/0278364912468302)
 
 - [前置知识](../knowledge-atlas/robot-actuation-transmission/actuation-saturation-contract/index.md#lesson-prerequisites)
 
@@ -370,6 +568,8 @@
 
 - [自测](../knowledge-atlas/robot-actuation-transmission/actuation-saturation-contract/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/robot-actuation-transmission/actuation-saturation-contract/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/robot-actuation-transmission/actuation-saturation-contract/index.md#lesson-sources)
 
 </details>
@@ -380,10 +580,22 @@
 
 - [阅读全文](../knowledge-atlas/system-sensor-models/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-system-sensor-models)
+
 <details>
 <summary>像素位置来自横向距离除以深度</summary>
 
 - [阅读全文](../knowledge-atlas/system-sensor-models/sensor-pinhole-projection/index.md)
+
+![Pinhole camera projection](../assets/knowledge-atlas/sensor-pinhole-projection.svg)
+
+**跟着算一遍**
+
+1. 教学 fx=fy=500 px，主点 (320,240) px，点 (X,Y,Z)=(0.2,0.1,2) m。
+2. u=500×0.2/2+320=370 px；v=500×0.1/2+240=265 px。
+3. 保持 X、Y 不变，Z=1、2、4 m 时横向像素偏移分别为 100、50、25 px，纵向为 50、25、12.5 px。
+
+**论文练习**　固定焦距和主点，保持 X、Y 不变并把 Z 从 2 m 改成 4 m。检查减半的是像素坐标还是到主点的偏移。　[Accuracy and Resolution of Kinect Depth Data for Indoor Mapping Applications ↗](https://doi.org/10.3390/s120201437)
 
 - [前置知识](../knowledge-atlas/system-sensor-models/sensor-pinhole-projection/index.md#lesson-prerequisites)
 
@@ -397,6 +609,8 @@
 
 - [自测](../knowledge-atlas/system-sensor-models/sensor-pinhole-projection/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/system-sensor-models/sensor-pinhole-projection/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/system-sensor-models/sensor-pinhole-projection/index.md#lesson-sources)
 
 </details>
@@ -405,6 +619,16 @@
 <summary>轴向深度与射线距离不能混用</summary>
 
 - [阅读全文](../knowledge-atlas/system-sensor-models/sensor-depth-versus-range/index.md)
+
+![Depth versus range](../assets/knowledge-atlas/sensor-depth-versus-range.svg)
+
+**跟着算一遍**
+
+1. 教学点 P=(0.6,0,0.8) m，轴向 Z=0.8 m。
+2. 射线距离 ρ=√(0.36+0.64)=1 m；归一化图像方向为 (0.75,0,1)。
+3. 用 Z 反投影得 (0.6,0,0.8) m；误把 ρ=1 当 Z，会得到 (0.75,0,1) m，距离变成 1.25 m。
+
+**论文练习**　在相机侧视图上标出点 (0.6, 0, 0.8) m 的轴向深度和射线长度。把射线长度误填为 Z 后，反投影的 X 会偏多少？　[Accuracy and Resolution of Kinect Depth Data for Indoor Mapping Applications ↗](https://doi.org/10.3390/s120201437)
 
 - [前置知识](../knowledge-atlas/system-sensor-models/sensor-depth-versus-range/index.md#lesson-prerequisites)
 
@@ -418,7 +642,77 @@
 
 - [自测](../knowledge-atlas/system-sensor-models/sensor-depth-versus-range/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/system-sensor-models/sensor-depth-versus-range/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/system-sensor-models/sensor-depth-versus-range/index.md#lesson-sources)
+
+</details>
+
+<details>
+<summary>从深度图反投影得到点云</summary>
+
+- [阅读全文](../knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md)
+
+![Point clouds from depth images](../assets/knowledge-atlas/sensor-point-cloud.svg)
+
+**跟着算一遍**
+
+1. 方块边长 0.10 m，近面 Z=0.50 m，远面 Z=0.60 m，X、Y 都从 −0.05 到 +0.05 m。设 fx=fy=500 px，主点为 (320,240) px。
+2. 在近面取三列 u=270、320、370 和三行 v=190、240、290。每个交点都取 Z=0.50 m，共得到 3×3=9 个采样点。
+3. 左上角 (270,190) 的 X=(270−320)×0.50/500=−0.05 m，Y=(190−240)×0.50/500=−0.05 m。中心点是 (0,0,0.50) m。
+4. 相邻两列相差 50 px，横向间距是 50×0.50/500=0.05 m。跨两格正好是方块的边长 0.10 m。
+
+**论文练习**　用 X 和 Y 两列代替学习特征，分别对九个点取最大值。打乱行序后重算，再删掉最右一列的三个点重算。哪次操作改变了结果？　[PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation ↗](https://arxiv.org/abs/1612.00593)
+
+- [前置知识](../knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md#lesson-prerequisites)
+
+- [原理](../knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md#lesson-principle)
+
+- [算例](../knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md#lesson-example)
+
+- [图解](../knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md#lesson-diagram)
+
+- [误区](../knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md#lesson-misconception)
+
+- [自测](../knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md#lesson-self-check)
+
+- [范式论文与迁移练习](../knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md#lesson-paper)
+
+- [一手来源](../knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md#lesson-sources)
+
+</details>
+
+<details>
+<summary>用顶点编号拼出三角网格</summary>
+
+- [阅读全文](../knowledge-atlas/system-sensor-models/sensor-triangle-mesh/index.md)
+
+![Triangle meshes and face orientation](../assets/knowledge-atlas/sensor-triangle-mesh.svg)
+
+**跟着算一遍**
+
+1. 边长 0.10 m，近面 Z=0.50 m。按左上、右上、右下、左下编号 0、1、2、3，对应的 (X,Y) 依次是 (−0.05,−0.05)、(0.05,−0.05)、(0.05,0.05)、(−0.05,0.05) m。
+2. 远面 Z=0.60 m，保持相同的 X、Y 顺序，编号 4、5、6、7。六个正方形面各分为两个三角形，所以 V 有 8 行 3 列，F 有 12 行 3 列。
+3. 用 (0,2,1) 和 (0,3,2) 拼近面。第一个三角形沿 0 到 2 走，第二个沿 2 到 0 走，公共边正是对角线。
+4. 对 (0,2,1)，两条边为 (0.10,0.10,0) m 和 (0.10,0,0) m。叉积的 Z 分量是 0.10×0−0.10×0.10=−0.01 m²，归一化得 (0,0,−1)，朝向相机。
+
+**论文练习**　圈出近面对角线 0–2。用面表写出它的四条邻边，再把对角线换成 1–3。哪些边保留了？为何仅凭顶点坐标无法知道选了哪条对角线？　[MeshCNN: A Network with an Edge ↗](https://arxiv.org/abs/1809.05910)
+
+- [前置知识](../knowledge-atlas/system-sensor-models/sensor-triangle-mesh/index.md#lesson-prerequisites)
+
+- [原理](../knowledge-atlas/system-sensor-models/sensor-triangle-mesh/index.md#lesson-principle)
+
+- [算例](../knowledge-atlas/system-sensor-models/sensor-triangle-mesh/index.md#lesson-example)
+
+- [图解](../knowledge-atlas/system-sensor-models/sensor-triangle-mesh/index.md#lesson-diagram)
+
+- [误区](../knowledge-atlas/system-sensor-models/sensor-triangle-mesh/index.md#lesson-misconception)
+
+- [自测](../knowledge-atlas/system-sensor-models/sensor-triangle-mesh/index.md#lesson-self-check)
+
+- [范式论文与迁移练习](../knowledge-atlas/system-sensor-models/sensor-triangle-mesh/index.md#lesson-paper)
+
+- [一手来源](../knowledge-atlas/system-sensor-models/sensor-triangle-mesh/index.md#lesson-sources)
 
 </details>
 
@@ -426,6 +720,16 @@
 <summary>平均能减噪，却不能自动去偏差</summary>
 
 - [阅读全文](../knowledge-atlas/system-sensor-models/sensor-bias-noise/index.md)
+
+![Bias and measurement noise](../assets/knowledge-atlas/sensor-bias-noise.svg)
+
+**跟着算一遍**
+
+1. 教学参考距离 x=1 m，三次读数为 [1.08,1.10,1.12] m。
+2. 均值为 1.10 m，相对参考偏差估计为 +0.10 m。
+3. 中心化残差为 [-0.02,0,0.02] m，样本标准差为 0.02 m；散布比偏差小，但二者含义不同。
+
+**论文练习**　把本节三次测距都减去 0.10 m。记录均值与标准差各自如何变化，再判断图 10 中的标准差能否单独揭示恒定偏差。　[Accuracy and Resolution of Kinect Depth Data for Indoor Mapping Applications ↗](https://doi.org/10.3390/s120201437)
 
 - [前置知识](../knowledge-atlas/system-sensor-models/sensor-bias-noise/index.md#lesson-prerequisites)
 
@@ -439,6 +743,8 @@
 
 - [自测](../knowledge-atlas/system-sensor-models/sensor-bias-noise/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/system-sensor-models/sensor-bias-noise/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/system-sensor-models/sensor-bias-noise/index.md#lesson-sources)
 
 </details>
@@ -447,6 +753,16 @@
 <summary>采样太慢会把真实振荡看成静止</summary>
 
 - [阅读全文](../knowledge-atlas/system-sensor-models/sensor-sampling-aliasing/index.md)
+
+![Sampling and aliasing](../assets/knowledge-atlas/sensor-sampling-aliasing.svg)
+
+**跟着算一遍**
+
+1. 教学 x(t)=sin(2π×10t)，幅度无量纲、频率 10 Hz。
+2. 以 10 Hz 在 t=0、0.1、0.2 s 采样，三个值全部为 0。
+3. 以 40 Hz 在 0、0.025、0.05、0.075、0.1 s 采样，依次为 0、1、0、-1、0，能看到振荡。
+
+**论文练习**　对初相位为零的 10 Hz 正弦信号，分别按 10、20、40 Hz 从零时刻开始采样。写出前四个样本，解释为何临界采样也可能全为零。　[Communication in the Presence of Noise ↗](https://doi.org/10.1109/JRPROC.1949.232969)
 
 - [前置知识](../knowledge-atlas/system-sensor-models/sensor-sampling-aliasing/index.md#lesson-prerequisites)
 
@@ -460,6 +776,8 @@
 
 - [自测](../knowledge-atlas/system-sensor-models/sensor-sampling-aliasing/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/system-sensor-models/sensor-sampling-aliasing/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/system-sensor-models/sensor-sampling-aliasing/index.md#lesson-sources)
 
 </details>
@@ -470,10 +788,22 @@
 
 - [阅读全文](../knowledge-atlas/system-calibration-synchronization/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-system-calibration-synchronization)
+
 <details>
 <summary>图像缩放后，像素内参也必须缩放</summary>
 
 - [阅读全文](../knowledge-atlas/system-calibration-synchronization/calibration-intrinsics-resize/index.md)
+
+![Intrinsic calibration and image resizing](../assets/knowledge-atlas/calibration-intrinsics-resize.svg)
+
+**跟着算一遍**
+
+1. 教学 K 的 fx=fy=500 px、cx=320 px、cy=240 px，图像坐标缩放 s=0.5。
+2. 新内参为 fx=fy=250 px、cx=160 px、cy=120 px。
+3. 归一化横坐标 X/Z=0.1 的点，从 u=370 px 变成 185 px，与图像横坐标缩半一致。
+
+**论文练习**　按像素坐标直接乘 0.5 的约定缩图，分别缩放焦距与主点。用同一空间点核对新投影是否等于原像素坐标的一半。　[A Flexible New Technique for Camera Calibration ↗](https://doi.org/10.1109/34.888718)
 
 - [前置知识](../knowledge-atlas/system-calibration-synchronization/calibration-intrinsics-resize/index.md#lesson-prerequisites)
 
@@ -487,6 +817,8 @@
 
 - [自测](../knowledge-atlas/system-calibration-synchronization/calibration-intrinsics-resize/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/system-calibration-synchronization/calibration-intrinsics-resize/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/system-calibration-synchronization/calibration-intrinsics-resize/index.md#lesson-sources)
 
 </details>
@@ -495,6 +827,16 @@
 <summary>外参拟合先问数据能约束哪些自由度</summary>
 
 - [阅读全文](../knowledge-atlas/system-calibration-synchronization/calibration-extrinsic-observability/index.md)
+
+![Extrinsic calibration and observability](../assets/knowledge-atlas/calibration-extrinsic-observability.svg)
+
+**跟着算一遍**
+
+1. 教学相机点为 (0,0)、(1,0)、(0,1) m；对应基座点为 (0.5,0.2)、(1.5,0.2)、(0.5,1.2) m。
+2. 每对差都是 (0.5,0.2) m，均值也是该值。
+3. 得到平移 t_BC=(0.5,0.2) m、残差为零；零残差只针对这个无噪声、已知旋转算例。
+
+**论文练习**　先仅保留二维算例中的一对对应点，尝试两种旋转并调整平移使点重合。加回第二个不同位置的点后，哪一种自由度被约束了？　[Unified temporal and spatial calibration for multi-sensor systems ↗](https://doi.org/10.1109/IROS.2013.6696514)
 
 - [前置知识](../knowledge-atlas/system-calibration-synchronization/calibration-extrinsic-observability/index.md#lesson-prerequisites)
 
@@ -508,6 +850,8 @@
 
 - [自测](../knowledge-atlas/system-calibration-synchronization/calibration-extrinsic-observability/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/system-calibration-synchronization/calibration-extrinsic-observability/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/system-calibration-synchronization/calibration-extrinsic-observability/index.md#lesson-sources)
 
 </details>
@@ -516,6 +860,16 @@
 <summary>消息同时到达，不代表同时采集</summary>
 
 - [阅读全文](../knowledge-atlas/system-calibration-synchronization/calibration-timestamp-alignment/index.md)
+
+![Acquisition time and synchronization](../assets/knowledge-atlas/calibration-timestamp-alignment.svg)
+
+**跟着算一遍**
+
+1. 教学相机在共同时间 100 ms 采集、160 ms 到达；编码器在 120 ms 采集、130 ms 到达。
+2. 编码器虽然先到，实际采集却比图像晚 20 ms。
+3. 若目标速度为 0.5 m/s，20 ms 对应 0.01 m 位移错配；不能把消息到达顺序当成场景顺序。
+
+**论文练习**　按到达时刻与采集时刻分别排列相机和编码器数据，写出两种排序下的时间差与符号。哪一组时间应进入轨迹插值？　[Unified temporal and spatial calibration for multi-sensor systems ↗](https://doi.org/10.1109/IROS.2013.6696514)
 
 - [前置知识](../knowledge-atlas/system-calibration-synchronization/calibration-timestamp-alignment/index.md#lesson-prerequisites)
 
@@ -529,6 +883,8 @@
 
 - [自测](../knowledge-atlas/system-calibration-synchronization/calibration-timestamp-alignment/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/system-calibration-synchronization/calibration-timestamp-alignment/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/system-calibration-synchronization/calibration-timestamp-alignment/index.md#lesson-sources)
 
 </details>
@@ -537,6 +893,16 @@
 <summary>重投影误差低，也要验证尺度和未见姿态</summary>
 
 - [阅读全文](../knowledge-atlas/system-calibration-synchronization/calibration-reprojection-validation/index.md)
+
+![Reprojection error and held-out validation](../assets/knowledge-atlas/calibration-reprojection-validation.svg)
+
+**跟着算一遍**
+
+1. 教学三个观测点为 (100,100)、(200,100)、(100,200) px；预测为 (101,100)、(200,102)、(98,200) px。
+2. 每点欧氏残差分别为 1、2、2 px，平方和为 9 px²。
+3. 以点数 3 为分母，RMS=√(9/3)=√3≈1.732 px；若改按 6 个坐标分量平均会得到约 1.225 px，定义不同。
+
+**论文练习**　让标定板格长和各帧平移同时扩大一倍，检查归一化投影是否改变。设计一次用独立量尺与新视角发现尺度错误的验证。　[A Flexible New Technique for Camera Calibration ↗](https://doi.org/10.1109/34.888718)
 
 - [前置知识](../knowledge-atlas/system-calibration-synchronization/calibration-reprojection-validation/index.md#lesson-prerequisites)
 
@@ -550,6 +916,8 @@
 
 - [自测](../knowledge-atlas/system-calibration-synchronization/calibration-reprojection-validation/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/system-calibration-synchronization/calibration-reprojection-validation/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/system-calibration-synchronization/calibration-reprojection-validation/index.md#lesson-sources)
 
 </details>
@@ -560,10 +928,22 @@
 
 - [阅读全文](../knowledge-atlas/system-state-estimation/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-system-state-estimation)
+
 <details>
 <summary>预测步骤：两次测量之间发生了什么</summary>
 
 - [阅读全文](../knowledge-atlas/system-state-estimation/estimate-motion-prediction/index.md)
+
+![Motion prediction](../assets/knowledge-atlas/estimate-motion-prediction.svg)
+
+**跟着算一遍**
+
+1. 教学输入 x=1 m、v=0.2 m/s、Δt=0.5 s，P=0.01 m²、Q=0.0025 m²。
+2. 计算位移 0.2×0.5=0.1 m，预测位置为 1.1 m。
+3. 预测方差为 0.0125 m²；标准差约 0.112 m，说明等待新观测时不确定性增大。
+
+**论文练习**　在速度已知且恒定的标量模型中跳过一次观测。每步都加入相同的过程噪声方差 Q，写出下一次观测前的位置与方差。　[A New Approach to Linear Filtering and Prediction Problems ↗](https://doi.org/10.1115/1.3662552)
 
 - [前置知识](../knowledge-atlas/system-state-estimation/estimate-motion-prediction/index.md#lesson-prerequisites)
 
@@ -577,6 +957,8 @@
 
 - [自测](../knowledge-atlas/system-state-estimation/estimate-motion-prediction/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/system-state-estimation/estimate-motion-prediction/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/system-state-estimation/estimate-motion-prediction/index.md#lesson-sources)
 
 </details>
@@ -585,6 +967,16 @@
 <summary>创新量：新读数与预测差多少</summary>
 
 - [阅读全文](../knowledge-atlas/system-state-estimation/estimate-innovation/index.md)
+
+![Innovation and residual](../assets/knowledge-atlas/estimate-innovation.svg)
+
+**跟着算一遍**
+
+1. 教学输入 x−=1.1 m，P−=0.01 m²，R=0.03 m²；比较测量1.2 m和2.1 m。
+2. S=0.04 m²；两个创新量分别为0.1 m和1 m。
+3. 归一化创新平方分别为0.25和25；第二个读数更不符合当前不确定性模型，应检查原因。
+
+**论文练习**　用测量减预测得到两次创新量，再分别除以创新标准差。把结果与原始米制残差并列，解释为什么必须同时报告不确定性。　[A New Approach to Linear Filtering and Prediction Problems ↗](https://doi.org/10.1115/1.3662552)
 
 - [前置知识](../knowledge-atlas/system-state-estimation/estimate-innovation/index.md#lesson-prerequisites)
 
@@ -598,6 +990,8 @@
 
 - [自测](../knowledge-atlas/system-state-estimation/estimate-innovation/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/system-state-estimation/estimate-innovation/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/system-state-estimation/estimate-innovation/index.md#lesson-sources)
 
 </details>
@@ -606,6 +1000,16 @@
 <summary>卡尔曼增益：该信测量多少</summary>
 
 - [阅读全文](../knowledge-atlas/system-state-estimation/estimate-kalman-gain/index.md)
+
+![Scalar Kalman gain](../assets/knowledge-atlas/estimate-kalman-gain.svg)
+
+**跟着算一遍**
+
+1. 教学输入预测1 m、P−=0.04 m²，测量1.3 m、R=0.01 m²。
+2. K=0.04/0.05=0.8，创新量0.3 m，修正量0.24 m。
+3. 融合位置1.24 m，P+=0.008 m²；它更靠近较精确的测量。
+
+**论文练习**　交换预测方差 0.04 与测量方差 0.01，保持两个位置读数不变。分别算增益和更新位置，标出结果更靠近哪一端。　[A New Approach to Linear Filtering and Prediction Problems ↗](https://doi.org/10.1115/1.3662552)
 
 - [前置知识](../knowledge-atlas/system-state-estimation/estimate-kalman-gain/index.md#lesson-prerequisites)
 
@@ -619,6 +1023,8 @@
 
 - [自测](../knowledge-atlas/system-state-estimation/estimate-kalman-gain/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/system-state-estimation/estimate-kalman-gain/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/system-state-estimation/estimate-kalman-gain/index.md#lesson-sources)
 
 </details>
@@ -627,6 +1033,16 @@
 <summary>可观测性：看不到的量能否推出来</summary>
 
 - [阅读全文](../knowledge-atlas/system-state-estimation/estimate-observability/index.md)
+
+![Observability](../assets/knowledge-atlas/estimate-observability.svg)
+
+**跟着算一遍**
+
+1. 教学观测为t=0时位置2 m、t=1 s时位置2.5 m。
+2. 由第一行得x=2 m；第二行给出2+v×1=2.5。
+3. 得到v=0.5 m/s；若两次测量都在t=0，重复行不能提供速度信息。
+
+**论文练习**　给匀速模型两次位置读数，先令时间间隔为 1 s，再把它改为零。写出两行观测方程，检查何时能唯一求出速度。　[Observing the State of a Linear System ↗](https://doi.org/10.1109/TME.1964.4323124)
 
 - [前置知识](../knowledge-atlas/system-state-estimation/estimate-observability/index.md#lesson-prerequisites)
 
@@ -640,6 +1056,8 @@
 
 - [自测](../knowledge-atlas/system-state-estimation/estimate-observability/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/system-state-estimation/estimate-observability/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/system-state-estimation/estimate-observability/index.md#lesson-sources)
 
 </details>
@@ -650,10 +1068,22 @@
 
 - [阅读全文](../knowledge-atlas/system-feedback-control/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-system-feedback-control)
+
 <details>
 <summary>负反馈：为什么要减去实际状态</summary>
 
 - [阅读全文](../knowledge-atlas/system-feedback-control/control-negative-feedback/index.md)
+
+![Negative feedback](../assets/knowledge-atlas/control-negative-feedback.svg)
+
+**跟着算一遍**
+
+1. 教学输入x0=0 m，k=0.5，r=1 m。
+2. 第一步u=0.5 m，x1=0.5；第二步u=0.25 m，x2=0.75。
+3. 第三步x3=0.875 m；误差逐步减半，不是一步瞬移到目标。
+
+**论文练习**　用同一初值分别按目标减实测、实测减目标更新两步，逐次算误差绝对值。哪种接线让偏差缩小？　[The future of PID control ↗](https://doi.org/10.1016/S0967-0661%2801%2900062-4)
 
 - [前置知识](../knowledge-atlas/system-feedback-control/control-negative-feedback/index.md#lesson-prerequisites)
 
@@ -667,6 +1097,8 @@
 
 - [自测](../knowledge-atlas/system-feedback-control/control-negative-feedback/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/system-feedback-control/control-negative-feedback/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/system-feedback-control/control-negative-feedback/index.md#lesson-sources)
 
 </details>
@@ -675,6 +1107,16 @@
 <summary>P与D：拉回目标和抑制运动</summary>
 
 - [阅读全文](../knowledge-atlas/system-feedback-control/control-pd-damping/index.md)
+
+![Proportional derivative control](../assets/knowledge-atlas/control-pd-damping.svg)
+
+**跟着算一遍**
+
+1. 教学输入误差0.1 m、速度0.2 m/s，Kp=4 N/m、Kd=4 N·s/m。
+2. P项0.4 N，D项−0.8 N，合力−0.4 N。
+3. 物体尚未到目标却已获得制动力；该理想模型ζ=1，不代表实际系统必无超调。
+
+**论文练习**　固定目标与当前位置，将运动速度从 0.2 改为 −0.2 m/s。分别写出比例力和阻尼力，检查哪项随运动方向反转。　[The future of PID control ↗](https://doi.org/10.1016/S0967-0661%2801%2900062-4)
 
 - [前置知识](../knowledge-atlas/system-feedback-control/control-pd-damping/index.md#lesson-prerequisites)
 
@@ -688,6 +1130,8 @@
 
 - [自测](../knowledge-atlas/system-feedback-control/control-pd-damping/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/system-feedback-control/control-pd-damping/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/system-feedback-control/control-pd-damping/index.md#lesson-sources)
 
 </details>
@@ -696,6 +1140,16 @@
 <summary>饱和：请求的动作不是执行的动作</summary>
 
 - [阅读全文](../knowledge-atlas/system-feedback-control/control-actuator-saturation/index.md)
+
+![Actuator saturation](../assets/knowledge-atlas/control-actuator-saturation.svg)
+
+**跟着算一遍**
+
+1. 教学请求依次为−4、−1、0、1、4 N。
+2. 逐项裁剪得到−2、−1、0、1、2 N。
+3. 请求从2升到4 N并未增加实际力；仅记录请求日志会误判执行器输出。
+
+**论文练习**　为五个请求各写一行，记录请求力、限幅后的力及两者之差。若再加入积分器，哪些时刻需要关注持续累积？　[Integrator Windup and How to Avoid It ↗](https://doi.org/10.23919/ACC.1989.4790464)
 
 - [前置知识](../knowledge-atlas/system-feedback-control/control-actuator-saturation/index.md#lesson-prerequisites)
 
@@ -709,6 +1163,8 @@
 
 - [自测](../knowledge-atlas/system-feedback-control/control-actuator-saturation/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/system-feedback-control/control-actuator-saturation/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/system-feedback-control/control-actuator-saturation/index.md#lesson-sources)
 
 </details>
@@ -717,6 +1173,16 @@
 <summary>轨迹不是终点：给路径加上时间</summary>
 
 - [阅读全文](../knowledge-atlas/system-feedback-control/control-trajectory-time-scaling/index.md)
+
+![Trajectory time scaling](../assets/knowledge-atlas/control-trajectory-time-scaling.svg)
+
+**跟着算一遍**
+
+1. 教学输入T=2 s，取t=0、0.5、1、1.5、2 s。
+2. 对应s=0、0.25、0.5、0.75、1，位置为0、0.15625、0.5、0.84375、1 m。
+3. 中点速度0.75 m/s；把T翻倍会把相同路径的各时刻速度减半。
+
+**论文练习**　保持同一归一化路径，把总时长从 2 s 缩到 1 s。在同一进度处比较速度与加速度各放大几倍，再标出要重新核对的执行器约束。　[Time-Optimal Control of Robotic Manipulators Along Specified Paths ↗](https://doi.org/10.1177/027836498500400301)
 
 - [前置知识](../knowledge-atlas/system-feedback-control/control-trajectory-time-scaling/index.md#lesson-prerequisites)
 
@@ -730,6 +1196,8 @@
 
 - [自测](../knowledge-atlas/system-feedback-control/control-trajectory-time-scaling/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/system-feedback-control/control-trajectory-time-scaling/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/system-feedback-control/control-trajectory-time-scaling/index.md#lesson-sources)
 
 </details>
@@ -740,10 +1208,22 @@
 
 - [阅读全文](../knowledge-atlas/system-force-compliance/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-system-force-compliance)
+
 <details>
 <summary>阻抗：把偏离变成弹簧与阻尼力</summary>
 
 - [阅读全文](../knowledge-atlas/system-force-compliance/force-impedance-spring/index.md)
+
+![Impedance control](../assets/knowledge-atlas/force-impedance-spring.svg)
+
+**跟着算一遍**
+
+1. 教学输入K=100 N/m，B=0，偏离0.01、0.02、0.03 m。
+2. 代入得到恢复力−1、−2、−3 N。
+3. 相同0.02 m偏离若K减半，恢复力为−1 N；这说明柔顺程度改变而非定位精度得到保证。
+
+**论文练习**　把刚度从 100 提高到 200 N/m，保持位置偏差 0.02 m 且速度为零。算出两次恢复力的大小，并画箭头说明方向。　[Impedance Control: An Approach to Manipulation: Part I—Theory ↗](https://doi.org/10.1115/1.3140702)
 
 - [前置知识](../knowledge-atlas/system-force-compliance/force-impedance-spring/index.md#lesson-prerequisites)
 
@@ -757,6 +1237,8 @@
 
 - [自测](../knowledge-atlas/system-force-compliance/force-impedance-spring/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/system-force-compliance/force-impedance-spring/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/system-force-compliance/force-impedance-spring/index.md#lesson-sources)
 
 </details>
@@ -765,6 +1247,16 @@
 <summary>导纳：把外力变成运动参考</summary>
 
 - [阅读全文](../knowledge-atlas/system-force-compliance/force-admittance-motion/index.md)
+
+![Admittance control](../assets/knowledge-atlas/force-admittance-motion.svg)
+
+**跟着算一遍**
+
+1. 教学输入M=2 kg、B=4 N·s/m、v=0，恒力F=2 N。
+2. 初始加速度=(2−4×0)/2=1 m/s²；若持续恒力，稳态速度F/B=0.5 m/s。
+3. 解析速度v(t)=0.5(1−exp(−2t))；t=0.5 s约0.316 m/s，t=1 s约0.432 m/s。
+
+**论文练习**　给虚拟质量施加 2 N 恒力，先算静止瞬间的加速度，再算阻尼抵消外力时的稳态速度。只把质量加倍，哪个结果改变？　[Impedance Control: An Approach to Manipulation: Part I—Theory ↗](https://doi.org/10.1115/1.3140702)
 
 - [前置知识](../knowledge-atlas/system-force-compliance/force-admittance-motion/index.md#lesson-prerequisites)
 
@@ -778,6 +1270,8 @@
 
 - [自测](../knowledge-atlas/system-force-compliance/force-admittance-motion/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/system-force-compliance/force-admittance-motion/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/system-force-compliance/force-admittance-motion/index.md#lesson-sources)
 
 </details>
@@ -786,6 +1280,16 @@
 <summary>混合力位控制：不同方向做不同事情</summary>
 
 - [阅读全文](../knowledge-atlas/system-force-compliance/force-hybrid-directions/index.md)
+
+![Hybrid motion-force control](../assets/knowledge-atlas/force-hybrid-directions.svg)
+
+**跟着算一遍**
+
+1. 教学目标是沿x移动0.1 m，同时保持z方向力5 N；数字仅用于接口说明。
+2. 把位置目标投影到x通道，把力目标投影到z通道。
+3. 产生一个位移约束与一个力约束，而不是把0.1 m与5 N直接相加。
+
+**论文练习**　在斜面上画一条擦拭路径，分别沿切向画速度、沿法向画接触力。若仍按世界坐标的水平和竖直方向控制，哪里会出现串扰？　[Hybrid Position/Force Control of Manipulators ↗](https://doi.org/10.1115/1.3139652)
 
 - [前置知识](../knowledge-atlas/system-force-compliance/force-hybrid-directions/index.md#lesson-prerequisites)
 
@@ -799,6 +1303,8 @@
 
 - [自测](../knowledge-atlas/system-force-compliance/force-hybrid-directions/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/system-force-compliance/force-hybrid-directions/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/system-force-compliance/force-hybrid-directions/index.md#lesson-sources)
 
 </details>
@@ -807,6 +1313,16 @@
 <summary>读力之前：坐标系、偏置与重力</summary>
 
 - [阅读全文](../knowledge-atlas/system-force-compliance/force-frame-and-bias/index.md)
+
+![Force frames and bias compensation](../assets/knowledge-atlas/force-frame-and-bias.svg)
+
+**跟着算一遍**
+
+1. 教学输入Fs=(2,0) N，偏置b=(0.5,0) N，传感器x轴相对世界逆时针90°。
+2. 减偏置得(1.5,0) N，旋转后得到世界力(0,1.5) N。
+3. 不减偏置会报告2 N；不旋转会把正确大小放在错误方向。
+
+**论文练习**　令世界 y 轴沿接触法向。先在传感器系减去 (0.5, 0) N 的偏置，再把净力旋转 90°。若只旋转读数而遗漏偏置的旋转，法向力会差多少？　[Hybrid Position/Force Control of Manipulators ↗](https://doi.org/10.1115/1.3139652)
 
 - [前置知识](../knowledge-atlas/system-force-compliance/force-frame-and-bias/index.md#lesson-prerequisites)
 
@@ -820,6 +1336,8 @@
 
 - [自测](../knowledge-atlas/system-force-compliance/force-frame-and-bias/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/system-force-compliance/force-frame-and-bias/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/system-force-compliance/force-frame-and-bias/index.md#lesson-sources)
 
 </details>
@@ -830,10 +1348,22 @@
 
 - [阅读全文](../knowledge-atlas/system-realtime-safety/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-system-realtime-safety)
+
 <details>
 <summary>实时性：看截止时间，不只看平均速度</summary>
 
 - [阅读全文](../knowledge-atlas/system-realtime-safety/realtime-deadline-jitter/index.md)
+
+![Deadlines and jitter](../assets/knowledge-atlas/realtime-deadline-jitter.svg)
+
+**跟着算一遍**
+
+1. 教学周期10 ms，三次执行时间为4、4、14 ms，先忽略排队。
+2. 平均时长约7.33 ms，小于周期。
+3. 第三次仍超时4 ms；只看平均值会遗漏一次deadline miss。
+
+**论文练习**　把 4、4、14 ms 三次运行画在 10 ms 周期线上。标出超期次数与最大超期量，再解释为什么均值会漏掉这次事件。　[Response-Time Analysis of ROS 2 Processing Chains Under Reservation-Based Scheduling ↗](https://doi.org/10.4230/LIPIcs.ECRTS.2019.6)
 
 - [前置知识](../knowledge-atlas/system-realtime-safety/realtime-deadline-jitter/index.md#lesson-prerequisites)
 
@@ -847,6 +1377,8 @@
 
 - [自测](../knowledge-atlas/system-realtime-safety/realtime-deadline-jitter/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/system-realtime-safety/realtime-deadline-jitter/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/system-realtime-safety/realtime-deadline-jitter/index.md#lesson-sources)
 
 </details>
@@ -855,6 +1387,16 @@
 <summary>看门狗：不把旧命令当成新命令</summary>
 
 - [阅读全文](../knowledge-atlas/system-realtime-safety/realtime-watchdog-freshness/index.md)
+
+![Watchdog and command freshness](../assets/knowledge-atlas/realtime-watchdog-freshness.svg)
+
+**跟着算一遍**
+
+1. 教学有效命令在0和20 ms到达，设示例过期预算30 ms。
+2. 40 ms检查时年龄20 ms，仍在预算内。
+3. 55 ms检查时年龄35 ms，判为过期；这证明有失联迹象，不证明机器人已经停止。
+
+**论文练习**　最后一次有效命令在 20 ms 到达。用 30 ms 的教学预算分别标出 49、50、51 ms 的命令年龄，写明边界时刻采用的判断规则。　[Real-Time Reachability for Verified Simplex Design ↗](https://doi.org/10.1109/RTSS.2014.21)
 
 - [前置知识](../knowledge-atlas/system-realtime-safety/realtime-watchdog-freshness/index.md#lesson-prerequisites)
 
@@ -868,6 +1410,8 @@
 
 - [自测](../knowledge-atlas/system-realtime-safety/realtime-watchdog-freshness/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/system-realtime-safety/realtime-watchdog-freshness/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/system-realtime-safety/realtime-watchdog-freshness/index.md#lesson-sources)
 
 </details>
@@ -876,6 +1420,16 @@
 <summary>状态机：什么时候允许动作</summary>
 
 - [阅读全文](../knowledge-atlas/system-realtime-safety/realtime-state-machine/index.md)
+
+![Safety-oriented state machine](../assets/knowledge-atlas/realtime-state-machine.svg)
+
+**跟着算一遍**
+
+1. 教学事件序列是加载配置、校验通过、显式启动、观测过期。
+2. 状态依次为DISABLED、READY、RUNNING、FAULT。
+3. 后续收到一张新图像仍停留FAULT，等待协议规定的确认与复位。
+
+**论文练习**　把配置加载、校验、启动和观测过期画成事件序列。只在仿真中插入一次校验失败，标明哪些状态迁移必须被拒绝。　[Real-Time Reachability for Verified Simplex Design ↗](https://doi.org/10.1109/RTSS.2014.21)
 
 - [前置知识](../knowledge-atlas/system-realtime-safety/realtime-state-machine/index.md#lesson-prerequisites)
 
@@ -889,6 +1443,8 @@
 
 - [自测](../knowledge-atlas/system-realtime-safety/realtime-state-machine/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/system-realtime-safety/realtime-state-machine/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/system-realtime-safety/realtime-state-machine/index.md#lesson-sources)
 
 </details>
@@ -897,6 +1453,16 @@
 <summary>停止有过程：延迟距离与制动距离</summary>
 
 - [阅读全文](../knowledge-atlas/system-realtime-safety/realtime-stop-distance/index.md)
+
+![Latency and stopping distance](../assets/knowledge-atlas/realtime-stop-distance.svg)
+
+**跟着算一遍**
+
+1. 教学输入v=0.5 m/s、τ=0.1 s、a=1 m/s²。
+2. 延迟距离0.05 m；制动距离0.25/2=0.125 m。
+3. 总模型距离0.175 m；把速度翻倍至1 m/s时总距离变为0.1+0.5=0.6 m。
+
+**论文练习**　仅在纸上把响应时间从 0.1 s 改成 0.2 s，保持初速和减速度不变。分别计算响应位移与制动位移，列出遗漏的防护间距项。　[Implementing speed and separation monitoring in collaborative robot workcells ↗](https://doi.org/10.1016/j.rcim.2016.08.001)
 
 - [前置知识](../knowledge-atlas/system-realtime-safety/realtime-stop-distance/index.md#lesson-prerequisites)
 
@@ -910,6 +1476,8 @@
 
 - [自测](../knowledge-atlas/system-realtime-safety/realtime-stop-distance/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/system-realtime-safety/realtime-stop-distance/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/system-realtime-safety/realtime-stop-distance/index.md#lesson-sources)
 
 </details>
@@ -920,10 +1488,22 @@
 
 - [阅读全文](../knowledge-atlas/sim-model-formats/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-sim-model-formats)
+
 <details>
 <summary>连杆与关节：模型首先是一张结构图</summary>
 
 - [阅读全文](../knowledge-atlas/sim-model-formats/model-body-joint-tree/index.md)
+
+![Bodies, links and joints](../assets/knowledge-atlas/model-body-joint-tree.svg)
+
+**跟着算一遍**
+
+1. 教学树包含底座、上臂、前臂、工具四个刚体。
+2. 底座到上臂、上臂到前臂各为一个转动关节，前臂到工具为固定连接。
+3. 此开链有两个可动自由度而非四个；工具仍会随前两个关节运动。
+
+**论文练习**　画出底座、上臂、前臂和工具的父子关系。将工具固定在前臂上，分别数刚体、连接和独立关节变量。三个数相等吗？　[MuJoCo: A physics engine for model-based control ↗](https://doi.org/10.1109/IROS.2012.6386109)
 
 - [前置知识](../knowledge-atlas/sim-model-formats/model-body-joint-tree/index.md#lesson-prerequisites)
 
@@ -937,6 +1517,8 @@
 
 - [自测](../knowledge-atlas/sim-model-formats/model-body-joint-tree/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/sim-model-formats/model-body-joint-tree/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/sim-model-formats/model-body-joint-tree/index.md#lesson-sources)
 
 </details>
@@ -945,6 +1527,16 @@
 <summary>质量与惯量：外观相同不代表动力学相同</summary>
 
 - [阅读全文](../knowledge-atlas/sim-model-formats/model-inertial-properties/index.md)
+
+![Mass and rotational inertia](../assets/knowledge-atlas/model-inertial-properties.svg)
+
+**跟着算一遍**
+
+1. 教学细杆m=2 kg、L=0.6 m。
+2. 绕中心的惯量为2×0.6²/12=0.06 kg·m²。
+3. 若长度翻倍而质量仍为2 kg，惯量变为0.24 kg·m²，是原来的四倍。
+
+**论文练习**　对 2 kg、0.6 m 的均匀细杆，分别取穿过中心和端点且垂直杆身的转轴。用平行轴定理解释两次惯量的差。　[MuJoCo: A physics engine for model-based control ↗](https://doi.org/10.1109/IROS.2012.6386109)
 
 - [前置知识](../knowledge-atlas/sim-model-formats/model-inertial-properties/index.md#lesson-prerequisites)
 
@@ -958,6 +1550,8 @@
 
 - [自测](../knowledge-atlas/sim-model-formats/model-inertial-properties/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/sim-model-formats/model-inertial-properties/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/sim-model-formats/model-inertial-properties/index.md#lesson-sources)
 
 </details>
@@ -966,6 +1560,16 @@
 <summary>视觉网格与碰撞几何：两个不同接口</summary>
 
 - [阅读全文](../knowledge-atlas/sim-model-formats/model-visual-collision/index.md)
+
+![Visual and collision geometry](../assets/knowledge-atlas/model-visual-collision.svg)
+
+**跟着算一遍**
+
+1. 教学杯口视觉内径为0.08 m，简化碰撞模型却把杯子做成实心圆柱。
+2. 直径0.03 m的小球在视觉上能进入杯口，但碰撞求解会在顶部阻挡它。
+3. 修正碰撞拓扑后再测试投放任务；更换策略网络并不能修复错误的几何接口。
+
+**论文练习**　把杯子的渲染轮廓与实心圆柱碰撞代理叠在一起。画出一根从杯口伸入的探针，在两种几何上分别标注首次接触点。　[Yale-CMU-Berkeley dataset for robotic manipulation research ↗](https://doi.org/10.1177/0278364917700714)
 
 - [前置知识](../knowledge-atlas/sim-model-formats/model-visual-collision/index.md#lesson-prerequisites)
 
@@ -979,6 +1583,8 @@
 
 - [自测](../knowledge-atlas/sim-model-formats/model-visual-collision/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/sim-model-formats/model-visual-collision/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/sim-model-formats/model-visual-collision/index.md#lesson-sources)
 
 </details>
@@ -987,6 +1593,16 @@
 <summary>资源溯源：场景文件不等于完整模型</summary>
 
 - [阅读全文](../knowledge-atlas/sim-model-formats/model-assets-provenance/index.md)
+
+![Asset provenance and model conversion](../assets/knowledge-atlas/model-assets-provenance.svg)
+
+**跟着算一遍**
+
+1. 教学模型A声明网格尺寸100 mm，目标环境要求m。
+2. 导入时施加0.001缩放得到0.1 m，并记录原始文件哈希与转换参数。
+3. 若漏掉缩放会得到100 m几何；文件仍可能合法，但场景尺度已经错了1000倍。
+
+**论文练习**　为同一个物体记录模型版本、网格散列、长度单位与缩放。若 100 mm 被直接当成 100 m，包围盒边长和体积各错多少倍？　[Yale-CMU-Berkeley dataset for robotic manipulation research ↗](https://doi.org/10.1177/0278364917700714)
 
 - [前置知识](../knowledge-atlas/sim-model-formats/model-assets-provenance/index.md#lesson-prerequisites)
 
@@ -1000,6 +1616,8 @@
 
 - [自测](../knowledge-atlas/sim-model-formats/model-assets-provenance/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/sim-model-formats/model-assets-provenance/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/sim-model-formats/model-assets-provenance/index.md#lesson-sources)
 
 </details>
@@ -1010,10 +1628,22 @@
 
 - [阅读全文](../knowledge-atlas/sim-scene-dynamics/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-sim-scene-dynamics)
+
 <details>
 <summary>积分步长：连续动力学如何变成下一帧</summary>
 
 - [阅读全文](../knowledge-atlas/sim-scene-dynamics/sim-integration-step/index.md)
+
+![Numerical integration](../assets/knowledge-atlas/sim-integration-step.svg)
+
+**跟着算一遍**
+
+1. 教学输入x=0、v=0、a=2 m/s²、Δt=0.1 s。
+2. 显式Euler得到x=0、v=0.2；半隐式Euler得到x=0.02 m、v=0.2。
+3. 连续解析位置是0.5×2×0.1²=0.01 m；两种离散方法分别落在两侧。
+
+**论文练习**　以恒加速度 2 m/s² 从静止出发，在同一 0.1 s 内比较一次大步与两次半步的显式欧拉位置，再对照解析解 0.01 m。　[Simulation tools for model-based robotics: Comparison of Bullet, Havok, MuJoCo, ODE and PhysX ↗](https://doi.org/10.1109/ICRA.2015.7139807)
 
 - [前置知识](../knowledge-atlas/sim-scene-dynamics/sim-integration-step/index.md#lesson-prerequisites)
 
@@ -1027,6 +1657,8 @@
 
 - [自测](../knowledge-atlas/sim-scene-dynamics/sim-integration-step/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/sim-scene-dynamics/sim-integration-step/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/sim-scene-dynamics/sim-integration-step/index.md#lesson-sources)
 
 </details>
@@ -1035,6 +1667,16 @@
 <summary>接触与摩擦：不是任意方向都能施力</summary>
 
 - [阅读全文](../knowledge-atlas/sim-scene-dynamics/sim-contact-friction-cone/index.md)
+
+![Contact and friction constraints](../assets/knowledge-atlas/sim-contact-friction-cone.svg)
+
+**跟着算一遍**
+
+1. 教学输入μ=0.5、Fn=10 N。
+2. 最大静摩擦幅值为5 N；请求Ft=3 N在范围内，Ft=6 N超出。
+3. 若Fn降到4 N，可行幅值变为2 N，原来的3 N也不再可行。
+
+**论文练习**　保持 10 N 法向力和 0.5 摩擦系数不变，在仿真中分别施加 4 N 与 6 N 切向载荷。减半步长，比较滑移判断是否改变。　[Simulation tools for model-based robotics: Comparison of Bullet, Havok, MuJoCo, ODE and PhysX ↗](https://doi.org/10.1109/ICRA.2015.7139807)
 
 - [前置知识](../knowledge-atlas/sim-scene-dynamics/sim-contact-friction-cone/index.md#lesson-prerequisites)
 
@@ -1048,6 +1690,8 @@
 
 - [自测](../knowledge-atlas/sim-scene-dynamics/sim-contact-friction-cone/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/sim-scene-dynamics/sim-contact-friction-cone/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/sim-scene-dynamics/sim-contact-friction-cone/index.md#lesson-sources)
 
 </details>
@@ -1056,6 +1700,16 @@
 <summary>真值与观测：策略究竟看见了什么</summary>
 
 - [阅读全文](../knowledge-atlas/sim-scene-dynamics/sim-ground-truth-observation/index.md)
+
+![Simulator state versus observations](../assets/knowledge-atlas/sim-ground-truth-observation.svg)
+
+**跟着算一遍**
+
+1. 教学真实位置为1 m，相机估计偏差−0.02 m，通信延迟0.1 s。
+2. 若物体以0.2 m/s移动，旧状态相对当前少0.02 m；加入测量偏差得到观测0.96 m。
+3. 直接使用1 m真值会隐藏0.04 m的观测链路差异。
+
+**论文练习**　在同一时间轴上画出真实位置、带偏差的相机读数与延迟到达的观测。把真值字段从策略输入中删除后，哪些量只能用于评估？　[robosuite: A Modular Simulation Framework and Benchmark for Robot Learning ↗](https://arxiv.org/abs/2009.12293)
 
 - [前置知识](../knowledge-atlas/sim-scene-dynamics/sim-ground-truth-observation/index.md#lesson-prerequisites)
 
@@ -1069,6 +1723,8 @@
 
 - [自测](../knowledge-atlas/sim-scene-dynamics/sim-ground-truth-observation/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/sim-scene-dynamics/sim-ground-truth-observation/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/sim-scene-dynamics/sim-ground-truth-observation/index.md#lesson-sources)
 
 </details>
@@ -1077,6 +1733,16 @@
 <summary>物理步与策略步：一条动作保持多久</summary>
 
 - [阅读全文](../knowledge-atlas/sim-scene-dynamics/sim-substeps-control-rate/index.md)
+
+![Physics steps and control decimation](../assets/knowledge-atlas/sim-substeps-control-rate.svg)
+
+**跟着算一遍**
+
+1. 教学输入物理步长0.002 s，每条动作保持10步。
+2. 策略周期为0.02 s，即50 Hz；物理推进频率为500 Hz。
+3. 一段1 s运动包含500物理步但仅50策略动作。
+
+**论文练习**　原设置每 2 ms 积分一次，每条动作保持 10 步。把物理步长改成 1 ms，算出保持策略频率不变需要多少个子步。　[robosuite: A Modular Simulation Framework and Benchmark for Robot Learning ↗](https://arxiv.org/abs/2009.12293)
 
 - [前置知识](../knowledge-atlas/sim-scene-dynamics/sim-substeps-control-rate/index.md#lesson-prerequisites)
 
@@ -1089,6 +1755,8 @@
 - [误区](../knowledge-atlas/sim-scene-dynamics/sim-substeps-control-rate/index.md#lesson-misconception)
 
 - [自测](../knowledge-atlas/sim-scene-dynamics/sim-substeps-control-rate/index.md#lesson-self-check)
+
+- [范式论文与迁移练习](../knowledge-atlas/sim-scene-dynamics/sim-substeps-control-rate/index.md#lesson-paper)
 
 - [一手来源](../knowledge-atlas/sim-scene-dynamics/sim-substeps-control-rate/index.md#lesson-sources)
 

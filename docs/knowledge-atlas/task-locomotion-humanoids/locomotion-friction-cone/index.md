@@ -1,4 +1,5 @@
 ---
+title: "足底接触力不能任意指向"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 想要更大的水平加速度，地面未必能提供足够摩擦。
 </div>
+
+[范式论文 · 2019 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-locomotion-friction-cone)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学二维力截面，线下满足Ft≤0.5Fn。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;接触力的无滑动边界&quot;,&quot;caption&quot;:&quot;教学二维力截面，线下满足Ft≤0.5Fn。&quot;,&quot;x_label&quot;:&quot;法向力Fn（N）&quot;,&quot;y_label&quot;:&quot;切向力Ft（N）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;摩擦边界&quot;,&quot;points&quot;:[[0,0],[100,50],[200,100]]},{&quot;label&quot;:&quot;候选接触力&quot;,&quot;points&quot;:[[100,40],[100,60]]}]}"></div>
+
 - 同一Fn=100处，40在边界下，60在边界上方。
 - 候选两点间连线只是标记，不表示连续可执行受力过程。
 
@@ -120,6 +125,37 @@ Fn降低到60 N时，Ft=40 N仍可保持题设静摩擦吗？
 不满足，因为μFn=30 N；同样水平力在更小法向载荷下更容易失去静摩擦。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2019</p>
+
+## 6 · 带着问题读论文
+
+[Learning agile and dynamic motor skills for legged robots ↗](https://arxiv.org/abs/1901.08652)
+
+**原文看哪里**　看 ANYmal 的执行器模型如何连接仿真训练与真机执行。对照策略给出的目标和真实关节响应。
+
+<div class="field-task"><b>迁移练习</b><p>从支撑期挑一个接触力向量，分出法向和切向分量。地面变滑时先检查哪个不等式？</p></div>
+
+**结论边界**　四足机器人的验证结果不能直接外推到双足机器人。以下接触分析沿用本课模型。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow the ANYmal actuator model from simulation training to real execution. Compare policy targets with joint responses.
+
+**Try**　Resolve a stance contact force into normal and tangential parts. Which inequality should be checked after reducing friction?
+
+**Scope**　Quadruped results need separate validation for a biped. The contact exercises use the course model.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-task-locomotion-humanoids)
 
 </section>
 

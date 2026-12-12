@@ -58,6 +58,8 @@ Embodied reasoning, monitoring, and recovery · 本页拆成 **4 个小知识点
 <figcaption>教学过期状态例子。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;观测年龄与命令时刻&quot;,&quot;caption&quot;:&quot;教学过期状态例子。&quot;,&quot;unit&quot;:&quot;s&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;杯子观测&quot;,&quot;start&quot;:7,&quot;end&quot;:7.05},{&quot;label&quot;:&quot;允许使用窗口&quot;,&quot;start&quot;:7,&quot;end&quot;:7.5},{&quot;label&quot;:&quot;当前决策&quot;,&quot;start&quot;:10,&quot;end&quot;:10.05}],&quot;note&quot;:&quot;统一时钟；0.5 s只是本例配置，不是安全标准。&quot;}"></div>
+
 - 当前决策位于有效窗口之外，应先获取新证据。
 - 时间戳新鲜不保证测量准确，校准和遮挡仍需检查。
 
@@ -92,6 +94,10 @@ Embodied reasoning, monitoring, and recovery · 本页拆成 **4 个小知识点
 不一定；阈值需根据事实稳定性与任务风险设计，本例阈值只针对会被移动的杯子。
 
 </details>
+
+**范式论文 · 2022**　[Inner Monologue: Embodied Reasoning through Planning with Language Models ↗](https://arxiv.org/abs/2207.05608)
+
+用同一张旧图和一张抓取后的新图各写一句反馈，标出哪条证据足以支持“杯子已拿起”。 [查看导读与适用范围](../recovery-state-grounding/index.md#lesson-paper)
 
 **原始资料：**[SayCan 作者项目](https://say-can.github.io/) · [Nav2：Collision Monitor Node](https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/collision_monitor/configuring_collision_monitor_node/)
 
@@ -128,6 +134,8 @@ Embodied reasoning, monitoring, and recovery · 本页拆成 **4 个小知识点
 </picture>
 <figcaption>教学离散采样，连线仅辅助阅读。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;单次越界不等于持续通过&quot;,&quot;caption&quot;:&quot;教学离散采样，连线仅辅助阅读。&quot;,&quot;x_label&quot;:&quot;采样序号（帧）&quot;,&quot;y_label&quot;:&quot;物体高度（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;高度&quot;,&quot;points&quot;:[[1,0.08],[2,0.11],[3,0.09],[4,0.12],[5,0.13],[6,0.14]]},{&quot;label&quot;:&quot;阈值&quot;,&quot;points&quot;:[[1,0.1],[6,0.1]]}]}"></div>
 
 - 第2帧超过阈值但随后跌回，不能满足持续条件。
 - 连线不能证明帧间始终高于阈值，严格要求需更高频观测。
@@ -169,6 +177,10 @@ Embodied reasoning, monitoring, and recovery · 本页拆成 **4 个小知识点
 
 </details>
 
+**范式论文 · 2022**　[Inner Monologue: Embodied Reasoning through Planning with Language Models ↗](https://arxiv.org/abs/2207.05608)
+
+把成功信号设为 0、1、0、1、1、1，比较单帧判定与连续三帧判定分别在哪一步触发。 [查看导读与适用范围](../recovery-monitor-hysteresis/index.md#lesson-paper)
+
 **原始资料：**[MIT Manipulation：Bin Picking](https://manipulation.mit.edu/clutter.html)
 
 <a id="recovery-bounded-retries"></a>
@@ -205,6 +217,8 @@ Embodied reasoning, monitoring, and recovery · 本页拆成 **4 个小知识点
 <figcaption>教学计数与停止逻辑。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;恢复预算如何结束循环&quot;,&quot;caption&quot;:&quot;教学计数与停止逻辑。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;定位失败&quot;,&quot;detail&quot;:&quot;原因：未看到目标&quot;},{&quot;label&quot;:&quot;重感知1&quot;,&quot;detail&quot;:&quot;0.8 s，仍失败&quot;},{&quot;label&quot;:&quot;重感知2&quot;,&quot;detail&quot;:&quot;累计1.6 s&quot;},{&quot;label&quot;:&quot;预算退出&quot;,&quot;detail&quot;:&quot;次数2/2，报告失败&quot;}]}"></div>
+
 - 退出由次数上限触发，而不是等待总时间全部耗完。
 - 预算设置只是软件合同，不等价于硬件风险分析。
 
@@ -228,6 +242,10 @@ Embodied reasoning, monitoring, and recovery · 本页拆成 **4 个小知识点
 只有新任务或明确复位流程定义允许时才行；不要无条件清除未处理的故障状态。
 
 </details>
+
+**范式论文 · 2022**　[Inner Monologue: Embodied Reasoning through Planning with Language Models ↗](https://arxiv.org/abs/2207.05608)
+
+在失败分支加入两次重试预算。画出观测无变化时转向重新定位或结束的条件。 [查看导读与适用范围](../recovery-bounded-retries/index.md#lesson-paper)
 
 **原始资料：**[Nav2：Collision Monitor Node](https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/collision_monitor/configuring_collision_monitor_node/) · [SayCan 作者项目](https://say-can.github.io/)
 
@@ -265,6 +283,8 @@ Embodied reasoning, monitoring, and recovery · 本页拆成 **4 个小知识点
 <figcaption>教学二值阶段证据。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;阶段结果定位首次失效&quot;,&quot;caption&quot;:&quot;教学二值阶段证据。&quot;,&quot;labels&quot;:[&quot;定位&quot;,&quot;接近&quot;,&quot;持有&quot;,&quot;搬运&quot;,&quot;放置&quot;],&quot;values&quot;:[1,1,0,0,0],&quot;axis_label&quot;:&quot;阶段通过（1/0）&quot;,&quot;note&quot;:&quot;后续0可能是未满足上游前提，不一定是独立新故障。&quot;}"></div>
+
 - 第三柱首次从1变0，是优先调查位置。
 - 图描述顺序证据，不凭它独立证明物理因果。
 
@@ -301,6 +321,10 @@ Embodied reasoning, monitoring, and recovery · 本页拆成 **4 个小知识点
 不能；要用视频、夹爪状态或独立传感器交叉核验检测器。
 
 </details>
+
+**范式论文 · 2022**　[Inner Monologue: Embodied Reasoning through Planning with Language Models ↗](https://arxiv.org/abs/2207.05608)
+
+让场景识别、技能选择、抓取执行各错一次。写出最早能区分三种故障的反馈信号。 [查看导读与适用范围](../recovery-causal-diagnosis/index.md#lesson-paper)
 
 **原始资料：**[MIT Manipulation：Bin Picking](https://manipulation.mit.edu/clutter.html) · [PDDLStream 原论文](https://arxiv.org/abs/1802.08705)
 

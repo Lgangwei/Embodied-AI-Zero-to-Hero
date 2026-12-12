@@ -6,14 +6,19 @@ from __future__ import annotations
 import argparse
 import json
 from html import escape
+from functools import lru_cache
 from pathlib import Path
 
 if __package__:
+    from . import reading_guide as reader
+    from .build_knowledge_atlas import load_atoms
     from .learning_routes import learning_routes
     from .route_figures import route_figure
     from .project_tree_data import project_branches
     from .render_project_tree import render_site_tree
 else:
+    import reading_guide as reader
+    from build_knowledge_atlas import load_atoms
     from learning_routes import learning_routes
     from route_figures import route_figure
     from project_tree_data import project_branches
@@ -46,7 +51,7 @@ def study_routes(zh: bool) -> str:
     ]
     for i, r in enumerate(routes):
         rows.extend([
-            f'<section class="stage-card" data-stage="{r["id"]}" markdown="block">',
+            f'<section class="stage-card" data-topic="{r["lesson_path"].split("/")[-2]}" data-stage="{r["id"]}" markdown="block">',
             f'<p class="stage-name">{escape(r["title"])}</p>',
             f'<h3 id="exercise-{i}">{escape(r["question"])}</h3>',
             '<div class="route-art">' + route_figure(i, zh) + '</div>',
@@ -78,7 +83,7 @@ def map_controls(zh: bool) -> str:
         '<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
         'stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>',
         f'<input type="search" aria-label="{t("搜索地图", "Search map")}" autocomplete="off" '
-        f'placeholder="{t("定位知识点，如重定向、ACT、VLA", "Find a concept, e.g. retargeting or ACT")}">',
+        f'placeholder="{t("搜索知识点或论文，如重定向、SPIDER、ACT", "Search concepts or papers, e.g. SPIDER or ACT")}">',
         '<div class="map-results" hidden></div></div>',
         f'<button type="button" data-map-list aria-pressed="false">{t("列表", "Outline")}</button>',
         f'<button type="button" data-map-reset>{t("收起全部", "Collapse all")}</button>',
@@ -89,13 +94,19 @@ def map_controls(zh: bool) -> str:
 
 def home(graph: dict, zh: bool) -> str:
     branches = project_branches(graph, zh=zh)
+    dataset = reader.map_data(branches, zh)
+    paper_link = "[范式论文](paper-guide.md)" if zh else "[Paper guide](paper-guide-en.md)"
+    counts = (len(graph["stages"]), len(graph["nodes"]), sum(len(c["links"]) for c in reader.readings().values()), reader.paper_count())
+    labels = ("个阶段", "章", "个知识点", "篇范式论文") if zh else ("stages", "chapters", "concepts", "papers")
+    counters = "".join(f"<span>{n} {label}</span>" for n, label in zip(counts, labels))
     root = "具身智能" if zh else "Embodied AI"
     title = "具身智能学习地图" if zh else "Embodied AI Learning Map"
     description = (
-        "选择 L0–L5 中的一个阶段，从问题进入原理、实验和自测。"
+        "选阶段做实验，展开知识点读论文。每篇都有阅读重点、迁移练习和适用范围。"
         if zh
-        else "Pick a stage from L0 to L5 to explore a question, try an experiment and check your understanding."
+        else "Pick a stage for an experiment. Expand a concept to explore its paper, evidence and exercises."
     )
+    demo = "[点云与网格](knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md#geometry-cloud)" if zh else "[3D lab](knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md#geometry-cloud)"
     lab = "[交互实验](learning-lab-cn.md)" if zh else "[Experiments](learning-lab.md)"
     papers = "https://github.com/Lgangwei/Embodied-AI-Paper-Analysis"
     library = f"[论文库 ↗]({papers}/blob/main/README.zh-CN.md)" if zh else f"[Papers ↗]({papers})"
@@ -115,12 +126,13 @@ def home(graph: dict, zh: bool) -> str:
             f'<div class="study-home" data-language="{"zh" if zh else "en"}" markdown="1">',
             '<section class="dof-intro study-welcome" markdown="1">',
             '<div class="study-heading" markdown="block">',
+            f'<p class="course-stats">{counters}</p>',
             f"# {title}",
             description,
             "</div>",
             f'<div class="study-first" markdown="1">\n\n'
             f"[{start}]({first}){{ .md-button .md-button--primary }} "
-            f"[{diagnose}]({path}) {lab} {library} {language}\n\n</div>",
+            f"{paper_link} {demo} {lab} [{diagnose}]({path}) {library} {language}\n\n</div>",
             "</section>",
             f'<aside class="study-resume" hidden data-atlas-base="{base}" data-search-exclude>\n'
             f'<p>{resume} <a data-study-resume></a></p>\n'
@@ -132,6 +144,7 @@ def home(graph: dict, zh: bool) -> str:
             render_site_tree(root, branches, zh=zh),
             "</div>",
             study_routes(zh),
+            dataset,
             "</div>",
             "</div>",
         ]
@@ -147,12 +160,35 @@ def _disclosure(title: str, contents: list[str]) -> str:
     return "\n\n".join([f"<details>\n<summary>{escape(title)}</summary>", *contents, "</details>"])
 
 
+@lru_cache(maxsize=1)
+def _atoms():
+    return {a["id"]: a for a in load_atoms()[1]}
+
+
 def _github_contents(node: dict, *, zh: bool) -> list[str]:
     rows = []
     path = node.get("path")
     if path:
         title = ("阅读全文" if zh else "Read the full text") if node.get("children") else node["title"]
         rows.append("- " + _github_link(title, f"../{path}"))
+        guide = "../paper-guide.md" if zh else "../paper-guide-en.md"
+        anchor = ""
+        if reader.practice_key(path) in reader.applied():
+            anchor = reader.short_key(path)
+        elif path.startswith("knowledge-atlas/") and path.count("/") == 2:
+            anchor = path.split("/")[1]
+        if path.startswith("knowledge-atlas/") and path.count("/") == 3 and path.endswith("/index.md"):
+            atom = _atoms()[path.split("/")[2]]
+            paper, task = reader.reference(atom)
+            rows.extend([
+                f'![{atom["english"]}](../assets/knowledge-atlas/{atom["id"]}.svg)',
+                ("**跟着算一遍**\n\n" + "\n".join(
+                    f"{i}. {step}" for i, step in enumerate(atom["worked_example"], 1)
+                ) if zh else "**Try it**　" + task[1]),
+                ("**论文练习**　" + task[0] + "　" if zh else "**Paper**　") + reader.primary(paper),
+            ])
+        if anchor:
+            rows.append(_github_link("范式论文与练习" if zh else "Paper study", f"{guide}#papers-{anchor}"))
     for child in node.get("children", []):
         contents = _github_contents(child, zh=zh)
         rows.extend([_disclosure(child["title"], contents)] if child.get("children") else contents)
@@ -181,6 +217,21 @@ def readme_tree(graph: dict, zh: bool) -> str:
         else "Expand a branch here to jump to its chapters or experiments on GitHub."
     )
     rows = [README_START, f"<!-- {MARKER} -->", f"**[{title} →]({pages_url(zh)})**", instructions]
+    paper_guide = "docs/paper-guide.md" if zh else "docs/paper-guide-en.md"
+    label = f"范式论文导读 · {reader.paper_count()} 篇" if zh else f"Reading guide · {reader.paper_count()} papers"
+    rows.insert(-1, _github_link(label, paper_guide))
+    base = "docs/knowledge-atlas/system-sensor-models/"
+    caption = ("同一个方块，先看深度采样，再看全表面点云，最后移除一个三角面。"
+               if zh else "One cube, from depth samples to a surface point cloud and a mesh with a missing face.")
+    links = [
+        _github_link("点云" if zh else "Point cloud", base + "sensor-point-cloud/index.md"),
+        _github_link("三角网格" if zh else "Triangle mesh", base + "sensor-triangle-mesh/index.md"),
+        _github_link("旋转方块做实验" if zh else "Rotate the cube", PAGES_URL + base[5:] + "sensor-point-cloud/#geometry-cloud"),
+        _github_link("运行算例" if zh else "Run the example", "examples/point_cloud_mesh.py"),
+    ]
+    command = ("运行 `python examples/point_cloud_mesh.py --samples 5 --hole`，观察 98 个表面采样点、8 个顶点和 11 个三角面。"
+               if zh else "Run `python examples/point_cloud_mesh.py --samples 5 --hole` to get 98 surface samples, 8 vertices and 11 triangles.")
+    rows.insert(-1, f"![{caption}](docs/assets/point-cloud-mesh.gif)\n\n{caption}\n\n" + " · ".join(links) + "\n\n" + command)
     stages = {r["id"]: r for r in learning_routes(zh)}
     for branch in project_branches(graph, zh=zh):
         guide = _guide_path(branch, zh).as_posix()
@@ -251,6 +302,8 @@ def run(check: bool = False) -> None:
             raise ValueError(f"Missing project tree markers in {readme.name}")
         outputs = [
             (ROOT / "docs" / f"index{suffix}.md", home(graph, zh)),
+            (ROOT / "docs" / ("paper-guide.md" if zh else "paper-guide-en.md"),
+             reader.guide(project_branches(graph, zh=zh), zh)),
             (readme, before + readme_tree(graph, zh) + after),
             *((ROOT / path, content) for path, content in github_guides(graph, zh).items()),
         ]

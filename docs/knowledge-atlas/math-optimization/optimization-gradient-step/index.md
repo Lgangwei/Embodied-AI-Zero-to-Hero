@@ -1,4 +1,5 @@
 ---
+title: "梯度给方向，步长决定走多远"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 知道哪边下坡还不够：一步跨过山谷，可能比原地更差。
 </div>
+
+[范式论文 · 2014 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-optimization-gradient-step)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；连线只连接离散迭代点。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;误差每次缩小一半&quot;,&quot;caption&quot;:&quot;教学示意，非实测；连线只连接离散迭代点。&quot;,&quot;x_label&quot;:&quot;迭代次数 (次)&quot;,&quot;y_label&quot;:&quot;x (无量纲)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;α=0.5&quot;,&quot;points&quot;:[[0,0],[1,1.5],[2,2.25],[3,2.625]]},{&quot;label&quot;:&quot;最优值&quot;,&quot;points&quot;:[[0,3],[3,3]]}]}"></div>
+
 - 曲线逐步接近 3，而每次移动距离递减。
 - 这是一维凸二次函数的精确推导，不保证神经网络损失全局收敛。
 
@@ -121,6 +126,37 @@ hide:
 0→6→0→6，误差系数为 -1，持续振荡而不收敛；不是只要 α 为正就稳定。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2014</p>
+
+## 6 · 带着问题读论文
+
+[Adam: A Method for Stochastic Optimization ↗](https://arxiv.org/abs/1412.6980)
+
+**原文看哪里**　读算法 1，顺着梯度、一阶矩、二阶原始矩、偏差修正到参数更新，找出学习率乘在哪一步。
+
+<div class="field-task"><b>迁移练习</b><p>令初始参数为 0、梯度为 −3，固定学习率为 0.5。先算普通梯度下降的一步，再按算法 1 从零矩估计出发算 Adam 第一步，比较偏差修正后的步幅。</p></div>
+
+**结论边界**　本课的固定步长梯度下降提供对照。Adam 还会利用历史梯度调节每个坐标的步幅。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow Algorithm 1 from gradients through first and second raw moments and bias correction to the parameter update. Locate the learning-rate multiplier.
+
+**Try**　Start at zero with gradient −3 and learning rate 0.5. Compute one plain gradient step, then one bias-corrected Adam step from zero moments using Algorithm 1. Compare update sizes.
+
+**Scope**　Fixed-step gradient descent is the classroom baseline. Adam also uses gradient history to adapt updates per coordinate.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-math-optimization)
 
 </section>
 

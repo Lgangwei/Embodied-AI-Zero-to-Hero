@@ -1,4 +1,5 @@
 ---
+title: "读力之前：坐标系、偏置与重力"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 腕部力传感器会随机器人旋转；相同世界外力会在传感器不同轴上出现。
 </div>
+
+[范式论文 · 1981 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-force-frame-and-bias)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>箭头画在公共示意原点，坐标变换不表示两个物理力同时作用。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;vectors&quot;,&quot;title&quot;:&quot;同一校正力的两种坐标表示&quot;,&quot;caption&quot;:&quot;箭头画在公共示意原点，坐标变换不表示两个物理力同时作用。&quot;,&quot;vectors&quot;:[{&quot;label&quot;:&quot;传感器分量&quot;,&quot;x&quot;:1.5,&quot;y&quot;:0},{&quot;label&quot;:&quot;世界分量&quot;,&quot;x&quot;:0,&quot;y&quot;:1.5}],&quot;unit&quot;:&quot;N&quot;,&quot;note&quot;:&quot;传感器坐标系相对世界旋转90°；这里只变换力，不含原点平移和力矩。&quot;}"></div>
+
 - 两箭头长度相同，说明旋转保留力大小。
 - 方向改变来自坐标表达，不能把两箭头相加。
 
@@ -117,6 +122,37 @@ hide:
 不够；力矩还包含原点平移产生的力臂叉乘项。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1981</p>
+
+## 6 · 带着问题读论文
+
+[Hybrid Position/Force Control of Manipulators ↗](https://doi.org/10.1115/1.3139652)
+
+**原文看哪里**　沿约束坐标系划分受力方向与自由运动方向，比较腕部力反馈与关节位置反馈各走哪条路径。
+
+<div class="field-task"><b>迁移练习</b><p>令世界 y 轴沿接触法向。先在传感器系减去 (0.5, 0) N 的偏置，再把净力旋转 90°。若只旋转读数而遗漏偏置的旋转，法向力会差多少？</p></div>
+
+**结论边界**　方向划分依赖接触几何。工件表面转动后，需要更新坐标系及投影方向。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Use the constraint frame to separate constrained and free directions. Trace wrist-force feedback and joint-position feedback through their respective loops.
+
+**Try**　Subtract a (0.5, 0) N bias in sensor coordinates, then rotate by 90°. If you rotate the reading but subtract the unrotated bias, how much does the world-y normal force change?
+
+**Scope**　The split depends on contact geometry. A rotated surface changes the frame and the projections.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-system-force-compliance)
 
 </section>
 

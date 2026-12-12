@@ -1,4 +1,5 @@
 ---
+title: "看门狗：不把旧命令当成新命令"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 进程没崩溃不代表策略还在更新；看门狗需要判断最近有效信息是否已经过期。
 </div>
+
+[范式论文 · 2014 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-realtime-watchdog-freshness)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>单时钟教学时序，不是硬件超时配置建议。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;从最后有效命令计算年龄&quot;,&quot;caption&quot;:&quot;单时钟教学时序，不是硬件超时配置建议。&quot;,&quot;unit&quot;:&quot;ms&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;有效命令0&quot;,&quot;start&quot;:0,&quot;end&quot;:1},{&quot;label&quot;:&quot;有效命令1&quot;,&quot;start&quot;:20,&quot;end&quot;:21},{&quot;label&quot;:&quot;距末命令30 ms&quot;,&quot;start&quot;:20,&quot;end&quot;:50},{&quot;label&quot;:&quot;检查已过期&quot;,&quot;start&quot;:55,&quot;end&quot;:56}],&quot;note&quot;:&quot;0为接收器时钟起点；事件1 ms宽仅为可视标记，不代表传输耗时。&quot;}"></div>
+
 - 从20 ms而不是进程启动时刻计算当前命令年龄。
 - 时间轴只有检测事件，没有证明机械停止。
 
@@ -119,6 +124,37 @@ hide:
 不应仅因到包刷新；需按协议确认新鲜性，重复旧包不能冒充新决策。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2014</p>
+
+## 6 · 带着问题读论文
+
+[Real-Time Reachability for Verified Simplex Design ↗](https://doi.org/10.1109/RTSS.2014.21)
+
+**原文看哪里**　画出高性能控制器、监督逻辑与后备控制器，追踪可达性分析如何参与切换决策。
+
+<div class="field-task"><b>迁移练习</b><p>最后一次有效命令在 20 ms 到达。用 30 ms 的教学预算分别标出 49、50、51 ms 的命令年龄，写明边界时刻采用的判断规则。</p></div>
+
+**结论边界**　超时检测只检查信息新鲜度。课堂状态图未进行论文中的可达性验证。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Draw the high-performance controller, supervisor and fallback controller. Trace how reachability analysis informs switching.
+
+**Try**　The last valid command arrived at 20 ms. With the example 30 ms budget, tabulate its age at 49, 50 and 51 ms. State your rule at the exact boundary.
+
+**Scope**　A timeout checks freshness. The classroom state diagram has no reachability verification of the kind used in this paper.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-system-realtime-safety)
 
 </section>
 

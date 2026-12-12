@@ -17,6 +17,16 @@
 
 **[打开在线横向学习树 →](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/index_cn/)**
 
+[范式论文导读 · 108 篇](docs/paper-guide.md)
+
+![同一个方块，先看深度采样，再看全表面点云，最后移除一个三角面。](docs/assets/point-cloud-mesh.gif)
+
+同一个方块，先看深度采样，再看全表面点云，最后移除一个三角面。
+
+[点云](docs/knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md) · [三角网格](docs/knowledge-atlas/system-sensor-models/sensor-triangle-mesh/index.md) · [旋转方块做实验](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/knowledge-atlas/system-sensor-models/sensor-point-cloud/#geometry-cloud) · [运行算例](examples/point_cloud_mesh.py)
+
+运行 `python examples/point_cloud_mesh.py --samples 5 --hole`，观察 98 个表面采样点、8 个顶点和 11 个三角面。
+
 在 GitHub 内也可以展开阶段，直接定位章节和实验。
 
 <details>

@@ -1,4 +1,5 @@
 ---
+title: "反馈、轨迹与饱和"
 hide:
   - toc
 ---
@@ -60,6 +61,14 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [The future of PID control ↗](https://doi.org/10.1016/S0967-0661%2801%2900062-4) · 2001　借这篇综述区分比例、积分和微分作用。画出参考输入与测量反馈两条通路，标出微分作用在哪个信号上。
+- [Integrator Windup and How to Avoid It ↗](https://doi.org/10.23919/ACC.1989.4790464) · 1989　将控制输出和积分项的时间曲线对齐，找出执行器已经饱和但内部积分仍在增长的时段。
+- [Time-Optimal Control of Robotic Manipulators Along Specified Paths ↗](https://doi.org/10.1177/027836498500400301) · 1985　固定几何路径，观察执行器力矩上下限如何限制路径上的加减速切换。
+
+[按问题对照阅读](../../paper-guide.md#papers-system-feedback-control)
 
 ## 前置知识
 

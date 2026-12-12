@@ -1,4 +1,5 @@
 ---
+title: "MDP：动作改变状态，再得到奖励"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 强化学习不只拟合动作标签，而是考虑动作怎样改变环境与后续收益。
 </div>
+
+[范式论文 · 2013 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-rl-mdp-transition)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>两状态教学MDP，不是机器人实测转移。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;固定动作下的状态转移概率&quot;,&quot;caption&quot;:&quot;两状态教学MDP，不是机器人实测转移。&quot;,&quot;values&quot;:[[0.9,0.1],[0.6,0.4]],&quot;row_labels&quot;:[&quot;当前近&quot;,&quot;当前远&quot;],&quot;column_labels&quot;:[&quot;下一步近&quot;,&quot;下一步远&quot;],&quot;note&quot;:&quot;每行概率和为1，表示同一动作“靠近”的随机转移。&quot;}"></div>
+
 - 按当前状态选一行，再读取下一状态概率。
 - 图中没有其他动作和奖励，尚不足以判断最优策略。
 
@@ -117,6 +122,37 @@ hide:
 可能；只用位置作为状态会遗漏影响未来的速度信息。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2013</p>
+
+## 6 · 带着问题读论文
+
+[Playing Atari with Deep Reinforcement Learning ↗](https://arxiv.org/abs/1312.5602)
+
+**原文看哪里**　从经验回放中的一条转移读到 Q 学习目标，找出即时奖励、下一状态的最大动作价值和终止分支。
+
+<div class="field-task"><b>迁移练习</b><p>把靠近目标的两种随机后果写成两条回放记录，标出共同的状态动作和各自的奖励、后继状态。</p></div>
+
+**结论边界**　原文估计动作价值 Q。本课用状态价值 V 演示自举时，不再对动作取最大值。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow a replay transition into the Q-learning target. Identify immediate reward, the maximum next-state action value and the terminal case.
+
+**Try**　Write two replay records for different outcomes of moving closer. Mark the shared state and action and each resulting reward and next state.
+
+**Scope**　The paper estimates action values Q. The lesson’s state-value example bootstraps V without maximizing over actions.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-reinforcement-learning)
 
 </section>
 

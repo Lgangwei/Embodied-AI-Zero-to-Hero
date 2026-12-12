@@ -1,0 +1,685 @@
+{
+  "learning-cross-embodiment": {
+    "papers": [
+      {
+        "title": "Open X-Embodiment: Robotic Learning Datasets and RT-X Models",
+        "year": 2023,
+        "url": "https://arxiv.org/abs/2310.08864",
+        "focus": [
+          "从两个机器人的演示各取一步，跟踪数据如何变成可共同训练的观测与动作。比较跨本体训练与单一机器人训练的评估设置。",
+          "Trace one transition from each of two robots into the training format. Compare the evaluation setups for cross-robot and single-robot training."
+        ],
+        "boundary": [
+          "统一数据结构只解决了一部分对齐问题。坐标系、控制频率和末端接口仍需逐一核对。",
+          "A shared schema leaves frame conventions, control rates and gripper interfaces to be checked separately."
+        ]
+      },
+      {
+        "title": "Octo: An Open-Source Generalist Robot Policy",
+        "year": 2024,
+        "url": "https://arxiv.org/abs/2405.12213",
+        "focus": [
+          "在架构图中找到观测分词器、共享 Transformer 和动作读出。看换相机或换控制接口时哪些组件需要适配。",
+          "Locate observation tokenizers, the shared Transformer and action readouts. Track which components need adaptation for a different camera or controller."
+        ],
+        "boundary": [
+          "可适配多种输入输出不保证任意缺失模态都能在部署时被正确处理。",
+          "Flexible inputs and outputs do not establish tolerance to arbitrary missing sensors at deployment."
+        ]
+      }
+    ],
+    "links": {
+      "cross-action-semantics": [
+        0,
+        "为两台机器人的第一个动作分量标注物理量、参考系和单位。三项中哪一项缺失时无法直接合并？",
+        "Label the quantity, frame and unit of the first action component on two robots. Which missing convention would prevent pooling them?"
+      ],
+      "cross-observation-mask": [
+        1,
+        "画出腕部相机缺失和相机拍到全黑画面两种输入。指出应在哪一步保留传感器可用标志。",
+        "Sketch a missing wrist camera and a valid black frame. Mark where a sensor-availability flag should be preserved."
+      ],
+      "cross-rate-resampling": [
+        0,
+        "同一个 0.2 秒片段分别以 5 Hz 和 20 Hz 控制。计算动作区间数，再说明复制增量会怎样改变总位移。",
+        "Compare 0.2 s at 5 and 20 Hz. Count action intervals and explain how repeating a displacement increment changes total travel."
+      ],
+      "cross-normalize-feasibility": [
+        1,
+        "从动作读出向后画出反归一化、单位转换和关节范围检查。标出需要从目标机器人取得的参数。",
+        "Follow a readout through inverse normalization, unit conversion and range checks. Mark parameters that depend on the target robot."
+      ]
+    }
+  },
+  "planning-task-and-motion": {
+    "papers": [
+      {
+        "title": "PDDLStream: Integrating Symbolic Planners and Blackbox Samplers via Optimistic Adaptive Planning",
+        "year": 2020,
+        "url": "https://ojs.aaai.org/index.php/ICAPS/article/view/6739",
+        "focus": [
+          "从抓取任务找一条符号动作，再找到为它提供具体姿态或轨迹的采样器。看规划器怎样利用采样得到的事实。",
+          "Pair a symbolic pick action with a sampler that supplies a pose or trajectory. Trace how the planner uses a certified fact."
+        ],
+        "boundary": [
+          "规划中的可行性依赖采样器与模型。有限次采样失败不能证明不存在可行解。",
+          "Feasibility depends on the sampler and model. A finite sequence of failed samples cannot rule out a solution."
+        ]
+      },
+      {
+        "title": "Do As I Can, Not As I Say: Grounding Language in Robotic Affordances",
+        "year": 2022,
+        "url": "https://arxiv.org/abs/2204.01691",
+        "focus": [
+          "看 SayCan 怎样把语言给出的任务相关性和技能价值函数估计的可执行性合并，再选择下一步技能。",
+          "Follow how SayCan combines language relevance with a value estimate of skill feasibility to select the next skill."
+        ],
+        "boundary": [
+          "技能得分用于排序。选择一个技能后仍需要观测它是否真正完成。",
+          "The score ranks skills. Completion must still be observed after the selected skill runs."
+        ]
+      }
+    ],
+    "links": {
+      "tamp-precondition-effect": [
+        0,
+        "写出拿起杯子前必须成立的两个条件和动作后的一个可观察变化，再标出哪项来自几何检查。",
+        "Write two preconditions for picking up a cup and one observable effect. Identify the fact that requires a geometric check."
+      ],
+      "tamp-geometric-binding": [
+        0,
+        "将“可抓取”拆成抓取姿态、逆解和无碰路径。为每一项写出采样器要返回的量。",
+        "Decompose a feasible pick into grasp pose, IK and collision-free motion. Specify what each sampler returns."
+      ],
+      "tamp-affordance-ranking": [
+        1,
+        "给两个技能分别打语言分 0.9、0.5 和可行性分 0.2、0.8。相乘后检查首选是否改变。",
+        "Assign relevance scores of 0.9 and 0.5 and feasibility scores of 0.2 and 0.8. Multiply each pair and inspect the ranking."
+      ],
+      "tamp-blocker-reordering": [
+        0,
+        "设杯子被盒子挡住。对比直接抓杯与先移盒两条计划，标出是哪一次几何检查迫使顺序变化。",
+        "A box blocks the cup. Compare a direct pick with moving the box first and mark the geometric check that changes the order."
+      ]
+    }
+  },
+  "planning-reasoning-recovery": {
+    "papers": [
+      {
+        "title": "Inner Monologue: Embodied Reasoning through Planning with Language Models",
+        "year": 2022,
+        "url": "https://arxiv.org/abs/2207.05608",
+        "focus": [
+          "顺着一次失败案例，区分任务指令、场景描述和成功反馈。检查环境反馈如何改变下一次规划。",
+          "Follow a failure example. Separate the instruction, scene description and success feedback, then see how feedback changes the next plan."
+        ],
+        "boundary": [
+          "反馈可以改变规划，但成功检测本身也会出错。下面的时间窗和重试预算是课程设计练习。",
+          "Feedback may change a plan even when a detector is wrong. The timing and retry rules below are design exercises."
+        ]
+      }
+    ],
+    "links": {
+      "recovery-state-grounding": [
+        0,
+        "用同一张旧图和一张抓取后的新图各写一句反馈，标出哪条证据足以支持“杯子已拿起”。",
+        "Write feedback from an old frame and a post-grasp frame. Which observation supports the claim that the cup was lifted?"
+      ],
+      "recovery-monitor-hysteresis": [
+        0,
+        "把成功信号设为 0、1、0、1、1、1，比较单帧判定与连续三帧判定分别在哪一步触发。",
+        "Given 0, 1, 0, 1, 1, 1, compare the first trigger for one-frame success and three consecutive positives."
+      ],
+      "recovery-bounded-retries": [
+        0,
+        "在失败分支加入两次重试预算。画出观测无变化时转向重新定位或结束的条件。",
+        "Give the failure branch two retries. Draw the point where unchanged observations lead to relocalization or termination."
+      ],
+      "recovery-causal-diagnosis": [
+        0,
+        "让场景识别、技能选择、抓取执行各错一次。写出最早能区分三种故障的反馈信号。",
+        "Inject one error each in perception, skill selection and execution. Identify the earliest signal that distinguishes them."
+      ]
+    }
+  },
+  "task-manipulation": {
+    "papers": [
+      {
+        "title": "Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics",
+        "year": 2017,
+        "url": "https://arxiv.org/abs/1703.09312",
+        "focus": [
+          "追踪合成深度观测、候选平行夹爪抓取和解析质量标签，区分训练时如何生成标签与推理时如何给候选打分。",
+          "Trace synthetic depth observations, parallel-jaw grasps and analytic labels. Distinguish label generation from candidate scoring at inference."
+        ],
+        "boundary": [
+          "抓取评分针对给定夹爪和任务。完整的接近、搬运与释放仍需分别检查。",
+          "A grasp score is tied to the gripper and task. Approach, transport and release need separate tests."
+        ]
+      },
+      {
+        "title": "Integrating and Evaluating Visuo-tactile Sensing with Haptic Feedback for Teleoperated Robot Manipulation",
+        "year": 2024,
+        "url": "https://arxiv.org/abs/2404.19585",
+        "focus": [
+          "沿触觉传感器到操作者的反馈链，分清法向力、剪切力和滑移各描述哪种接触变化。",
+          "Trace feedback from tactile sensing to the operator. Separate normal force, shear and slip in the evaluation."
+        ],
+        "boundary": [
+          "触觉反馈实验不能直接给出自主控制器的刚度参数。",
+          "These haptic feedback experiments do not determine stiffness gains for an autonomous controller."
+        ]
+      },
+      {
+        "title": "What Matters in Learning from Offline Human Demonstrations for Robot Manipulation",
+        "year": 2021,
+        "url": "https://arxiv.org/abs/2108.03298",
+        "focus": [
+          "从多阶段操作任务中挑一次放置，区分示范质量、训练目标与整回合成功条件。",
+          "Choose a placement in a multistage task. Separate demonstration quality, training objective and episode success."
+        ],
+        "boundary": [
+          "单个阶段做对只说明局部行为，整回合还可能在后续步骤失败。",
+          "One correct stage leaves subsequent steps of the episode untested."
+        ]
+      }
+    ],
+    "links": {
+      "manipulation-pregrasp": [
+        0,
+        "画出两个相同的终点抓姿，一条接近路径被桌沿挡住。说明候选打分后还缺哪项可行性检查。",
+        "Draw identical final grasps with one approach blocked by a table edge. What feasibility test is missing after scoring?"
+      ],
+      "manipulation-friction-grasp": [
+        0,
+        "固定夹力，把教学模型的摩擦系数从 0.5 降到 0.3，比较可支撑的最大切向载荷与抓取外观。",
+        "Hold grip force fixed and lower friction from 0.5 to 0.3 in the lesson model. Compare the tangential load limit with the unchanged pose."
+      ],
+      "manipulation-compliance": [
+        1,
+        "保持同一压入位移，将线性接触刚度加倍。预测法向力如何变化，再说明还需要什么观测才能识别滑移。",
+        "Double linear contact stiffness at the same indentation. Predict the normal force change and name the extra observation needed to detect slip."
+      ],
+      "manipulation-release-verification": [
+        2,
+        "将任务拆成到达、释放、物体静止。构造末端已到位但物体滚走的轨迹，给出该回合的判定。",
+        "Split placement into arrival, release and settling. Score an episode where the gripper arrives but the object rolls away."
+      ]
+    }
+  },
+  "task-dexterity-teleoperation": {
+    "papers": [
+      {
+        "title": "DexMachina: Functional Retargeting for Bimanual Dexterous Manipulation",
+        "year": 2025,
+        "url": "https://arxiv.org/abs/2505.24853",
+        "focus": [
+          "从双手操作铰接物体的目标状态倒推。训练初期虚拟物体控制器提供帮助，帮助逐渐减弱，策略需要接管物体运动。",
+          "Start with the target articulated-object state. Track the curriculum as virtual object controllers weaken and the policy takes over."
+        ],
+        "boundary": [
+          "功能重定向关注物体状态。评价时需要注明辅助是否仍在，以及实验是在仿真还是真机中进行。",
+          "Functional tracking concerns object states. Report any remaining assistance and distinguish simulation from hardware."
+        ]
+      },
+      {
+        "title": "SPIDER: Scalable Physics-Informed Dexterous Retargeting",
+        "year": 2025,
+        "url": "https://arxiv.org/abs/2511.09484",
+        "focus": [
+          "在流程图中分开人类运动给出的任务参考和采样求解器产生的机器人轨迹。找出物理约束在哪一步影响候选。",
+          "Separate the task reference from human motion and the robot trajectory produced by sampling. Locate where physics changes the candidates."
+        ],
+        "boundary": [
+          "物理求解生成的轨迹和可根据新观测纠错的部署策略是两类输出。还要单独检查执行偏差。",
+          "A physics-based trajectory and a feedback policy are different outputs. Execution errors need their own evaluation."
+        ]
+      },
+      {
+        "title": "AnyTeleop: A General Vision-Based Dexterous Robot Arm-Hand Teleoperation System",
+        "year": 2023,
+        "url": "https://arxiv.org/abs/2307.04577",
+        "focus": [
+          "从相机输入沿手部估计、机械手重定向和机械臂运动追到执行。圈出换手型后必须改变的映射和仍可共享的输入。",
+          "Trace camera input through hand estimation, retargeting and arm motion to execution. Identify what can be shared when the hand changes."
+        ],
+        "boundary": [
+          "整套遥操作系统的表现同时受跟踪、通信和执行影响，不能单独归因于关节求解器。",
+          "Tracking, communication and execution also affect teleoperation. System performance does not isolate a joint solver."
+        ]
+      }
+    ],
+    "links": {
+      "dex-retarget-objective": [
+        0,
+        "为双手开盒列出指尖误差和盒盖角度误差。构造指尖轨迹接近示范、盒盖却没有转动的反例。",
+        "For opening a box, list fingertip and lid-angle errors. Construct a case where fingertips follow the demonstration but the lid stays shut."
+      ],
+      "dex-constraint-projection": [
+        1,
+        "给两条几何误差相近的轨迹增加接触与物体跟踪检查。找出第一帧穿透、滑移或丢失接触的位置。",
+        "Check contact and object tracking on two trajectories with similar geometric error. Identify the first penetration, slip or lost contact."
+      ],
+      "dex-filter-lag": [
+        2,
+        "对同一段捏合信号改变平滑系数，记录静止抖动和指尖首次闭合的时刻。两项指标会同时改善吗？",
+        "Smooth the same pinch with two coefficients. Measure stationary jitter and first closure time. Do both improve?"
+      ],
+      "dex-end-to-end-latency": [
+        2,
+        "在曝光、姿态估计完成、重定向完成、执行器响应四处打时间戳。算出只报告求解时间漏掉了多少。",
+        "Timestamp exposure, pose completion, retargeting completion and actuator response. How much delay does solver time omit?"
+      ]
+    }
+  },
+  "task-navigation": {
+    "papers": [
+      {
+        "title": "Efficient Dense Frontier Detection for 2D Graph SLAM Based on Occupancy Grid Submaps",
+        "year": 2019,
+        "url": "https://arxiv.org/abs/1902.11061",
+        "focus": [
+          "看已观测区域与未知区域之间如何形成探索边界。对照回环优化前后，判断子图位姿改变时哪些边界仍有效。",
+          "Inspect the frontier between explored and unknown cells. Compare submap poses and frontier validity before and after loop closure."
+        ],
+        "boundary": [
+          "找到探索边界后还要计算到达该处的可行路径。",
+          "A frontier still needs a feasible route from the robot."
+        ]
+      },
+      {
+        "title": "The Dynamic Window Approach to Collision Avoidance",
+        "year": 1997,
+        "url": "https://publications.ri.cmu.edu/the-dynamic-window-approach-to-collision-avoidance",
+        "focus": [
+          "在速度空间区分短时间可达的候选和能在障碍前停下的候选，再看目标方向与通行空间怎样参与评分。",
+          "Separate velocities reachable in a short interval from those admitting a stop before an obstacle. Trace heading and clearance into scoring."
+        ],
+        "boundary": [
+          "局部速度选择依赖当前模型和观测。它不能保证全局可达性。",
+          "Local velocity selection depends on current models and observations. It does not establish global reachability."
+        ]
+      }
+    ],
+    "links": {
+      "navigation-occupancy-unknown": [
+        0,
+        "画一张三色小栅格。只标出与未知区相邻的已知空闲格，再解释把未知格填为空闲格后边界为何消失。",
+        "Draw a three-state grid. Mark known free cells adjacent to unknown space. Explain why relabeling unknown cells as free erases frontiers."
+      ],
+      "navigation-odometry-drift": [
+        0,
+        "模拟一次回到原点但里程计仍有偏差的回环。区分需要更新的子图位姿和子图内部的测量。",
+        "Draw a loop with residual odometry drift. Distinguish the submap poses to update from measurements inside each submap."
+      ],
+      "navigation-footprint-inflation": [
+        1,
+        "用同一条中心线比较两个不同半径的圆形底盘。标出轮廓变化使哪条速度候选失效。",
+        "Compare two circular bases following the same centerline. Mark a velocity candidate lost to the larger footprint."
+      ],
+      "navigation-global-local": [
+        1,
+        "画一个 U 形障碍，分别标出全局绕行方向和当前周期可选的速度，解释二者为何可能冲突。",
+        "Draw a U-shaped obstacle. Compare the global detour with the velocities available now and explain the conflict."
+      ],
+      "navigation-stopping-distance": [
+        1,
+        "在课程算例中给理想制动距离加上 0.1 秒感知延迟对应的行程。比较两次筛选保留的候选。",
+        "In the worked example, add travel during a 0.1 s sensing delay to ideal braking distance. Compare the surviving candidates."
+      ]
+    }
+  },
+  "task-locomotion-humanoids": {
+    "papers": [
+      {
+        "title": "Capture Point: A Step toward Humanoid Push Recovery",
+        "year": 2006,
+        "url": "https://doi.org/10.1109/ICHR.2006.321385",
+        "focus": [
+          "比较质心位置相同、速度不同的两种状态。从简化倒立摆出发，追踪为什么恢复平衡可能需要跨出一步。",
+          "Compare states with equal center-of-mass positions but different velocities. Trace why the simplified pendulum may need a recovery step."
+        ],
+        "boundary": [
+          "捕获点取决于动力学假设，真实落脚还受到步长、地面接触和关节限制。",
+          "Capture depends on model assumptions. Foot placement also depends on reach, contact and joint limits."
+        ]
+      },
+      {
+        "title": "Learning agile and dynamic motor skills for legged robots",
+        "year": 2019,
+        "url": "https://arxiv.org/abs/1901.08652",
+        "focus": [
+          "看 ANYmal 的执行器模型如何连接仿真训练与真机执行。对照策略给出的目标和真实关节响应。",
+          "Follow the ANYmal actuator model from simulation training to real execution. Compare policy targets with joint responses."
+        ],
+        "boundary": [
+          "四足机器人的验证结果不能直接外推到双足机器人。以下接触分析沿用本课模型。",
+          "Quadruped results need separate validation for a biped. The contact exercises use the course model."
+        ]
+      }
+    ],
+    "links": {
+      "locomotion-support-polygon": [
+        0,
+        "保持质心投影落在支撑区域，逐次增加水平速度。比较静态投影判据与捕获点给出的判断。",
+        "Keep the center projection inside support and increase horizontal speed. Compare static support with the capture point."
+      ],
+      "locomotion-capture-point": [
+        0,
+        "固定质心高度和位置，分别代入正、负水平速度。画出两次捕获点相对支撑脚的方向。",
+        "Hold height and position fixed and reverse horizontal velocity. Draw both capture points relative to the support foot."
+      ],
+      "locomotion-friction-cone": [
+        1,
+        "从支撑期挑一个接触力向量，分出法向和切向分量。地面变滑时先检查哪个不等式？",
+        "Resolve a stance contact force into normal and tangential parts. Which inequality should be checked after reducing friction?"
+      ],
+      "locomotion-contact-schedule": [
+        1,
+        "画一个步态周期，为每只足标记接触和摆动区间。删掉摆动足错误承担的支撑力，再检查合力。",
+        "Mark stance and swing for each foot over a gait cycle. Remove any fictitious support from swing feet and recompute net force."
+      ],
+      "locomotion-actuator-limits": [
+        1,
+        "把同一关节的目标轨迹与实测轨迹对齐。区分响应滞后和力矩饱和各需要哪一列额外日志。",
+        "Align target and measured joint traces. What additional log would distinguish lag from torque saturation?"
+      ]
+    }
+  },
+  "eval-task-metrics": {
+    "papers": [
+      {
+        "title": "On Evaluation of Embodied Navigation Agents",
+        "year": 2018,
+        "url": "https://arxiv.org/abs/1807.06757",
+        "focus": [
+          "找到 SPL 的成功指示量、最短路径长度与实际路径长度。先判断是否成功，再检查成功路径的效率。",
+          "Identify the success indicator, shortest path and actual path in SPL. Score success first and then the efficiency of successful paths."
+        ],
+        "boundary": [
+          "导航路径指标依赖任务定义。迁移到操作任务时，需要重新定义成功和代价。",
+          "Navigation metrics depend on the task. Manipulation needs its own definition of success and cost."
+        ]
+      },
+      {
+        "title": "The Tail at Scale",
+        "year": 2013,
+        "url": "https://research.google/pubs/the-tail-at-scale/",
+        "focus": [
+          "读尾延迟如何影响多个组件共同完成的请求，再把一条机器人观测到执行的链路分段计时。",
+          "Study how slow responses affect a request involving many components. Time the segments of a robot observation-to-action path."
+        ],
+        "boundary": [
+          "原文讨论大规模服务。机器人控制周期的分位数和截止时间要用自己的日志计算。",
+          "The paper concerns large services. Estimate robot-cycle percentiles and deadlines from your own logs."
+        ]
+      }
+    ],
+    "links": {
+      "metric-success-definition": [
+        0,
+        "给定目标距离阈值，分别考虑停在阈值内和仅路过阈值内。写出是否要求主动停止，再计算成功率。",
+        "Compare stopping inside the goal radius with merely passing through. Specify whether a stop is required before counting successes."
+      ],
+      "metric-stage-failures": [
+        0,
+        "把未到达、已到达但未停止、已停止且成功列为互斥终态，检查各类计数之和是否等于回合数。",
+        "Partition episodes into never arrived, arrived without stopping and stopped successfully. Check whether counts sum to the episode count."
+      ],
+      "metric-success-efficiency": [
+        0,
+        "两次都成功，最短路均为 4 m，实际分别走 4 m 和 8 m。算出单次得分和平均 SPL。",
+        "Both trials succeed. The shortest path is 4 m and the actual paths are 4 and 8 m. Calculate each contribution and mean SPL."
+      ],
+      "metric-tail-latency": [
+        1,
+        "造 100 帧日志，98 帧为 10 ms，两帧为 200 ms。按最近秩比较均值和 P99，再数超出 50 ms 的帧数。",
+        "Create 98 frames at 10 ms and two at 200 ms. Compare the mean with nearest-rank P99 and count frames over 50 ms."
+      ]
+    }
+  },
+  "eval-generalization-robustness": {
+    "papers": [
+      {
+        "title": "THE COLOSSEUM: A Benchmark for Evaluating Generalization for Robotic Manipulation",
+        "year": 2024,
+        "url": "https://arxiv.org/abs/2402.08191",
+        "focus": [
+          "从环境扰动轴中选一个，跟踪标准场景和扰动场景如何配对，再读不同任务的性能变化。",
+          "Choose a variation axis. Trace how standard and perturbed scenes are compared and inspect the differences across tasks."
+        ],
+        "boundary": [
+          "仿真扰动轴限定了可检验的变化。结论仍取决于所用场景、模型和评测协议。",
+          "The simulated variations bound the test. Results depend on the scenes, models and protocol."
+        ]
+      },
+      {
+        "title": "What Matters in Learning from Offline Human Demonstrations for Robot Manipulation",
+        "year": 2021,
+        "url": "https://arxiv.org/abs/2108.03298",
+        "focus": [
+          "先记下任务、演示来源和质量，再看算法选择怎样影响闭环表现。试着区分任务难度和示范质量。",
+          "Record tasks, demonstrators and data quality before examining closed-loop scores. Separate task difficulty from demonstration quality."
+        ],
+        "boundary": [
+          "演示内部的帧具有时间相关性。按回合重新划分是本课的复查练习。",
+          "Frames within a demonstration are correlated. The episode-level split below is a course audit exercise."
+        ]
+      }
+    ],
+    "links": {
+      "generalization-holdout-axis": [
+        0,
+        "分别设计新颜色、同色新物体两个测试集，每个测试只改一个因素。说明各自能支持哪一种泛化结论。",
+        "Make separate tests for a new color and a new object of the same color. State the generalization claim each supports."
+      ],
+      "generalization-interpolation-ood": [
+        0,
+        "将训练位置范围标在一条轴上，分别放置范围内的新位置和范围外的位置，给两组结果分栏。",
+        "Draw the position range used for training. Place a new point inside and outside that range and report the groups separately."
+      ],
+      "generalization-robustness-curve": [
+        0,
+        "挑一个连续扰动量，固定任务和起点，按四档强度画出成功率与每档回合数。哪里开始明显下降？",
+        "Pick one continuous variation and fix tasks and initial states. Plot successes and denominators over four levels. Where does performance drop?"
+      ],
+      "generalization-leakage": [
+        1,
+        "检查示范文件中同一回合的相邻帧是否跨集合出现，再按回合编号重分，比较验证误差。",
+        "Check if neighboring frames from one demonstration cross splits. Split by episode ID and compare validation error."
+      ]
+    }
+  },
+  "eval-statistics-ablations": {
+    "papers": [
+      {
+        "title": "Probable Inference, the Law of Succession, and Statistical Inference",
+        "year": 1927,
+        "url": "https://doi.org/10.1080/01621459.1927.10502953",
+        "focus": [
+          "从二项成功次数和独立试验数出发，比较样本比例和反演得分检验得到的区间，尤其注意接近全胜的样本。",
+          "Start from successes and independent trials. Compare the sample proportion with the inverted score interval, especially near perfect success."
+        ],
+        "boundary": [
+          "独立同分布的二项试验是这里的建模假设。同一回合的连续视频帧并非独立重复。",
+          "The binomial model assumes independent trials with a common probability. Consecutive video frames share an episode."
+        ]
+      },
+      {
+        "title": "Deep Reinforcement Learning at the Edge of the Statistical Precipice",
+        "year": 2021,
+        "url": "https://arxiv.org/abs/2108.13264",
+        "focus": [
+          "先找每项任务运行了几次，再看分层自助法的区间、性能剖面和四分位均值如何补充单个平均分。",
+          "Count runs per task. Inspect interval estimates from stratified bootstrapping, performance profiles and the interquartile mean alongside point scores."
+        ],
+        "boundary": [
+          "跨任务汇总的置信区间与单任务二项成功率区间估计的对象不同。",
+          "Aggregate uncertainty across tasks and a binomial interval for one task estimate different quantities."
+        ]
+      },
+      {
+        "title": "Deep Reinforcement Learning that Matters",
+        "year": 2017,
+        "url": "https://arxiv.org/abs/1709.06560",
+        "focus": [
+          "对照种子、超参数和实现差异引起的性能变化。先记下比较预算，再判断分数差距能否归因于算法。",
+          "Inspect variation due to seeds, hyperparameters and implementations. Compare budgets before attributing score gaps to algorithms."
+        ],
+        "boundary": [
+          "下面的双因素试验与多重选择练习是研究设计示例，具体数字来自课程。",
+          "The two-factor and repeated-selection exercises below use course examples."
+        ]
+      }
+    ],
+    "links": {
+      "statistics-denominator-unit": [
+        0,
+        "10 次独立抓取各录 100 帧，8 次成功。解释为什么纳入 Wilson 区间的分母是 10。",
+        "Ten independent grasps each produce 100 frames and eight grasps succeed. Explain the denominator in the Wilson interval."
+      ],
+      "statistics-wilson-interval": [
+        0,
+        "在实验中比较 8/10 和 80/100 的 95% 区间，再把前者改成 10/10，观察下界是否等于 1。",
+        "Compare 95% intervals for 8/10 and 80/100. Change the first to 10/10 and inspect whether its lower bound reaches one."
+      ],
+      "statistics-paired-seeds": [
+        1,
+        "让两种方法共享初始化场景。先按场景计算差值，说明重采样时为什么要保留配对。",
+        "Evaluate two methods on matched initial scenes. Compute within-scene differences and explain why resampling should preserve pairs."
+      ],
+      "statistics-factorial-ablation": [
+        2,
+        "将数据增强和残差修正各设开关，写出四组实验。比较增强开启与关闭时残差带来的增益。",
+        "Cross data augmentation with residual correction in four runs. Compare the residual gain with and without augmentation."
+      ],
+      "statistics-multiple-testing": [
+        2,
+        "假设 10 次独立检验且所有零假设成立，每次误报概率 0.05。用 1 − 0.95¹⁰ 算至少一次误报的概率。",
+        "Assume ten independent tests with true nulls and a 0.05 false positive rate. Evaluate 1 − 0.95¹⁰ for at least one false positive."
+      ],
+      "statistics-negative-runs": [
+        2,
+        "列出每次训练的预算、种子、退出原因和得分。比较只报最佳运行与报告所有运行能回答的问题。",
+        "Record budget, seed, exit reason and score per run. Contrast what the best run and the full set allow you to conclude."
+      ]
+    }
+  },
+  "deploy-sim-to-real": {
+    "papers": [
+      {
+        "title": "Sim-to-Real: Learning Agile Locomotion For Quadruped Robots",
+        "year": 2018,
+        "url": "https://arxiv.org/abs/1804.10332",
+        "focus": [
+          "把系统辨识、执行器建模和时延模拟放在一边，把随机化、扰动训练放在另一边。分别找出它们试图缩小的误差。",
+          "Separate system identification, actuator modeling and latency simulation from randomization and perturbation training. Match each to an error source."
+        ],
+        "boundary": [
+          "论文评估了特定四足平台和步态。把同样的方法用于其他本体需要重新辨识和评测。",
+          "The evaluated quadruped and gaits bound the reported results. Other embodiments require new identification and evaluation."
+        ]
+      },
+      {
+        "title": "Sim-to-Real Transfer of Robotic Control with Dynamics Randomization",
+        "year": 2017,
+        "url": "https://arxiv.org/abs/1710.06537",
+        "focus": [
+          "跟踪训练时如何改变仿真动力学，再看同一策略在现实任务上的表现。列出策略能够直接观测的变量。",
+          "Trace changes in simulated dynamics during training and the policy evaluation on a real task. List variables directly visible to the policy."
+        ],
+        "boundary": [
+          "训练分布覆盖的变化是有限的，扩大范围也可能增加学习难度。",
+          "The distribution covers finite variation. Wider training ranges may also make learning harder."
+        ]
+      }
+    ],
+    "links": {
+      "simreal-identification": [
+        0,
+        "保持同一输入序列，对照仿真与真实响应的上升沿和稳态值，分别列出可能需要辨识的参数。",
+        "Replay one input sequence. Compare rising edges and steady values across simulation and hardware and list parameters to identify."
+      ],
+      "simreal-delay-identification": [
+        0,
+        "把指令与实测响应放在同一时间轴。若两者错开 3 个 10 ms 样本，先估计延迟，再检查幅值差。",
+        "Align command and response. For an offset of three 10 ms samples, estimate delay before comparing amplitudes."
+      ],
+      "simreal-domain-randomization": [
+        1,
+        "选择一个动力学参数，分别写出标称值、训练范围和留出的测试范围。解释上下界来自哪一份观测。",
+        "Choose a dynamics parameter. Specify its nominal value, training range and held-out test range. Identify observations supporting the bounds."
+      ],
+      "simreal-residual-validation": [
+        0,
+        "在一条轨迹上拟合时延，用未参与拟合的另一条轨迹比较校正前后的相位和幅值残差。",
+        "Fit latency on one trace. Compare phase and magnitude residuals before and after correction on a separate trace."
+      ]
+    }
+  },
+  "deploy-hardware-gates": {
+    "papers": [
+      {
+        "title": "Evaluating Real-World Robot Manipulation Policies in Simulation",
+        "year": 2024,
+        "url": "https://arxiv.org/abs/2405.05941",
+        "focus": [
+          "看 SIMPLER 怎样为策略配对仿真评测和真机评测，比较方法排名与绝对成功率这两个问题。",
+          "Follow SIMPLER's paired simulated and real evaluations. Distinguish agreement in policy ranking from agreement in absolute success rates."
+        ],
+        "boundary": [
+          "已有平台上的相关性只能支持给定评测范围。更换相机、机器人或任务后要重新确认。",
+          "Observed correlations apply within the evaluation scope. Camera, robot or task changes call for a new comparison."
+        ]
+      },
+      {
+        "title": "safe-control-gym: a Unified Benchmark Suite for Safe Learning-based Control and Reinforcement Learning in Robotics",
+        "year": 2021,
+        "url": "https://arxiv.org/abs/2109.06325",
+        "focus": [
+          "把任务目标、显式约束和扰动分列。跟踪控制器得到高回报时仍可能在哪一项约束上出现违例。",
+          "List objectives, constraints and disturbances separately. Check how a high-return controller might still violate a constraint."
+        ],
+        "boundary": [
+          "仿真基准可比较约束行为。真实硬件的运行许可需要单独的工程验证。",
+          "Simulated benchmarks compare constraint behavior. They cannot authorize hardware operation."
+        ]
+      },
+      {
+        "title": "Challenges of Real-World Reinforcement Learning",
+        "year": 2019,
+        "url": "https://arxiv.org/abs/1904.12901",
+        "focus": [
+          "区分感知延迟、动作延迟和环境变化，再检查评估指标有没有体现长尾行为和约束违反。",
+          "Separate sensing delays, actuation delays and environment changes. Check which metrics expose tail behavior and violations."
+        ],
+        "boundary": [
+          "论文列出真实系统面临的问题。本课的日志检查只用于分析模拟事件。",
+          "The paper frames real-world challenges. The log exercise below is limited to simulated events."
+        ]
+      }
+    ],
+    "links": {
+      "hardware-evidence-axes": [
+        0,
+        "给一份仿真回放和一份真机执行记录分别标注环境、控制方式和成功条件。哪几列决定两行能否直接比较？",
+        "Label a simulated replay and a hardware run by environment, control mode and success criterion. Which fields determine comparability?"
+      ],
+      "hardware-command-admission": [
+        1,
+        "在离线日志中找一条回报较高但越过约束的动作。分别记录策略输出、约束检查结果和实际采用值。",
+        "Find a high-return action violating a constraint in an offline log. Record policy output, constraint result and applied value separately."
+      ],
+      "hardware-watchdog": [
+        2,
+        "对照两段模拟日志，一段物体未被抓住，另一段观测或命令已过期。写出区分任务失败和通信失效需要的时间戳。",
+        "Compare a missed grasp with a stale observation or command in simulated logs. Which timestamps distinguish task failure from a communication fault?"
+      ],
+      "hardware-change-provenance": [
+        0,
+        "在一组配对评测中替换相机标定。标出依赖旧投影关系的记录，列出恢复可比性所需的复测。",
+        "Change the camera calibration in a paired evaluation. Identify records tied to the old projection and list comparisons that need repeating."
+      ]
+    }
+  }
+}

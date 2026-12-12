@@ -1,4 +1,5 @@
 ---
+title: "采样太慢会把真实振荡看成静止"
 hide:
   - navigation
 ---
@@ -9,17 +10,19 @@ hide:
 [知识目录](../../index.md) / [传感器模型与观测语义](../index.md)
 </nav>
 
-<p class="study-eyebrow">L2 · 本章第 4 / 4 节</p>
+<p class="study-eyebrow">L2 · 本章第 6 / 6 节</p>
 
 # 采样太慢会把真实振荡看成静止
 
-<div class="study-lesson" data-study-id="sensor-sampling-aliasing" data-study-title="采样太慢会把真实振荡看成静止" data-study-chapter="system-sensor-models" data-study-position="4" data-study-total="4"></div>
+<div class="study-lesson" data-study-id="sensor-sampling-aliasing" data-study-title="采样太慢会把真实振荡看成静止" data-study-chapter="system-sensor-models" data-study-position="6" data-study-total="6"></div>
 
 <div class="study-lead" markdown="1">
 **Sampling and aliasing**
 
 视频里轮子似乎倒转，或传感器看不到振动，可能是采样造成的假象。
 </div>
+
+[范式论文 · 1949 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-sensor-sampling-aliasing)
 
 <a id="lesson-prerequisites"></a>
 
@@ -71,6 +74,8 @@ hide:
 </picture>
 <figcaption>教学示意，非实测；连线连接离散样本，不是原正弦的精确曲线。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;同一信号的两种采样结果&quot;,&quot;caption&quot;:&quot;教学示意，非实测；连线连接离散样本，不是原正弦的精确曲线。&quot;,&quot;x_label&quot;:&quot;时间 (s)&quot;,&quot;y_label&quot;:&quot;信号值 (无量纲)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;40 Hz 采样&quot;,&quot;points&quot;:[[0,0],[0.025,1],[0.05,0],[0.075,-1],[0.1,0],[0.125,1],[0.15,0],[0.175,-1],[0.2,0]]},{&quot;label&quot;:&quot;10 Hz 采样&quot;,&quot;points&quot;:[[0,0],[0.1,0],[0.2,0]]}]}"></div>
 
 - 慢采样线是平的，但快采样已经揭示其中的正负峰值。
 - 这只展示一个无噪声正弦，真实多频信号需要频谱和滤波设计。
@@ -127,6 +132,37 @@ hide:
 不一定，本例仍会采在每半周期的零点；采样恰好等于两倍频率并不能对任意相位稳健重建。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1949</p>
+
+## 6 · 带着问题读论文
+
+[Communication in the Presence of Noise ↗](https://doi.org/10.1109/JRPROC.1949.232969)
+
+**原文看哪里**　读带限信号的采样定理，把信号最高频率与相邻样本之间的时间间隔对应起来。
+
+<div class="field-task"><b>迁移练习</b><p>对初相位为零的 10 Hz 正弦信号，分别按 10、20、40 Hz 从零时刻开始采样。写出前四个样本，解释为何临界采样也可能全为零。</p></div>
+
+**结论边界**　理想带限与均匀采样是关键条件。真实传感器还有曝光、时间抖动和滤波延迟。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Read the sampling theorem for band-limited signals. Match the highest frequency to the spacing between samples.
+
+**Try**　Sample a zero-phase 10 Hz sine from time zero at 10, 20 and 40 Hz. List the first four samples and explain why the boundary rate can also yield all zeros.
+
+**Scope**　Band limitation and uniform sampling matter. Real sensors also introduce exposure effects, timing jitter and filtering delay.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-system-sensor-models)
 
 </section>
 

@@ -1,4 +1,5 @@
 ---
+title: "回报与折扣：不只看眼前奖励"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 短期看似没收益的动作可能为后续成功创造条件，因此需要评价整个未来序列。
 </div>
+
+[范式论文 · 2013 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-rl-discounted-return)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>γ=0.9时的教学权重，不是奖励发生概率。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;未来奖励的折扣权重&quot;,&quot;caption&quot;:&quot;γ=0.9时的教学权重，不是奖励发生概率。&quot;,&quot;labels&quot;:[&quot;下一步&quot;,&quot;两步后&quot;,&quot;三步后&quot;,&quot;四步后&quot;],&quot;values&quot;:[1,0.9,0.81,0.729],&quot;axis_label&quot;:&quot;折扣权重（无量纲）&quot;,&quot;note&quot;:&quot;每个权重要与对应时刻的奖励相乘后才形成回报贡献。&quot;}"></div>
+
 - 第一根柱为1，对应紧接当前动作的奖励。
 - 柱高递减不说明未来事件更不可能，只表示本定义中的权重变化。
 
@@ -119,6 +124,37 @@ hide:
 1+0.5+0.25=1.75分；不要把第一步奖励也额外乘一次γ。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2013</p>
+
+## 6 · 带着问题读论文
+
+[Playing Atari with Deep Reinforcement Learning ↗](https://arxiv.org/abs/1312.5602)
+
+**原文看哪里**　从经验回放中的一条转移读到 Q 学习目标，找出即时奖励、下一状态的最大动作价值和终止分支。
+
+<div class="field-task"><b>迁移练习</b><p>将末步奖励 10 沿三步序列向前折算，比较折扣 0.9 与 1 时起点的回报。</p></div>
+
+**结论边界**　原文估计动作价值 Q。本课用状态价值 V 演示自举时，不再对动作取最大值。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow a replay transition into the Q-learning target. Identify immediate reward, the maximum next-state action value and the terminal case.
+
+**Try**　Discount the final reward of 10 back along the three-step sequence. Compare returns at the start for discounts 0.9 and 1.
+
+**Scope**　The paper estimates action values Q. The lesson’s state-value example bootstraps V without maximizing over actions.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-reinforcement-learning)
 
 </section>
 

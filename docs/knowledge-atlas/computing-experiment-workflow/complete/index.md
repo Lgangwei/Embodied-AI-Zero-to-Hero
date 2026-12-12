@@ -58,6 +58,8 @@ Experiment workflow and provenance · 本页拆成 **4 个小知识点**。
 <figcaption>教学示意，非实测；两组数字仅示范溯源。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;两个结果对应两套条件&quot;,&quot;caption&quot;:&quot;教学示意，非实测；两组数字仅示范溯源。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;运行 A&quot;,&quot;lines&quot;:[&quot;D1 / M1 / dt=0.02 s&quot;,&quot;成功 8/10&quot;,&quot;run_id=A&quot;]},{&quot;title&quot;:&quot;运行 B&quot;,&quot;lines&quot;:[&quot;D2 / M1 / dt=0.02 s&quot;,&quot;成功 9/10&quot;,&quot;run_id=B&quot;]}]}"></div>
+
 - 模型相同而数据不同，所以不能把差值直接归因于模型。
 - 10 次的分母很小，图也没有给出任务覆盖与不确定性。
 
@@ -81,6 +83,10 @@ Experiment workflow and provenance · 本页拆成 **4 个小知识点**。
 不完整；commit 不包含工作区差异，应保留差异或先形成明确版本。
 
 </details>
+
+**范式论文 · 2020**　[Improving Reproducibility in Machine Learning Research (A Report from the NeurIPS 2019 Reproducibility Program) ↗](https://arxiv.org/abs/2003.12206)
+
+用清单追问一次 8/10 的抓取报告。若只保留模型 M1，缺少数据 D1 与控制周期，另一位同学能复现哪些条件？补写运行记录。 [查看导读与适用范围](../workflow-run-receipt/index.md#lesson-paper)
 
 **原始资料：**[Git diff: working tree and index](https://git-scm.com/docs/git-diff)
 
@@ -118,6 +124,8 @@ Experiment workflow and provenance · 本页拆成 **4 个小知识点**。
 <figcaption>教学示意，非实测；序列人为指定。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;一次额外调用让序列错位&quot;,&quot;caption&quot;:&quot;教学示意，非实测；序列人为指定。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;A 直接取目标&quot;,&quot;lines&quot;:[&quot;第 1 项 0.2 → 目标 1&quot;,&quot;第 2 项 0.8 → 目标 2&quot;]},{&quot;title&quot;:&quot;B 先消耗一项&quot;,&quot;lines&quot;:[&quot;第 1 项 0.2 → 日志&quot;,&quot;第 2 项 0.8 → 目标 1&quot;,&quot;第 3 项 0.4 → 目标 2&quot;]}]}"></div>
+
 - 错位来自状态消耗，不是随机数失去随机性。
 - 本图只解释一个串行生成器，未描述并行调度影响。
 
@@ -141,6 +149,10 @@ Experiment workflow and provenance · 本页拆成 **4 个小知识点**。
 这样改变数据加载随机调用时，环境扰动序列不必跟着移位，便于归因。
 
 </details>
+
+**范式论文 · 2017**　[Deep Reinforcement Learning that Matters ↗](https://arxiv.org/abs/1709.06560)
+
+先画出环境复位与策略采样共用一条随机序列的顺序。插入一次额外采样，标出哪次复位先受影响，再设计分开的随机流。 [查看导读与适用范围](../workflow-random-stream/index.md#lesson-paper)
 
 **原始资料：**[NumPy random compatibility policy](https://numpy.org/doc/stable/reference/random/compatibility.html)
 
@@ -178,6 +190,8 @@ Experiment workflow and provenance · 本页拆成 **4 个小知识点**。
 <figcaption>教学示意，非实测；不展示伪造摘要值。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;名称、字节与身份是三件事&quot;,&quot;caption&quot;:&quot;教学示意，非实测；不展示伪造摘要值。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;原文件与改名副本&quot;,&quot;lines&quot;:[&quot;名称不同&quot;,&quot;字节均为 abc&quot;,&quot;内容摘要相同&quot;]},{&quot;title&quot;:&quot;同名但改内容&quot;,&quot;lines&quot;:[&quot;名称均为 data.txt&quot;,&quot;字节 abc 与 abcd&quot;,&quot;内容摘要不同&quot;]}]}"></div>
+
 - 左侧名称变化不影响内容标识，右侧同名不能保证一致。
 - 摘要不提供传感器标定、成功标准或伦理合规证据。
 
@@ -201,6 +215,10 @@ Experiment workflow and provenance · 本页拆成 **4 个小知识点**。
 不能；只能发现整体不同。要定位帧级变化，需要包内文件清单和各文件摘要。
 
 </details>
+
+**范式论文 · 2020**　[Improving Reproducibility in Machine Learning Research (A Report from the NeurIPS 2019 Reproducibility Program) ↗](https://arxiv.org/abs/2003.12206)
+
+将论文的数据可追溯要求落到两份同名文件上。比较字节内容与摘要值，再说明为何还要记录预处理脚本版本。 [查看导读与适用范围](../workflow-content-identity/index.md#lesson-paper)
 
 **原始资料：**[Python hashlib](https://docs.python.org/3/library/hashlib.html)
 
@@ -238,6 +256,8 @@ Experiment workflow and provenance · 本页拆成 **4 个小知识点**。
 <figcaption>教学示意，非实测；统一用毫米显示。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;同样误差，不同参考尺度&quot;,&quot;caption&quot;:&quot;教学示意，非实测；统一用毫米显示。&quot;,&quot;labels&quot;:[&quot;实际误差&quot;,&quot;b=1 m 允许值&quot;,&quot;b=0 m 允许值&quot;],&quot;values&quot;:[1,1.5,0.5],&quot;axis_label&quot;:&quot;绝对误差 (mm)&quot;,&quot;note&quot;:&quot;允许值来自显式容差规则，不是机器人安全余量。&quot;}"></div>
+
 - 实际误差低于第二根柱，却高于第三根柱，说明相对项依赖参考尺度。
 - 通过这一数值比较不表示轨迹无碰撞或任务成功。
 
@@ -272,6 +292,10 @@ Experiment workflow and provenance · 本页拆成 **4 个小知识点**。
 乘 1000 变成 0.5 mm；rtol 无量纲，仍为 0.001。
 
 </details>
+
+**范式论文 · 2020**　[Improving Reproducibility in Machine Learning Research (A Report from the NeurIPS 2019 Reproducibility Program) ↗](https://arxiv.org/abs/2003.12206)
+
+为参考位置 1.000 m 和复现位置 1.001 m 写下绝对误差与允许误差。只改变显示单位为毫米时，哪项容差必须同步换算？ [查看导读与适用范围](../workflow-numerical-tolerance/index.md#lesson-paper)
 
 **原始资料：**[NumPy isclose](https://numpy.org/doc/stable/reference/generated/numpy.isclose.html)
 

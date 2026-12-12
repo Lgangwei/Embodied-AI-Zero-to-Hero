@@ -1,4 +1,5 @@
 ---
+title: "先估计能解释观测的参数，再调策略"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 仿真中的物体太轻，策略在仿真里学会的用力方式就可能迁移失败。
 </div>
+
+[范式论文 · 2018 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-simreal-identification)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学加速度预测与留出观测。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;拟合点通过，留出点仍需检查&quot;,&quot;caption&quot;:&quot;教学加速度预测与留出观测。&quot;,&quot;labels&quot;:[&quot;留出模型预测&quot;,&quot;留出观测&quot;],&quot;values&quot;:[0.8,0.6],&quot;axis_label&quot;:&quot;加速度（m/s²）&quot;,&quot;note&quot;:&quot;m由另一段5 N与2 m/s²数据估计；本图留出输入2 N。&quot;}"></div>
+
 - 柱差0.2是未参与拟合数据上的预测残差。
 - 残差不能单独区分质量、摩擦或测量误差，需要更丰富的验证。
 
@@ -117,6 +122,37 @@ hide:
 不能保证；F应是净力，忽略摩擦会把摩擦影响混入质量估计。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2018</p>
+
+## 6 · 带着问题读论文
+
+[Sim-to-Real: Learning Agile Locomotion For Quadruped Robots ↗](https://arxiv.org/abs/1804.10332)
+
+**原文看哪里**　把系统辨识、执行器建模和时延模拟放在一边，把随机化、扰动训练放在另一边。分别找出它们试图缩小的误差。
+
+<div class="field-task"><b>迁移练习</b><p>保持同一输入序列，对照仿真与真实响应的上升沿和稳态值，分别列出可能需要辨识的参数。</p></div>
+
+**结论边界**　论文评估了特定四足平台和步态。把同样的方法用于其他本体需要重新辨识和评测。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Separate system identification, actuator modeling and latency simulation from randomization and perturbation training. Match each to an error source.
+
+**Try**　Replay one input sequence. Compare rising edges and steady values across simulation and hardware and list parameters to identify.
+
+**Scope**　The evaluated quadruped and gaits bound the reported results. Other embodiments require new identification and evaluation.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-deploy-sim-to-real)
 
 </section>
 

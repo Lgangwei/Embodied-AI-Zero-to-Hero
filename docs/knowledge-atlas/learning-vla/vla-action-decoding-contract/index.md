@@ -1,4 +1,5 @@
 ---
+title: "动作解码：模型输出到机器人接口之间"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 VLA输出不是可以无条件直连电机的命令；它必须经过训练数据对应的动作解释。
 </div>
+
+[范式论文 · 2024 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-vla-action-decoding-contract)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ VLA输出不是可以无条件直连电机的命令；它必须经过训练数�
 <figcaption>教学接口链，不授权硬件运动。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;从模型输出到有资格的控制请求&quot;,&quot;caption&quot;:&quot;教学接口链，不授权硬件运动。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;模型输出&quot;,&quot;detail&quot;:&quot;示例z=0.5&quot;},{&quot;label&quot;:&quot;解码与反归一化&quot;,&quot;detail&quot;:&quot;还原为0.025 m&quot;},{&quot;label&quot;:&quot;本体接口检查&quot;,&quot;detail&quot;:&quot;坐标、模式、夹爪&quot;},{&quot;label&quot;:&quot;安全门与控制器&quot;,&quot;detail&quot;:&quot;拒绝无资格请求&quot;}]}"></div>
+
 - 反归一化位于模型与物理接口之间，不能省略。
 - 最后一个节点表示检查职责，不表示认证安全已经成立。
 
@@ -107,6 +112,37 @@ VLA输出不是可以无条件直连电机的命令；它必须经过训练数�
 不能；归一化范围合法并不保证反变换后的单位与尺度适合目标机器人。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2024</p>
+
+## 6 · 带着问题读论文
+
+[OpenVLA: An Open-Source Vision-Language-Action Model ↗](https://arxiv.org/abs/2406.09246)
+
+**原文看哪里**　先看训练数据如何决定动作量化范围，再读微调对照，记录改变了哪些参数、训练数据与评测条件。
+
+<div class="field-task"><b>迁移练习</b><p>写出动作词元到档号、档中心、物理单位的逆变换。把同一归一化值放进两套位移范围，对比目标位置。</p></div>
+
+**结论边界**　预训练、适配和实机部署产生不同证据。一次任务的成功率不能移植到另一套相机与控制器。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace how training data determines action bins. Then compare fine-tuning settings, trainable parameters, data and evaluation conditions.
+
+**Try**　Trace token to bin index, bin centre and physical unit. Decode one normalized value under two displacement ranges and compare targets.
+
+**Scope**　Pretraining, adaptation and deployment provide different evidence. Success rates do not transfer automatically to another camera and controller.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-vla)
 
 </section>
 

@@ -1,4 +1,5 @@
 ---
+title: "姿态插值要沿旋转空间行走"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 两端都是合法姿态，把矩阵每格取平均，途中也可能把物体压小，而不是旋转。
 </div>
+
+[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-rotation-slerp-path)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；箭头表示姿态作用后的方向，不是末端移动路径。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;vectors&quot;,&quot;title&quot;:&quot;三时刻的单位长测试向量&quot;,&quot;caption&quot;:&quot;教学示意，非实测；箭头表示姿态作用后的方向，不是末端移动路径。&quot;,&quot;vectors&quot;:[{&quot;label&quot;:&quot;0 s / 0°&quot;,&quot;x&quot;:1,&quot;y&quot;:0},{&quot;label&quot;:&quot;0.5 s / 45°&quot;,&quot;x&quot;:0.707107,&quot;y&quot;:0.707107},{&quot;label&quot;:&quot;1 s / 90°&quot;,&quot;x&quot;:0,&quot;y&quot;:1}],&quot;unit&quot;:&quot;m&quot;,&quot;note&quot;:&quot;三个向量长度均约 1 m；中点取平方根近似。&quot;}"></div>
+
 - 中间箭头没有缩短，体现姿态插值保持旋转的长度性质。
 - 图只展示 z 轴旋转的一例，未展示接近 180°时路径选择的歧义。
 
@@ -118,6 +123,37 @@ hide:
 此例为 90°/s，即 π/2 rad/s；改变总时长会改变角速度，即使姿态路径相同。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2017</p>
+
+## 6 · 带着问题读论文
+
+[Quaternion kinematics for the error-state Kalman filter ↗](https://arxiv.org/abs/1711.02508)
+
+**原文看哪里**　读第 2.3 节的旋转矩阵、第 2.4.6 节的双覆盖和第 2.7 节的球面插值。对照同一姿态的矩阵与四元数表示。
+
+<div class="field-task"><b>迁移练习</b><p>沿第 2.7 节的短弧，从 0° 插值到绕 z 轴 90°。在四分之一时刻比较 SLERP 与归一化线性插值的转角，再说明只检查中点为何容易漏掉差异。</p></div>
+
+**结论边界**　先统一分量顺序、旋转方向和乘法约定。姿态插值描述几何路径，实际执行还要检查角速度和力矩。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Read §2.3 on rotation matrices, §2.4.6 on double coverage and §2.7 on spherical interpolation. Compare matrix and quaternion representations of the same orientation.
+
+**Try**　Follow the short arc in §2.7 from 0° to 90° about z. Compare SLERP with normalized linear interpolation at one quarter of the duration. Why would a midpoint-only check miss their difference?
+
+**Scope**　Align component order, rotation direction and multiplication conventions first. Orientation interpolation describes geometry. Execution also requires angular-rate and torque checks.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-robot-so3-se3)
 
 </section>
 

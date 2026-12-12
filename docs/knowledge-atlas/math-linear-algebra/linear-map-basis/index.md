@@ -1,4 +1,5 @@
 ---
+title: "矩阵的列告诉你基向量去了哪里"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 看懂矩阵不必背每个格子：先看它如何变换 x、y 两根单位轴。
 </div>
+
+[范式论文 · 1987 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-linear-map-basis)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；同一坐标系比较输入和输出。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;vectors&quot;,&quot;title&quot;:&quot;只拉伸 x 分量&quot;,&quot;caption&quot;:&quot;教学示意，非实测；同一坐标系比较输入和输出。&quot;,&quot;vectors&quot;:[{&quot;label&quot;:&quot;v&quot;,&quot;x&quot;:1,&quot;y&quot;:1},{&quot;label&quot;:&quot;Av&quot;,&quot;x&quot;:2,&quot;y&quot;:1}],&quot;unit&quot;:&quot;m&quot;,&quot;note&quot;:&quot;A 的缩放因子无量纲，输出仍是长度；变换不是物体轨迹。&quot;}"></div>
+
 - 两个箭头末端 y 相同而 x 不同，说明只拉伸了第一轴。
 - 图并未把坐标平移；仿射平移不能仅靠这个 2×2 线性矩阵表达。
 
@@ -117,6 +122,37 @@ A(0,3) 是什么？
 为 (0,3)，因为这个输入只有第二基方向分量；不能把整个向量都乘 2。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1987</p>
+
+## 6 · 带着问题读论文
+
+[A Unified Approach for Motion and Force Control of Robot Manipulators: The Operational Space Formulation ↗](https://khatib.stanford.edu/publications/pdfs/Khatib_1987_RA.pdf)
+
+**原文看哪里**　找出关节速度到末端速度、末端力到关节力矩的两条映射。用瞬时功率相等解释为什么第二条映射出现转置。
+
+<div class="field-task"><b>迁移练习</b><p>固定机械臂姿态，依次只让一个关节以单位角速度转动。把每次末端速度并排写下，解释为何这正好给出雅可比的各列。</p></div>
+
+**结论边界**　本课的二维向量只隔离一种几何关系。完整的操作空间控制还涉及惯性和约束。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Find the velocity map from joints to end effector and the force map back to the joints. Explain the transpose by equating instantaneous power.
+
+**Try**　Hold the arm configuration fixed and give one joint at a time unit angular speed. Place the tip velocities side by side and explain why they form the Jacobian columns.
+
+**Scope**　The planar exercises isolate individual geometric relations. Full operational-space control also accounts for inertia and constraints.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-math-linear-algebra)
 
 </section>
 

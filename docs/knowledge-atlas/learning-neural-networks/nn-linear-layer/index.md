@@ -1,4 +1,5 @@
 ---
+title: "线性层：每个输出是输入的加权组合"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 网络首先要把输入特征组合成新的特征，权重决定每个输入对输出的影响。
 </div>
+
+[范式论文 · 1986 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-nn-linear-layer)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学权重；还需乘输入并加偏置。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;权重矩阵逐行生成输出&quot;,&quot;caption&quot;:&quot;教学权重；还需乘输入并加偏置。&quot;,&quot;values&quot;:[[1,2],[-1,3]],&quot;row_labels&quot;:[&quot;输出1权重&quot;,&quot;输出2权重&quot;],&quot;column_labels&quot;:[&quot;输入x1&quot;,&quot;输入x2&quot;],&quot;note&quot;:&quot;单元为无量纲权重；正负颜色表达影响方向，不是输入值或网络准确率。&quot;}"></div>
+
 - 沿第一行与输入(2,1)点积，再加0.5。
 - 仅看权重矩阵不能得到输出，还需要具体输入和偏置。
 
@@ -117,6 +122,37 @@ hide:
 输出(0.5,−0.5)，由偏置决定而不是必然为零。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1986</p>
+
+## 6 · 带着问题读论文
+
+[Learning representations by back-propagating errors ↗](https://doi.org/10.1038/323533a0)
+
+**原文看哪里**　沿前向加权求和、输出误差、隐层误差信号、权重变化四步读反向传播，区分神经元的输出与参数的梯度。
+
+<div class="field-task"><b>迁移练习</b><p>用权重矩阵每一行分别与输入向量点乘，再加偏置。把第二个输入置零，指出两个输出各减少多少。</p></div>
+
+**结论边界**　原文用可微激活说明学习过程。本课的 ReLU 与分支损失是迁移练习。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow weighted sums, output error, hidden error signals and weight changes. Separate neuron outputs from parameter gradients.
+
+**Try**　Dot each weight row with the input and add bias. Zero the second input and find each output’s decrease.
+
+**Scope**　The paper uses differentiable activations. ReLU and the branched loss are extensions in this lesson.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-neural-networks)
 
 </section>
 

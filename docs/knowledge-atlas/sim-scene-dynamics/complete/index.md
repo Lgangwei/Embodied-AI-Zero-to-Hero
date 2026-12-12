@@ -58,6 +58,8 @@ Scene dynamics, contacts, and observability · 本页拆成 **4 个小知识点*
 <figcaption>恒加速度教学算例，不是MuJoCo精度基准。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;同一时刻的积分结果&quot;,&quot;caption&quot;:&quot;恒加速度教学算例，不是MuJoCo精度基准。&quot;,&quot;labels&quot;:[&quot;显式Euler&quot;,&quot;连续解析&quot;,&quot;半隐式Euler&quot;],&quot;values&quot;:[0,0.01,0.02],&quot;axis_label&quot;:&quot;0.1 s位置（m）&quot;,&quot;note&quot;:&quot;单步Δt=0.1 s，初始位置与速度均为零。&quot;}"></div>
+
 - 相同动力学与步长，不同更新顺序得到不同位置。
 - 单个算例不能决定所有接触系统应该使用哪种积分器。
 
@@ -92,6 +94,10 @@ Scene dynamics, contacts, and observability · 本页拆成 **4 个小知识点*
 先到0.005 m，再到0.015 m，比单步0.02 m更接近解析0.01 m。
 
 </details>
+
+**范式论文 · 2015**　[Simulation tools for model-based robotics: Comparison of Bullet, Havok, MuJoCo, ODE and PhysX ↗](https://doi.org/10.1109/ICRA.2015.7139807)
+
+以恒加速度 2 m/s² 从静止出发，在同一 0.1 s 内比较一次大步与两次半步的显式欧拉位置，再对照解析解 0.01 m。 [查看导读与适用范围](../sim-integration-step/index.md#lesson-paper)
 
 **原始资料：**[MuJoCo Computation: Numerical Integration](https://mujoco.readthedocs.io/en/stable/computation/index.html#numerical-integration)
 
@@ -128,6 +134,8 @@ Scene dynamics, contacts, and observability · 本页拆成 **4 个小知识点*
 </picture>
 <figcaption>库仑摩擦教学近似；两边界之间才是可行切向力。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;二维静摩擦可行边界&quot;,&quot;caption&quot;:&quot;库仑摩擦教学近似；两边界之间才是可行切向力。&quot;,&quot;x_label&quot;:&quot;法向力（N）&quot;,&quot;y_label&quot;:&quot;切向力（N）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;+μFn&quot;,&quot;points&quot;:[[0,0],[4,2],[10,5]]},{&quot;label&quot;:&quot;−μFn&quot;,&quot;points&quot;:[[0,0],[4,-2],[10,-5]]}]}"></div>
 
 - 法向力增大时，可用切向力区间张开。
 - 处于界内只满足一个简化约束，不证明抓取整体稳定。
@@ -167,6 +175,10 @@ Fn=0时，还能在此模型里维持3 N切向力吗？
 
 </details>
 
+**范式论文 · 2015**　[Simulation tools for model-based robotics: Comparison of Bullet, Havok, MuJoCo, ODE and PhysX ↗](https://doi.org/10.1109/ICRA.2015.7139807)
+
+保持 10 N 法向力和 0.5 摩擦系数不变，在仿真中分别施加 4 N 与 6 N 切向载荷。减半步长，比较滑移判断是否改变。 [查看导读与适用范围](../sim-contact-friction-cone/index.md#lesson-paper)
+
 **原始资料：**[MuJoCo Computation: Contact Model](https://mujoco.readthedocs.io/en/stable/computation/index.html#contact)
 
 <a id="sim-ground-truth-observation"></a>
@@ -203,6 +215,8 @@ Fn=0时，还能在此模型里维持3 N切向力吗？
 <figcaption>匀速与固定偏差的教学算例。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;状态与测量链路的数值差异&quot;,&quot;caption&quot;:&quot;匀速与固定偏差的教学算例。&quot;,&quot;labels&quot;:[&quot;当前真值&quot;,&quot;延迟状态&quot;,&quot;含偏差观测&quot;],&quot;values&quot;:[1,0.98,0.96],&quot;axis_label&quot;:&quot;位置（m）&quot;,&quot;note&quot;:&quot;图中差异有确定性来源，不代表真实传感器噪声分布。&quot;}"></div>
+
 - 先看延迟造成的差，再看测量偏差造成的差。
 - 不能从这三根柱推断真实相机的精度指标。
 
@@ -237,6 +251,10 @@ Fn=0时，还能在此模型里维持3 N切向力吗？
 可以用于诊断；关键是明确哪些字段进入策略，避免评估时偷偷使用部署没有的真值。
 
 </details>
+
+**范式论文 · 2020**　[robosuite: A Modular Simulation Framework and Benchmark for Robot Learning ↗](https://arxiv.org/abs/2009.12293)
+
+在同一时间轴上画出真实位置、带偏差的相机读数与延迟到达的观测。把真值字段从策略输入中删除后，哪些量只能用于评估？ [查看导读与适用范围](../sim-ground-truth-observation/index.md#lesson-paper)
 
 **原始资料：**[MuJoCo Computation: State and Control](https://mujoco.readthedocs.io/en/stable/computation/index.html#state-and-control)
 
@@ -274,6 +292,8 @@ Fn=0时，还能在此模型里维持3 N切向力吗？
 <figcaption>教学50 Hz策略与500 Hz物理推进。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;一条动作覆盖多个物理步&quot;,&quot;caption&quot;:&quot;教学50 Hz策略与500 Hz物理推进。&quot;,&quot;unit&quot;:&quot;ms&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;动作a0保持&quot;,&quot;start&quot;:0,&quot;end&quot;:20},{&quot;label&quot;:&quot;动作a1保持&quot;,&quot;start&quot;:20,&quot;end&quot;:40},{&quot;label&quot;:&quot;物理步0&quot;,&quot;start&quot;:0,&quot;end&quot;:2},{&quot;label&quot;:&quot;物理步1&quot;,&quot;start&quot;:2,&quot;end&quot;:4}],&quot;note&quot;:&quot;0为仿真时钟起点；仅展示前两个物理步，不表示其余步骤不存在。&quot;}"></div>
+
 - 一个20 ms动作窗口容纳十个2 ms物理步。
 - 仿真时间轴不等于计算机实际耗费的墙钟时间。
 
@@ -309,6 +329,10 @@ Fn=0时，还能在此模型里维持3 N切向力吗？
 25 Hz；动作保持更久，需要重新检查反馈和任务定义。
 
 </details>
+
+**范式论文 · 2020**　[robosuite: A Modular Simulation Framework and Benchmark for Robot Learning ↗](https://arxiv.org/abs/2009.12293)
+
+原设置每 2 ms 积分一次，每条动作保持 10 步。把物理步长改成 1 ms，算出保持策略频率不变需要多少个子步。 [查看导读与适用范围](../sim-substeps-control-rate/index.md#lesson-paper)
 
 **原始资料：**[MuJoCo Programming: Simulation Loop](https://mujoco.readthedocs.io/en/stable/programming/simulation.html)
 

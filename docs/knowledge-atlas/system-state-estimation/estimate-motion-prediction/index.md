@@ -1,4 +1,5 @@
 ---
+title: "预测步骤：两次测量之间发生了什么"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 相机没有新帧时，机器人仍在运动；预测用运动模型填补空档，同时承认模型会出错。
 </div>
+
+[范式论文 · 1960 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-estimate-motion-prediction)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学模型在固定速度假设下的计算，不是跟踪精度实测。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;匀速模型的预测位置&quot;,&quot;caption&quot;:&quot;教学模型在固定速度假设下的计算，不是跟踪精度实测。&quot;,&quot;x_label&quot;:&quot;时间（s）&quot;,&quot;y_label&quot;:&quot;位置（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;v=0.2 m/s&quot;,&quot;points&quot;:[[0,1],[0.5,1.1],[1,1.2]]}]}"></div>
+
 - 横轴前进0.5 s，纵轴增加0.1 m，斜率对应速度。
 - 图未画测量和不确定性，不能据此判断真实机器人误差。
 
@@ -118,6 +123,37 @@ hide:
 位置为1.2 m；方差不能据此直接翻倍，必须说明过程噪声如何随时间离散化。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1960</p>
+
+## 6 · 带着问题读论文
+
+[A New Approach to Linear Filtering and Prediction Problems ↗](https://doi.org/10.1115/1.3662552)
+
+**原文看哪里**　从状态转移追到误差协方差的递推，再看协方差如何确定滤波器系数，最后代回一维更新。
+
+<div class="field-task"><b>迁移练习</b><p>在速度已知且恒定的标量模型中跳过一次观测。每步都加入相同的过程噪声方差 Q，写出下一次观测前的位置与方差。</p></div>
+
+**结论边界**　最优性依赖线性模型与噪声假设。标定偏差和未建模的相关噪声会影响权重的解释。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow state transition into the error-covariance recursion, then trace how covariance sets the filter coefficients in a scalar update.
+
+**Try**　Skip one measurement in the scalar model with known constant velocity. Add the same process variance Q per step. Compute position and variance before the next reading.
+
+**Scope**　Optimality relies on the linear model and noise assumptions. Calibration bias and unmodeled correlations affect the interpretation of weights.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-system-state-estimation)
 
 </section>
 

@@ -58,6 +58,8 @@ URDF, MJCF, assets, and model provenance · 本页拆成 **4 个小知识点**�
 <figcaption>教学开链结构；箭头表示父子连接而非控制数据。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;两转动关节与一个固定连接&quot;,&quot;caption&quot;:&quot;教学开链结构；箭头表示父子连接而非控制数据。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;底座&quot;,&quot;detail&quot;:&quot;世界中固定&quot;},{&quot;label&quot;:&quot;上臂&quot;,&quot;detail&quot;:&quot;关节q1转动&quot;},{&quot;label&quot;:&quot;前臂&quot;,&quot;detail&quot;:&quot;关节q2转动&quot;},{&quot;label&quot;:&quot;工具&quot;,&quot;detail&quot;:&quot;相对前臂固定&quot;}],&quot;edges&quot;:[{&quot;from&quot;:0,&quot;to&quot;:1,&quot;label&quot;:&quot;转动&quot;},{&quot;from&quot;:1,&quot;to&quot;:2,&quot;label&quot;:&quot;转动&quot;},{&quot;from&quot;:2,&quot;to&quot;:3,&quot;label&quot;:&quot;固定&quot;}]}"></div>
+
 - 可动关节有两个，刚体节点有四个。
 - 图不包含闭链、mimic或柔性约束，不能用于任意机构直接计数。
 
@@ -81,6 +83,10 @@ URDF, MJCF, assets, and model provenance · 本页拆成 **4 个小知识点**�
 在没有额外约束时变成3，其中新增变量是以m表示的平移，而非角度。
 
 </details>
+
+**范式论文 · 2012**　[MuJoCo: A physics engine for model-based control ↗](https://doi.org/10.1109/IROS.2012.6386109)
+
+画出底座、上臂、前臂和工具的父子关系。将工具固定在前臂上，分别数刚体、连接和独立关节变量。三个数相等吗？ [查看导读与适用范围](../model-body-joint-tree/index.md#lesson-paper)
 
 **原始资料：**[MuJoCo Modeling: Kinematic Tree](https://mujoco.readthedocs.io/en/stable/modeling.html)
 
@@ -118,6 +124,8 @@ URDF, MJCF, assets, and model provenance · 本页拆成 **4 个小知识点**�
 <figcaption>匀质细杆教学计算。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;长度和转轴都会改变惯量&quot;,&quot;caption&quot;:&quot;匀质细杆教学计算。&quot;,&quot;labels&quot;:[&quot;0.6 m中心轴&quot;,&quot;1.2 m中心轴&quot;,&quot;0.6 m端点轴&quot;],&quot;values&quot;:[0.06,0.24,0.24],&quot;axis_label&quot;:&quot;转动惯量（kg·m²）&quot;,&quot;note&quot;:&quot;三种情况质量均为2 kg，转轴均垂直于杆。&quot;}"></div>
+
 - 第一、二柱比较长度平方的影响。
 - 第二、三柱数值相等是本例巧合，并不表示模型或转轴相同。
 
@@ -152,6 +160,10 @@ URDF, MJCF, assets, and model provenance · 本页拆成 **4 个小知识点**�
 不是；平行轴定理给0.06+2×0.3²=0.24 kg·m²。
 
 </details>
+
+**范式论文 · 2012**　[MuJoCo: A physics engine for model-based control ↗](https://doi.org/10.1109/IROS.2012.6386109)
+
+对 2 kg、0.6 m 的均匀细杆，分别取穿过中心和端点且垂直杆身的转轴。用平行轴定理解释两次惯量的差。 [查看导读与适用范围](../model-inertial-properties/index.md#lesson-paper)
 
 **原始资料：**[MuJoCo XML Reference: Inertial Elements](https://mujoco.readthedocs.io/en/stable/XMLreference.html#body-inertial)
 
@@ -189,6 +201,8 @@ URDF, MJCF, assets, and model provenance · 本页拆成 **4 个小知识点**�
 <figcaption>教学接口比较，不是某仿真器的性能结果。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;同一杯子的两种模型职责&quot;,&quot;caption&quot;:&quot;教学接口比较，不是某仿真器的性能结果。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;视觉模型&quot;,&quot;lines&quot;:[&quot;杯口内径0.08 m&quot;,&quot;纹理与外观细节&quot;,&quot;决定相机像素&quot;]},{&quot;title&quot;:&quot;错误碰撞模型&quot;,&quot;lines&quot;:[&quot;实心圆柱封住杯口&quot;,&quot;小球被顶部阻挡&quot;,&quot;决定接触与约束&quot;]}]}"></div>
+
 - 比较杯口是否在碰撞模型中真正存在。
 - 表中没有复杂度测量，不能推断简化模型一定更快或足够准确。
 
@@ -212,6 +226,10 @@ URDF, MJCF, assets, and model provenance · 本页拆成 **4 个小知识点**�
 若碰撞几何独立定义，它不会自动变小，可能产生可见物体之外的接触。
 
 </details>
+
+**范式论文 · 2017**　[Yale-CMU-Berkeley dataset for robotic manipulation research ↗](https://doi.org/10.1177/0278364917700714)
+
+把杯子的渲染轮廓与实心圆柱碰撞代理叠在一起。画出一根从杯口伸入的探针，在两种几何上分别标注首次接触点。 [查看导读与适用范围](../model-visual-collision/index.md#lesson-paper)
 
 **原始资料：**[MuJoCo Modeling: Geometric Elements](https://mujoco.readthedocs.io/en/stable/modeling.html)
 
@@ -249,6 +267,8 @@ URDF, MJCF, assets, and model provenance · 本页拆成 **4 个小知识点**�
 <figcaption>教学模型交付链，不涉及运行硬件。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;从源资产到可复现模型&quot;,&quot;caption&quot;:&quot;教学模型交付链，不涉及运行硬件。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;源资产&quot;,&quot;detail&quot;:&quot;提交、许可证、哈希&quot;},{&quot;label&quot;:&quot;转换配置&quot;,&quot;detail&quot;:&quot;mm到m：乘0.001&quot;},{&quot;label&quot;:&quot;结构检查&quot;,&quot;detail&quot;:&quot;关节、零位姿、质量&quot;},{&quot;label&quot;:&quot;响应核对&quot;,&quot;detail&quot;:&quot;记录误差和限制&quot;}]}"></div>
+
 - 单位换算是显式转换步骤，不应隐藏在脚本默认值里。
 - 链条通过仍不证明仿真与真实机器人完全一致。
 
@@ -272,6 +292,10 @@ URDF, MJCF, assets, and model provenance · 本页拆成 **4 个小知识点**�
 链接指向的资源可能更新，后续运行未必获得同一模型；需要版本或哈希与许可证记录。
 
 </details>
+
+**范式论文 · 2017**　[Yale-CMU-Berkeley dataset for robotic manipulation research ↗](https://doi.org/10.1177/0278364917700714)
+
+为同一个物体记录模型版本、网格散列、长度单位与缩放。若 100 mm 被直接当成 100 m，包围盒边长和体积各错多少倍？ [查看导读与适用范围](../model-assets-provenance/index.md#lesson-paper)
 
 **原始资料：**[MuJoCo Modeling: Model Compilation](https://mujoco.readthedocs.io/en/stable/modeling.html)
 

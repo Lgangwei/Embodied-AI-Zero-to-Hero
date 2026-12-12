@@ -1,4 +1,5 @@
 ---
+title: "路径规定去哪，轨迹还规定何时到"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 几何上可以绕过去，不代表电机能按要求时间赶过去。
 </div>
+
+[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-planning-path-timing)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学恒速段，起停瞬间尚未建模。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;相同终点的两种时间安排&quot;,&quot;caption&quot;:&quot;教学恒速段，起停瞬间尚未建模。&quot;,&quot;x_label&quot;:&quot;时间（s）&quot;,&quot;y_label&quot;:&quot;关节角（rad）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;1 s路径&quot;,&quot;points&quot;:[[0,0],[1,1]]},{&quot;label&quot;:&quot;0.25 s路径&quot;,&quot;points&quot;:[[0,0],[0.25,1]]}]}"></div>
+
 - 斜率表示速度，陡线触犯题设速度上限。
 - 两条直线都省略起停加速度，不能当可执行硬件轨迹。
 
@@ -119,6 +124,37 @@ hide:
 没有；瞬间从静止切到恒速会产生理想无限加速度，必须加入有限起停段。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2017</p>
+
+## 6 · 带着问题读论文
+
+[A New Approach to Time-Optimal Path Parameterization based on Reachability Analysis ↗](https://arxiv.org/abs/1707.07239)
+
+**原文看哪里**　沿固定路径的离散点阅读可达性分析。追踪允许的路径速度如何受后续制动需求限制，再看前向选速。
+
+<div class="field-task"><b>迁移练习</b><p>把同一条 1 rad 路径的执行时长减半，计算恒速段速度如何变化，再列出补上起停段后需要检查的约束。</p></div>
+
+**结论边界**　算法给已有路径安排时间。若路径本身穿过障碍，仅靠改变速度无法绕开静止障碍。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace reachability along a fixed discretized path. See how downstream braking limits allowable speeds before the forward speed pass.
+
+**Try**　Halve the duration of a 1 rad path. Compute the cruise speed change and list constraints that enter when acceleration and braking are restored.
+
+**Scope**　The algorithm times a given path. Retiming alone cannot remove an intersection with a fixed obstacle.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-planning-motion-trajectory)
 
 </section>
 

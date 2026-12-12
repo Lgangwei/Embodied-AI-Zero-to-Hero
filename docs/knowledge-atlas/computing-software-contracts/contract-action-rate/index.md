@@ -1,4 +1,5 @@
 ---
+title: "动作是位置、增量还是速度"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 同一个 0.1 如果被当作米、米每秒或每步位移，会让机器人走出完全不同的路。
 </div>
+
+[范式论文 · 2024 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-contract-action-rate)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；按恒速离散模型连接采样点。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;相同数字造成不同位移&quot;,&quot;caption&quot;:&quot;教学示意，非实测；按恒速离散模型连接采样点。&quot;,&quot;x_label&quot;:&quot;时间 (s)&quot;,&quot;y_label&quot;:&quot;位置 (m)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;正确速度语义&quot;,&quot;points&quot;:[[0,0],[0.02,0.002],[0.04,0.004],[0.1,0.01]]},{&quot;label&quot;:&quot;误作每步增量&quot;,&quot;points&quot;:[[0,0],[0.02,0.1],[0.04,0.2],[0.1,0.5]]}]}"></div>
+
 - 两条线斜率的差来自单位误解，不是不同策略能力。
 - 此图忽略加速度和执行器动态，不能直接作为运动许可。
 
@@ -123,6 +128,37 @@ hide:
 周期变为 0.01 s，所以每步为 0.001 m；不是仍然 0.002 m，否则速度会翻倍。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2024</p>
+
+## 6 · 带着问题读论文
+
+[Gymnasium: A Standard Interface for Reinforcement Learning Environments ↗](https://arxiv.org/abs/2407.17032)
+
+**原文看哪里**　从环境接口示例追踪 reset、step、观测空间和动作空间。先标出每个调用的输入，再标出返回结果。
+
+<div class="field-task"><b>迁移练习</b><p>为两个环境声明相同的动作区间，让 0.1 分别表示每步 0.1 m 和 0.1 m/s。每步 20 ms，连续调用五次 step，算出两种位移。</p></div>
+
+**结论边界**　空间能描述可接受的数据范围。物理单位、采样周期和执行含义还要查具体环境。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace reset, step, observation space and action space in the environment API example. Mark what goes in and what comes back.
+
+**Try**　Give two environments identical action bounds. Interpret 0.1 as 0.1 m per step in one and 0.1 m/s in the other. Compute both displacements after five 20 ms steps.
+
+**Scope**　Spaces describe admissible data. Units, sampling period and actuator semantics depend on the environment.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-computing-software-contracts)
 
 </section>
 

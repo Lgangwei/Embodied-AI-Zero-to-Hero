@@ -1,4 +1,5 @@
 ---
+title: "可行域改变最优解，而不是事后备注"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 目标要求关节转到 2 rad，硬件只允许 1 rad；优化不能让几何限制消失。
 </div>
+
+[范式论文 · 2020 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-optimization-hard-constraints)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；损失单位 rad²。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;最低损失未必可执行&quot;,&quot;caption&quot;:&quot;教学示意，非实测；损失单位 rad²。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;无约束解&quot;,&quot;lines&quot;:[&quot;q=2 rad&quot;,&quot;损失 0&quot;,&quot;违反 q≤1 rad&quot;]},{&quot;title&quot;:&quot;约束最优解&quot;,&quot;lines&quot;:[&quot;q=1 rad&quot;,&quot;损失 1 rad²&quot;,&quot;满足区间但残差非零&quot;]}]}"></div>
+
 - 右侧不是数值求解失败，而是目标与限制共同决定的最优折中。
 - 只有单个关节角约束，尚未包含碰撞、速度和力矩限制。
 
@@ -107,6 +112,37 @@ hide:
 与 q≤1 冲突，可行域为空；应报告不可行，不能随意返回某个折中值假装满足硬约束。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2020</p>
+
+## 6 · 带着问题读论文
+
+[OSQP: An Operator Splitting Solver for Quadratic Programs ↗](https://web.stanford.edu/~boyd/papers/osqp.html)
+
+**原文看哪里**　从凸二次目标和线性约束读起，找到原始与对偶残差的停止判据，以及判别不可行的条件。
+
+<div class="field-task"><b>迁移练习</b><p>把目标角度 2 rad、关节下限 −1 rad、上限 1 rad 写成单变量二次规划。指出目标函数和约束各写在哪里，再解释最优点为什么落在边界。</p></div>
+
+**结论边界**　求解状态针对写进模型的目标与约束。接触稳定性等未建模的要求仍要另行检查。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Start with the convex quadratic objective and linear constraints. Find the primal and dual stopping tests and the infeasibility checks.
+
+**Try**　Write a scalar quadratic program targeting 2 rad with limits −1 and 1 rad. Identify the objective and the constraint, then explain why the optimum lies on the boundary.
+
+**Scope**　Solver status concerns the stated objective and constraints. Unmodelled requirements such as contact stability require separate checks.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-math-optimization)
 
 </section>
 

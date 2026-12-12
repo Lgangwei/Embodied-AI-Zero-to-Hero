@@ -1,4 +1,5 @@
 ---
+title: "复现要先声明比较什么误差"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 几乎相同的浮点输出可能不逐位相同；但任意放大容差又会掩盖真实错误。
 </div>
+
+[范式论文 · 2020 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-workflow-numerical-tolerance)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；统一用毫米显示。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;同样误差，不同参考尺度&quot;,&quot;caption&quot;:&quot;教学示意，非实测；统一用毫米显示。&quot;,&quot;labels&quot;:[&quot;实际误差&quot;,&quot;b=1 m 允许值&quot;,&quot;b=0 m 允许值&quot;],&quot;values&quot;:[1,1.5,0.5],&quot;axis_label&quot;:&quot;绝对误差 (mm)&quot;,&quot;note&quot;:&quot;允许值来自显式容差规则，不是机器人安全余量。&quot;}"></div>
+
 - 实际误差低于第二根柱，却高于第三根柱，说明相对项依赖参考尺度。
 - 通过这一数值比较不表示轨迹无碰撞或任务成功。
 
@@ -118,6 +123,37 @@ hide:
 乘 1000 变成 0.5 mm；rtol 无量纲，仍为 0.001。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2020</p>
+
+## 6 · 带着问题读论文
+
+[Improving Reproducibility in Machine Learning Research (A Report from the NeurIPS 2019 Reproducibility Program) ↗](https://arxiv.org/abs/2003.12206)
+
+**原文看哪里**　查找论文中的可复现性清单，分别标出复用代码、确认数据和解释实验结果所需的信息。
+
+<div class="field-task"><b>迁移练习</b><p>为参考位置 1.000 m 和复现位置 1.001 m 写下绝对误差与允许误差。只改变显示单位为毫米时，哪项容差必须同步换算？</p></div>
+
+**结论边界**　清单帮助披露实验条件。哈希值、记录格式和数值容差是本课选择的实现。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Read the reproducibility checklist and separate the information needed to rerun code, identify data and interpret results.
+
+**Try**　Record the absolute error and allowed error for 1.000 m versus 1.001 m. Which tolerance must change if both positions are expressed in millimetres?
+
+**Scope**　The checklist supports disclosure. Hashes, record formats and numerical tolerances are implementation choices in this lesson.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-computing-experiment-workflow)
 
 </section>
 

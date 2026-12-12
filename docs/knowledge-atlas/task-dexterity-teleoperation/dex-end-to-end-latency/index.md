@@ -1,4 +1,5 @@
 ---
+title: "求解器耗时不是端到端延迟"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 一次重定向只算4 ms，不代表机器人在4 ms内响应人手。
 </div>
+
+[范式论文 · 2023 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-dex-end-to-end-latency)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学串行预算，不是硬件测量。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;30 ms由哪些阶段组成&quot;,&quot;caption&quot;:&quot;教学串行预算，不是硬件测量。&quot;,&quot;unit&quot;:&quot;ms&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;采集&quot;,&quot;start&quot;:0,&quot;end&quot;:8},{&quot;label&quot;:&quot;重定向&quot;,&quot;start&quot;:8,&quot;end&quot;:12},{&quot;label&quot;:&quot;传输&quot;,&quot;start&quot;:12,&quot;end&quot;:18},{&quot;label&quot;:&quot;执行响应&quot;,&quot;start&quot;:18,&quot;end&quot;:30}],&quot;note&quot;:&quot;零点为曝光开始；本例假设无阶段重叠、无额外排队。&quot;}"></div>
+
 - 最短的求解段不能代表整条时间线。
 - 流水线重叠时不能照搬串行相加，应改用真实起止时间戳。
 
@@ -119,6 +124,37 @@ hide:
 28 ms，只减少2 ms；其余瓶颈没有改变。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2023</p>
+
+## 6 · 带着问题读论文
+
+[AnyTeleop: A General Vision-Based Dexterous Robot Arm-Hand Teleoperation System ↗](https://arxiv.org/abs/2307.04577)
+
+**原文看哪里**　从相机输入沿手部估计、机械手重定向和机械臂运动追到执行。圈出换手型后必须改变的映射和仍可共享的输入。
+
+<div class="field-task"><b>迁移练习</b><p>在曝光、姿态估计完成、重定向完成、执行器响应四处打时间戳。算出只报告求解时间漏掉了多少。</p></div>
+
+**结论边界**　整套遥操作系统的表现同时受跟踪、通信和执行影响，不能单独归因于关节求解器。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace camera input through hand estimation, retargeting and arm motion to execution. Identify what can be shared when the hand changes.
+
+**Try**　Timestamp exposure, pose completion, retargeting completion and actuator response. How much delay does solver time omit?
+
+**Scope**　Tracking, communication and execution also affect teleoperation. System performance does not isolate a joint solver.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-task-dexterity-teleoperation)
 
 </section>
 

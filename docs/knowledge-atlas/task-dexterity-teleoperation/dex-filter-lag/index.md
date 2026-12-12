@@ -1,4 +1,5 @@
 ---
+title: "滤波降低抖动，同时引入跟随滞后"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 画面更平滑不一定更及时，遥操作要同时看噪声与延迟。
 </div>
+
+[范式论文 · 2023 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-dex-filter-lag)
 
 <a id="lesson-prerequisites"></a>
 
@@ -71,6 +74,8 @@ hide:
 </picture>
 <figcaption>教学一阶递推，连线仅辅助读离散样本。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;平滑阶跃的跟随代价&quot;,&quot;caption&quot;:&quot;教学一阶递推，连线仅辅助读离散样本。&quot;,&quot;x_label&quot;:&quot;更新次数（步）&quot;,&quot;y_label&quot;:&quot;角度（rad）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;原始目标&quot;,&quot;points&quot;:[[0,0],[1,1],[2,1],[3,1],[4,1]]},{&quot;label&quot;:&quot;α=0.2输出&quot;,&quot;points&quot;:[[0,0],[1,0.2],[2,0.36],[3,0.488],[4,0.5904]]}]}"></div>
 
 - 输出逐步靠近目标，不能只比较曲线是否光滑。
 - 横轴是更新次数；换成真实时间还需要采样周期。
@@ -125,6 +130,37 @@ hide:
 输出直接等于当前输入，无该滤波造成的平滑和递推滞后，也不消除其他链路延迟。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2023</p>
+
+## 6 · 带着问题读论文
+
+[AnyTeleop: A General Vision-Based Dexterous Robot Arm-Hand Teleoperation System ↗](https://arxiv.org/abs/2307.04577)
+
+**原文看哪里**　从相机输入沿手部估计、机械手重定向和机械臂运动追到执行。圈出换手型后必须改变的映射和仍可共享的输入。
+
+<div class="field-task"><b>迁移练习</b><p>对同一段捏合信号改变平滑系数，记录静止抖动和指尖首次闭合的时刻。两项指标会同时改善吗？</p></div>
+
+**结论边界**　整套遥操作系统的表现同时受跟踪、通信和执行影响，不能单独归因于关节求解器。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace camera input through hand estimation, retargeting and arm motion to execution. Identify what can be shared when the hand changes.
+
+**Try**　Smooth the same pinch with two coefficients. Measure stationary jitter and first closure time. Do both improve?
+
+**Scope**　Tracking, communication and execution also affect teleoperation. System performance does not isolate a joint solver.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-task-dexterity-teleoperation)
 
 </section>
 

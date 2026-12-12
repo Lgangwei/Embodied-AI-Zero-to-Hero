@@ -1,4 +1,5 @@
 ---
+title: "净力决定加速度，不直接决定位置"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 给物体同样的力，重物加速更慢；已经有速度的物体，即使净力为零也不会自动停下。
 </div>
+
+[范式论文 · 1983 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-dynamics-force-acceleration)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；这里的直线是恒加速度模型的精确关系。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;恒定净力使速度线性增长&quot;,&quot;caption&quot;:&quot;教学示意，非实测；这里的直线是恒加速度模型的精确关系。&quot;,&quot;x_label&quot;:&quot;时间 (s)&quot;,&quot;y_label&quot;:&quot;速度 (m/s)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;m=2 kg，净力 4 N&quot;,&quot;points&quot;:[[0,0],[0.1,0.2],[0.2,0.4],[0.3,0.6]]}]}"></div>
+
 - 斜率 2 m/s² 是加速度，不是位置。
 - 图中反向力被假定恒定，不应读成真实空气阻力或库仑摩擦测量。
 
@@ -119,6 +124,37 @@ hide:
 加速度降为 1 m/s²，若仍从静止开始，速度为 0.1 m/s。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1983</p>
+
+## 6 · 带着问题读论文
+
+[The Calculation of Robot Dynamics Using Articulated-Body Inertias ↗](https://doi.org/10.1177/027836498300200102)
+
+**原文看哪里**　跟踪给定驱动力后如何递推求加速度，留意远端连杆的惯性怎样传回近端关节。
+
+<div class="field-task"><b>迁移练习</b><p>把单轴滑块当作最小运动链。先从 6 N 和反向 2 N 算净力，再将 2 kg 改为 4 kg，检查哪一个输出减半。</p></div>
+
+**结论边界**　递推求加速度和数值积分是两步。加速度求得准确，仍需检验步长对轨迹的影响。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace how actuator forces yield accelerations recursively and how distal inertia enters the calculation at a proximal joint.
+
+**Try**　Treat a slider as a one-joint chain. Combine opposing forces of 6 N and 2 N, then change the mass from 2 to 4 kg. Which output halves?
+
+**Scope**　Computing accelerations and integrating them are separate tasks. Accurate accelerations still require a step-size check.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-robot-rigid-body-dynamics)
 
 </section>
 

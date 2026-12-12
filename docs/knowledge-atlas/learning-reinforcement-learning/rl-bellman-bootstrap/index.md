@@ -1,4 +1,5 @@
 ---
+title: "Bellman目标：一步经验如何连接长期价值"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 不必等所有未来都发生才学习，可以把当前奖励和下一状态估值组合起来更新。
 </div>
+
+[范式论文 · 2013 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-rl-bellman-bootstrap)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>单条教学转移的标量更新。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;当前估值向TD目标移动一小步&quot;,&quot;caption&quot;:&quot;单条教学转移的标量更新。&quot;,&quot;labels&quot;:[&quot;当前估值&quot;,&quot;更新后&quot;,&quot;TD目标&quot;],&quot;values&quot;:[3,3.5,5.5],&quot;axis_label&quot;:&quot;价值（教学奖励分）&quot;,&quot;note&quot;:&quot;α=0.2决定修正比例；目标不是真值测量。&quot;}"></div>
+
 - 更新后值位于旧值和目标之间。
 - 一次靠近目标不代表最终策略一定改善。
 
@@ -118,6 +123,37 @@ hide:
 目标为1，TD误差−2；更新后3+0.2×(−2)=2.6分。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2013</p>
+
+## 6 · 带着问题读论文
+
+[Playing Atari with Deep Reinforcement Learning ↗](https://arxiv.org/abs/1312.5602)
+
+**原文看哪里**　从经验回放中的一条转移读到 Q 学习目标，找出即时奖励、下一状态的最大动作价值和终止分支。
+
+<div class="field-task"><b>迁移练习</b><p>先用状态价值 5 算一步目标并减去当前估计 3，再写出换成 DQN 时要从下一状态读取的动作价值集合。</p></div>
+
+**结论边界**　原文估计动作价值 Q。本课用状态价值 V 演示自举时，不再对动作取最大值。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow a replay transition into the Q-learning target. Identify immediate reward, the maximum next-state action value and the terminal case.
+
+**Try**　Use next-state value 5 to compute a one-step target and subtract 3. Identify the action values DQN would instead read at the next state.
+
+**Scope**　The paper estimates action values Q. The lesson’s state-value example bootstraps V without maximizing over actions.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-reinforcement-learning)
 
 </section>
 

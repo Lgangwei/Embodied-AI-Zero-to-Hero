@@ -710,6 +710,30 @@
       "sources": [{"title": "OpenCV camera coordinate and projection model", "url": "https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html"}]
     },
     {
+      "id": "sensor-point-cloud", "node_id": "system-sensor-models", "title": "从深度图反投影得到点云", "english": "Point clouds from depth images",
+      "prerequisites": ["针孔投影", "轴向深度与射线距离"],
+      "intuition": "正对相机放一个不透明方块。深度图告诉你每个像素沿视线最先碰到哪里。把这些位置放回三维空间，就得到可见表面的点云。",
+      "mechanism": ["相机坐标 X 向右、Y 向下、Z 向前。使用已校正畸变的像素 (u,v)，先剔除无效读数，再将轴向深度 Z 换成米。", "先减去主点 (cx,cy)，再除以像素焦距 fx、fy，得到射线方向 ((u−cx)/fx, (v−cy)/fy, 1)。", "用 Z 乘这三个分量，得到 X=(u−cx)Z/fx、Y=(v−cy)Z/fy 和 Z。每个有效像素贡献一个点。", "把 N 个点排成 N×3 的坐标表，每行存一个 (X,Y,Z)。只保留坐标时，换行序不改变点集，表中也没有指定哪些点连成面。"],
+      "worked_example": ["方块边长 0.10 m，近面 Z=0.50 m，远面 Z=0.60 m，X、Y 都从 −0.05 到 +0.05 m。设 fx=fy=500 px，主点为 (320,240) px。", "在近面取三列 u=270、320、370 和三行 v=190、240、290。每个交点都取 Z=0.50 m，共得到 3×3=9 个采样点。", "左上角 (270,190) 的 X=(270−320)×0.50/500=−0.05 m，Y=(190−240)×0.50/500=−0.05 m。中心点是 (0,0,0.50) m。", "相邻两列相差 50 px，横向间距是 50×0.50/500=0.05 m。跨两格正好是方块的边长 0.10 m。"],
+      "misconception": {"wrong": "把近面采得足够密，就能从这张深度图量出方块厚度。", "why": "从正面观察时，远面被近面遮挡。增加近面的采样点也无法看到被遮挡的部分。", "right": "0.60 m 来自已知方块模型。要测远面，可从背后再拍一帧，并把两帧点云变换到同一坐标系。"},
+      "check": {"question": "近面右上角的像素是 (370,190)。它在相机坐标系中位于哪里？为什么 Y 为负？", "answer": "坐标是 (0.05,−0.05,0.50) m。该点在主点上方，v 比 240 小 50 px，而相机 Y 轴向下。"},
+      "visual": {"kind": "matrix", "title": "近面九个采样点中的四角和中心", "caption": "教学算例。每行是一个三维点，列依次为相机坐标 X、Y、Z，单位为米。", "values": [[-0.05,-0.05,0.5],[0.05,-0.05,0.5],[0.05,0.05,0.5],[-0.05,0.05,0.5],[0,0,0.5]], "row_labels": ["左上","右上","右下","左下","中心"], "column_labels": ["X (m)","Y (m)","Z (m)"], "note": "沿边中点还有四个样本。色深表示各分量的绝对值，橙色表示负值。"},
+      "reading": ["沿 Z 列向下看，五个点都落在同一深度平面。比较左上与右上两行，只有 X 改变。", "补上四个边中点，坐标表从 5×3 扩为 9×3。右边中点应为 (0.05,0,0.50) m。"],
+      "sources": [{"title": "Open3D PointCloud · create_from_depth_image", "url": "https://www.open3d.org/docs/release/python_api/open3d.geometry.PointCloud.html#open3d.geometry.PointCloud.create_from_depth_image"}, {"title": "PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation", "url": "https://arxiv.org/abs/1612.00593"}]
+    },
+    {
+      "id": "sensor-triangle-mesh", "node_id": "system-sensor-models", "title": "用顶点编号拼出三角网格", "english": "Triangle meshes and face orientation",
+      "prerequisites": ["点云与三维坐标", "向量叉积"],
+      "intuition": "在方块的一个正方形面上画一条对角线，就得到两个三角形。三角网格把角点的位置和每块三角形用到的角点编号分别存起来。",
+      "mechanism": ["沿用相机 X 向右、Y 向下、Z 向前的约定。这里使用已知的完整方块模型，单帧近面点云只覆盖其中一面。", "顶点表 V 每行存一个角点的 (X,Y,Z)，编号从 0 开始。面表 F 每行存三个顶点编号 (i,j,k)，按顺序连接这三个点再回到起点。", "若两个三角形共享一对顶点编号，它们就沿这条边相邻。相邻面朝向一致时，沿公共边的遍历方向相反。", "对非退化三角形，先从起点构造两条边 Vj−Vi 和 Vk−Vi，按此顺序做叉积。结果垂直于三角面，除以自身长度便得到单位法向量。"],
+      "worked_example": ["边长 0.10 m，近面 Z=0.50 m。按左上、右上、右下、左下编号 0、1、2、3，对应的 (X,Y) 依次是 (−0.05,−0.05)、(0.05,−0.05)、(0.05,0.05)、(−0.05,0.05) m。", "远面 Z=0.60 m，保持相同的 X、Y 顺序，编号 4、5、6、7。六个正方形面各分为两个三角形，所以 V 有 8 行 3 列，F 有 12 行 3 列。", "用 (0,2,1) 和 (0,3,2) 拼近面。第一个三角形沿 0 到 2 走，第二个沿 2 到 0 走，公共边正是对角线。", "对 (0,2,1)，两条边为 (0.10,0.10,0) m 和 (0.10,0,0) m。叉积的 Z 分量是 0.10×0−0.10×0.10=−0.01 m²，归一化得 (0,0,−1)，朝向相机。"],
+      "misconception": {"wrong": "把近面的九个采样点按行依次连接，就能得到整个方块的网格。", "why": "九点都在近面，缺少远面顶点。存储顺序也没有规定哪些点共用一条边。", "right": "已知模型可以直接给出八个角点和十二个三角面。从测量重建时，需要额外的几何证据或明确的形状假设。"},
+      "check": {"question": "把近面的 (0,2,1) 改成 (0,1,2)，这块三角形的位置、面积和法向各有什么变化？", "answer": "三个顶点相同，位置和面积都不变，面积仍是叉积长度的一半，即 0.005 m²。两条边交换顺序，单位法向翻成 (0,0,1)，指向方块内部。"},
+      "visual": {"kind": "matrix", "title": "近面和远面的三角形索引表", "caption": "教学算例。面表 F 共十二行，此处列出近面和远面的四行，另八行属于四个侧面。", "values": [[0,2,1],[0,3,2],[4,5,6],[4,6,7]], "row_labels": ["近面 A","近面 B","远面 A","远面 B"], "column_labels": ["起点 i","顶点 j","顶点 k"], "note": "每格是顶点编号，按行查表 V 才能得到坐标。颜色仅随编号变化，无距离含义。"},
+      "reading": ["前两行都含 0 和 2，后两行都含 4 和 6。分别描出这两条对角线，检查同一条边在相邻三角形中的方向。", "远面 A 的顶点顺序为 (4,5,6)。用同样的叉积计算，单位法向为 (0,0,1)，与近面的外法向相反。"],
+      "sources": [{"title": "Open3D · Mesh", "url": "https://www.open3d.org/docs/release/tutorial/geometry/mesh.html"}, {"title": "MeshCNN: A Network with an Edge", "url": "https://arxiv.org/abs/1809.05910"}]
+    },
+    {
       "id": "sensor-bias-noise", "node_id": "system-sensor-models", "title": "平均能减噪，却不能自动去偏差", "english": "Bias and measurement noise",
       "prerequisites": ["均值与方差", "校准参考"],
       "intuition": "每次测量都很接近，却总比尺子长 0.1 m，说明重复性好不等于测量准确。",

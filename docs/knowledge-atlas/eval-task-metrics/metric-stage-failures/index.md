@@ -1,4 +1,5 @@
 ---
+title: "失败分类要说明是否互斥"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 一段失败视频可能同时包含打滑、超时和碰撞，分类方式决定百分比能否相加。
 </div>
+
+[范式论文 · 2018 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-metric-stage-failures)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学10个失败回合。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;互斥首次失败的分布&quot;,&quot;caption&quot;:&quot;教学10个失败回合。&quot;,&quot;labels&quot;:[&quot;感知&quot;,&quot;抓取&quot;,&quot;搬运&quot;],&quot;values&quot;:[3,5,2],&quot;axis_label&quot;:&quot;首次失败回合数（次）&quot;,&quot;note&quot;:&quot;三类互斥且覆盖10个失败回合；不是全部任务成功率。&quot;}"></div>
+
 - 柱子之和为10，因为这里选了互斥首次失败定义。
 - 抓取柱最高不证明抓取算法是唯一根因，还需检查上游测量。
 
@@ -118,6 +123,37 @@ hide:
 按既定规则记抓取；超时可以保留为独立附加标签。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2018</p>
+
+## 6 · 带着问题读论文
+
+[On Evaluation of Embodied Navigation Agents ↗](https://arxiv.org/abs/1807.06757)
+
+**原文看哪里**　找到 SPL 的成功指示量、最短路径长度与实际路径长度。先判断是否成功，再检查成功路径的效率。
+
+<div class="field-task"><b>迁移练习</b><p>把未到达、已到达但未停止、已停止且成功列为互斥终态，检查各类计数之和是否等于回合数。</p></div>
+
+**结论边界**　导航路径指标依赖任务定义。迁移到操作任务时，需要重新定义成功和代价。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Identify the success indicator, shortest path and actual path in SPL. Score success first and then the efficiency of successful paths.
+
+**Try**　Partition episodes into never arrived, arrived without stopping and stopped successfully. Check whether counts sum to the episode count.
+
+**Scope**　Navigation metrics depend on the task. Manipulation needs its own definition of success and cost.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-eval-task-metrics)
 
 </section>
 

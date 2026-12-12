@@ -1,4 +1,5 @@
 ---
+title: "奇异点丢失的是局部速度方向"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 机械臂完全伸直时，末端还能弯回来，但不能在那个瞬间产生任意方向的一阶速度。
 </div>
+
+[范式论文 · 1985 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-kinematics-singularity-local)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ Jacobian、秩与零空间
 <figcaption>教学示意，非实测；系数与两根连杆长度一致。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;完全伸直时 x 方向整行为零&quot;,&quot;caption&quot;:&quot;教学示意，非实测；系数与两根连杆长度一致。&quot;,&quot;values&quot;:[[0,0],[1.7,0.7]],&quot;row_labels&quot;:[&quot;x 速度&quot;,&quot;y 速度&quot;],&quot;column_labels&quot;:[&quot;q1 速度&quot;,&quot;q2 速度&quot;],&quot;note&quot;:&quot;单位 m/rad；两列共线，秩从一般位形的 2 降为 1。&quot;}"></div>
+
 - x 行全零说明所有有限关节速度都不能在此刻产生一阶 x 速度。
 - 矩阵不能描述下一段有限角度运动，不能据此判定全部未来位置。
 
@@ -117,6 +122,37 @@ Jacobian、秩与零空间
 不一定；若该机构最大可达秩就是 4，此时可为非奇异，只是不能完成任意六维速度任务。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1985</p>
+
+## 6 · 带着问题读论文
+
+[Manipulability of Robotic Mechanisms ↗](https://doi.org/10.1177/027836498500400201)
+
+**原文看哪里**　从关节速度的单位球出发，观察雅可比映射如何把它变成末端速度椭球。最短轴指向最难运动的方向。
+
+<div class="field-task"><b>迁移练习</b><p>从弯肘改为完全伸直，画出速度椭圆如何退化成线段。标出消失的瞬时速度方向，再解释为什么弯肘后又能沿该方向移动。</p></div>
+
+**结论边界**　可操作度描述当前姿态的局部运动能力。目标位置能否到达还取决于整条运动链及关节限制。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace how the Jacobian maps a unit ball of joint velocities into an end-effector velocity ellipsoid. Inspect its shortest axis.
+
+**Try**　Straighten the elbow and sketch the velocity ellipse collapsing to a line. Identify the missing instantaneous direction and explain how bending the elbow restores it.
+
+**Scope**　Manipulability is local to a posture. Global reachability also depends on the chain and joint limits.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-robot-kinematics)
 
 </section>
 

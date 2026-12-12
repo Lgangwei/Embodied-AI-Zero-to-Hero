@@ -64,6 +64,8 @@ Probability, estimation, and uncertainty · 本页拆成 **4 个小知识点**�
 <figcaption>教学示意，非实测；两个分布由题目明确指定。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;均值相同，方差不同&quot;,&quot;caption&quot;:&quot;教学示意，非实测；两个分布由题目明确指定。&quot;,&quot;labels&quot;:[&quot;A: 0 或 2 m&quot;,&quot;B: 恒为 1 m&quot;],&quot;values&quot;:[1,0],&quot;axis_label&quot;:&quot;方差 (m²)&quot;,&quot;note&quot;:&quot;柱高描述分布散布，不描述偏差或传感器真实质量。&quot;}"></div>
+
 - B 的零方差只意味着本模型输出不变，不保证校准正确。
 - A 的标准差是 1 m，不是 1 m²；图刻度显示的是方差。
 
@@ -97,6 +99,10 @@ Probability, estimation, and uncertainty · 本页拆成 **4 个小知识点**�
 方差乘 100²，变成 10000 cm²；标准差则从 1 m 变为 100 cm。
 
 </details>
+
+**范式论文 · 1960**　[A New Approach to Linear Filtering and Prediction Problems ↗](https://doi.org/10.1115/1.3662552)
+
+假设真实距离为 1 m。传感器 A 等概率报 0 或 2 m，B 总报 1 m。分别计算误差均值和方差，再判断只传均值会丢掉什么。 [查看导读与适用范围](../probability-mean-variance/index.md#lesson-paper)
 
 **原始资料：**[NIST: measures of scale](https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm)
 
@@ -134,6 +140,8 @@ Probability, estimation, and uncertainty · 本页拆成 **4 个小知识点**�
 <figcaption>教学示意，非实测；1000 个假想案例的期望计数。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;报警群体里正常案例更多&quot;,&quot;caption&quot;:&quot;教学示意，非实测；1000 个假想案例的期望计数。&quot;,&quot;labels&quot;:[&quot;真报警&quot;,&quot;误报警&quot;],&quot;values&quot;:[80,180],&quot;axis_label&quot;:&quot;期望案例数 (个)&quot;,&quot;note&quot;:&quot;只画报警子集，共 260 个；未报警的 740 个不在图中。&quot;}"></div>
+
 - 后验的分母是两根柱之和，不是所有 1000 个案例。
 - 结论依赖假设的先验与误报率，换分布后需重新估计。
 
@@ -167,6 +175,10 @@ Probability, estimation, and uncertainty · 本页拆成 **4 个小知识点**�
 反而下降：0.008/(0.008+0.198)≈3.9%；稀少故障更容易被正常案例的误报淹没。
 
 </details>
+
+**范式论文 · 1989**　[Using Occupancy Grids for Mobile Robot Perception and Navigation ↗](https://doi.org/10.1109/2.30720)
+
+把报警类比成栅格被判为占用。固定检出率 90% 和误报率 10%，将占用先验从 10% 降到 1%，分别算出一次阳性观测后的占用概率。 [查看导读与适用范围](../probability-bayes-base-rate/index.md#lesson-paper)
 
 **原始资料：**[MIT: Introduction to Probability](https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/)
 
@@ -204,6 +216,8 @@ Probability, estimation, and uncertainty · 本页拆成 **4 个小知识点**�
 <figcaption>教学示意，非实测；使用完整已知分布而非样本估计。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;正相关误差的协方差&quot;,&quot;caption&quot;:&quot;教学示意，非实测；使用完整已知分布而非样本估计。&quot;,&quot;values&quot;:[[1,1],[1,1]],&quot;row_labels&quot;:[&quot;x 误差&quot;,&quot;y 误差&quot;],&quot;column_labels&quot;:[&quot;x 误差&quot;,&quot;y 误差&quot;],&quot;note&quot;:&quot;所有格子单位 m²；颜色反映协方差数值，非对角项不能被当作概率。&quot;}"></div>
+
 - 非对角项与方差同样大，对应此例完全同向的误差变化。
 - 矩阵描述二阶统计量，不能单独确定任意分布的全部形状。
 
@@ -237,6 +251,10 @@ Probability, estimation, and uncertainty · 本页拆成 **4 个小知识点**�
 两条对角线仍是 1，两个非对角项变为 -1；此时 x+y 恒为 0。
 
 </details>
+
+**范式论文 · 1960**　[A New Approach to Linear Filtering and Prediction Problems ↗](https://doi.org/10.1115/1.3662552)
+
+给误差样本 (−1, −1) 与 (1, 1) 的第二个坐标同时变号。重算协方差矩阵，指出哪些项保持不变、哪条高不确定性方向发生翻转。 [查看导读与适用范围](../probability-covariance-direction/index.md#lesson-paper)
 
 **原始资料：**[NumPy covariance](https://numpy.org/doc/stable/reference/generated/numpy.cov.html)
 
@@ -273,6 +291,8 @@ Probability, estimation, and uncertainty · 本页拆成 **4 个小知识点**�
 </picture>
 <figcaption>教学示意，非实测；柱值为给定计数推导的比例。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;同为 80%，区间端点不同&quot;,&quot;caption&quot;:&quot;教学示意，非实测；柱值为给定计数推导的比例。&quot;,&quot;labels&quot;:[&quot;8/10 下界&quot;,&quot;8/10 估计&quot;,&quot;8/10 上界&quot;,&quot;80/100 下界&quot;,&quot;80/100 估计&quot;,&quot;80/100 上界&quot;],&quot;values&quot;:[0.49,0.8,0.943,0.711,0.8,0.867],&quot;axis_label&quot;:&quot;成功概率 / 比例 (无量纲)&quot;,&quot;note&quot;:&quot;端点为约 95% Wilson 区间；各根柱不是不同算法。&quot;}"></div>
 
 - 两个点估计柱一样高，但第二组上下界更靠近估计。
 - 图无法检查独立性；重复同一片段不能自动当成新增独立试验。
@@ -311,6 +331,10 @@ Probability, estimation, and uncertainty · 本页拆成 **4 个小知识点**�
 不能；同样的 Wilson 区间下界约为 0.722，上界为 1，小样本仍与较低成功概率相容。
 
 </details>
+
+**范式论文 · 1927**　[Probable Inference, the Law of Succession, and Statistical Inference ↗](https://doi.org/10.1080/01621459.1927.10502953)
+
+画出 8/10 和 80/100 两组结果的 95% Wilson 区间，把共同点估计标在图上。若十次抓取都来自同一物体，还缺哪方面的泛化证据？ [查看导读与适用范围](../probability-confidence-denominator/index.md#lesson-paper)
 
 **原始资料：**[NIST: confidence intervals for proportions](https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm)
 

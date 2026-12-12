@@ -1,4 +1,5 @@
 ---
+title: "静摩擦上限不是每时每刻的摩擦力"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 轻推桌上的物体时它不动，并不是摩擦力永远取最大值，而是它在能力范围内抵消推力。
 </div>
+
+[范式论文 · 2014 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-contact-friction-cone)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；直线来自固定 μs=0.5 的理想模型。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;二维摩擦锥截面&quot;,&quot;caption&quot;:&quot;教学示意，非实测；直线来自固定 μs=0.5 的理想模型。&quot;,&quot;x_label&quot;:&quot;法向力 Fn (N)&quot;,&quot;y_label&quot;:&quot;允许切向力 Ft (N)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;正边界&quot;,&quot;points&quot;:[[0,0],[5,2.5],[10,5],[15,7.5]]},{&quot;label&quot;:&quot;负边界&quot;,&quot;points&quot;:[[0,0],[5,-2.5],[10,-5],[15,-7.5]]}]}"></div>
+
 - Fn=10 N 处允许 Ft 位于 -5 到 5 N 之间，而非必须在边界线上。
 - μ 随材料、状态和模型变化；此图不是某个真实夹爪的测量。
 
@@ -123,6 +128,37 @@ Fn 减少到 4 N，3 N 切向需求还能靠静摩擦保持吗？
 不能；上限只有 0.5×4=2 N，低于所需 3 N。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2014</p>
+
+## 6 · 带着问题读论文
+
+[A direct method for trajectory optimization of rigid bodies through contact ↗](https://doi.org/10.1177/0278364913506757)
+
+**原文看哪里**　对照平面接触的互补约束，逐一标出间隙、法向接触力与切向摩擦分量，观察求解器如何选择接触状态。
+
+<div class="field-task"><b>迁移练习</b><p>将法向力固定为 10 N、摩擦系数设为 0.5，依次标出 2、5、6 N 的切向需求。哪些落在锥内、边界和锥外？</p></div>
+
+**结论边界**　刚体接触模型有明确假设。软指垫的变形、接触面积和扭转摩擦需要额外建模。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace the planar complementarity constraints. Identify gap, normal load and tangential friction components, then follow how the solver selects contact modes.
+
+**Try**　Use a 10 N normal force and friction coefficient 0.5. Plot tangential demands of 2, 5 and 6 N. Which sit inside, on and outside the cone?
+
+**Scope**　The rigid-contact assumptions leave soft-pad deformation, patch area and torsional friction to separate models.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-robot-contact-friction)
 
 </section>
 

@@ -1,0 +1,495 @@
+{
+  "computing-python-numpy": {
+    "papers": [
+      {
+        "title": "Array Programming with NumPy",
+        "year": 2020,
+        "url": "https://arxiv.org/abs/2006.10256",
+        "focus": [
+          "沿图 1a、1b、1e、1f 看同一块内存如何被解释、切片、广播和按轴汇总。",
+          "Follow Fig. 1a, b, e and f from array metadata through slicing, broadcasting and reduction."
+        ],
+        "boundary": [
+          "论文解释数组运算。关节顺序、时间轴和深度单位由具体数据接口规定。",
+          "The paper explains array operations. Joint order, time axes and depth units come from the dataset interface."
+        ]
+      }
+    ],
+    "links": {
+      "numpy-axis-semantics": [
+        0,
+        "对照图 1f，在三行两列的关节表上先圈出要消去的轴。沿时间取均值后，应留下几个量，各代表哪个关节？",
+        "Using Fig. 1f, circle the axis to reduce in the 3 × 2 joint table. How many means remain after averaging over time, and which joint does each describe?"
+      ],
+      "numpy-broadcast-alignment": [
+        0,
+        "把图 1e 的广播改成加偏置。将本课偏置改为 (1, 2)，分别排成一行和一列，比较第二行第一列的读数，辨认偏置是按关节还是按时刻生效。",
+        "Adapt Fig. 1e to addition. Use (1, 2) first as a row and then as a column. Compare row 2, column 1 to identify a per-joint versus a per-time offset."
+      ],
+      "numpy-dtype-physical-unit": [
+        0,
+        "找出图 1a 中的 dtype。把 500 mm 先转成浮点数，再除以 1000。哪一步改变了数值类型，哪一步才把读数换成米？",
+        "Locate dtype in Fig. 1a. Cast a 500 mm reading to float, then divide by 1000. Which operation changes the type and which converts the reading to metres?"
+      ],
+      "numpy-copy-aliasing": [
+        0,
+        "按图 1b 与 1c 分别用切片和整数数组取前两个元素。把结果的首元素改成 9，检查原始观测和副本中各自发生了什么。",
+        "Compare Fig. 1b with 1c. Select the first two elements by slicing and by integer-array indexing, set the first result element to 9, and inspect the original observation in each trial."
+      ]
+    }
+  },
+  "computing-software-contracts": {
+    "papers": [
+      {
+        "title": "Gymnasium: A Standard Interface for Reinforcement Learning Environments",
+        "year": 2024,
+        "url": "https://arxiv.org/abs/2407.17032",
+        "focus": [
+          "从环境接口示例追踪 reset、step、观测空间和动作空间。先标出每个调用的输入，再标出返回结果。",
+          "Trace reset, step, observation space and action space in the environment API example. Mark what goes in and what comes back."
+        ],
+        "boundary": [
+          "空间能描述可接受的数据范围。物理单位、采样周期和执行含义还要查具体环境。",
+          "Spaces describe admissible data. Units, sampling period and actuator semantics depend on the environment."
+        ]
+      },
+      {
+        "title": "Robot Operating System 2: Design, Architecture, and Uses In The Wild",
+        "year": 2022,
+        "url": "https://arxiv.org/abs/2211.07752",
+        "focus": [
+          "从 ROS 2 的模块化架构中选一条感知到决策的消息链，找出生产观测和消费观测的两个组件。",
+          "Trace a perception-to-decision message through the modular ROS 2 architecture and identify its producer and consumer."
+        ],
+        "boundary": [
+          "本课约定的字段校验和配置优先级是示例，部署时要以节点的真实接口为准。",
+          "The field checks and configuration precedence are classroom choices. Check the actual node interface when deploying."
+        ]
+      }
+    ],
+    "links": {
+      "contract-required-fields": [
+        1,
+        "给定位节点和规划节点画一条消息边，写上位置、坐标系与采样时间。遮住坐标系后，接收端还能把同一对数字唯一地放到地图上吗？",
+        "Draw a message from a localization node to a planner. Include position, frame and measurement time. Hide the frame and ask whether the receiver can still place that pair of numbers uniquely on the map."
+      ],
+      "contract-action-rate": [
+        0,
+        "为两个环境声明相同的动作区间，让 0.1 分别表示每步 0.1 m 和 0.1 m/s。每步 20 ms，连续调用五次 step，算出两种位移。",
+        "Give two environments identical action bounds. Interpret 0.1 as 0.1 m per step in one and 0.1 m/s in the other. Compute both displacements after five 20 ms steps."
+      ],
+      "contract-config-resolution": [
+        1,
+        "假设发布节点最终采用命令行的 50 Hz，订阅节点仍按文件里的 20 Hz 积分。计算各自假定的时间间隔，并在运行记录里补上两端的实际配置。",
+        "Suppose the publisher runs at the command-line rate of 50 Hz while the subscriber integrates using 20 Hz from a file. Compute both assumed periods and record each node’s effective settings."
+      ],
+      "contract-boundary-tests": [
+        0,
+        "把动作空间定义为闭区间 [−1, 1] rad。用端点、1.01 和 NaN 做接口测试，逐一写出哪项应在 step 调用前被拒绝及理由。",
+        "Define the action interval as [−1, 1] rad. Test both endpoints, 1.01 and NaN. Which inputs should a validator reject before step, and why?"
+      ]
+    }
+  },
+  "computing-experiment-workflow": {
+    "papers": [
+      {
+        "title": "Improving Reproducibility in Machine Learning Research (A Report from the NeurIPS 2019 Reproducibility Program)",
+        "year": 2020,
+        "url": "https://arxiv.org/abs/2003.12206",
+        "focus": [
+          "查找论文中的可复现性清单，分别标出复用代码、确认数据和解释实验结果所需的信息。",
+          "Read the reproducibility checklist and separate the information needed to rerun code, identify data and interpret results."
+        ],
+        "boundary": [
+          "清单帮助披露实验条件。哈希值、记录格式和数值容差是本课选择的实现。",
+          "The checklist supports disclosure. Hashes, record formats and numerical tolerances are implementation choices in this lesson."
+        ]
+      },
+      {
+        "title": "Deep Reinforcement Learning that Matters",
+        "year": 2017,
+        "url": "https://arxiv.org/abs/1709.06560",
+        "focus": [
+          "比较文中不同随机种子和超参数下的强化学习结果，区分训练波动和算法差异。",
+          "Compare reinforcement learning results across random seeds and hyperparameters to distinguish run variation from algorithm differences."
+        ],
+        "boundary": [
+          "文中任务的方差不能直接用来确定另一个机器人任务需要多少次重复。",
+          "Variance on these tasks does not determine how many runs a different robot task requires."
+        ]
+      }
+    ],
+    "links": {
+      "workflow-run-receipt": [
+        0,
+        "用清单追问一次 8/10 的抓取报告。若只保留模型 M1，缺少数据 D1 与控制周期，另一位同学能复现哪些条件？补写运行记录。",
+        "Audit an 8/10 grasp report using the checklist. With only model M1 and no dataset D1 or control period, which conditions can a peer reproduce? Complete the run record."
+      ],
+      "workflow-random-stream": [
+        1,
+        "先画出环境复位与策略采样共用一条随机序列的顺序。插入一次额外采样，标出哪次复位先受影响，再设计分开的随机流。",
+        "Sketch a shared random stream for resets and policy sampling. Insert an extra draw, mark the first affected reset, then design separate streams."
+      ],
+      "workflow-content-identity": [
+        0,
+        "将论文的数据可追溯要求落到两份同名文件上。比较字节内容与摘要值，再说明为何还要记录预处理脚本版本。",
+        "Apply dataset traceability to two identically named files. Compare their bytes and hashes, then explain why the preprocessing code version still matters."
+      ],
+      "workflow-numerical-tolerance": [
+        0,
+        "为参考位置 1.000 m 和复现位置 1.001 m 写下绝对误差与允许误差。只改变显示单位为毫米时，哪项容差必须同步换算？",
+        "Record the absolute error and allowed error for 1.000 m versus 1.001 m. Which tolerance must change if both positions are expressed in millimetres?"
+      ]
+    }
+  },
+  "math-linear-algebra": {
+    "papers": [
+      {
+        "title": "A Unified Approach for Motion and Force Control of Robot Manipulators: The Operational Space Formulation",
+        "year": 1987,
+        "url": "https://khatib.stanford.edu/publications/pdfs/Khatib_1987_RA.pdf",
+        "focus": [
+          "找出关节速度到末端速度、末端力到关节力矩的两条映射。用瞬时功率相等解释为什么第二条映射出现转置。",
+          "Find the velocity map from joints to end effector and the force map back to the joints. Explain the transpose by equating instantaneous power."
+        ],
+        "boundary": [
+          "本课的二维向量只隔离一种几何关系。完整的操作空间控制还涉及惯性和约束。",
+          "The planar exercises isolate individual geometric relations. Full operational-space control also accounts for inertia and constraints."
+        ]
+      },
+      {
+        "title": "Singular Value Decomposition and Least Squares Solutions",
+        "year": 1970,
+        "url": "https://people.duke.edu/~hpgavin/SystemID/References/Golub%2BReinsch-NM-1970.pdf",
+        "focus": [
+          "先看奇异值分解，再读最小二乘解的构造。跟踪观测在各个奇异方向上的分量如何进入解。",
+          "Start with the SVD and follow the construction of the least-squares solution. Trace how each singular direction contributes to the answer."
+        ],
+        "boundary": [
+          "线性残差与机器人任务误差之间需要明确的模型。数值秩还取决于尺度和容差。",
+          "Connecting linear residuals to task error requires a model. Numerical rank depends on scaling and tolerance."
+        ]
+      }
+    ],
+    "links": {
+      "linear-vector-magnitude": [
+        0,
+        "把末端位移 (3, 4) m 写成长度与单位方向的乘积。若末端以 0.2 m/s 沿此方向运动，两轴速度各是多少？",
+        "Factor a (3, 4) m end-effector displacement into length and unit direction. What velocity components give 0.2 m/s along this direction?"
+      ],
+      "linear-matrix-shape": [
+        0,
+        "设二维任务有三个关节，把雅可比画成 2 × 3 的格子。分别给关节速度、末端速度、末端力和关节力矩标维度，检查两个乘法的内维。",
+        "For a planar task with three joints, draw a 2 × 3 Jacobian. Label the dimensions of joint rates, tip velocity, tip force and joint torques, then check each multiplication."
+      ],
+      "linear-dot-projection": [
+        0,
+        "用指向接触面法向的单位向量 (1, 0) 投影末端力 (3, 2) N。分离法向和切向分量，再解释为什么总力的长度不能直接当作法向力。",
+        "Project a (3, 2) N tip force onto the contact normal (1, 0). Separate normal and tangential forces and explain why the full magnitude cannot stand in for the normal component."
+      ],
+      "linear-cross-torque": [
+        0,
+        "对长 0.2 m、沿 x 轴的单杆，在末端沿 y 轴施加 5 N。分别用力臂叉乘和转动关节雅可比的转置求绕 z 轴力矩，核对符号。",
+        "Apply 5 N along y at the tip of a 0.2 m link along x. Compute the torque about z using both a cross product and the revolute joint Jacobian transpose. Compare signs."
+      ],
+      "linear-map-basis": [
+        0,
+        "固定机械臂姿态，依次只让一个关节以单位角速度转动。把每次末端速度并排写下，解释为何这正好给出雅可比的各列。",
+        "Hold the arm configuration fixed and give one joint at a time unit angular speed. Place the tip velocities side by side and explain why they form the Jacobian columns."
+      ],
+      "linear-rank-nullspace": [
+        1,
+        "将本课秩为 1 的矩阵作用于 (1, −1)，再把该向量加到任意解上。观测有变化吗？在分解中找出对应的零奇异值。",
+        "Apply the lesson’s rank-one matrix to (1, −1), then add that vector to a solution. Does the observation change? Identify the corresponding zero singular value."
+      ],
+      "linear-least-squares-residual": [
+        1,
+        "把 1、2、3 m 三次测量写成一个全 1 列向量乘未知位置。求最小二乘解，再验证残差向量与这一列正交。",
+        "Model the 1, 2 and 3 m readings with a column of ones times an unknown position. Solve the least-squares problem and verify that its residual is orthogonal to that column."
+      ],
+      "linear-svd-conditioning": [
+        1,
+        "在对角元为 1 和 0.01 的系统中，分别给观测第一项和第二项加 0.001。记录解的改变量，解释放大倍数与奇异值的关系。",
+        "For diagonal entries 1 and 0.01, add 0.001 to one observation at a time. Record the solution changes and relate the amplification factors to the singular values."
+      ]
+    }
+  },
+  "math-probability-statistics": {
+    "papers": [
+      {
+        "title": "A New Approach to Linear Filtering and Prediction Problems",
+        "year": 1960,
+        "url": "https://doi.org/10.1115/1.3662552",
+        "focus": [
+          "关注估计误差协方差的递推，以及它怎样参与决定滤波系数。区分状态估计值与对误差大小的描述。",
+          "Follow the recursion for estimation-error covariance and its role in determining filter coefficients. Separate the state estimate from the uncertainty attached to it."
+        ],
+        "boundary": [
+          "滤波推导依赖系统与噪声模型。只有样本均值和方差还不足以选择实际传感器。",
+          "The filtering derivation relies on system and noise models. Sample mean and variance alone cannot qualify a physical sensor."
+        ]
+      },
+      {
+        "title": "Using Occupancy Grids for Mobile Robot Perception and Navigation",
+        "year": 1989,
+        "url": "https://doi.org/10.1109/2.30720",
+        "focus": [
+          "跟踪一格地图的占用概率如何随测距证据更新，区分观测的似然与更新后的占用概率。",
+          "Track how range evidence updates one cell’s occupancy probability. Separate measurement likelihood from posterior occupancy."
+        ],
+        "boundary": [
+          "本课的故障报警是二元贝叶斯推断练习，没有沿用原论文的传感器参数。",
+          "The fault-alarm example is a binary Bayesian exercise with its own sensor parameters."
+        ]
+      },
+      {
+        "title": "Probable Inference, the Law of Succession, and Statistical Inference",
+        "year": 1927,
+        "url": "https://doi.org/10.1080/01621459.1927.10502953",
+        "focus": [
+          "阅读对二项比例不确定性的处理，考察哪些候选成功概率与观测次数相容，再看区间的上下限。",
+          "Examine how the paper treats uncertainty in a binomial proportion. Ask which candidate probabilities are compatible with the counts and locate the interval endpoints."
+        ],
+        "boundary": [
+          "在这里每次独立回合贡献一次成败观察。连续视频帧不能直接替代独立试验。",
+          "Each independent episode contributes one binary outcome here. Consecutive video frames cannot substitute for independent trials."
+        ]
+      }
+    ],
+    "links": {
+      "probability-mean-variance": [
+        0,
+        "假设真实距离为 1 m。传感器 A 等概率报 0 或 2 m，B 总报 1 m。分别计算误差均值和方差，再判断只传均值会丢掉什么。",
+        "Assume a true distance of 1 m. A reports 0 or 2 m with equal probability and B always reports 1 m. Compute both error means and variances. What is lost if only the means are reported?"
+      ],
+      "probability-bayes-base-rate": [
+        1,
+        "把报警类比成栅格被判为占用。固定检出率 90% 和误报率 10%，将占用先验从 10% 降到 1%，分别算出一次阳性观测后的占用概率。",
+        "Treat an alarm as a positive occupancy reading. Keep detection at 90% and false positives at 10%. Compute posterior occupancy for priors of 10% and 1%."
+      ],
+      "probability-covariance-direction": [
+        0,
+        "给误差样本 (−1, −1) 与 (1, 1) 的第二个坐标同时变号。重算协方差矩阵，指出哪些项保持不变、哪条高不确定性方向发生翻转。",
+        "Flip the second coordinate in both error samples (−1, −1) and (1, 1). Recompute the covariance matrix. Which entries stay fixed, and how does the direction of greatest uncertainty change?"
+      ],
+      "probability-confidence-denominator": [
+        2,
+        "画出 8/10 和 80/100 两组结果的 95% Wilson 区间，把共同点估计标在图上。若十次抓取都来自同一物体，还缺哪方面的泛化证据？",
+        "Plot the 95% Wilson intervals for 8/10 and 80/100 and mark their shared point estimate. If all ten grasps use one object, what generalization evidence is still missing?"
+      ]
+    }
+  },
+  "math-optimization": {
+    "papers": [
+      {
+        "title": "Adam: A Method for Stochastic Optimization",
+        "year": 2014,
+        "url": "https://arxiv.org/abs/1412.6980",
+        "focus": [
+          "读算法 1，顺着梯度、一阶矩、二阶原始矩、偏差修正到参数更新，找出学习率乘在哪一步。",
+          "Follow Algorithm 1 from gradients through first and second raw moments and bias correction to the parameter update. Locate the learning-rate multiplier."
+        ],
+        "boundary": [
+          "本课的固定步长梯度下降提供对照。Adam 还会利用历史梯度调节每个坐标的步幅。",
+          "Fixed-step gradient descent is the classroom baseline. Adam also uses gradient history to adapt updates per coordinate."
+        ]
+      },
+      {
+        "title": "OSQP: An Operator Splitting Solver for Quadratic Programs",
+        "year": 2020,
+        "url": "https://web.stanford.edu/~boyd/papers/osqp.html",
+        "focus": [
+          "从凸二次目标和线性约束读起，找到原始与对偶残差的停止判据，以及判别不可行的条件。",
+          "Start with the convex quadratic objective and linear constraints. Find the primal and dual stopping tests and the infeasibility checks."
+        ],
+        "boundary": [
+          "求解状态针对写进模型的目标与约束。接触稳定性等未建模的要求仍要另行检查。",
+          "Solver status concerns the stated objective and constraints. Unmodelled requirements such as contact stability require separate checks."
+        ]
+      },
+      {
+        "title": "Ridge Regression: Biased Estimation for Nonorthogonal Problems",
+        "year": 1970,
+        "url": "https://www.stat.cmu.edu/technometrics/70-79/VOL-12-01/v1201055.pdf",
+        "focus": [
+          "看正规方程的对角线如何加入正数，再沿岭迹图跟踪回归系数对这一参数的敏感度。",
+          "Inspect the positive diagonal shift in the normal equations and follow the ridge trace to see how sensitive the coefficients are to that shift."
+        ],
+        "boundary": [
+          "参数收缩会引入偏差。一个标量例子只能展示权衡，不能确定新数据集的最佳惩罚强度。",
+          "Shrinkage introduces bias. A scalar example illustrates the trade-off but cannot choose the best penalty for a new dataset."
+        ]
+      }
+    ],
+    "links": {
+      "optimization-gradient-step": [
+        0,
+        "令初始参数为 0、梯度为 −3，固定学习率为 0.5。先算普通梯度下降的一步，再按算法 1 从零矩估计出发算 Adam 第一步，比较偏差修正后的步幅。",
+        "Start at zero with gradient −3 and learning rate 0.5. Compute one plain gradient step, then one bias-corrected Adam step from zero moments using Algorithm 1. Compare update sizes."
+      ],
+      "optimization-hard-constraints": [
+        1,
+        "把目标角度 2 rad、关节下限 −1 rad、上限 1 rad 写成单变量二次规划。指出目标函数和约束各写在哪里，再解释最优点为什么落在边界。",
+        "Write a scalar quadratic program targeting 2 rad with limits −1 and 1 rad. Identify the objective and the constraint, then explain why the optimum lies on the boundary."
+      ],
+      "optimization-regularization-tradeoff": [
+        2,
+        "对损失 (0.1x − 1)² + λx²，分别取 λ 为 0、0.01、0.1。列出最优 x 和数据残差，画出一条单参数岭迹。",
+        "Minimize (0.1x − 1)² + λx² for λ equal to 0, 0.01 and 0.1. Tabulate each optimum and data residual, then draw a one-parameter ridge trace."
+      ],
+      "optimization-termination-evidence": [
+        1,
+        "给一个关节同时设置至少 2 rad 和至多 1 rad 两条约束。找出论文如何报告不可行，再将它与达到迭代上限、抓取失败分成三类记录。",
+        "Constrain one joint to be at least 2 rad and at most 1 rad. Find how the paper detects infeasibility, then log it separately from an iteration limit and a failed grasp."
+      ]
+    }
+  },
+  "math-numerical-stability": {
+    "papers": [
+      {
+        "title": "What Every Computer Scientist Should Know About Floating-Point Arithmetic",
+        "year": 1991,
+        "url": "https://docs.oracle.com/cd/E19059-01/stud.10/819-0499/ncg_goldberg.html",
+        "focus": [
+          "先读舍入误差，再看相消的例子，区分相减之前已丢失的有效位和相减后暴露出来的误差。",
+          "Read the discussion of rounding, then the cancellation examples. Separate information lost before a subtraction from error exposed by that subtraction."
+        ],
+        "boundary": [
+          "此链接为经授权编辑的论文重印本。具体舍入结果还取决于精度、舍入模式和求值顺序。",
+          "This is an authorized edited reprint. Actual rounding depends on precision, rounding mode and evaluation order."
+        ]
+      },
+      {
+        "title": "Large Steps in Cloth Simulation",
+        "year": 1998,
+        "url": "https://www.cs.cmu.edu/~baraff/papers/sig98.pdf",
+        "focus": [
+          "看布料中的高刚度为什么限制时间步长，再追踪隐式积分如何把下一步状态的求解转为线性系统。",
+          "Study how stiffness limits time steps in cloth simulation, then trace how implicit integration leads to a linear system for the next state."
+        ],
+        "boundary": [
+          "论文求解布料动力学。本课用一阶衰减模型比较积分方法，步长边界仅针对给定方程和方法。",
+          "The paper simulates cloth. This lesson uses scalar decay to compare integrators, with bounds specific to the chosen equation and scheme."
+        ]
+      },
+      {
+        "title": "Manipulator Inverse Kinematic Solutions Based on Vector Formulations and Damped Least-Squares Methods",
+        "year": 1986,
+        "url": "https://doi.org/10.1109/TSMC.1986.289285",
+        "focus": [
+          "找出末端跟踪误差与关节解大小之间的权衡。沿一个小奇异值方向考察加入阻尼后的变化。",
+          "Identify the trade-off between tracking error and joint solution magnitude. Follow the effect of damping along a direction with a small singular value."
+        ],
+        "boundary": [
+          "阻尼可减弱近奇异方向的放大效应。具体的关节限速和碰撞条件仍需单独建模。",
+          "Damping reduces amplification near a singularity. Joint-rate limits and collision constraints still require explicit modelling."
+        ]
+      }
+    ],
+    "links": {
+      "numerical-cancellation": [
+        0,
+        "按 float64 的精度估计 10¹⁶ 附近相邻可表示数的间隔。在 (10¹⁶ + 1) − 10¹⁶ 中，标出 1 首次丢失的位置，再改变括号验证。",
+        "Estimate the float64 spacing near 10¹⁶. Mark where the 1 is first lost in (10¹⁶ + 1) − 10¹⁶, then regroup the expression to test your explanation."
+      ],
+      "numerical-finite-difference-step": [
+        0,
+        "用前向差分估计 x² 在 1 处的导数。令 h 从 10⁻¹ 逐次缩小到 10⁻¹⁶，绘制绝对误差，解释最小步长为何可能偏离真值 2。",
+        "Estimate the derivative of x² at 1 by forward differences. Sweep h from 10⁻¹ to 10⁻¹⁶ and plot absolute error. Why can the smallest step miss the true value 2?"
+      ],
+      "numerical-euler-stability": [
+        1,
+        "对 dx/dt = −4x 和步长 0.6 s，分别算出显式与隐式 Euler 的单步倍率。先预测振荡和衰减，再迭代五步验证。",
+        "For dx/dt = −4x and a 0.6 s step, derive the amplification factors for explicit and implicit Euler. Predict oscillation and decay, then test five steps."
+      ],
+      "numerical-damped-inverse": [
+        2,
+        "沿本课雅可比的第二方向，把阻尼从 0 调到 0.1 m/rad。并排列出关节速度和实际末端速度，说明抑制放大付出的跟踪代价。",
+        "Along the second Jacobian direction, change damping from 0 to 0.1 m/rad. Compare joint speed with achieved tip speed and quantify the tracking cost of reduced amplification."
+      ]
+    }
+  },
+  "robot-coordinate-frames": {
+    "papers": [
+      {
+        "title": "A micro Lie theory for state estimation in robotics",
+        "year": 2018,
+        "url": "https://arxiv.org/abs/1812.01537",
+        "focus": [
+          "从附录 D 的 SE(3) 刚体运动入手，依次写出位姿、逆、复合和对点的作用。再把同一过程画成坐标系之间的箭头。",
+          "Start with SE(3) in Appendix D. Write a pose, its inverse, a composition and the action on a point, then draw the corresponding arrows between frames."
+        ],
+        "boundary": [
+          "本课固定列向量，并把 T_AB 读作从 B 到 A。平面算例保留旋转与平移的顺序，省略三维中其余自由度。",
+          "This course uses column vectors and reads T_AB as B to A. The planar example preserves the order of rotation and translation with fewer degrees of freedom."
+        ]
+      }
+    ],
+    "links": {
+      "frames-direction-contract": [
+        0,
+        "把传感器点 (1, 0) m 补成三维点 (1, 0, 0) m。为 T_WS 画出输入、输出坐标系，核对旋转 90° 后加平移与平面算例是否相同。",
+        "Lift the sensor point (1, 0) m to (1, 0, 0) m. Label the input and output frames of T_WS, rotate 90° about z and add the translation. Check against the planar result."
+      ],
+      "frames-inverse-translation": [
+        0,
+        "从世界坐标 (0.5, 1.5) m 回推传感器点。把先减平移再逆旋转与先逆旋转再减原平移分别算一次，找出能完成往返的顺序。",
+        "Recover the sensor point from (0.5, 1.5) m in world coordinates. Compare subtracting the translation before inverse rotation with subtracting the original translation afterwards. Which order closes the loop?"
+      ],
+      "frames-chain-order": [
+        0,
+        "将相机、腕部和基座分别记为 C、B、A。按附录 D 复合 T_AB 与 T_BC，取相机原点为测试点，标出第二段平移在哪个坐标系里旋转。",
+        "Let C, B and A denote camera, wrist and base. Compose T_AB and T_BC as in Appendix D. Use the camera origin as a test point and identify how the B-frame translation is rotated into A."
+      ],
+      "frames-point-versus-vector": [
+        0,
+        "任取两个相机坐标点，用同一位姿分别变换后再相减。把结果与仅旋转原始差向量作比较，从算式中圈出抵消的平移项。",
+        "Transform two camera-frame points by the same pose and subtract them. Compare the result with rotating their original difference alone. Circle the translations that cancel."
+      ]
+    }
+  },
+  "robot-so3-se3": {
+    "papers": [
+      {
+        "title": "Quaternion kinematics for the error-state Kalman filter",
+        "year": 2017,
+        "url": "https://arxiv.org/abs/1711.02508",
+        "focus": [
+          "读第 2.3 节的旋转矩阵、第 2.4.6 节的双覆盖和第 2.7 节的球面插值。对照同一姿态的矩阵与四元数表示。",
+          "Read §2.3 on rotation matrices, §2.4.6 on double coverage and §2.7 on spherical interpolation. Compare matrix and quaternion representations of the same orientation."
+        ],
+        "boundary": [
+          "先统一分量顺序、旋转方向和乘法约定。姿态插值描述几何路径，实际执行还要检查角速度和力矩。",
+          "Align component order, rotation direction and multiplication conventions first. Orientation interpolation describes geometry. Execution also requires angular-rate and torque checks."
+        ]
+      }
+    ],
+    "links": {
+      "rotation-so3-invariants": [
+        0,
+        "依照第 2.3 节检查本课的 90° 旋转矩阵。把第一列变号后重新算转置乘原矩阵及行列式，说明只验证保长会错过哪种变换。",
+        "Check the 90° rotation matrix using §2.3. Negate its first column and recompute the orthogonality product and determinant. What transformation escapes a length-only test?"
+      ],
+      "rotation-euler-order": [
+        0,
+        "以固定世界轴作主动旋转，先绕 x 后绕 z 各转 90°。写出矩阵乘积，再交换顺序作用在单位 x 向量上，比较两个终点。",
+        "Use active rotations about fixed world axes. Rotate 90° about x and then z. Write the product and apply both orders to the unit x vector. Compare the endpoints."
+      ],
+      "rotation-quaternion-cover": [
+        0,
+        "按第 2.4.6 节分别将 q 和 −q 转为矩阵。比较矩阵差与四元数分量距离，判断直接最小化分量距离何时会把相同姿态判成远离。",
+        "Following §2.4.6, convert q and −q into matrices. Compare matrix differences with Euclidean quaternion distance. When would a component loss place identical orientations far apart?"
+      ],
+      "rotation-axis-angle-local": [
+        0,
+        "对绕 z 轴的 0.1 rad 和 1 rad 旋转，分别用 Rodrigues 公式和一阶近似变换单位 x 向量。比较两种结果的长度及方向误差。",
+        "For rotations of 0.1 and 1 rad about z, transform the unit x vector using Rodrigues’ formula and its first-order approximation. Compare length and direction errors."
+      ],
+      "rotation-slerp-path": [
+        0,
+        "沿第 2.7 节的短弧，从 0° 插值到绕 z 轴 90°。在四分之一时刻比较 SLERP 与归一化线性插值的转角，再说明只检查中点为何容易漏掉差异。",
+        "Follow the short arc in §2.7 from 0° to 90° about z. Compare SLERP with normalized linear interpolation at one quarter of the duration. Why would a midpoint-only check miss their difference?"
+      ]
+    }
+  }
+}

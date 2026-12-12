@@ -1,4 +1,5 @@
 ---
+title: "相邻帧拆分会把记忆误当泛化"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 训练看过一段视频前半秒，测试再问下一帧，可能只是考近重复。
 </div>
+
+[范式论文 · 2021 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-generalization-leakage)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学帧编号区间。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;不同窗口共享同一批帧&quot;,&quot;caption&quot;:&quot;教学帧编号区间。&quot;,&quot;unit&quot;:&quot;帧编号&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;训练候选窗口&quot;,&quot;start&quot;:1,&quot;end&quot;:3},{&quot;label&quot;:&quot;测试候选窗口&quot;,&quot;start&quot;:2,&quot;end&quot;:4}],&quot;note&quot;:&quot;端点按含端点帧号理解；共同包含帧2和3，不把区间长度当帧数。&quot;}"></div>
+
 - 重叠部分是共享内容，不是两次独立观测。
 - 完全不重叠的同一episode片段仍可能高度相关，分组规则需更严格。
 
@@ -117,6 +122,37 @@ hide:
 不能；打乱顺序不改变共享内容。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2021</p>
+
+## 6 · 带着问题读论文
+
+[What Matters in Learning from Offline Human Demonstrations for Robot Manipulation ↗](https://arxiv.org/abs/2108.03298)
+
+**原文看哪里**　先记下任务、演示来源和质量，再看算法选择怎样影响闭环表现。试着区分任务难度和示范质量。
+
+<div class="field-task"><b>迁移练习</b><p>检查示范文件中同一回合的相邻帧是否跨集合出现，再按回合编号重分，比较验证误差。</p></div>
+
+**结论边界**　演示内部的帧具有时间相关性。按回合重新划分是本课的复查练习。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Record tasks, demonstrators and data quality before examining closed-loop scores. Separate task difficulty from demonstration quality.
+
+**Try**　Check if neighboring frames from one demonstration cross splits. Split by episode ID and compare validation error.
+
+**Scope**　Frames within a demonstration are correlated. The episode-level split below is a course audit exercise.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-eval-generalization-robustness)
 
 </section>
 

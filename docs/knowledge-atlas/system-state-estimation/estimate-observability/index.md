@@ -1,4 +1,5 @@
 ---
+title: "可观测性：看不到的量能否推出来"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 单次位置测量看不到速度，但连续两次位置与运动模型一起可能揭示速度。
 </div>
+
+[范式论文 · 1964 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-estimate-observability)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>状态分量单位不同，矩阵单元应结合列单位读。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;两时刻的位置测量关系&quot;,&quot;caption&quot;:&quot;状态分量单位不同，矩阵单元应结合列单位读。&quot;,&quot;values&quot;:[[1,0],[1,1]],&quot;row_labels&quot;:[&quot;t=0位置&quot;,&quot;t=1 s位置&quot;],&quot;column_labels&quot;:[&quot;初始位置x&quot;,&quot;初始速度v&quot;],&quot;note&quot;:&quot;第一列系数无量纲，第二列系数单位s；颜色只编码数值大小，不代表同一种物理量。&quot;}"></div>
+
 - 第二行新增速度系数，提供第一行没有的信息。
 - 满秩只说明此线性无噪声模型可解，不说明实际估计足够精确。
 
@@ -117,6 +122,37 @@ hide:
 不一定；速度由位置差除以很小时间间隔得到，位置噪声会被显著放大。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1964</p>
+
+## 6 · 带着问题读论文
+
+[Observing the State of a Linear System ↗](https://doi.org/10.1109/TME.1964.4323124)
+
+**原文看哪里**　关注观测器如何结合已知输入和测得输出重建其余状态，区分直接测量量与推断量。
+
+<div class="field-task"><b>迁移练习</b><p>给匀速模型两次位置读数，先令时间间隔为 1 s，再把它改为零。写出两行观测方程，检查何时能唯一求出速度。</p></div>
+
+**结论边界**　能否重建状态取决于动力学与观测方程。重复同一时刻的读数无法提供新的运动信息。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow how the observer combines known inputs with measured outputs to reconstruct remaining states. Separate measured from inferred variables.
+
+**Try**　Use two position observations in a constant-velocity model, first one second apart and then simultaneous. Write the two observation equations. When is velocity uniquely determined?
+
+**Scope**　Recoverability depends on the dynamics and measurement equation. Repeating a measurement at the same instant adds no motion information.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-system-state-estimation)
 
 </section>
 

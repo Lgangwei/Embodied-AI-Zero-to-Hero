@@ -1,4 +1,5 @@
 ---
+title: "连杆与关节：模型首先是一张结构图"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 看起来像机械臂的网格不一定能正确运动；运动关系来自刚体和关节，而不是外观。
 </div>
+
+[范式论文 · 2012 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-model-body-joint-tree)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学开链结构；箭头表示父子连接而非控制数据。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;两转动关节与一个固定连接&quot;,&quot;caption&quot;:&quot;教学开链结构；箭头表示父子连接而非控制数据。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;底座&quot;,&quot;detail&quot;:&quot;世界中固定&quot;},{&quot;label&quot;:&quot;上臂&quot;,&quot;detail&quot;:&quot;关节q1转动&quot;},{&quot;label&quot;:&quot;前臂&quot;,&quot;detail&quot;:&quot;关节q2转动&quot;},{&quot;label&quot;:&quot;工具&quot;,&quot;detail&quot;:&quot;相对前臂固定&quot;}],&quot;edges&quot;:[{&quot;from&quot;:0,&quot;to&quot;:1,&quot;label&quot;:&quot;转动&quot;},{&quot;from&quot;:1,&quot;to&quot;:2,&quot;label&quot;:&quot;转动&quot;},{&quot;from&quot;:2,&quot;to&quot;:3,&quot;label&quot;:&quot;固定&quot;}]}"></div>
+
 - 可动关节有两个，刚体节点有四个。
 - 图不包含闭链、mimic或柔性约束，不能用于任意机构直接计数。
 
@@ -107,6 +112,37 @@ hide:
 在没有额外约束时变成3，其中新增变量是以m表示的平移，而非角度。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2012</p>
+
+## 6 · 带着问题读论文
+
+[MuJoCo: A physics engine for model-based control ↗](https://doi.org/10.1109/IROS.2012.6386109)
+
+**原文看哪里**　沿模型编译与多关节递推的描述，把刚体层级、广义坐标和动力学参数分别标到一张结构图上。
+
+<div class="field-task"><b>迁移练习</b><p>画出底座、上臂、前臂和工具的父子关系。将工具固定在前臂上，分别数刚体、连接和独立关节变量。三个数相等吗？</p></div>
+
+**结论边界**　论文描述引擎设计。具体 URDF、MJCF 字段和默认值取决于使用的工具版本。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace model compilation and recursive multijoint dynamics. Label the body hierarchy, generalized coordinates and dynamic parameters on one diagram.
+
+**Try**　Draw the parent relationships among base, upper arm, forearm and tool. Fix the tool to the forearm, then count bodies, connections and independent joint variables.
+
+**Scope**　The paper describes the engine design. URDF and MJCF fields and defaults depend on the software version.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-sim-model-formats)
 
 </section>
 

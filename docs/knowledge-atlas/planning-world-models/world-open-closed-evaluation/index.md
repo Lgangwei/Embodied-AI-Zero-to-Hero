@@ -1,4 +1,5 @@
 ---
+title: "开放预测与真实闭环评测回答不同问题"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 离线预测未来很准确，不代表策略真的能纠正自己的执行误差。
 </div>
+
+[范式论文 · 2018 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-world-open-closed-evaluation)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ rollout、反馈
 <figcaption>教学顺序，时长仅为流程示意。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;真正改变动作的新观测&quot;,&quot;caption&quot;:&quot;教学顺序，时长仅为流程示意。&quot;,&quot;unit&quot;:&quot;s&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;第一次动作&quot;,&quot;start&quot;:0,&quot;end&quot;:1},{&quot;label&quot;:&quot;实测位置0.8&quot;,&quot;start&quot;:1,&quot;end&quot;:1.1},{&quot;label&quot;:&quot;修正动作0.2&quot;,&quot;start&quot;:1.1,&quot;end&quot;:2.1}],&quot;note&quot;:&quot;t=0为首个命令开始；图中时长不代表硬件延迟。&quot;}"></div>
+
 - 中间必须有来自环境的新信息，才能把执行偏差纳入下一动作。
 - 时间线展示信息流，不证明某个系统已经实时运行。
 
@@ -118,6 +123,37 @@ rollout、反馈
 不算；只是模型内部闭环或想象rollout，尚未检验真实执行偏差。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2018</p>
+
+## 6 · 带着问题读论文
+
+[Learning Latent Dynamics for Planning from Pixels ↗](https://arxiv.org/abs/1811.04551)
+
+**原文看哪里**　沿 PlaNet 的观测更新与隐空间预测两条路径追踪状态。阅读规划伪代码，找出候选动作序列如何评分，以及实际返回哪一步。
+
+<div class="field-task"><b>迁移练习</b><p>执行器只完成命令的 80%。比较发一次命令和每步重测后补偿剩余误差，两次动作后的目标距离各是多少？</p></div>
+
+**结论边界**　规划器在模型里比较未来。真实执行误差还取决于新观测如何修正状态。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace observation updates and latent predictions in PlaNet. Find how the planner scores candidate sequences and which action it returns.
+
+**Try**　With 80% command realization, compare a single command with feedback correcting the residual. Find the remaining distance after two time steps.
+
+**Scope**　The planner compares imagined futures. Real execution also depends on correcting the state with fresh observations.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-planning-world-models)
 
 </section>
 

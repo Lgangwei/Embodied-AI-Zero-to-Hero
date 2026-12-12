@@ -1,4 +1,5 @@
 ---
+title: "旋转矩阵必须保长度并保持右手性"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 预测出九个数字并不自动得到旋转；一个略微缩放或镜像的矩阵可能破坏机器人几何。
 </div>
+
+[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-rotation-so3-invariants)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；使用列向量与右手坐标约定。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;z 轴 90°旋转矩阵&quot;,&quot;caption&quot;:&quot;教学示意，非实测；使用列向量与右手坐标约定。&quot;,&quot;values&quot;:[[0,-1,0],[1,0,0],[0,0,1]],&quot;row_labels&quot;:[&quot;输出 x&quot;,&quot;输出 y&quot;,&quot;输出 z&quot;],&quot;column_labels&quot;:[&quot;输入 x&quot;,&quot;输入 y&quot;,&quot;输入 z&quot;],&quot;note&quot;:&quot;系数无量纲；第一列说明 x 轴转向 y 正轴，负格子表示方向翻转而非错误。&quot;}"></div>
+
 - 第三列不变表示绕 z 轴旋转时 z 方向保持。
 - 合法旋转矩阵只说明几何一致性，不保证机械臂可达到该姿态。
 
@@ -118,6 +123,37 @@ diag(-1,1,1) 是否属于 SO(3)？
 不是；它保持长度但 det=-1，是沿 x 方向镜像，而不是三维纯旋转。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2017</p>
+
+## 6 · 带着问题读论文
+
+[Quaternion kinematics for the error-state Kalman filter ↗](https://arxiv.org/abs/1711.02508)
+
+**原文看哪里**　读第 2.3 节的旋转矩阵、第 2.4.6 节的双覆盖和第 2.7 节的球面插值。对照同一姿态的矩阵与四元数表示。
+
+<div class="field-task"><b>迁移练习</b><p>依照第 2.3 节检查本课的 90° 旋转矩阵。把第一列变号后重新算转置乘原矩阵及行列式，说明只验证保长会错过哪种变换。</p></div>
+
+**结论边界**　先统一分量顺序、旋转方向和乘法约定。姿态插值描述几何路径，实际执行还要检查角速度和力矩。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Read §2.3 on rotation matrices, §2.4.6 on double coverage and §2.7 on spherical interpolation. Compare matrix and quaternion representations of the same orientation.
+
+**Try**　Check the 90° rotation matrix using §2.3. Negate its first column and recompute the orthogonality product and determinant. What transformation escapes a length-only test?
+
+**Scope**　Align component order, rotation direction and multiplication conventions first. Orientation interpolation describes geometry. Execution also requires angular-rate and torque checks.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-robot-so3-se3)
 
 </section>
 

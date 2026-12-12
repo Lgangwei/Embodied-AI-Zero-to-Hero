@@ -1,5 +1,7 @@
 # Handing off VLA action chunks
 
+[Paper guide and exercise · RTC and the handoff between action chunks](paper-guide-en.md#papers-lab-34-vla-chunk-handoff)
+
 2026-12-04 · [中文版](34-vla-chunk-handoff.md)
 
 The [action generation lesson](33-il-action-generation.md) explains how policies predict a sequence. Here we hold the action interface fixed. **If the next chunk is ready 200 ms after capture, what does the robot do in the meantime, and which action starts the new chunk?**

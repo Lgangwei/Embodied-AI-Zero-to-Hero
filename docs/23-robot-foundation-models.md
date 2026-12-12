@@ -1,5 +1,7 @@
 # Robot Foundation Models：模型、适配器与执行证据
 
+[论文导读与练习 · Octo 如何连接共享主干与动作头](paper-guide.md#papers-lab-23-robot-foundation-models)
+
 **更新：2026-11-15。** 本页说明可复用模型如何接入完整机器人系统。模型家族与最新发布见[研究导读](30-vla-research-guide.md)，逐步课程见[第 09 课](learning-core/09-vla-systems.md)。
 
 <a id="learn-loading-vs-running" data-tree-en="From loading weights to running a policy"></a>

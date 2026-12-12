@@ -1,4 +1,5 @@
 ---
+title: "链式法则：参数怎样影响最终损失"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 参数通常隔着多层才影响输出，链式法则把长路径拆成每一步的局部影响。
 </div>
+
+[范式论文 · 1986 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-nn-chain-rule)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>无量纲函数L=(3w+1)²的具体教学计算图。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;前向数值与局部导数&quot;,&quot;caption&quot;:&quot;无量纲函数L=(3w+1)²的具体教学计算图。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;w=1&quot;,&quot;detail&quot;:&quot;待学习参数&quot;},{&quot;label&quot;:&quot;z=4&quot;,&quot;detail&quot;:&quot;z=3w+1&quot;},{&quot;label&quot;:&quot;L=16&quot;,&quot;detail&quot;:&quot;L=z²&quot;}],&quot;edges&quot;:[{&quot;from&quot;:0,&quot;to&quot;:1,&quot;label&quot;:&quot;局部导数3&quot;},{&quot;from&quot;:1,&quot;to&quot;:2,&quot;label&quot;:&quot;局部导数8&quot;}]}"></div>
+
 - 前向由左向右算值，梯度沿依赖关系反向使用边上的导数。
 - 24是一阶局部敏感度，不是下次更新后必然减少的损失。
 
@@ -107,6 +112,37 @@ hide:
 不是；此时z=1，梯度为2×1×3=6，导数取决于当前参数点。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1986</p>
+
+## 6 · 带着问题读论文
+
+[Learning representations by back-propagating errors ↗](https://doi.org/10.1038/323533a0)
+
+**原文看哪里**　沿前向加权求和、输出误差、隐层误差信号、权重变化四步读反向传播，区分神经元的输出与参数的梯度。
+
+<div class="field-task"><b>迁移练习</b><p>给计算图每条边标上局部导数，从损失沿路径乘回权重，再用微小扰动核对梯度符号。</p></div>
+
+**结论边界**　原文用可微激活说明学习过程。本课的 ReLU 与分支损失是迁移练习。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow weighted sums, output error, hidden error signals and weight changes. Separate neuron outputs from parameter gradients.
+
+**Try**　Label each edge with its local derivative, multiply back to the weight and check the sign with a small perturbation.
+
+**Scope**　The paper uses differentiable activations. ReLU and the branched loss are extensions in this lesson.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-neural-networks)
 
 </section>
 

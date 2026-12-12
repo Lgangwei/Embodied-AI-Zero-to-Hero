@@ -1,4 +1,5 @@
 ---
+title: "驱动、传动与限制"
 hide:
   - toc
 ---
@@ -60,6 +61,13 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [Proprioceptive Actuator Design in the MIT Cheetah: Impact Mitigation and High-Bandwidth Physical Interaction for Dynamic Legged Robots ↗](https://doi.org/10.1109/TRO.2016.2640183) · 2017　读低减速比设计的取舍，比较传动比对输出力矩、反射惯量、发热和反驱能力的影响。
+- [Decoupled torque control of tendon-driven fingers with tension management ↗](https://doi.org/10.1177/0278364912468302) · 2013　对比 Robonaut 2 的腱空间与关节空间控制，沿张力分配步骤找出各条腱的上下界。
+
+[按问题对照阅读](../../paper-guide.md#papers-robot-actuation-transmission)
 
 ## 前置知识
 

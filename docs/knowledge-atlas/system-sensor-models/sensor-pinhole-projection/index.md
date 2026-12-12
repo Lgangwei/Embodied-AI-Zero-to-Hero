@@ -1,4 +1,5 @@
 ---
+title: "像素位置来自横向距离除以深度"
 hide:
   - navigation
 ---
@@ -9,17 +10,19 @@ hide:
 [知识目录](../../index.md) / [传感器模型与观测语义](../index.md)
 </nav>
 
-<p class="study-eyebrow">L2 · 本章第 1 / 4 节</p>
+<p class="study-eyebrow">L2 · 本章第 1 / 6 节</p>
 
 # 像素位置来自横向距离除以深度
 
-<div class="study-lesson" data-study-id="sensor-pinhole-projection" data-study-title="像素位置来自横向距离除以深度" data-study-chapter="system-sensor-models" data-study-position="1" data-study-total="4"></div>
+<div class="study-lesson" data-study-id="sensor-pinhole-projection" data-study-title="像素位置来自横向距离除以深度" data-study-chapter="system-sensor-models" data-study-position="1" data-study-total="6"></div>
 
 <div class="study-lead" markdown="1">
 **Pinhole camera projection**
 
 同样向右偏 0.2 m，近处物体在图像中偏得更多，远处物体偏得更少。
 </div>
+
+[范式论文 · 2012 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-sensor-pinhole-projection)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；稀疏点间连线仅辅助阅读，真实关系为反比例曲线。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;深度增加，像素偏移减小&quot;,&quot;caption&quot;:&quot;教学示意，非实测；稀疏点间连线仅辅助阅读，真实关系为反比例曲线。&quot;,&quot;x_label&quot;:&quot;轴向深度 Z (m)&quot;,&quot;y_label&quot;:&quot;相对主点偏移 (px)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;u-cx&quot;,&quot;points&quot;:[[1,100],[2,50],[4,25]]},{&quot;label&quot;:&quot;v-cy&quot;,&quot;points&quot;:[[1,50],[2,25],[4,12.5]]}]}"></div>
+
 - Z 翻倍时偏移减半，但这要求 X、Y 固定而不是整个三维点同比缩放。
 - 图不包含畸变、遮挡和深度噪声，不能直接评价相机精度。
 
@@ -121,6 +126,37 @@ hide:
 不会，X/Z 与 Y/Z 都不变，所以仍为 (370,265) px；这体现单目射线的深度歧义。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2012</p>
+
+## 6 · 带着问题读论文
+
+[Accuracy and Resolution of Kinect Depth Data for Indoor Mapping Applications ↗](https://doi.org/10.3390/s120201437)
+
+**原文看哪里**　先读视差到深度的几何模型，再对照图 10 的平面拟合残差、理论随机误差和深度分辨率。
+
+<div class="field-task"><b>迁移练习</b><p>固定焦距和主点，保持 X、Y 不变并把 Z 从 2 m 改成 4 m。检查减半的是像素坐标还是到主点的偏移。</p></div>
+
+**结论边界**　原文测量的是特定 Kinect 传感器。换用其他深度相机后，需重新测量误差随距离变化的规律。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Read the disparity-to-depth geometry, then compare plane-fit residuals, predicted random error and depth resolution in Figure 10.
+
+**Try**　Keep the intrinsics, X and Y fixed. Double Z from 2 to 4 m. Does the pixel coordinate halve, or its offset from the principal point?
+
+**Scope**　The measurements concern a particular Kinect. Recheck the error-versus-distance curve for a different depth camera.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-system-sensor-models)
 
 </section>
 

@@ -1,4 +1,5 @@
 ---
+title: "没有动作条件，就不能可靠比较行动后果"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 只会续播常见视频的模型，未必能回答“如果我改成向左推会怎样”。
 </div>
+
+[范式论文 · 2018 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-world-action-conditioning)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学理想滑块，直线来自x下一步=x+a。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;固定状态，改变动作&quot;,&quot;caption&quot;:&quot;教学理想滑块，直线来自x下一步=x+a。&quot;,&quot;x_label&quot;:&quot;候选动作a（m）&quot;,&quot;y_label&quot;:&quot;下一位置（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;正确条件响应&quot;,&quot;points&quot;:[[-0.1,-0.1],[0,0],[0.1,0.1]]},{&quot;label&quot;:&quot;忽略动作的例子&quot;,&quot;points&quot;:[[-0.1,0.1],[0,0.1],[0.1,0.1]]}]}"></div>
+
 - 倾斜线表示动作改变会改变预测，水平线在此测试中不响应动作。
 - 线形只对题设转移成立，接触任务可能分段或不连续。
 
@@ -121,6 +126,37 @@ hide:
 不一定；卡死或动作幅度过小也可能后果相同，要先选已知可区分后果的测试状态。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2018</p>
+
+## 6 · 带着问题读论文
+
+[Learning Latent Dynamics for Planning from Pixels ↗](https://arxiv.org/abs/1811.04551)
+
+**原文看哪里**　沿 PlaNet 的观测更新与隐空间预测两条路径追踪状态。阅读规划伪代码，找出候选动作序列如何评分，以及实际返回哪一步。
+
+<div class="field-task"><b>迁移练习</b><p>固定滑块的初始隐状态，分别输入相反位移。若预测完全相同，列出检查动作输入是否接入的对照实验。</p></div>
+
+**结论边界**　规划器在模型里比较未来。真实执行误差还取决于新观测如何修正状态。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace observation updates and latent predictions in PlaNet. Find how the planner scores candidate sequences and which action it returns.
+
+**Try**　Fix the slider’s initial latent state and supply opposite displacements. If predictions coincide, design a control to test the action input.
+
+**Scope**　The planner compares imagined futures. Real execution also depends on correcting the state with fresh observations.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-planning-world-models)
 
 </section>
 

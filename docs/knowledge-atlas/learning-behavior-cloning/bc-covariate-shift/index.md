@@ -1,4 +1,5 @@
 ---
+title: "协变量偏移：自己的错误会改变后续输入"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 机器人稍微偏离演示轨迹后，会看到演示者很少见到的画面，后续预测可能更不可靠。
 </div>
+
+[范式论文 · 2011 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-bc-covariate-shift)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>人为假定每步同向误差0.01 m；连线只连接离散步骤。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;教学偏移逐步离开演示范围&quot;,&quot;caption&quot;:&quot;人为假定每步同向误差0.01 m；连线只连接离散步骤。&quot;,&quot;x_label&quot;:&quot;执行步（步）&quot;,&quot;y_label&quot;:&quot;横向偏移（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;学习策略教学偏移&quot;,&quot;points&quot;:[[0,0],[1,0.01],[2,0.02],[3,0.03],[4,0.04],[5,0.05]]},{&quot;label&quot;:&quot;演示覆盖上界&quot;,&quot;points&quot;:[[0,0.02],[5,0.02]]}]}"></div>
+
 - 轨迹在第3步超过示例覆盖上界。
 - 该图未训练任何策略，不能作为BC实际误差速度的证据。
 
@@ -123,6 +128,37 @@ hide:
 这些帧可能仍来自演示分布，没有包含策略自身偏离后会访问的状态。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2011</p>
+
+## 6 · 带着问题读论文
+
+[A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning ↗](https://proceedings.mlr.press/v15/ross11a.html)
+
+**原文看哪里**　对照独立示范上的监督学习和 DAgger 的伪代码，标记谁访问状态、谁提供标签、下一轮使用哪些样本。
+
+<div class="field-task"><b>迁移练习</b><p>画出每步横向误差 0.01 m 时的十步轨迹，找出首次离开示范覆盖区的时刻。</p></div>
+
+**结论边界**　论文分析依赖专家可查询等条件。采集到偏离轨迹但没有可靠纠正标签时，数据聚合本身无法补齐监督。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Compare supervised learning on fixed demonstrations with DAgger pseudocode. Mark who visits states, who labels them and what trains the next policy.
+
+**Try**　Plot ten steps with 0.01 m lateral drift per step. Identify the first observation outside demonstration coverage.
+
+**Scope**　The analysis assumes access to expert labels. Merely collecting off-course trajectories cannot supply missing corrections.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-behavior-cloning)
 
 </section>
 

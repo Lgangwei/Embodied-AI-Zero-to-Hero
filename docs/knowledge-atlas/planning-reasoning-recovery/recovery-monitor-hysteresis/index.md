@@ -1,4 +1,5 @@
 ---
+title: "成功监控需要持续条件，避免瞬间抖动"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 一个传感器瞬间过阈值，不应该立刻把任务判成成功。
 </div>
+
+[范式论文 · 2022 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-recovery-monitor-hysteresis)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学离散采样，连线仅辅助阅读。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;单次越界不等于持续通过&quot;,&quot;caption&quot;:&quot;教学离散采样，连线仅辅助阅读。&quot;,&quot;x_label&quot;:&quot;采样序号（帧）&quot;,&quot;y_label&quot;:&quot;物体高度（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;高度&quot;,&quot;points&quot;:[[1,0.08],[2,0.11],[3,0.09],[4,0.12],[5,0.13],[6,0.14]]},{&quot;label&quot;:&quot;阈值&quot;,&quot;points&quot;:[[1,0.1],[6,0.1]]}]}"></div>
+
 - 第2帧超过阈值但随后跌回，不能满足持续条件。
 - 连线不能证明帧间始终高于阈值，严格要求需更高频观测。
 
@@ -123,6 +128,37 @@ hide:
 首帧到第三帧相隔0.2 s；若要求持续0.3 s，应按时间戳而不是含糊的帧数定义。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2022</p>
+
+## 6 · 带着问题读论文
+
+[Inner Monologue: Embodied Reasoning through Planning with Language Models ↗](https://arxiv.org/abs/2207.05608)
+
+**原文看哪里**　顺着一次失败案例，区分任务指令、场景描述和成功反馈。检查环境反馈如何改变下一次规划。
+
+<div class="field-task"><b>迁移练习</b><p>把成功信号设为 0、1、0、1、1、1，比较单帧判定与连续三帧判定分别在哪一步触发。</p></div>
+
+**结论边界**　反馈可以改变规划，但成功检测本身也会出错。下面的时间窗和重试预算是课程设计练习。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow a failure example. Separate the instruction, scene description and success feedback, then see how feedback changes the next plan.
+
+**Try**　Given 0, 1, 0, 1, 1, 1, compare the first trigger for one-frame success and three consecutive positives.
+
+**Scope**　Feedback may change a plan even when a detector is wrong. The timing and retry rules below are design exercises.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-planning-reasoning-recovery)
 
 </section>
 

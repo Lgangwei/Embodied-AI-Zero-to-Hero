@@ -20,10 +20,18 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Read the full text](../knowledge-atlas/math-linear-algebra/index.md)
 
+[Paper study](../paper-guide-en.md#papers-math-linear-algebra)
+
 <details>
 <summary>Vectors and norms</summary>
 
 - [Read the full text](../knowledge-atlas/math-linear-algebra/linear-vector-magnitude/index.md)
+
+![Vectors and norms](../assets/knowledge-atlas/linear-vector-magnitude.svg)
+
+**Try it**　Factor a (3, 4) m end-effector displacement into length and unit direction. What velocity components give 0.2 m/s along this direction?
+
+**Paper**　[A Unified Approach for Motion and Force Control of Robot Manipulators: The Operational Space Formulation ↗](https://khatib.stanford.edu/publications/pdfs/Khatib_1987_RA.pdf)
 
 - [Prerequisites](../knowledge-atlas/math-linear-algebra/linear-vector-magnitude/index.md#lesson-prerequisites)
 
@@ -37,6 +45,8 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Self-check](../knowledge-atlas/math-linear-algebra/linear-vector-magnitude/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/math-linear-algebra/linear-vector-magnitude/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/math-linear-algebra/linear-vector-magnitude/index.md#lesson-sources)
 
 </details>
@@ -45,6 +55,12 @@ Map sensor coordinates into the world frame and verify the inverse.
 <summary>Matrix product and shape</summary>
 
 - [Read the full text](../knowledge-atlas/math-linear-algebra/linear-matrix-shape/index.md)
+
+![Matrix product and shape](../assets/knowledge-atlas/linear-matrix-shape.svg)
+
+**Try it**　For a planar task with three joints, draw a 2 × 3 Jacobian. Label the dimensions of joint rates, tip velocity, tip force and joint torques, then check each multiplication.
+
+**Paper**　[A Unified Approach for Motion and Force Control of Robot Manipulators: The Operational Space Formulation ↗](https://khatib.stanford.edu/publications/pdfs/Khatib_1987_RA.pdf)
 
 - [Prerequisites](../knowledge-atlas/math-linear-algebra/linear-matrix-shape/index.md#lesson-prerequisites)
 
@@ -58,6 +74,8 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Self-check](../knowledge-atlas/math-linear-algebra/linear-matrix-shape/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/math-linear-algebra/linear-matrix-shape/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/math-linear-algebra/linear-matrix-shape/index.md#lesson-sources)
 
 </details>
@@ -66,6 +84,12 @@ Map sensor coordinates into the world frame and verify the inverse.
 <summary>Dot product and projection</summary>
 
 - [Read the full text](../knowledge-atlas/math-linear-algebra/linear-dot-projection/index.md)
+
+![Dot product and projection](../assets/knowledge-atlas/linear-dot-projection.svg)
+
+**Try it**　Project a (3, 2) N tip force onto the contact normal (1, 0). Separate normal and tangential forces and explain why the full magnitude cannot stand in for the normal component.
+
+**Paper**　[A Unified Approach for Motion and Force Control of Robot Manipulators: The Operational Space Formulation ↗](https://khatib.stanford.edu/publications/pdfs/Khatib_1987_RA.pdf)
 
 - [Prerequisites](../knowledge-atlas/math-linear-algebra/linear-dot-projection/index.md#lesson-prerequisites)
 
@@ -79,6 +103,8 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Self-check](../knowledge-atlas/math-linear-algebra/linear-dot-projection/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/math-linear-algebra/linear-dot-projection/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/math-linear-algebra/linear-dot-projection/index.md#lesson-sources)
 
 </details>
@@ -87,6 +113,12 @@ Map sensor coordinates into the world frame and verify the inverse.
 <summary>Cross product and torque</summary>
 
 - [Read the full text](../knowledge-atlas/math-linear-algebra/linear-cross-torque/index.md)
+
+![Cross product and torque](../assets/knowledge-atlas/linear-cross-torque.svg)
+
+**Try it**　Apply 5 N along y at the tip of a 0.2 m link along x. Compute the torque about z using both a cross product and the revolute joint Jacobian transpose. Compare signs.
+
+**Paper**　[A Unified Approach for Motion and Force Control of Robot Manipulators: The Operational Space Formulation ↗](https://khatib.stanford.edu/publications/pdfs/Khatib_1987_RA.pdf)
 
 - [Prerequisites](../knowledge-atlas/math-linear-algebra/linear-cross-torque/index.md#lesson-prerequisites)
 
@@ -100,6 +132,8 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Self-check](../knowledge-atlas/math-linear-algebra/linear-cross-torque/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/math-linear-algebra/linear-cross-torque/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/math-linear-algebra/linear-cross-torque/index.md#lesson-sources)
 
 </details>
@@ -108,6 +142,12 @@ Map sensor coordinates into the world frame and verify the inverse.
 <summary>Linear maps and basis vectors</summary>
 
 - [Read the full text](../knowledge-atlas/math-linear-algebra/linear-map-basis/index.md)
+
+![Linear maps and basis vectors](../assets/knowledge-atlas/linear-map-basis.svg)
+
+**Try it**　Hold the arm configuration fixed and give one joint at a time unit angular speed. Place the tip velocities side by side and explain why they form the Jacobian columns.
+
+**Paper**　[A Unified Approach for Motion and Force Control of Robot Manipulators: The Operational Space Formulation ↗](https://khatib.stanford.edu/publications/pdfs/Khatib_1987_RA.pdf)
 
 - [Prerequisites](../knowledge-atlas/math-linear-algebra/linear-map-basis/index.md#lesson-prerequisites)
 
@@ -121,6 +161,8 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Self-check](../knowledge-atlas/math-linear-algebra/linear-map-basis/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/math-linear-algebra/linear-map-basis/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/math-linear-algebra/linear-map-basis/index.md#lesson-sources)
 
 </details>
@@ -129,6 +171,12 @@ Map sensor coordinates into the world frame and verify the inverse.
 <summary>Rank and null space</summary>
 
 - [Read the full text](../knowledge-atlas/math-linear-algebra/linear-rank-nullspace/index.md)
+
+![Rank and null space](../assets/knowledge-atlas/linear-rank-nullspace.svg)
+
+**Try it**　Apply the lesson’s rank-one matrix to (1, −1), then add that vector to a solution. Does the observation change? Identify the corresponding zero singular value.
+
+**Paper**　[Singular Value Decomposition and Least Squares Solutions ↗](https://people.duke.edu/~hpgavin/SystemID/References/Golub%2BReinsch-NM-1970.pdf)
 
 - [Prerequisites](../knowledge-atlas/math-linear-algebra/linear-rank-nullspace/index.md#lesson-prerequisites)
 
@@ -142,6 +190,8 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Self-check](../knowledge-atlas/math-linear-algebra/linear-rank-nullspace/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/math-linear-algebra/linear-rank-nullspace/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/math-linear-algebra/linear-rank-nullspace/index.md#lesson-sources)
 
 </details>
@@ -150,6 +200,12 @@ Map sensor coordinates into the world frame and verify the inverse.
 <summary>Least squares and residuals</summary>
 
 - [Read the full text](../knowledge-atlas/math-linear-algebra/linear-least-squares-residual/index.md)
+
+![Least squares and residuals](../assets/knowledge-atlas/linear-least-squares-residual.svg)
+
+**Try it**　Model the 1, 2 and 3 m readings with a column of ones times an unknown position. Solve the least-squares problem and verify that its residual is orthogonal to that column.
+
+**Paper**　[Singular Value Decomposition and Least Squares Solutions ↗](https://people.duke.edu/~hpgavin/SystemID/References/Golub%2BReinsch-NM-1970.pdf)
 
 - [Prerequisites](../knowledge-atlas/math-linear-algebra/linear-least-squares-residual/index.md#lesson-prerequisites)
 
@@ -163,6 +219,8 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Self-check](../knowledge-atlas/math-linear-algebra/linear-least-squares-residual/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/math-linear-algebra/linear-least-squares-residual/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/math-linear-algebra/linear-least-squares-residual/index.md#lesson-sources)
 
 </details>
@@ -171,6 +229,12 @@ Map sensor coordinates into the world frame and verify the inverse.
 <summary>Singular values and conditioning</summary>
 
 - [Read the full text](../knowledge-atlas/math-linear-algebra/linear-svd-conditioning/index.md)
+
+![Singular values and conditioning](../assets/knowledge-atlas/linear-svd-conditioning.svg)
+
+**Try it**　For diagonal entries 1 and 0.01, add 0.001 to one observation at a time. Record the solution changes and relate the amplification factors to the singular values.
+
+**Paper**　[Singular Value Decomposition and Least Squares Solutions ↗](https://people.duke.edu/~hpgavin/SystemID/References/Golub%2BReinsch-NM-1970.pdf)
 
 - [Prerequisites](../knowledge-atlas/math-linear-algebra/linear-svd-conditioning/index.md#lesson-prerequisites)
 
@@ -184,6 +248,8 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Self-check](../knowledge-atlas/math-linear-algebra/linear-svd-conditioning/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/math-linear-algebra/linear-svd-conditioning/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/math-linear-algebra/linear-svd-conditioning/index.md#lesson-sources)
 
 </details>
@@ -194,10 +260,18 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Read the full text](../knowledge-atlas/math-probability-statistics/index.md)
 
+[Paper study](../paper-guide-en.md#papers-math-probability-statistics)
+
 <details>
 <summary>Random variables, expectation and variance</summary>
 
 - [Read the full text](../knowledge-atlas/math-probability-statistics/probability-mean-variance/index.md)
+
+![Random variables, expectation and variance](../assets/knowledge-atlas/probability-mean-variance.svg)
+
+**Try it**　Assume a true distance of 1 m. A reports 0 or 2 m with equal probability and B always reports 1 m. Compute both error means and variances. What is lost if only the means are reported?
+
+**Paper**　[A New Approach to Linear Filtering and Prediction Problems ↗](https://doi.org/10.1115/1.3662552)
 
 - [Prerequisites](../knowledge-atlas/math-probability-statistics/probability-mean-variance/index.md#lesson-prerequisites)
 
@@ -211,6 +285,8 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Self-check](../knowledge-atlas/math-probability-statistics/probability-mean-variance/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/math-probability-statistics/probability-mean-variance/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/math-probability-statistics/probability-mean-variance/index.md#lesson-sources)
 
 </details>
@@ -219,6 +295,12 @@ Map sensor coordinates into the world frame and verify the inverse.
 <summary>Conditional probability and Bayes rule</summary>
 
 - [Read the full text](../knowledge-atlas/math-probability-statistics/probability-bayes-base-rate/index.md)
+
+![Conditional probability and Bayes rule](../assets/knowledge-atlas/probability-bayes-base-rate.svg)
+
+**Try it**　Treat an alarm as a positive occupancy reading. Keep detection at 90% and false positives at 10%. Compute posterior occupancy for priors of 10% and 1%.
+
+**Paper**　[Using Occupancy Grids for Mobile Robot Perception and Navigation ↗](https://doi.org/10.1109/2.30720)
 
 - [Prerequisites](../knowledge-atlas/math-probability-statistics/probability-bayes-base-rate/index.md#lesson-prerequisites)
 
@@ -232,6 +314,8 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Self-check](../knowledge-atlas/math-probability-statistics/probability-bayes-base-rate/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/math-probability-statistics/probability-bayes-base-rate/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/math-probability-statistics/probability-bayes-base-rate/index.md#lesson-sources)
 
 </details>
@@ -240,6 +324,12 @@ Map sensor coordinates into the world frame and verify the inverse.
 <summary>Covariance and correlated errors</summary>
 
 - [Read the full text](../knowledge-atlas/math-probability-statistics/probability-covariance-direction/index.md)
+
+![Covariance and correlated errors](../assets/knowledge-atlas/probability-covariance-direction.svg)
+
+**Try it**　Flip the second coordinate in both error samples (−1, −1) and (1, 1). Recompute the covariance matrix. Which entries stay fixed, and how does the direction of greatest uncertainty change?
+
+**Paper**　[A New Approach to Linear Filtering and Prediction Problems ↗](https://doi.org/10.1115/1.3662552)
 
 - [Prerequisites](../knowledge-atlas/math-probability-statistics/probability-covariance-direction/index.md#lesson-prerequisites)
 
@@ -253,6 +343,8 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Self-check](../knowledge-atlas/math-probability-statistics/probability-covariance-direction/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/math-probability-statistics/probability-covariance-direction/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/math-probability-statistics/probability-covariance-direction/index.md#lesson-sources)
 
 </details>
@@ -261,6 +353,12 @@ Map sensor coordinates into the world frame and verify the inverse.
 <summary>Binomial confidence intervals</summary>
 
 - [Read the full text](../knowledge-atlas/math-probability-statistics/probability-confidence-denominator/index.md)
+
+![Binomial confidence intervals](../assets/knowledge-atlas/probability-confidence-denominator.svg)
+
+**Try it**　Plot the 95% Wilson intervals for 8/10 and 80/100 and mark their shared point estimate. If all ten grasps use one object, what generalization evidence is still missing?
+
+**Paper**　[Probable Inference, the Law of Succession, and Statistical Inference ↗](https://doi.org/10.1080/01621459.1927.10502953)
 
 - [Prerequisites](../knowledge-atlas/math-probability-statistics/probability-confidence-denominator/index.md#lesson-prerequisites)
 
@@ -274,6 +372,8 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Self-check](../knowledge-atlas/math-probability-statistics/probability-confidence-denominator/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/math-probability-statistics/probability-confidence-denominator/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/math-probability-statistics/probability-confidence-denominator/index.md#lesson-sources)
 
 </details>
@@ -284,10 +384,18 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Read the full text](../knowledge-atlas/math-optimization/index.md)
 
+[Paper study](../paper-guide-en.md#papers-math-optimization)
+
 <details>
 <summary>Gradient descent</summary>
 
 - [Read the full text](../knowledge-atlas/math-optimization/optimization-gradient-step/index.md)
+
+![Gradient descent](../assets/knowledge-atlas/optimization-gradient-step.svg)
+
+**Try it**　Start at zero with gradient −3 and learning rate 0.5. Compute one plain gradient step, then one bias-corrected Adam step from zero moments using Algorithm 1. Compare update sizes.
+
+**Paper**　[Adam: A Method for Stochastic Optimization ↗](https://arxiv.org/abs/1412.6980)
 
 - [Prerequisites](../knowledge-atlas/math-optimization/optimization-gradient-step/index.md#lesson-prerequisites)
 
@@ -301,6 +409,8 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Self-check](../knowledge-atlas/math-optimization/optimization-gradient-step/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/math-optimization/optimization-gradient-step/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/math-optimization/optimization-gradient-step/index.md#lesson-sources)
 
 </details>
@@ -309,6 +419,12 @@ Map sensor coordinates into the world frame and verify the inverse.
 <summary>Constrained optimization</summary>
 
 - [Read the full text](../knowledge-atlas/math-optimization/optimization-hard-constraints/index.md)
+
+![Constrained optimization](../assets/knowledge-atlas/optimization-hard-constraints.svg)
+
+**Try it**　Write a scalar quadratic program targeting 2 rad with limits −1 and 1 rad. Identify the objective and the constraint, then explain why the optimum lies on the boundary.
+
+**Paper**　[OSQP: An Operator Splitting Solver for Quadratic Programs ↗](https://web.stanford.edu/~boyd/papers/osqp.html)
 
 - [Prerequisites](../knowledge-atlas/math-optimization/optimization-hard-constraints/index.md#lesson-prerequisites)
 
@@ -322,6 +438,8 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Self-check](../knowledge-atlas/math-optimization/optimization-hard-constraints/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/math-optimization/optimization-hard-constraints/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/math-optimization/optimization-hard-constraints/index.md#lesson-sources)
 
 </details>
@@ -330,6 +448,12 @@ Map sensor coordinates into the world frame and verify the inverse.
 <summary>Regularization</summary>
 
 - [Read the full text](../knowledge-atlas/math-optimization/optimization-regularization-tradeoff/index.md)
+
+![Regularization](../assets/knowledge-atlas/optimization-regularization-tradeoff.svg)
+
+**Try it**　Minimize (0.1x − 1)² + λx² for λ equal to 0, 0.01 and 0.1. Tabulate each optimum and data residual, then draw a one-parameter ridge trace.
+
+**Paper**　[Ridge Regression: Biased Estimation for Nonorthogonal Problems ↗](https://www.stat.cmu.edu/technometrics/70-79/VOL-12-01/v1201055.pdf)
 
 - [Prerequisites](../knowledge-atlas/math-optimization/optimization-regularization-tradeoff/index.md#lesson-prerequisites)
 
@@ -343,6 +467,8 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Self-check](../knowledge-atlas/math-optimization/optimization-regularization-tradeoff/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/math-optimization/optimization-regularization-tradeoff/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/math-optimization/optimization-regularization-tradeoff/index.md#lesson-sources)
 
 </details>
@@ -351,6 +477,12 @@ Map sensor coordinates into the world frame and verify the inverse.
 <summary>Stationarity and termination criteria</summary>
 
 - [Read the full text](../knowledge-atlas/math-optimization/optimization-termination-evidence/index.md)
+
+![Stationarity and termination criteria](../assets/knowledge-atlas/optimization-termination-evidence.svg)
+
+**Try it**　Constrain one joint to be at least 2 rad and at most 1 rad. Find how the paper detects infeasibility, then log it separately from an iteration limit and a failed grasp.
+
+**Paper**　[OSQP: An Operator Splitting Solver for Quadratic Programs ↗](https://web.stanford.edu/~boyd/papers/osqp.html)
 
 - [Prerequisites](../knowledge-atlas/math-optimization/optimization-termination-evidence/index.md#lesson-prerequisites)
 
@@ -364,6 +496,8 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Self-check](../knowledge-atlas/math-optimization/optimization-termination-evidence/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/math-optimization/optimization-termination-evidence/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/math-optimization/optimization-termination-evidence/index.md#lesson-sources)
 
 </details>
@@ -374,10 +508,18 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Read the full text](../knowledge-atlas/math-numerical-stability/index.md)
 
+[Paper study](../paper-guide-en.md#papers-math-numerical-stability)
+
 <details>
 <summary>Floating-point cancellation</summary>
 
 - [Read the full text](../knowledge-atlas/math-numerical-stability/numerical-cancellation/index.md)
+
+![Floating-point cancellation](../assets/knowledge-atlas/numerical-cancellation.svg)
+
+**Try it**　Estimate the float64 spacing near 10¹⁶. Mark where the 1 is first lost in (10¹⁶ + 1) − 10¹⁶, then regroup the expression to test your explanation.
+
+**Paper**　[What Every Computer Scientist Should Know About Floating-Point Arithmetic ↗](https://docs.oracle.com/cd/E19059-01/stud.10/819-0499/ncg_goldberg.html)
 
 - [Prerequisites](../knowledge-atlas/math-numerical-stability/numerical-cancellation/index.md#lesson-prerequisites)
 
@@ -391,6 +533,8 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Self-check](../knowledge-atlas/math-numerical-stability/numerical-cancellation/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/math-numerical-stability/numerical-cancellation/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/math-numerical-stability/numerical-cancellation/index.md#lesson-sources)
 
 </details>
@@ -399,6 +543,12 @@ Map sensor coordinates into the world frame and verify the inverse.
 <summary>Finite differences</summary>
 
 - [Read the full text](../knowledge-atlas/math-numerical-stability/numerical-finite-difference-step/index.md)
+
+![Finite differences](../assets/knowledge-atlas/numerical-finite-difference-step.svg)
+
+**Try it**　Estimate the derivative of x² at 1 by forward differences. Sweep h from 10⁻¹ to 10⁻¹⁶ and plot absolute error. Why can the smallest step miss the true value 2?
+
+**Paper**　[What Every Computer Scientist Should Know About Floating-Point Arithmetic ↗](https://docs.oracle.com/cd/E19059-01/stud.10/819-0499/ncg_goldberg.html)
 
 - [Prerequisites](../knowledge-atlas/math-numerical-stability/numerical-finite-difference-step/index.md#lesson-prerequisites)
 
@@ -412,6 +562,8 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Self-check](../knowledge-atlas/math-numerical-stability/numerical-finite-difference-step/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/math-numerical-stability/numerical-finite-difference-step/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/math-numerical-stability/numerical-finite-difference-step/index.md#lesson-sources)
 
 </details>
@@ -420,6 +572,12 @@ Map sensor coordinates into the world frame and verify the inverse.
 <summary>Explicit Euler stability</summary>
 
 - [Read the full text](../knowledge-atlas/math-numerical-stability/numerical-euler-stability/index.md)
+
+![Explicit Euler stability](../assets/knowledge-atlas/numerical-euler-stability.svg)
+
+**Try it**　For dx/dt = −4x and a 0.6 s step, derive the amplification factors for explicit and implicit Euler. Predict oscillation and decay, then test five steps.
+
+**Paper**　[Large Steps in Cloth Simulation ↗](https://www.cs.cmu.edu/~baraff/papers/sig98.pdf)
 
 - [Prerequisites](../knowledge-atlas/math-numerical-stability/numerical-euler-stability/index.md#lesson-prerequisites)
 
@@ -433,6 +591,8 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Self-check](../knowledge-atlas/math-numerical-stability/numerical-euler-stability/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/math-numerical-stability/numerical-euler-stability/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/math-numerical-stability/numerical-euler-stability/index.md#lesson-sources)
 
 </details>
@@ -441,6 +601,12 @@ Map sensor coordinates into the world frame and verify the inverse.
 <summary>Damped least-squares inverse</summary>
 
 - [Read the full text](../knowledge-atlas/math-numerical-stability/numerical-damped-inverse/index.md)
+
+![Damped least-squares inverse](../assets/knowledge-atlas/numerical-damped-inverse.svg)
+
+**Try it**　Along the second Jacobian direction, change damping from 0 to 0.1 m/rad. Compare joint speed with achieved tip speed and quantify the tracking cost of reduced amplification.
+
+**Paper**　[Manipulator Inverse Kinematic Solutions Based on Vector Formulations and Damped Least-Squares Methods ↗](https://doi.org/10.1109/TSMC.1986.289285)
 
 - [Prerequisites](../knowledge-atlas/math-numerical-stability/numerical-damped-inverse/index.md#lesson-prerequisites)
 
@@ -454,6 +620,8 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Self-check](../knowledge-atlas/math-numerical-stability/numerical-damped-inverse/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/math-numerical-stability/numerical-damped-inverse/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/math-numerical-stability/numerical-damped-inverse/index.md#lesson-sources)
 
 </details>
@@ -464,10 +632,18 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Read the full text](../knowledge-atlas/robot-coordinate-frames/index.md)
 
+[Paper study](../paper-guide-en.md#papers-robot-coordinate-frames)
+
 <details>
 <summary>Transform direction</summary>
 
 - [Read the full text](../knowledge-atlas/robot-coordinate-frames/frames-direction-contract/index.md)
+
+![Transform direction](../assets/knowledge-atlas/frames-direction-contract.svg)
+
+**Try it**　Lift the sensor point (1, 0) m to (1, 0, 0) m. Label the input and output frames of T_WS, rotate 90° about z and add the translation. Check against the planar result.
+
+**Paper**　[A micro Lie theory for state estimation in robotics ↗](https://arxiv.org/abs/1812.01537)
 
 - [Prerequisites](../knowledge-atlas/robot-coordinate-frames/frames-direction-contract/index.md#lesson-prerequisites)
 
@@ -481,6 +657,8 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Self-check](../knowledge-atlas/robot-coordinate-frames/frames-direction-contract/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/robot-coordinate-frames/frames-direction-contract/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/robot-coordinate-frames/frames-direction-contract/index.md#lesson-sources)
 
 </details>
@@ -489,6 +667,12 @@ Map sensor coordinates into the world frame and verify the inverse.
 <summary>Inverse rigid transform</summary>
 
 - [Read the full text](../knowledge-atlas/robot-coordinate-frames/frames-inverse-translation/index.md)
+
+![Inverse rigid transform](../assets/knowledge-atlas/frames-inverse-translation.svg)
+
+**Try it**　Recover the sensor point from (0.5, 1.5) m in world coordinates. Compare subtracting the translation before inverse rotation with subtracting the original translation afterwards. Which order closes the loop?
+
+**Paper**　[A micro Lie theory for state estimation in robotics ↗](https://arxiv.org/abs/1812.01537)
 
 - [Prerequisites](../knowledge-atlas/robot-coordinate-frames/frames-inverse-translation/index.md#lesson-prerequisites)
 
@@ -502,6 +686,8 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Self-check](../knowledge-atlas/robot-coordinate-frames/frames-inverse-translation/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/robot-coordinate-frames/frames-inverse-translation/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/robot-coordinate-frames/frames-inverse-translation/index.md#lesson-sources)
 
 </details>
@@ -510,6 +696,12 @@ Map sensor coordinates into the world frame and verify the inverse.
 <summary>Transform composition</summary>
 
 - [Read the full text](../knowledge-atlas/robot-coordinate-frames/frames-chain-order/index.md)
+
+![Transform composition](../assets/knowledge-atlas/frames-chain-order.svg)
+
+**Try it**　Let C, B and A denote camera, wrist and base. Compose T_AB and T_BC as in Appendix D. Use the camera origin as a test point and identify how the B-frame translation is rotated into A.
+
+**Paper**　[A micro Lie theory for state estimation in robotics ↗](https://arxiv.org/abs/1812.01537)
 
 - [Prerequisites](../knowledge-atlas/robot-coordinate-frames/frames-chain-order/index.md#lesson-prerequisites)
 
@@ -523,6 +715,8 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Self-check](../knowledge-atlas/robot-coordinate-frames/frames-chain-order/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/robot-coordinate-frames/frames-chain-order/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/robot-coordinate-frames/frames-chain-order/index.md#lesson-sources)
 
 </details>
@@ -531,6 +725,12 @@ Map sensor coordinates into the world frame and verify the inverse.
 <summary>Points and free vectors</summary>
 
 - [Read the full text](../knowledge-atlas/robot-coordinate-frames/frames-point-versus-vector/index.md)
+
+![Points and free vectors](../assets/knowledge-atlas/frames-point-versus-vector.svg)
+
+**Try it**　Transform two camera-frame points by the same pose and subtract them. Compare the result with rotating their original difference alone. Circle the translations that cancel.
+
+**Paper**　[A micro Lie theory for state estimation in robotics ↗](https://arxiv.org/abs/1812.01537)
 
 - [Prerequisites](../knowledge-atlas/robot-coordinate-frames/frames-point-versus-vector/index.md#lesson-prerequisites)
 
@@ -544,6 +744,8 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Self-check](../knowledge-atlas/robot-coordinate-frames/frames-point-versus-vector/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/robot-coordinate-frames/frames-point-versus-vector/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/robot-coordinate-frames/frames-point-versus-vector/index.md#lesson-sources)
 
 </details>
@@ -554,10 +756,18 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Read the full text](../knowledge-atlas/robot-so3-se3/index.md)
 
+[Paper study](../paper-guide-en.md#papers-robot-so3-se3)
+
 <details>
 <summary>SO(3) invariants</summary>
 
 - [Read the full text](../knowledge-atlas/robot-so3-se3/rotation-so3-invariants/index.md)
+
+![SO(3) invariants](../assets/knowledge-atlas/rotation-so3-invariants.svg)
+
+**Try it**　Check the 90° rotation matrix using §2.3. Negate its first column and recompute the orthogonality product and determinant. What transformation escapes a length-only test?
+
+**Paper**　[Quaternion kinematics for the error-state Kalman filter ↗](https://arxiv.org/abs/1711.02508)
 
 - [Prerequisites](../knowledge-atlas/robot-so3-se3/rotation-so3-invariants/index.md#lesson-prerequisites)
 
@@ -571,6 +781,8 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Self-check](../knowledge-atlas/robot-so3-se3/rotation-so3-invariants/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/robot-so3-se3/rotation-so3-invariants/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/robot-so3-se3/rotation-so3-invariants/index.md#lesson-sources)
 
 </details>
@@ -579,6 +791,12 @@ Map sensor coordinates into the world frame and verify the inverse.
 <summary>Euler angles and noncommutativity</summary>
 
 - [Read the full text](../knowledge-atlas/robot-so3-se3/rotation-euler-order/index.md)
+
+![Euler angles and noncommutativity](../assets/knowledge-atlas/rotation-euler-order.svg)
+
+**Try it**　Use active rotations about fixed world axes. Rotate 90° about x and then z. Write the product and apply both orders to the unit x vector. Compare the endpoints.
+
+**Paper**　[Quaternion kinematics for the error-state Kalman filter ↗](https://arxiv.org/abs/1711.02508)
 
 - [Prerequisites](../knowledge-atlas/robot-so3-se3/rotation-euler-order/index.md#lesson-prerequisites)
 
@@ -592,6 +810,8 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Self-check](../knowledge-atlas/robot-so3-se3/rotation-euler-order/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/robot-so3-se3/rotation-euler-order/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/robot-so3-se3/rotation-euler-order/index.md#lesson-sources)
 
 </details>
@@ -600,6 +820,12 @@ Map sensor coordinates into the world frame and verify the inverse.
 <summary>Quaternion conventions and double cover</summary>
 
 - [Read the full text](../knowledge-atlas/robot-so3-se3/rotation-quaternion-cover/index.md)
+
+![Quaternion conventions and double cover](../assets/knowledge-atlas/rotation-quaternion-cover.svg)
+
+**Try it**　Following §2.4.6, convert q and −q into matrices. Compare matrix differences with Euclidean quaternion distance. When would a component loss place identical orientations far apart?
+
+**Paper**　[Quaternion kinematics for the error-state Kalman filter ↗](https://arxiv.org/abs/1711.02508)
 
 - [Prerequisites](../knowledge-atlas/robot-so3-se3/rotation-quaternion-cover/index.md#lesson-prerequisites)
 
@@ -613,6 +839,8 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Self-check](../knowledge-atlas/robot-so3-se3/rotation-quaternion-cover/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/robot-so3-se3/rotation-quaternion-cover/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/robot-so3-se3/rotation-quaternion-cover/index.md#lesson-sources)
 
 </details>
@@ -621,6 +849,12 @@ Map sensor coordinates into the world frame and verify the inverse.
 <summary>Rotation vectors and small-angle approximation</summary>
 
 - [Read the full text](../knowledge-atlas/robot-so3-se3/rotation-axis-angle-local/index.md)
+
+![Rotation vectors and small-angle approximation](../assets/knowledge-atlas/rotation-axis-angle-local.svg)
+
+**Try it**　For rotations of 0.1 and 1 rad about z, transform the unit x vector using Rodrigues’ formula and its first-order approximation. Compare length and direction errors.
+
+**Paper**　[Quaternion kinematics for the error-state Kalman filter ↗](https://arxiv.org/abs/1711.02508)
 
 - [Prerequisites](../knowledge-atlas/robot-so3-se3/rotation-axis-angle-local/index.md#lesson-prerequisites)
 
@@ -634,6 +868,8 @@ Map sensor coordinates into the world frame and verify the inverse.
 
 - [Self-check](../knowledge-atlas/robot-so3-se3/rotation-axis-angle-local/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/robot-so3-se3/rotation-axis-angle-local/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/robot-so3-se3/rotation-axis-angle-local/index.md#lesson-sources)
 
 </details>
@@ -642,6 +878,12 @@ Map sensor coordinates into the world frame and verify the inverse.
 <summary>Spherical linear interpolation</summary>
 
 - [Read the full text](../knowledge-atlas/robot-so3-se3/rotation-slerp-path/index.md)
+
+![Spherical linear interpolation](../assets/knowledge-atlas/rotation-slerp-path.svg)
+
+**Try it**　Follow the short arc in §2.7 from 0° to 90° about z. Compare SLERP with normalized linear interpolation at one quarter of the duration. Why would a midpoint-only check miss their difference?
+
+**Paper**　[Quaternion kinematics for the error-state Kalman filter ↗](https://arxiv.org/abs/1711.02508)
 
 - [Prerequisites](../knowledge-atlas/robot-so3-se3/rotation-slerp-path/index.md#lesson-prerequisites)
 
@@ -654,6 +896,8 @@ Map sensor coordinates into the world frame and verify the inverse.
 - [Misconception](../knowledge-atlas/robot-so3-se3/rotation-slerp-path/index.md#lesson-misconception)
 
 - [Self-check](../knowledge-atlas/robot-so3-se3/rotation-slerp-path/index.md#lesson-self-check)
+
+- [Paper and exercise](../knowledge-atlas/robot-so3-se3/rotation-slerp-path/index.md#lesson-paper)
 
 - [Primary sources](../knowledge-atlas/robot-so3-se3/rotation-slerp-path/index.md#lesson-sources)
 

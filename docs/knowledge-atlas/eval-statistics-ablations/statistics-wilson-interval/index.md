@@ -1,4 +1,5 @@
 ---
+title: "有限成功次数要配不确定性区间"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 8/10和80/100都是80%，但能排除的真实成功概率范围不同。
 </div>
+
+[范式论文 · 1927 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-statistics-wilson-interval)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学Wilson端点，横向线段表示区间而非时间轨迹。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;同一80%的两条区间&quot;,&quot;caption&quot;:&quot;教学Wilson端点，横向线段表示区间而非时间轨迹。&quot;,&quot;x_label&quot;:&quot;成功概率（0–1）&quot;,&quot;y_label&quot;:&quot;示例行（1=8/10，2=80/100）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;8/10区间&quot;,&quot;points&quot;:[[0.49,1],[0.943,1]]},{&quot;label&quot;:&quot;80/100区间&quot;,&quot;points&quot;:[[0.711,2],[0.867,2]]}]}"></div>
+
 - 第二条线更短，表示本抽样模型下不确定性较小。
 - 两条区间没有覆盖数据泄漏、分布变化或硬件风险。
 
@@ -119,6 +124,37 @@ hide:
 不能把相关帧当独立试验；需要按合适独立单元分析。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1927</p>
+
+## 6 · 带着问题读论文
+
+[Probable Inference, the Law of Succession, and Statistical Inference ↗](https://doi.org/10.1080/01621459.1927.10502953)
+
+**原文看哪里**　从二项成功次数和独立试验数出发，比较样本比例和反演得分检验得到的区间，尤其注意接近全胜的样本。
+
+<div class="field-task"><b>迁移练习</b><p>在实验中比较 8/10 和 80/100 的 95% 区间，再把前者改成 10/10，观察下界是否等于 1。</p></div>
+
+**结论边界**　独立同分布的二项试验是这里的建模假设。同一回合的连续视频帧并非独立重复。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Start from successes and independent trials. Compare the sample proportion with the inverted score interval, especially near perfect success.
+
+**Try**　Compare 95% intervals for 8/10 and 80/100. Change the first to 10/10 and inspect whether its lower bound reaches one.
+
+**Scope**　The binomial model assumes independent trials with a common probability. Consecutive video frames share an episode.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-eval-statistics-ablations)
 
 </section>
 

@@ -59,6 +59,8 @@ Locomotion, balance, and humanoid systems · 本页拆成 **5 个小知识点**�
 <figcaption>教学静态几何余量。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;投影到两侧边界的距离&quot;,&quot;caption&quot;:&quot;教学静态几何余量。&quot;,&quot;labels&quot;:[&quot;到左边界&quot;,&quot;到右边界&quot;],&quot;values&quot;:[0.16,0.04],&quot;axis_label&quot;:&quot;距离（m）&quot;,&quot;note&quot;:&quot;区间[-0.1,0.1] m，投影x=0.06 m。&quot;}"></div>
+
 - 较短柱为当前最小几何余量，不是平衡概率。
 - 图没有速度或角动量，因此不提供动态恢复保证。
 
@@ -92,6 +94,10 @@ Locomotion, balance, and humanoid systems · 本页拆成 **5 个小知识点**�
 不能；速度可能让系统越过可恢复区域，应检查动态模型和落脚能力。
 
 </details>
+
+**范式论文 · 2006**　[Capture Point: A Step toward Humanoid Push Recovery ↗](https://doi.org/10.1109/ICHR.2006.321385)
+
+保持质心投影落在支撑区域，逐次增加水平速度。比较静态投影判据与捕获点给出的判断。 [查看导读与适用范围](../locomotion-support-polygon/index.md#lesson-paper)
 
 **原始资料：**[MIT Underactuated：Highly-articulated Legged Robots](https://underactuated.mit.edu/humanoids.html)
 
@@ -129,6 +135,8 @@ Locomotion, balance, and humanoid systems · 本页拆成 **5 个小知识点**�
 <figcaption>教学同原点向量，第三箭头为前两项之和。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;vectors&quot;,&quot;title&quot;:&quot;位置项与速度项形成捕获点&quot;,&quot;caption&quot;:&quot;教学同原点向量，第三箭头为前两项之和。&quot;,&quot;unit&quot;:&quot;m&quot;,&quot;vectors&quot;:[{&quot;label&quot;:&quot;位置x&quot;,&quot;x&quot;:0.05,&quot;y&quot;:0},{&quot;label&quot;:&quot;速度贡献v/ω&quot;,&quot;x&quot;:0.1,&quot;y&quot;:0},{&quot;label&quot;:&quot;捕获点ξ&quot;,&quot;x&quot;:0.15,&quot;y&quot;:0}],&quot;note&quot;:&quot;三个箭头共起点；是数值分解，不是三只脚或三个实体位置。&quot;}"></div>
+
 - 第三箭头更长，说明速度让所需恢复位置越过当前静态投影。
 - 图没有落脚约束或接触力限制，不能当完整步态规划器。
 
@@ -163,6 +171,10 @@ Locomotion, balance, and humanoid systems · 本页拆成 **5 个小知识点**�
 −0.05 m；速度方向改变把捕获点移向另一侧，结果仍依赖LIP假设。
 
 </details>
+
+**范式论文 · 2006**　[Capture Point: A Step toward Humanoid Push Recovery ↗](https://doi.org/10.1109/ICHR.2006.321385)
+
+固定质心高度和位置，分别代入正、负水平速度。画出两次捕获点相对支撑脚的方向。 [查看导读与适用范围](../locomotion-capture-point/index.md#lesson-paper)
 
 **原始资料：**[MIT Underactuated：Highly-articulated Legged Robots](https://underactuated.mit.edu/humanoids.html)
 
@@ -199,6 +211,8 @@ Locomotion, balance, and humanoid systems · 本页拆成 **5 个小知识点**�
 </picture>
 <figcaption>教学二维力截面，线下满足Ft≤0.5Fn。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;接触力的无滑动边界&quot;,&quot;caption&quot;:&quot;教学二维力截面，线下满足Ft≤0.5Fn。&quot;,&quot;x_label&quot;:&quot;法向力Fn（N）&quot;,&quot;y_label&quot;:&quot;切向力Ft（N）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;摩擦边界&quot;,&quot;points&quot;:[[0,0],[100,50],[200,100]]},{&quot;label&quot;:&quot;候选接触力&quot;,&quot;points&quot;:[[100,40],[100,60]]}]}"></div>
 
 - 同一Fn=100处，40在边界下，60在边界上方。
 - 候选两点间连线只是标记，不表示连续可执行受力过程。
@@ -237,6 +251,10 @@ Fn降低到60 N时，Ft=40 N仍可保持题设静摩擦吗？
 
 </details>
 
+**范式论文 · 2019**　[Learning agile and dynamic motor skills for legged robots ↗](https://arxiv.org/abs/1901.08652)
+
+从支撑期挑一个接触力向量，分出法向和切向分量。地面变滑时先检查哪个不等式？ [查看导读与适用范围](../locomotion-friction-cone/index.md#lesson-paper)
+
 **原始资料：**[MIT Underactuated：Planning and Control through Contact](https://underactuated.mit.edu/contact.html) · [MIT Underactuated：Highly-articulated Legged Robots](https://underactuated.mit.edu/humanoids.html)
 
 <a id="locomotion-contact-schedule"></a>
@@ -273,6 +291,8 @@ Fn降低到60 N时，Ft=40 N仍可保持题设静摩擦吗？
 <figcaption>教学接触时序，不是步态推荐。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;计划接触与迟到接触的差异&quot;,&quot;caption&quot;:&quot;教学接触时序，不是步态推荐。&quot;,&quot;unit&quot;:&quot;s&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;左脚计划支撑&quot;,&quot;start&quot;:0,&quot;end&quot;:0.6},{&quot;label&quot;:&quot;右脚计划支撑&quot;,&quot;start&quot;:0.4,&quot;end&quot;:1},{&quot;label&quot;:&quot;右脚迟到支撑&quot;,&quot;start&quot;:0.7,&quot;end&quot;:1}],&quot;note&quot;:&quot;比较计划与一种异常情况；实际接触需传感器确认。&quot;}"></div>
+
 - 右脚迟到线与左脚线之间的空隙，是0.1 s潜在无支撑期。
 - 图不含冲击力或身体姿态，不能证明该异常一定或不会摔倒。
 
@@ -307,6 +327,10 @@ Fn降低到60 N时，Ft=40 N仍可保持题设静摩擦吗？
 不能；还需接触和受力证据，脚贴地不一定有显著支撑力。
 
 </details>
+
+**范式论文 · 2019**　[Learning agile and dynamic motor skills for legged robots ↗](https://arxiv.org/abs/1901.08652)
+
+画一个步态周期，为每只足标记接触和摆动区间。删掉摆动足错误承担的支撑力，再检查合力。 [查看导读与适用范围](../locomotion-contact-schedule/index.md#lesson-paper)
 
 **原始资料：**[MIT Underactuated：Planning and Control through Contact](https://underactuated.mit.edu/contact.html)
 
@@ -343,6 +367,8 @@ Fn降低到60 N时，Ft=40 N仍可保持题设静摩擦吗？
 </picture>
 <figcaption>教学等时长离散样本，连线仅示意。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;请求扭矩与限幅后扭矩&quot;,&quot;caption&quot;:&quot;教学等时长离散样本，连线仅示意。&quot;,&quot;x_label&quot;:&quot;样本序号（次）&quot;,&quot;y_label&quot;:&quot;扭矩（N·m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;请求&quot;,&quot;points&quot;:[[1,10],[2,30],[3,40],[4,15]]},{&quot;label&quot;:&quot;实际限幅输出&quot;,&quot;points&quot;:[[1,10],[2,25],[3,25],[4,15]]}]}"></div>
 
 - 两条线分离的样本说明控制器假设输入与实际输入不同。
 - 这不是电机实测；真实速度相关扭矩包络需查具体设备。
@@ -383,6 +409,10 @@ Fn降低到60 N时，Ft=40 N仍可保持题设静摩擦吗？
 只有采样或积分区间等时长时才相等；不等时需按持续时间加权。
 
 </details>
+
+**范式论文 · 2019**　[Learning agile and dynamic motor skills for legged robots ↗](https://arxiv.org/abs/1901.08652)
+
+把同一关节的目标轨迹与实测轨迹对齐。区分响应滞后和力矩饱和各需要哪一列额外日志。 [查看导读与适用范围](../locomotion-actuator-limits/index.md#lesson-paper)
 
 **原始资料：**[Sim-to-Real：Learning Agile Locomotion 原论文](https://arxiv.org/abs/1804.10332) · [MIT Underactuated：Highly-articulated Legged Robots](https://underactuated.mit.edu/humanoids.html)
 

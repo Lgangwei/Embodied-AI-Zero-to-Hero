@@ -1,4 +1,5 @@
 ---
+title: "线性代数与最小二乘"
 hide:
   - toc
 ---
@@ -100,6 +101,13 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [A Unified Approach for Motion and Force Control of Robot Manipulators: The Operational Space Formulation ↗](https://khatib.stanford.edu/publications/pdfs/Khatib_1987_RA.pdf) · 1987　找出关节速度到末端速度、末端力到关节力矩的两条映射。用瞬时功率相等解释为什么第二条映射出现转置。
+- [Singular Value Decomposition and Least Squares Solutions ↗](https://people.duke.edu/~hpgavin/SystemID/References/Golub%2BReinsch-NM-1970.pdf) · 1970　先看奇异值分解，再读最小二乘解的构造。跟踪观测在各个奇异方向上的分量如何进入解。
+
+[按问题对照阅读](../../paper-guide.md#papers-math-linear-algebra)
 
 ## 前置知识
 

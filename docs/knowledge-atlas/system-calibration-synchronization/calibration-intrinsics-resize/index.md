@@ -1,4 +1,5 @@
 ---
+title: "图像缩放后，像素内参也必须缩放"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 把 640×480 图像缩成一半，却沿用原内参，投影点会落到错误像素。
 </div>
+
+[范式论文 · 2000 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-calibration-intrinsics-resize)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；使用正文定义的理想坐标缩放规则。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;缩放一半后的内参&quot;,&quot;caption&quot;:&quot;教学示意，非实测；使用正文定义的理想坐标缩放规则。&quot;,&quot;values&quot;:[[250,0,160],[0,250,120],[0,0,1]],&quot;row_labels&quot;:[&quot;u 齐次项&quot;,&quot;v 齐次项&quot;,&quot;齐次尺度&quot;],&quot;column_labels&quot;:[&quot;X/Z&quot;,&quot;Y/Z&quot;,&quot;常数 1&quot;],&quot;note&quot;:&quot;前两行非零项按像素标度解释，底行是无量纲齐次规则；颜色不代表标定置信度。&quot;}"></div>
+
 - 焦距项和主点项一起缩半，底部的 1 不缩放。
 - 真实重采样库可能采用不同像素中心规则，应通过实际坐标映射验证而非机械套数值。
 
@@ -118,6 +123,37 @@ hide:
 从 160 变成 140 px；裁剪平移原点，不应把 fx 再减 20。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2000</p>
+
+## 6 · 带着问题读论文
+
+[A Flexible New Technique for Camera Calibration ↗](https://doi.org/10.1109/34.888718)
+
+**原文看哪里**　沿平面标定板的多视角单应矩阵追踪内参初值，再看非线性优化用哪些图像残差修正参数。
+
+<div class="field-task"><b>迁移练习</b><p>按像素坐标直接乘 0.5 的约定缩图，分别缩放焦距与主点。用同一空间点核对新投影是否等于原像素坐标的一半。</p></div>
+
+**结论边界**　重投影误差依赖标定板几何与采样视角。验证米制尺度时仍需独立已知长度。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace how homographies of a planar target initialize intrinsics, then identify the image residuals used in nonlinear refinement.
+
+**Try**　Use a direct 0.5 pixel-coordinate scaling convention. Scale focal lengths and the principal point, then verify that one 3D point projects to half its original coordinates.
+
+**Scope**　Reprojection error depends on target geometry and sampled views. Check metric scale against a separate known length.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-system-calibration-synchronization)
 
 </section>
 

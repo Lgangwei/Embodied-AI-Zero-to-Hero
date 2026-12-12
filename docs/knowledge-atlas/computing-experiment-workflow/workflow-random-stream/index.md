@@ -1,4 +1,5 @@
 ---
+title: "随机种子固定的是生成过程的一部分"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 相同 seed 后多调用一次随机数，后续场景就可能全部移位；seed 不是一张结果保证书。
 </div>
+
+[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-workflow-random-stream)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；序列人为指定。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;一次额外调用让序列错位&quot;,&quot;caption&quot;:&quot;教学示意，非实测；序列人为指定。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;A 直接取目标&quot;,&quot;lines&quot;:[&quot;第 1 项 0.2 → 目标 1&quot;,&quot;第 2 项 0.8 → 目标 2&quot;]},{&quot;title&quot;:&quot;B 先消耗一项&quot;,&quot;lines&quot;:[&quot;第 1 项 0.2 → 日志&quot;,&quot;第 2 项 0.8 → 目标 1&quot;,&quot;第 3 项 0.4 → 目标 2&quot;]}]}"></div>
+
 - 错位来自状态消耗，不是随机数失去随机性。
 - 本图只解释一个串行生成器，未描述并行调度影响。
 
@@ -107,6 +112,37 @@ hide:
 这样改变数据加载随机调用时，环境扰动序列不必跟着移位，便于归因。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2017</p>
+
+## 6 · 带着问题读论文
+
+[Deep Reinforcement Learning that Matters ↗](https://arxiv.org/abs/1709.06560)
+
+**原文看哪里**　比较文中不同随机种子和超参数下的强化学习结果，区分训练波动和算法差异。
+
+<div class="field-task"><b>迁移练习</b><p>先画出环境复位与策略采样共用一条随机序列的顺序。插入一次额外采样，标出哪次复位先受影响，再设计分开的随机流。</p></div>
+
+**结论边界**　文中任务的方差不能直接用来确定另一个机器人任务需要多少次重复。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Compare reinforcement learning results across random seeds and hyperparameters to distinguish run variation from algorithm differences.
+
+**Try**　Sketch a shared random stream for resets and policy sampling. Insert an extra draw, mark the first affected reset, then design separate streams.
+
+**Scope**　Variance on these tasks does not determine how many runs a different robot task requires.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-computing-experiment-workflow)
 
 </section>
 

@@ -1,4 +1,5 @@
 ---
+title: "技能先检查前置条件，再验证实际效果"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 “抓取成功”不是执行了抓取函数，而是物体状态真的发生了所需变化。
 </div>
+
+[范式论文 · 2020 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-tamp-precondition-effect)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学抓取状态更新。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;技能合同的三个门&quot;,&quot;caption&quot;:&quot;教学抓取状态更新。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;前置检查&quot;,&quot;detail&quot;:&quot;手空且可达&quot;},{&quot;label&quot;:&quot;执行技能&quot;,&quot;detail&quot;:&quot;发出抓取命令&quot;},{&quot;label&quot;:&quot;效果检测&quot;,&quot;detail&quot;:&quot;持有结果为0&quot;},{&quot;label&quot;:&quot;状态更新&quot;,&quot;detail&quot;:&quot;不声明holding成功&quot;}]}"></div>
+
 - 最后一格依赖效果检测，而不是只依赖执行调用结束。
 - 符号合同不包含完整接触动力学，需要低层验证。
 
@@ -107,6 +112,37 @@ hide:
 不能；需补几何检查或显式处理未知，否则把不确定性伪装成可执行性。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2020</p>
+
+## 6 · 带着问题读论文
+
+[PDDLStream: Integrating Symbolic Planners and Blackbox Samplers via Optimistic Adaptive Planning ↗](https://ojs.aaai.org/index.php/ICAPS/article/view/6739)
+
+**原文看哪里**　从抓取任务找一条符号动作，再找到为它提供具体姿态或轨迹的采样器。看规划器怎样利用采样得到的事实。
+
+<div class="field-task"><b>迁移练习</b><p>写出拿起杯子前必须成立的两个条件和动作后的一个可观察变化，再标出哪项来自几何检查。</p></div>
+
+**结论边界**　规划中的可行性依赖采样器与模型。有限次采样失败不能证明不存在可行解。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Pair a symbolic pick action with a sampler that supplies a pose or trajectory. Trace how the planner uses a certified fact.
+
+**Try**　Write two preconditions for picking up a cup and one observable effect. Identify the fact that requires a geometric check.
+
+**Scope**　Feasibility depends on the sampler and model. A finite sequence of failed samples cannot rule out a solution.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-planning-task-and-motion)
 
 </section>
 

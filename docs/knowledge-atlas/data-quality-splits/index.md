@@ -1,4 +1,5 @@
 ---
+title: "数据质量、覆盖与无泄漏切分"
 hide:
   - toc
 ---
@@ -60,6 +61,13 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [Leakage and the Reproducibility Crisis in ML-based Science ↗](https://arxiv.org/abs/2207.07048) · 2022　查找文中的泄漏分类，分别追踪样本相关性和预处理统计量如何让测试信息进入训练。
+- [DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset ↗](https://arxiv.org/abs/2403.12945) · 2024　先读表 I 对场景的定义，再找固定 7,000 条轨迹、改变场景多样性的对照。比较采集量与覆盖面的作用。
+
+[按问题对照阅读](../../paper-guide.md#papers-data-quality-splits)
 
 ## 前置知识
 

@@ -1,4 +1,5 @@
 ---
+title: "有用的技能还必须在当前状态可做"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 最符合语言的动作，可能恰好是当前机器人做不到的动作。
 </div>
+
+[范式论文 · 2022 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-tamp-affordance-ranking)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学SayCan式候选评分。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;语言高分被低可执行性抵消&quot;,&quot;caption&quot;:&quot;教学SayCan式候选评分。&quot;,&quot;labels&quot;:[&quot;A语言&quot;,&quot;A组合&quot;,&quot;B语言&quot;,&quot;B组合&quot;],&quot;values&quot;:[0.9,0.09,0.6,0.48],&quot;axis_label&quot;:&quot;题设分数（0–1）&quot;,&quot;note&quot;:&quot;A affordance=0.1，B=0.8；组合分不是已校准任务成功率。&quot;}"></div>
+
 - A语言分更高，组合分却更低，排序反转来自当前可执行性。
 - 柱状图没有证明分数校准，也没有考虑完整长程依赖。
 
@@ -119,6 +124,37 @@ hide:
 不能一般这样解释；需要明确概率语义与条件独立等假设，否则只当组合评分。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2022</p>
+
+## 6 · 带着问题读论文
+
+[Do As I Can, Not As I Say: Grounding Language in Robotic Affordances ↗](https://arxiv.org/abs/2204.01691)
+
+**原文看哪里**　看 SayCan 怎样把语言给出的任务相关性和技能价值函数估计的可执行性合并，再选择下一步技能。
+
+<div class="field-task"><b>迁移练习</b><p>给两个技能分别打语言分 0.9、0.5 和可行性分 0.2、0.8。相乘后检查首选是否改变。</p></div>
+
+**结论边界**　技能得分用于排序。选择一个技能后仍需要观测它是否真正完成。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow how SayCan combines language relevance with a value estimate of skill feasibility to select the next skill.
+
+**Try**　Assign relevance scores of 0.9 and 0.5 and feasibility scores of 0.2 and 0.8. Multiply each pair and inspect the ranking.
+
+**Scope**　The score ranks skills. Completion must still be observed after the selected skill runs.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-planning-task-and-motion)
 
 </section>
 

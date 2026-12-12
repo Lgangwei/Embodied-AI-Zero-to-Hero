@@ -1,4 +1,5 @@
 ---
+title: "可实现性要先于外观相似"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 模仿得像但两根机器人手指互相穿过，不是有效控制目标。
 </div>
+
+[范式论文 · 2025 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-dex-constraint-projection)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学候选准入检查。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;单关节合法与整体合法分开&quot;,&quot;caption&quot;:&quot;教学候选准入检查。&quot;,&quot;values&quot;:[[0,0],[1,1]],&quot;row_labels&quot;:[&quot;原目标&quot;,&quot;逐项clip后&quot;],&quot;column_labels&quot;:[&quot;关节1在界内&quot;,&quot;关节2在界内&quot;],&quot;note&quot;:&quot;矩阵只显示限位；自碰撞没有被这两列证明。&quot;}"></div>
+
 - 第二行全为1仅表示限位通过。
 - 图刻意没有自碰撞列，提醒读者证据缺失不能当通过。
 
@@ -117,6 +122,37 @@ hide:
 不宜；需要记录修正与残差，否则模型可能学习被破坏的动作语义。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2025</p>
+
+## 6 · 带着问题读论文
+
+[SPIDER: Scalable Physics-Informed Dexterous Retargeting ↗](https://arxiv.org/abs/2511.09484)
+
+**原文看哪里**　在流程图中分开人类运动给出的任务参考和采样求解器产生的机器人轨迹。找出物理约束在哪一步影响候选。
+
+<div class="field-task"><b>迁移练习</b><p>给两条几何误差相近的轨迹增加接触与物体跟踪检查。找出第一帧穿透、滑移或丢失接触的位置。</p></div>
+
+**结论边界**　物理求解生成的轨迹和可根据新观测纠错的部署策略是两类输出。还要单独检查执行偏差。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Separate the task reference from human motion and the robot trajectory produced by sampling. Locate where physics changes the candidates.
+
+**Try**　Check contact and object tracking on two trajectories with similar geometric error. Identify the first penetration, slip or lost contact.
+
+**Scope**　A physics-based trajectory and a feedback policy are different outputs. Execution errors need their own evaluation.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-task-dexterity-teleoperation)
 
 </section>
 

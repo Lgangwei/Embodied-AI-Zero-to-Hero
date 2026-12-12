@@ -54,6 +54,8 @@ Python, NumPy, and tensor shapes · 本页拆成 **4 个小知识点**。
 <figcaption>教学示意，非实测；数值对应算例 q。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;行是时间，列是关节&quot;,&quot;caption&quot;:&quot;教学示意，非实测；数值对应算例 q。&quot;,&quot;values&quot;:[[0,1],[1,2],[2,3]],&quot;row_labels&quot;:[&quot;0 s&quot;,&quot;1 s&quot;,&quot;2 s&quot;],&quot;column_labels&quot;:[&quot;关节 1&quot;,&quot;关节 2&quot;],&quot;note&quot;:&quot;每格单位 rad；颜色编码角度大小，不表示误差或置信度。&quot;}"></div>
+
 - 沿一列向下读是单关节随时间变化，沿一行读是同一时刻的状态。
 - 矩阵没有给出速度或插值方式，不能直接当作可执行轨迹。
 
@@ -88,6 +90,10 @@ q[2,0] 和 q[:,0] 分别是什么？
 前者是第三时刻第一关节的 2 rad；后者是该关节的整条轨迹 [0,1,2] rad。
 
 </details>
+
+**范式论文 · 2020**　[Array Programming with NumPy ↗](https://arxiv.org/abs/2006.10256)
+
+对照图 1f，在三行两列的关节表上先圈出要消去的轴。沿时间取均值后，应留下几个量，各代表哪个关节？ [查看导读与适用范围](../numpy-axis-semantics/index.md#lesson-paper)
 
 **原始资料：**[NumPy fundamentals](https://numpy.org/doc/stable/user/basics.html)
 
@@ -125,6 +131,8 @@ q[2,0] 和 q[:,0] 分别是什么？
 <figcaption>教学示意，非实测；显示 q-b 的结果。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;共享零位后的两帧角度&quot;,&quot;caption&quot;:&quot;教学示意，非实测；显示 q-b 的结果。&quot;,&quot;values&quot;:[[0,1],[2,3]],&quot;row_labels&quot;:[&quot;时刻 1&quot;,&quot;时刻 2&quot;],&quot;column_labels&quot;:[&quot;关节 1&quot;,&quot;关节 2&quot;],&quot;note&quot;:&quot;每列减去 1 rad，格子和颜色表示结果角度 rad。&quot;}"></div>
+
 - 两行复用同一零位，不是把第一行与第二行互减。
 - 图中结果正确依赖零位按关节排序；广播本身不能检查关节名称。
 
@@ -158,6 +166,10 @@ q[2,0] 和 q[:,0] 分别是什么？
 不能，末轴 3 与 4 不相等且都不是 1；若想每行减一个数，需要把后者写成 (4,1)。
 
 </details>
+
+**范式论文 · 2020**　[Array Programming with NumPy ↗](https://arxiv.org/abs/2006.10256)
+
+把图 1e 的广播改成加偏置。将本课偏置改为 (1, 2)，分别排成一行和一列，比较第二行第一列的读数，辨认偏置是按关节还是按时刻生效。 [查看导读与适用范围](../numpy-broadcast-alignment/index.md#lesson-paper)
 
 **原始资料：**[NumPy broadcasting](https://numpy.org/doc/stable/user/basics.broadcasting.html)
 
@@ -195,6 +207,8 @@ q[2,0] 和 q[:,0] 分别是什么？
 <figcaption>教学示意，非实测；毫米已转换为米。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;换算后的有效深度&quot;,&quot;caption&quot;:&quot;教学示意，非实测；毫米已转换为米。&quot;,&quot;labels&quot;:[&quot;500 mm&quot;,&quot;1000 mm&quot;,&quot;1500 mm&quot;],&quot;values&quot;:[0.5,1,1.5],&quot;axis_label&quot;:&quot;深度 (m)&quot;,&quot;note&quot;:&quot;三根柱只表示量纲换算，不表示传感器精度。&quot;}"></div>
+
 - 输入数字减少 1000 倍，但描述的物理距离没有改变。
 - 柱高不能告诉你深度噪声或量程边界，这些需要额外规格。
 
@@ -229,6 +243,10 @@ q[2,0] 和 q[:,0] 分别是什么？
 不可以；0 乘比例仍为 0，但缺失语义必须由有效性掩码保留，不能创造相机原点上的障碍物。
 
 </details>
+
+**范式论文 · 2020**　[Array Programming with NumPy ↗](https://arxiv.org/abs/2006.10256)
+
+找出图 1a 中的 dtype。把 500 mm 先转成浮点数，再除以 1000。哪一步改变了数值类型，哪一步才把读数换成米？ [查看导读与适用范围](../numpy-dtype-physical-unit/index.md#lesson-paper)
 
 **原始资料：**[NumPy dtype objects](https://numpy.org/doc/stable/reference/arrays.dtypes.html)
 
@@ -266,6 +284,8 @@ q[2,0] 和 q[:,0] 分别是什么？
 <figcaption>教学示意，非实测；展示两次赋值后的数组。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;最后状态不同，源于所有权&quot;,&quot;caption&quot;:&quot;教学示意，非实测；展示两次赋值后的数组。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;共享缓冲区&quot;,&quot;lines&quot;:[&quot;a = [9,2,3]&quot;,&quot;v = [9,2]&quot;,&quot;v[0] 写回 a[0]&quot;]},{&quot;title&quot;:&quot;独立副本&quot;,&quot;lines&quot;:[&quot;c = [1,8]&quot;,&quot;c[1] 不改变 a[1]&quot;,&quot;复制发生在 a 被改动之前&quot;]}]}"></div>
+
 - v 与 a 的首项一起变成 9，说明共享不是逐帧同步算法。
 - 副本图不代表复制没有成本；大图像仍需评估内存和吞吐。
 
@@ -289,6 +309,10 @@ q[2,0] 和 q[:,0] 分别是什么？
 后续覆盖缓冲区可能令多帧都变成最后一帧；采集时复制或使用不可变快照才能保留历史。
 
 </details>
+
+**范式论文 · 2020**　[Array Programming with NumPy ↗](https://arxiv.org/abs/2006.10256)
+
+按图 1b 与 1c 分别用切片和整数数组取前两个元素。把结果的首元素改成 9，检查原始观测和副本中各自发生了什么。 [查看导读与适用范围](../numpy-copy-aliasing/index.md#lesson-paper)
 
 **原始资料：**[NumPy copies and views](https://numpy.org/doc/stable/user/basics.copies.html)
 

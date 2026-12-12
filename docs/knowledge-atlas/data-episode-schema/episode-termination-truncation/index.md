@@ -1,4 +1,5 @@
 ---
+title: "终止与截断：回合结束为什么不同"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 任务已经结束与只是评估预算耗尽不同，后续是否还有价值会影响学习目标。
 </div>
+
+[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-episode-termination-truncation)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ episode、价值估计
 <figcaption>固定r、γ与下一状态估值的教学比较。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;两类结束产生不同学习目标&quot;,&quot;caption&quot;:&quot;固定r、γ与下一状态估值的教学比较。&quot;,&quot;labels&quot;:[&quot;真正终止&quot;,&quot;外部截断&quot;],&quot;values&quot;:[1,5.5],&quot;axis_label&quot;:&quot;价值目标（教学奖励分）&quot;,&quot;note&quot;:&quot;外部截断假定原任务仍可继续；不是所有时间限制的统一规则。&quot;}"></div>
+
 - 差值来自是否保留下一状态的估计价值。
 - 图不代表截断回合实际获得了额外奖励。
 
@@ -117,6 +122,37 @@ episode、价值估计
 按有限时域任务建模，包含剩余时间；不能把它无条件当作外部截断继续bootstrap。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2017</p>
+
+## 6 · 带着问题读论文
+
+[Time Limits in Reinforcement Learning ↗](https://arxiv.org/abs/1712.00378)
+
+**原文看哪里**　区分带倒计时的有限时域任务和为便于采样而强制复位的持续任务。追踪两者在最后一条转移上如何计算后续价值。
+
+<div class="field-task"><b>迁移练习</b><p>对奖励 1、折扣 0.9、后继价值 5 的记录，分别填入自然终止和采样截断的目标值，解释差出的 4.5 分。</p></div>
+
+**结论边界**　是否保留后续价值取决于任务语义与可用的末状态。复位后的新观测属于下一回合。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Compare a finite-horizon task with a continuing task reset for sampling. Trace the continuation value on each final transition.
+
+**Try**　For reward 1, discount 0.9 and next value 5, compute both the terminal and cutoff targets. Account for the 4.5-point difference.
+
+**Scope**　Continuation depends on task semantics and a valid final state. The observation after reset belongs to the next episode.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-data-episode-schema)
 
 </section>
 

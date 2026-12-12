@@ -1,4 +1,5 @@
 ---
+title: "Transformer 与多模态表示"
 hide:
   - toc
 ---
@@ -90,6 +91,13 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [Attention Is All You Need ↗](https://arxiv.org/abs/1706.03762) · 2017　结合图 2 和公式 1 跟踪查询与键如何生成权重，再看权重在哪个轴上混合值向量。回到图 1 区分三类注意力。
+- [PaLM-E: An Embodied Multimodal Language Model ↗](https://arxiv.org/abs/2303.03378) · 2023　查找 Token embedding space，沿传感器输入、连续向量、与词嵌入交错的序列追踪数据流。
+
+[按问题对照阅读](../../paper-guide.md#papers-learning-transformers-multimodal)
 
 ## 前置知识
 

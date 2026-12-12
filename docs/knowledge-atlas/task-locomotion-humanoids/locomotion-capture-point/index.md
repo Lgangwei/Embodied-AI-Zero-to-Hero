@@ -1,4 +1,5 @@
 ---
+title: "捕获点把重心速度也纳入平衡判断"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 同样站在脚中心，身体向前冲得越快，可能越需要把脚迈向前方。
 </div>
+
+[范式论文 · 2006 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-locomotion-capture-point)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学同原点向量，第三箭头为前两项之和。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;vectors&quot;,&quot;title&quot;:&quot;位置项与速度项形成捕获点&quot;,&quot;caption&quot;:&quot;教学同原点向量，第三箭头为前两项之和。&quot;,&quot;unit&quot;:&quot;m&quot;,&quot;vectors&quot;:[{&quot;label&quot;:&quot;位置x&quot;,&quot;x&quot;:0.05,&quot;y&quot;:0},{&quot;label&quot;:&quot;速度贡献v/ω&quot;,&quot;x&quot;:0.1,&quot;y&quot;:0},{&quot;label&quot;:&quot;捕获点ξ&quot;,&quot;x&quot;:0.15,&quot;y&quot;:0}],&quot;note&quot;:&quot;三个箭头共起点；是数值分解，不是三只脚或三个实体位置。&quot;}"></div>
+
 - 第三箭头更长，说明速度让所需恢复位置越过当前静态投影。
 - 图没有落脚约束或接触力限制，不能当完整步态规划器。
 
@@ -118,6 +123,37 @@ hide:
 −0.05 m；速度方向改变把捕获点移向另一侧，结果仍依赖LIP假设。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2006</p>
+
+## 6 · 带着问题读论文
+
+[Capture Point: A Step toward Humanoid Push Recovery ↗](https://doi.org/10.1109/ICHR.2006.321385)
+
+**原文看哪里**　比较质心位置相同、速度不同的两种状态。从简化倒立摆出发，追踪为什么恢复平衡可能需要跨出一步。
+
+<div class="field-task"><b>迁移练习</b><p>固定质心高度和位置，分别代入正、负水平速度。画出两次捕获点相对支撑脚的方向。</p></div>
+
+**结论边界**　捕获点取决于动力学假设，真实落脚还受到步长、地面接触和关节限制。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Compare states with equal center-of-mass positions but different velocities. Trace why the simplified pendulum may need a recovery step.
+
+**Try**　Hold height and position fixed and reverse horizontal velocity. Draw both capture points relative to the support foot.
+
+**Scope**　Capture depends on model assumptions. Foot placement also depends on reach, contact and joint limits.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-task-locomotion-humanoids)
 
 </section>
 

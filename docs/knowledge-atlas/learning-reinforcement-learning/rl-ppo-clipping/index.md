@@ -1,4 +1,5 @@
 ---
+title: "PPO裁剪：限制目标的更新激励"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 同一批轨迹反复优化可能让新策略偏离采集策略太多，PPO用保守代理目标抑制部分过大变化的收益。
 </div>
+
+[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-rl-ppo-clipping)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>A=2、ε=0.2的教学目标函数。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;正优势下PPO代理收益的平台&quot;,&quot;caption&quot;:&quot;A=2、ε=0.2的教学目标函数。&quot;,&quot;x_label&quot;:&quot;新旧动作概率比ρ（无量纲）&quot;,&quot;y_label&quot;:&quot;代理目标项（教学奖励分）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;min(ρA,clip(ρ)A)&quot;,&quot;points&quot;:[[0.5,1],[0.8,1.6],[1,2],[1.2,2.4],[1.4,2.4],[1.6,2.4]]}]}"></div>
+
 - ρ大于1.2后正优势代理项出现平台。
 - 平台不意味着真实概率比被锁住，也不代表真实任务回报不再变化。
 
@@ -121,6 +126,37 @@ hide:
 未裁剪项−2.8，裁剪项−2.4，取较小者−2.8；不能无论优势符号都直接用裁剪值。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2017</p>
+
+## 6 · 带着问题读论文
+
+[Proximal Policy Optimization Algorithms ↗](https://arxiv.org/abs/1707.06347)
+
+**原文看哪里**　在裁剪替代目标中先固定优势符号，分别画出新旧策略概率比与两项取小值后的目标。
+
+<div class="field-task"><b>迁移练习</b><p>用概率比 1.4、裁剪半宽 0.2，分别代入优势 2 和 −2，逐项计算取小值后哪一侧仍有梯度。</p></div>
+
+**结论边界**　裁剪改变样本对优化目标的激励。它没有给整条策略的变化幅度提供硬约束。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Fix the sign of the advantage and plot the clipped surrogate against the new-to-old policy probability ratio.
+
+**Try**　For ratio 1.4 and clip width 0.2, substitute advantages 2 and −2. Compute both terms and identify which case retains a gradient after taking the minimum.
+
+**Scope**　Clipping alters each sample’s optimization incentive. It imposes no hard bound on the entire policy change.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-reinforcement-learning)
 
 </section>
 

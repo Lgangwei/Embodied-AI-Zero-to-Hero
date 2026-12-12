@@ -1,4 +1,5 @@
 ---
+title: "位置信息：交换顺序为什么不该无所谓"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 “先开门再走”和“先走再开门”包含相同词，但顺序会改变行动含义。
 </div>
+
+[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-transformer-position-information)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ token向量、正弦与余弦
 <figcaption>二维教学位置编码，不是某模型的完整位置实现。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;同一内容加上不同位置向量&quot;,&quot;caption&quot;:&quot;二维教学位置编码，不是某模型的完整位置实现。&quot;,&quot;values&quot;:[[1,1],[1.8414709848,0.5403023059]],&quot;row_labels&quot;:[&quot;位置0&quot;,&quot;位置1&quot;],&quot;column_labels&quot;:[&quot;特征1&quot;,&quot;特征2&quot;],&quot;note&quot;:&quot;单元为内容向量加位置向量后的无量纲数值；颜色不表示时间距离。&quot;}"></div>
+
 - 内容相同但两行不同，差异由位置信息产生。
 - 二维示意不能证明真实模型已理解语言的时间逻辑。
 
@@ -117,6 +122,37 @@ token向量、正弦与余弦
 不是，它是token位置索引；时间序列若需要真实采样间隔，必须另外编码或定义。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2017</p>
+
+## 6 · 带着问题读论文
+
+[Attention Is All You Need ↗](https://arxiv.org/abs/1706.03762)
+
+**原文看哪里**　结合图 2 和公式 1 跟踪查询与键如何生成权重，再看权重在哪个轴上混合值向量。回到图 1 区分三类注意力。
+
+<div class="field-task"><b>迁移练习</b><p>把同一内容向量放在第 0 和第 1 位，分别加上对应正弦位置编码。圈出由位置引入的差值。</p></div>
+
+**结论边界**　原文的主要任务是机器翻译。机器人使用的视觉序列与掩码要依据可见信息重新设计。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace how queries and keys produce weights in Figure 2 and Equation 1. Identify the axis mixing values and locate the three attention roles in Figure 1.
+
+**Try**　Place identical content at positions 0 and 1. Add sinusoidal encodings and identify differences due to position alone.
+
+**Scope**　The main experiments concern translation. Robot vision sequences and masks depend on what observations are available.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-transformers-multimodal)
 
 </section>
 

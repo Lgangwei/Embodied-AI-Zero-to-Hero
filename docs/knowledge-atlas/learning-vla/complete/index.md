@@ -64,6 +64,8 @@ Vision-language-action policies · 本页拆成 **4 个小知识点**。
 <figcaption>教学测试设计，不是OpenVLA已测性能。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;固定视觉场景，只改变语言条件&quot;,&quot;caption&quot;:&quot;教学测试设计，不是OpenVLA已测性能。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;指令A&quot;,&quot;lines&quot;:[&quot;拿红杯&quot;,&quot;相同视觉：红左蓝右&quot;,&quot;预期目标：左侧红杯&quot;]},{&quot;title&quot;:&quot;指令B&quot;,&quot;lines&quot;:[&quot;拿蓝杯&quot;,&quot;相同视觉：红左蓝右&quot;,&quot;预期目标：右侧蓝杯&quot;]}]}"></div>
+
 - 两个面板只让指令变化，便于归因目标选择差异。
 - 预期目标是任务标签，不是模型已经产生的真实结果。
 
@@ -87,6 +89,10 @@ Vision-language-action policies · 本页拆成 **4 个小知识点**。
 不能；多个因素混在一起，应固定其他因素再检验语言干预。
 
 </details>
+
+**范式论文 · 2023**　[RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control ↗](https://arxiv.org/abs/2307.15818)
+
+固定红杯和蓝杯图像，只交换指令中的颜色。分别记录选中对象与最终抓取结果，区分指令理解和操作失败。 [查看导读与适用范围](../vla-language-conditioning/index.md#lesson-paper)
 
 **原始资料：**[OpenVLA: Vision-Language-Action Model](https://openvla.github.io/)
 
@@ -124,6 +130,8 @@ VLA输出不是可以无条件直连电机的命令；它必须经过训练数�
 <figcaption>教学接口链，不授权硬件运动。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;从模型输出到有资格的控制请求&quot;,&quot;caption&quot;:&quot;教学接口链，不授权硬件运动。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;模型输出&quot;,&quot;detail&quot;:&quot;示例z=0.5&quot;},{&quot;label&quot;:&quot;解码与反归一化&quot;,&quot;detail&quot;:&quot;还原为0.025 m&quot;},{&quot;label&quot;:&quot;本体接口检查&quot;,&quot;detail&quot;:&quot;坐标、模式、夹爪&quot;},{&quot;label&quot;:&quot;安全门与控制器&quot;,&quot;detail&quot;:&quot;拒绝无资格请求&quot;}]}"></div>
+
 - 反归一化位于模型与物理接口之间，不能省略。
 - 最后一个节点表示检查职责，不表示认证安全已经成立。
 
@@ -147,6 +155,10 @@ VLA输出不是可以无条件直连电机的命令；它必须经过训练数�
 不能；归一化范围合法并不保证反变换后的单位与尺度适合目标机器人。
 
 </details>
+
+**范式论文 · 2024**　[OpenVLA: An Open-Source Vision-Language-Action Model ↗](https://arxiv.org/abs/2406.09246)
+
+写出动作词元到档号、档中心、物理单位的逆变换。把同一归一化值放进两套位移范围，对比目标位置。 [查看导读与适用范围](../vla-action-decoding-contract/index.md#lesson-paper)
 
 **原始资料：**[OpenVLA Repository: Action Unnormalization](https://github.com/openvla/openvla)
 
@@ -184,6 +196,8 @@ VLA输出不是可以无条件直连电机的命令；它必须经过训练数�
 <figcaption>教学时序，不是OpenVLA基准延迟。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;慢策略与快执行回路并存&quot;,&quot;caption&quot;:&quot;教学时序，不是OpenVLA基准延迟。&quot;,&quot;unit&quot;:&quot;ms&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;策略参考保持&quot;,&quot;start&quot;:0,&quot;end&quot;:100},{&quot;label&quot;:&quot;低层第1周期&quot;,&quot;start&quot;:0,&quot;end&quot;:2},{&quot;label&quot;:&quot;低层第2周期&quot;,&quot;start&quot;:2,&quot;end&quot;:4},{&quot;label&quot;:&quot;下次策略更新&quot;,&quot;start&quot;:100,&quot;end&quot;:101}],&quot;note&quot;:&quot;仅画前两个低层周期；其余48次省略，策略更新时间只作示例。&quot;}"></div>
+
 - 快回路可以重复跟踪旧参考，不代表视觉信息同样新鲜。
 - 图没有独立保护链实现，不能作为部署安全证明。
 
@@ -219,6 +233,10 @@ VLA暂时无新输出，底层是否自动知道应该安全保持还是停止�
 不能假定；失联行为必须由明确控制协议与风险评估定义。
 
 </details>
+
+**范式论文 · 2023**　[RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control ↗](https://arxiv.org/abs/2307.15818)
+
+把 RT-2 解码出的动作接到课堂低层回路。100 ms 内有多少个 2 ms 控制周期？标出哪些周期能获得新图像决策。 [查看导读与适用范围](../vla-hierarchical-closed-loop/index.md#lesson-paper)
 
 **原始资料：**[OpenVLA: Inference and Robot Deployment](https://github.com/openvla/openvla)
 
@@ -256,6 +274,8 @@ VLA暂时无新输出，底层是否自动知道应该安全保持还是停止�
 <figcaption>人为构造的教学成功计数，不属于任何真实VLA实验。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;适配结果按条件拆开报告&quot;,&quot;caption&quot;:&quot;人为构造的教学成功计数，不属于任何真实VLA实验。&quot;,&quot;values&quot;:[[6,2],[8,3]],&quot;row_labels&quot;:[&quot;适配前&quot;,&quot;适配后&quot;],&quot;column_labels&quot;:[&quot;已见条件&quot;,&quot;未见条件&quot;],&quot;note&quot;:&quot;每格分母均为10回合；颜色是成功数，不包含置信区间或显著性结论。&quot;}"></div>
+
 - 按列比较相同条件，避免把场景难度变化当作模型提升。
 - 不能将教学数值转述为OpenVLA作者报告或本仓库实测。
 
@@ -289,6 +309,10 @@ VLA暂时无新输出，底层是否自动知道应该安全保持还是停止�
 不能；必须明确未见场景划分并独立评估，且报告失败与样本量。
 
 </details>
+
+**范式论文 · 2024**　[OpenVLA: An Open-Source Vision-Language-Action Model ↗](https://arxiv.org/abs/2406.09246)
+
+按原文适配对照设计同任务、同初态的两组评测，分别报告常见和稀有条件的成功数与分母。 [查看导读与适用范围](../vla-adaptation-evaluation/index.md#lesson-paper)
 
 **原始资料：**[OpenVLA Paper: Fine-tuning and Evaluation](https://arxiv.org/abs/2406.09246)
 

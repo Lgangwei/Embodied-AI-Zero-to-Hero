@@ -1,4 +1,5 @@
 ---
+title: "Jacobian 每列是一个关节的局部影响"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 你想让末端向左一点，需要知道每个关节转一点会让末端朝哪边移动。
 </div>
+
+[范式论文 · 1985 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-kinematics-jacobian-columns)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；q1=0°、q2=90°。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;当前位形下的局部速度映射&quot;,&quot;caption&quot;:&quot;教学示意，非实测；q1=0°、q2=90°。&quot;,&quot;values&quot;:[[-0.7,-0.7],[1,0]],&quot;row_labels&quot;:[&quot;x 速度&quot;,&quot;y 速度&quot;],&quot;column_labels&quot;:[&quot;q1 速度&quot;,&quot;q2 速度&quot;],&quot;note&quot;:&quot;单元单位 m/rad；乘以 rad/s 得 m/s。负格子表示对应速度沿负方向。&quot;}"></div>
+
 - 第二列的 y 项为零，因此本位形中第二关节瞬时不改变末端 y。
 - 零项是局部结论，转过一段角度后一般会改变。
 
@@ -117,6 +122,37 @@ hide:
 取第二列乘 0.2，得到 (-0.14,0) m/s；不能读取第一行当作一个关节。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1985</p>
+
+## 6 · 带着问题读论文
+
+[Manipulability of Robotic Mechanisms ↗](https://doi.org/10.1177/027836498500400201)
+
+**原文看哪里**　从关节速度的单位球出发，观察雅可比映射如何把它变成末端速度椭球。最短轴指向最难运动的方向。
+
+<div class="field-task"><b>迁移练习</b><p>在直角构型中，每次只让一个关节以 1 rad/s 转动。画出两个末端速度向量，再与雅可比的两列逐一核对。</p></div>
+
+**结论边界**　可操作度描述当前姿态的局部运动能力。目标位置能否到达还取决于整条运动链及关节限制。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace how the Jacobian maps a unit ball of joint velocities into an end-effector velocity ellipsoid. Inspect its shortest axis.
+
+**Try**　At the right-angle pose, turn one joint at a time at 1 rad/s. Sketch the tip velocities and match them to the two Jacobian columns.
+
+**Scope**　Manipulability is local to a posture. Global reachability also depends on the chain and joint limits.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-robot-kinematics)
 
 </section>
 

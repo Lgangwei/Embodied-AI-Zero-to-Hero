@@ -1,4 +1,5 @@
 ---
+title: "普通接触可以推，不能凭空拉"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 物体离地时地面不能隔空支撑；贴着地面时也不需要由地面把它向下拉。
 </div>
+
+[范式论文 · 2014 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-contact-unilateral-constraint)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；省略落地冲击过程。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;分离与静止支撑是不同状态&quot;,&quot;caption&quot;:&quot;教学示意，非实测；省略落地冲击过程。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;尚未接触&quot;,&quot;lines&quot;:[&quot;g=0.01 m&quot;,&quot;Fn=0 N&quot;,&quot;只有重力时向下加速&quot;]},{&quot;title&quot;:&quot;静止支撑&quot;,&quot;lines&quot;:[&quot;g=0 m&quot;,&quot;Fn=1.962 N&quot;,&quot;支撑平衡重力&quot;]}]}"></div>
+
 - 有间隙时没有支撑力，零间隙时才可能出现正支撑。
 - 图省略冲击与变形，不能预测落地瞬间的力峰值。
 
@@ -107,6 +112,37 @@ hide:
 不能；两者乘积非零，意味着地面跨越间隙提供支撑，违反无黏附刚性接触模型。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2014</p>
+
+## 6 · 带着问题读论文
+
+[A direct method for trajectory optimization of rigid bodies through contact ↗](https://doi.org/10.1177/0278364913506757)
+
+**原文看哪里**　对照平面接触的互补约束，逐一标出间隙、法向接触力与切向摩擦分量，观察求解器如何选择接触状态。
+
+<div class="field-task"><b>迁移练习</b><p>画出物体悬空、刚好接触但未受压、压在桌上三种状态。为每种状态填入间隙和法向力，检查哪两种都允许零间隙。</p></div>
+
+**结论边界**　刚体接触模型有明确假设。软指垫的变形、接触面积和扭转摩擦需要额外建模。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace the planar complementarity constraints. Identify gap, normal load and tangential friction components, then follow how the solver selects contact modes.
+
+**Try**　Sketch separation, unloaded touching and loaded contact. Fill in the gap and normal force for each. Which two allow zero gap?
+
+**Scope**　The rigid-contact assumptions leave soft-pad deformation, patch area and torsional friction to separate models.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-robot-contact-friction)
 
 </section>
 

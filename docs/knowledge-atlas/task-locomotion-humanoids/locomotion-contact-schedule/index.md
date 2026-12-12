@@ -1,4 +1,5 @@
 ---
+title: "摆动相与支撑相遵守不同约束"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 脚在空中和脚踩地时，能施加的力与运动规律不同。
 </div>
+
+[范式论文 · 2019 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-locomotion-contact-schedule)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学接触时序，不是步态推荐。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;计划接触与迟到接触的差异&quot;,&quot;caption&quot;:&quot;教学接触时序，不是步态推荐。&quot;,&quot;unit&quot;:&quot;s&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;左脚计划支撑&quot;,&quot;start&quot;:0,&quot;end&quot;:0.6},{&quot;label&quot;:&quot;右脚计划支撑&quot;,&quot;start&quot;:0.4,&quot;end&quot;:1},{&quot;label&quot;:&quot;右脚迟到支撑&quot;,&quot;start&quot;:0.7,&quot;end&quot;:1}],&quot;note&quot;:&quot;比较计划与一种异常情况；实际接触需传感器确认。&quot;}"></div>
+
 - 右脚迟到线与左脚线之间的空隙，是0.1 s潜在无支撑期。
 - 图不含冲击力或身体姿态，不能证明该异常一定或不会摔倒。
 
@@ -118,6 +123,37 @@ hide:
 不能；还需接触和受力证据，脚贴地不一定有显著支撑力。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2019</p>
+
+## 6 · 带着问题读论文
+
+[Learning agile and dynamic motor skills for legged robots ↗](https://arxiv.org/abs/1901.08652)
+
+**原文看哪里**　看 ANYmal 的执行器模型如何连接仿真训练与真机执行。对照策略给出的目标和真实关节响应。
+
+<div class="field-task"><b>迁移练习</b><p>画一个步态周期，为每只足标记接触和摆动区间。删掉摆动足错误承担的支撑力，再检查合力。</p></div>
+
+**结论边界**　四足机器人的验证结果不能直接外推到双足机器人。以下接触分析沿用本课模型。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow the ANYmal actuator model from simulation training to real execution. Compare policy targets with joint responses.
+
+**Try**　Mark stance and swing for each foot over a gait cycle. Remove any fictitious support from swing feet and recompute net force.
+
+**Scope**　Quadruped results need separate validation for a biped. The contact exercises use the course model.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-task-locomotion-humanoids)
 
 </section>
 

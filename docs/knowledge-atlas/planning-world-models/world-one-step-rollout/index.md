@@ -1,4 +1,5 @@
 ---
+title: "一步误差很小，也可能多步漂移"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 每次预测都偏一点，反复把预测当输入会把偏差带进未来。
 </div>
+
+[范式论文 · 2018 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-world-one-step-rollout)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学恒定偏差递推，不是模型实测。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;误差随rollout长度增长&quot;,&quot;caption&quot;:&quot;教学恒定偏差递推，不是模型实测。&quot;,&quot;x_label&quot;:&quot;预测步数（步）&quot;,&quot;y_label&quot;:&quot;位置误差（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;开放rollout误差&quot;,&quot;points&quot;:[[0,0],[1,0.1],[2,0.2],[3,0.3]]},{&quot;label&quot;:&quot;逐步真实输入误差&quot;,&quot;points&quot;:[[1,0.1],[2,0.1],[3,0.1]]}]}"></div>
+
 - 开放预测的误差曲线增长，逐步真实输入把历史误差重置。
 - 真实系统误差不一定平滑；这里连线只对应教学递推。
 
@@ -122,6 +127,37 @@ hide:
 不是；转移动力学可能放大或压缩误差，接触切换还可能产生突变。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2018</p>
+
+## 6 · 带着问题读论文
+
+[Learning Latent Dynamics for Planning from Pixels ↗](https://arxiv.org/abs/1811.04551)
+
+**原文看哪里**　沿 PlaNet 的观测更新与隐空间预测两条路径追踪状态。阅读规划伪代码，找出候选动作序列如何评分，以及实际返回哪一步。
+
+<div class="field-task"><b>迁移练习</b><p>用每步多走 0.1 m 的模型分别预测 1、5、10 步，比较每步补入真实状态和连续使用模型输出的误差。</p></div>
+
+**结论边界**　规划器在模型里比较未来。真实执行误差还取决于新观测如何修正状态。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace observation updates and latent predictions in PlaNet. Find how the planner scores candidate sequences and which action it returns.
+
+**Try**　Roll out a model overshooting by 0.1 m per step for 1, 5 and 10 steps. Compare state resets at every step with recursive predictions.
+
+**Scope**　The planner compares imagined futures. Real execution also depends on correcting the state with fresh observations.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-planning-world-models)
 
 </section>
 

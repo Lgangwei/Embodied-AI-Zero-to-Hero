@@ -1,4 +1,5 @@
 ---
+title: "成功标准要在看结果之前固定"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 “看起来完成”难以复查，评测需要别人拿同样日志也能算出同样结果。
 </div>
+
+[范式论文 · 2018 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-metric-success-definition)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学三个回合。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;从原始量到成功判定&quot;,&quot;caption&quot;:&quot;教学三个回合。&quot;,&quot;values&quot;:[[1,1,1],[2.5,1,0],[1.5,0,0]],&quot;row_labels&quot;:[&quot;回合1&quot;,&quot;回合2&quot;,&quot;回合3&quot;],&quot;column_labels&quot;:[&quot;误差cm&quot;,&quot;已释放&quot;,&quot;成功&quot;],&quot;note&quot;:&quot;误差列单位cm，后二列为1/0；成功需误差≤2且已释放。&quot;}"></div>
+
 - 第三行说明连续指标达标仍可能违反另一个任务条件。
 - 表格只是既定谓词的执行，不证明谓词覆盖所有真实需求。
 
@@ -118,6 +123,37 @@ hide:
 不能；这是不同评测协议，应明确重算全部方法或另报新协议结果。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2018</p>
+
+## 6 · 带着问题读论文
+
+[On Evaluation of Embodied Navigation Agents ↗](https://arxiv.org/abs/1807.06757)
+
+**原文看哪里**　找到 SPL 的成功指示量、最短路径长度与实际路径长度。先判断是否成功，再检查成功路径的效率。
+
+<div class="field-task"><b>迁移练习</b><p>给定目标距离阈值，分别考虑停在阈值内和仅路过阈值内。写出是否要求主动停止，再计算成功率。</p></div>
+
+**结论边界**　导航路径指标依赖任务定义。迁移到操作任务时，需要重新定义成功和代价。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Identify the success indicator, shortest path and actual path in SPL. Score success first and then the efficiency of successful paths.
+
+**Try**　Compare stopping inside the goal radius with merely passing through. Specify whether a stop is required before counting successes.
+
+**Scope**　Navigation metrics depend on the task. Manipulation needs its own definition of success and cost.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-eval-task-metrics)
 
 </section>
 

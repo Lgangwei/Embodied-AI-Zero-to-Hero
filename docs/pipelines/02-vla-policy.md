@@ -1,5 +1,7 @@
 # VLA 策略 / Vision-Language-Action Policy
 
+[OpenVLA](https://arxiv.org/abs/2406.09246) · [论文导读与练习](../paper-guide.md#papers-lab-02-vla-policy) · [Paper guide and exercise](../paper-guide-en.md#papers-lab-02-vla-policy)
+
 <a id="learn-english-contract" data-tree-zh="英文合同"></a>
 
 ## English contract

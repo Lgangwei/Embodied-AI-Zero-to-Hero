@@ -1,5 +1,7 @@
 # VLA 数据组织：从一段演示到可信训练样本
 
+[论文导读与练习 · DROID 的逐帧记录和轨迹标注](paper-guide.md#papers-lab-21-vla-dataset-organization)
+
 **更新与来源核查：2026-11-15。** 本页重写旧版时间对齐、图像布局和归一化示例，提供与框架分离的数据合同。字段表是教学建议，不冒充某一框架的原样 schema；本轮未执行 LeRobot 数据转换或 GPU 训练。
 
 先修：[机器学习与数据划分](learning-core/01-machine-learning.md)、[模仿学习](learning-core/05-imitation.md)。后续：[VLA 系统课](learning-core/09-vla-systems.md)、[SmolVLA 微调](28-smolvla-gpu-finetuning-runbook.md)。

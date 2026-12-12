@@ -64,6 +64,8 @@ Episode schema and multimodal alignment · 本页拆成 **4 个小知识点**。
 <figcaption>理想位移模型的教学转移。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;动作把当前观测连接到下一观测&quot;,&quot;caption&quot;:&quot;理想位移模型的教学转移。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;观测t&quot;,&quot;detail&quot;:&quot;x=0.20 m&quot;},{&quot;label&quot;:&quot;动作t&quot;,&quot;detail&quot;:&quot;位移+0.03 m&quot;},{&quot;label&quot;:&quot;观测t+1&quot;,&quot;detail&quot;:&quot;x=0.23 m&quot;}]}"></div>
+
 - 中间动作对应的是左右这对状态，而非任意相邻行。
 - 真实执行误差存在时，下一状态不必等于动作的简单相加。
 
@@ -87,6 +89,10 @@ Episode schema and multimodal alignment · 本页拆成 **4 个小知识点**。
 需要11个连续状态端点；若采用逐行存前后观测，会有重复存储，但时间关系不变。
 
 </details>
+
+**范式论文 · 2021**　[RLDS: an Ecosystem to Generate, Share and Use Datasets in Reinforcement Learning ↗](https://arxiv.org/abs/2111.02767)
+
+画出位置从 0.20 m 到 0.23 m 的两条记录，把位移标签放到正确的行，再遮住最后一行不存在的动作。 [查看导读与适用范围](../episode-transition-schema/index.md#lesson-paper)
 
 **原始资料：**[Gymnasium Env: step return values](https://gymnasium.farama.org/api/env/#gymnasium.Env.step)
 
@@ -124,6 +130,8 @@ Episode schema and multimodal alignment · 本页拆成 **4 个小知识点**。
 <figcaption>教学线性变化假设，不适用于任意冲击信号。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;把关节状态插值到图像时刻&quot;,&quot;caption&quot;:&quot;教学线性变化假设，不适用于任意冲击信号。&quot;,&quot;x_label&quot;:&quot;采集时间（ms）&quot;,&quot;y_label&quot;:&quot;关节角（rad）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;已知关节样本&quot;,&quot;points&quot;:[[0,0],[10,0.1]]},{&quot;label&quot;:&quot;6 ms插值点&quot;,&quot;points&quot;:[[6,0.06],[6,0.06]]}]}"></div>
+
 - 插值点位于两个已知采样之间，与6 ms图像对应。
 - 连线是线性假设，不是对真实关节连续轨迹的完整观测。
 
@@ -159,6 +167,10 @@ Episode schema and multimodal alignment · 本页拆成 **4 个小知识点**。
 不能；应先处理时钟偏差，否则插值目标本身就错了。
 
 </details>
+
+**范式论文 · 2024**　[Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots ↗](https://arxiv.org/abs/2402.10329)
+
+按图 5 的时间轴标记 6 ms 图像及 0、10 ms 关节读数，用线性插值计算曝光时的关节角。 [查看导读与适用范围](../episode-timestamp-alignment/index.md#lesson-paper)
 
 **原始资料：**[ROS 2 message_filters: Approximate Time Synchronizer](https://docs.ros.org/en/rolling/p/message_filters/doc/Tutorials/Approximate-Synchronizer-Python.html)
 
@@ -196,6 +208,8 @@ Episode schema and multimodal alignment · 本页拆成 **4 个小知识点**。
 <figcaption>教学消息延迟时间轴。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;采集更晚的帧不一定来得及用&quot;,&quot;caption&quot;:&quot;教学消息延迟时间轴。&quot;,&quot;unit&quot;:&quot;ms&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;帧B采集到可用&quot;,&quot;start&quot;:80,&quot;end&quot;:95},{&quot;label&quot;:&quot;帧A采集到可用&quot;,&quot;start&quot;:90,&quot;end&quot;:105},{&quot;label&quot;:&quot;决策起点&quot;,&quot;start&quot;:100,&quot;end&quot;:101}],&quot;note&quot;:&quot;所有设备已映射至同一时钟；1 ms决策条仅为起点标记。&quot;}"></div>
+
 - 比较每条观测的结束时刻与100 ms决策起点。
 - 时间轴不说明图像内容质量，较旧可用帧仍可能不够及时。
 
@@ -230,6 +244,10 @@ Episode schema and multimodal alignment · 本页拆成 **4 个小知识点**。
 不是；预测未来动作是合法监督目标。问题在于输入包含部署时不可获得的未来信息。
 
 </details>
+
+**范式论文 · 2024**　[Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots ↗](https://arxiv.org/abs/2402.10329)
+
+把 100 ms 画成决策截止线。对每帧同时标注采集与到达时间，圈出采集更早却来不及使用的帧。 [查看导读与适用范围](../episode-causal-alignment/index.md#lesson-paper)
 
 **原始资料：**[ROS 2 Design: Real-time Programming](https://design.ros2.org/articles/realtime_background.html)
 
@@ -267,6 +285,8 @@ Episode schema and multimodal alignment · 本页拆成 **4 个小知识点**。
 <figcaption>固定r、γ与下一状态估值的教学比较。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;两类结束产生不同学习目标&quot;,&quot;caption&quot;:&quot;固定r、γ与下一状态估值的教学比较。&quot;,&quot;labels&quot;:[&quot;真正终止&quot;,&quot;外部截断&quot;],&quot;values&quot;:[1,5.5],&quot;axis_label&quot;:&quot;价值目标（教学奖励分）&quot;,&quot;note&quot;:&quot;外部截断假定原任务仍可继续；不是所有时间限制的统一规则。&quot;}"></div>
+
 - 差值来自是否保留下一状态的估计价值。
 - 图不代表截断回合实际获得了额外奖励。
 
@@ -300,6 +320,10 @@ Episode schema and multimodal alignment · 本页拆成 **4 个小知识点**。
 按有限时域任务建模，包含剩余时间；不能把它无条件当作外部截断继续bootstrap。
 
 </details>
+
+**范式论文 · 2017**　[Time Limits in Reinforcement Learning ↗](https://arxiv.org/abs/1712.00378)
+
+对奖励 1、折扣 0.9、后继价值 5 的记录，分别填入自然终止和采样截断的目标值，解释差出的 4.5 分。 [查看导读与适用范围](../episode-termination-truncation/index.md#lesson-paper)
 
 **原始资料：**[Gymnasium: Handling Time Limits](https://gymnasium.farama.org/tutorials/gymnasium_basics/handling_time_limits/)
 

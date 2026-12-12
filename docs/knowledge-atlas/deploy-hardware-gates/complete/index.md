@@ -58,6 +58,8 @@ Hardware evidence and operational safety · 本页拆成 **4 个小知识点**�
 <figcaption>教学报告边界。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;两条不同证据，不能偷换&quot;,&quot;caption&quot;:&quot;教学报告边界。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;A：仿真benchmark&quot;,&quot;lines&quot;:[&quot;固定协议100回合&quot;,&quot;80次成功&quot;,&quot;只支持该仿真协议&quot;]},{&quot;title&quot;:&quot;B：实机接口导入&quot;,&quot;lines&quot;:[&quot;模块导入与通信可用&quot;,&quot;未运行任务回合&quot;,&quot;任务成功率未评测&quot;]}]}"></div>
+
 - A有任务分母，B没有；硬件一词无法补出缺失分母。
 - 两者都不能自动获得真实运行安全认证。
 
@@ -81,6 +83,10 @@ Hardware evidence and operational safety · 本页拆成 **4 个小知识点**�
 不能；应标明仿真环境和场景，真实执行需要单独硬件报告与回合证据。
 
 </details>
+
+**范式论文 · 2024**　[Evaluating Real-World Robot Manipulation Policies in Simulation ↗](https://arxiv.org/abs/2405.05941)
+
+给一份仿真回放和一份真机执行记录分别标注环境、控制方式和成功条件。哪几列决定两行能否直接比较？ [查看导读与适用范围](../hardware-evidence-axes/index.md#lesson-paper)
 
 **原始资料：**[本仓库：Validation and Claim Policy](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/docs/VALIDATION.md)
 
@@ -118,6 +124,8 @@ Hardware evidence and operational safety · 本页拆成 **4 个小知识点**�
 <figcaption>教学离线接口测试，不连接机器人。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;三条候选命令的初步检查&quot;,&quot;caption&quot;:&quot;教学离线接口测试，不连接机器人。&quot;,&quot;values&quot;:[[1,1],[1,0],[0,0]],&quot;row_labels&quot;:[&quot;A：0.6&quot;,&quot;B：1.2&quot;,&quot;C：NaN&quot;],&quot;column_labels&quot;:[&quot;有限数值&quot;,&quot;范围通过&quot;],&quot;note&quot;:&quot;1=通过，0=未通过；C范围项不进入后续准入。&quot;}"></div>
+
 - 检查顺序让非法数值在更早阶段停止。
 - 矩阵仅覆盖两个项目，全为1也不表示硬件已获运行授权。
 
@@ -152,6 +160,10 @@ Hardware evidence and operational safety · 本页拆成 **4 个小知识点**�
 不是；clip可能破坏动作语义，应根据设备专用合同选择拒绝、限幅或受控降级并记录。
 
 </details>
+
+**范式论文 · 2021**　[safe-control-gym: a Unified Benchmark Suite for Safe Learning-based Control and Reinforcement Learning in Robotics ↗](https://arxiv.org/abs/2109.06325)
+
+在离线日志中找一条回报较高但越过约束的动作。分别记录策略输出、约束检查结果和实际采用值。 [查看导读与适用范围](../hardware-command-admission/index.md#lesson-paper)
 
 **原始资料：**[本仓库：Validation and Claim Policy](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/docs/VALIDATION.md)
 
@@ -189,6 +201,8 @@ Hardware evidence and operational safety · 本页拆成 **4 个小知识点**�
 <figcaption>教学离线超时测试。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;合法心跳过期后的状态变化&quot;,&quot;caption&quot;:&quot;教学离线超时测试。&quot;,&quot;unit&quot;:&quot;s&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;最后合法心跳&quot;,&quot;start&quot;:1,&quot;end&quot;:1.01},{&quot;label&quot;:&quot;测试有效窗口&quot;,&quot;start&quot;:1,&quot;end&quot;:1.1},{&quot;label&quot;:&quot;检查发现超时&quot;,&quot;start&quot;:1.15,&quot;end&quot;:1.16}],&quot;note&quot;:&quot;时长仅用于状态机单元测试；不作为真实设备超时设置。&quot;}"></div>
+
 - 检查时刻已经超过有效窗口，说明控制权限状态应改变。
 - 图不说明实际机械停止时间，停止响应还需设备专用验证。
 
@@ -223,6 +237,10 @@ Hardware evidence and operational safety · 本页拆成 **4 个小知识点**�
 不应默认如此；需要设备定义的复位、状态核查和必要人工授权。
 
 </details>
+
+**范式论文 · 2019**　[Challenges of Real-World Reinforcement Learning ↗](https://arxiv.org/abs/1904.12901)
+
+对照两段模拟日志，一段物体未被抓住，另一段观测或命令已过期。写出区分任务失败和通信失效需要的时间戳。 [查看导读与适用范围](../hardware-watchdog/index.md#lesson-paper)
 
 **原始资料：**[本仓库：Validation and Claim Policy](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/docs/VALIDATION.md) · [Nav2：Collision Monitor Node](https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/collision_monitor/configuring_collision_monitor_node/)
 
@@ -260,6 +278,8 @@ Hardware evidence and operational safety · 本页拆成 **4 个小知识点**�
 <figcaption>教学两次配置记录。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;权重不变，证据条件也可能变化&quot;,&quot;caption&quot;:&quot;教学两次配置记录。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;已验证记录R&quot;,&quot;lines&quot;:[&quot;模型a1&quot;,&quot;标定c1&quot;,&quot;对应检查结果保留&quot;]},{&quot;title&quot;:&quot;当前待验证配置&quot;,&quot;lines&quot;:[&quot;模型a1&quot;,&quot;标定c2&quot;,&quot;重新检查受影响映射&quot;]}]}"></div>
+
 - 相同模型哈希不能掩盖第二行标定差异。
 - 图仅示例两个字段，真实配置指纹还需包含设备、软件和限值等。
 
@@ -283,6 +303,10 @@ Hardware evidence and operational safety · 本页拆成 **4 个小知识点**�
 通常不需要；应做变更影响分析，避免无关修改触发不必要运动，但不能因此忽略控制相关变更。
 
 </details>
+
+**范式论文 · 2024**　[Evaluating Real-World Robot Manipulation Policies in Simulation ↗](https://arxiv.org/abs/2405.05941)
+
+在一组配对评测中替换相机标定。标出依赖旧投影关系的记录，列出恢复可比性所需的复测。 [查看导读与适用范围](../hardware-change-provenance/index.md#lesson-paper)
 
 **原始资料：**[本仓库：Validation and Claim Policy](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/docs/VALIDATION.md) · [Henderson 等：Deep Reinforcement Learning that Matters](https://arxiv.org/abs/1709.06560)
 

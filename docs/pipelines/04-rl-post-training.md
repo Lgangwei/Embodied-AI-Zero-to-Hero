@@ -1,5 +1,7 @@
 # 强化学习与后训练 / RL and Post-training
 
+[PPO](https://arxiv.org/abs/1707.06347) · [论文导读与练习](../paper-guide.md#papers-lab-04-rl-post-training) · [Paper guide and exercise](../paper-guide-en.md#papers-lab-04-rl-post-training)
+
 <a id="learn-english-contract" data-tree-zh="英文合同"></a>
 
 ## English contract

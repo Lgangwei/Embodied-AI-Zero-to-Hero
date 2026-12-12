@@ -1,4 +1,5 @@
 ---
+title: "看门狗处理的是控制链失联，而不是任务失败"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 最后一条前进命令不能在控制程序断联后无限持续。
 </div>
+
+[范式论文 · 2019 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-hardware-watchdog)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学离线超时测试。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;合法心跳过期后的状态变化&quot;,&quot;caption&quot;:&quot;教学离线超时测试。&quot;,&quot;unit&quot;:&quot;s&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;最后合法心跳&quot;,&quot;start&quot;:1,&quot;end&quot;:1.01},{&quot;label&quot;:&quot;测试有效窗口&quot;,&quot;start&quot;:1,&quot;end&quot;:1.1},{&quot;label&quot;:&quot;检查发现超时&quot;,&quot;start&quot;:1.15,&quot;end&quot;:1.16}],&quot;note&quot;:&quot;时长仅用于状态机单元测试；不作为真实设备超时设置。&quot;}"></div>
+
 - 检查时刻已经超过有效窗口，说明控制权限状态应改变。
 - 图不说明实际机械停止时间，停止响应还需设备专用验证。
 
@@ -118,6 +123,37 @@ hide:
 不应默认如此；需要设备定义的复位、状态核查和必要人工授权。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2019</p>
+
+## 6 · 带着问题读论文
+
+[Challenges of Real-World Reinforcement Learning ↗](https://arxiv.org/abs/1904.12901)
+
+**原文看哪里**　区分感知延迟、动作延迟和环境变化，再检查评估指标有没有体现长尾行为和约束违反。
+
+<div class="field-task"><b>迁移练习</b><p>对照两段模拟日志，一段物体未被抓住，另一段观测或命令已过期。写出区分任务失败和通信失效需要的时间戳。</p></div>
+
+**结论边界**　论文列出真实系统面临的问题。本课的日志检查只用于分析模拟事件。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Separate sensing delays, actuation delays and environment changes. Check which metrics expose tail behavior and violations.
+
+**Try**　Compare a missed grasp with a stale observation or command in simulated logs. Which timestamps distinguish task failure from a communication fault?
+
+**Scope**　The paper frames real-world challenges. The log exercise below is limited to simulated events.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-deploy-hardware-gates)
 
 </section>
 

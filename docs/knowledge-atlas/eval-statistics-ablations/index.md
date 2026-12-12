@@ -1,4 +1,5 @@
 ---
+title: "统计、消融与负结果"
 hide:
   - toc
 ---
@@ -80,6 +81,14 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [Probable Inference, the Law of Succession, and Statistical Inference ↗](https://doi.org/10.1080/01621459.1927.10502953) · 1927　从二项成功次数和独立试验数出发，比较样本比例和反演得分检验得到的区间，尤其注意接近全胜的样本。
+- [Deep Reinforcement Learning at the Edge of the Statistical Precipice ↗](https://arxiv.org/abs/2108.13264) · 2021　先找每项任务运行了几次，再看分层自助法的区间、性能剖面和四分位均值如何补充单个平均分。
+- [Deep Reinforcement Learning that Matters ↗](https://arxiv.org/abs/1709.06560) · 2017　对照种子、超参数和实现差异引起的性能变化。先记下比较预算，再判断分数差距能否归因于算法。
+
+[按问题对照阅读](../../paper-guide.md#papers-eval-statistics-ablations)
 
 ## 前置知识
 

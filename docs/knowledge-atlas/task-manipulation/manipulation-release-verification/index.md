@@ -1,4 +1,5 @@
 ---
+title: "放到目标附近与完成放置不同"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 手移动到盒子上方但仍夹着物体，不叫完成放置。
 </div>
+
+[范式论文 · 2021 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-manipulation-release-verification)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学两个观测时刻。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;把放置结果拆成必要条件&quot;,&quot;caption&quot;:&quot;教学两个观测时刻。&quot;,&quot;values&quot;:[[1,0,0],[1,1,1]],&quot;row_labels&quot;:[&quot;仍持有&quot;,&quot;释放后1 s&quot;],&quot;column_labels&quot;:[&quot;在目标内&quot;,&quot;已释放&quot;,&quot;保持稳定&quot;],&quot;note&quot;:&quot;1=该条件确认，0=未确认；本例成功要求全部为1。&quot;}"></div>
+
 - 第一行不能被第一列的1掩盖，释放也是独立门。
 - 图中的条件未包含所有可能任务要求，例如物体朝向。
 
@@ -117,6 +122,37 @@ hide:
 取决于事先定义的姿态条件；不能看结果后临时放宽任务定义。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2021</p>
+
+## 6 · 带着问题读论文
+
+[What Matters in Learning from Offline Human Demonstrations for Robot Manipulation ↗](https://arxiv.org/abs/2108.03298)
+
+**原文看哪里**　从多阶段操作任务中挑一次放置，区分示范质量、训练目标与整回合成功条件。
+
+<div class="field-task"><b>迁移练习</b><p>将任务拆成到达、释放、物体静止。构造末端已到位但物体滚走的轨迹，给出该回合的判定。</p></div>
+
+**结论边界**　单个阶段做对只说明局部行为，整回合还可能在后续步骤失败。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Choose a placement in a multistage task. Separate demonstration quality, training objective and episode success.
+
+**Try**　Split placement into arrival, release and settling. Score an episode where the gripper arrives but the object rolls away.
+
+**Scope**　One correct stage leaves subsequent steps of the episode untested.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-task-manipulation)
 
 </section>
 

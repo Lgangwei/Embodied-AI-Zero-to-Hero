@@ -1,4 +1,5 @@
 ---
+title: "卡尔曼增益：该信测量多少"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 融合不是永远取平均；不确定性更小的信息应在符合模型假设时获得更大权重。
 </div>
+
+[范式论文 · 1960 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-estimate-kalman-gain)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>同一时刻的一维位置融合算例。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;从预测移向测量&quot;,&quot;caption&quot;:&quot;同一时刻的一维位置融合算例。&quot;,&quot;labels&quot;:[&quot;预测&quot;,&quot;融合&quot;,&quot;测量&quot;],&quot;values&quot;:[1,1.24,1.3],&quot;axis_label&quot;:&quot;位置（m）&quot;,&quot;note&quot;:&quot;K=0.8决定在两读数之间移动的比例，不代表80%成功率。&quot;}"></div>
+
 - 融合比预测更接近1.3 m测量。
 - 图不包含真实位置；更接近测量不等于证明更准确。
 
@@ -118,6 +123,37 @@ hide:
 K=0.5，位置变为1.15 m；这次等权平均来自相等且独立的方差假设。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1960</p>
+
+## 6 · 带着问题读论文
+
+[A New Approach to Linear Filtering and Prediction Problems ↗](https://doi.org/10.1115/1.3662552)
+
+**原文看哪里**　从状态转移追到误差协方差的递推，再看协方差如何确定滤波器系数，最后代回一维更新。
+
+<div class="field-task"><b>迁移练习</b><p>交换预测方差 0.04 与测量方差 0.01，保持两个位置读数不变。分别算增益和更新位置，标出结果更靠近哪一端。</p></div>
+
+**结论边界**　最优性依赖线性模型与噪声假设。标定偏差和未建模的相关噪声会影响权重的解释。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow state transition into the error-covariance recursion, then trace how covariance sets the filter coefficients in a scalar update.
+
+**Try**　Swap prior variance 0.04 and measurement variance 0.01, keeping the two positions fixed. Recompute the gain and updated position. Which endpoint is closer now?
+
+**Scope**　Optimality relies on the linear model and noise assumptions. Calibration bias and unmodeled correlations affect the interpretation of weights.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-system-state-estimation)
 
 </section>
 

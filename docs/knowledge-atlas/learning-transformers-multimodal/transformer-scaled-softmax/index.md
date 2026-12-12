@@ -1,4 +1,5 @@
 ---
+title: "缩放点积：从分数到加权输出"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 原始点积随特征维数可能变大，缩放有助于控制softmax的数值尺度。
 </div>
+
+[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-transformer-scaled-softmax)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ QKV、指数与归一化
 <figcaption>两key教学注意力计算。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;分数1与0经softmax变成权重&quot;,&quot;caption&quot;:&quot;两key教学注意力计算。&quot;,&quot;labels&quot;:[&quot;key1权重&quot;,&quot;key2权重&quot;],&quot;values&quot;:[0.7310585786,0.2689414214],&quot;axis_label&quot;:&quot;注意力权重（无量纲）&quot;,&quot;note&quot;:&quot;两柱之和为1；它们加权的是value，不是任务类别标签。&quot;}"></div>
+
 - 较低分数仍获得非零权重，输出不是硬选择。
 - 图不能证明高权重token是任务成功的因果原因。
 
@@ -117,6 +122,37 @@ QKV、指数与归一化
 不改变，公共因子会约去；稳定实现常减去最大分数以避免指数溢出。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2017</p>
+
+## 6 · 带着问题读论文
+
+[Attention Is All You Need ↗](https://arxiv.org/abs/1706.03762)
+
+**原文看哪里**　结合图 2 和公式 1 跟踪查询与键如何生成权重，再看权重在哪个轴上混合值向量。回到图 1 区分三类注意力。
+
+<div class="field-task"><b>迁移练习</b><p>对分数 2 和 0 分别计算缩放前后的 softmax，记录第一项的权重如何随键维度变化。</p></div>
+
+**结论边界**　原文的主要任务是机器翻译。机器人使用的视觉序列与掩码要依据可见信息重新设计。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace how queries and keys produce weights in Figure 2 and Equation 1. Identify the axis mixing values and locate the three attention roles in Figure 1.
+
+**Try**　Compute softmax on scores 2 and 0 before and after scaling. Track how the first weight depends on key dimension.
+
+**Scope**　The main experiments concern translation. Robot vision sequences and masks depend on what observations are available.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-transformers-multimodal)
 
 </section>
 

@@ -1,4 +1,5 @@
 ---
+title: "接口要拒绝缺字段，而非静默猜值"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 缺少时间戳的观测看起来仍有图像，但控制器无法判断它是刚拍的还是缓存的。
 </div>
+
+[范式论文 · 2022 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-contract-required-fields)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；补齐 timestamp 只完成其中一层。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;结构通过之后还有语义门&quot;,&quot;caption&quot;:&quot;教学示意，非实测；补齐 timestamp 只完成其中一层。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;解析&quot;,&quot;detail&quot;:&quot;JSON 语法可读&quot;},{&quot;label&quot;:&quot;结构&quot;,&quot;detail&quot;:&quot;缺 timestamp 则拒绝&quot;},{&quot;label&quot;:&quot;语义&quot;,&quot;detail&quot;:&quot;坐标、有限值、长度&quot;},{&quot;label&quot;:&quot;时效&quot;,&quot;detail&quot;:&quot;比较采集与接收时间&quot;}]}"></div>
+
 - 原始输入停在第二步，不能因为第一步通过就继续控制。
 - 图只描述验证顺序，不代表已实现独立硬件安全系统。
 
@@ -107,6 +112,37 @@ position 长度正确但含 NaN，能否只检查 shape？
 不能；还要检查有限性。否则 NaN 可能传播到距离、限幅和执行指令中。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2022</p>
+
+## 6 · 带着问题读论文
+
+[Robot Operating System 2: Design, Architecture, and Uses In The Wild ↗](https://arxiv.org/abs/2211.07752)
+
+**原文看哪里**　从 ROS 2 的模块化架构中选一条感知到决策的消息链，找出生产观测和消费观测的两个组件。
+
+<div class="field-task"><b>迁移练习</b><p>给定位节点和规划节点画一条消息边，写上位置、坐标系与采样时间。遮住坐标系后，接收端还能把同一对数字唯一地放到地图上吗？</p></div>
+
+**结论边界**　本课约定的字段校验和配置优先级是示例，部署时要以节点的真实接口为准。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace a perception-to-decision message through the modular ROS 2 architecture and identify its producer and consumer.
+
+**Try**　Draw a message from a localization node to a planner. Include position, frame and measurement time. Hide the frame and ask whether the receiver can still place that pair of numbers uniquely on the map.
+
+**Scope**　The field checks and configuration precedence are classroom choices. Check the actual node interface when deploying.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-computing-software-contracts)
 
 </section>
 

@@ -1,5 +1,7 @@
 # 02 · 梯度与反传：一次更新到底发生了什么？
 
+[论文导读与练习 · Rumelhart 等人的反向传播算法](../paper-guide.md#papers-lab-02-gradients)
+
 上一章：[机器学习](01-machine-learning.md) · 下一章：[训练工程](03-training.md)
 
 先修：函数、导数、矩阵乘法。目标：手算梯度，理解反传顺序，检查张量尺寸与实现是否一致。

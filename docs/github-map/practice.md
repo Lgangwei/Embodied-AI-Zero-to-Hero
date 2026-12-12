@@ -15,6 +15,8 @@
 
 - [Read the full text](../learning-core/01-machine-learning.md)
 
+[Paper study](../paper-guide-en.md#papers-lab-01-machine-learning)
+
 <details>
 <summary>Learning from samples</summary>
 
@@ -48,6 +50,8 @@
 
 - [Read the full text](../learning-core/02-gradients.md)
 
+[Paper study](../paper-guide-en.md#papers-lab-02-gradients)
+
 - [Loss, gradient, optimizer and update](../learning-core/02-gradients.md#learn-loss-gradient-optimizer)
 
 - [Compute one parameter update](../learning-core/02-gradients.md#learn-manual-update)
@@ -67,6 +71,8 @@
 
 - [Read the full text](../learning-core/03-training.md)
 
+[Paper study](../paper-guide-en.md#papers-lab-03-training)
+
 - [Batch, step, epoch and accumulation](../learning-core/03-training.md#learn-batch-step-epoch)
 
 - [Training-loop requirements](../learning-core/03-training.md#learn-training-loop)
@@ -85,6 +91,8 @@
 <summary>Representations and models</summary>
 
 - [Read the full text](../learning-core/04-representations.md)
+
+[Paper study](../paper-guide-en.md#papers-lab-04-representations)
 
 <details>
 <summary>Representations of observed data</summary>
@@ -110,6 +118,8 @@
 
 - [Read the full text](../learning-core/05-imitation.md)
 
+[Paper study](../paper-guide-en.md#papers-lab-05-imitation)
+
 - [Behavior cloning and conditional actions](../learning-core/05-imitation.md#learn-behavior-cloning)
 
 - [When action averaging fails](../learning-core/05-imitation.md#learn-action-averaging)
@@ -129,6 +139,8 @@
 
 - [Read the full text](../learning-core/06-generative-policies.md)
 
+[Paper study](../paper-guide-en.md#papers-lab-06-generative-policies)
+
 - [Three time scales](../learning-core/06-generative-policies.md#learn-time-scales)
 
 - [ACT and action chunks](../learning-core/06-generative-policies.md#learn-act)
@@ -147,6 +159,8 @@
 <summary>Reinforcement learning and evaluation</summary>
 
 - [Read the full text](../learning-core/07-rl-evaluation.md)
+
+[Paper study](../paper-guide-en.md#papers-lab-07-rl-evaluation)
 
 - [Reinforcement learning setup](../learning-core/07-rl-evaluation.md#learn-rl-setting)
 
@@ -173,6 +187,8 @@
 <summary>Contact, retargeting, and residuals</summary>
 
 - [Read the full text](../learning-core/08-contact-retargeting.md)
+
+[Paper study](../paper-guide-en.md#papers-lab-08-contact-retargeting)
 
 - [Four layers of a hand demonstration](../learning-core/08-contact-retargeting.md#learn-demonstration-layers)
 
@@ -211,6 +227,8 @@
 
 - [Read the full text](../learning-core/09-vla-systems.md)
 
+[Paper study](../paper-guide-en.md#papers-lab-09-vla-systems)
+
 - [Red-cup task](../learning-core/09-vla-systems.md#learn-cup-task)
 
 - [Observation and action shapes](../learning-core/09-vla-systems.md#learn-observation-action-shapes)
@@ -246,6 +264,8 @@
 
 - [Read the full text](../learning-lab.md#frames-guide)
 
+[Paper study](../paper-guide-en.md#papers-lab-frames-guide)
+
 - [Open interactive experiment](../learning-lab.md#frames)
 
 - [Rotation and translation by hand](../learning-lab.md#learn-frames-example)
@@ -260,6 +280,8 @@
 <summary>Arm kinematics</summary>
 
 - [Read the full text](../learning-lab.md#kinematics-guide)
+
+[Paper study](../paper-guide-en.md#papers-lab-kinematics-guide)
 
 - [Open interactive experiment](../learning-lab.md#kinematics)
 
@@ -276,6 +298,8 @@
 
 - [Read the full text](../learning-lab.md#control-guide)
 
+[Paper study](../paper-guide-en.md#papers-lab-control-guide)
+
 - [Open interactive experiment](../learning-lab.md#control)
 
 - [Compare linear damping and force saturation](../learning-lab.md#learn-control-example)
@@ -290,6 +314,8 @@
 <summary>Action timing</summary>
 
 - [Read the full text](../learning-lab.md#timing-guide)
+
+[Paper study](../paper-guide-en.md#papers-lab-timing-guide)
 
 - [Open interactive experiment](../learning-lab.md#timing)
 
@@ -306,6 +332,8 @@
 
 - [Read the full text](../learning-lab.md#evaluation-guide)
 
+[Paper study](../paper-guide-en.md#papers-lab-evaluation-guide)
+
 - [Open interactive experiment](../learning-lab.md#evaluation)
 
 - [Compute Wilson intervals for 8/10 and 80/100](../learning-lab.md#learn-evaluation-example)
@@ -320,6 +348,8 @@
 <summary>Contact and residual correction</summary>
 
 - [Read the full text](../learning-lab.md#contact-guide)
+
+[Paper study](../paper-guide-en.md#papers-lab-contact-guide)
 
 - [Open interactive experiment](../learning-lab.md#contact)
 
@@ -338,6 +368,8 @@
 
 - [Read the full text](../learning-lab.md#vla-guide)
 
+[Paper study](../paper-guide-en.md#papers-lab-vla-guide)
+
 - [Open interactive experiment](../learning-lab.md#vla)
 
 - [Compute serial timing and latency](../learning-lab.md#learn-vla-example)
@@ -352,6 +384,8 @@
 <summary>Token and attention (Chinese)</summary>
 
 - [Read the full text](../32-vla-attention-lab.md)
+
+[Paper study](../paper-guide-en.md#papers-lab-32-vla-attention-lab)
 
 - [Convert image patches to vectors](../32-vla-attention-lab.md#learn-image-tokens)
 
@@ -373,6 +407,8 @@
 <summary>ACT, diffusion and flow matching (Chinese)</summary>
 
 - [Read the full text](../33-il-action-generation.md)
+
+[Paper study](../paper-guide-en.md#papers-lab-33-il-action-generation)
 
 <details>
 <summary>Setup and worked example</summary>
@@ -441,6 +477,8 @@
 
 - [Read the full text](../34-vla-chunk-handoff-en.md)
 
+[Paper study](../paper-guide-en.md#papers-lab-34-vla-chunk-handoff)
+
 - [From observation to a control slot](../34-vla-chunk-handoff-en.md#learn-observation-to-slot)
 
 - [Compare two handoffs](../34-vla-chunk-handoff-en.md#learn-handoff-experiment)
@@ -463,6 +501,8 @@
 <summary>Simulation and Data Generation</summary>
 
 - [Read the full text](../pipelines/01-simulation-data.md)
+
+[Paper study](../paper-guide-en.md#papers-lab-01-simulation-data)
 
 - [English contract](../pipelines/01-simulation-data.md#learn-english-contract)
 
@@ -499,6 +539,8 @@
 <summary>Vision-Language-Action Policy</summary>
 
 - [Read the full text](../pipelines/02-vla-policy.md)
+
+[Paper study](../paper-guide-en.md#papers-lab-02-vla-policy)
 
 - [English contract](../pipelines/02-vla-policy.md#learn-english-contract)
 
@@ -538,6 +580,8 @@
 
 - [Read the full text](../pipelines/03-world-model-planning.md)
 
+[Paper study](../paper-guide-en.md#papers-lab-03-world-model-planning)
+
 - [English contract](../pipelines/03-world-model-planning.md#learn-english-contract)
 
 - [Objective and scope](../pipelines/03-world-model-planning.md#learn-scope)
@@ -575,6 +619,8 @@
 <summary>Reinforcement Learning and Post-training</summary>
 
 - [Read the full text](../pipelines/04-rl-post-training.md)
+
+[Paper study](../paper-guide-en.md#papers-lab-04-rl-post-training)
 
 - [English contract](../pipelines/04-rl-post-training.md#learn-english-contract)
 
@@ -614,6 +660,8 @@
 
 - [Read the full text](../pipelines/05-rfm-cross-embodiment.md)
 
+[Paper study](../paper-guide-en.md#papers-lab-05-rfm-cross-embodiment)
+
 - [English contract](../pipelines/05-rfm-cross-embodiment.md#learn-english-contract)
 
 - [Objective and scope](../pipelines/05-rfm-cross-embodiment.md#learn-scope)
@@ -651,6 +699,8 @@
 <summary>Embodied Reasoning and Task Planning</summary>
 
 - [Read the full text](../pipelines/06-embodied-reasoning.md)
+
+[Paper study](../paper-guide-en.md#papers-lab-06-embodied-reasoning)
 
 - [English contract](../pipelines/06-embodied-reasoning.md#learn-english-contract)
 
@@ -690,6 +740,8 @@
 
 - [Read the full text](../pipelines/07-sim-to-real.md)
 
+[Paper study](../paper-guide-en.md#papers-lab-07-sim-to-real)
+
 - [English contract](../pipelines/07-sim-to-real.md#learn-english-contract)
 
 - [Objective and scope](../pipelines/07-sim-to-real.md#learn-scope)
@@ -727,6 +779,8 @@
 <summary>Dexterous Hand Retargeting</summary>
 
 - [Read the full text](../pipelines/08-dexterous-retargeting.md)
+
+[Paper study](../paper-guide-en.md#papers-lab-08-dexterous-retargeting)
 
 - [English contract](../pipelines/08-dexterous-retargeting.md#learn-english-contract)
 
@@ -767,6 +821,8 @@
 <summary>Multimodal Perception and State Estimation</summary>
 
 - [Read the full text](../pipelines/09-perception-state-estimation.md)
+
+[Paper study](../paper-guide-en.md#papers-lab-09-perception-state-estimation)
 
 - [English contract](../pipelines/09-perception-state-estimation.md#learn-english-contract)
 
@@ -810,6 +866,8 @@
 
 - [Read the full text](../pipelines/10-navigation-locomotion.md)
 
+[Paper study](../paper-guide-en.md#papers-lab-10-navigation-locomotion)
+
 - [English contract](../pipelines/10-navigation-locomotion.md#learn-english-contract)
 
 - [Objective and scope](../pipelines/10-navigation-locomotion.md#learn-scope)
@@ -851,6 +909,8 @@
 <summary>Dexterous Grasping and Fine Manipulation</summary>
 
 - [Read the full text](../pipelines/11-dexterous-manipulation.md)
+
+[Paper study](../paper-guide-en.md#papers-lab-11-dexterous-manipulation)
 
 - [English contract](../pipelines/11-dexterous-manipulation.md#learn-english-contract)
 
@@ -931,10 +991,14 @@
 
 - [Read the full text](../specializations/vla-zero-to-one.md)
 
+[Paper study](../paper-guide-en.md#papers-lab-vla-zero-to-one-cn)
+
 <details>
 <summary>VLA introduction</summary>
 
 - [Read the full text](../01-what-is-vla.md)
+
+[Paper study](../paper-guide-en.md#papers-lab-01-what-is-vla)
 
 - [Choose a VLA learning route](../01-what-is-vla.md#learn-choose-next)
 
@@ -946,6 +1010,8 @@
 <summary>VLA concept map</summary>
 
 - [Read the full text](../31-vla-concept-map.md)
+
+[Paper study](../paper-guide-en.md#papers-lab-31-vla-concept-map)
 
 - [Choose a reading question](../31-vla-concept-map.md#learn-reading-questions)
 
@@ -1043,6 +1109,8 @@
 
 - [Read the full text](../24-action-representation-and-tokenization.md)
 
+[Paper study](../paper-guide-en.md#papers-lab-24-action-representation-and-tokenization)
+
 - [Action semantics, representation and generator](../24-action-representation-and-tokenization.md#learn-independent-axes)
 
 - [Six kinds of action labels](../24-action-representation-and-tokenization.md#learn-action-labels)
@@ -1077,6 +1145,8 @@
 
 - [Read the full text](../21-vla-dataset-organization.md)
 
+[Paper study](../paper-guide-en.md#papers-lab-21-vla-dataset-organization)
+
 - [Dissect one demonstration](../21-vla-dataset-organization.md#learn-one-demonstration)
 
 - [Storage, model and controller contracts](../21-vla-dataset-organization.md#learn-three-contracts)
@@ -1107,6 +1177,8 @@
 <summary>Fine-tuning SmolVLA</summary>
 
 - [Read the full text](../28-smolvla-gpu-finetuning-runbook.md)
+
+[Paper study](../paper-guide-en.md#papers-lab-28-smolvla-gpu-finetuning-runbook)
 
 - [Distinguish the three model configurations](../28-smolvla-gpu-finetuning-runbook.md#learn-model-identities)
 
@@ -1141,6 +1213,8 @@
 <summary>Robot foundation model interfaces</summary>
 
 - [Read the full text](../23-robot-foundation-models.md)
+
+[Paper study](../paper-guide-en.md#papers-lab-23-robot-foundation-models)
 
 - [From loading weights to running a policy](../23-robot-foundation-models.md#learn-loading-vs-running)
 
@@ -1178,6 +1252,8 @@
 
 - [Read the full text](../20-vla-deployment-guide.md)
 
+[Paper study](../paper-guide-en.md#papers-lab-20-vla-deployment-guide)
+
 - [Trace a deployment failure](../20-vla-deployment-guide.md#learn-deployment-failure)
 
 - [Write an action contract](../20-vla-deployment-guide.md#learn-action-contract)
@@ -1202,6 +1278,8 @@
 <summary>VLA research reading guide</summary>
 
 - [Read the full text](../30-vla-research-guide.md)
+
+[Paper study](../paper-guide-en.md#papers-lab-30-vla-research-guide)
 
 - [Read a model in five fields](../30-vla-research-guide.md#learn-model-reading-card)
 
@@ -1297,6 +1375,8 @@
 
 - [Read the full text](../specializations/wam-zero-to-one.md)
 
+[Paper study](../paper-guide-en.md#papers-lab-wam-zero-to-one-cn)
+
 - [Terminology and evidence boundary](../specializations/wam-zero-to-one.md#learn-definitions)
 
 - [Exit contract](../specializations/wam-zero-to-one.md#learn-exit-contract)
@@ -1373,6 +1453,8 @@
 
 - [Read the full text](../learning-paths/README.md#foundation-models-vla)
 
+[Paper study](../paper-guide-en.md#papers-lab-foundation-models-vla)
+
 - [Prerequisite lessons](../learning-paths/README.md#learn-foundation-models-vla-courses)
 
 - [Pipeline progression](../learning-paths/README.md#learn-foundation-models-vla-pipelines)
@@ -1391,6 +1473,8 @@
 <summary>Manipulation and Imitation Learning</summary>
 
 - [Read the full text](../learning-paths/README.md#manipulation-imitation)
+
+[Paper study](../paper-guide-en.md#papers-lab-manipulation-imitation)
 
 - [Prerequisite lessons](../learning-paths/README.md#learn-manipulation-imitation-courses)
 
@@ -1411,6 +1495,8 @@
 
 - [Read the full text](../learning-paths/README.md#dexterity-teleoperation)
 
+[Paper study](../paper-guide-en.md#papers-lab-dexterity-teleoperation)
+
 - [Prerequisite lessons](../learning-paths/README.md#learn-dexterity-teleoperation-courses)
 
 - [Pipeline progression](../learning-paths/README.md#learn-dexterity-teleoperation-pipelines)
@@ -1429,6 +1515,8 @@
 <summary>Navigation and Embodied Agents</summary>
 
 - [Read the full text](../learning-paths/README.md#navigation-embodied-agents)
+
+[Paper study](../paper-guide-en.md#papers-lab-navigation-embodied-agents)
 
 - [Prerequisite lessons](../learning-paths/README.md#learn-navigation-embodied-agents-courses)
 
@@ -1449,6 +1537,8 @@
 
 - [Read the full text](../learning-paths/README.md#humanoids-locomotion)
 
+[Paper study](../paper-guide-en.md#papers-lab-humanoids-locomotion)
+
 - [Prerequisite lessons](../learning-paths/README.md#learn-humanoids-locomotion-courses)
 
 - [Pipeline progression](../learning-paths/README.md#learn-humanoids-locomotion-pipelines)
@@ -1468,6 +1558,8 @@
 
 - [Read the full text](../learning-paths/README.md#perception-world-models)
 
+[Paper study](../paper-guide-en.md#papers-lab-perception-world-models)
+
 - [Prerequisite lessons](../learning-paths/README.md#learn-perception-world-models-courses)
 
 - [Pipeline progression](../learning-paths/README.md#learn-perception-world-models-pipelines)
@@ -1486,6 +1578,8 @@
 <summary>Simulation, Data, and Evaluation</summary>
 
 - [Read the full text](../learning-paths/README.md#simulation-data-evaluation)
+
+[Paper study](../paper-guide-en.md#papers-lab-simulation-data-evaluation)
 
 - [Prerequisite lessons](../learning-paths/README.md#learn-simulation-data-evaluation-courses)
 

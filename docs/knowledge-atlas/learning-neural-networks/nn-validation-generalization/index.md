@@ -1,4 +1,5 @@
 ---
+title: "验证：训练损失下降之后还要问什么"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 模型可以更好地记住训练数据，同时在未见数据上变差；需要独立信号选择模型。
 </div>
+
+[范式论文 · 2021 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-nn-validation-generalization)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ group split、优化循环
 <figcaption>人为构造的教学损失曲线，连线只连接epoch样本。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;训练改善但验证开始退化&quot;,&quot;caption&quot;:&quot;人为构造的教学损失曲线，连线只连接epoch样本。&quot;,&quot;x_label&quot;:&quot;epoch（轮）&quot;,&quot;y_label&quot;:&quot;平均损失（无量纲）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;训练&quot;,&quot;points&quot;:[[1,1],[2,0.6],[3,0.3],[4,0.2]]},{&quot;label&quot;:&quot;验证&quot;,&quot;points&quot;:[[1,1.1],[2,0.7],[3,0.8],[4,1]]}]}"></div>
+
 - 两条曲线在第2轮后朝不同方向变化。
 - 图提示选择问题，但不能仅凭形状证明唯一原因是过拟合。
 
@@ -123,6 +128,37 @@ group split、优化循环
 不再独立；它已参与模型选择，应另留未用于选择的最终评估集。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2021</p>
+
+## 6 · 带着问题读论文
+
+[What Matters in Learning from Offline Human Demonstrations for Robot Manipulation ↗](https://arxiv.org/abs/2108.03298)
+
+**原文看哪里**　看模型选择对照，比较最低验证损失、最后一次训练和实际任务表现所选的检查点。
+
+<div class="field-task"><b>迁移练习</b><p>按四轮验证损失选一次模型，再写出用独立机器人回合检验它的方案。哪项结果会让你质疑损失排序？</p></div>
+
+**结论边界**　任务结果可以揭示指标错位。把最终测试回合用于挑模型会使评估失去独立性。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Compare checkpoints chosen by minimum validation loss, final training epoch and task performance in the model-selection study.
+
+**Try**　Select one of the four epochs by validation loss. Design an independent rollout check and specify what would challenge the loss ranking.
+
+**Scope**　Task outcomes can reveal metric mismatch. Selecting on final test episodes compromises independent evaluation.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-neural-networks)
 
 </section>
 

@@ -1,4 +1,5 @@
 ---
+title: "泛化、鲁棒性与分布偏移"
 hide:
   - toc
 ---
@@ -60,6 +61,13 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [THE COLOSSEUM: A Benchmark for Evaluating Generalization for Robotic Manipulation ↗](https://arxiv.org/abs/2402.08191) · 2024　从环境扰动轴中选一个，跟踪标准场景和扰动场景如何配对，再读不同任务的性能变化。
+- [What Matters in Learning from Offline Human Demonstrations for Robot Manipulation ↗](https://arxiv.org/abs/2108.03298) · 2021　先记下任务、演示来源和质量，再看算法选择怎样影响闭环表现。试着区分任务难度和示范质量。
+
+[按问题对照阅读](../../paper-guide.md#papers-eval-generalization-robustness)
 
 ## 前置知识
 

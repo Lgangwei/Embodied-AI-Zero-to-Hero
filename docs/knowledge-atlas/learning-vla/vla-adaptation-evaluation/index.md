@@ -1,4 +1,5 @@
 ---
+title: "适配与评估：预训练能力不能直接当成本机证据"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 论文中的成功发生在特定数据和机器人上，换相机或夹爪之后需要新的证据。
 </div>
+
+[范式论文 · 2024 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-vla-adaptation-evaluation)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>人为构造的教学成功计数，不属于任何真实VLA实验。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;适配结果按条件拆开报告&quot;,&quot;caption&quot;:&quot;人为构造的教学成功计数，不属于任何真实VLA实验。&quot;,&quot;values&quot;:[[6,2],[8,3]],&quot;row_labels&quot;:[&quot;适配前&quot;,&quot;适配后&quot;],&quot;column_labels&quot;:[&quot;已见条件&quot;,&quot;未见条件&quot;],&quot;note&quot;:&quot;每格分母均为10回合；颜色是成功数，不包含置信区间或显著性结论。&quot;}"></div>
+
 - 按列比较相同条件，避免把场景难度变化当作模型提升。
 - 不能将教学数值转述为OpenVLA作者报告或本仓库实测。
 
@@ -117,6 +122,37 @@ hide:
 不能；必须明确未见场景划分并独立评估，且报告失败与样本量。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2024</p>
+
+## 6 · 带着问题读论文
+
+[OpenVLA: An Open-Source Vision-Language-Action Model ↗](https://arxiv.org/abs/2406.09246)
+
+**原文看哪里**　先看训练数据如何决定动作量化范围，再读微调对照，记录改变了哪些参数、训练数据与评测条件。
+
+<div class="field-task"><b>迁移练习</b><p>按原文适配对照设计同任务、同初态的两组评测，分别报告常见和稀有条件的成功数与分母。</p></div>
+
+**结论边界**　预训练、适配和实机部署产生不同证据。一次任务的成功率不能移植到另一套相机与控制器。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace how training data determines action bins. Then compare fine-tuning settings, trainable parameters, data and evaluation conditions.
+
+**Try**　Design matched pre- and post-adaptation trials with identical tasks and initial states. Report successes and denominators for common and rare conditions separately.
+
+**Scope**　Pretraining, adaptation and deployment provide different evidence. Success rates do not transfer automatically to another camera and controller.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-vla)
 
 </section>
 

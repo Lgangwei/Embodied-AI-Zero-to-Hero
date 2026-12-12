@@ -1,4 +1,5 @@
 ---
+title: "四元数先核对分量顺序，再处理正负等价"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 两个看起来差很大的四元数可能表示完全相同的姿态，直接求均值反而会制造非法旋转。
 </div>
+
+[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-rotation-quaternion-cover)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；数值为 sqrt(1/2) 的近似。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;符号相反，旋转相同&quot;,&quot;caption&quot;:&quot;教学示意，非实测；数值为 sqrt(1/2) 的近似。&quot;,&quot;values&quot;:[[0.707107,0,0,0.707107],[-0.707107,0,0,-0.707107]],&quot;row_labels&quot;:[&quot;q&quot;,&quot;-q&quot;],&quot;column_labels&quot;:[&quot;w&quot;,&quot;x&quot;,&quot;y&quot;,&quot;z&quot;],&quot;note&quot;:&quot;分量无量纲；颜色正负相反不代表物体旋转方向相反。&quot;}"></div>
+
 - 两行看起来完全反号，但经四元数旋转公式得到同一个 R。
 - 小数截断使范数只能近似为 1，工程中仍需检查容差和零范数输入。
 
@@ -117,6 +122,37 @@ scalar-last 的单位旋转是什么？
 是 (0,0,0,1)；把 scalar-first 的 (1,0,0,0) 直接传入会被解释为另一旋转。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2017</p>
+
+## 6 · 带着问题读论文
+
+[Quaternion kinematics for the error-state Kalman filter ↗](https://arxiv.org/abs/1711.02508)
+
+**原文看哪里**　读第 2.3 节的旋转矩阵、第 2.4.6 节的双覆盖和第 2.7 节的球面插值。对照同一姿态的矩阵与四元数表示。
+
+<div class="field-task"><b>迁移练习</b><p>按第 2.4.6 节分别将 q 和 −q 转为矩阵。比较矩阵差与四元数分量距离，判断直接最小化分量距离何时会把相同姿态判成远离。</p></div>
+
+**结论边界**　先统一分量顺序、旋转方向和乘法约定。姿态插值描述几何路径，实际执行还要检查角速度和力矩。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Read §2.3 on rotation matrices, §2.4.6 on double coverage and §2.7 on spherical interpolation. Compare matrix and quaternion representations of the same orientation.
+
+**Try**　Following §2.4.6, convert q and −q into matrices. Compare matrix differences with Euclidean quaternion distance. When would a component loss place identical orientations far apart?
+
+**Scope**　Align component order, rotation direction and multiplication conventions first. Orientation interpolation describes geometry. Execution also requires angular-rate and torque checks.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-robot-so3-se3)
 
 </section>
 

@@ -1,4 +1,5 @@
 ---
+title: "欧拉角必须同时声明旋转顺序"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 同样两个 90°，先绕 x 再绕 z，与反过来做，最终朝向不同。
 </div>
+
+[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-rotation-euler-order)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；全部绕固定世界轴主动旋转。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;相同角度，不同次序&quot;,&quot;caption&quot;:&quot;教学示意，非实测；全部绕固定世界轴主动旋转。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;先 x 后 z&quot;,&quot;lines&quot;:[&quot;(1,0,0) m&quot;,&quot;Rx90 → (1,0,0)&quot;,&quot;Rz90 → (0,1,0)&quot;]},{&quot;title&quot;:&quot;先 z 后 x&quot;,&quot;lines&quot;:[&quot;(1,0,0) m&quot;,&quot;Rz90 → (0,1,0)&quot;,&quot;Rx90 → (0,0,1)&quot;]}]}"></div>
+
 - 最后一行不同，说明三维旋转不满足一般交换律。
 - 两栏是两种不同操作，不是同一操作的两种等价坐标写法。
 
@@ -107,6 +112,37 @@ hide:
 在列向量约定下先 Rx，再 Rz；若使用行向量约定，必须重新推导顺序，不能机械照抄。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2017</p>
+
+## 6 · 带着问题读论文
+
+[Quaternion kinematics for the error-state Kalman filter ↗](https://arxiv.org/abs/1711.02508)
+
+**原文看哪里**　读第 2.3 节的旋转矩阵、第 2.4.6 节的双覆盖和第 2.7 节的球面插值。对照同一姿态的矩阵与四元数表示。
+
+<div class="field-task"><b>迁移练习</b><p>以固定世界轴作主动旋转，先绕 x 后绕 z 各转 90°。写出矩阵乘积，再交换顺序作用在单位 x 向量上，比较两个终点。</p></div>
+
+**结论边界**　先统一分量顺序、旋转方向和乘法约定。姿态插值描述几何路径，实际执行还要检查角速度和力矩。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Read §2.3 on rotation matrices, §2.4.6 on double coverage and §2.7 on spherical interpolation. Compare matrix and quaternion representations of the same orientation.
+
+**Try**　Use active rotations about fixed world axes. Rotate 90° about x and then z. Write the product and apply both orders to the unit x vector. Compare the endpoints.
+
+**Scope**　Align component order, rotation direction and multiplication conventions first. Orientation interpolation describes geometry. Execution also requires angular-rate and torque checks.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-robot-so3-se3)
 
 </section>
 

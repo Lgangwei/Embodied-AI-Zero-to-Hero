@@ -1,5 +1,7 @@
 # 导航与运动控制 / Navigation and Locomotion
 
+[Active Neural SLAM](https://arxiv.org/abs/2004.05155) · [论文导读与练习](../paper-guide.md#papers-lab-10-navigation-locomotion) · [Paper guide and exercise](../paper-guide-en.md#papers-lab-10-navigation-locomotion)
+
 > **逐点图解 / Concept close-ups：**[导航与移动具身智能体](../knowledge-atlas/task-navigation/index.md) · [运动控制、平衡与人形系统](../knowledge-atlas/task-locomotion-humanoids/index.md)。每个小点配原理、算例、图、自测；这是中文细解，保留英文术语。
 
 <a id="learn-english-contract" data-tree-zh="英文合同"></a>

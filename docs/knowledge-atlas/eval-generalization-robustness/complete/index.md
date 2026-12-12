@@ -58,6 +58,8 @@ Generalization, robustness, and distribution shift · 本页拆成 **4 个小知
 <figcaption>教学训练测试分组。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;对象留出不等于随机帧留出&quot;,&quot;caption&quot;:&quot;教学训练测试分组。&quot;,&quot;values&quot;:[[1,1],[1,1],[0,0]],&quot;row_labels&quot;:[&quot;对象A&quot;,&quot;对象B&quot;,&quot;对象C&quot;],&quot;column_labels&quot;:[&quot;房间1&quot;,&quot;房间2&quot;],&quot;note&quot;:&quot;1=可进入训练，0=整体留作测试；每格包含10回合。&quot;}"></div>
+
 - C整行留出，才能针对该数据设计讨论新对象。
 - 两房间均见过时，这个划分不测试新场景泛化。
 
@@ -92,6 +94,10 @@ Generalization, robustness, and distribution shift · 本页拆成 **4 个小知
 保留同类已知对象，但把完整测试场景及其轨迹从训练中排除，并核查跨场景重复资产。
 
 </details>
+
+**范式论文 · 2024**　[THE COLOSSEUM: A Benchmark for Evaluating Generalization for Robotic Manipulation ↗](https://arxiv.org/abs/2402.08191)
+
+分别设计新颜色、同色新物体两个测试集，每个测试只改一个因素。说明各自能支持哪一种泛化结论。 [查看导读与适用范围](../generalization-holdout-axis/index.md#lesson-paper)
 
 **原始资料：**[Open X-Embodiment 作者项目](https://robotic-transformer-x.github.io/) · [Henderson 等：Deep Reinforcement Learning that Matters](https://arxiv.org/abs/1709.06560)
 
@@ -129,6 +135,8 @@ Generalization, robustness, and distribution shift · 本页拆成 **4 个小知
 <figcaption>教学单因素支持范围，线段只标区间。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;测试点相对训练范围的位置&quot;,&quot;caption&quot;:&quot;教学单因素支持范围，线段只标区间。&quot;,&quot;x_label&quot;:&quot;物体质量（kg）&quot;,&quot;y_label&quot;:&quot;标记层（无单位）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;训练范围&quot;,&quot;points&quot;:[[0.8,1],[1.2,1]]},{&quot;label&quot;:&quot;测试位置&quot;,&quot;points&quot;:[[1,0],[1.5,0]]}]}"></div>
+
 - 上方线段是训练区间，下方两个点分别在其内外。
 - 下方连线不表示存在连续测试结果，图也未展示成功率。
 
@@ -164,6 +172,10 @@ Generalization, robustness, and distribution shift · 本页拆成 **4 个小知
 不能这样认定；需要检验联合分布以及参数交互效应。
 
 </details>
+
+**范式论文 · 2024**　[THE COLOSSEUM: A Benchmark for Evaluating Generalization for Robotic Manipulation ↗](https://arxiv.org/abs/2402.08191)
+
+将训练位置范围标在一条轴上，分别放置范围内的新位置和范围外的位置，给两组结果分栏。 [查看导读与适用范围](../generalization-interpolation-ood/index.md#lesson-paper)
 
 **原始资料：**[Domain Randomization 原论文](https://arxiv.org/abs/1703.06907) · [Sim-to-Real：Learning Agile Locomotion 原论文](https://arxiv.org/abs/1804.10332)
 
@@ -201,6 +213,8 @@ Generalization, robustness, and distribution shift · 本页拆成 **4 个小知
 <figcaption>构造计数，连线为稀疏采样示意。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;延迟增加时的教学成功率&quot;,&quot;caption&quot;:&quot;构造计数，连线为稀疏采样示意。&quot;,&quot;x_label&quot;:&quot;额外观测延迟（ms）&quot;,&quot;y_label&quot;:&quot;成功率（%）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;10回合/档&quot;,&quot;points&quot;:[[0,90],[50,80],[100,40]]}]}"></div>
+
 - 看下降区间而不只看最高点，50–100 ms值得进一步采样。
 - 没有置信区间时不能把每个点当真实概率。
 
@@ -235,6 +249,10 @@ Generalization, robustness, and distribution shift · 本页拆成 **4 个小知
 不能；稀疏采样和有限回合无法确定精确阈值，更不能认证安全。
 
 </details>
+
+**范式论文 · 2024**　[THE COLOSSEUM: A Benchmark for Evaluating Generalization for Robotic Manipulation ↗](https://arxiv.org/abs/2402.08191)
+
+挑一个连续扰动量，固定任务和起点，按四档强度画出成功率与每档回合数。哪里开始明显下降？ [查看导读与适用范围](../generalization-robustness-curve/index.md#lesson-paper)
 
 **原始资料：**[Sim-to-Real：Learning Agile Locomotion 原论文](https://arxiv.org/abs/1804.10332) · [rliable：可靠强化学习评测](https://github.com/google-research/rliable)
 
@@ -272,6 +290,8 @@ Generalization, robustness, and distribution shift · 本页拆成 **4 个小知
 <figcaption>教学帧编号区间。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;不同窗口共享同一批帧&quot;,&quot;caption&quot;:&quot;教学帧编号区间。&quot;,&quot;unit&quot;:&quot;帧编号&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;训练候选窗口&quot;,&quot;start&quot;:1,&quot;end&quot;:3},{&quot;label&quot;:&quot;测试候选窗口&quot;,&quot;start&quot;:2,&quot;end&quot;:4}],&quot;note&quot;:&quot;端点按含端点帧号理解；共同包含帧2和3，不把区间长度当帧数。&quot;}"></div>
+
 - 重叠部分是共享内容，不是两次独立观测。
 - 完全不重叠的同一episode片段仍可能高度相关，分组规则需更严格。
 
@@ -305,6 +325,10 @@ Generalization, robustness, and distribution shift · 本页拆成 **4 个小知
 不能；打乱顺序不改变共享内容。
 
 </details>
+
+**范式论文 · 2021**　[What Matters in Learning from Offline Human Demonstrations for Robot Manipulation ↗](https://arxiv.org/abs/2108.03298)
+
+检查示范文件中同一回合的相邻帧是否跨集合出现，再按回合编号重分，比较验证误差。 [查看导读与适用范围](../generalization-leakage/index.md#lesson-paper)
 
 **原始资料：**[Henderson 等：Deep Reinforcement Learning that Matters](https://arxiv.org/abs/1709.06560)
 

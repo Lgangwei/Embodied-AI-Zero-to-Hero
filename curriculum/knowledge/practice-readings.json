@@ -1,0 +1,801 @@
+{
+  "pipelines/01-simulation-data.md": {
+    "title": "RLBench: The Robot Learning Benchmark & Learning Environment",
+    "year": 2019,
+    "url": "https://arxiv.org/abs/1909.12271",
+    "focus": [
+      "看规划器如何串联任务路点，生成一条带多视角观测的示范。",
+      "Trace how the planner connects task waypoints to produce a demonstration with multiple camera views."
+    ],
+    "boundary": [
+      "同一条示范的多个视角共享一次执行，不能当成多次独立试验。",
+      "Multiple views of one demonstration share a single execution and count as one trial."
+    ],
+    "task": [
+      "同一任务重置两次，各存三路相机画面。给六段视频分配轨迹编号，按轨迹划分训练集与测试集。",
+      "Reset one task twice and record three views per run. Give the six videos trajectory IDs and split by trajectory."
+    ]
+  },
+  "pipelines/02-vla-policy.md": {
+    "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2406.09246",
+    "focus": [
+      "从图像与指令追到离散动作词元，再看每一维如何还原成连续指令。",
+      "Follow the image and instruction to discrete action tokens, then decode each dimension into a continuous command."
+    ],
+    "boundary": [
+      "相同词元的物理含义取决于数据集的归一化统计量和控制接口。",
+      "The same token can map to different physical commands under different dataset statistics and controllers."
+    ],
+    "task": [
+      "假设某个分箱中心为 0.5，分别按正负 2 厘米和正负 6 厘米的范围反归一化，比较位移。",
+      "Decode a bin centered at 0.5 using symmetric ranges of ±2 cm and ±6 cm. Compare the displacements."
+    ]
+  },
+  "pipelines/03-world-model-planning.md": {
+    "title": "Learning Latent Dynamics for Planning from Pixels",
+    "year": 2018,
+    "url": "https://arxiv.org/abs/1811.04551",
+    "focus": [
+      "看 PlaNet 如何在隐状态中推演候选动作序列，用交叉熵方法筛选高回报方案。",
+      "See how PlaNet rolls out candidate action sequences in latent space and refines them with the cross-entropy method."
+    ],
+    "boundary": [
+      "模型预测的回报可能随推演长度偏离真实回报。",
+      "Predicted returns can drift away from observed returns as the rollout horizon grows."
+    ],
+    "task": [
+      "给三条候选轨迹填入预测回报 4、7、5。标记选中轨迹的首个动作，并画出下一帧观测进入重新规划的位置。",
+      "Assign three candidates predicted returns of 4, 7 and 5. Mark the first action to execute and where the next observation enters replanning."
+    ]
+  },
+  "pipelines/04-rl-post-training.md": {
+    "title": "Proximal Policy Optimization Algorithms",
+    "year": 2017,
+    "url": "https://arxiv.org/abs/1707.06347",
+    "focus": [
+      "对照 PPO 的两个代理目标项，观察优势符号怎样改变裁剪生效的方向。",
+      "Compare the two terms in the PPO clipped objective and track how the advantage sign changes which side clips."
+    ],
+    "boundary": [
+      "裁剪限制了单个样本对目标的激励，无法保证整条策略的 KL 散度上限。",
+      "Clipping limits the incentive from a sample without guaranteeing a bound on the policy’s KL divergence."
+    ],
+    "task": [
+      "固定新旧动作概率比为 1.3、裁剪幅度为 0.2。分别代入优势 1 和 −1，比较取最小值后保留哪一项。",
+      "Set the probability ratio to 1.3 and the clip width to 0.2. Try advantages of 1 and −1 and identify which term survives the minimum."
+    ]
+  },
+  "pipelines/05-rfm-cross-embodiment.md": {
+    "title": "Open X-Embodiment: Robotic Learning Datasets and RT-X Models",
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2310.08864",
+    "focus": [
+      "从多机器人数据到 RT-X 联合训练，检查各平台如何表示末端运动和夹爪动作。",
+      "Trace multi-robot data into RT-X training and inspect how different platforms represent end-effector and gripper actions."
+    ],
+    "boundary": [
+      "动作向量等长仍可能使用不同坐标系、单位和开合约定。",
+      "Equal-length vectors can use different frames, units and gripper conventions."
+    ],
+    "task": [
+      "把两台机械臂的“向前移动 2 厘米并张开夹爪”写成各自的指令，标明参考系、长度单位和开合符号。",
+      "Encode “move forward 2 cm and open the gripper” for two arms. Label each frame, distance unit and gripper sign."
+    ]
+  },
+  "pipelines/06-embodied-reasoning.md": {
+    "title": "Do As I Can, Not As I Say: Grounding Language in Robotic Affordances",
+    "year": 2022,
+    "url": "https://arxiv.org/abs/2204.01691",
+    "focus": [
+      "看 SayCan 怎样用语言分数衡量步骤相关性，用技能价值估计当前可行性。",
+      "See how SayCan scores a step’s relevance with language and estimates its feasibility with a skill value function."
+    ],
+    "boundary": [
+      "技能选择受已有技能库和可行性估计限制。",
+      "Selection is constrained by the available skills and the quality of feasibility estimates."
+    ],
+    "task": [
+      "两个候选技能的语言分数分别为 0.9、0.6，可行性分别为 0.2、0.8。相乘后重新排序，解释首选为何改变。",
+      "Two skills have language scores of 0.9 and 0.6 and feasibility scores of 0.2 and 0.8. Multiply each pair and explain the ranking change."
+    ]
+  },
+  "pipelines/07-sim-to-real.md": {
+    "title": "Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World",
+    "year": 2017,
+    "url": "https://arxiv.org/abs/1703.06907",
+    "focus": [
+      "看作者怎样改变仿真渲染条件，再用真实图像评估物体定位误差。",
+      "Inspect the randomized rendering conditions and the object localization errors on real images."
+    ],
+    "boundary": [
+      "视觉迁移的结果不能单独证明摩擦和执行器动力学也已对齐。",
+      "Visual transfer alone leaves friction and actuator dynamics unverified."
+    ],
+    "task": [
+      "固定物体位置和相机，只改变光照。分别记录仿真与真实图像上的定位误差，检查误差差距是否缩小。",
+      "Fix the object and camera and vary lighting alone. Compare simulated and real localization errors to see whether their gap narrows."
+    ]
+  },
+  "pipelines/08-dexterous-retargeting.md": {
+    "title": "SPIDER: Scalable Physics-Informed Dexterous Retargeting",
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2511.09484",
+    "focus": [
+      "看 SPIDER 的采样求解器如何利用任务结构，在物理仿真中把人手示范转成机器人轨迹。",
+      "Trace how SPIDER’s sampling solver exploits task structure to convert human demonstrations into robot trajectories in simulation."
+    ],
+    "boundary": [
+      "求得一条可执行轨迹后，仍要单独检验策略能否从新初态完成任务。",
+      "A feasible trajectory leaves policy performance from new initial states untested."
+    ],
+    "task": [
+      "对齐抓取和抬起两帧，分别记录指尖距离、接触是否保持和物体位姿误差。找出手形接近却丢物的时刻。",
+      "Align the grasp and lift frames. Record fingertip distances, contact persistence and object pose error to spot a dropped object despite a close hand pose."
+    ]
+  },
+  "pipelines/09-perception-state-estimation.md": {
+    "title": "VINS-Mono: A Robust and Versatile Monocular Visual-Inertial State Estimator",
+    "year": 2017,
+    "url": "https://arxiv.org/abs/1708.03852",
+    "focus": [
+      "沿相邻关键帧检查视觉特征和 IMU 预积分如何共同约束位姿。",
+      "Trace how feature observations and preintegrated IMU measurements jointly constrain poses between keyframes."
+    ],
+    "boundary": [
+      "位姿估计还受相机与 IMU 的时间同步和外参标定影响。",
+      "Pose accuracy also depends on camera–IMU synchronization and extrinsic calibration."
+    ],
+    "task": [
+      "在 50 毫秒的图像间隔内画出 200 Hz 的 IMU 采样。将相机时间戳后移 5 毫秒，标出积分窗口换掉的读数。",
+      "Draw 200 Hz IMU samples in a 50 ms camera interval. Shift camera timestamps by 5 ms and mark which samples enter and leave the integration window."
+    ]
+  },
+  "pipelines/10-navigation-locomotion.md": {
+    "title": "Learning to Explore using Active Neural SLAM",
+    "year": 2020,
+    "url": "https://arxiv.org/abs/2004.05155",
+    "focus": [
+      "从地图与位姿估计追到全局探索目标、路径规划器和局部动作策略。",
+      "Follow map and pose estimates into the global exploration goal, path planner and local action policy."
+    ],
+    "boundary": [
+      "探索覆盖率衡量访问范围，无法衡量足式机器人的步态稳定性。",
+      "Exploration coverage measures area visited and says little about legged gait stability."
+    ],
+    "task": [
+      "在方格地图上选一个未探索目标，封住最近通道。保留目标重画短程路线，指出哪个模块需要更新。",
+      "Pick an unexplored goal on a grid and block the nearest passage. Keep the goal, redraw the short-term route and identify which module must update."
+    ]
+  },
+  "pipelines/11-dexterous-manipulation.md": {
+    "title": "DexMachina: Functional Retargeting for Bimanual Dexterous Manipulation",
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2505.24853",
+    "focus": [
+      "看双手操作带关节物体时，虚拟物体控制器的辅助如何在课程训练中逐步减弱。",
+      "Track how virtual object controller assistance fades during curriculum training for bimanual manipulation of articulated objects."
+    ],
+    "boundary": [
+      "有辅助时物体跟随参考轨迹的程度，不能直接代表独立操作能力。",
+      "Object tracking under assistance does not establish independent manipulation."
+    ],
+    "task": [
+      "在相同初始角度下对照有辅助和无辅助的开盖回放。记录盖子角度误差、底座偏移和首次失去接触的帧。",
+      "Compare assisted and unassisted lid opening at the same initial angle. Record lid angle error, base drift and the first frame of contact loss."
+    ]
+  },
+  "learning-core/01-machine-learning.md": {
+    "title": "WILDS: A Benchmark of in-the-Wild Distribution Shifts",
+    "year": 2021,
+    "url": "https://proceedings.mlr.press/v139/koh21a.html",
+    "focus": [
+      "看 WILDS 如何按采集地点等条件划分数据，区分域内表现和跨域泛化。",
+      "See how WILDS splits data by conditions such as collection site and separates in-domain performance from generalization."
+    ],
+    "boundary": [
+      "按房间划分机器人示范是本课对域偏移评测的迁移练习。",
+      "Splitting robot demonstrations by room adapts the benchmark’s evaluation idea to robotics."
+    ],
+    "task": [
+      "三个房间各有十条示范。设计一次按轨迹随机划分和一次整间留出，写出两种测试各能回答什么问题。",
+      "Given ten demonstrations in each of three rooms, compare a random trajectory split with a held-out room. State what each test measures."
+    ]
+  },
+  "learning-core/02-gradients.md": {
+    "title": "Learning representations by back-propagating errors",
+    "year": 1986,
+    "url": "https://doi.org/10.1038/323533a0",
+    "focus": [
+      "顺着输出误差向前一层追，观察下游权重如何影响隐藏单元收到的梯度。",
+      "Trace output error back one layer and see how downstream weights affect a hidden unit’s gradient."
+    ],
+    "boundary": [
+      "有限差分适合抽查反向传播的结果，逐个扰动大模型参数的代价很高。",
+      "Finite differences can spot-check backpropagation but are costly for every parameter in a large model."
+    ],
+    "task": [
+      "用两层标量网络 y = b × a × x，取 x = 2、a = 1、b = 3。分别令 a 增减 0.001，用中心差分核对 y 对 a 的导数。",
+      "For y = b × a × x with x = 2, a = 1 and b = 3, perturb a by ±0.001. Check the derivative of y with respect to a by a central difference."
+    ]
+  },
+  "learning-core/03-training.md": {
+    "title": "Decoupled Weight Decay Regularization",
+    "year": 2017,
+    "url": "https://arxiv.org/abs/1711.05101",
+    "focus": [
+      "对照 Adam 和 AdamW 的更新式，找出权重衰减是否参加自适应梯度缩放。",
+      "Compare the Adam and AdamW updates and locate whether the decay term passes through adaptive gradient scaling."
+    ],
+    "boundary": [
+      "相同的正则系数在不同优化器下可能产生不同的参数变化。",
+      "Identical regularization coefficients can produce different parameter changes across optimizers."
+    ],
+    "task": [
+      "画出两个权重相同、历史梯度方差不同的参数，标记 L2 惩罚和解耦衰减各自在哪一步进入更新。",
+      "Sketch two equal weights with different gradient histories. Mark where the L2 penalty and decoupled decay enter each update."
+    ]
+  },
+  "learning-core/04-representations.md": {
+    "title": "Learning Transferable Visual Models From Natural Language Supervision",
+    "year": 2021,
+    "url": "https://arxiv.org/abs/2103.00020",
+    "focus": [
+      "读 CLIP 的批内图文相似度矩阵，观察一对匹配样本如何同时参与两个方向的检索。",
+      "Read CLIP’s batch similarity matrix and trace a matched pair through image-to-text and text-to-image retrieval."
+    ],
+    "boundary": [
+      "图文匹配分数刻画语义关联，抓取位姿还需要空间信息和控制监督。",
+      "Image–text scores capture semantic alignment. Grasp poses require additional spatial information and control signals."
+    ],
+    "task": [
+      "给红杯和蓝杯各配一句描述，画出二乘二相似度表。交换两列的文字，重新标注每行的正确匹配。",
+      "Pair red and blue cup images with captions in a 2 × 2 similarity table. Swap the caption columns and relabel the correct match in each row."
+    ]
+  },
+  "learning-core/05-imitation.md": {
+    "title": "A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning",
+    "year": 2011,
+    "url": "https://proceedings.mlr.press/v15/ross11a.html",
+    "focus": [
+      "看 DAgger 如何在学习者参与执行时收集访问状态，请专家标注，再把样本加入下一轮训练。",
+      "Trace how DAgger collects states visited with learner participation, queries expert labels and aggregates them for retraining."
+    ],
+    "boundary": [
+      "偏离示范路径后的纠正动作需要可靠的专家标注。",
+      "Recovery labels for states off the demonstration path require a reliable expert."
+    ],
+    "task": [
+      "让模拟夹爪偏离杯心 2 厘米，分别写下当前策略和专家的下一步动作。圈出应加入监督数据的状态与标签。",
+      "Offset a simulated gripper 2 cm from the cup center. Write the learner and expert actions and circle the state and label to add to training."
+    ]
+  },
+  "learning-core/06-generative-policies.md": {
+    "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2303.04137",
+    "focus": [
+      "顺着条件去噪过程看完整动作序列怎样生成，再看滚动执行时何处引入新观测。",
+      "Trace conditional denoising into a full action sequence and locate the next observation in receding-horizon execution."
+    ],
+    "boundary": [
+      "去噪迭代次数、预测动作数和实际执行动作数分别计量不同过程。",
+      "Denoising iterations, predicted actions and executed actions count different processes."
+    ],
+    "task": [
+      "假设去噪 10 次得到 8 步动作，只执行前 3 步。画出计算与控制两条时间轴，标记下一次观测和未执行的 5 步。",
+      "Suppose 10 denoising iterations produce 8 actions and only 3 execute. Draw computation and control timelines, marking the next observation and the 5 unused actions."
+    ]
+  },
+  "learning-core/07-rl-evaluation.md": {
+    "title": "Time Limits in Reinforcement Learning",
+    "year": 2017,
+    "url": "https://arxiv.org/abs/1712.00378",
+    "focus": [
+      "比较任务自身有时限和为了训练方便而截断轨迹两种情形，看价值目标如何变化。",
+      "Compare a task-defined deadline with a training cutoff and see how they affect value targets."
+    ],
+    "boundary": [
+      "能否在末尾继续估计未来回报取决于任务定义，单个结束标记可能掩盖区别。",
+      "Whether to bootstrap depends on the task definition. A single end flag can hide the distinction."
+    ],
+    "task": [
+      "末步奖励为 1，折扣为 0.9，下一状态价值为 4。分别按真正终止和持续任务的采样截断计算一步目标。",
+      "Use reward 1, discount 0.9 and next-state value 4. Compute one-step targets for true termination and a sampling cutoff in a continuing task."
+    ]
+  },
+  "learning-core/08-contact-retargeting.md": {
+    "title": "Residual Reinforcement Learning for Robot Control",
+    "year": 2018,
+    "url": "https://arxiv.org/abs/1812.03201",
+    "focus": [
+      "看接触操作中基础控制器和强化学习残差怎样合成最终指令。",
+      "Trace how a base controller and a learned residual combine into a command during contact-rich manipulation."
+    ],
+    "boundary": [
+      "将基础控制器换成人手重定向轨迹是课程延伸，需另测接触和稳定性。",
+      "Using a retargeted human trajectory as the base is a course extension requiring separate contact and stability tests."
+    ],
+    "task": [
+      "在相同坐标系下，基础位移为 5 毫米，残差为 −2 毫米。算出合成位移，再设计一次关闭残差的滑移对照。",
+      "In one frame, combine a 5 mm base displacement with a −2 mm residual. Design a slip comparison with the residual disabled."
+    ]
+  },
+  "learning-core/09-vla-systems.md": {
+    "title": "RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control",
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2307.15818",
+    "focus": [
+      "看 RT-2 如何把机器人动作编码成词元，并联合使用网络视觉语言数据和机器人示范微调。",
+      "See how RT-2 tokenizes actions and co-fine-tunes on web vision–language data and robot demonstrations."
+    ],
+    "boundary": [
+      "理解物体语义和可靠完成抓取需要分开评估。",
+      "Semantic understanding and reliable grasp execution need separate evaluation."
+    ],
+    "task": [
+      "针对“把红杯放到左边托盘”，列出选对物体、成功抓起和放对位置三个判据。给抓对杯子却放错托盘的试次打分。",
+      "For “place the red cup on the left tray,” score object choice, pickup and placement separately. Grade a run that picks the correct cup but misses the tray."
+    ]
+  },
+  "31-vla-concept-map.md": {
+    "title": "π₀: A Vision-Language-Action Flow Model for General Robot Control",
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2410.24164",
+    "focus": [
+      "沿 π₀ 的结构图追踪图像、语言和机器人状态如何为动作专家提供条件。",
+      "Trace how images, language and robot state condition the action expert in the π₀ architecture."
+    ],
+    "boundary": [
+      "π₀ 采用流匹配生成连续动作，其他 VLA 可以选择不同的动作表示和训练目标。",
+      "π₀ uses flow matching for continuous actions. Other VLAs can use different representations and training objectives."
+    ],
+    "task": [
+      "把“视觉语言骨干、动作专家、流匹配、数值积分”标到地图上，分别写出哪些是网络部件、训练方法和推理步骤。",
+      "Place the vision–language backbone, action expert, flow matching and numerical integration on the map. Identify the components, training method and inference step."
+    ]
+  },
+  "32-vla-attention-lab.md": {
+    "title": "Attention Is All You Need",
+    "year": 2017,
+    "url": "https://arxiv.org/abs/1706.03762",
+    "focus": [
+      "对照第 3.2.1 节的缩放点积注意力，依次找到查询、键、权重和值向量。",
+      "Follow scaled dot-product attention in Section 3.2.1 from queries and keys to weights and value vectors."
+    ],
+    "boundary": [
+      "三位置单头算例解释一次加权汇总，完整模型还会组合多个头和多层表示。",
+      "The three-position example isolates one weighted sum. A full model combines several heads across layers."
+    ],
+    "task": [
+      "把三个缩放后的分数设成 0、0、0，值设成 1、2、6。先算输出，再屏蔽第三个位置，重新归一化并比较。",
+      "Set scaled scores to 0, 0, 0 and values to 1, 2, 6. Compute the output, mask the third position, renormalize and compare."
+    ]
+  },
+  "33-il-action-generation.md": {
+    "title": "Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware",
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2304.13705",
+    "focus": [
+      "看 ACT 如何从一次观测预测整段动作，再把不同观测对同一执行时刻的预测加权融合。",
+      "See how ACT predicts a chunk from one observation and combines predictions for the same execution time across observations."
+    ],
+    "boundary": [
+      "ACT 的时间集成融合重叠预测。扩散去噪和流场积分发生在各自动作生成器内部。",
+      "ACT ensembles overlapping predictions. Diffusion denoising and flow integration take place within their respective generators."
+    ],
+    "task": [
+      "画两个相隔一步、各长三步的动作块。圈出对同一时刻的两次预测，再标出扩散策略的一次内部去噪会出现在哪里。",
+      "Draw two three-step chunks starting one step apart. Circle two predictions for one instant, then show where a diffusion policy’s internal denoising step would occur."
+    ]
+  },
+  "34-vla-chunk-handoff.md": {
+    "title": "Real-Time Execution of Action Chunking Flow Policies",
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2506.07339",
+    "focus": [
+      "看 RTC 如何在执行旧块时生成新块，用已承诺的动作前缀约束后续动作补全。",
+      "See how RTC generates a new chunk while executing the previous one and constrains inpainting with the committed prefix."
+    ],
+    "boundary": [
+      "时间戳能定位过期动作，交接是否平滑还取决于新旧轨迹的衔接。",
+      "Timestamps identify stale actions. Smooth handoffs also depend on agreement between the two trajectories."
+    ],
+    "task": [
+      "按 50 毫秒一个控制步、推理耗时 200 毫秒画时间线。圈出旧块必须覆盖的步数，再标出新块第一个可接管的时刻。",
+      "Draw a timeline with 50 ms control steps and 200 ms inference. Circle the steps covered by the old chunk and mark the earliest handoff."
+    ]
+  },
+  "specializations/vla-zero-to-one-cn.md": {
+    "title": "π₀.₅: a Vision-Language-Action Model with Open-World Generalization",
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2504.16054",
+    "focus": [
+      "从多来源联合训练读到陌生家庭测试，追踪高层子任务预测与低层连续动作生成的分工。",
+      "Follow co-training across data sources into tests in unseen homes. Separate high-level subtask prediction from continuous action generation."
+    ],
+    "boundary": [
+      "陌生家庭中的成功率取决于测试环境与任务范围，不能直接外推到任意机器人。",
+      "Results in unseen homes depend on the evaluated settings and tasks. Transfer to another robot requires fresh tests."
+    ],
+    "task": [
+      "把“收拾餐桌”拆成两个子任务，为第一步写出相机观测、子任务文字和动作块。分别定义选错对象与抓取失败。",
+      "Split “clear the table” into two subtasks. For the first, list the camera observation, subtask text and action chunk. Define wrong-object and failed-grasp errors separately."
+    ]
+  },
+  "specializations/wam-zero-to-one-cn.md": {
+    "title": "World Action Models are Zero-shot Policies",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2602.15922",
+    "focus": [
+      "看 DreamZero 如何利用预训练视频扩散骨干，联合预测未来画面和机器人动作。",
+      "See how DreamZero uses a pretrained video diffusion backbone to jointly predict future frames and robot actions."
+    ],
+    "boundary": [
+      "生成画面看起来合理时，仍要用执行结果检验物体是否按预期运动。",
+      "Even plausible generated video needs an execution check against actual object motion."
+    ],
+    "task": [
+      "选一段推物任务，在开始、接触和结束三帧对齐预测与实测物体中心。计算两条轨迹的终点偏差。",
+      "For a pushing task, align predicted and measured object centers at the start, contact and finish. Compute the distance between their endpoints."
+    ]
+  },
+  "learning-lab-cn.md#frames-guide": {
+    "title": "A micro Lie theory for state estimation in robotics",
+    "year": 2018,
+    "url": "https://arxiv.org/abs/1812.01537",
+    "focus": [
+      "读刚体变换对点的作用和逆变换。用传感器原点做测试，看看逆变换中平移项为何也要旋转。",
+      "Read the rigid transform of a point and its inverse. Use the sensor origin to see why the inverse rotates the translation term too."
+    ],
+    "boundary": [
+      "固定变换时，两套坐标描述同一点。拖动传感器角度时，固定在传感器上的点也会跟着转。",
+      "With a fixed transform both frames describe one point. Turning the sensor also moves a point attached to it."
+    ],
+    "task": [
+      "保留默认平移，把角度从 90° 调到 0°。将两次世界坐标分别减去原点偏移，再逆旋转，检查是否都回到局部坐标 (1, 0) m。",
+      "Keep the default translation and turn from 90° to 0°. For each world point, subtract the origin offset and undo the rotation. Check that both recover (1, 0) m locally."
+    ]
+  },
+  "learning-lab-cn.md#kinematics-guide": {
+    "title": "Manipulability of Robotic Mechanisms",
+    "year": 1985,
+    "url": "https://doi.org/10.1177/027836498500400201",
+    "focus": [
+      "看关节速度单位球经过雅可比映射后得到的椭球。在平面上画出椭圆，区分整体转向和短轴缩短。",
+      "Follow the unit ball of joint rates through the Jacobian. Sketch its planar ellipse and distinguish a rotation from a shortening of the minor axis."
+    ],
+    "boundary": [
+      "本例的位置雅可比是二阶方阵，行列式绝对值给出面积缩放率。单看它无法读出最难移动的方向。",
+      "For this two-by-two position Jacobian the absolute determinant scales area. Its value alone cannot identify the hardest direction of motion."
+    ],
+    "task": [
+      "肘角保持 90°，把肩角从 0° 转到 90°，核对末端位置和行列式。再伸直肘关节，画出此时唯一的瞬时运动方向。",
+      "Hold the elbow at 90° and turn the shoulder from 0° to 90°. Compare tip position and determinant. Then straighten the elbow and draw the surviving line of instantaneous motion."
+    ]
+  },
+  "learning-lab-cn.md#control-guide": {
+    "title": "Integrator Windup and How to Avoid It",
+    "year": 1989,
+    "url": "https://doi.org/10.23919/ACC.1989.4790464",
+    "focus": [
+      "沿论文的抗积分饱和回路，找出控制器请求与执行器输出的差值，追踪这个差值怎样影响积分状态。",
+      "Trace the anti-windup loop. Locate the difference between controller demand and actuator output and follow its effect on the integral state."
+    ],
+    "boundary": [
+      "实验的 PD 控制器没有积分项。图中可观察到力限幅，积分累积和抗饱和恢复要另建模型。",
+      "The lab uses PD control with no integral term. It shows force clipping. Integral buildup and anti-windup recovery require an additional state."
+    ],
+    "task": [
+      "设延迟为零，固定 Kd 为 7.8，把 Kp 从 16 调到 64。算出起始请求力各超出 10 N 上限多少，再比较力饱和占比。",
+      "Set zero delay and keep Kd at 7.8. Raise Kp from 16 to 64. Compute how far each initial demand exceeds the 10 N cap and compare the percentage of time in saturation."
+    ]
+  },
+  "learning-lab-cn.md#timing-guide": {
+    "title": "Diffusion Policy: Visuomotor Policy Learning via Action Diffusion",
+    "year": 2023,
+    "url": "https://arxiv.org/abs/2303.04137",
+    "focus": [
+      "在滚动时域控制图中圈出模型一次生成的动作和真正发出的前几步，标出下一帧观测何时参与规划。",
+      "In the receding-horizon diagram, circle the generated sequence and its executed prefix. Mark when the next observation enters planning."
+    ],
+    "boundary": [
+      "实验将推理和动作发送串行排列，并固定每次推理耗时。时间线只能说明这套调度下的观测年龄。",
+      "The lab schedules inference and execution sequentially with fixed inference latency. Its observation ages apply to that schedule."
+    ],
+    "task": [
+      "固定预测 16 步、推理 100 ms、步间隔 50 ms。把执行步数从 4 改成 8，核对末步开始时观测年龄为何从 250 ms 增至 450 ms。",
+      "Keep 16 predicted steps, 100 ms of inference and 50 ms per step. Execute 8 steps instead of 4. Explain why observation age at the last step’s start rises from 250 to 450 ms."
+    ]
+  },
+  "learning-lab-cn.md#evaluation-guide": {
+    "title": "Probable Inference, the Law of Succession, and Statistical Inference",
+    "year": 1927,
+    "url": "https://doi.org/10.1080/01621459.1927.10502953",
+    "focus": [
+      "看 Wilson 如何从候选成功概率反推与观测次数相容的范围。用全胜样本检查区间下界为何仍低于 100%。",
+      "Follow Wilson’s inversion from a candidate success probability to a range compatible with the observed counts. Examine why a perfect run still has a lower bound below 100%."
+    ],
+    "boundary": [
+      "区间宽度反映独立、同成功概率试验的抽样不确定性。把同一回合拆成多帧会夸大独立样本量。",
+      "The width captures sampling uncertainty under independent trials with a common success probability. Counting frames from one episode inflates the trial count."
+    ],
+    "task": [
+      "输入 10 次全胜，再输入 100 次全胜。记录两次约 95% 区间的下界，判断哪组数据能把 90% 排除在区间之外。",
+      "Enter 10 wins in 10 trials, then 100 in 100. Record both 95% lower bounds. Which interval excludes a 90% success probability?"
+    ]
+  },
+  "learning-lab-cn.md#contact-guide": {
+    "title": "A direct method for trajectory optimization of rigid bodies through contact",
+    "year": 2014,
+    "url": "https://doi.org/10.1177/0278364913506757",
+    "focus": [
+      "读平面接触约束，将每个接触点的法向力与切向摩擦上限配对。思考偏心载荷下哪一指先达到上限。",
+      "Read the planar contact constraints and pair each normal load with its tangential friction bound. Predict which finger reaches its bound first under an eccentric load."
+    ],
+    "boundary": [
+      "实验手动给出残差，并假定两指已有接触。静力余量只检查给定抓姿，原文还要沿轨迹求解接触状态。",
+      "The lab sets the residual by hand and assumes both contacts exist. Static margins test one grasp pose. The paper also solves for contact modes along a trajectory."
+    ],
+    "task": [
+      "用默认残差得到每指 2.3 N，再在偏心算例中把质心右移 20 mm。核对总余量仍为正时，右指为何还缺约 0.322 N 摩擦力。",
+      "Use the default residual to get 2.3 N per finger. In the offset example shift the center of mass 20 mm right. Explain why the right finger lacks about 0.322 N of friction despite a positive total margin."
+    ]
+  },
+  "learning-lab-cn.md#vla-guide": {
+    "title": "OpenVLA: An Open-Source Vision-Language-Action Model",
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2406.09246",
+    "focus": [
+      "看 OpenVLA 如何用训练数据中各动作维度的分位数确定量化范围。选一个平移通道，追踪动作编号如何对应物理位移。",
+      "Read how OpenVLA uses per-dimension training quantiles to set action bins. Track a translation channel from a bin index to physical displacement."
+    ],
+    "boundary": [
+      "实验用连续值和对称区间演示反归一化。离散动作解码还要知道具体模型的分箱、数据集统计量和坐标系。",
+      "The lab rescales a continuous value over symmetric bounds. Decoding a discrete action also requires model bins, dataset statistics and a coordinate frame."
+    ],
+    "task": [
+      "固定 uₓ 为 0.5，将范围从 ±20 mm 改为 ±40 mm。核对位移从 10 mm 变为 20 mm，再只增加推理耗时，观察改变的是哪一项时间读数。",
+      "Hold uₓ at 0.5 and widen the range from ±20 to ±40 mm. Verify that displacement doubles from 10 to 20 mm. Then increase only inference latency and identify which timing readings change."
+    ]
+  },
+  "learning-paths/README_CN.md#foundation-models-vla": {
+    "title": "π₀: A Vision-Language-Action Flow Model for General Robot Control",
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2410.24164",
+    "focus": [
+      "从 π₀ 图 1 的动作专家开始，沿输入找出图像、指令和机器人状态，再沿输出追到一段连续动作。下一次预测时，哪些输入会更新？",
+      "Start with the action expert in Fig. 1 of π₀. Trace images, instructions and robot state to a continuous action chunk. Which inputs change at the next prediction?"
+    ],
+    "boundary": [
+      "适配器通过形状和单位检查，只能说明动作接口兼容。要验证策略理解指令，还需在同一场景改变指令。",
+      "Passing shape and unit checks establishes interface compatibility. Testing language use also requires varying the instruction within the same scene."
+    ],
+    "task": [
+      "在仿真中固定红蓝两块积木的位置，分别要求推红块、推蓝块。用相同初态重跑遮去指令的对照组，按原目标计分，报告成功率差和推理延迟。",
+      "Fix red and blue blocks in simulation. Ask the policy to push each color in turn. Repeat from identical starts with the instruction masked, score against the original goals and report the success gap and inference latency."
+    ]
+  },
+  "learning-paths/README_CN.md#manipulation-imitation": {
+    "title": "What Matters in Learning from Offline Human Demonstrations for Robot Manipulation",
+    "year": 2021,
+    "url": "https://arxiv.org/abs/2108.03298",
+    "focus": [
+      "在多操作者数据中挑出 Can 任务，对照不同熟练度的示范。跟踪接近、抓取、放置三个阶段，看示范中的停顿和纠正动作如何改变训练样本。",
+      "Compare Can demonstrations from operators of different skill levels. Track approach, grasp and placement to see which pauses and corrections enter the training set."
+    ],
+    "boundary": [
+      "熟练度和操作者身份可能同时变化。即使示范条数相同，轨迹长度和实际训练样本数也可能不同。",
+      "Operator identity can vary with skill. Equal demonstration counts can still yield different trajectory lengths and numbers of training samples."
+    ],
+    "task": [
+      "为 PushCube 各取一组直接推动和中途纠偏的成功示范。固定训练步数、评测初态与随机种子，比较两组策略的成功率和碰撞率，再按首次偏离阶段归类失败。",
+      "Split successful PushCube demonstrations into direct pushes and pushes with corrections. Match training steps, test starts and seeds. Compare success and collision rates, then label failures by the first phase that went off course."
+    ]
+  },
+  "learning-paths/README_CN.md#dexterity-teleoperation": {
+    "title": "SPIDER: Scalable Physics-Informed Dexterous Retargeting",
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2511.09484",
+    "focus": [
+      "对照 SPIDER 图 2 与第 2.3 节，标出人手参考、候选机器人轨迹和虚拟接触引导。找出引导在哪一步改变了搜索结果。",
+      "Compare Fig. 2 and Section 2.3 of SPIDER. Mark the human reference, candidate robot trajectories and virtual contact guidance. Where does guidance affect the search?"
+    ],
+    "boundary": [
+      "虚拟接触可以帮助寻找轨迹。判断抓取能否维持，需要关闭额外引导并单独记录物体运动。仿真保持成功也不能证明真机可用。",
+      "Virtual contacts can guide trajectory search. Assess retention by removing extra assistance and measuring object motion. A successful simulated hold still leaves hardware transfer untested."
+    ],
+    "task": [
+      "对同一抓取示范做无辅助仿真回放。把指尖误差、关节越限和计算延迟与抬升高度、保持时间及最大横向滑移对齐，标出首次出现“手形接近但物体滑落”的时刻。",
+      "Replay one grasp in simulation without assistance. Align fingertip error, joint-limit violations and latency with lift height, hold duration and maximum lateral slip. Mark the first slip despite a close hand pose, if any."
+    ]
+  },
+  "learning-paths/README_CN.md#navigation-embodied-agents": {
+    "title": "Learning to Explore using Active Neural SLAM",
+    "year": 2020,
+    "url": "https://arxiv.org/abs/2004.05155",
+    "focus": [
+      "沿 Active Neural SLAM 的数据流，把地图和位姿、全局策略选出的远期目标、规划器给出的短期目标、局部策略输出的动作连起来。",
+      "Trace the map and pose through Active Neural SLAM to the global policy’s long-term goal, the planner’s short-term goal and the local policy’s action."
+    ],
+    "boundary": [
+      "原文研究探索覆盖。给定终点下的绕障与恢复需要单独评测。网格实验只隔离规划与恢复逻辑，无法检验视觉建图质量。",
+      "The paper studies exploration coverage. Reaching a fixed goal after a blockage needs a separate test. A grid isolates planning and recovery while leaving visual mapping untested."
+    ],
+    "task": [
+      "在固定网格上先跑通一条路线，再在同一时刻封住下一格。对比允许和禁止重规划两组，逐次记下局部目标切换、碰撞、重规划次数和最终到达情况。",
+      "Complete a route on a fixed grid, then block the next cell at the same step in two runs. Enable replanning in only one run. Log local goal changes, collisions, replan counts and whether the agent reaches the destination."
+    ]
+  },
+  "learning-paths/README_CN.md#humanoids-locomotion": {
+    "title": "Learning agile and dynamic motor skills for legged robots",
+    "year": 2019,
+    "url": "https://arxiv.org/abs/1901.08652",
+    "focus": [
+      "分别读 ANYmal 的速度指令跟踪和跌倒后起身实验。为两项实验各写出初始姿态、期望运动和成功判据，区分持续跟踪与恢复能力。",
+      "Read the ANYmal velocity tracking and fall recovery experiments separately. Write down each starting posture, desired motion and success criterion to distinguish sustained tracking from recovery."
+    ],
+    "boundary": [
+      "四足平台的支撑条件与双足不同。把实验设计迁移到人形机器人时，需重新定义跌倒、恢复和终止条件。",
+      "Quadrupeds and bipeds have different support conditions. A humanoid study needs its own fall, recovery and termination criteria."
+    ],
+    "task": [
+      "只在仿真中给定恒定前进速度，在固定时刻加入侧向扰动。预先定义恢复所需的速度容差与持续时间，对比有无扰动时的跟踪误差、跌倒率和恢复时间。",
+      "In simulation, command a constant forward speed and add a lateral disturbance at a fixed time. Define the speed tolerance and dwell time for recovery in advance. Compare tracking error, fall rate and recovery time against an undisturbed run."
+    ]
+  },
+  "learning-paths/README_CN.md#perception-world-models": {
+    "title": "Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models",
+    "year": 2018,
+    "url": "https://arxiv.org/abs/1805.12114",
+    "focus": [
+      "在 PETS 的轨迹采样中，分别追踪单个模型预测的随机性和集成成员之间的分歧。观察同一动作序列为什么会得到多条未来轨迹。",
+      "Trace both the randomness of individual predictions and disagreement across ensemble members in PETS. Why can a single action sequence yield many future trajectories?"
+    ],
+    "boundary": [
+      "动力学预测的区间覆盖率只反映给定输入下的表现。相机标定误差和时间错位会改变起始状态，需要独立排查。",
+      "Prediction interval coverage is conditional on the inputs. Camera calibration errors and timestamp offsets can shift the initial state and need separate checks."
+    ],
+    "task": [
+      "在留出轨迹上固定动作，比较第 1、5、10 步的位置误差和 90% 预测区间的实际覆盖率。再将观测错开一帧，重算这些指标并在仿真中复测规划成功率。",
+      "On held-out trajectories, replay fixed actions. Measure position error and empirical coverage of 90% prediction intervals at steps 1, 5 and 10. Shift observations by one frame, repeat the measurements and retest planning success in simulation."
+    ]
+  },
+  "learning-paths/README_CN.md#simulation-data-evaluation": {
+    "title": "Evaluating Real-World Robot Manipulation Policies in Simulation",
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2405.05941",
+    "focus": [
+      "对照 SIMPLER 第六节的视觉匹配与多变体汇总两种评测。分别检查同一策略的仿真与实测成功率差距，以及多种策略的排序是否一致。",
+      "Compare Visual Matching and Variant Aggregation in Section VI of SIMPLER. Check the simulation-to-real success gap for each policy and whether the policies keep the same ranking."
+    ],
+    "boundary": [
+      "策略排序一致时，仿真仍可能系统性高估成功率。缺少配对实测数据的任务只能报告仿真结果，不能计算仿真到现实的差距。",
+      "Even with the same ranking, simulation can systematically overestimate success. Tasks without paired real measurements support simulation results alone and have no measured sim-to-real gap."
+    ],
+    "task": [
+      "从论文选一个有配对结果的任务和两种策略。保存表号、任务版本、评测条件及失败记录的可用性，计算每种策略的成功率差值并核对排名。列出部署决策仍缺的证据。",
+      "Choose one task with paired results for two policies. Record the table, task version, test conditions and availability of failure logs. Compute each success-rate gap, check the ranking and list evidence still needed for a deployment decision."
+    ]
+  },
+  "01-what-is-vla.md": {
+    "title": "RT-1: Robotics Transformer for Real-World Control at Scale",
+    "year": 2022,
+    "url": "https://arxiv.org/abs/2212.06817",
+    "focus": [
+      "沿 RT-1 的结构图看指令怎样调节连续几帧的图像特征，再追踪 Transformer 输出的离散动作。",
+      "Trace how the instruction conditions features from recent images and how the RT-1 Transformer produces discrete actions."
+    ],
+    "boundary": [
+      "RT-1 使用短图像序列和语言指令。其他策略是否还读取关节状态，要查各自的输入定义。",
+      "RT-1 uses recent images and language. Check each policy’s input specification before adding joint state."
+    ],
+    "task": [
+      "固定红蓝两杯的画面，只把指令中的红杯换成蓝杯。标出哪一路输入变化，写出能区分两条指令的抓取结果。",
+      "Keep the red and blue cups in place and change only the requested color. Mark the input that changed and the grasp outcome that would distinguish the commands."
+    ]
+  },
+  "24-action-representation-and-tokenization.md": {
+    "title": "FAST: Efficient Action Tokenization for Vision-Language-Action Models",
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2501.09747",
+    "focus": [
+      "跟着图 4，把一段归一化动作沿时间轴做离散余弦变换，再量化系数、排序并用字节对编码压缩。",
+      "Follow Fig. 4 from the temporal discrete cosine transform of a normalized action chunk through quantization, ordering and byte-pair encoding."
+    ],
+    "boundary": [
+      "系数量化会损失精度。字节对编码可无损还原量化后的整数序列。",
+      "Coefficient quantization can lose precision. Byte-pair encoding preserves the resulting integer sequence exactly."
+    ],
+    "task": [
+      "取八步恒定动作和八步正负交替动作，各做一次变换。用相同精度量化并重建，比较非零系数个数与最大误差。",
+      "Transform eight constant actions and eight alternating-sign actions. Quantize at the same precision, reconstruct and compare nonzero counts and maximum errors."
+    ]
+  },
+  "21-vla-dataset-organization.md": {
+    "title": "DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset",
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2403.12945",
+    "focus": [
+      "查附录 B，将三路相机、机器人状态和控制指令等逐步记录，与整条轨迹的语言描述、采集信息分开。",
+      "Use Appendix B to separate per-step camera streams, robot states and commands from trajectory-level instructions and collection metadata."
+    ],
+    "boundary": [
+      "一条轨迹可以配多条语言描述。改写指令增加了表达方式，独立执行次数仍为一次。",
+      "A trajectory can have several captions. Paraphrases add language variety while sharing a single execution."
+    ],
+    "task": [
+      "为一条有三路相机、两条指令的示范设计轨迹表和逐步表。写出关联键，检查所有视角和改写是否留在同一数据划分。",
+      "Design trajectory and step tables for one demo with three camera views and two instructions. Name the join key and check that all views and captions stay in one split."
+    ]
+  },
+  "28-smolvla-gpu-finetuning-runbook.md": {
+    "title": "SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics",
+    "year": 2025,
+    "url": "https://arxiv.org/abs/2506.01844",
+    "focus": [
+      "查 SmolVLA 的仿真实验设置，区分冻结的视觉语言主干和参与训练的动作专家。",
+      "Inspect the simulation setup and identify the frozen vision–language backbone and the trainable action expert."
+    ],
+    "boundary": [
+      "论文的参数规模描述特定实验。实际微调范围还取决于软件版本、投影层开关和优化器分组。",
+      "The reported parameter count describes a specific setup. Software version, projection settings and optimizer groups determine the actual update scope."
+    ],
+    "task": [
+      "训练前按模块列出总参数量、可训练参数量和进入优化器的参数量。若状态投影层三列不一致，回查配置并解释原因。",
+      "Before training, count total, trainable and optimizer-managed parameters by module. Check the configuration if those counts differ for the state projection."
+    ]
+  },
+  "23-robot-foundation-models.md": {
+    "title": "Octo: An Open-Source Generalist Robot Policy",
+    "year": 2024,
+    "url": "https://arxiv.org/abs/2405.12213",
+    "focus": [
+      "对照图 2，追踪任务和观测怎样进入共享主干，再看读出词元如何把信息交给动作头。",
+      "Use Fig. 2 to trace task and observation tokens into the shared backbone and follow readout tokens to the action head."
+    ],
+    "boundary": [
+      "预训练为新平台提供初始权重。传感器输入和动作空间改变后，还需适配与闭环评测。",
+      "Pretraining supplies initial weights. New sensor inputs and action spaces still require adaptation and closed-loop testing."
+    ],
+    "task": [
+      "假设新增腕部深度相机，并将末端增量换成关节目标。在图 2 上圈出需新增或调整的模块，给每处写一项输入输出检查。",
+      "Add a wrist depth camera and replace end-effector deltas with joint targets. Mark the modules to add or adapt in Fig. 2 and specify one interface check for each."
+    ]
+  },
+  "20-vla-deployment-guide.md": {
+    "title": "VLALagBench: Understanding When and Why VLA Inference Latency Matters",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.03103",
+    "focus": [
+      "看 VLALagBench 怎样改变目标速度和推理延迟，对照同步与异步执行的成功率和推理请求次数。",
+      "See how VLALagBench varies target speed and inference latency, then compare task success and inference requests under synchronous and asynchronous execution."
+    ],
+    "boundary": [
+      "同样的延迟对不同任务影响不同。异步执行还会改变推理服务的负载。",
+      "Latency sensitivity varies by task. Asynchronous execution can also change the load on the inference service."
+    ],
+    "task": [
+      "推理耗时 100 毫秒时，分别计算静止和每秒移动 20 厘米的杯子会偏离多少。再列出比较两种执行模式要记录的时间戳。",
+      "For 100 ms of inference, calculate the displacement of a stationary cup and one moving at 20 cm/s. List timestamps needed to compare execution modes."
+    ]
+  },
+  "30-vla-research-guide.md": {
+    "title": "SLA: Scaling Spatial-Language-Action Model via Continual Pre-training",
+    "year": 2026,
+    "url": "https://arxiv.org/abs/2611.08373",
+    "focus": [
+      "对照第 3.2 节，看门控如何汇聚多层视觉特征，再用冻结的三维教师提供空间对齐目标。",
+      "Read Section 3.2 to see how gates combine visual features across layers and how a frozen 3D teacher supplies spatial alignment targets."
+    ],
+    "boundary": [
+      "教师与空间对齐模块只在训练时提供监督。部署沿用原策略的推理架构。",
+      "The teacher and alignment modules provide training supervision only. Deployment retains the original policy’s inference architecture."
+    ],
+    "task": [
+      "为 π₀.₅ 和 SLA 各画一行，从可见输入画到动作和验证协议。用虚线补上训练时的教师分支，标出部署时可删掉的连接。",
+      "Draw one row each for π₀.₅ and SLA from visible inputs through actions to evaluation. Add the training teacher as a dashed branch and mark the connections removed at deployment."
+    ]
+  }
+}

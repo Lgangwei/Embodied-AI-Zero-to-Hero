@@ -1,4 +1,5 @@
 ---
+title: "最小二乘是在不能全满足时选择折中"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 同一个静止目标被量出 1、2、3 m，不可能让一个预测同时等于三个读数。
 </div>
+
+[范式论文 · 1970 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-linear-least-squares-residual)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；连接观测点只是辅助阅读，不表示连续运动。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;一个常数拟合三个观测&quot;,&quot;caption&quot;:&quot;教学示意，非实测；连接观测点只是辅助阅读，不表示连续运动。&quot;,&quot;x_label&quot;:&quot;观测编号 (无量纲)&quot;,&quot;y_label&quot;:&quot;位置 (m)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;观测&quot;,&quot;points&quot;:[[1,1],[2,2],[3,3]]},{&quot;label&quot;:&quot;最小二乘常数&quot;,&quot;points&quot;:[[1,2],[2,2],[3,2]]}]}"></div>
+
 - 每个观测到水平拟合线的竖向差就是残差。
 - 图不能证明目标真的静止；若目标在运动，常数模型本身不合适。
 
@@ -121,6 +126,37 @@ hide:
 变成 26.5 m，说明平方损失对大残差很敏感；需要先检查数据或考虑稳健损失，而非盲信最优解。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1970</p>
+
+## 6 · 带着问题读论文
+
+[Singular Value Decomposition and Least Squares Solutions ↗](https://people.duke.edu/~hpgavin/SystemID/References/Golub%2BReinsch-NM-1970.pdf)
+
+**原文看哪里**　先看奇异值分解，再读最小二乘解的构造。跟踪观测在各个奇异方向上的分量如何进入解。
+
+<div class="field-task"><b>迁移练习</b><p>把 1、2、3 m 三次测量写成一个全 1 列向量乘未知位置。求最小二乘解，再验证残差向量与这一列正交。</p></div>
+
+**结论边界**　线性残差与机器人任务误差之间需要明确的模型。数值秩还取决于尺度和容差。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Start with the SVD and follow the construction of the least-squares solution. Trace how each singular direction contributes to the answer.
+
+**Try**　Model the 1, 2 and 3 m readings with a column of ones times an unknown position. Solve the least-squares problem and verify that its residual is orthogonal to that column.
+
+**Scope**　Connecting linear residuals to task error requires a model. Numerical rank depends on scaling and tolerance.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-math-linear-algebra)
 
 </section>
 

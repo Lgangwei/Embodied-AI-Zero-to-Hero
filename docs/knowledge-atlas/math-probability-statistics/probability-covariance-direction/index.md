@@ -1,4 +1,5 @@
 ---
+title: "协方差告诉你两个误差是否一起变化"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 相机定位误差可能沿一条斜线一起漂移，只看 x、y 各自标准差会漏掉这种结构。
 </div>
+
+[范式论文 · 1960 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-probability-covariance-direction)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；使用完整已知分布而非样本估计。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;正相关误差的协方差&quot;,&quot;caption&quot;:&quot;教学示意，非实测；使用完整已知分布而非样本估计。&quot;,&quot;values&quot;:[[1,1],[1,1]],&quot;row_labels&quot;:[&quot;x 误差&quot;,&quot;y 误差&quot;],&quot;column_labels&quot;:[&quot;x 误差&quot;,&quot;y 误差&quot;],&quot;note&quot;:&quot;所有格子单位 m²；颜色反映协方差数值，非对角项不能被当作概率。&quot;}"></div>
+
 - 非对角项与方差同样大，对应此例完全同向的误差变化。
 - 矩阵描述二阶统计量，不能单独确定任意分布的全部形状。
 
@@ -117,6 +122,37 @@ hide:
 两条对角线仍是 1，两个非对角项变为 -1；此时 x+y 恒为 0。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1960</p>
+
+## 6 · 带着问题读论文
+
+[A New Approach to Linear Filtering and Prediction Problems ↗](https://doi.org/10.1115/1.3662552)
+
+**原文看哪里**　关注估计误差协方差的递推，以及它怎样参与决定滤波系数。区分状态估计值与对误差大小的描述。
+
+<div class="field-task"><b>迁移练习</b><p>给误差样本 (−1, −1) 与 (1, 1) 的第二个坐标同时变号。重算协方差矩阵，指出哪些项保持不变、哪条高不确定性方向发生翻转。</p></div>
+
+**结论边界**　滤波推导依赖系统与噪声模型。只有样本均值和方差还不足以选择实际传感器。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow the recursion for estimation-error covariance and its role in determining filter coefficients. Separate the state estimate from the uncertainty attached to it.
+
+**Try**　Flip the second coordinate in both error samples (−1, −1) and (1, 1). Recompute the covariance matrix. Which entries stay fixed, and how does the direction of greatest uncertainty change?
+
+**Scope**　The filtering derivation relies on system and noise models. Sample mean and variance alone cannot qualify a physical sensor.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-math-probability-statistics)
 
 </section>
 

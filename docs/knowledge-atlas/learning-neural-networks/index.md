@@ -1,4 +1,5 @@
 ---
+title: "神经网络与优化循环"
 hide:
   - toc
 ---
@@ -90,6 +91,14 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [Learning representations by back-propagating errors ↗](https://doi.org/10.1038/323533a0) · 1986　沿前向加权求和、输出误差、隐层误差信号、权重变化四步读反向传播，区分神经元的输出与参数的梯度。
+- [Adam: A Method for Stochastic Optimization ↗](https://arxiv.org/abs/1412.6980) · 2014　对照算法 1 追踪梯度的一阶矩和二阶原点矩，再看偏差校正如何影响第一步更新。
+- [What Matters in Learning from Offline Human Demonstrations for Robot Manipulation ↗](https://arxiv.org/abs/2108.03298) · 2021　看模型选择对照，比较最低验证损失、最后一次训练和实际任务表现所选的检查点。
+
+[按问题对照阅读](../../paper-guide.md#papers-learning-neural-networks)
 
 ## 前置知识
 

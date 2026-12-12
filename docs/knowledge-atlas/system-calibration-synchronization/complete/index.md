@@ -64,6 +64,8 @@ Calibration and time synchronization · 本页拆成 **4 个小知识点**。
 <figcaption>教学示意，非实测；使用正文定义的理想坐标缩放规则。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;缩放一半后的内参&quot;,&quot;caption&quot;:&quot;教学示意，非实测；使用正文定义的理想坐标缩放规则。&quot;,&quot;values&quot;:[[250,0,160],[0,250,120],[0,0,1]],&quot;row_labels&quot;:[&quot;u 齐次项&quot;,&quot;v 齐次项&quot;,&quot;齐次尺度&quot;],&quot;column_labels&quot;:[&quot;X/Z&quot;,&quot;Y/Z&quot;,&quot;常数 1&quot;],&quot;note&quot;:&quot;前两行非零项按像素标度解释，底行是无量纲齐次规则；颜色不代表标定置信度。&quot;}"></div>
+
 - 焦距项和主点项一起缩半，底部的 1 不缩放。
 - 真实重采样库可能采用不同像素中心规则，应通过实际坐标映射验证而非机械套数值。
 
@@ -98,6 +100,10 @@ Calibration and time synchronization · 本页拆成 **4 个小知识点**。
 从 160 变成 140 px；裁剪平移原点，不应把 fx 再减 20。
 
 </details>
+
+**范式论文 · 2000**　[A Flexible New Technique for Camera Calibration ↗](https://doi.org/10.1109/34.888718)
+
+按像素坐标直接乘 0.5 的约定缩图，分别缩放焦距与主点。用同一空间点核对新投影是否等于原像素坐标的一半。 [查看导读与适用范围](../calibration-intrinsics-resize/index.md#lesson-paper)
 
 **原始资料：**[OpenCV calibration and image-resolution scaling](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html)
 
@@ -135,6 +141,8 @@ Calibration and time synchronization · 本页拆成 **4 个小知识点**。
 <figcaption>教学示意，非实测；每行是一对已知对应点。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;逐对点比较得到平移&quot;,&quot;caption&quot;:&quot;教学示意，非实测；每行是一对已知对应点。&quot;,&quot;values&quot;:[[0,0,0.5,0.2],[1,0,1.5,0.2],[0,1,0.5,1.2]],&quot;row_labels&quot;:[&quot;对应点 1&quot;,&quot;对应点 2&quot;,&quot;对应点 3&quot;],&quot;column_labels&quot;:[&quot;C 中 x&quot;,&quot;C 中 y&quot;,&quot;B 中 x&quot;,&quot;B 中 y&quot;],&quot;note&quot;:&quot;所有格子单位 m；第三列减第一列、第四列减第二列得到平移观测。&quot;}"></div>
+
 - 每行两组坐标不同，却描述同一个标定点，而非两个不同目标。
 - 图假定旋转已知为零，不能据此跳过真实手眼标定中的旋转估计。
 
@@ -169,6 +177,10 @@ Calibration and time synchronization · 本页拆成 **4 个小知识点**。
 三次 y 差为 0.2、0.2、0.5 m，均值变成 0.3 m，其他点也会被系统性带偏；应先检查对应关系。
 
 </details>
+
+**范式论文 · 2013**　[Unified temporal and spatial calibration for multi-sensor systems ↗](https://doi.org/10.1109/IROS.2013.6696514)
+
+先仅保留二维算例中的一对对应点，尝试两种旋转并调整平移使点重合。加回第二个不同位置的点后，哪一种自由度被约束了？ [查看导读与适用范围](../calibration-extrinsic-observability/index.md#lesson-paper)
 
 **原始资料：**[OpenCV camera and hand-eye calibration](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html)
 
@@ -206,6 +218,8 @@ Calibration and time synchronization · 本页拆成 **4 个小知识点**。
 <figcaption>教学示意，非实测；区间表示传输与等待，不表示曝光持续时间。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;采集到到达的延迟不同&quot;,&quot;caption&quot;:&quot;教学示意，非实测；区间表示传输与等待，不表示曝光持续时间。&quot;,&quot;unit&quot;:&quot;ms&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;相机：采集→到达&quot;,&quot;start&quot;:100,&quot;end&quot;:160},{&quot;label&quot;:&quot;编码器：采集→到达&quot;,&quot;start&quot;:120,&quot;end&quot;:130}],&quot;note&quot;:&quot;原点为共同单调时钟 t=0；本例假定时钟已同步，只比较采集差和延迟。&quot;}"></div>
+
 - 相机条带开始更早却结束更晚，说明到达次序可与采集次序相反。
 - 条带不能证明真实时钟已校准；实际系统还要测时钟偏移与漂移。
 
@@ -239,6 +253,10 @@ Calibration and time synchronization · 本页拆成 **4 个小知识点**。
 为 2×0.02=0.04 m；同一时间容差在更快运动下产生更大空间误差。
 
 </details>
+
+**范式论文 · 2013**　[Unified temporal and spatial calibration for multi-sensor systems ↗](https://doi.org/10.1109/IROS.2013.6696514)
+
+按到达时刻与采集时刻分别排列相机和编码器数据，写出两种排序下的时间差与符号。哪一组时间应进入轨迹插值？ [查看导读与适用范围](../calibration-timestamp-alignment/index.md#lesson-paper)
 
 **原始资料：**[ROS message_filters timestamp synchronization](https://docs.ros.org/en/ros2_packages/rolling/api/message_filters/message_filters.html)
 
@@ -276,6 +294,8 @@ Calibration and time synchronization · 本页拆成 **4 个小知识点**。
 <figcaption>教学示意，非实测；RMS 使用 3 个二维点作为分母。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;每点误差与明确分母的 RMS&quot;,&quot;caption&quot;:&quot;教学示意，非实测；RMS 使用 3 个二维点作为分母。&quot;,&quot;labels&quot;:[&quot;点 1&quot;,&quot;点 2&quot;,&quot;点 3&quot;,&quot;每点 RMS&quot;],&quot;values&quot;:[1,2,2,1.732051],&quot;axis_label&quot;:&quot;像素误差 (px)&quot;,&quot;note&quot;:&quot;RMS 是前三个误差的平方平均后开根号，不是算术均值。&quot;}"></div>
+
 - RMS 约 1.732 px，介于最小和最大单点误差之间。
 - 四根柱没有包含物理尺长或测试姿态覆盖，不能单独证明整体标定可信。
 
@@ -311,6 +331,10 @@ Calibration and time synchronization · 本页拆成 **4 个小知识点**。
 估计平移尺度也可能缩为一半，投影比值不变；低像素误差不能发现这类整体尺度混淆。
 
 </details>
+
+**范式论文 · 2000**　[A Flexible New Technique for Camera Calibration ↗](https://doi.org/10.1109/34.888718)
+
+让标定板格长和各帧平移同时扩大一倍，检查归一化投影是否改变。设计一次用独立量尺与新视角发现尺度错误的验证。 [查看导读与适用范围](../calibration-reprojection-validation/index.md#lesson-paper)
 
 **原始资料：**[OpenCV calibration and reprojection error](https://docs.opencv.org/4.x/d9/d0c/group__calib3d.html)
 

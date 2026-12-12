@@ -1,4 +1,5 @@
 ---
+title: "接触、摩擦与抓取稳定性"
 hide:
   - toc
 ---
@@ -60,6 +61,13 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [A direct method for trajectory optimization of rigid bodies through contact ↗](https://doi.org/10.1177/0278364913506757) · 2014　对照平面接触的互补约束，逐一标出间隙、法向接触力与切向摩擦分量，观察求解器如何选择接触状态。
+- [Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics ↗](https://arxiv.org/abs/1703.09312) · 2017　把合成抓取质量标签与图 5 的实机试验协议并排读。抬升、搬运和摇动后，物体是否仍在夹爪内？
+
+[按问题对照阅读](../../paper-guide.md#papers-robot-contact-friction)
 
 ## 前置知识
 

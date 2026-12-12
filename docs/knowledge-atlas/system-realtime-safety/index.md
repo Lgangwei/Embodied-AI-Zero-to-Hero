@@ -1,4 +1,5 @@
 ---
+title: "频率、看门狗、状态机与安全"
 hide:
   - toc
 ---
@@ -60,6 +61,14 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [Response-Time Analysis of ROS 2 Processing Chains Under Reservation-Based Scheduling ↗](https://doi.org/10.4230/LIPIcs.ECRTS.2019.6) · 2019　从传感器回调追到控制回调，标记各段执行、等待与调度预算，再区分单个回调耗时和整条链的响应时间。
+- [Real-Time Reachability for Verified Simplex Design ↗](https://doi.org/10.1109/RTSS.2014.21) · 2014　画出高性能控制器、监督逻辑与后备控制器，追踪可达性分析如何参与切换决策。
+- [Implementing speed and separation monitoring in collaborative robot workcells ↗](https://doi.org/10.1016/j.rcim.2016.08.001) · 2017　拆开防护间距中的响应过程和制动过程，再找出人员运动与测量不确定性对应的项。
+
+[按问题对照阅读](../../paper-guide.md#papers-system-realtime-safety)
 
 ## 前置知识
 

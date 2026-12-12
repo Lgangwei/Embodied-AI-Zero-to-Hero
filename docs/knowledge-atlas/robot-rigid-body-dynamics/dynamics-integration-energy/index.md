@@ -1,4 +1,5 @@
 ---
+title: "积分器会改变离散能量表现"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 没有摩擦的弹簧在仿真中越弹越高，可能是积分器在注入数值能量。
 </div>
+
+[范式论文 · 2003 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-dynamics-integration-energy)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；各数值由一步更新计算。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;同一步长，两种能量误差&quot;,&quot;caption&quot;:&quot;教学示意，非实测；各数值由一步更新计算。&quot;,&quot;labels&quot;:[&quot;初始&quot;,&quot;显式 Euler&quot;,&quot;半隐式 Euler&quot;],&quot;values&quot;:[0.5,0.505,0.49505],&quot;axis_label&quot;:&quot;总机械能 (J)&quot;,&quot;note&quot;:&quot;纵轴为绝对能量，细小差异应结合正文数值读取。&quot;}"></div>
+
 - 显式方法此步增加 0.005 J，半隐式此步减少 0.00495 J。
 - 没有画后续时刻，所以不能依据三根柱宣称任一方法长期守恒。
 
@@ -118,6 +123,37 @@ hide:
 不一定；阻尼会物理耗散能量，必须先核对模型中的能量输入与损耗再判断。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2003</p>
+
+## 6 · 带着问题读论文
+
+[Geometric numerical integration illustrated by the Störmer–Verlet method ↗](https://doi.org/10.1017/S0962492902000144)
+
+**原文看哪里**　对照时间可逆性与辛结构两段，追踪长期能量误差为何可能保持有界。
+
+<div class="field-task"><b>迁移练习</b><p>在同一无阻尼振子上比较显式欧拉与 Verlet。固定总时长、将步长减半，分别画出能量误差，分辨持续漂移和有界振荡。</p></div>
+
+**结论边界**　长期能量表现依赖系统与步长。带摩擦、碰撞或外部控制输入的场景另有能量收支。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Read the discussions of reversibility and symplectic structure. Trace why energy error can remain bounded over long runs.
+
+**Try**　Compare explicit Euler and Verlet on the same undamped oscillator. Halve the step at fixed duration and plot energy error to distinguish drift from bounded oscillation.
+
+**Scope**　Long-run behavior depends on the system and step size. Friction, impacts and external controls change the energy balance.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-robot-rigid-body-dynamics)
 
 </section>
 

@@ -1,4 +1,5 @@
 ---
+title: "饱和：请求的动作不是执行的动作"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 控制器能算出任意大的力，电机和驱动器却有有限能力；忽略这一步会错误解释失败。
 </div>
+
+[范式论文 · 1989 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-control-actuator-saturation)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学限幅函数，边界值不是任何硬件的允许值。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;力命令的裁剪映射&quot;,&quot;caption&quot;:&quot;教学限幅函数，边界值不是任何硬件的允许值。&quot;,&quot;x_label&quot;:&quot;请求力（N）&quot;,&quot;y_label&quot;:&quot;执行力（N）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;±2 N教学限幅&quot;,&quot;points&quot;:[[-4,-2],[-2,-2],[0,0],[2,2],[4,2]]}]}"></div>
+
 - 两端平台说明请求继续增加而执行量不再增加。
 - 这条静态曲线没有表达电机热限制或响应延迟。
 
@@ -120,6 +125,37 @@ hide:
 不能；本例最多执行2 N。还需实际力与时间记录才能积分，不能用请求替代测量。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1989</p>
+
+## 6 · 带着问题读论文
+
+[Integrator Windup and How to Avoid It ↗](https://doi.org/10.23919/ACC.1989.4790464)
+
+**原文看哪里**　将控制输出和积分项的时间曲线对齐，找出执行器已经饱和但内部积分仍在增长的时段。
+
+<div class="field-task"><b>迁移练习</b><p>为五个请求各写一行，记录请求力、限幅后的力及两者之差。若再加入积分器，哪些时刻需要关注持续累积？</p></div>
+
+**结论边界**　没有积分项的 PD 控制也会饱和，但不会发生积分累积导致的恢复滞后。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Align controller output and integral-state traces. Identify periods when the actuator saturates while the integral state continues growing.
+
+**Try**　Tabulate requested and clipped force and their difference for all five commands. With an integrator added, when would continued accumulation deserve scrutiny?
+
+**Scope**　A PD controller can saturate without the delayed recovery caused by integral accumulation.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-system-feedback-control)
 
 </section>
 

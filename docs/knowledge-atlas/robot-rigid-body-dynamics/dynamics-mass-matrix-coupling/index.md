@@ -1,4 +1,5 @@
 ---
+title: "质量矩阵说明关节加速为什么互相影响"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 只想加速一个关节，另一个电机也可能需要出力，因为连杆的运动是耦合的。
 </div>
+
+[范式论文 · 1983 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-dynamics-mass-matrix-coupling)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；只代表某一固定位形的简化惯量。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;非对角项产生关节耦合&quot;,&quot;caption&quot;:&quot;教学示意，非实测；只代表某一固定位形的简化惯量。&quot;,&quot;values&quot;:[[2,1],[1,2]],&quot;row_labels&quot;:[&quot;τ1 方程&quot;,&quot;τ2 方程&quot;],&quot;column_labels&quot;:[&quot;q1 加速度&quot;,&quot;q2 加速度&quot;],&quot;note&quot;:&quot;系数单位 kg·m²；弧度按 SI 无量纲处理，非对角数值不能理解为概率。&quot;}"></div>
+
 - 第一列为 (2,1)，所以只要求 q1 加速也会贡献 τ2。
 - 真实 M(q) 随姿态变化，这个常矩阵不能替代完整机器人模型。
 
@@ -117,6 +122,37 @@ hide:
 是，特征值为 3 与 1，均为正；对任意非零关节速度，动能 0.5 q̇ᵀMq̇ 为正。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1983</p>
+
+## 6 · 带着问题读论文
+
+[The Calculation of Robot Dynamics Using Articulated-Body Inertias ↗](https://doi.org/10.1177/027836498300200102)
+
+**原文看哪里**　跟踪给定驱动力后如何递推求加速度，留意远端连杆的惯性怎样传回近端关节。
+
+<div class="field-task"><b>迁移练习</b><p>忽略重力和速度项，给两关节施加力矩 (2, 0) N·m。分别用原质量矩阵和去掉非对角项的矩阵求加速度，检查第二关节的符号。</p></div>
+
+**结论边界**　递推求加速度和数值积分是两步。加速度求得准确，仍需检验步长对轨迹的影响。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace how actuator forces yield accelerations recursively and how distal inertia enters the calculation at a proximal joint.
+
+**Try**　Ignore gravity and velocity terms. Apply (2, 0) N·m and solve with the full mass matrix and its diagonal approximation. Check the sign at joint two.
+
+**Scope**　Computing accelerations and integrating them are separate tasks. Accurate accelerations still require a step-size check.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-robot-rigid-body-dynamics)
 
 </section>
 

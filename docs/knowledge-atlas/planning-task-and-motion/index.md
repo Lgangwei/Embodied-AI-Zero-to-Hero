@@ -1,4 +1,5 @@
 ---
+title: "任务与运动组合"
 hide:
   - toc
 ---
@@ -60,6 +61,13 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [PDDLStream: Integrating Symbolic Planners and Blackbox Samplers via Optimistic Adaptive Planning ↗](https://ojs.aaai.org/index.php/ICAPS/article/view/6739) · 2020　从抓取任务找一条符号动作，再找到为它提供具体姿态或轨迹的采样器。看规划器怎样利用采样得到的事实。
+- [Do As I Can, Not As I Say: Grounding Language in Robotic Affordances ↗](https://arxiv.org/abs/2204.01691) · 2022　看 SayCan 怎样把语言给出的任务相关性和技能价值函数估计的可执行性合并，再选择下一步技能。
+
+[按问题对照阅读](../../paper-guide.md#papers-planning-task-and-motion)
 
 ## 前置知识
 

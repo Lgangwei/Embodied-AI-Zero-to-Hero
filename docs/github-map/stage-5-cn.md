@@ -20,10 +20,22 @@
 
 - [阅读全文](../knowledge-atlas/eval-task-metrics/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-eval-task-metrics)
+
 <details>
 <summary>成功标准要在看结果之前固定</summary>
 
 - [阅读全文](../knowledge-atlas/eval-task-metrics/metric-success-definition/index.md)
+
+![Operational success criterion](../assets/knowledge-atlas/metric-success-definition.svg)
+
+**跟着算一遍**
+
+1. 教学例：放置成功要求位置误差≤2 cm且已释放；三次误差为1、2.5、1.5 cm，释放标志[1,1,0]。
+2. 逐次判定[1,0,0]；第三次虽位置达标但未释放。
+3. 按预设定义成功1/3≈33.3%，不能只按位置宣称2/3。
+
+**论文练习**　给定目标距离阈值，分别考虑停在阈值内和仅路过阈值内。写出是否要求主动停止，再计算成功率。　[On Evaluation of Embodied Navigation Agents ↗](https://arxiv.org/abs/1807.06757)
 
 - [前置知识](../knowledge-atlas/eval-task-metrics/metric-success-definition/index.md#lesson-prerequisites)
 
@@ -37,6 +49,8 @@
 
 - [自测](../knowledge-atlas/eval-task-metrics/metric-success-definition/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/eval-task-metrics/metric-success-definition/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/eval-task-metrics/metric-success-definition/index.md#lesson-sources)
 
 </details>
@@ -45,6 +59,16 @@
 <summary>失败分类要说明是否互斥</summary>
 
 - [阅读全文](../knowledge-atlas/eval-task-metrics/metric-stage-failures/index.md)
+
+![Failure taxonomy](../assets/knowledge-atlas/metric-stage-failures.svg)
+
+**跟着算一遍**
+
+1. 教学例：10个失败回合，首次失败分类为感知3、抓取5、搬运2。
+2. 互斥计数3+5+2=10，比例为30%、50%、20%。
+3. 若另记录7次出现超时，那是横跨阶段的附加标签，不能把7加进首次失败分母再归一化。
+
+**论文练习**　把未到达、已到达但未停止、已停止且成功列为互斥终态，检查各类计数之和是否等于回合数。　[On Evaluation of Embodied Navigation Agents ↗](https://arxiv.org/abs/1807.06757)
 
 - [前置知识](../knowledge-atlas/eval-task-metrics/metric-stage-failures/index.md#lesson-prerequisites)
 
@@ -58,6 +82,8 @@
 
 - [自测](../knowledge-atlas/eval-task-metrics/metric-stage-failures/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/eval-task-metrics/metric-stage-failures/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/eval-task-metrics/metric-stage-failures/index.md#lesson-sources)
 
 </details>
@@ -66,6 +92,16 @@
 <summary>成功率与路径效率要联合解释</summary>
 
 - [阅读全文](../knowledge-atlas/eval-task-metrics/metric-success-efficiency/index.md)
+
+![Success weighted by path length](../assets/knowledge-atlas/metric-success-efficiency.svg)
+
+**跟着算一遍**
+
+1. 教学两回合：都成功，参考长度均2 m，实际路径分别2 m和4 m。
+2. 贡献分别1×2/2=1、1×2/4=0.5，平均SPL=0.75。
+3. 成功率为100%，但SPL只有0.75，差异来自第二回合绕路。
+
+**论文练习**　两次都成功，最短路均为 4 m，实际分别走 4 m 和 8 m。算出单次得分和平均 SPL。　[On Evaluation of Embodied Navigation Agents ↗](https://arxiv.org/abs/1807.06757)
 
 - [前置知识](../knowledge-atlas/eval-task-metrics/metric-success-efficiency/index.md#lesson-prerequisites)
 
@@ -79,6 +115,8 @@
 
 - [自测](../knowledge-atlas/eval-task-metrics/metric-success-efficiency/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/eval-task-metrics/metric-success-efficiency/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/eval-task-metrics/metric-success-efficiency/index.md#lesson-sources)
 
 </details>
@@ -87,6 +125,16 @@
 <summary>平均延迟会掩盖少量严重卡顿</summary>
 
 - [阅读全文](../knowledge-atlas/eval-task-metrics/metric-tail-latency/index.md)
+
+![Tail latency and deadlines](../assets/knowledge-atlas/metric-tail-latency.svg)
+
+**跟着算一遍**
+
+1. 教学5次端到端延迟[10,10,10,10,60] ms，截止时间20 ms。
+2. 平均(40+60)/5=20 ms，但有1/5=20%命令超期。
+3. 采用nearest-rank定义的p95取ceil(0.95×5)=5位，即60 ms；只有5个样本不能稳定估计真实尾部。
+
+**论文练习**　造 100 帧日志，98 帧为 10 ms，两帧为 200 ms。按最近秩比较均值和 P99，再数超出 50 ms 的帧数。　[The Tail at Scale ↗](https://research.google/pubs/the-tail-at-scale/)
 
 - [前置知识](../knowledge-atlas/eval-task-metrics/metric-tail-latency/index.md#lesson-prerequisites)
 
@@ -100,6 +148,8 @@
 
 - [自测](../knowledge-atlas/eval-task-metrics/metric-tail-latency/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/eval-task-metrics/metric-tail-latency/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/eval-task-metrics/metric-tail-latency/index.md#lesson-sources)
 
 </details>
@@ -110,10 +160,22 @@
 
 - [阅读全文](../knowledge-atlas/eval-generalization-robustness/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-eval-generalization-robustness)
+
 <details>
 <summary>泛化必须说明留出的到底是什么</summary>
 
 - [阅读全文](../knowledge-atlas/eval-generalization-robustness/generalization-holdout-axis/index.md)
+
+![Holdout factors](../assets/knowledge-atlas/generalization-holdout-axis.svg)
+
+**跟着算一遍**
+
+1. 教学数据含对象A、B、C，每对象在两个房间各10回合。
+2. 把对象C的20回合全部留出，可测试新对象；若只随机留出其中几帧，则C已出现在训练中。
+3. 若测试只包含房间2里的C，则对象和场景因素可能纠缠，不能只称对象泛化。
+
+**论文练习**　分别设计新颜色、同色新物体两个测试集，每个测试只改一个因素。说明各自能支持哪一种泛化结论。　[THE COLOSSEUM: A Benchmark for Evaluating Generalization for Robotic Manipulation ↗](https://arxiv.org/abs/2402.08191)
 
 - [前置知识](../knowledge-atlas/eval-generalization-robustness/generalization-holdout-axis/index.md#lesson-prerequisites)
 
@@ -127,6 +189,8 @@
 
 - [自测](../knowledge-atlas/eval-generalization-robustness/generalization-holdout-axis/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/eval-generalization-robustness/generalization-holdout-axis/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/eval-generalization-robustness/generalization-holdout-axis/index.md#lesson-sources)
 
 </details>
@@ -135,6 +199,16 @@
 <summary>范围内插值与范围外外推分开报告</summary>
 
 - [阅读全文](../knowledge-atlas/eval-generalization-robustness/generalization-interpolation-ood/index.md)
+
+![Interpolation versus extrapolation](../assets/knowledge-atlas/generalization-interpolation-ood.svg)
+
+**跟着算一遍**
+
+1. 教学训练质量范围[0.8,1.2] kg，其他条件固定。
+2. 测试1.0 kg属于该质量范围内；1.5 kg在范围外，超出上界0.3 kg。
+3. 应分别报告两组结果，而不是混成一个平均分后声称全面泛化。
+
+**论文练习**　将训练位置范围标在一条轴上，分别放置范围内的新位置和范围外的位置，给两组结果分栏。　[THE COLOSSEUM: A Benchmark for Evaluating Generalization for Robotic Manipulation ↗](https://arxiv.org/abs/2402.08191)
 
 - [前置知识](../knowledge-atlas/eval-generalization-robustness/generalization-interpolation-ood/index.md#lesson-prerequisites)
 
@@ -148,6 +222,8 @@
 
 - [自测](../knowledge-atlas/eval-generalization-robustness/generalization-interpolation-ood/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/eval-generalization-robustness/generalization-interpolation-ood/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/eval-generalization-robustness/generalization-interpolation-ood/index.md#lesson-sources)
 
 </details>
@@ -156,6 +232,16 @@
 <summary>鲁棒性需要随扰动强度的曲线</summary>
 
 - [阅读全文](../knowledge-atlas/eval-generalization-robustness/generalization-robustness-curve/index.md)
+
+![Perturbation response](../assets/knowledge-atlas/generalization-robustness-curve.svg)
+
+**跟着算一遍**
+
+1. 教学每档10回合，延迟0、50、100 ms时成功分别9、8、4次。
+2. 成功率为90%、80%、40%，最大下降出现在50到100 ms之间，下降40个百分点。
+3. 这提示应调查该区间，但每档10回合仍有较大统计不确定性，不能宣称精确临界值。
+
+**论文练习**　挑一个连续扰动量，固定任务和起点，按四档强度画出成功率与每档回合数。哪里开始明显下降？　[THE COLOSSEUM: A Benchmark for Evaluating Generalization for Robotic Manipulation ↗](https://arxiv.org/abs/2402.08191)
 
 - [前置知识](../knowledge-atlas/eval-generalization-robustness/generalization-robustness-curve/index.md#lesson-prerequisites)
 
@@ -169,6 +255,8 @@
 
 - [自测](../knowledge-atlas/eval-generalization-robustness/generalization-robustness-curve/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/eval-generalization-robustness/generalization-robustness-curve/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/eval-generalization-robustness/generalization-robustness-curve/index.md#lesson-sources)
 
 </details>
@@ -177,6 +265,16 @@
 <summary>相邻帧拆分会把记忆误当泛化</summary>
 
 - [阅读全文](../knowledge-atlas/eval-generalization-robustness/generalization-leakage/index.md)
+
+![Episode-level data leakage](../assets/knowledge-atlas/generalization-leakage.svg)
+
+**跟着算一遍**
+
+1. 教学一条轨迹6帧，窗口长度3；窗口[1,2,3]和[2,3,4]共享2帧。
+2. 若前者进训练、后者进测试，测试窗口2/3输入已出现。
+3. 按整条episode分组后两个窗口只能进入同一集合，避免这类重叠泄漏。
+
+**论文练习**　检查示范文件中同一回合的相邻帧是否跨集合出现，再按回合编号重分，比较验证误差。　[What Matters in Learning from Offline Human Demonstrations for Robot Manipulation ↗](https://arxiv.org/abs/2108.03298)
 
 - [前置知识](../knowledge-atlas/eval-generalization-robustness/generalization-leakage/index.md#lesson-prerequisites)
 
@@ -190,6 +288,8 @@
 
 - [自测](../knowledge-atlas/eval-generalization-robustness/generalization-leakage/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/eval-generalization-robustness/generalization-leakage/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/eval-generalization-robustness/generalization-leakage/index.md#lesson-sources)
 
 </details>
@@ -200,10 +300,22 @@
 
 - [阅读全文](../knowledge-atlas/eval-statistics-ablations/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-eval-statistics-ablations)
+
 <details>
 <summary>成功率分母应是独立任务回合，而不是视频帧</summary>
 
 - [阅读全文](../knowledge-atlas/eval-statistics-ablations/statistics-denominator-unit/index.md)
+
+![Unit of analysis](../assets/knowledge-atlas/statistics-denominator-unit.svg)
+
+**跟着算一遍**
+
+1. 教学记录10个回合，每回合100帧，其中8回合成功。
+2. 正确回合成功率8/10=80%；1000帧不提供1000次独立任务尝试。
+3. 把成功回合每帧都标成功虽仍得800/1000=80%，却把样本量虚增100倍并夸大确定性。
+
+**论文练习**　10 次独立抓取各录 100 帧，8 次成功。解释为什么纳入 Wilson 区间的分母是 10。　[Probable Inference, the Law of Succession, and Statistical Inference ↗](https://doi.org/10.1080/01621459.1927.10502953)
 
 - [前置知识](../knowledge-atlas/eval-statistics-ablations/statistics-denominator-unit/index.md#lesson-prerequisites)
 
@@ -217,6 +329,8 @@
 
 - [自测](../knowledge-atlas/eval-statistics-ablations/statistics-denominator-unit/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/eval-statistics-ablations/statistics-denominator-unit/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/eval-statistics-ablations/statistics-denominator-unit/index.md#lesson-sources)
 
 </details>
@@ -225,6 +339,16 @@
 <summary>有限成功次数要配不确定性区间</summary>
 
 - [阅读全文](../knowledge-atlas/eval-statistics-ablations/statistics-wilson-interval/index.md)
+
+![Binomial uncertainty and Wilson interval](../assets/knowledge-atlas/statistics-wilson-interval.svg)
+
+**跟着算一遍**
+
+1. 教学例：k=8，n=10，p=0.8，z²=3.8416；分母D=1+3.8416/10=1.38416。
+2. 中心=(0.8+3.8416/20)/D≈0.71674；半宽=1.96×√(0.8×0.2/10+3.8416/400)/D≈0.22658。
+3. 区间约[0.490,0.943]；同法80/100约[0.711,0.867]，点估计相同但区间更窄。
+
+**论文练习**　在实验中比较 8/10 和 80/100 的 95% 区间，再把前者改成 10/10，观察下界是否等于 1。　[Probable Inference, the Law of Succession, and Statistical Inference ↗](https://doi.org/10.1080/01621459.1927.10502953)
 
 - [前置知识](../knowledge-atlas/eval-statistics-ablations/statistics-wilson-interval/index.md#lesson-prerequisites)
 
@@ -238,6 +362,8 @@
 
 - [自测](../knowledge-atlas/eval-statistics-ablations/statistics-wilson-interval/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/eval-statistics-ablations/statistics-wilson-interval/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/eval-statistics-ablations/statistics-wilson-interval/index.md#lesson-sources)
 
 </details>
@@ -246,6 +372,16 @@
 <summary>比较方法时保留同初始条件的配对关系</summary>
 
 - [阅读全文](../knowledge-atlas/eval-statistics-ablations/statistics-paired-seeds/index.md)
+
+![Paired evaluation](../assets/knowledge-atlas/statistics-paired-seeds.svg)
+
+**跟着算一遍**
+
+1. 教学三组匹配任务得分：A=[0.2,0.5,0.8]，B=[0.3,0.6,0.9]。
+2. 逐对B−A=[0.1,0.1,0.1]，平均改进0.1。
+3. 三个点支持这三组的同向差异，但样本太少，不能据此宣布所有任务都提高0.1。
+
+**论文练习**　让两种方法共享初始化场景。先按场景计算差值，说明重采样时为什么要保留配对。　[Deep Reinforcement Learning at the Edge of the Statistical Precipice ↗](https://arxiv.org/abs/2108.13264)
 
 - [前置知识](../knowledge-atlas/eval-statistics-ablations/statistics-paired-seeds/index.md#lesson-prerequisites)
 
@@ -259,6 +395,8 @@
 
 - [自测](../knowledge-atlas/eval-statistics-ablations/statistics-paired-seeds/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/eval-statistics-ablations/statistics-paired-seeds/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/eval-statistics-ablations/statistics-paired-seeds/index.md#lesson-sources)
 
 </details>
@@ -267,6 +405,16 @@
 <summary>消融要分清单独贡献与交互作用</summary>
 
 - [阅读全文](../knowledge-atlas/eval-statistics-ablations/statistics-factorial-ablation/index.md)
+
+![Factorial ablation and interaction](../assets/knowledge-atlas/statistics-factorial-ablation.svg)
+
+**跟着算一遍**
+
+1. 教学例：四个配置各评估100个独立回合，都关、只A、只B、全开分别成功50、60、55、80次，成功率为50%、60%、55%、80%。
+2. A在B关闭时增益10个百分点，在B打开时增益25个百分点。
+3. 差中之差80−60−55+50=15个百分点，提示本例正交互，而不是简单10+5相加。
+
+**论文练习**　将数据增强和残差修正各设开关，写出四组实验。比较增强开启与关闭时残差带来的增益。　[Deep Reinforcement Learning that Matters ↗](https://arxiv.org/abs/1709.06560)
 
 - [前置知识](../knowledge-atlas/eval-statistics-ablations/statistics-factorial-ablation/index.md#lesson-prerequisites)
 
@@ -280,6 +428,8 @@
 
 - [自测](../knowledge-atlas/eval-statistics-ablations/statistics-factorial-ablation/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/eval-statistics-ablations/statistics-factorial-ablation/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/eval-statistics-ablations/statistics-factorial-ablation/index.md#lesson-sources)
 
 </details>
@@ -288,6 +438,16 @@
 <summary>试得越多，偶然显著越容易出现</summary>
 
 - [阅读全文](../knowledge-atlas/eval-statistics-ablations/statistics-multiple-testing/index.md)
+
+![Multiple comparisons](../assets/knowledge-atlas/statistics-multiple-testing.svg)
+
+**跟着算一遍**
+
+1. 教学例：20个真实无差异且相互独立的检验，每项假阳性概率0.05。
+2. 至少一次假阳性的概率1−0.95²⁰≈0.6415，即64.15%。
+3. Bonferroni总体α=0.05时每项阈值0.05/20=0.0025；其上界控制不要求检验独立。
+
+**论文练习**　假设 10 次独立检验且所有零假设成立，每次误报概率 0.05。用 1 − 0.95¹⁰ 算至少一次误报的概率。　[Deep Reinforcement Learning that Matters ↗](https://arxiv.org/abs/1709.06560)
 
 - [前置知识](../knowledge-atlas/eval-statistics-ablations/statistics-multiple-testing/index.md#lesson-prerequisites)
 
@@ -301,6 +461,8 @@
 
 - [自测](../knowledge-atlas/eval-statistics-ablations/statistics-multiple-testing/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/eval-statistics-ablations/statistics-multiple-testing/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/eval-statistics-ablations/statistics-multiple-testing/index.md#lesson-sources)
 
 </details>
@@ -309,6 +471,16 @@
 <summary>失败运行和计算预算不能从报告中消失</summary>
 
 - [阅读全文](../knowledge-atlas/eval-statistics-ablations/statistics-negative-runs/index.md)
+
+![Negative results and survivor bias](../assets/knowledge-atlas/statistics-negative-runs.svg)
+
+**跟着算一遍**
+
+1. 教学安排5次训练，4次完成，合法得分[0.80,0.82,0.78,0.81]，另1次崩溃且分数null。
+2. 已完成运行均分3.21/4=0.8025；运行完成率4/5=80%。
+3. 应同时报告80.25%的条件均分与1次崩溃，不能声称5次平均80.25%，也不能把null改成0。
+
+**论文练习**　列出每次训练的预算、种子、退出原因和得分。比较只报最佳运行与报告所有运行能回答的问题。　[Deep Reinforcement Learning that Matters ↗](https://arxiv.org/abs/1709.06560)
 
 - [前置知识](../knowledge-atlas/eval-statistics-ablations/statistics-negative-runs/index.md#lesson-prerequisites)
 
@@ -322,6 +494,8 @@
 
 - [自测](../knowledge-atlas/eval-statistics-ablations/statistics-negative-runs/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/eval-statistics-ablations/statistics-negative-runs/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/eval-statistics-ablations/statistics-negative-runs/index.md#lesson-sources)
 
 </details>
@@ -332,10 +506,22 @@
 
 - [阅读全文](../knowledge-atlas/deploy-sim-to-real/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-deploy-sim-to-real)
+
 <details>
 <summary>先估计能解释观测的参数，再调策略</summary>
 
 - [阅读全文](../knowledge-atlas/deploy-sim-to-real/simreal-identification/index.md)
+
+![System identification](../assets/knowledge-atlas/simreal-identification.svg)
+
+**跟着算一遍**
+
+1. 教学离线数据：忽略摩擦与其他力，水平恒力F=5 N，测得加速度a=2 m/s²。
+2. 由F=ma估计m=5/2=2.5 kg；另一段F=2 N时模型预测a=0.8 m/s²。
+3. 若留出段实际0.6 m/s²，残差−0.2 m/s²提示模型或参数不完整，不能只宣布质量已准确辨识。
+
+**论文练习**　保持同一输入序列，对照仿真与真实响应的上升沿和稳态值，分别列出可能需要辨识的参数。　[Sim-to-Real: Learning Agile Locomotion For Quadruped Robots ↗](https://arxiv.org/abs/1804.10332)
 
 - [前置知识](../knowledge-atlas/deploy-sim-to-real/simreal-identification/index.md#lesson-prerequisites)
 
@@ -349,6 +535,8 @@
 
 - [自测](../knowledge-atlas/deploy-sim-to-real/simreal-identification/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/deploy-sim-to-real/simreal-identification/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/deploy-sim-to-real/simreal-identification/index.md#lesson-sources)
 
 </details>
@@ -357,6 +545,16 @@
 <summary>把延迟当动力学参数纳入模型</summary>
 
 - [阅读全文](../knowledge-atlas/deploy-sim-to-real/simreal-delay-identification/index.md)
+
+![Delay identification](../assets/knowledge-atlas/simreal-delay-identification.svg)
+
+**跟着算一遍**
+
+1. 教学离线采样周期10 ms，命令在样本3改变，响应从样本5开始变化。
+2. 两者相差2个采样间隔，名义延迟20 ms。
+3. 若时间戳存在±5 ms对齐误差，就不能把20 ms当无误差真值，更不能细分成未测量的网络与电机段。
+
+**论文练习**　把指令与实测响应放在同一时间轴。若两者错开 3 个 10 ms 样本，先估计延迟，再检查幅值差。　[Sim-to-Real: Learning Agile Locomotion For Quadruped Robots ↗](https://arxiv.org/abs/1804.10332)
 
 - [前置知识](../knowledge-atlas/deploy-sim-to-real/simreal-delay-identification/index.md#lesson-prerequisites)
 
@@ -370,6 +568,8 @@
 
 - [自测](../knowledge-atlas/deploy-sim-to-real/simreal-delay-identification/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/deploy-sim-to-real/simreal-delay-identification/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/deploy-sim-to-real/simreal-delay-identification/index.md#lesson-sources)
 
 </details>
@@ -378,6 +578,16 @@
 <summary>域随机化是训练分布设计，不是任意加噪</summary>
 
 - [阅读全文](../knowledge-atlas/deploy-sim-to-real/simreal-domain-randomization/index.md)
+
+![Domain randomization](../assets/knowledge-atlas/simreal-domain-randomization.svg)
+
+**跟着算一遍**
+
+1. 教学质量随机化为每回合均匀采样[1,2] kg，目标系统估计质量1.5 kg。
+2. 该估计位于训练范围；若目标后来加负载变成2.4 kg，则超出上界0.4 kg。
+3. 过去的随机化覆盖不能证明新负载可用，需要重新辨识、评测与准入。
+
+**论文练习**　选择一个动力学参数，分别写出标称值、训练范围和留出的测试范围。解释上下界来自哪一份观测。　[Sim-to-Real Transfer of Robotic Control with Dynamics Randomization ↗](https://arxiv.org/abs/1710.06537)
 
 - [前置知识](../knowledge-atlas/deploy-sim-to-real/simreal-domain-randomization/index.md#lesson-prerequisites)
 
@@ -391,6 +601,8 @@
 
 - [自测](../knowledge-atlas/deploy-sim-to-real/simreal-domain-randomization/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/deploy-sim-to-real/simreal-domain-randomization/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/deploy-sim-to-real/simreal-domain-randomization/index.md#lesson-sources)
 
 </details>
@@ -399,6 +611,16 @@
 <summary>校准改善要用未参与调参的数据验证</summary>
 
 - [阅读全文](../knowledge-atlas/deploy-sim-to-real/simreal-residual-validation/index.md)
+
+![Held-out sim-to-real residuals](../assets/knowledge-atlas/simreal-residual-validation.svg)
+
+**跟着算一遍**
+
+1. 教学留出位置残差为[0.01,−0.01,0.02] m。
+2. RMSE=√((0.0001+0.0001+0.0004)/3)=√0.0002≈0.01414 m。
+3. 平均有符号误差仅0.00667 m，正负抵消不能说明每时刻都准确；应同时保留残差轨迹。
+
+**论文练习**　在一条轨迹上拟合时延，用未参与拟合的另一条轨迹比较校正前后的相位和幅值残差。　[Sim-to-Real: Learning Agile Locomotion For Quadruped Robots ↗](https://arxiv.org/abs/1804.10332)
 
 - [前置知识](../knowledge-atlas/deploy-sim-to-real/simreal-residual-validation/index.md#lesson-prerequisites)
 
@@ -412,6 +634,8 @@
 
 - [自测](../knowledge-atlas/deploy-sim-to-real/simreal-residual-validation/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/deploy-sim-to-real/simreal-residual-validation/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/deploy-sim-to-real/simreal-residual-validation/index.md#lesson-sources)
 
 </details>
@@ -422,10 +646,22 @@
 
 - [阅读全文](../knowledge-atlas/deploy-hardware-gates/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-deploy-hardware-gates)
+
 <details>
 <summary>运行环境与证据等级不能混成一个标签</summary>
 
 - [阅读全文](../knowledge-atlas/deploy-hardware-gates/hardware-evidence-axes/index.md)
+
+![Evidence level and execution environment](../assets/knowledge-atlas/hardware-evidence-axes.svg)
+
+**跟着算一遍**
+
+1. 教学记录A：100次仿真回合80成功且协议固定；B：实机接口导入成功，但未发送动作。
+2. A可报告该仿真协议下80/100；B只能报告接口可用，实机任务成功率仍未评测。
+3. 不能因B包含真实硬件一词，就把它写成比A更强的策略性能证据。
+
+**论文练习**　给一份仿真回放和一份真机执行记录分别标注环境、控制方式和成功条件。哪几列决定两行能否直接比较？　[Evaluating Real-World Robot Manipulation Policies in Simulation ↗](https://arxiv.org/abs/2405.05941)
 
 - [前置知识](../knowledge-atlas/deploy-hardware-gates/hardware-evidence-axes/index.md#lesson-prerequisites)
 
@@ -439,6 +675,8 @@
 
 - [自测](../knowledge-atlas/deploy-hardware-gates/hardware-evidence-axes/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/deploy-hardware-gates/hardware-evidence-axes/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/deploy-hardware-gates/hardware-evidence-axes/index.md#lesson-sources)
 
 </details>
@@ -447,6 +685,16 @@
 <summary>预测命令必须经过独立准入检查</summary>
 
 - [阅读全文](../knowledge-atlas/deploy-hardware-gates/hardware-command-admission/index.md)
+
+![Command admission](../assets/knowledge-atlas/hardware-command-admission.svg)
+
+**跟着算一遍**
+
+1. 教学纯离线夹具：允许角度[−1,1] rad，命令A=0.6 rad，B=1.2 rad，C=NaN。
+2. A通过该范围检查，B超上界0.2 rad被拒绝，C在有限性检查阶段被拒绝。
+3. A仍未通过其他准入项目，不能凭这个单项测试触发真实运动。
+
+**论文练习**　在离线日志中找一条回报较高但越过约束的动作。分别记录策略输出、约束检查结果和实际采用值。　[safe-control-gym: a Unified Benchmark Suite for Safe Learning-based Control and Reinforcement Learning in Robotics ↗](https://arxiv.org/abs/2109.06325)
 
 - [前置知识](../knowledge-atlas/deploy-hardware-gates/hardware-command-admission/index.md#lesson-prerequisites)
 
@@ -460,6 +708,8 @@
 
 - [自测](../knowledge-atlas/deploy-hardware-gates/hardware-command-admission/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/deploy-hardware-gates/hardware-command-admission/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/deploy-hardware-gates/hardware-command-admission/index.md#lesson-sources)
 
 </details>
@@ -468,6 +718,16 @@
 <summary>看门狗处理的是控制链失联，而不是任务失败</summary>
 
 - [阅读全文](../knowledge-atlas/deploy-hardware-gates/hardware-watchdog/index.md)
+
+![Watchdog and fail-safe transition](../assets/knowledge-atlas/hardware-watchdog.svg)
+
+**跟着算一遍**
+
+1. 教学离线状态机：最后合法心跳t=1.00 s，测试阈值0.10 s，当前t=1.15 s。
+2. 心跳年龄0.15 s，超过阈值0.05 s，应进入超时状态而不是保持执行授权。
+3. 测试只验证状态转换；0.10 s不是任何真实机器人的推荐安全参数。
+
+**论文练习**　对照两段模拟日志，一段物体未被抓住，另一段观测或命令已过期。写出区分任务失败和通信失效需要的时间戳。　[Challenges of Real-World Reinforcement Learning ↗](https://arxiv.org/abs/1904.12901)
 
 - [前置知识](../knowledge-atlas/deploy-hardware-gates/hardware-watchdog/index.md#lesson-prerequisites)
 
@@ -481,6 +741,8 @@
 
 - [自测](../knowledge-atlas/deploy-hardware-gates/hardware-watchdog/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/deploy-hardware-gates/hardware-watchdog/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/deploy-hardware-gates/hardware-watchdog/index.md#lesson-sources)
 
 </details>
@@ -489,6 +751,16 @@
 <summary>模型或标定改变后，旧证据不能自动沿用</summary>
 
 - [阅读全文](../knowledge-atlas/deploy-hardware-gates/hardware-change-provenance/index.md)
+
+![Change control and evidence provenance](../assets/knowledge-atlas/hardware-change-provenance.svg)
+
+**跟着算一遍**
+
+1. 教学记录：报告R对应模型哈希a1、标定c1；今天模型仍a1但相机标定变成c2。
+2. 即使权重没有变化，像素到机器人坐标的映射已经改变，原定位与避障验证可能失效。
+3. 应保留R并创建新验证记录，明确c2的检查结果，而不是覆盖R日期假装连续有效。
+
+**论文练习**　在一组配对评测中替换相机标定。标出依赖旧投影关系的记录，列出恢复可比性所需的复测。　[Evaluating Real-World Robot Manipulation Policies in Simulation ↗](https://arxiv.org/abs/2405.05941)
 
 - [前置知识](../knowledge-atlas/deploy-hardware-gates/hardware-change-provenance/index.md#lesson-prerequisites)
 
@@ -501,6 +773,8 @@
 - [误区](../knowledge-atlas/deploy-hardware-gates/hardware-change-provenance/index.md#lesson-misconception)
 
 - [自测](../knowledge-atlas/deploy-hardware-gates/hardware-change-provenance/index.md#lesson-self-check)
+
+- [范式论文与迁移练习](../knowledge-atlas/deploy-hardware-gates/hardware-change-provenance/index.md#lesson-paper)
 
 - [一手来源](../knowledge-atlas/deploy-hardware-gates/hardware-change-provenance/index.md#lesson-sources)
 

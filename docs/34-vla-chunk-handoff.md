@@ -1,5 +1,7 @@
 # VLA 动作块如何交接
 
+[论文导读与练习 · RTC 如何衔接新旧动作块](paper-guide.md#papers-lab-34-vla-chunk-handoff)
+
 2026-12-04 · [English version](34-vla-chunk-handoff-en.md)
 
 [动作生成课](33-il-action-generation.md)讨论策略怎样生成一段动作。这里固定动作协议，把注意力放在执行端：**新块在 200 ms 后才到，机器人这期间做什么，新块从哪一步开始？**

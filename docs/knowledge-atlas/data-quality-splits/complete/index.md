@@ -58,6 +58,8 @@ Data quality, coverage, and leakage-free splits · 本页拆成 **4 个小知识
 <figcaption>教学数据分配表。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;按场景隔离而非随机拆帧&quot;,&quot;caption&quot;:&quot;教学数据分配表。&quot;,&quot;values&quot;:[[100,100,0,0],[0,0,100,100]],&quot;row_labels&quot;:[&quot;训练集&quot;,&quot;测试集&quot;],&quot;column_labels&quot;:[&quot;A回合1&quot;,&quot;A回合2&quot;,&quot;B回合1&quot;,&quot;B回合2&quot;],&quot;note&quot;:&quot;单元为帧数；零表示该组未分配给该数据集。&quot;}"></div>
+
 - 同一场景的回合全部位于同一侧。
 - 该表没有验证图像重复或标注质量，仍需额外检查。
 
@@ -91,6 +93,10 @@ Data quality, coverage, and leakage-free splits · 本页拆成 **4 个小知识
 不能；相同类别甚至同一物体可能同时出现在两侧，需另做类别隔离评估。
 
 </details>
+
+**范式论文 · 2022**　[Leakage and the Reproducibility Crisis in ML-based Science ↗](https://arxiv.org/abs/2207.07048)
+
+给场景 A、B 各分配两个回合编号。分别按帧和按场景切分，数一数有多少回合同时出现在两侧。 [查看导读与适用范围](../data-grouped-splits/index.md#lesson-paper)
 
 **原始资料：**[scikit-learn: GroupKFold](https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupKFold.html)
 
@@ -128,6 +134,8 @@ Data quality, coverage, and leakage-free splits · 本页拆成 **4 个小知识
 <figcaption>μ=1 m、σ=1 m的教学线性变换。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;固定训练统计量的映射&quot;,&quot;caption&quot;:&quot;μ=1 m、σ=1 m的教学线性变换。&quot;,&quot;x_label&quot;:&quot;原始位置（m）&quot;,&quot;y_label&quot;:&quot;归一化值（无量纲）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;z=x−1&quot;,&quot;points&quot;:[[0,-1],[1,0],[2,1],[4,3]]}]}"></div>
+
 - 测试位置4 m仍使用相同直线而不是另建一条映射。
 - 归一化不把未见输入变成已见数据，也不保证泛化。
 
@@ -163,6 +171,10 @@ Data quality, coverage, and leakage-free splits · 本页拆成 **4 个小知识
 x=zσ+μ=1.5 m，必须使用同一套μ和σ。
 
 </details>
+
+**范式论文 · 2022**　[Leakage and the Reproducibility Crisis in ML-based Science ↗](https://arxiv.org/abs/2207.07048)
+
+先用训练值 0、2 m 算均值和标准差，再混入一个极端测试值。比较同一训练样本在两种归一化下的位置。 [查看导读与适用范围](../data-train-only-normalization/index.md#lesson-paper)
 
 **原始资料：**[scikit-learn: Common Pitfalls and Data Leakage](https://scikit-learn.org/stable/common_pitfalls.html)
 
@@ -200,6 +212,8 @@ x=zσ+μ=1.5 m，必须使用同一套μ和σ。
 <figcaption>教学100回合的分层计数。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;总量背后的场景覆盖&quot;,&quot;caption&quot;:&quot;教学100回合的分层计数。&quot;,&quot;values&quot;:[[90,8],[2,0]],&quot;row_labels&quot;:[&quot;明亮&quot;,&quot;暗光&quot;],&quot;column_labels&quot;:[&quot;正放&quot;,&quot;侧放&quot;],&quot;note&quot;:&quot;单元为独立回合数；颜色只表示数量，零表示此数据集中缺失。&quot;}"></div>
+
 - 右下角的零不会被左上角的大数量弥补。
 - 覆盖计数不能替代演示质量或策略成功率。
 
@@ -233,6 +247,10 @@ x=zσ+μ=1.5 m，必须使用同一套μ和σ。
 不一定；需要结合目标分布、风险和采集预算，但必须明确空白带来的证据边界。
 
 </details>
+
+**范式论文 · 2024**　[DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset ↗](https://arxiv.org/abs/2403.12945)
+
+仿照等量数据对照，固定 100 回合预算。分别列出重复常见光照和补齐暗光侧放两种采样表，检查空单元格。 [查看导读与适用范围](../data-coverage-versus-count/index.md#lesson-paper)
 
 **原始资料：**[Gebru et al.: Datasheets for Datasets](https://arxiv.org/abs/1803.09010)
 
@@ -270,6 +288,8 @@ x=zσ+μ=1.5 m，必须使用同一套μ和σ。
 <figcaption>教学记录纠错，保留原始来源。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;同一数字在不同单位下差1000倍&quot;,&quot;caption&quot;:&quot;教学记录纠错，保留原始来源。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;错误解释&quot;,&quot;lines&quot;:[&quot;原值10&quot;,&quot;误当10 m&quot;,&quot;远离其他动作量级&quot;]},{&quot;title&quot;:&quot;核实后修正&quot;,&quot;lines&quot;:[&quot;来源单位mm&quot;,&quot;10 mm=0.01 m&quot;,&quot;附单位转换记录&quot;]}]}"></div>
+
 - 先检查单位元数据，再解释异常大小。
 - 图只解决已确认的单位错误，不能为其他离群点自动指定处理。
 
@@ -293,6 +313,10 @@ x=zσ+μ=1.5 m，必须使用同一套μ和σ。
 不是；任务结果与数据有效性不同，合法失败可用于诊断或适当的学习目标。
 
 </details>
+
+**范式论文 · 2024**　[DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset ↗](https://arxiv.org/abs/2403.12945)
+
+给多场景采集增加一项单位检查。隔离 10 m 的异常位移，回查原始单位与时间戳，再决定修正或剔除。 [查看导读与适用范围](../data-quality-validation/index.md#lesson-paper)
 
 **原始资料：**[TensorFlow Data Validation: Checking and Analyzing Data](https://www.tensorflow.org/tfx/data_validation/get_started)
 

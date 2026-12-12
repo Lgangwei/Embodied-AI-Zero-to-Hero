@@ -1,5 +1,7 @@
 # WAM 从零到一：从世界模型到视频—动作联合策略
 
+[论文导读与练习 · DreamZero 如何联合预测视频与动作](../paper-guide.md#papers-lab-wam-zero-to-one-cn)
+
 **[English](wam-zero-to-one.md) · 简体中文 · [专项首页](README_CN.md)**
 
 World Action Model 是正在快速发展的研究方向，还不是已经收敛的标准配方。本路线按正确顺序建立能力：动力学、Rollout 评估、规划、逆动力学、未来—动作联合学习，最后才是大规模视频模型主干。

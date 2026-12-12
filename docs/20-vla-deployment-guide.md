@@ -1,5 +1,7 @@
 # VLA 部署：让预测按正确时间变成正确动作
 
+[论文导读与练习 · VLALagBench 如何测量推理延迟的影响](paper-guide.md#papers-lab-20-vla-deployment-guide)
+
 **更新与来源核查：2026-11-15。** 本页给出部署实验的方法与验收记录，替换旧版缺少日志支持的速度、显存、量化收益表和不可运行的集成草图。本轮没有执行 GPU 推理、导出引擎或机器人操作；下文算例是明确设定的教学数字。
 
 先修：[VLA 系统课程](learning-core/09-vla-systems.md)、[动作表示](24-action-representation-and-tokenization.md)、[数据组织](21-vla-dataset-organization.md)。训练入口见 [SmolVLA 微调记录方法](28-smolvla-gpu-finetuning-runbook.md)。

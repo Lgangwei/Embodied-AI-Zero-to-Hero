@@ -1,4 +1,5 @@
 ---
+title: "正运动学要累加连杆的全局方向"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 第二个关节角通常相对第一根连杆，不能把两根连杆都当成相对世界轴旋转。
 </div>
+
+[范式论文 · 1955 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-kinematics-planar-fk)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；第二连杆位移平移到公共原点以便相加。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;vectors&quot;,&quot;title&quot;:&quot;两段位移相加得到末端&quot;,&quot;caption&quot;:&quot;教学示意，非实测；第二连杆位移平移到公共原点以便相加。&quot;,&quot;vectors&quot;:[{&quot;label&quot;:&quot;连杆 1 位移&quot;,&quot;x&quot;:1,&quot;y&quot;:0},{&quot;label&quot;:&quot;连杆 2 位移&quot;,&quot;x&quot;:0,&quot;y&quot;:0.7},{&quot;label&quot;:&quot;末端位置向量&quot;,&quot;x&quot;:1,&quot;y&quot;:0.7}],&quot;unit&quot;:&quot;m&quot;,&quot;note&quot;:&quot;真实第二连杆从 (1,0) 出发；这里画的是自由位移，不是三根实体连杆。&quot;}"></div>
+
 - 末端向量等于两个连杆位移之和，可逐分量核对。
 - 该模型忽略关节限位、碰撞和连杆变形，只描述几何位置。
 
@@ -118,6 +123,37 @@ q1=0°、q2=0°时末端在哪里？
 两根连杆都沿 x 正向，末端为 (1.7,0) m；这是检查零位配置的基准。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1955</p>
+
+## 6 · 带着问题读论文
+
+[A Kinematic Notation for Lower-Pair Mechanisms Based on Matrices ↗](https://doi.org/10.1115/1.4011045)
+
+**原文看哪里**　沿相邻连杆的坐标系逐段跟踪矩阵乘积，找出转动关节的变量在哪一步进入末端位姿。
+
+<div class="field-task"><b>迁移练习</b><p>把两段连杆各转 45°，逐段相乘。若把第二段的全局方向误写成 45°，末端横坐标会多出多少？</p></div>
+
+**结论边界**　连杆坐标系的选取会改变参数表。比较两张表前，先统一基座与工具坐标系。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow the product of adjacent frame transforms. Locate where a revolute joint variable enters the end pose.
+
+**Try**　Set both joints to 45° and compose the transforms. How much extra horizontal reach would you predict by using 45° as the second link’s global angle?
+
+**Scope**　Different frame assignments give different parameter tables. Align base and tool frames before comparing them.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-robot-kinematics)
 
 </section>
 

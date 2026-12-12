@@ -1,4 +1,5 @@
 ---
+title: "实验回执把结果连回产生它的条件"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 一张成功率截图没有告诉别人该用哪份数据、哪份代码和哪一个模型重新运行。
 </div>
+
+[范式论文 · 2020 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-workflow-run-receipt)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；两组数字仅示范溯源。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;两个结果对应两套条件&quot;,&quot;caption&quot;:&quot;教学示意，非实测；两组数字仅示范溯源。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;运行 A&quot;,&quot;lines&quot;:[&quot;D1 / M1 / dt=0.02 s&quot;,&quot;成功 8/10&quot;,&quot;run_id=A&quot;]},{&quot;title&quot;:&quot;运行 B&quot;,&quot;lines&quot;:[&quot;D2 / M1 / dt=0.02 s&quot;,&quot;成功 9/10&quot;,&quot;run_id=B&quot;]}]}"></div>
+
 - 模型相同而数据不同，所以不能把差值直接归因于模型。
 - 10 次的分母很小，图也没有给出任务覆盖与不确定性。
 
@@ -107,6 +112,37 @@ hide:
 不完整；commit 不包含工作区差异，应保留差异或先形成明确版本。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2020</p>
+
+## 6 · 带着问题读论文
+
+[Improving Reproducibility in Machine Learning Research (A Report from the NeurIPS 2019 Reproducibility Program) ↗](https://arxiv.org/abs/2003.12206)
+
+**原文看哪里**　查找论文中的可复现性清单，分别标出复用代码、确认数据和解释实验结果所需的信息。
+
+<div class="field-task"><b>迁移练习</b><p>用清单追问一次 8/10 的抓取报告。若只保留模型 M1，缺少数据 D1 与控制周期，另一位同学能复现哪些条件？补写运行记录。</p></div>
+
+**结论边界**　清单帮助披露实验条件。哈希值、记录格式和数值容差是本课选择的实现。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Read the reproducibility checklist and separate the information needed to rerun code, identify data and interpret results.
+
+**Try**　Audit an 8/10 grasp report using the checklist. With only model M1 and no dataset D1 or control period, which conditions can a peer reproduce? Complete the run record.
+
+**Scope**　The checklist supports disclosure. Hashes, record formats and numerical tolerances are implementation choices in this lesson.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-computing-experiment-workflow)
 
 </section>
 

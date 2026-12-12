@@ -1,4 +1,5 @@
 ---
+title: "轴向深度与射线距离不能混用"
 hide:
   - navigation
 ---
@@ -9,17 +10,19 @@ hide:
 [知识目录](../../index.md) / [传感器模型与观测语义](../index.md)
 </nav>
 
-<p class="study-eyebrow">L2 · 本章第 2 / 4 节</p>
+<p class="study-eyebrow">L2 · 本章第 2 / 6 节</p>
 
 # 轴向深度与射线距离不能混用
 
-<div class="study-lesson" data-study-id="sensor-depth-versus-range" data-study-title="轴向深度与射线距离不能混用" data-study-chapter="system-sensor-models" data-study-position="2" data-study-total="4"></div>
+<div class="study-lesson" data-study-id="sensor-depth-versus-range" data-study-title="轴向深度与射线距离不能混用" data-study-chapter="system-sensor-models" data-study-position="2" data-study-total="6"></div>
 
 <div class="study-lead" markdown="1">
 **Depth versus range**
 
 深度图中的一个数有时是 Z，有时是到传感器的距离；不确认定义就反投影，会让点云形状扭曲。
 </div>
+
+[范式论文 · 2012 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-sensor-depth-versus-range)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；第三根柱为错误反投影结果。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;同一个点的两种距离定义&quot;,&quot;caption&quot;:&quot;教学示意，非实测；第三根柱为错误反投影结果。&quot;,&quot;labels&quot;:[&quot;真实轴向 Z&quot;,&quot;真实射线距离&quot;,&quot;误用后的射线距离&quot;],&quot;values&quot;:[0.8,1,1.25],&quot;axis_label&quot;:&quot;距离 (m)&quot;,&quot;note&quot;:&quot;不同柱对应不同定义，不能把前两者的差称为传感器误差。&quot;}"></div>
+
 - 0.8 与 1 同时正确，因为测量方向不同。
 - 1.25 才来自本例语义混用；更远并不代表更高分辨率。
 
@@ -121,6 +126,37 @@ hide:
 
 </section>
 
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2012</p>
+
+## 6 · 带着问题读论文
+
+[Accuracy and Resolution of Kinect Depth Data for Indoor Mapping Applications ↗](https://doi.org/10.3390/s120201437)
+
+**原文看哪里**　先读视差到深度的几何模型，再对照图 10 的平面拟合残差、理论随机误差和深度分辨率。
+
+<div class="field-task"><b>迁移练习</b><p>在相机侧视图上标出点 (0.6, 0, 0.8) m 的轴向深度和射线长度。把射线长度误填为 Z 后，反投影的 X 会偏多少？</p></div>
+
+**结论边界**　原文测量的是特定 Kinect 传感器。换用其他深度相机后，需重新测量误差随距离变化的规律。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Read the disparity-to-depth geometry, then compare plane-fit residuals, predicted random error and depth resolution in Figure 10.
+
+**Try**　Draw the axial depth and ray length for (0.6, 0, 0.8) m. If the ray length replaces Z in back-projection, how far does X shift?
+
+**Scope**　The measurements concern a particular Kinect. Recheck the error-versus-distance curve for a different depth camera.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-system-sensor-models)
+
+</section>
+
 <a id="lesson-sources"></a>
 
 <details class="study-sources" markdown="1">
@@ -134,7 +170,7 @@ hide:
 
 [← 像素位置来自横向距离除以深度](../sensor-pinhole-projection/index.md)
 
-[平均能减噪，却不能自动去偏差 →](../sensor-bias-noise/index.md)
+[从深度图反投影得到点云 →](../sensor-point-cloud/index.md)
 
 </nav>
 

@@ -1,4 +1,5 @@
 ---
+title: "秩是保留下来的方向，零空间是看不见的变化"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 多个关节可以相互抵消，使末端不动；零空间就是这类输入变化的集合。
 </div>
+
+[范式论文 · 1970 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-linear-rank-nullspace)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；显示 A 的全部系数。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;两列重复，只保留一个输出方向&quot;,&quot;caption&quot;:&quot;教学示意，非实测；显示 A 的全部系数。&quot;,&quot;values&quot;:[[1,1],[2,2]],&quot;row_labels&quot;:[&quot;输出 1&quot;,&quot;输出 2&quot;],&quot;column_labels&quot;:[&quot;输入 1&quot;,&quot;输入 2&quot;],&quot;note&quot;:&quot;系数无量纲；两列颜色完全相同意味着输入方向作用相同，不代表两个独立方向。&quot;}"></div>
+
 - 第二行始终是第一行的两倍，输出被限制在 y2=2y1。
 - 秩的结论针对给定矩阵，非线性机器人在不同位形可能有不同秩。
 
@@ -117,6 +122,37 @@ x=(0,3) 会得到不同输出吗？
 不会，仍为 (3,6)；因为此模型只观察 x1+x2，无法区分总和相同的输入。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1970</p>
+
+## 6 · 带着问题读论文
+
+[Singular Value Decomposition and Least Squares Solutions ↗](https://people.duke.edu/~hpgavin/SystemID/References/Golub%2BReinsch-NM-1970.pdf)
+
+**原文看哪里**　先看奇异值分解，再读最小二乘解的构造。跟踪观测在各个奇异方向上的分量如何进入解。
+
+<div class="field-task"><b>迁移练习</b><p>将本课秩为 1 的矩阵作用于 (1, −1)，再把该向量加到任意解上。观测有变化吗？在分解中找出对应的零奇异值。</p></div>
+
+**结论边界**　线性残差与机器人任务误差之间需要明确的模型。数值秩还取决于尺度和容差。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Start with the SVD and follow the construction of the least-squares solution. Trace how each singular direction contributes to the answer.
+
+**Try**　Apply the lesson’s rank-one matrix to (1, −1), then add that vector to a solution. Does the observation change? Identify the corresponding zero singular value.
+
+**Scope**　Connecting linear residuals to task error requires a model. Numerical rank depends on scaling and tolerance.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-math-linear-algebra)
 
 </section>
 

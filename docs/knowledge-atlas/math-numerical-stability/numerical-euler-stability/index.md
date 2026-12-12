@@ -1,4 +1,5 @@
 ---
+title: "连续稳定不保证离散更新稳定"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 现实模型会平稳回到零，仿真却越摆越大，可能是时间步不适合，而不是物理模型必然失稳。
 </div>
+
+[范式论文 · 1998 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-numerical-euler-stability)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；连线仅连接更新序号，不代表相同物理时间。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;步长改变离散误差传播&quot;,&quot;caption&quot;:&quot;教学示意，非实测；连线仅连接更新序号，不代表相同物理时间。&quot;,&quot;x_label&quot;:&quot;更新次数 (次)&quot;,&quot;y_label&quot;:&quot;状态 x (m)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;h=0.1 s&quot;,&quot;points&quot;:[[0,1],[1,0.6],[2,0.36],[3,0.216]]},{&quot;label&quot;:&quot;h=0.6 s&quot;,&quot;points&quot;:[[0,1],[1,-1.4],[2,1.96],[3,-2.744]]}]}"></div>
+
 - 第二条曲线每次翻转且幅度增加；负值本身不是乱码，而是离散动态。
 - 横轴是更新次数，两条曲线走过的真实时长不同，不能比较等时刻精度。
 
@@ -123,6 +128,37 @@ h=0.5 s 是否渐近稳定？
 不是；乘数为 -1，状态以相同幅度来回翻转，不趋近零。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1998</p>
+
+## 6 · 带着问题读论文
+
+[Large Steps in Cloth Simulation ↗](https://www.cs.cmu.edu/~baraff/papers/sig98.pdf)
+
+**原文看哪里**　看布料中的高刚度为什么限制时间步长，再追踪隐式积分如何把下一步状态的求解转为线性系统。
+
+<div class="field-task"><b>迁移练习</b><p>对 dx/dt = −4x 和步长 0.6 s，分别算出显式与隐式 Euler 的单步倍率。先预测振荡和衰减，再迭代五步验证。</p></div>
+
+**结论边界**　论文求解布料动力学。本课用一阶衰减模型比较积分方法，步长边界仅针对给定方程和方法。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Study how stiffness limits time steps in cloth simulation, then trace how implicit integration leads to a linear system for the next state.
+
+**Try**　For dx/dt = −4x and a 0.6 s step, derive the amplification factors for explicit and implicit Euler. Predict oscillation and decay, then test five steps.
+
+**Scope**　The paper simulates cloth. This lesson uses scalar decay to compare integrators, with bounds specific to the chosen equation and scheme.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-math-numerical-stability)
 
 </section>
 

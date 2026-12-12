@@ -1,4 +1,5 @@
 ---
+title: "SVD 揭示哪些方向会放大误差"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 一个输出方向被矩阵压得很小，反向求输入时就必须大幅放大该方向，也会放大测量误差。
 </div>
+
+[范式论文 · 1970 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-linear-svd-conditioning)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；线性纵轴保留 100 倍差距。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;弱方向的缩放只有 0.01&quot;,&quot;caption&quot;:&quot;教学示意，非实测；线性纵轴保留 100 倍差距。&quot;,&quot;labels&quot;:[&quot;σ1&quot;,&quot;σ2&quot;],&quot;values&quot;:[1,0.01],&quot;axis_label&quot;:&quot;奇异值 (无量纲)&quot;,&quot;note&quot;:&quot;柱表示 A 的方向缩放，不是训练准确率；逆运算使用其倒数。&quot;}"></div>
+
 - 第二根柱几乎贴近零，意味着反解特别敏感，而不是这一方向完全不存在。
 - 条件数取决于变量缩放；混用不同单位时应先合理无量纲化。
 
@@ -117,6 +122,37 @@ hide:
 第二输出恒为零；非零第二目标不可精确满足，零目标则无法唯一确定第二输入。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1970</p>
+
+## 6 · 带着问题读论文
+
+[Singular Value Decomposition and Least Squares Solutions ↗](https://people.duke.edu/~hpgavin/SystemID/References/Golub%2BReinsch-NM-1970.pdf)
+
+**原文看哪里**　先看奇异值分解，再读最小二乘解的构造。跟踪观测在各个奇异方向上的分量如何进入解。
+
+<div class="field-task"><b>迁移练习</b><p>在对角元为 1 和 0.01 的系统中，分别给观测第一项和第二项加 0.001。记录解的改变量，解释放大倍数与奇异值的关系。</p></div>
+
+**结论边界**　线性残差与机器人任务误差之间需要明确的模型。数值秩还取决于尺度和容差。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Start with the SVD and follow the construction of the least-squares solution. Trace how each singular direction contributes to the answer.
+
+**Try**　For diagonal entries 1 and 0.01, add 0.001 to one observation at a time. Record the solution changes and relate the amplification factors to the singular values.
+
+**Scope**　Connecting linear residuals to task error requires a model. Numerical rank depends on scaling and tolerance.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-math-linear-algebra)
 
 </section>
 

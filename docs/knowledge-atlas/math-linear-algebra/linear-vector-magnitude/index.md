@@ -1,4 +1,5 @@
 ---
+title: "向量把方向与大小放在一起"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 目标离机器人多远，与朝哪个方向走，是同一个位移向量的两种信息。
 </div>
+
+[范式论文 · 1987 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-linear-vector-magnitude)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；两箭头均从同一原点出发。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;vectors&quot;,&quot;title&quot;:&quot;同方向，两种行走距离&quot;,&quot;caption&quot;:&quot;教学示意，非实测；两箭头均从同一原点出发。&quot;,&quot;vectors&quot;:[{&quot;label&quot;:&quot;目标位移&quot;,&quot;x&quot;:3,&quot;y&quot;:4},{&quot;label&quot;:&quot;先走 1 m&quot;,&quot;x&quot;:0.6,&quot;y&quot;:0.8}],&quot;unit&quot;:&quot;m&quot;,&quot;note&quot;:&quot;长箭头 5 m，短箭头 1 m；图中短箭头是有单位的步长，不是无量纲单位向量。&quot;}"></div>
+
 - 两箭头共线说明方向相同，长度比 5:1 说明步长不同。
 - 只知道位移不能判断途中是否有障碍物。
 
@@ -117,6 +122,37 @@ hide:
 长度仍为 5 m，单位方向变成 (-0.6,0.8)；负号表示朝 x 负方向，不是负距离。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1987</p>
+
+## 6 · 带着问题读论文
+
+[A Unified Approach for Motion and Force Control of Robot Manipulators: The Operational Space Formulation ↗](https://khatib.stanford.edu/publications/pdfs/Khatib_1987_RA.pdf)
+
+**原文看哪里**　找出关节速度到末端速度、末端力到关节力矩的两条映射。用瞬时功率相等解释为什么第二条映射出现转置。
+
+<div class="field-task"><b>迁移练习</b><p>把末端位移 (3, 4) m 写成长度与单位方向的乘积。若末端以 0.2 m/s 沿此方向运动，两轴速度各是多少？</p></div>
+
+**结论边界**　本课的二维向量只隔离一种几何关系。完整的操作空间控制还涉及惯性和约束。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Find the velocity map from joints to end effector and the force map back to the joints. Explain the transpose by equating instantaneous power.
+
+**Try**　Factor a (3, 4) m end-effector displacement into length and unit direction. What velocity components give 0.2 m/s along this direction?
+
+**Scope**　The planar exercises isolate individual geometric relations. Full operational-space control also accounts for inertia and constraints.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-math-linear-algebra)
 
 </section>
 

@@ -1,4 +1,5 @@
 ---
+title: "阻抗：把偏离变成弹簧与阻尼力"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 接触时不应只追求位置绝对不动；阻抗规定被推开后以怎样的力响应。
 </div>
+
+[范式论文 · 1985 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-force-impedance-spring)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学静态弹簧关系，不是接触稳定性试验。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;虚拟刚度的力位移关系&quot;,&quot;caption&quot;:&quot;教学静态弹簧关系，不是接触稳定性试验。&quot;,&quot;x_label&quot;:&quot;偏离目标（m）&quot;,&quot;y_label&quot;:&quot;恢复力（N）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;K=100 N/m&quot;,&quot;points&quot;:[[0,0],[0.01,-1],[0.02,-2],[0.03,-3]]},{&quot;label&quot;:&quot;K=50 N/m&quot;,&quot;points&quot;:[[0,0],[0.01,-0.5],[0.02,-1],[0.03,-1.5]]}]}"></div>
+
 - 斜率绝对值越小，相同偏离产生的恢复力越小。
 - 图中没有时间轴，不能推断振荡、摩擦或冲击峰值。
 
@@ -123,6 +128,37 @@ e=0而v=0.1 m/s、B=10 N·s/m时，恢复力一定为零吗？
 不是；阻尼项产生−1 N，目标位置处仍可对速度制动。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1985</p>
+
+## 6 · 带着问题读论文
+
+[Impedance Control: An Approach to Manipulation: Part I—Theory ↗](https://doi.org/10.1115/1.3140702)
+
+**原文看哪里**　把手和物体看成两个耦合系统，沿力与运动两种输入输出关系区分阻抗和导纳。
+
+<div class="field-task"><b>迁移练习</b><p>把刚度从 100 提高到 200 N/m，保持位置偏差 0.02 m 且速度为零。算出两次恢复力的大小，并画箭头说明方向。</p></div>
+
+**结论边界**　线性弹簧与阻尼只保留了局部关系。接触切换、时延和力饱和会改变闭环行为。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Draw hand and object as coupled systems. Distinguish impedance from admittance by tracing the force and motion input-output directions.
+
+**Try**　Raise stiffness from 100 to 200 N/m at a fixed 0.02 m displacement and zero speed. Compute the restoring force magnitudes and draw their directions.
+
+**Scope**　A linear spring and damper capture a local relation. Contact transitions, latency and force saturation change the closed loop.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-system-force-compliance)
 
 </section>
 

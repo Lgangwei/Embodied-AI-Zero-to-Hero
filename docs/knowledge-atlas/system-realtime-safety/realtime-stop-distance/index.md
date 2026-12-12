@@ -1,4 +1,5 @@
 ---
+title: "停止有过程：延迟距离与制动距离"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 发出停止请求时物体不会瞬间静止；等待和减速都会继续消耗空间。
 </div>
+
+[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-realtime-stop-distance)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>仅为运动学教学，不构成安全距离建议。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;理想停止距离的组成&quot;,&quot;caption&quot;:&quot;仅为运动学教学，不构成安全距离建议。&quot;,&quot;labels&quot;:[&quot;延迟距离&quot;,&quot;制动距离&quot;,&quot;合计&quot;],&quot;values&quot;:[0.05,0.125,0.175],&quot;axis_label&quot;:&quot;模型距离（m）&quot;,&quot;note&quot;:&quot;假定一维、固定初速度、先延迟后恒定减速；忽略所有硬件不确定性。&quot;}"></div>
+
 - 停止请求后的位移包含两部分，不能只算制动段。
 - 未给出最坏故障或验证数据，不可把0.175 m用于布置真机防护。
 
@@ -118,6 +123,37 @@ hide:
 0.025+0.125=0.15 m；只减少延迟项，制动距离不变。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2017</p>
+
+## 6 · 带着问题读论文
+
+[Implementing speed and separation monitoring in collaborative robot workcells ↗](https://doi.org/10.1016/j.rcim.2016.08.001)
+
+**原文看哪里**　拆开防护间距中的响应过程和制动过程，再找出人员运动与测量不确定性对应的项。
+
+<div class="field-task"><b>迁移练习</b><p>仅在纸上把响应时间从 0.1 s 改成 0.2 s，保持初速和减速度不变。分别计算响应位移与制动位移，列出遗漏的防护间距项。</p></div>
+
+**结论边界**　单轴匀减速练习只描述机器人位移，不能据此设置实机安全距离或确认合规。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Separate reaction and braking contributions to protective separation. Identify the terms for human motion and measurement uncertainty.
+
+**Try**　On paper, increase response time from 0.1 to 0.2 s at fixed initial speed and deceleration. Calculate reaction and braking distances separately and list missing separation terms.
+
+**Scope**　The scalar constant-deceleration exercise describes only robot displacement. It cannot set hardware safety distances or establish compliance.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-system-realtime-safety)
 
 </section>
 

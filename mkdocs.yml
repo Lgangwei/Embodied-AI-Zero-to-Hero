@@ -53,6 +53,9 @@ extra_css:
   - stylesheets/off-center-contact.css
   - stylesheets/project-tree.css
   - stylesheets/study-map.css
+  - stylesheets/geometry-lab.css
+  - stylesheets/figure-player.css
+  - stylesheets/paper-map.css
   - stylesheets/learning-shell.css
 
 extra_javascript:
@@ -64,6 +67,9 @@ extra_javascript:
   - javascripts/il-action-lab.js
   - javascripts/chunk-handoff-lab.js
   - javascripts/off-center-contact.js
+  - javascripts/geometry-lab.js
+  - javascripts/figure-player.js
+  - javascripts/paper-map.js
   - javascripts/study-map.js
   - javascripts/learning-shell.js
 
@@ -102,6 +108,8 @@ nav:
   - "学习中心":
       - "学习首页": "index_cn.md"
       - "English home": "index.md"
+      - "范式论文导读": "paper-guide.md"
+      - "Papers by concept": "paper-guide-en.md"
       - "从这里开始": "start-here-cn.md"
       - "Start here": "start-here.md"
       - "课程计划与验收":

@@ -1,4 +1,5 @@
 ---
+title: "策略梯度：提高比预期更好的动作概率"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 同样获得5分，在困难状态可能很好，在容易状态可能很差；优势量比较结果与基线。
 </div>
+
+[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-rl-policy-gradient-advantage)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>二动作logit教学算例，不是训练性能曲线。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;一次正优势样本的小幅概率更新&quot;,&quot;caption&quot;:&quot;二动作logit教学算例，不是训练性能曲线。&quot;,&quot;labels&quot;:[&quot;更新前左概率&quot;,&quot;更新后左概率&quot;],&quot;values&quot;:[0.5,0.5249791875],&quot;axis_label&quot;:&quot;动作概率（无量纲）&quot;,&quot;note&quot;:&quot;G=3、基线1、梯度上升步长0.1；右动作概率为各自的补数。&quot;}"></div>
+
 - 策略概率仅小幅变化，并非直接设成100%。
 - 一次样本更新没有证明期望回报实际提高，需要统计验证。
 
@@ -117,6 +122,37 @@ hide:
 A=−2，θ减少0.1，左动作概率下降；正奖励并不保证正优势。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2017</p>
+
+## 6 · 带着问题读论文
+
+[Proximal Policy Optimization Algorithms ↗](https://arxiv.org/abs/1707.06347)
+
+**原文看哪里**　在裁剪替代目标中先固定优势符号，分别画出新旧策略概率比与两项取小值后的目标。
+
+<div class="field-task"><b>迁移练习</b><p>选定向左的样本，把优势从正数改成负数，保持旧策略不变。比较概率比为 1 时的梯度方向。</p></div>
+
+**结论边界**　裁剪改变样本对优化目标的激励。它没有给整条策略的变化幅度提供硬约束。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Fix the sign of the advantage and plot the clipped surrogate against the new-to-old policy probability ratio.
+
+**Try**　For a sampled left action, flip the advantage sign while keeping the old policy fixed. Compare gradient directions at ratio one.
+
+**Scope**　Clipping alters each sample’s optimization incentive. It imposes no hard bound on the entire policy change.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-reinforcement-learning)
 
 </section>
 

@@ -1,4 +1,5 @@
 ---
+title: "强化学习与后训练"
 hide:
   - toc
 ---
@@ -80,6 +81,13 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [Playing Atari with Deep Reinforcement Learning ↗](https://arxiv.org/abs/1312.5602) · 2013　从经验回放中的一条转移读到 Q 学习目标，找出即时奖励、下一状态的最大动作价值和终止分支。
+- [Proximal Policy Optimization Algorithms ↗](https://arxiv.org/abs/1707.06347) · 2017　在裁剪替代目标中先固定优势符号，分别画出新旧策略概率比与两项取小值后的目标。
+
+[按问题对照阅读](../../paper-guide.md#papers-learning-reinforcement-learning)
 
 ## 前置知识
 

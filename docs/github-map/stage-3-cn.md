@@ -20,10 +20,22 @@
 
 - [阅读全文](../knowledge-atlas/sim-task-randomization/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-sim-task-randomization)
+
 <details>
 <summary>复位：每回合从哪个分布开始</summary>
 
 - [阅读全文](../knowledge-atlas/sim-task-randomization/task-reset-distribution/index.md)
+
+![Reset distribution](../assets/knowledge-atlas/task-reset-distribution.svg)
+
+**跟着算一遍**
+
+1. 教学区间为[0.2,0.4] m，均匀随机数u取0、0.5、1。
+2. 映射x=0.2+0.2u，得到0.2、0.3、0.4 m；端点仅用于解释映射。
+3. 若工具只能到0.35 m，区间上部不可达，需要修改任务或明确标为失败条件。
+
+**论文练习**　把方块初始横坐标从均匀分布改成只采区间中点，列出因此消失的边缘抓取情形。　[ManiSkill2: A Unified Benchmark for Generalizable Manipulation Skills ↗](https://arxiv.org/abs/2302.04659)
 
 - [前置知识](../knowledge-atlas/sim-task-randomization/task-reset-distribution/index.md#lesson-prerequisites)
 
@@ -37,6 +49,8 @@
 
 - [自测](../knowledge-atlas/sim-task-randomization/task-reset-distribution/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/sim-task-randomization/task-reset-distribution/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/sim-task-randomization/task-reset-distribution/index.md#lesson-sources)
 
 </details>
@@ -45,6 +59,16 @@
 <summary>成功条件：把看起来完成变成可检查规则</summary>
 
 - [阅读全文](../knowledge-atlas/sim-task-randomization/task-success-predicate/index.md)
+
+![Success predicates](../assets/knowledge-atlas/task-success-predicate.svg)
+
+**跟着算一遍**
+
+1. 教学控制周期0.1 s，某回合连续4步满足条件，第5步速度超限。
+2. 前4步累计0.4 s，尚未成功；第5步保持计时清零。
+3. 之后连续5个完整采样间隔满足才达到0.5 s，需同时注明采样计时约定。
+
+**论文练习**　为叠方块分别写出位置到位和稳定保持的判据，用第 5 步速度超限的记录检查两者何时分歧。　[ManiSkill2: A Unified Benchmark for Generalizable Manipulation Skills ↗](https://arxiv.org/abs/2302.04659)
 
 - [前置知识](../knowledge-atlas/sim-task-randomization/task-success-predicate/index.md#lesson-prerequisites)
 
@@ -58,6 +82,8 @@
 
 - [自测](../knowledge-atlas/sim-task-randomization/task-success-predicate/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/sim-task-randomization/task-success-predicate/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/sim-task-randomization/task-success-predicate/index.md#lesson-sources)
 
 </details>
@@ -66,6 +92,16 @@
 <summary>域随机化：覆盖可能变化的因素</summary>
 
 - [阅读全文](../knowledge-atlas/sim-task-randomization/task-domain-randomization/index.md)
+
+![Domain randomization](../assets/knowledge-atlas/task-domain-randomization.svg)
+
+**跟着算一遍**
+
+1. 教学质量采样0.8、1、1.2 kg，保持同一净力1 N。
+2. 由a=F/m得到加速度1.25、1、0.833 m/s²。
+3. 如果策略只适配1 kg响应，其他质量会改变同一动作的结果。
+
+**论文练习**　选原文中的物体质量，只改变质量，计算同一净力下三种加速度。再列出同时随机化摩擦会混入的影响。　[Sim-to-Real Transfer of Robotic Control with Dynamics Randomization ↗](https://arxiv.org/abs/1710.06537)
 
 - [前置知识](../knowledge-atlas/sim-task-randomization/task-domain-randomization/index.md#lesson-prerequisites)
 
@@ -79,6 +115,8 @@
 
 - [自测](../knowledge-atlas/sim-task-randomization/task-domain-randomization/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/sim-task-randomization/task-domain-randomization/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/sim-task-randomization/task-domain-randomization/index.md#lesson-sources)
 
 </details>
@@ -87,6 +125,16 @@
 <summary>种子：复现采样不等于复现整个系统</summary>
 
 - [阅读全文](../knowledge-atlas/sim-task-randomization/task-seed-reproducibility/index.md)
+
+![Seeds and reproducibility](../assets/knowledge-atlas/task-seed-reproducibility.svg)
+
+**跟着算一遍**
+
+1. 教学实验A和B都保存初态列表[0.2,0.3,0.4] m，策略不同。
+2. 逐项在相同三个初态评估，避免某个策略碰巧分到更容易的起点。
+3. 若实验C仅保存seed却更换采样顺序，应核对实际初态，不能假定列表相同。
+
+**论文练习**　让两个策略共享初态清单，但分别记录训练种子。将同一策略跨种子的波动与两个策略之间的差距并排画出。　[Deep Reinforcement Learning that Matters ↗](https://arxiv.org/abs/1709.06560)
 
 - [前置知识](../knowledge-atlas/sim-task-randomization/task-seed-reproducibility/index.md#lesson-prerequisites)
 
@@ -100,6 +148,8 @@
 
 - [自测](../knowledge-atlas/sim-task-randomization/task-seed-reproducibility/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/sim-task-randomization/task-seed-reproducibility/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/sim-task-randomization/task-seed-reproducibility/index.md#lesson-sources)
 
 </details>
@@ -110,10 +160,22 @@
 
 - [阅读全文](../knowledge-atlas/data-episode-schema/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-data-episode-schema)
+
 <details>
 <summary>转移记录：动作作用在哪两个状态之间</summary>
 
 - [阅读全文](../knowledge-atlas/data-episode-schema/episode-transition-schema/index.md)
+
+![Transition schema](../assets/knowledge-atlas/episode-transition-schema.svg)
+
+**跟着算一遍**
+
+1. 教学一维记录位置x_t=0.2 m，动作是位移+0.03 m。
+2. 执行后理想位置x_t+1=0.23 m；将这两个位置与同一action_t组成转移。
+3. 如果把下一时刻另一个+0.01 m动作写入本行，监督标签与状态转移就不一致。
+
+**论文练习**　画出位置从 0.20 m 到 0.23 m 的两条记录，把位移标签放到正确的行，再遮住最后一行不存在的动作。　[RLDS: an Ecosystem to Generate, Share and Use Datasets in Reinforcement Learning ↗](https://arxiv.org/abs/2111.02767)
 
 - [前置知识](../knowledge-atlas/data-episode-schema/episode-transition-schema/index.md#lesson-prerequisites)
 
@@ -127,6 +189,8 @@
 
 - [自测](../knowledge-atlas/data-episode-schema/episode-transition-schema/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/data-episode-schema/episode-transition-schema/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/data-episode-schema/episode-transition-schema/index.md#lesson-sources)
 
 </details>
@@ -135,6 +199,16 @@
 <summary>多模态对齐：对的是采样时刻而非文件序号</summary>
 
 - [阅读全文](../knowledge-atlas/data-episode-schema/episode-timestamp-alignment/index.md)
+
+![Multimodal timestamp alignment](../assets/knowledge-atlas/episode-timestamp-alignment.svg)
+
+**跟着算一遍**
+
+1. 教学关节样本在0 ms为0 rad、10 ms为0.1 rad；图像采集于6 ms。
+2. 线性插值权重为6/10=0.6，得到对应角度0.06 rad。
+3. 若图像20 ms才到达，仍应保留6 ms采集时刻，不能拿20 ms状态冒充同时观测。
+
+**论文练习**　按图 5 的时间轴标记 6 ms 图像及 0、10 ms 关节读数，用线性插值计算曝光时的关节角。　[Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots ↗](https://arxiv.org/abs/2402.10329)
 
 - [前置知识](../knowledge-atlas/data-episode-schema/episode-timestamp-alignment/index.md#lesson-prerequisites)
 
@@ -148,6 +222,8 @@
 
 - [自测](../knowledge-atlas/data-episode-schema/episode-timestamp-alignment/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/data-episode-schema/episode-timestamp-alignment/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/data-episode-schema/episode-timestamp-alignment/index.md#lesson-sources)
 
 </details>
@@ -156,6 +232,16 @@
 <summary>因果对齐：训练时也不能偷看未来</summary>
 
 - [阅读全文](../knowledge-atlas/data-episode-schema/episode-causal-alignment/index.md)
+
+![Causal observation alignment](../assets/knowledge-atlas/episode-causal-alignment.svg)
+
+**跟着算一遍**
+
+1. 教学决策在100 ms开始；帧A采集90 ms、到达105 ms，帧B采集80 ms、到达95 ms。
+2. 100 ms时A尚不可用，B已经可用。
+3. 选择B作为当时输入；用A会获得部署时不存在的额外信息。
+
+**论文练习**　把 100 ms 画成决策截止线。对每帧同时标注采集与到达时间，圈出采集更早却来不及使用的帧。　[Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots ↗](https://arxiv.org/abs/2402.10329)
 
 - [前置知识](../knowledge-atlas/data-episode-schema/episode-causal-alignment/index.md#lesson-prerequisites)
 
@@ -169,6 +255,8 @@
 
 - [自测](../knowledge-atlas/data-episode-schema/episode-causal-alignment/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/data-episode-schema/episode-causal-alignment/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/data-episode-schema/episode-causal-alignment/index.md#lesson-sources)
 
 </details>
@@ -177,6 +265,16 @@
 <summary>终止与截断：回合结束为什么不同</summary>
 
 - [阅读全文](../knowledge-atlas/data-episode-schema/episode-termination-truncation/index.md)
+
+![Termination versus truncation](../assets/knowledge-atlas/episode-termination-truncation.svg)
+
+**跟着算一遍**
+
+1. 教学r=1、折扣γ=0.9、下一状态估值V=5，奖励按无量纲教学分数。
+2. 非终止或外部时间截断目标为1+0.9×5=5.5。
+3. 真正终止的目标为1；把两个结束标记合并会错误地丢失4.5的bootstrap项。
+
+**论文练习**　对奖励 1、折扣 0.9、后继价值 5 的记录，分别填入自然终止和采样截断的目标值，解释差出的 4.5 分。　[Time Limits in Reinforcement Learning ↗](https://arxiv.org/abs/1712.00378)
 
 - [前置知识](../knowledge-atlas/data-episode-schema/episode-termination-truncation/index.md#lesson-prerequisites)
 
@@ -190,6 +288,8 @@
 
 - [自测](../knowledge-atlas/data-episode-schema/episode-termination-truncation/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/data-episode-schema/episode-termination-truncation/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/data-episode-schema/episode-termination-truncation/index.md#lesson-sources)
 
 </details>
@@ -200,10 +300,22 @@
 
 - [阅读全文](../knowledge-atlas/data-quality-splits/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-data-quality-splits)
+
 <details>
 <summary>切分单位：相邻帧不能伪装成独立测试</summary>
 
 - [阅读全文](../knowledge-atlas/data-quality-splits/data-grouped-splits/index.md)
+
+![Grouped data splits](../assets/knowledge-atlas/data-grouped-splits.svg)
+
+**跟着算一遍**
+
+1. 教学数据有场景A两回合、场景B两回合，每回合100帧。
+2. 若目标是跨场景，训练使用A的200帧，测试使用B的200帧。
+3. 按帧随机各取200帧虽然数量相同，却不再测量未见场景泛化。
+
+**论文练习**　给场景 A、B 各分配两个回合编号。分别按帧和按场景切分，数一数有多少回合同时出现在两侧。　[Leakage and the Reproducibility Crisis in ML-based Science ↗](https://arxiv.org/abs/2207.07048)
 
 - [前置知识](../knowledge-atlas/data-quality-splits/data-grouped-splits/index.md#lesson-prerequisites)
 
@@ -217,6 +329,8 @@
 
 - [自测](../knowledge-atlas/data-quality-splits/data-grouped-splits/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/data-quality-splits/data-grouped-splits/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/data-quality-splits/data-grouped-splits/index.md#lesson-sources)
 
 </details>
@@ -225,6 +339,16 @@
 <summary>归一化统计：只能从训练集学习</summary>
 
 - [阅读全文](../knowledge-atlas/data-quality-splits/data-train-only-normalization/index.md)
+
+![Train-only normalization](../assets/knowledge-atlas/data-train-only-normalization.svg)
+
+**跟着算一遍**
+
+1. 教学训练位置为0和2 m，采用总体标准差得到μ=1 m、σ=1 m。
+2. 训练值映射成−1和1；测试位置4 m映射成3。
+3. 测试值超出训练归一化范围不是应重算μ的理由，而是分布差异信号。
+
+**论文练习**　先用训练值 0、2 m 算均值和标准差，再混入一个极端测试值。比较同一训练样本在两种归一化下的位置。　[Leakage and the Reproducibility Crisis in ML-based Science ↗](https://arxiv.org/abs/2207.07048)
 
 - [前置知识](../knowledge-atlas/data-quality-splits/data-train-only-normalization/index.md#lesson-prerequisites)
 
@@ -238,6 +362,8 @@
 
 - [自测](../knowledge-atlas/data-quality-splits/data-train-only-normalization/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/data-quality-splits/data-train-only-normalization/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/data-quality-splits/data-train-only-normalization/index.md#lesson-sources)
 
 </details>
@@ -246,6 +372,16 @@
 <summary>覆盖与数量：一千段相似视频缺少什么</summary>
 
 - [阅读全文](../knowledge-atlas/data-quality-splits/data-coverage-versus-count/index.md)
+
+![Coverage versus sample count](../assets/knowledge-atlas/data-coverage-versus-count.svg)
+
+**跟着算一遍**
+
+1. 教学四类场景回合数为明亮正放90、明亮侧放8、暗光正放2、暗光侧放0。
+2. 总数100回合，但暗光侧放完全未覆盖。
+3. 再添加100个明亮正放回合会把总数翻倍，却仍保留同一个零覆盖单元。
+
+**论文练习**　仿照等量数据对照，固定 100 回合预算。分别列出重复常见光照和补齐暗光侧放两种采样表，检查空单元格。　[DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset ↗](https://arxiv.org/abs/2403.12945)
 
 - [前置知识](../knowledge-atlas/data-quality-splits/data-coverage-versus-count/index.md#lesson-prerequisites)
 
@@ -259,6 +395,8 @@
 
 - [自测](../knowledge-atlas/data-quality-splits/data-coverage-versus-count/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/data-quality-splits/data-coverage-versus-count/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/data-quality-splits/data-coverage-versus-count/index.md#lesson-sources)
 
 </details>
@@ -267,6 +405,16 @@
 <summary>质量门槛：异常不应静默混入训练</summary>
 
 - [阅读全文](../knowledge-atlas/data-quality-splits/data-quality-validation/index.md)
+
+![Data validation and anomaly review](../assets/knowledge-atlas/data-quality-validation.svg)
+
+**跟着算一遍**
+
+1. 教学动作单位规定m，四条位移为0.01、0.02、10、0.015。
+2. 第三条比其他量级大，回查发现它实际是10 mm，正确换算为0.01 m。
+3. 记录单位修正与来源；若无法确认，隔离该样本而非猜测裁剪。
+
+**论文练习**　给多场景采集增加一项单位检查。隔离 10 m 的异常位移，回查原始单位与时间戳，再决定修正或剔除。　[DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset ↗](https://arxiv.org/abs/2403.12945)
 
 - [前置知识](../knowledge-atlas/data-quality-splits/data-quality-validation/index.md#lesson-prerequisites)
 
@@ -280,6 +428,8 @@
 
 - [自测](../knowledge-atlas/data-quality-splits/data-quality-validation/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/data-quality-splits/data-quality-validation/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/data-quality-splits/data-quality-validation/index.md#lesson-sources)
 
 </details>
@@ -290,10 +440,22 @@
 
 - [阅读全文](../knowledge-atlas/learning-neural-networks/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-learning-neural-networks)
+
 <details>
 <summary>线性层：每个输出是输入的加权组合</summary>
 
 - [阅读全文](../knowledge-atlas/learning-neural-networks/nn-linear-layer/index.md)
+
+![Affine linear layer](../assets/knowledge-atlas/nn-linear-layer.svg)
+
+**跟着算一遍**
+
+1. 教学输入x=(2,1)，W的两行为(1,2)、(−1,3)，b=(0.5,−0.5)。
+2. 第一个输出1×2+2×1+0.5=4.5；第二个输出−1×2+3×1−0.5=0.5。
+3. 得到两个新特征(4.5,0.5)；此层共有4个权重和2个偏置，共6个参数。
+
+**论文练习**　用权重矩阵每一行分别与输入向量点乘，再加偏置。把第二个输入置零，指出两个输出各减少多少。　[Learning representations by back-propagating errors ↗](https://doi.org/10.1038/323533a0)
 
 - [前置知识](../knowledge-atlas/learning-neural-networks/nn-linear-layer/index.md#lesson-prerequisites)
 
@@ -307,6 +469,8 @@
 
 - [自测](../knowledge-atlas/learning-neural-networks/nn-linear-layer/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-neural-networks/nn-linear-layer/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-neural-networks/nn-linear-layer/index.md#lesson-sources)
 
 </details>
@@ -315,6 +479,16 @@
 <summary>非线性：为什么堆线性层还不够</summary>
 
 - [阅读全文](../knowledge-atlas/learning-neural-networks/nn-nonlinear-activation/index.md)
+
+![Nonlinear activation](../assets/knowledge-atlas/nn-nonlinear-activation.svg)
+
+**跟着算一遍**
+
+1. 教学预激活z=(−2,0,3)，均为无量纲特征。
+2. 逐元素ReLU输出(0,0,3)。
+3. 当z从−1变到−0.5时输出不变；从1变到1.5时输出增加0.5，显示不同区域的响应。
+
+**论文练习**　对 −2、0、3 分别计算 sigmoid 与 ReLU 的输出，标出负输入处两种激活的梯度差异。　[Learning representations by back-propagating errors ↗](https://doi.org/10.1038/323533a0)
 
 - [前置知识](../knowledge-atlas/learning-neural-networks/nn-nonlinear-activation/index.md#lesson-prerequisites)
 
@@ -328,6 +502,8 @@
 
 - [自测](../knowledge-atlas/learning-neural-networks/nn-nonlinear-activation/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-neural-networks/nn-nonlinear-activation/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-neural-networks/nn-nonlinear-activation/index.md#lesson-sources)
 
 </details>
@@ -336,6 +512,16 @@
 <summary>损失：把预测差异变成优化目标</summary>
 
 - [阅读全文](../knowledge-atlas/learning-neural-networks/nn-loss-function/index.md)
+
+![Loss function](../assets/knowledge-atlas/nn-loss-function.svg)
+
+**跟着算一遍**
+
+1. 教学预测位置为0.4、0.9 m，标签为0.2、1 m。
+2. 残差为0.2、−0.1 m，平方为0.04、0.01 m²。
+3. 平均损失为0.025 m²；均方根误差约0.158 m，与MSE单位不同。
+
+**论文练习**　把两个位置残差分别平方，比较求和与取均值时的梯度倍率。若位置改用厘米，平方损失如何缩放？　[Learning representations by back-propagating errors ↗](https://doi.org/10.1038/323533a0)
 
 - [前置知识](../knowledge-atlas/learning-neural-networks/nn-loss-function/index.md#lesson-prerequisites)
 
@@ -349,6 +535,8 @@
 
 - [自测](../knowledge-atlas/learning-neural-networks/nn-loss-function/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-neural-networks/nn-loss-function/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-neural-networks/nn-loss-function/index.md#lesson-sources)
 
 </details>
@@ -357,6 +545,16 @@
 <summary>链式法则：参数怎样影响最终损失</summary>
 
 - [阅读全文](../knowledge-atlas/learning-neural-networks/nn-chain-rule/index.md)
+
+![Chain rule](../assets/knowledge-atlas/nn-chain-rule.svg)
+
+**跟着算一遍**
+
+1. 教学输入w=1，前向得到z=4、L=16。
+2. 在此点dL/dz=8，乘dz/dw=3得到梯度24。
+3. 若w增加0.001，损失一阶近似增加0.024；实际增量0.024009，多出的量来自二阶项。
+
+**论文练习**　给计算图每条边标上局部导数，从损失沿路径乘回权重，再用微小扰动核对梯度符号。　[Learning representations by back-propagating errors ↗](https://doi.org/10.1038/323533a0)
 
 - [前置知识](../knowledge-atlas/learning-neural-networks/nn-chain-rule/index.md#lesson-prerequisites)
 
@@ -370,6 +568,8 @@
 
 - [自测](../knowledge-atlas/learning-neural-networks/nn-chain-rule/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-neural-networks/nn-chain-rule/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-neural-networks/nn-chain-rule/index.md#lesson-sources)
 
 </details>
@@ -378,6 +578,16 @@
 <summary>反向传播：分支梯度要相加</summary>
 
 - [阅读全文](../knowledge-atlas/learning-neural-networks/nn-backprop-accumulation/index.md)
+
+![Backpropagation and gradient accumulation](../assets/knowledge-atlas/nn-backprop-accumulation.svg)
+
+**跟着算一遍**
+
+1. 教学输入w=1，两项损失分别为4和9，总损失13。
+2. 两分支梯度分别为8和18，合计26。
+3. 若不更新参数且未清零，对同样数据重新前向再反向，累计梯度可变成52；这不是模型自动学得更快，也不等于可对已释放的同一计算图直接反向两次。
+
+**论文练习**　沿两条损失分支各走一次反向传播，把到达共享权重的贡献相加。与直接对总损失求导核对。　[Learning representations by back-propagating errors ↗](https://doi.org/10.1038/323533a0)
 
 - [前置知识](../knowledge-atlas/learning-neural-networks/nn-backprop-accumulation/index.md#lesson-prerequisites)
 
@@ -391,6 +601,8 @@
 
 - [自测](../knowledge-atlas/learning-neural-networks/nn-backprop-accumulation/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-neural-networks/nn-backprop-accumulation/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-neural-networks/nn-backprop-accumulation/index.md#lesson-sources)
 
 </details>
@@ -399,6 +611,16 @@
 <summary>优化器：沿梯度走多大一步</summary>
 
 - [阅读全文](../knowledge-atlas/learning-neural-networks/nn-optimizer-learning-rate/index.md)
+
+![Optimizer and learning rate](../assets/knowledge-atlas/nn-optimizer-learning-rate.svg)
+
+**跟着算一遍**
+
+1. 教学输入w0=2、η=0.25，初始损失2。
+2. 第一步w1=2−0.25×2=1.5，损失1.125。
+3. 第二步w2=1.125，损失0.6328125；在此简单函数中逐步靠近最小点0。
+
+**论文练习**　令初始梯度为 2，在同一学习率下手算普通梯度下降与 Adam 第一步，说明偏差校正后分母有何作用。　[Adam: A Method for Stochastic Optimization ↗](https://arxiv.org/abs/1412.6980)
 
 - [前置知识](../knowledge-atlas/learning-neural-networks/nn-optimizer-learning-rate/index.md#lesson-prerequisites)
 
@@ -412,6 +634,8 @@
 
 - [自测](../knowledge-atlas/learning-neural-networks/nn-optimizer-learning-rate/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-neural-networks/nn-optimizer-learning-rate/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-neural-networks/nn-optimizer-learning-rate/index.md#lesson-sources)
 
 </details>
@@ -420,6 +644,16 @@
 <summary>验证：训练损失下降之后还要问什么</summary>
 
 - [阅读全文](../knowledge-atlas/learning-neural-networks/nn-validation-generalization/index.md)
+
+![Validation and generalization](../assets/knowledge-atlas/nn-validation-generalization.svg)
+
+**跟着算一遍**
+
+1. 教学四个epoch训练损失为1、0.6、0.3、0.2，验证损失为1.1、0.7、0.8、1。
+2. 验证最小值出现在第2个epoch，不是训练损失最小的第4个epoch。
+3. 若预先约定按验证损失选择，则保留第2个checkpoint，再做未参与选择的测试。
+
+**论文练习**　按四轮验证损失选一次模型，再写出用独立机器人回合检验它的方案。哪项结果会让你质疑损失排序？　[What Matters in Learning from Offline Human Demonstrations for Robot Manipulation ↗](https://arxiv.org/abs/2108.03298)
 
 - [前置知识](../knowledge-atlas/learning-neural-networks/nn-validation-generalization/index.md#lesson-prerequisites)
 
@@ -433,6 +667,8 @@
 
 - [自测](../knowledge-atlas/learning-neural-networks/nn-validation-generalization/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-neural-networks/nn-validation-generalization/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-neural-networks/nn-validation-generalization/index.md#lesson-sources)
 
 </details>
@@ -443,10 +679,22 @@
 
 - [阅读全文](../knowledge-atlas/learning-transformers-multimodal/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-learning-transformers-multimodal)
+
 <details>
 <summary>Token与Embedding：编号不等于语义距离</summary>
 
 - [阅读全文](../knowledge-atlas/learning-transformers-multimodal/transformer-token-embedding/index.md)
+
+![Tokenization and embeddings](../assets/knowledge-atlas/transformer-token-embedding.svg)
+
+**跟着算一遍**
+
+1. 教学自定义词表将“拿”编号4、“杯”编号9，设D=2。
+2. Embedding表第4行为(1,0)，第9行为(0,1)，得到2×2特征矩阵。
+3. 交换token顺序会交换矩阵行；编号差9−4=5没有“语义相隔5单位”的含义。
+
+**论文练习**　交换“拿”和“杯”的词表编号，同时交换嵌入矩阵对应行。逐词检查送入注意力的向量是否变化。　[Attention Is All You Need ↗](https://arxiv.org/abs/1706.03762)
 
 - [前置知识](../knowledge-atlas/learning-transformers-multimodal/transformer-token-embedding/index.md#lesson-prerequisites)
 
@@ -460,6 +708,8 @@
 
 - [自测](../knowledge-atlas/learning-transformers-multimodal/transformer-token-embedding/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-transformers-multimodal/transformer-token-embedding/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-transformers-multimodal/transformer-token-embedding/index.md#lesson-sources)
 
 </details>
@@ -468,6 +718,16 @@
 <summary>形状追踪：注意力在哪个维度混合</summary>
 
 - [阅读全文](../knowledge-atlas/learning-transformers-multimodal/transformer-tensor-shapes/index.md)
+
+![Attention tensor shapes](../assets/knowledge-atlas/transformer-tensor-shapes.svg)
+
+**跟着算一遍**
+
+1. 教学输入B=2、N=3、D=4，一共24个特征标量；下图只展示一个batch的3×4矩阵。
+2. 设单头d=2，则Q和K各有2×3×2个标量，分数有2×3×3=18个。
+3. 若V特征维也是2，输出形状2×3×2，保留3个query位置。
+
+**论文练习**　将两个批次各 3 个词元、4 个通道的输入拆成两头。分别写出每头的特征形状和注意力分数形状。　[Attention Is All You Need ↗](https://arxiv.org/abs/1706.03762)
 
 - [前置知识](../knowledge-atlas/learning-transformers-multimodal/transformer-tensor-shapes/index.md#lesson-prerequisites)
 
@@ -481,6 +741,8 @@
 
 - [自测](../knowledge-atlas/learning-transformers-multimodal/transformer-tensor-shapes/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-transformers-multimodal/transformer-tensor-shapes/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-transformers-multimodal/transformer-tensor-shapes/index.md#lesson-sources)
 
 </details>
@@ -489,6 +751,16 @@
 <summary>Q、K、V：怎样匹配与取回信息</summary>
 
 - [阅读全文](../knowledge-atlas/learning-transformers-multimodal/transformer-query-key-value/index.md)
+
+![Query, key and value projections](../assets/knowledge-atlas/transformer-query-key-value.svg)
+
+**跟着算一遍**
+
+1. 教学query q=(1,0)，两个key为(1,0)、(0,1)，两个value为(10,0)、(0,20)。
+2. 点积得分为1与0，第一key与query在本表示下更匹配。
+3. 归一化权重若为0.75和0.25，则取回value加权和(7.5,5)；这里权重人为指定，下一小点再计算softmax。
+
+**论文练习**　保持查询和键不变，只交换两个值向量。比较交换前后的注意力权重和最终读出的内容。　[Attention Is All You Need ↗](https://arxiv.org/abs/1706.03762)
 
 - [前置知识](../knowledge-atlas/learning-transformers-multimodal/transformer-query-key-value/index.md#lesson-prerequisites)
 
@@ -502,6 +774,8 @@
 
 - [自测](../knowledge-atlas/learning-transformers-multimodal/transformer-query-key-value/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-transformers-multimodal/transformer-query-key-value/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-transformers-multimodal/transformer-query-key-value/index.md#lesson-sources)
 
 </details>
@@ -510,6 +784,16 @@
 <summary>缩放点积：从分数到加权输出</summary>
 
 - [阅读全文](../knowledge-atlas/learning-transformers-multimodal/transformer-scaled-softmax/index.md)
+
+![Scaled dot-product attention](../assets/knowledge-atlas/transformer-scaled-softmax.svg)
+
+**跟着算一遍**
+
+1. 教学d_k=4，两原始分数为2和0，除以2后得到1和0。
+2. softmax权重为exp(1)/(exp(1)+1)≈0.7311和0.2689。
+3. 若标量value为10和0，输出约7.311；全部特征仅为无量纲教学数。
+
+**论文练习**　对分数 2 和 0 分别计算缩放前后的 softmax，记录第一项的权重如何随键维度变化。　[Attention Is All You Need ↗](https://arxiv.org/abs/1706.03762)
 
 - [前置知识](../knowledge-atlas/learning-transformers-multimodal/transformer-scaled-softmax/index.md#lesson-prerequisites)
 
@@ -523,6 +807,8 @@
 
 - [自测](../knowledge-atlas/learning-transformers-multimodal/transformer-scaled-softmax/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-transformers-multimodal/transformer-scaled-softmax/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-transformers-multimodal/transformer-scaled-softmax/index.md#lesson-sources)
 
 </details>
@@ -531,6 +817,16 @@
 <summary>Mask：哪些信息此刻不允许看</summary>
 
 - [阅读全文](../knowledge-atlas/learning-transformers-multimodal/transformer-causal-mask/index.md)
+
+![Causal and padding masks](../assets/knowledge-atlas/transformer-causal-mask.svg)
+
+**跟着算一遍**
+
+1. 教学序列有3个token，value为1、2、3，所有允许位置的分数相同。
+2. 第1行只能读1，输出1；第2行读1和2，平均为1.5。
+3. 第3行可读全部，平均为2；若未屏蔽未来，第1行也会错误得到2。
+
+**论文练习**　画出三词元的下三角可见矩阵。只改第三个值，验证第二个位置在掩码前后的输出是否受影响。　[Attention Is All You Need ↗](https://arxiv.org/abs/1706.03762)
 
 - [前置知识](../knowledge-atlas/learning-transformers-multimodal/transformer-causal-mask/index.md#lesson-prerequisites)
 
@@ -544,6 +840,8 @@
 
 - [自测](../knowledge-atlas/learning-transformers-multimodal/transformer-causal-mask/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-transformers-multimodal/transformer-causal-mask/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-transformers-multimodal/transformer-causal-mask/index.md#lesson-sources)
 
 </details>
@@ -552,6 +850,16 @@
 <summary>位置信息：交换顺序为什么不该无所谓</summary>
 
 - [阅读全文](../knowledge-atlas/learning-transformers-multimodal/transformer-position-information/index.md)
+
+![Positional information](../assets/knowledge-atlas/transformer-position-information.svg)
+
+**跟着算一遍**
+
+1. 教学相同内容向量为(1,0)，比较p=0和p=1。
+2. 位置向量分别是(0,1)与约(0.8415,0.5403)。
+3. 相加后表示分别为(1,1)与(1.8415,0.5403)，相同内容在不同位置不再完全相同。
+
+**论文练习**　把同一内容向量放在第 0 和第 1 位，分别加上对应正弦位置编码。圈出由位置引入的差值。　[Attention Is All You Need ↗](https://arxiv.org/abs/1706.03762)
 
 - [前置知识](../knowledge-atlas/learning-transformers-multimodal/transformer-position-information/index.md#lesson-prerequisites)
 
@@ -565,6 +873,8 @@
 
 - [自测](../knowledge-atlas/learning-transformers-multimodal/transformer-position-information/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-transformers-multimodal/transformer-position-information/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-transformers-multimodal/transformer-position-information/index.md#lesson-sources)
 
 </details>
@@ -573,6 +883,16 @@
 <summary>多模态：维度对齐之后还要语义对齐</summary>
 
 - [阅读全文](../knowledge-atlas/learning-transformers-multimodal/transformer-multimodal-projection/index.md)
+
+![Multimodal projection and fusion](../assets/knowledge-atlas/transformer-multimodal-projection.svg)
+
+**跟着算一遍**
+
+1. 教学视觉有2个3维token，文本有3个4维token，共同隐藏维定为4。
+2. 视觉投影矩阵形状3×4，得到2×4；文本已有3×4。
+3. 简单拼接得到5×4序列，共20个特征标量，不代表自动获得正确的图文定位。
+
+**论文练习**　将两个视觉词元投到四维，与三个文本词元拼接。打乱图文配对后再查形状，解释为何语义可能已错位。　[PaLM-E: An Embodied Multimodal Language Model ↗](https://arxiv.org/abs/2303.03378)
 
 - [前置知识](../knowledge-atlas/learning-transformers-multimodal/transformer-multimodal-projection/index.md#lesson-prerequisites)
 
@@ -586,6 +906,8 @@
 
 - [自测](../knowledge-atlas/learning-transformers-multimodal/transformer-multimodal-projection/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-transformers-multimodal/transformer-multimodal-projection/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-transformers-multimodal/transformer-multimodal-projection/index.md#lesson-sources)
 
 </details>
@@ -596,10 +918,22 @@
 
 - [阅读全文](../knowledge-atlas/learning-behavior-cloning/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-learning-behavior-cloning)
+
 <details>
 <summary>行为克隆：把演示动作当作监督目标</summary>
 
 - [阅读全文](../knowledge-atlas/learning-behavior-cloning/bc-supervised-policy/index.md)
+
+![Behavior cloning objective](../assets/knowledge-atlas/bc-supervised-policy.svg)
+
+**跟着算一遍**
+
+1. 教学同一观测附近的三个一维位移动作为0.01、0.02、0.03 m，模型只能输出一个常数。
+2. MSE最优常数是均值0.02 m。
+3. 残差平方平均为(0.0001+0+0.0001)/3≈0.0000667 m²；这是离线拟合而非抓取成功率。
+
+**论文练习**　用三条示范解出常数策略的平方损失最优值，另列部署时能访问、训练表里却没有的观测。　[A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning ↗](https://proceedings.mlr.press/v15/ross11a.html)
 
 - [前置知识](../knowledge-atlas/learning-behavior-cloning/bc-supervised-policy/index.md#lesson-prerequisites)
 
@@ -613,6 +947,8 @@
 
 - [自测](../knowledge-atlas/learning-behavior-cloning/bc-supervised-policy/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-behavior-cloning/bc-supervised-policy/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-behavior-cloning/bc-supervised-policy/index.md#lesson-sources)
 
 </details>
@@ -621,6 +957,16 @@
 <summary>多解动作：平均两条好路线可能走向障碍</summary>
 
 - [阅读全文](../knowledge-atlas/learning-behavior-cloning/bc-multimodal-actions/index.md)
+
+![Multimodal action distributions](../assets/knowledge-atlas/bc-multimodal-actions.svg)
+
+**跟着算一遍**
+
+1. 教学横向绕行动作标签为−0.1和+0.1 m，各出现一半；中间方向被障碍占据。
+2. 输出0时MSE为0.01 m²；输出−0.1时MSE为0.02 m²。
+3. MSE偏好0，却可能对应不可行方向，说明损失与多解结构需要一起考虑。
+
+**论文练习**　把左右两条绕行标签画成直方图，标出均值和两个峰。分别沿三条路线检查哪一条穿过障碍。　[Diffusion Policy: Visuomotor Policy Learning via Action Diffusion ↗](https://arxiv.org/abs/2303.04137)
 
 - [前置知识](../knowledge-atlas/learning-behavior-cloning/bc-multimodal-actions/index.md#lesson-prerequisites)
 
@@ -634,6 +980,8 @@
 
 - [自测](../knowledge-atlas/learning-behavior-cloning/bc-multimodal-actions/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-behavior-cloning/bc-multimodal-actions/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-behavior-cloning/bc-multimodal-actions/index.md#lesson-sources)
 
 </details>
@@ -642,6 +990,16 @@
 <summary>协变量偏移：自己的错误会改变后续输入</summary>
 
 - [阅读全文](../knowledge-atlas/learning-behavior-cloning/bc-covariate-shift/index.md)
+
+![Covariate shift in imitation learning](../assets/knowledge-atlas/bc-covariate-shift.svg)
+
+**跟着算一遍**
+
+1. 教学无反馈横向偏移模型每步增加0.01 m误差，初始偏移0。
+2. 五步后偏移依次为0.01、0.02、0.03、0.04、0.05 m。
+3. 若演示只覆盖±0.02 m附近，第3步起已离开已知覆盖；这是可检查的累积示意而非所有策略的误差定律。
+
+**论文练习**　画出每步横向误差 0.01 m 时的十步轨迹，找出首次离开示范覆盖区的时刻。　[A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning ↗](https://proceedings.mlr.press/v15/ross11a.html)
 
 - [前置知识](../knowledge-atlas/learning-behavior-cloning/bc-covariate-shift/index.md#lesson-prerequisites)
 
@@ -655,6 +1013,8 @@
 
 - [自测](../knowledge-atlas/learning-behavior-cloning/bc-covariate-shift/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-behavior-cloning/bc-covariate-shift/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-behavior-cloning/bc-covariate-shift/index.md#lesson-sources)
 
 </details>
@@ -663,6 +1023,16 @@
 <summary>DAgger：在学习者会到达的状态补标注</summary>
 
 - [阅读全文](../knowledge-atlas/learning-behavior-cloning/bc-dagger-corrections/index.md)
+
+![Dataset Aggregation](../assets/knowledge-atlas/bc-dagger-corrections.svg)
+
+**跟着算一遍**
+
+1. 教学原数据100个状态动作对，学习者访问20个新的偏移状态。
+2. 专家对这20个状态给出纠正标签，聚合成120个训练对。
+3. 重新训练后在独立初态测试恢复；不能仅因数据增至120就宣布提升。
+
+**论文练习**　将 20 个偏移状态交给专家补标，与原有 100 对样本合并。说明下一轮还要重新运行学习者的原因。　[A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning ↗](https://proceedings.mlr.press/v15/ross11a.html)
 
 - [前置知识](../knowledge-atlas/learning-behavior-cloning/bc-dagger-corrections/index.md#lesson-prerequisites)
 
@@ -676,6 +1046,8 @@
 
 - [自测](../knowledge-atlas/learning-behavior-cloning/bc-dagger-corrections/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-behavior-cloning/bc-dagger-corrections/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-behavior-cloning/bc-dagger-corrections/index.md#lesson-sources)
 
 </details>
@@ -686,10 +1058,22 @@
 
 - [阅读全文](../knowledge-atlas/learning-action-representations/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-learning-action-representations)
+
 <details>
 <summary>绝对动作与增量动作：同一个数可能去向不同</summary>
 
 - [阅读全文](../knowledge-atlas/learning-action-representations/action-absolute-delta-frame/index.md)
+
+![Absolute and delta action conventions](../assets/knowledge-atlas/action-absolute-delta-frame.svg)
+
+**跟着算一遍**
+
+1. 教学当前位置x=0.4 m，动作数值为0.1 m。
+2. 若协议为世界绝对位置，目标是0.1 m；若为世界平移增量，目标是0.5 m。
+3. 两个解释相差0.4 m，模型输出长度和dtype却完全一样。
+
+**论文练习**　阅读 ACT 关节位置目标的定义。把本课的 0.1 m 分别写成绝对目标与相对位移指令，再说明为何不能直接填入关节角字段。　[Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware ↗](https://arxiv.org/abs/2304.13705)
 
 - [前置知识](../knowledge-atlas/learning-action-representations/action-absolute-delta-frame/index.md#lesson-prerequisites)
 
@@ -703,6 +1087,8 @@
 
 - [自测](../knowledge-atlas/learning-action-representations/action-absolute-delta-frame/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-action-representations/action-absolute-delta-frame/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-action-representations/action-absolute-delta-frame/index.md#lesson-sources)
 
 </details>
@@ -711,6 +1097,16 @@
 <summary>动作分块：预测长度与执行长度分开</summary>
 
 - [阅读全文](../knowledge-atlas/learning-action-representations/action-chunk-horizon/index.md)
+
+![Action chunks and execution horizon](../assets/knowledge-atlas/action-chunk-horizon.svg)
+
+**跟着算一遍**
+
+1. 教学H=8、K=2、L=100 ms、Δt=50 ms。
+2. 先推理100 ms，再执行两个50 ms动作，周期200 ms。
+3. 第二个动作在150 ms开始，使用周期起点观测；仅把H改成16且L不变，周期仍为200 ms。
+
+**论文练习**　对长度 8、每 2 步重算的课堂例子，画出两块重叠区。圈出同一时刻的两条预测并与 ACT 图 5 对照。　[Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware ↗](https://arxiv.org/abs/2304.13705)
 
 - [前置知识](../knowledge-atlas/learning-action-representations/action-chunk-horizon/index.md#lesson-prerequisites)
 
@@ -724,6 +1120,8 @@
 
 - [自测](../knowledge-atlas/learning-action-representations/action-chunk-horizon/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-action-representations/action-chunk-horizon/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-action-representations/action-chunk-horizon/index.md#lesson-sources)
 
 </details>
@@ -732,6 +1130,16 @@
 <summary>动作Token：离散编号如何还原连续量</summary>
 
 - [阅读全文](../knowledge-atlas/learning-action-representations/action-quantization/index.md)
+
+![Action quantization and tokenization](../assets/knowledge-atlas/action-quantization.svg)
+
+**跟着算一遍**
+
+1. 教学bin中心为−0.075、−0.025、0.025、0.075 m；左闭右开，最右端点包含。
+2. 动作0.04 m落入索引2的[0,0.05)区间。
+3. 解码为0.025 m，误差−0.015 m；区间内最大中心量化误差为0.025 m。
+
+**论文练习**　用四档中心编码再解码一个 0.04 m 位移。保持区间不变改成 256 档，比较两种档宽与最大区间内舍入误差。　[OpenVLA: An Open-Source Vision-Language-Action Model ↗](https://arxiv.org/abs/2406.09246)
 
 - [前置知识](../knowledge-atlas/learning-action-representations/action-quantization/index.md#lesson-prerequisites)
 
@@ -745,6 +1153,8 @@
 
 - [自测](../knowledge-atlas/learning-action-representations/action-quantization/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-action-representations/action-quantization/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-action-representations/action-quantization/index.md#lesson-sources)
 
 </details>
@@ -753,6 +1163,16 @@
 <summary>扩散动作：逐步去噪得到一个动作序列</summary>
 
 - [阅读全文](../knowledge-atlas/learning-action-representations/action-diffusion-denoising/index.md)
+
+![Diffusion action generation](../assets/knowledge-atlas/action-diffusion-denoising.svg)
+
+**跟着算一遍**
+
+1. 教学仅展示一次简化去噪算术：当前无量纲向量(0.8,−0.2)，预测噪声(0.6,−0.1)。
+2. 若示意更新规则为a新=a旧−0.5×噪声，得到(0.5,−0.15)。
+3. 此规则不是完整DDPM/DDIM采样方程；真实更新还取决于训练参数化和噪声日程。
+
+**论文练习**　在两步去噪草图旁单独画一条执行时间线。标出网络何时读入图像、何时更新整段动作、何时才发出首条命令。　[Diffusion Policy: Visuomotor Policy Learning via Action Diffusion ↗](https://arxiv.org/abs/2303.04137)
 
 - [前置知识](../knowledge-atlas/learning-action-representations/action-diffusion-denoising/index.md#lesson-prerequisites)
 
@@ -766,6 +1186,8 @@
 
 - [自测](../knowledge-atlas/learning-action-representations/action-diffusion-denoising/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-action-representations/action-diffusion-denoising/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-action-representations/action-diffusion-denoising/index.md#lesson-sources)
 
 </details>
@@ -776,10 +1198,22 @@
 
 - [阅读全文](../knowledge-atlas/learning-vla/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-learning-vla)
+
 <details>
 <summary>指令条件：同一画面为什么选择不同动作</summary>
 
 - [阅读全文](../knowledge-atlas/learning-vla/vla-language-conditioning/index.md)
+
+![Language-conditioned visuomotor policy](../assets/knowledge-atlas/vla-language-conditioning.svg)
+
+**跟着算一遍**
+
+1. 教学场景左边是红杯，右边是蓝杯；相机与物体保持不变。
+2. 分别给“拿红杯”和“拿蓝杯”，按任务定义正确目标应从左切换到右。
+3. 若两次始终选左侧，需要检查语言是否被模型使用、目标歧义和数据偏差，不能只看动作格式合法。
+
+**论文练习**　固定红杯和蓝杯图像，只交换指令中的颜色。分别记录选中对象与最终抓取结果，区分指令理解和操作失败。　[RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control ↗](https://arxiv.org/abs/2307.15818)
 
 - [前置知识](../knowledge-atlas/learning-vla/vla-language-conditioning/index.md#lesson-prerequisites)
 
@@ -793,6 +1227,8 @@
 
 - [自测](../knowledge-atlas/learning-vla/vla-language-conditioning/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-vla/vla-language-conditioning/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-vla/vla-language-conditioning/index.md#lesson-sources)
 
 </details>
@@ -801,6 +1237,16 @@
 <summary>动作解码：模型输出到机器人接口之间</summary>
 
 - [阅读全文](../knowledge-atlas/learning-vla/vla-action-decoding-contract/index.md)
+
+![Action decoding and embodiment contracts](../assets/knowledge-atlas/vla-action-decoding-contract.svg)
+
+**跟着算一遍**
+
+1. 教学连续动作z=0.5，假设线性归一化范围[−1,1]对应位移[−0.05,0.05] m。
+2. 反变换得到0.025 m，随后按指定坐标系解释为位移。
+3. 若错误使用[−0.5,0.5] m统计，会变成0.25 m，放大十倍；此例不是某OpenVLA检查点的真实统计。
+
+**论文练习**　写出动作词元到档号、档中心、物理单位的逆变换。把同一归一化值放进两套位移范围，对比目标位置。　[OpenVLA: An Open-Source Vision-Language-Action Model ↗](https://arxiv.org/abs/2406.09246)
 
 - [前置知识](../knowledge-atlas/learning-vla/vla-action-decoding-contract/index.md#lesson-prerequisites)
 
@@ -814,6 +1260,8 @@
 
 - [自测](../knowledge-atlas/learning-vla/vla-action-decoding-contract/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-vla/vla-action-decoding-contract/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-vla/vla-action-decoding-contract/index.md#lesson-sources)
 
 </details>
@@ -822,6 +1270,16 @@
 <summary>闭环层级：VLA不是全部控制系统</summary>
 
 - [阅读全文](../knowledge-atlas/learning-vla/vla-hierarchical-closed-loop/index.md)
+
+![Policy and low-level control loops](../assets/knowledge-atlas/vla-hierarchical-closed-loop.svg)
+
+**跟着算一遍**
+
+1. 教学架构设策略周期100 ms、低层周期2 ms；这不是任何模型实测频率。
+2. 一次策略窗口中低层运行50次，但仍可能跟踪同一条较旧参考。
+3. 若目标以0.2 m/s移动，100 ms内会移动0.02 m，显示任务级反馈年龄仍需考虑。
+
+**论文练习**　把 RT-2 解码出的动作接到课堂低层回路。100 ms 内有多少个 2 ms 控制周期？标出哪些周期能获得新图像决策。　[RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control ↗](https://arxiv.org/abs/2307.15818)
 
 - [前置知识](../knowledge-atlas/learning-vla/vla-hierarchical-closed-loop/index.md#lesson-prerequisites)
 
@@ -835,6 +1293,8 @@
 
 - [自测](../knowledge-atlas/learning-vla/vla-hierarchical-closed-loop/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-vla/vla-hierarchical-closed-loop/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-vla/vla-hierarchical-closed-loop/index.md#lesson-sources)
 
 </details>
@@ -843,6 +1303,16 @@
 <summary>适配与评估：预训练能力不能直接当成本机证据</summary>
 
 - [阅读全文](../knowledge-atlas/learning-vla/vla-adaptation-evaluation/index.md)
+
+![VLA adaptation and evidence boundaries](../assets/knowledge-atlas/vla-adaptation-evaluation.svg)
+
+**跟着算一遍**
+
+1. 纯教学表假设适配前后各在两个固定条件上测试10回合，成功数分别为(6,2)与(8,3)。
+2. 已见条件从6/10到8/10，未见条件从2/10到3/10；两列都保留分母。
+3. 样本很少且差异有不确定性，不能仅由这张示例表宣布广泛泛化或统计显著。
+
+**论文练习**　按原文适配对照设计同任务、同初态的两组评测，分别报告常见和稀有条件的成功数与分母。　[OpenVLA: An Open-Source Vision-Language-Action Model ↗](https://arxiv.org/abs/2406.09246)
 
 - [前置知识](../knowledge-atlas/learning-vla/vla-adaptation-evaluation/index.md#lesson-prerequisites)
 
@@ -856,6 +1326,8 @@
 
 - [自测](../knowledge-atlas/learning-vla/vla-adaptation-evaluation/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-vla/vla-adaptation-evaluation/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-vla/vla-adaptation-evaluation/index.md#lesson-sources)
 
 </details>
@@ -866,10 +1338,22 @@
 
 - [阅读全文](../knowledge-atlas/learning-reinforcement-learning/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-learning-reinforcement-learning)
+
 <details>
 <summary>MDP：动作改变状态，再得到奖励</summary>
 
 - [阅读全文](../knowledge-atlas/learning-reinforcement-learning/rl-mdp-transition/index.md)
+
+![Markov decision process](../assets/knowledge-atlas/rl-mdp-transition.svg)
+
+**跟着算一遍**
+
+1. 教学只有“近目标”和“远目标”两个状态，固定动作“靠近”。
+2. 若当前远，下一步近的概率0.6、仍远0.4；若当前近，则保持近0.9、变远0.1。
+3. 从远出发的一步期望“近目标指示值”为0.6，不是保证每次都会靠近。
+
+**论文练习**　把靠近目标的两种随机后果写成两条回放记录，标出共同的状态动作和各自的奖励、后继状态。　[Playing Atari with Deep Reinforcement Learning ↗](https://arxiv.org/abs/1312.5602)
 
 - [前置知识](../knowledge-atlas/learning-reinforcement-learning/rl-mdp-transition/index.md#lesson-prerequisites)
 
@@ -883,6 +1367,8 @@
 
 - [自测](../knowledge-atlas/learning-reinforcement-learning/rl-mdp-transition/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-reinforcement-learning/rl-mdp-transition/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-reinforcement-learning/rl-mdp-transition/index.md#lesson-sources)
 
 </details>
@@ -891,6 +1377,16 @@
 <summary>回报与折扣：不只看眼前奖励</summary>
 
 - [阅读全文](../knowledge-atlas/learning-reinforcement-learning/rl-discounted-return/index.md)
+
+![Discounted return](../assets/knowledge-atlas/rl-discounted-return.svg)
+
+**跟着算一遍**
+
+1. 教学三步奖励为0、0、10分，随后终止，γ=0.9。
+2. 回报为0+0.9×0+0.9²×10=8.1分。
+3. 若同样10分在下一步就获得，回报是10分；延迟收益的折扣权重较小。
+
+**论文练习**　将末步奖励 10 沿三步序列向前折算，比较折扣 0.9 与 1 时起点的回报。　[Playing Atari with Deep Reinforcement Learning ↗](https://arxiv.org/abs/1312.5602)
 
 - [前置知识](../knowledge-atlas/learning-reinforcement-learning/rl-discounted-return/index.md#lesson-prerequisites)
 
@@ -904,6 +1400,8 @@
 
 - [自测](../knowledge-atlas/learning-reinforcement-learning/rl-discounted-return/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-reinforcement-learning/rl-discounted-return/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-reinforcement-learning/rl-discounted-return/index.md#lesson-sources)
 
 </details>
@@ -912,6 +1410,16 @@
 <summary>Bellman目标：一步经验如何连接长期价值</summary>
 
 - [阅读全文](../knowledge-atlas/learning-reinforcement-learning/rl-bellman-bootstrap/index.md)
+
+![Bellman targets and bootstrapping](../assets/knowledge-atlas/rl-bellman-bootstrap.svg)
+
+**跟着算一遍**
+
+1. 教学当前V(s)=3分，奖励r=1分，γ=0.9，下一状态估值5分且未终止。
+2. 目标y=1+0.9×5=5.5分，TD误差2.5分。
+3. 若更新步长α=0.2，则新估值3+0.2×2.5=3.5分，而不是直接改成5.5。
+
+**论文练习**　先用状态价值 5 算一步目标并减去当前估计 3，再写出换成 DQN 时要从下一状态读取的动作价值集合。　[Playing Atari with Deep Reinforcement Learning ↗](https://arxiv.org/abs/1312.5602)
 
 - [前置知识](../knowledge-atlas/learning-reinforcement-learning/rl-bellman-bootstrap/index.md#lesson-prerequisites)
 
@@ -925,6 +1433,8 @@
 
 - [自测](../knowledge-atlas/learning-reinforcement-learning/rl-bellman-bootstrap/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-reinforcement-learning/rl-bellman-bootstrap/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-reinforcement-learning/rl-bellman-bootstrap/index.md#lesson-sources)
 
 </details>
@@ -933,6 +1443,16 @@
 <summary>同策略与异策略：数据是谁采来的</summary>
 
 - [阅读全文](../knowledge-atlas/learning-reinforcement-learning/rl-on-policy-off-policy/index.md)
+
+![On-policy and off-policy learning](../assets/knowledge-atlas/rl-on-policy-off-policy.svg)
+
+**跟着算一遍**
+
+1. 教学两个动作左、右，μ概率为0.8、0.2，π概率为0.5、0.5。
+2. 左动作的重要性比0.5/0.8=0.625，右动作比0.5/0.2=2.5。
+3. 右动作样本更稀少，需要更大校正权重，也可能增大估计方差。
+
+**论文练习**　给一条旧回放样本标记行为策略和当前目标策略，分别计算左右动作的目标概率与行为概率之比。　[Playing Atari with Deep Reinforcement Learning ↗](https://arxiv.org/abs/1312.5602)
 
 - [前置知识](../knowledge-atlas/learning-reinforcement-learning/rl-on-policy-off-policy/index.md#lesson-prerequisites)
 
@@ -946,6 +1466,8 @@
 
 - [自测](../knowledge-atlas/learning-reinforcement-learning/rl-on-policy-off-policy/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-reinforcement-learning/rl-on-policy-off-policy/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-reinforcement-learning/rl-on-policy-off-policy/index.md#lesson-sources)
 
 </details>
@@ -954,6 +1476,16 @@
 <summary>策略梯度：提高比预期更好的动作概率</summary>
 
 - [阅读全文](../knowledge-atlas/learning-reinforcement-learning/rl-policy-gradient-advantage/index.md)
+
+![Policy gradient and advantage](../assets/knowledge-atlas/rl-policy-gradient-advantage.svg)
+
+**跟着算一遍**
+
+1. 教学二动作策略用logit θ控制左动作概率p=sigmoid(θ)，θ=0时p=0.5。
+2. 采到左动作，G=3分、基线1分，所以A=2；对数概率梯度为1−p=0.5。
+3. 梯度上升步长0.1给θ新=0+0.1×2×0.5=0.1，新左概率约0.525。
+
+**论文练习**　选定向左的样本，把优势从正数改成负数，保持旧策略不变。比较概率比为 1 时的梯度方向。　[Proximal Policy Optimization Algorithms ↗](https://arxiv.org/abs/1707.06347)
 
 - [前置知识](../knowledge-atlas/learning-reinforcement-learning/rl-policy-gradient-advantage/index.md#lesson-prerequisites)
 
@@ -967,6 +1499,8 @@
 
 - [自测](../knowledge-atlas/learning-reinforcement-learning/rl-policy-gradient-advantage/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-reinforcement-learning/rl-policy-gradient-advantage/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-reinforcement-learning/rl-policy-gradient-advantage/index.md#lesson-sources)
 
 </details>
@@ -975,6 +1509,16 @@
 <summary>PPO裁剪：限制目标的更新激励</summary>
 
 - [阅读全文](../knowledge-atlas/learning-reinforcement-learning/rl-ppo-clipping/index.md)
+
+![PPO clipped surrogate objective](../assets/knowledge-atlas/rl-ppo-clipping.svg)
+
+**跟着算一遍**
+
+1. 教学采样动作旧概率0.5、新概率0.7，优势A=2分。
+2. ρ=1.4，未裁剪项2.8，裁剪后项1.2×2=2.4。
+3. 代理项取2.4，继续增大该概率不再提高这个正优势样本的裁剪分支收益。
+
+**论文练习**　用概率比 1.4、裁剪半宽 0.2，分别代入优势 2 和 −2，逐项计算取小值后哪一侧仍有梯度。　[Proximal Policy Optimization Algorithms ↗](https://arxiv.org/abs/1707.06347)
 
 - [前置知识](../knowledge-atlas/learning-reinforcement-learning/rl-ppo-clipping/index.md#lesson-prerequisites)
 
@@ -988,6 +1532,8 @@
 
 - [自测](../knowledge-atlas/learning-reinforcement-learning/rl-ppo-clipping/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-reinforcement-learning/rl-ppo-clipping/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-reinforcement-learning/rl-ppo-clipping/index.md#lesson-sources)
 
 </details>
@@ -998,10 +1544,22 @@
 
 - [阅读全文](../knowledge-atlas/planning-mdp-pomdp/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-planning-mdp-pomdp)
+
 <details>
 <summary>状态必须保留预测下一步需要的信息</summary>
 
 - [阅读全文](../knowledge-atlas/planning-mdp-pomdp/mdp-state-sufficiency/index.md)
+
+![Markov state](../assets/knowledge-atlas/mdp-state-sufficiency.svg)
+
+**跟着算一遍**
+
+1. 教学例：两物体当前都在x=1 m，速度分别+0.5和−0.5 m/s，采样间隔1 s。
+2. 按x下一步=x+vΔt，下一步位置分别为1.5和0.5 m。
+3. 相同x却有两个不同下一步，说明仅用位置不是这个模型的充分状态。
+
+**论文练习**　给同位置、反向速度的两个物体施加相同动作。若一步后的预测不同，说明状态里还缺哪个变量。　[Planning and acting in partially observable stochastic domains ↗](https://doi.org/10.1016/S0004-3702%2898%2900023-X)
 
 - [前置知识](../knowledge-atlas/planning-mdp-pomdp/mdp-state-sufficiency/index.md#lesson-prerequisites)
 
@@ -1015,6 +1573,8 @@
 
 - [自测](../knowledge-atlas/planning-mdp-pomdp/mdp-state-sufficiency/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/planning-mdp-pomdp/mdp-state-sufficiency/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/planning-mdp-pomdp/mdp-state-sufficiency/index.md#lesson-sources)
 
 </details>
@@ -1023,6 +1583,16 @@
 <summary>信念是对隐藏状态的概率，而不是猜测标签</summary>
 
 - [阅读全文](../knowledge-atlas/planning-mdp-pomdp/pomdp-belief-update/index.md)
+
+![Belief update](../assets/knowledge-atlas/pomdp-belief-update.svg)
+
+**跟着算一遍**
+
+1. 教学例：门开先验0.5；传感器报告开，在门开时概率0.8，在门关时概率0.2。
+2. 未归一化权重为0.5×0.8=0.4和0.5×0.2=0.1。
+3. 后验门开概率0.4/(0.4+0.1)=0.8，仍保留0.2门关可能。
+
+**论文练习**　用门开先验 0.5 和两种报告概率算出归一化后验。把传感器两种似然都改成 0.5，再查信息增益。　[Planning and acting in partially observable stochastic domains ↗](https://doi.org/10.1016/S0004-3702%2898%2900023-X)
 
 - [前置知识](../knowledge-atlas/planning-mdp-pomdp/pomdp-belief-update/index.md#lesson-prerequisites)
 
@@ -1036,6 +1606,8 @@
 
 - [自测](../knowledge-atlas/planning-mdp-pomdp/pomdp-belief-update/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/planning-mdp-pomdp/pomdp-belief-update/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/planning-mdp-pomdp/pomdp-belief-update/index.md#lesson-sources)
 
 </details>
@@ -1044,6 +1616,16 @@
 <summary>即时奖励与长期回报可能给出相反选择</summary>
 
 - [阅读全文](../knowledge-atlas/planning-mdp-pomdp/mdp-reward-return/index.md)
+
+![Reward and return](../assets/knowledge-atlas/mdp-reward-return.svg)
+
+**跟着算一遍**
+
+1. 教学例：两步任务，γ=0.9；方案A奖励[3,−5]，方案B奖励[0,4]。
+2. A回报3+0.9×(−5)=−1.5；B回报0+0.9×4=3.6。
+3. 虽然A第一步分数更高，按给定长期目标应选B。
+
+**论文练习**　比较两条两步路径在只看第一步和折扣 0.9 时的排序，求出两条路径回报相等时的折扣。　[Planning and acting in partially observable stochastic domains ↗](https://doi.org/10.1016/S0004-3702%2898%2900023-X)
 
 - [前置知识](../knowledge-atlas/planning-mdp-pomdp/mdp-reward-return/index.md#lesson-prerequisites)
 
@@ -1057,6 +1639,8 @@
 
 - [自测](../knowledge-atlas/planning-mdp-pomdp/mdp-reward-return/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/planning-mdp-pomdp/mdp-reward-return/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/planning-mdp-pomdp/mdp-reward-return/index.md#lesson-sources)
 
 </details>
@@ -1065,6 +1649,16 @@
 <summary>结束任务与结束采样不是同一件事</summary>
 
 - [阅读全文](../knowledge-atlas/planning-mdp-pomdp/mdp-termination-truncation/index.md)
+
+![Termination versus truncation](../assets/knowledge-atlas/mdp-termination-truncation.svg)
+
+**跟着算一遍**
+
+1. 教学例：一步奖励1、γ=0.9、下一状态价值估计4。
+2. 若成功后terminated，目标为1；若只是外部录制达到时限，目标为1+0.9×4=4.6。
+3. 把二者都当终止会把截断样本目标从4.6误写成1。
+
+**论文练习**　固定一步奖励 1 和后继价值 4。分别为倒计时任务和持续任务的采样截断计算目标，并说明哪一种需要剩余时间。　[Time Limits in Reinforcement Learning ↗](https://arxiv.org/abs/1712.00378)
 
 - [前置知识](../knowledge-atlas/planning-mdp-pomdp/mdp-termination-truncation/index.md#lesson-prerequisites)
 
@@ -1078,6 +1672,8 @@
 
 - [自测](../knowledge-atlas/planning-mdp-pomdp/mdp-termination-truncation/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/planning-mdp-pomdp/mdp-termination-truncation/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/planning-mdp-pomdp/mdp-termination-truncation/index.md#lesson-sources)
 
 </details>
@@ -1088,10 +1684,22 @@
 
 - [阅读全文](../knowledge-atlas/planning-motion-trajectory/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-planning-motion-trajectory)
+
 <details>
 <summary>路径规定去哪，轨迹还规定何时到</summary>
 
 - [阅读全文](../knowledge-atlas/planning-motion-trajectory/planning-path-timing/index.md)
+
+![Path versus trajectory](../assets/knowledge-atlas/planning-path-timing.svg)
+
+**跟着算一遍**
+
+1. 教学例：单关节路径从0到1 rad，用恒速段执行，忽略起停过渡。
+2. 用1 s走完平均速度1 rad/s；用0.25 s走完则为4 rad/s。
+3. 若速度上限2 rad/s，第一种通过恒速检查，第二种不通过；两者几何路径完全相同。
+
+**论文练习**　把同一条 1 rad 路径的执行时长减半，计算恒速段速度如何变化，再列出补上起停段后需要检查的约束。　[A New Approach to Time-Optimal Path Parameterization based on Reachability Analysis ↗](https://arxiv.org/abs/1707.07239)
 
 - [前置知识](../knowledge-atlas/planning-motion-trajectory/planning-path-timing/index.md#lesson-prerequisites)
 
@@ -1105,6 +1713,8 @@
 
 - [自测](../knowledge-atlas/planning-motion-trajectory/planning-path-timing/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/planning-motion-trajectory/planning-path-timing/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/planning-motion-trajectory/planning-path-timing/index.md#lesson-sources)
 
 </details>
@@ -1113,6 +1723,16 @@
 <summary>机器人有体积，障碍要在构型空间检查</summary>
 
 - [阅读全文](../knowledge-atlas/planning-motion-trajectory/planning-configuration-obstacles/index.md)
+
+![Configuration-space collision](../assets/knowledge-atlas/planning-configuration-obstacles.svg)
+
+**跟着算一遍**
+
+1. 教学例：机器人半径0.3 m，圆障碍半径0.2 m，中心间距0.45 m。
+2. 最小无接触中心间距为0.3+0.2=0.5 m。
+3. 0.45<0.5，尽管两个中心不重合，仍发生几何重叠0.05 m。
+
+**论文练习**　用两圆半径之和构造禁入区。中心距为 0.45 m 时计算有符号间距，再解释只检查机器人中心会漏掉什么。　[Motion planning with sequential convex optimization and convex collision checking ↗](https://doi.org/10.1177/0278364914528132)
 
 - [前置知识](../knowledge-atlas/planning-motion-trajectory/planning-configuration-obstacles/index.md#lesson-prerequisites)
 
@@ -1126,6 +1746,8 @@
 
 - [自测](../knowledge-atlas/planning-motion-trajectory/planning-configuration-obstacles/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/planning-motion-trajectory/planning-configuration-obstacles/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/planning-motion-trajectory/planning-configuration-obstacles/index.md#lesson-sources)
 
 </details>
@@ -1134,6 +1756,16 @@
 <summary>软代价不能代替硬约束</summary>
 
 - [阅读全文](../knowledge-atlas/planning-motion-trajectory/planning-cost-constraints/index.md)
+
+![Cost versus feasibility](../assets/knowledge-atlas/planning-cost-constraints.svg)
+
+**跟着算一遍**
+
+1. 教学例：候选A长度1 m且d=−0.02 m，B长度1.4 m且d=0.1 m。
+2. 若代价仅为长度加10×穿透深度，A=1.2，B=1.4，错误偏好A。
+3. 加入d≥0硬约束后先排除A，剩余B才参与代价比较。
+
+**论文练习**　给两条候选路径加入与穿透深度成正比的罚项，求何时较长的无碰撞路径胜出。再单独检查最小间距。　[Motion planning with sequential convex optimization and convex collision checking ↗](https://doi.org/10.1177/0278364914528132)
 
 - [前置知识](../knowledge-atlas/planning-motion-trajectory/planning-cost-constraints/index.md#lesson-prerequisites)
 
@@ -1147,6 +1779,8 @@
 
 - [自测](../knowledge-atlas/planning-motion-trajectory/planning-cost-constraints/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/planning-motion-trajectory/planning-cost-constraints/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/planning-motion-trajectory/planning-cost-constraints/index.md#lesson-sources)
 
 </details>
@@ -1155,6 +1789,16 @@
 <summary>局部优化与全局搜索解决不同困难</summary>
 
 - [阅读全文](../knowledge-atlas/planning-motion-trajectory/planning-local-minima/index.md)
+
+![Local minima and initialization](../assets/knowledge-atlas/planning-local-minima.svg)
+
+**跟着算一遍**
+
+1. 教学例：起点S到终点G，中间有障碍；候选上绕初值代价6，下绕代价4。
+2. 上绕局部优化收敛到5.5，下绕收敛到3.8；两个结果各自在本通道附近停止。
+3. 只运行上绕不能宣称全局最优；比较两个可行解会选择3.8，但仍未排除其他通道。
+
+**论文练习**　分别以上绕和下绕路径初始化同一局部求解器，比较最终代价与最小间距。哪种差异需要更换初值来解释？　[Motion planning with sequential convex optimization and convex collision checking ↗](https://doi.org/10.1177/0278364914528132)
 
 - [前置知识](../knowledge-atlas/planning-motion-trajectory/planning-local-minima/index.md#lesson-prerequisites)
 
@@ -1168,6 +1812,8 @@
 
 - [自测](../knowledge-atlas/planning-motion-trajectory/planning-local-minima/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/planning-motion-trajectory/planning-local-minima/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/planning-motion-trajectory/planning-local-minima/index.md#lesson-sources)
 
 </details>
@@ -1178,10 +1824,22 @@
 
 - [阅读全文](../knowledge-atlas/planning-world-models/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-planning-world-models)
+
 <details>
 <summary>预测状态要保留与动作后果有关的信息</summary>
 
 - [阅读全文](../knowledge-atlas/planning-world-models/world-state-representation/index.md)
+
+![Predictive state representation](../assets/knowledge-atlas/world-state-representation.svg)
+
+**跟着算一遍**
+
+1. 教学例：两个画面都显示小球位置x=0 m，历史估计速度分别+1和−1 m/s。
+2. 只存z=x时，1 s后的候选位置为+1和−1，均值预测为0 m。
+3. 增加速度后z=[x,v]，匀速模型能分别预测+1和−1 m；均值0并非任何真实分支。
+
+**论文练习**　给两段历史的最后一帧都放上同位置的小球。只看末帧和加入历史后，分别预测下一时刻的运动方向。　[Learning Latent Dynamics for Planning from Pixels ↗](https://arxiv.org/abs/1811.04551)
 
 - [前置知识](../knowledge-atlas/planning-world-models/world-state-representation/index.md#lesson-prerequisites)
 
@@ -1195,6 +1853,8 @@
 
 - [自测](../knowledge-atlas/planning-world-models/world-state-representation/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/planning-world-models/world-state-representation/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/planning-world-models/world-state-representation/index.md#lesson-sources)
 
 </details>
@@ -1203,6 +1863,16 @@
 <summary>没有动作条件，就不能可靠比较行动后果</summary>
 
 - [阅读全文](../knowledge-atlas/planning-world-models/world-action-conditioning/index.md)
+
+![Action-conditioned prediction](../assets/knowledge-atlas/world-action-conditioning.svg)
+
+**跟着算一遍**
+
+1. 教学例：一维滑块x=0，理想转移x下一步=x+a，a单位m。
+2. 候选a为−0.1、0、+0.1，对应预测位置−0.1、0、+0.1 m。
+3. 若模型三次都输出+0.1，它可能忽略动作条件，不能据此做候选动作筛选。
+
+**论文练习**　固定滑块的初始隐状态，分别输入相反位移。若预测完全相同，列出检查动作输入是否接入的对照实验。　[Learning Latent Dynamics for Planning from Pixels ↗](https://arxiv.org/abs/1811.04551)
 
 - [前置知识](../knowledge-atlas/planning-world-models/world-action-conditioning/index.md#lesson-prerequisites)
 
@@ -1216,6 +1886,8 @@
 
 - [自测](../knowledge-atlas/planning-world-models/world-action-conditioning/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/planning-world-models/world-action-conditioning/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/planning-world-models/world-action-conditioning/index.md#lesson-sources)
 
 </details>
@@ -1224,6 +1896,16 @@
 <summary>一步误差很小，也可能多步漂移</summary>
 
 - [阅读全文](../knowledge-atlas/planning-world-models/world-one-step-rollout/index.md)
+
+![One-step error versus rollout error](../assets/knowledge-atlas/world-one-step-rollout.svg)
+
+**跟着算一遍**
+
+1. 教学例：真实系统每步x增加1，模型每步增加1.1，初始x=0。
+2. 真实三步为1、2、3，模型为1.1、2.2、3.3。
+3. 单步局部偏差0.1，第三步累计偏差0.3；本例线性累计并非所有系统的上界。
+
+**论文练习**　用每步多走 0.1 m 的模型分别预测 1、5、10 步，比较每步补入真实状态和连续使用模型输出的误差。　[Learning Latent Dynamics for Planning from Pixels ↗](https://arxiv.org/abs/1811.04551)
 
 - [前置知识](../knowledge-atlas/planning-world-models/world-one-step-rollout/index.md#lesson-prerequisites)
 
@@ -1237,6 +1919,8 @@
 
 - [自测](../knowledge-atlas/planning-world-models/world-one-step-rollout/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/planning-world-models/world-one-step-rollout/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/planning-world-models/world-one-step-rollout/index.md#lesson-sources)
 
 </details>
@@ -1245,6 +1929,16 @@
 <summary>开放预测与真实闭环评测回答不同问题</summary>
 
 - [阅读全文](../knowledge-atlas/planning-world-models/world-open-closed-evaluation/index.md)
+
+![Open-loop and closed-loop evaluation](../assets/knowledge-atlas/world-open-closed-evaluation.svg)
+
+**跟着算一遍**
+
+1. 教学例：目标1 m，初始0；一次命令希望移动1 m，但执行器只达到命令的80%。
+2. 开放执行一次停在0.8 m，误差0.2 m；闭环重观测后再命令0.2 m，实际增加0.16 m。
+3. 闭环到0.96 m，误差0.04 m；改善来自真实反馈，不是第一次预测变得更准。
+
+**论文练习**　执行器只完成命令的 80%。比较发一次命令和每步重测后补偿剩余误差，两次动作后的目标距离各是多少？　[Learning Latent Dynamics for Planning from Pixels ↗](https://arxiv.org/abs/1811.04551)
 
 - [前置知识](../knowledge-atlas/planning-world-models/world-open-closed-evaluation/index.md#lesson-prerequisites)
 
@@ -1258,6 +1952,8 @@
 
 - [自测](../knowledge-atlas/planning-world-models/world-open-closed-evaluation/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/planning-world-models/world-open-closed-evaluation/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/planning-world-models/world-open-closed-evaluation/index.md#lesson-sources)
 
 </details>
@@ -1266,6 +1962,16 @@
 <summary>区分环境随机性与模型不知道</summary>
 
 - [阅读全文](../knowledge-atlas/planning-world-models/world-uncertainty-types/index.md)
+
+![Aleatoric and epistemic uncertainty](../assets/knowledge-atlas/world-uncertainty-types.svg)
+
+**跟着算一遍**
+
+1. 教学例：三个预测器给下一位置[0.9,1.0,1.1] m，均值1 m。
+2. 按本例总体方差定义，方差=(0.01+0+0.01)/3≈0.00667 m²，标准差≈0.0816 m。
+3. 若另一状态三者都给1 m，它们可能一致正确，也可能共享同一偏差；零分歧不等于零风险。
+
+**论文练习**　由三个模型均值估计模型间分歧，再给每个模型补上输出方差。指出哪一部分信息从均值列表中无法恢复。　[Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models ↗](https://arxiv.org/abs/1805.12114)
 
 - [前置知识](../knowledge-atlas/planning-world-models/world-uncertainty-types/index.md#lesson-prerequisites)
 
@@ -1279,6 +1985,8 @@
 
 - [自测](../knowledge-atlas/planning-world-models/world-uncertainty-types/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/planning-world-models/world-uncertainty-types/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/planning-world-models/world-uncertainty-types/index.md#lesson-sources)
 
 </details>
@@ -1287,6 +1995,16 @@
 <summary>优化器会利用模型的错误</summary>
 
 - [阅读全文](../knowledge-atlas/planning-world-models/world-model-exploitation/index.md)
+
+![Model exploitation](../assets/knowledge-atlas/world-model-exploitation.svg)
+
+**跟着算一遍**
+
+1. 教学例：A在模型中得8分、环境中得7分；B在模型中得12分、环境中得−3分。
+2. 按模型最大值会选B；它的预测偏差为12−(−3)=15分。
+3. 环境结果表明B不是进步；必须保留这种反例，用于模型与规划器联合诊断。
+
+**论文练习**　把候选 A、B 按模型分数和环境分数分别排序。若 B 被高估，设计一个留出试验检查模型集成能否发现它。　[Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models ↗](https://arxiv.org/abs/1805.12114)
 
 - [前置知识](../knowledge-atlas/planning-world-models/world-model-exploitation/index.md#lesson-prerequisites)
 
@@ -1300,6 +2018,8 @@
 
 - [自测](../knowledge-atlas/planning-world-models/world-model-exploitation/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/planning-world-models/world-model-exploitation/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/planning-world-models/world-model-exploitation/index.md#lesson-sources)
 
 </details>
@@ -1308,6 +2028,16 @@
 <summary>MPC只执行当前一步，再用新状态重算</summary>
 
 - [阅读全文](../knowledge-atlas/planning-world-models/world-mpc/index.md)
+
+![Model predictive control](../assets/knowledge-atlas/world-mpc.svg)
+
+**跟着算一遍**
+
+1. 教学例：x下一步=x+a，初始0，目标2；候选两步序列A=[1,1]、B=[0.5,0.5]。
+2. 以终点平方误差加0.1×动作平方和计价，A=0+0.2=0.2，B=1+0.05=1.05。
+3. 选A但只执行第一步1；若实测到0.8，下次从0.8重算，而不是继续假设当前为1。
+
+**论文练习**　选出两步最优序列，只执行首步。把实测位置替换为 0.8 m，重算到 2 m 目标还需移动多少。　[Learning Latent Dynamics for Planning from Pixels ↗](https://arxiv.org/abs/1811.04551)
 
 - [前置知识](../knowledge-atlas/planning-world-models/world-mpc/index.md#lesson-prerequisites)
 
@@ -1321,6 +2051,8 @@
 
 - [自测](../knowledge-atlas/planning-world-models/world-mpc/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/planning-world-models/world-mpc/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/planning-world-models/world-mpc/index.md#lesson-sources)
 
 </details>
@@ -1329,6 +2061,16 @@
 <summary>世界模型与WAM先看输入输出合同</summary>
 
 - [阅读全文](../knowledge-atlas/planning-world-models/world-wam-contract/index.md)
+
+![World model versus world-action model](../assets/knowledge-atlas/world-wam-contract.svg)
+
+**跟着算一遍**
+
+1. 教学接口例：模型A输入状态和候选动作[0.1,0.1] m，输出两个预测位置。
+2. 模型B输入观测与指令，输出2帧未来图像及2个7维动作，共14个动作标量。
+3. A不能仅凭未来图像直接发命令；B虽然有14个数，仍需解码与执行门禁。
+
+**论文练习**　为 GR-1 和接收候选动作的预测模型各画一张输入输出图，标出动作在哪一端出现，谁能直接给出下一条命令。　[Unleashing Large-Scale Video Generative Pre-training for Visual Robot Manipulation ↗](https://arxiv.org/abs/2312.13139)
 
 - [前置知识](../knowledge-atlas/planning-world-models/world-wam-contract/index.md#lesson-prerequisites)
 
@@ -1341,6 +2083,8 @@
 - [误区](../knowledge-atlas/planning-world-models/world-wam-contract/index.md#lesson-misconception)
 
 - [自测](../knowledge-atlas/planning-world-models/world-wam-contract/index.md#lesson-self-check)
+
+- [范式论文与迁移练习](../knowledge-atlas/planning-world-models/world-wam-contract/index.md#lesson-paper)
 
 - [一手来源](../knowledge-atlas/planning-world-models/world-wam-contract/index.md#lesson-sources)
 

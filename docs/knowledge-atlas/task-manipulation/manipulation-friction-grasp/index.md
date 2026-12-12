@@ -1,4 +1,5 @@
 ---
+title: "夹持是否防滑取决于摩擦与负载"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 夹爪合上不等于物体受到足以抗重力的摩擦力。
 </div>
+
+[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-manipulation-friction-grasp)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学静力平衡，不是夹爪推荐力。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;摩擦支持与重量比较&quot;,&quot;caption&quot;:&quot;教学静力平衡，不是夹爪推荐力。&quot;,&quot;labels&quot;:[&quot;重量&quot;,&quot;N=4时摩擦上界&quot;,&quot;N=4.905时上界&quot;],&quot;values&quot;:[4.905,4,4.905],&quot;axis_label&quot;:&quot;竖直力（N）&quot;,&quot;note&quot;:&quot;两指对称，μ=0.5；未建模力矩或材料损伤。&quot;}"></div>
+
 - 第二柱低于重量，说明这个理想模型无法静止悬持。
 - 达到等高只是临界必要条件，不构成现实抓取稳定保证。
 
@@ -118,6 +123,37 @@ hide:
 每指9.81 N；摩擦减半需法向力翻倍，但这可能超出物体或执行器限制。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2017</p>
+
+## 6 · 带着问题读论文
+
+[Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics ↗](https://arxiv.org/abs/1703.09312)
+
+**原文看哪里**　追踪合成深度观测、候选平行夹爪抓取和解析质量标签，区分训练时如何生成标签与推理时如何给候选打分。
+
+<div class="field-task"><b>迁移练习</b><p>固定夹力，把教学模型的摩擦系数从 0.5 降到 0.3，比较可支撑的最大切向载荷与抓取外观。</p></div>
+
+**结论边界**　抓取评分针对给定夹爪和任务。完整的接近、搬运与释放仍需分别检查。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace synthetic depth observations, parallel-jaw grasps and analytic labels. Distinguish label generation from candidate scoring at inference.
+
+**Try**　Hold grip force fixed and lower friction from 0.5 to 0.3 in the lesson model. Compare the tangential load limit with the unchanged pose.
+
+**Scope**　A grasp score is tied to the gripper and task. Approach, transport and release need separate tests.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-task-manipulation)
 
 </section>
 

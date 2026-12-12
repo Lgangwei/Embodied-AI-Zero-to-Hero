@@ -1,4 +1,5 @@
 ---
+title: "损失：把预测差异变成优化目标"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 优化器不知道什么叫动作好，必须用任务相关的损失明确告诉它要减少哪种差异。
 </div>
+
+[范式论文 · 1986 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-nn-loss-function)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>两个位置回归样本的教学计算。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;每个样本对MSE的贡献&quot;,&quot;caption&quot;:&quot;两个位置回归样本的教学计算。&quot;,&quot;labels&quot;:[&quot;样本1平方误差&quot;,&quot;样本2平方误差&quot;,&quot;均方误差&quot;],&quot;values&quot;:[0.04,0.01,0.025],&quot;axis_label&quot;:&quot;平方误差（m²）&quot;,&quot;note&quot;:&quot;最后一柱是前两柱平均值，不是第三个独立样本。&quot;}"></div>
+
 - 更大残差在平方后获得更大权重。
 - 图没有任何闭环执行，不能换算成成功率。
 
@@ -118,6 +123,37 @@ hide:
 残差20和−10 cm，MSE=(400+100)/2=250 cm²；是单位变化，不是模型退化。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1986</p>
+
+## 6 · 带着问题读论文
+
+[Learning representations by back-propagating errors ↗](https://doi.org/10.1038/323533a0)
+
+**原文看哪里**　沿前向加权求和、输出误差、隐层误差信号、权重变化四步读反向传播，区分神经元的输出与参数的梯度。
+
+<div class="field-task"><b>迁移练习</b><p>把两个位置残差分别平方，比较求和与取均值时的梯度倍率。若位置改用厘米，平方损失如何缩放？</p></div>
+
+**结论边界**　原文用可微激活说明学习过程。本课的 ReLU 与分支损失是迁移练习。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow weighted sums, output error, hidden error signals and weight changes. Separate neuron outputs from parameter gradients.
+
+**Try**　Square both position residuals. Compare gradient scales for sum and mean reduction. How does the squared loss scale in centimetres?
+
+**Scope**　The paper uses differentiable activations. ReLU and the branched loss are extensions in this lesson.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-neural-networks)
 
 </section>
 

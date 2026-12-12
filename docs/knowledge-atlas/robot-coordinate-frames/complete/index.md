@@ -64,6 +64,8 @@ Coordinate frames and transform chains · 本页拆成 **4 个小知识点**。
 <figcaption>教学示意，非实测；这里用步骤图避免把平移画成同原点向量旋转。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;先旋转表达，再加世界平移&quot;,&quot;caption&quot;:&quot;教学示意，非实测；这里用步骤图避免把平移画成同原点向量旋转。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;S 中的点&quot;,&quot;detail&quot;:&quot;(1,0) m&quot;},{&quot;label&quot;:&quot;旋转 90°&quot;,&quot;detail&quot;:&quot;(0,1) m，尚未加原点位置&quot;},{&quot;label&quot;:&quot;加入 t_WS&quot;,&quot;detail&quot;:&quot;+(0.5,0.5) m&quot;},{&quot;label&quot;:&quot;W 中的点&quot;,&quot;detail&quot;:&quot;(0.5,1.5) m&quot;}]}"></div>
+
 - 第二步只完成方向表达变化，第三步才处理两个原点的偏移。
 - 图不是目标点走过的路径，也没有加入相机投影。
 
@@ -87,6 +89,10 @@ S 原点 p_S=(0,0) 在 W 中应是什么？
 应为 t_WS=(0.5,0.5) m；这是核对变换平移列的直接测试。
 
 </details>
+
+**范式论文 · 2018**　[A micro Lie theory for state estimation in robotics ↗](https://arxiv.org/abs/1812.01537)
+
+把传感器点 (1, 0) m 补成三维点 (1, 0, 0) m。为 T_WS 画出输入、输出坐标系，核对旋转 90° 后加平移与平面算例是否相同。 [查看导读与适用范围](../frames-direction-contract/index.md#lesson-paper)
 
 **原始资料：**[Modern Robotics: homogeneous transformation matrices](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-1-homogeneous-transformation-matrices/)
 
@@ -124,6 +130,8 @@ S 原点 p_S=(0,0) 在 W 中应是什么？
 <figcaption>教学示意，非实测；矩阵作用于 [x_W,y_W,1]。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;二维齐次逆变换&quot;,&quot;caption&quot;:&quot;教学示意，非实测；矩阵作用于 [x_W,y_W,1]。&quot;,&quot;values&quot;:[[0,1,-0.5],[-1,0,0.5],[0,0,1]],&quot;row_labels&quot;:[&quot;x_S&quot;,&quot;y_S&quot;,&quot;齐次分量&quot;],&quot;column_labels&quot;:[&quot;x_W&quot;,&quot;y_W&quot;,&quot;常数 1&quot;],&quot;note&quot;:&quot;左上 2×2 为无量纲旋转，第三列前两项单位 m；颜色仅编码系数，不能跨单位解释强弱。&quot;}"></div>
+
 - 平移列为 (-0.5,0.5)，不是直接把两项都变成 -0.5。
 - 底行是齐次表示规则，不是一个新的物理空间维度。
 
@@ -158,6 +166,10 @@ S 原点 p_S=(0,0) 在 W 中应是什么？
 Rᵀt=(0.5,-0.5) m，因此逆平移为 (-0.5,0.5) m。
 
 </details>
+
+**范式论文 · 2018**　[A micro Lie theory for state estimation in robotics ↗](https://arxiv.org/abs/1812.01537)
+
+从世界坐标 (0.5, 1.5) m 回推传感器点。把先减平移再逆旋转与先逆旋转再减原平移分别算一次，找出能完成往返的顺序。 [查看导读与适用范围](../frames-inverse-translation/index.md#lesson-paper)
 
 **原始资料：**[Modern Robotics: homogeneous transformation matrices](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-1-homogeneous-transformation-matrices/)
 
@@ -195,6 +207,8 @@ Rᵀt=(0.5,-0.5) m，因此逆平移为 (-0.5,0.5) m。
 <figcaption>教学示意，非实测；箭头表示换坐标，不表示空间运动。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;同一个点经过两个坐标表达&quot;,&quot;caption&quot;:&quot;教学示意，非实测；箭头表示换坐标，不表示空间运动。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;C 表达&quot;,&quot;detail&quot;:&quot;(1,0) m&quot;},{&quot;label&quot;:&quot;T_BC&quot;,&quot;detail&quot;:&quot;得到 B 中 (1,2) m&quot;},{&quot;label&quot;:&quot;T_AB&quot;,&quot;detail&quot;:&quot;先旋转再平移&quot;},{&quot;label&quot;:&quot;A 表达&quot;,&quot;detail&quot;:&quot;(-1,1) m&quot;}]}"></div>
+
 - 从左到右处理点，对应矩阵乘积从右向左作用。
 - 图未包含时间变化；移动机器人时，还要使用匹配时间戳的变换。
 
@@ -218,6 +232,10 @@ Rᵀt=(0.5,-0.5) m，因此逆平移为 (-0.5,0.5) m。
 为 (-1,0) m，恰好是复合变换的平移列，可用于单独检查链。
 
 </details>
+
+**范式论文 · 2018**　[A micro Lie theory for state estimation in robotics ↗](https://arxiv.org/abs/1812.01537)
+
+将相机、腕部和基座分别记为 C、B、A。按附录 D 复合 T_AB 与 T_BC，取相机原点为测试点，标出第二段平移在哪个坐标系里旋转。 [查看导读与适用范围](../frames-chain-order/index.md#lesson-paper)
 
 **原始资料：**[Modern Robotics: transform composition](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-1-homogeneous-transformation-matrices/)
 
@@ -255,6 +273,8 @@ Rᵀt=(0.5,-0.5) m，因此逆平移为 (-0.5,0.5) m。
 <figcaption>教学示意，非实测；R 与 t 在两栏完全相同。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;相同两个数字，不同几何语义&quot;,&quot;caption&quot;:&quot;教学示意，非实测；R 与 t 在两栏完全相同。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;点 p&quot;,&quot;lines&quot;:[&quot;齐次末项 1&quot;,&quot;(1,0) → (2,2) m&quot;,&quot;旋转并加原点位置&quot;]},{&quot;title&quot;:&quot;自由位移 d&quot;,&quot;lines&quot;:[&quot;齐次末项 0&quot;,&quot;(1,0) → (0,1) m&quot;,&quot;只改变坐标方向&quot;]}]}"></div>
+
 - 差异不是浮点误差，而是齐次末项与对象语义不同。
 - 这里讨论刚体坐标变换，非刚性缩放下的法向变换不能直接照搬。
 
@@ -278,6 +298,10 @@ Rᵀt=(0.5,-0.5) m，因此逆平移为 (-0.5,0.5) m。
 不改变；相减时 t 消掉，再由旋转保持位移范数。
 
 </details>
+
+**范式论文 · 2018**　[A micro Lie theory for state estimation in robotics ↗](https://arxiv.org/abs/1812.01537)
+
+任取两个相机坐标点，用同一位姿分别变换后再相减。把结果与仅旋转原始差向量作比较，从算式中圈出抵消的平移项。 [查看导读与适用范围](../frames-point-versus-vector/index.md#lesson-paper)
 
 **原始资料：**[Modern Robotics: homogeneous coordinates](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-1-homogeneous-transformation-matrices/)
 

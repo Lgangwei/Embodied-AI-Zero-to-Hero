@@ -1,4 +1,5 @@
 ---
+title: "结束任务与结束采样不是同一件事"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 日志都写done，会把真正终止和外部超时混在一起。
 </div>
+
+[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-mdp-termination-truncation)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学两种结束原因。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;同样停止循环，不同学习目标&quot;,&quot;caption&quot;:&quot;教学两种结束原因。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;任务终止&quot;,&quot;lines&quot;:[&quot;成功或定义的失败&quot;,&quot;目标=1&quot;,&quot;无未来任务价值&quot;]},{&quot;title&quot;:&quot;外部截断&quot;,&quot;lines&quot;:[&quot;采样预算耗尽&quot;,&quot;目标=4.6&quot;,&quot;仍估计后续价值&quot;]}]}"></div>
+
 - 比较的是结束原因及bootstrap规则，不是成功对失败的简单分类。
 - 不同环境的时间限制语义可能不同，不能只按字段名称猜。
 
@@ -107,6 +112,37 @@ hide:
 前者通常是任务失败终止，后者是外部截断；仍需核对该环境的明确协议。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2017</p>
+
+## 6 · 带着问题读论文
+
+[Time Limits in Reinforcement Learning ↗](https://arxiv.org/abs/1712.00378)
+
+**原文看哪里**　对照有限时域问题中的剩余时间与持续任务的采样时限，观察它们分别如何影响状态和价值更新。
+
+<div class="field-task"><b>迁移练习</b><p>固定一步奖励 1 和后继价值 4。分别为倒计时任务和持续任务的采样截断计算目标，并说明哪一种需要剩余时间。</p></div>
+
+**结论边界**　超时标记本身不能确定该不该自举，要先说明优化的目标时域。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Compare time remaining in a finite-horizon task with a sampling limit in a continuing task. Trace their effects on state and value updates.
+
+**Try**　With reward 1 and next value 4, compute targets at a task deadline and a sampling cutoff. Which state representation needs time remaining?
+
+**Scope**　A timeout flag alone cannot determine bootstrapping. Specify the objective horizon first.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-planning-mdp-pomdp)
 
 </section>
 

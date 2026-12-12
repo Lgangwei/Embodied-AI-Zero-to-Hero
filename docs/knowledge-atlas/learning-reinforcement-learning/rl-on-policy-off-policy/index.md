@@ -1,4 +1,5 @@
 ---
+title: "同策略与异策略：数据是谁采来的"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 旧策略探索的数据可以有价值，但不能无条件当作当前策略新采到的数据。
 </div>
+
+[范式论文 · 2013 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-rl-on-policy-off-policy)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>两动作教学概率表。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;采集策略与目标策略的动作分布&quot;,&quot;caption&quot;:&quot;两动作教学概率表。&quot;,&quot;values&quot;:[[0.8,0.2],[0.5,0.5]],&quot;row_labels&quot;:[&quot;行为策略μ&quot;,&quot;目标策略π&quot;],&quot;column_labels&quot;:[&quot;左&quot;,&quot;右&quot;],&quot;note&quot;:&quot;每行和为1；两行不同意味着样本不能直接视为同一分布。&quot;}"></div>
+
 - 右列从0.2变成0.5，说明目标更重视采集中较少出现的动作。
 - 概率表只覆盖一个状态，真实轨迹还存在状态访问分布差异。
 
@@ -117,6 +122,37 @@ hide:
 不能；分母为零且没有对应样本，缺少分布支持，不能从无数据处凭空估计。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2013</p>
+
+## 6 · 带着问题读论文
+
+[Playing Atari with Deep Reinforcement Learning ↗](https://arxiv.org/abs/1312.5602)
+
+**原文看哪里**　从经验回放中的一条转移读到 Q 学习目标，找出即时奖励、下一状态的最大动作价值和终止分支。
+
+<div class="field-task"><b>迁移练习</b><p>给一条旧回放样本标记行为策略和当前目标策略，分别计算左右动作的目标概率与行为概率之比。</p></div>
+
+**结论边界**　原文估计动作价值 Q。本课用状态价值 V 演示自举时，不再对动作取最大值。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow a replay transition into the Q-learning target. Identify immediate reward, the maximum next-state action value and the terminal case.
+
+**Try**　Label one old replay sample with behaviour and target policies. Compute target-to-behaviour probability ratios for left and right actions.
+
+**Scope**　The paper estimates action values Q. The lesson’s state-value example bootstraps V without maximizing over actions.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-reinforcement-learning)
 
 </section>
 

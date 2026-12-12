@@ -64,6 +64,8 @@ Numerical stability and discretization · 本页拆成 **4 个小知识点**。
 <figcaption>教学示意，非实测；对应 IEEE 754 float64 示例。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;两种顺序留下不同结果&quot;,&quot;caption&quot;:&quot;教学示意，非实测；对应 IEEE 754 float64 示例。&quot;,&quot;labels&quot;:[&quot;先加小数再相减&quot;,&quot;先相减再加小数&quot;],&quot;values&quot;:[0,1],&quot;axis_label&quot;:&quot;结果 (无量纲)&quot;,&quot;note&quot;:&quot;差异来自舍入；不是不同随机种子的统计波动。&quot;}"></div>
+
 - 零结果不是证明修正为零，而是它在第一种顺序中被舍入丢失。
 - 换成不同精度或数值尺度，具体结果可能改变。
 
@@ -97,6 +99,10 @@ Numerical stability and discretization · 本页拆成 **4 个小知识点**。
 不能；问题在数值表示与运算顺序。应改变尺度、算法或精度，而不是变量名称。
 
 </details>
+
+**范式论文 · 1991**　[What Every Computer Scientist Should Know About Floating-Point Arithmetic ↗](https://docs.oracle.com/cd/E19059-01/stud.10/819-0499/ncg_goldberg.html)
+
+按 float64 的精度估计 10¹⁶ 附近相邻可表示数的间隔。在 (10¹⁶ + 1) − 10¹⁶ 中，标出 1 首次丢失的位置，再改变括号验证。 [查看导读与适用范围](../numerical-cancellation/index.md#lesson-paper)
 
 **原始资料：**[Python floating-point arithmetic](https://docs.python.org/3/tutorial/floatingpoint.html)
 
@@ -133,6 +139,8 @@ Numerical stability and discretization · 本页拆成 **4 个小知识点**。
 </picture>
 <figcaption>教学示意，非实测；本二次函数的 D_h=2+h 在精确算术中成立。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;有限步长使差分偏离导数&quot;,&quot;caption&quot;:&quot;教学示意，非实测；本二次函数的 D_h=2+h 在精确算术中成立。&quot;,&quot;x_label&quot;:&quot;h (无量纲)&quot;,&quot;y_label&quot;:&quot;前向差分 (无量纲)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;D_h&quot;,&quot;points&quot;:[[0.001,2.001],[0.01,2.01],[0.1,2.1]]},{&quot;label&quot;:&quot;真实导数&quot;,&quot;points&quot;:[[0.001,2],[0.1,2]]}]}"></div>
 
 - 差分曲线与水平线的竖向距离就是截断误差。
 - 图没有画极小步长区间，不能据此否认舍入误差。
@@ -171,6 +179,10 @@ Numerical stability and discretization · 本页拆成 **4 个小知识点**。
 
 </details>
 
+**范式论文 · 1991**　[What Every Computer Scientist Should Know About Floating-Point Arithmetic ↗](https://docs.oracle.com/cd/E19059-01/stud.10/819-0499/ncg_goldberg.html)
+
+用前向差分估计 x² 在 1 处的导数。令 h 从 10⁻¹ 逐次缩小到 10⁻¹⁶，绘制绝对误差，解释最小步长为何可能偏离真值 2。 [查看导读与适用范围](../numerical-finite-difference-step/index.md#lesson-paper)
+
 **原始资料：**[SciPy numerical differentiation](https://docs.scipy.org/doc/scipy/reference/differentiate.html)
 
 <a id="numerical-euler-stability"></a>
@@ -206,6 +218,8 @@ Numerical stability and discretization · 本页拆成 **4 个小知识点**。
 </picture>
 <figcaption>教学示意，非实测；连线仅连接更新序号，不代表相同物理时间。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;步长改变离散误差传播&quot;,&quot;caption&quot;:&quot;教学示意，非实测；连线仅连接更新序号，不代表相同物理时间。&quot;,&quot;x_label&quot;:&quot;更新次数 (次)&quot;,&quot;y_label&quot;:&quot;状态 x (m)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;h=0.1 s&quot;,&quot;points&quot;:[[0,1],[1,0.6],[2,0.36],[3,0.216]]},{&quot;label&quot;:&quot;h=0.6 s&quot;,&quot;points&quot;:[[0,1],[1,-1.4],[2,1.96],[3,-2.744]]}]}"></div>
 
 - 第二条曲线每次翻转且幅度增加；负值本身不是乱码，而是离散动态。
 - 横轴是更新次数，两条曲线走过的真实时长不同，不能比较等时刻精度。
@@ -247,6 +261,10 @@ h=0.5 s 是否渐近稳定？
 
 </details>
 
+**范式论文 · 1998**　[Large Steps in Cloth Simulation ↗](https://www.cs.cmu.edu/~baraff/papers/sig98.pdf)
+
+对 dx/dt = −4x 和步长 0.6 s，分别算出显式与隐式 Euler 的单步倍率。先预测振荡和衰减，再迭代五步验证。 [查看导读与适用范围](../numerical-euler-stability/index.md#lesson-paper)
+
 **原始资料：**[MIT: numerical computation](https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/)
 
 <a id="numerical-damped-inverse"></a>
@@ -283,6 +301,8 @@ h=0.5 s 是否渐近稳定？
 <figcaption>教学示意，非实测；仅比较第二个关节方向。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;弱方向关节速度被限制&quot;,&quot;caption&quot;:&quot;教学示意，非实测；仅比较第二个关节方向。&quot;,&quot;labels&quot;:[&quot;普通逆解&quot;,&quot;λ=0.1 的 DLS&quot;],&quot;values&quot;:[10,0.09901],&quot;axis_label&quot;:&quot;关节速度 (rad/s)&quot;,&quot;note&quot;:&quot;更低关节速度伴随更大的任务残差；图不是安全控制认证。&quot;}"></div>
+
 - 阻尼把 10 rad/s 降到约 0.099 rad/s，没有保证请求末端速度仍被实现。
 - 完整任务还需碰撞、加速度和力矩检查，不能只盯这一根柱。
 
@@ -316,6 +336,10 @@ h=0.5 s 是否渐近稳定？
 λ>0 时为 0；输出被压掉，说明此局部方向无法靠逆解恢复。
 
 </details>
+
+**范式论文 · 1986**　[Manipulator Inverse Kinematic Solutions Based on Vector Formulations and Damped Least-Squares Methods ↗](https://doi.org/10.1109/TSMC.1986.289285)
+
+沿本课雅可比的第二方向，把阻尼从 0 调到 0.1 m/rad。并排列出关节速度和实际末端速度，说明抑制放大付出的跟踪代价。 [查看导读与适用范围](../numerical-damped-inverse/index.md#lesson-paper)
 
 **原始资料：**[Modern Robotics: numerical inverse kinematics](https://modernrobotics.northwestern.edu/nu-gm-book-resource/6-2-numerical-inverse-kinematics-part-1-of-2/)
 

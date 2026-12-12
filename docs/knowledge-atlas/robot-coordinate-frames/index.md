@@ -1,4 +1,5 @@
 ---
+title: "坐标系与变换链"
 hide:
   - toc
 ---
@@ -60,6 +61,12 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [A micro Lie theory for state estimation in robotics ↗](https://arxiv.org/abs/1812.01537) · 2018　从附录 D 的 SE(3) 刚体运动入手，依次写出位姿、逆、复合和对点的作用。再把同一过程画成坐标系之间的箭头。
+
+[按问题对照阅读](../../paper-guide.md#papers-robot-coordinate-frames)
 
 ## 前置知识
 

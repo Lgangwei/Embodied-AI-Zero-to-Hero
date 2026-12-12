@@ -1,5 +1,7 @@
 # 从 Token 到 Attention：一步一步看数字变化
 
+[论文导读与练习 · Attention Is All You Need 中的缩放点积注意力](paper-guide.md#papers-lab-32-vla-attention-lab)
+
 **2026-11-15 · 数值图解。** 先看[十个视角的 VLA 概念地图](31-vla-concept-map.md#axis-internals)。本页只拆开其中的“网络内部”，用三位置、单注意力头的小算例理解参数、特征、打分、mask 与输出。
 
 <a id="learn-image-tokens" data-tree-en="Convert image patches to vectors"></a>

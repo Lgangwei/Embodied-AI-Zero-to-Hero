@@ -1,4 +1,5 @@
 ---
+title: "保存最终配置，不只保存配置文件"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 文件中写 20 Hz，实际运行却是 50 Hz，常常因为命令行覆盖了配置而日志没记录。
 </div>
+
+[范式论文 · 2022 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-contract-config-resolution)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；优先级为本例自行规定。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;逐级覆盖得到唯一周期&quot;,&quot;caption&quot;:&quot;教学示意，非实测；优先级为本例自行规定。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;默认&quot;,&quot;detail&quot;:&quot;10 Hz&quot;},{&quot;label&quot;:&quot;文件&quot;,&quot;detail&quot;:&quot;覆盖为 20 Hz&quot;},{&quot;label&quot;:&quot;命令行&quot;,&quot;detail&quot;:&quot;覆盖为 50 Hz&quot;},{&quot;label&quot;:&quot;最终回执&quot;,&quot;detail&quot;:&quot;50 Hz / 0.02 s&quot;}]}"></div>
+
 - 箭头表示覆盖顺序，不是四个同时工作的控制器。
 - 其他项目可能使用不同优先级，必须查看其配置合同。
 
@@ -107,6 +112,37 @@ hide:
 不应。初始化前拒绝非法频率，避免计算 1/rate 或进入没有定义的周期。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2022</p>
+
+## 6 · 带着问题读论文
+
+[Robot Operating System 2: Design, Architecture, and Uses In The Wild ↗](https://arxiv.org/abs/2211.07752)
+
+**原文看哪里**　从 ROS 2 的模块化架构中选一条感知到决策的消息链，找出生产观测和消费观测的两个组件。
+
+<div class="field-task"><b>迁移练习</b><p>假设发布节点最终采用命令行的 50 Hz，订阅节点仍按文件里的 20 Hz 积分。计算各自假定的时间间隔，并在运行记录里补上两端的实际配置。</p></div>
+
+**结论边界**　本课约定的字段校验和配置优先级是示例，部署时要以节点的真实接口为准。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace a perception-to-decision message through the modular ROS 2 architecture and identify its producer and consumer.
+
+**Try**　Suppose the publisher runs at the command-line rate of 50 Hz while the subscriber integrates using 20 Hz from a file. Compute both assumed periods and record each node’s effective settings.
+
+**Scope**　The field checks and configuration precedence are classroom choices. Check the actual node interface when deploying.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-computing-software-contracts)
 
 </section>
 

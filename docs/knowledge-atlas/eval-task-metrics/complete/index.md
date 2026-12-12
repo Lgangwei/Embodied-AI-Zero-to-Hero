@@ -64,6 +64,8 @@ Task metrics and failure taxonomies · 本页拆成 **4 个小知识点**。
 <figcaption>教学三个回合。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;从原始量到成功判定&quot;,&quot;caption&quot;:&quot;教学三个回合。&quot;,&quot;values&quot;:[[1,1,1],[2.5,1,0],[1.5,0,0]],&quot;row_labels&quot;:[&quot;回合1&quot;,&quot;回合2&quot;,&quot;回合3&quot;],&quot;column_labels&quot;:[&quot;误差cm&quot;,&quot;已释放&quot;,&quot;成功&quot;],&quot;note&quot;:&quot;误差列单位cm，后二列为1/0；成功需误差≤2且已释放。&quot;}"></div>
+
 - 第三行说明连续指标达标仍可能违反另一个任务条件。
 - 表格只是既定谓词的执行，不证明谓词覆盖所有真实需求。
 
@@ -98,6 +100,10 @@ Task metrics and failure taxonomies · 本页拆成 **4 个小知识点**。
 不能；这是不同评测协议，应明确重算全部方法或另报新协议结果。
 
 </details>
+
+**范式论文 · 2018**　[On Evaluation of Embodied Navigation Agents ↗](https://arxiv.org/abs/1807.06757)
+
+给定目标距离阈值，分别考虑停在阈值内和仅路过阈值内。写出是否要求主动停止，再计算成功率。 [查看导读与适用范围](../metric-success-definition/index.md#lesson-paper)
 
 **原始资料：**[MIT Manipulation：Bin Picking](https://manipulation.mit.edu/clutter.html) · [本仓库：Validation and Claim Policy](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/docs/VALIDATION.md)
 
@@ -135,6 +141,8 @@ Task metrics and failure taxonomies · 本页拆成 **4 个小知识点**。
 <figcaption>教学10个失败回合。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;互斥首次失败的分布&quot;,&quot;caption&quot;:&quot;教学10个失败回合。&quot;,&quot;labels&quot;:[&quot;感知&quot;,&quot;抓取&quot;,&quot;搬运&quot;],&quot;values&quot;:[3,5,2],&quot;axis_label&quot;:&quot;首次失败回合数（次）&quot;,&quot;note&quot;:&quot;三类互斥且覆盖10个失败回合；不是全部任务成功率。&quot;}"></div>
+
 - 柱子之和为10，因为这里选了互斥首次失败定义。
 - 抓取柱最高不证明抓取算法是唯一根因，还需检查上游测量。
 
@@ -169,6 +177,10 @@ Task metrics and failure taxonomies · 本页拆成 **4 个小知识点**。
 按既定规则记抓取；超时可以保留为独立附加标签。
 
 </details>
+
+**范式论文 · 2018**　[On Evaluation of Embodied Navigation Agents ↗](https://arxiv.org/abs/1807.06757)
+
+把未到达、已到达但未停止、已停止且成功列为互斥终态，检查各类计数之和是否等于回合数。 [查看导读与适用范围](../metric-stage-failures/index.md#lesson-paper)
 
 **原始资料：**[本仓库：Validation and Claim Policy](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/docs/VALIDATION.md) · [Henderson 等：Deep Reinforcement Learning that Matters](https://arxiv.org/abs/1709.06560)
 
@@ -206,6 +218,8 @@ Task metrics and failure taxonomies · 本页拆成 **4 个小知识点**。
 <figcaption>教学两个导航回合。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;相同成功，不同路径贡献&quot;,&quot;caption&quot;:&quot;教学两个导航回合。&quot;,&quot;labels&quot;:[&quot;回合1贡献&quot;,&quot;回合2贡献&quot;,&quot;平均SPL&quot;],&quot;values&quot;:[1,0.5,0.75],&quot;axis_label&quot;:&quot;SPL贡献（0–1）&quot;,&quot;note&quot;:&quot;两回合均成功，L=2 m，P分别2和4 m。&quot;}"></div>
+
 - 第二柱变低来自路径长度而非任务失败。
 - 最短路径的地图和目标定义必须一致，才能公平比较。
 
@@ -240,6 +254,10 @@ Task metrics and failure taxonomies · 本页拆成 **4 个小知识点**。
 成功率50%，平均SPL=(1+0)/2=0.5；不能给失败回合绕路折扣后仍留正分。
 
 </details>
+
+**范式论文 · 2018**　[On Evaluation of Embodied Navigation Agents ↗](https://arxiv.org/abs/1807.06757)
+
+两次都成功，最短路均为 4 m，实际分别走 4 m 和 8 m。算出单次得分和平均 SPL。 [查看导读与适用范围](../metric-success-efficiency/index.md#lesson-paper)
 
 **原始资料：**[Habitat Lab：SPL 指标](https://aihabitat.org/docs/habitat-lab/habitat.tasks.nav.nav.SPL.html)
 
@@ -277,6 +295,8 @@ Task metrics and failure taxonomies · 本页拆成 **4 个小知识点**。
 <figcaption>教学延迟样本，非设备测速。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;四次快，一次慢&quot;,&quot;caption&quot;:&quot;教学延迟样本，非设备测速。&quot;,&quot;labels&quot;:[&quot;1&quot;,&quot;2&quot;,&quot;3&quot;,&quot;4&quot;,&quot;5&quot;],&quot;values&quot;:[10,10,10,10,60],&quot;axis_label&quot;:&quot;端到端延迟（ms）&quot;,&quot;note&quot;:&quot;截止时间20 ms；5个样本中1个超期。&quot;}"></div>
+
 - 第五柱解释为什么均值不能描述最坏体验。
 - 这组小样本只能演示计算方法，不能估计生产系统尾部保证。
 
@@ -313,6 +333,10 @@ Task metrics and failure taxonomies · 本页拆成 **4 个小知识点**。
 只有事先规定且有可审计理由时才可另报；原始全量统计仍应保留，不能选择性去掉卡顿。
 
 </details>
+
+**范式论文 · 2013**　[The Tail at Scale ↗](https://research.google/pubs/the-tail-at-scale/)
+
+造 100 帧日志，98 帧为 10 ms，两帧为 200 ms。按最近秩比较均值和 P99，再数超出 50 ms 的帧数。 [查看导读与适用范围](../metric-tail-latency/index.md#lesson-paper)
 
 **原始资料：**[Henderson 等：Deep Reinforcement Learning that Matters](https://arxiv.org/abs/1709.06560) · [ROS REP-103：单位与坐标约定](https://github.com/ros-infrastructure/rep/blob/master/rep-0103.rst)
 

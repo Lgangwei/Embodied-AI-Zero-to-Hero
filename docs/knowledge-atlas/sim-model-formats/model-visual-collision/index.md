@@ -1,4 +1,5 @@
 ---
+title: "视觉网格与碰撞几何：两个不同接口"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 渲染图像由视觉形状决定，接触求解由碰撞形状决定；二者不一致会出现看不见的墙或穿透。
 </div>
+
+[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-model-visual-collision)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学接口比较，不是某仿真器的性能结果。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;同一杯子的两种模型职责&quot;,&quot;caption&quot;:&quot;教学接口比较，不是某仿真器的性能结果。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;视觉模型&quot;,&quot;lines&quot;:[&quot;杯口内径0.08 m&quot;,&quot;纹理与外观细节&quot;,&quot;决定相机像素&quot;]},{&quot;title&quot;:&quot;错误碰撞模型&quot;,&quot;lines&quot;:[&quot;实心圆柱封住杯口&quot;,&quot;小球被顶部阻挡&quot;,&quot;决定接触与约束&quot;]}]}"></div>
+
 - 比较杯口是否在碰撞模型中真正存在。
 - 表中没有复杂度测量，不能推断简化模型一定更快或足够准确。
 
@@ -107,6 +112,37 @@ hide:
 若碰撞几何独立定义，它不会自动变小，可能产生可见物体之外的接触。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2017</p>
+
+## 6 · 带着问题读论文
+
+[Yale-CMU-Berkeley dataset for robotic manipulation research ↗](https://doi.org/10.1177/0278364917700714)
+
+**原文看哪里**　选择一个 YCB 物体，沿实物、图像、三维模型和 URDF 生成工具追踪每一步保留的几何信息。
+
+<div class="field-task"><b>迁移练习</b><p>把杯子的渲染轮廓与实心圆柱碰撞代理叠在一起。画出一根从杯口伸入的探针，在两种几何上分别标注首次接触点。</p></div>
+
+**结论边界**　外观模型能辅助识别。用于接触仿真时，还需核对碰撞几何、单位与惯性参数。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Choose a YCB object. Trace the geometry retained from physical object through images, 3D model and URDF generation tools.
+
+**Try**　Overlay a cup’s rendered outline and a solid cylindrical collision proxy. Draw a probe entering through the rim and mark first contact for each geometry.
+
+**Scope**　An appearance model supports recognition. Contact simulation also needs checks on collision geometry, units and inertia.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-sim-model-formats)
 
 </section>
 

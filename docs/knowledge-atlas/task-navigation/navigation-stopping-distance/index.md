@@ -1,4 +1,5 @@
 ---
+title: "反应延迟会直接增加停车距离"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 收到停止命令之前，机器人已经继续往前走了一段。
 </div>
+
+[范式论文 · 1997 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-navigation-stopping-distance)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学理想模型，不替代硬件制动测试。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;停车距离由两段组成&quot;,&quot;caption&quot;:&quot;教学理想模型，不替代硬件制动测试。&quot;,&quot;labels&quot;:[&quot;反应段&quot;,&quot;制动段&quot;,&quot;总距离&quot;],&quot;values&quot;:[0.1,0.125,0.225],&quot;axis_label&quot;:&quot;距离（m）&quot;,&quot;note&quot;:&quot;v=0.5 m/s，τ=0.2 s，a=1 m/s²。&quot;}"></div>
+
 - 总距离必须包括前两柱，不能只报告制动段。
 - 实际减速度不是固定常数时，应使用测量轨迹与保守边界。
 
@@ -118,6 +123,37 @@ hide:
 0.25×0.2+0.25²/2=0.08125 m；反应项线性下降，制动项按速度平方下降。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1997</p>
+
+## 6 · 带着问题读论文
+
+[The Dynamic Window Approach to Collision Avoidance ↗](https://publications.ri.cmu.edu/the-dynamic-window-approach-to-collision-avoidance)
+
+**原文看哪里**　在速度空间区分短时间可达的候选和能在障碍前停下的候选，再看目标方向与通行空间怎样参与评分。
+
+<div class="field-task"><b>迁移练习</b><p>在课程算例中给理想制动距离加上 0.1 秒感知延迟对应的行程。比较两次筛选保留的候选。</p></div>
+
+**结论边界**　局部速度选择依赖当前模型和观测。它不能保证全局可达性。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Separate velocities reachable in a short interval from those admitting a stop before an obstacle. Trace heading and clearance into scoring.
+
+**Try**　In the worked example, add travel during a 0.1 s sensing delay to ideal braking distance. Compare the surviving candidates.
+
+**Scope**　Local velocity selection depends on current models and observations. It does not establish global reachability.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-task-navigation)
 
 </section>
 

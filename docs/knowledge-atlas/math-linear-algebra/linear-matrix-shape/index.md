@@ -1,4 +1,5 @@
 ---
+title: "矩阵乘法的内维为什么必须相同"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 矩阵乘法不是相邻格子相乘，而是每一行对一个输入做加权组合。
 </div>
+
+[范式论文 · 1987 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-linear-matrix-shape)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；图为 AB 而不是 A。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;两种输出、两组输入&quot;,&quot;caption&quot;:&quot;教学示意，非实测；图为 AB 而不是 A。&quot;,&quot;values&quot;:[[11,14],[18,22]],&quot;row_labels&quot;:[&quot;输出 1&quot;,&quot;输出 2&quot;],&quot;column_labels&quot;:[&quot;输入组 1&quot;,&quot;输入组 2&quot;],&quot;note&quot;:&quot;每格单位 m，颜色编码计算结果大小；每格需要对 3 个中间分量求和。&quot;}"></div>
+
 - 横向换列是在换输入组，纵向换行是在换输出定义。
 - 较大的数值不表示更优，它只是给定权重组合的结果。
 
@@ -117,6 +122,37 @@ A 为 2×3，输入向量为长度 2，能否直接计算 Ax？
 不能；A 需要 3 个输入分量。不能为了不报错就随意补零，需先核对变量语义。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1987</p>
+
+## 6 · 带着问题读论文
+
+[A Unified Approach for Motion and Force Control of Robot Manipulators: The Operational Space Formulation ↗](https://khatib.stanford.edu/publications/pdfs/Khatib_1987_RA.pdf)
+
+**原文看哪里**　找出关节速度到末端速度、末端力到关节力矩的两条映射。用瞬时功率相等解释为什么第二条映射出现转置。
+
+<div class="field-task"><b>迁移练习</b><p>设二维任务有三个关节，把雅可比画成 2 × 3 的格子。分别给关节速度、末端速度、末端力和关节力矩标维度，检查两个乘法的内维。</p></div>
+
+**结论边界**　本课的二维向量只隔离一种几何关系。完整的操作空间控制还涉及惯性和约束。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Find the velocity map from joints to end effector and the force map back to the joints. Explain the transpose by equating instantaneous power.
+
+**Try**　For a planar task with three joints, draw a 2 × 3 Jacobian. Label the dimensions of joint rates, tip velocity, tip force and joint torques, then check each multiplication.
+
+**Scope**　The planar exercises isolate individual geometric relations. Full operational-space control also accounts for inertia and constraints.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-math-linear-algebra)
 
 </section>
 

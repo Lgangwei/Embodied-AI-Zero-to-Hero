@@ -1,4 +1,5 @@
 ---
+title: "重投影误差低，也要验证尺度和未见姿态"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 模型把标定角点投回图像很准，不代表机器人坐标里的毫米尺度也一定正确。
 </div>
+
+[范式论文 · 2000 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-calibration-reprojection-validation)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；RMS 使用 3 个二维点作为分母。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;每点误差与明确分母的 RMS&quot;,&quot;caption&quot;:&quot;教学示意，非实测；RMS 使用 3 个二维点作为分母。&quot;,&quot;labels&quot;:[&quot;点 1&quot;,&quot;点 2&quot;,&quot;点 3&quot;,&quot;每点 RMS&quot;],&quot;values&quot;:[1,2,2,1.732051],&quot;axis_label&quot;:&quot;像素误差 (px)&quot;,&quot;note&quot;:&quot;RMS 是前三个误差的平方平均后开根号，不是算术均值。&quot;}"></div>
+
 - RMS 约 1.732 px，介于最小和最大单点误差之间。
 - 四根柱没有包含物理尺长或测试姿态覆盖，不能单独证明整体标定可信。
 
@@ -119,6 +124,37 @@ hide:
 估计平移尺度也可能缩为一半，投影比值不变；低像素误差不能发现这类整体尺度混淆。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2000</p>
+
+## 6 · 带着问题读论文
+
+[A Flexible New Technique for Camera Calibration ↗](https://doi.org/10.1109/34.888718)
+
+**原文看哪里**　沿平面标定板的多视角单应矩阵追踪内参初值，再看非线性优化用哪些图像残差修正参数。
+
+<div class="field-task"><b>迁移练习</b><p>让标定板格长和各帧平移同时扩大一倍，检查归一化投影是否改变。设计一次用独立量尺与新视角发现尺度错误的验证。</p></div>
+
+**结论边界**　重投影误差依赖标定板几何与采样视角。验证米制尺度时仍需独立已知长度。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace how homographies of a planar target initialize intrinsics, then identify the image residuals used in nonlinear refinement.
+
+**Try**　Double the target square size and every view’s translation. Check whether normalized projections change. Design a held-out measurement using a ruler and a new view.
+
+**Scope**　Reprojection error depends on target geometry and sampled views. Check metric scale against a separate known length.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-system-calibration-synchronization)
 
 </section>
 

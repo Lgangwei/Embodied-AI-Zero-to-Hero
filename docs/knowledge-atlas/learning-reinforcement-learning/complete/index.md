@@ -60,6 +60,8 @@ Reinforcement learning and post-training · 本页拆成 **6 个小知识点**�
 <figcaption>两状态教学MDP，不是机器人实测转移。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;固定动作下的状态转移概率&quot;,&quot;caption&quot;:&quot;两状态教学MDP，不是机器人实测转移。&quot;,&quot;values&quot;:[[0.9,0.1],[0.6,0.4]],&quot;row_labels&quot;:[&quot;当前近&quot;,&quot;当前远&quot;],&quot;column_labels&quot;:[&quot;下一步近&quot;,&quot;下一步远&quot;],&quot;note&quot;:&quot;每行概率和为1，表示同一动作“靠近”的随机转移。&quot;}"></div>
+
 - 按当前状态选一行，再读取下一状态概率。
 - 图中没有其他动作和奖励，尚不足以判断最优策略。
 
@@ -93,6 +95,10 @@ Reinforcement learning and post-training · 本页拆成 **6 个小知识点**�
 可能；只用位置作为状态会遗漏影响未来的速度信息。
 
 </details>
+
+**范式论文 · 2013**　[Playing Atari with Deep Reinforcement Learning ↗](https://arxiv.org/abs/1312.5602)
+
+把靠近目标的两种随机后果写成两条回放记录，标出共同的状态动作和各自的奖励、后继状态。 [查看导读与适用范围](../rl-mdp-transition/index.md#lesson-paper)
 
 **原始资料：**[Sutton and Barto: Reinforcement Learning, Second Edition](https://www.incompleteideas.net/book/RLbook2020.pdf)
 
@@ -130,6 +136,8 @@ Reinforcement learning and post-training · 本页拆成 **6 个小知识点**�
 <figcaption>γ=0.9时的教学权重，不是奖励发生概率。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;未来奖励的折扣权重&quot;,&quot;caption&quot;:&quot;γ=0.9时的教学权重，不是奖励发生概率。&quot;,&quot;labels&quot;:[&quot;下一步&quot;,&quot;两步后&quot;,&quot;三步后&quot;,&quot;四步后&quot;],&quot;values&quot;:[1,0.9,0.81,0.729],&quot;axis_label&quot;:&quot;折扣权重（无量纲）&quot;,&quot;note&quot;:&quot;每个权重要与对应时刻的奖励相乘后才形成回报贡献。&quot;}"></div>
+
 - 第一根柱为1，对应紧接当前动作的奖励。
 - 柱高递减不说明未来事件更不可能，只表示本定义中的权重变化。
 
@@ -165,6 +173,10 @@ Reinforcement learning and post-training · 本页拆成 **6 个小知识点**�
 1+0.5+0.25=1.75分；不要把第一步奖励也额外乘一次γ。
 
 </details>
+
+**范式论文 · 2013**　[Playing Atari with Deep Reinforcement Learning ↗](https://arxiv.org/abs/1312.5602)
+
+将末步奖励 10 沿三步序列向前折算，比较折扣 0.9 与 1 时起点的回报。 [查看导读与适用范围](../rl-discounted-return/index.md#lesson-paper)
 
 **原始资料：**[Sutton and Barto: Returns and Discounting](https://www.incompleteideas.net/book/RLbook2020.pdf)
 
@@ -202,6 +214,8 @@ Reinforcement learning and post-training · 本页拆成 **6 个小知识点**�
 <figcaption>单条教学转移的标量更新。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;当前估值向TD目标移动一小步&quot;,&quot;caption&quot;:&quot;单条教学转移的标量更新。&quot;,&quot;labels&quot;:[&quot;当前估值&quot;,&quot;更新后&quot;,&quot;TD目标&quot;],&quot;values&quot;:[3,3.5,5.5],&quot;axis_label&quot;:&quot;价值（教学奖励分）&quot;,&quot;note&quot;:&quot;α=0.2决定修正比例；目标不是真值测量。&quot;}"></div>
+
 - 更新后值位于旧值和目标之间。
 - 一次靠近目标不代表最终策略一定改善。
 
@@ -236,6 +250,10 @@ Reinforcement learning and post-training · 本页拆成 **6 个小知识点**�
 目标为1，TD误差−2；更新后3+0.2×(−2)=2.6分。
 
 </details>
+
+**范式论文 · 2013**　[Playing Atari with Deep Reinforcement Learning ↗](https://arxiv.org/abs/1312.5602)
+
+先用状态价值 5 算一步目标并减去当前估计 3，再写出换成 DQN 时要从下一状态读取的动作价值集合。 [查看导读与适用范围](../rl-bellman-bootstrap/index.md#lesson-paper)
 
 **原始资料：**[Sutton and Barto: Temporal-Difference Learning](https://www.incompleteideas.net/book/RLbook2020.pdf)
 
@@ -273,6 +291,8 @@ Reinforcement learning and post-training · 本页拆成 **6 个小知识点**�
 <figcaption>两动作教学概率表。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;采集策略与目标策略的动作分布&quot;,&quot;caption&quot;:&quot;两动作教学概率表。&quot;,&quot;values&quot;:[[0.8,0.2],[0.5,0.5]],&quot;row_labels&quot;:[&quot;行为策略μ&quot;,&quot;目标策略π&quot;],&quot;column_labels&quot;:[&quot;左&quot;,&quot;右&quot;],&quot;note&quot;:&quot;每行和为1；两行不同意味着样本不能直接视为同一分布。&quot;}"></div>
+
 - 右列从0.2变成0.5，说明目标更重视采集中较少出现的动作。
 - 概率表只覆盖一个状态，真实轨迹还存在状态访问分布差异。
 
@@ -306,6 +326,10 @@ Reinforcement learning and post-training · 本页拆成 **6 个小知识点**�
 不能；分母为零且没有对应样本，缺少分布支持，不能从无数据处凭空估计。
 
 </details>
+
+**范式论文 · 2013**　[Playing Atari with Deep Reinforcement Learning ↗](https://arxiv.org/abs/1312.5602)
+
+给一条旧回放样本标记行为策略和当前目标策略，分别计算左右动作的目标概率与行为概率之比。 [查看导读与适用范围](../rl-on-policy-off-policy/index.md#lesson-paper)
 
 **原始资料：**[Sutton and Barto: Off-policy Prediction](https://www.incompleteideas.net/book/RLbook2020.pdf)
 
@@ -343,6 +367,8 @@ Reinforcement learning and post-training · 本页拆成 **6 个小知识点**�
 <figcaption>二动作logit教学算例，不是训练性能曲线。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;一次正优势样本的小幅概率更新&quot;,&quot;caption&quot;:&quot;二动作logit教学算例，不是训练性能曲线。&quot;,&quot;labels&quot;:[&quot;更新前左概率&quot;,&quot;更新后左概率&quot;],&quot;values&quot;:[0.5,0.5249791875],&quot;axis_label&quot;:&quot;动作概率（无量纲）&quot;,&quot;note&quot;:&quot;G=3、基线1、梯度上升步长0.1；右动作概率为各自的补数。&quot;}"></div>
+
 - 策略概率仅小幅变化，并非直接设成100%。
 - 一次样本更新没有证明期望回报实际提高，需要统计验证。
 
@@ -376,6 +402,10 @@ Reinforcement learning and post-training · 本页拆成 **6 个小知识点**�
 A=−2，θ减少0.1，左动作概率下降；正奖励并不保证正优势。
 
 </details>
+
+**范式论文 · 2017**　[Proximal Policy Optimization Algorithms ↗](https://arxiv.org/abs/1707.06347)
+
+选定向左的样本，把优势从正数改成负数，保持旧策略不变。比较概率比为 1 时的梯度方向。 [查看导读与适用范围](../rl-policy-gradient-advantage/index.md#lesson-paper)
 
 **原始资料：**[Sutton et al.: Policy Gradient Methods for Reinforcement Learning](https://proceedings.neurips.cc/paper/1999/hash/464d828b85b0bed98e80ade0a5c43b0f-Abstract.html)
 
@@ -412,6 +442,8 @@ A=−2，θ减少0.1，左动作概率下降；正奖励并不保证正优势。
 </picture>
 <figcaption>A=2、ε=0.2的教学目标函数。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;正优势下PPO代理收益的平台&quot;,&quot;caption&quot;:&quot;A=2、ε=0.2的教学目标函数。&quot;,&quot;x_label&quot;:&quot;新旧动作概率比ρ（无量纲）&quot;,&quot;y_label&quot;:&quot;代理目标项（教学奖励分）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;min(ρA,clip(ρ)A)&quot;,&quot;points&quot;:[[0.5,1],[0.8,1.6],[1,2],[1.2,2.4],[1.4,2.4],[1.6,2.4]]}]}"></div>
 
 - ρ大于1.2后正优势代理项出现平台。
 - 平台不意味着真实概率比被锁住，也不代表真实任务回报不再变化。
@@ -450,6 +482,10 @@ A=−2，θ减少0.1，左动作概率下降；正奖励并不保证正优势。
 未裁剪项−2.8，裁剪项−2.4，取较小者−2.8；不能无论优势符号都直接用裁剪值。
 
 </details>
+
+**范式论文 · 2017**　[Proximal Policy Optimization Algorithms ↗](https://arxiv.org/abs/1707.06347)
+
+用概率比 1.4、裁剪半宽 0.2，分别代入优势 2 和 −2，逐项计算取小值后哪一侧仍有梯度。 [查看导读与适用范围](../rl-ppo-clipping/index.md#lesson-paper)
 
 **原始资料：**[Schulman et al.: Proximal Policy Optimization Algorithms](https://arxiv.org/abs/1707.06347)
 

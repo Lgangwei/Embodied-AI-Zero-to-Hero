@@ -1,4 +1,5 @@
 ---
+title: "刚体动力学与积分"
 hide:
   - toc
 ---
@@ -60,6 +61,14 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [The Calculation of Robot Dynamics Using Articulated-Body Inertias ↗](https://doi.org/10.1177/027836498300200102) · 1983　跟踪给定驱动力后如何递推求加速度，留意远端连杆的惯性怎样传回近端关节。
+- [Geometric numerical integration illustrated by the Störmer–Verlet method ↗](https://doi.org/10.1017/S0962492902000144) · 2003　对照时间可逆性与辛结构两段，追踪长期能量误差为何可能保持有界。
+- [On-Line Computational Scheme for Mechanical Manipulators ↗](https://doi.org/10.1115/1.3149599) · 1980　沿牛顿–欧拉递推画两组箭头，先从基座向外传速度和加速度，再从末端向内传力和力矩。
+
+[按问题对照阅读](../../paper-guide.md#papers-robot-rigid-body-dynamics)
 
 ## 前置知识
 

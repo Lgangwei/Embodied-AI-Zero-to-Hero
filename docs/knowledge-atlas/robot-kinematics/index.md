@@ -1,4 +1,5 @@
 ---
+title: "正运动学、Jacobian 与 IK"
 hide:
   - toc
 ---
@@ -60,6 +61,13 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [A Kinematic Notation for Lower-Pair Mechanisms Based on Matrices ↗](https://doi.org/10.1115/1.4011045) · 1955　沿相邻连杆的坐标系逐段跟踪矩阵乘积，找出转动关节的变量在哪一步进入末端位姿。
+- [Manipulability of Robotic Mechanisms ↗](https://doi.org/10.1177/027836498500400201) · 1985　从关节速度的单位球出发，观察雅可比映射如何把它变成末端速度椭球。最短轴指向最难运动的方向。
+
+[按问题对照阅读](../../paper-guide.md#papers-robot-kinematics)
 
 ## 前置知识
 

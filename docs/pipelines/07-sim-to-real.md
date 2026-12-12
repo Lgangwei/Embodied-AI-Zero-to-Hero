@@ -1,5 +1,7 @@
 # Sim-to-Real 部署 / Simulation-to-Real Deployment
 
+[Domain Randomization](https://arxiv.org/abs/1703.06907) · [论文导读与练习](../paper-guide.md#papers-lab-07-sim-to-real) · [Paper guide and exercise](../paper-guide-en.md#papers-lab-07-sim-to-real)
+
 <a id="learn-english-contract" data-tree-zh="英文合同"></a>
 
 ## English contract

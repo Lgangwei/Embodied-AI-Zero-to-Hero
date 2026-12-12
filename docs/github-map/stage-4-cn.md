@@ -20,10 +20,22 @@
 
 - [阅读全文](../knowledge-atlas/learning-cross-embodiment/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-learning-cross-embodiment)
+
 <details>
 <summary>动作向量相同，不代表动作含义相同</summary>
 
 - [阅读全文](../knowledge-atlas/learning-cross-embodiment/cross-action-semantics/index.md)
+
+![Action semantics](../assets/knowledge-atlas/cross-action-semantics.svg)
+
+**跟着算一遍**
+
+1. 教学例：机器人A输出x速度0.2 m/s，周期0.1 s；机器人B接收每周期x位移，单位mm。
+2. 一次周期位移为0.2×0.1=0.02 m=20 mm。
+3. 若直接发送数值0.2，B只移动0.2 mm，动作缩小100倍；正确适配输出20。
+
+**论文练习**　为两台机器人的第一个动作分量标注物理量、参考系和单位。三项中哪一项缺失时无法直接合并？　[Open X-Embodiment: Robotic Learning Datasets and RT-X Models ↗](https://arxiv.org/abs/2310.08864)
 
 - [前置知识](../knowledge-atlas/learning-cross-embodiment/cross-action-semantics/index.md#lesson-prerequisites)
 
@@ -37,6 +49,8 @@
 
 - [自测](../knowledge-atlas/learning-cross-embodiment/cross-action-semantics/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-cross-embodiment/cross-action-semantics/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-cross-embodiment/cross-action-semantics/index.md#lesson-sources)
 
 </details>
@@ -45,6 +59,16 @@
 <summary>缺失模态必须与真实零值区分</summary>
 
 - [阅读全文](../knowledge-atlas/learning-cross-embodiment/cross-observation-mask/index.md)
+
+![Missing-modality mask](../assets/knowledge-atlas/cross-observation-mask.svg)
+
+**跟着算一遍**
+
+1. 教学例：两台机器人各有两个距离槽位，A读数[0.4,0.0] m且mask=[1,1]。
+2. B只有第一个传感器，填充[0.4,0.0] m但mask=[1,0]。
+3. 相同数值数组对应不同信息：A第二路报告零距离，B第二路没有测量。
+
+**论文练习**　画出腕部相机缺失和相机拍到全黑画面两种输入。指出应在哪一步保留传感器可用标志。　[Octo: An Open-Source Generalist Robot Policy ↗](https://arxiv.org/abs/2405.12213)
 
 - [前置知识](../knowledge-atlas/learning-cross-embodiment/cross-observation-mask/index.md#lesson-prerequisites)
 
@@ -58,6 +82,8 @@
 
 - [自测](../knowledge-atlas/learning-cross-embodiment/cross-observation-mask/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-cross-embodiment/cross-observation-mask/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-cross-embodiment/cross-observation-mask/index.md#lesson-sources)
 
 </details>
@@ -66,6 +92,16 @@
 <summary>跨机器人采样率不能靠复制帧对齐</summary>
 
 - [阅读全文](../knowledge-atlas/learning-cross-embodiment/cross-rate-resampling/index.md)
+
+![Temporal alignment](../assets/knowledge-atlas/cross-rate-resampling.svg)
+
+**跟着算一遍**
+
+1. 教学例：A以10 Hz输出4步速度动作，覆盖4×0.1=0.4 s。
+2. B以20 Hz执行同一恒定速度0.1 m/s，需8步覆盖0.4 s。
+3. 两者总位移都是0.04 m；只复制成4步会让B只走0.02 m。
+
+**论文练习**　同一个 0.2 秒片段分别以 5 Hz 和 20 Hz 控制。计算动作区间数，再说明复制增量会怎样改变总位移。　[Open X-Embodiment: Robotic Learning Datasets and RT-X Models ↗](https://arxiv.org/abs/2310.08864)
 
 - [前置知识](../knowledge-atlas/learning-cross-embodiment/cross-rate-resampling/index.md#lesson-prerequisites)
 
@@ -79,6 +115,8 @@
 
 - [自测](../knowledge-atlas/learning-cross-embodiment/cross-rate-resampling/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-cross-embodiment/cross-rate-resampling/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-cross-embodiment/cross-rate-resampling/index.md#lesson-sources)
 
 </details>
@@ -87,6 +125,16 @@
 <summary>归一化动作仍需检查本体可行域</summary>
 
 - [阅读全文](../knowledge-atlas/learning-cross-embodiment/cross-normalize-feasibility/index.md)
+
+![Normalization and embodiment limits](../assets/knowledge-atlas/cross-normalize-feasibility.svg)
+
+**跟着算一遍**
+
+1. 教学例：u=0.5；机器人A关节范围[-90°,90°]，B为[0°,120°]。
+2. A解码为45°，B解码为90°；二者都合法但姿态不是同一个。
+3. 因此必须验证末端目标与碰撞，不能用归一化值相等宣称动作已对齐。
+
+**论文练习**　从动作读出向后画出反归一化、单位转换和关节范围检查。标出需要从目标机器人取得的参数。　[Octo: An Open-Source Generalist Robot Policy ↗](https://arxiv.org/abs/2405.12213)
 
 - [前置知识](../knowledge-atlas/learning-cross-embodiment/cross-normalize-feasibility/index.md#lesson-prerequisites)
 
@@ -100,6 +148,8 @@
 
 - [自测](../knowledge-atlas/learning-cross-embodiment/cross-normalize-feasibility/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/learning-cross-embodiment/cross-normalize-feasibility/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/learning-cross-embodiment/cross-normalize-feasibility/index.md#lesson-sources)
 
 </details>
@@ -110,10 +160,22 @@
 
 - [阅读全文](../knowledge-atlas/planning-task-and-motion/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-planning-task-and-motion)
+
 <details>
 <summary>技能先检查前置条件，再验证实际效果</summary>
 
 - [阅读全文](../knowledge-atlas/planning-task-and-motion/tamp-precondition-effect/index.md)
+
+![Preconditions and effects](../assets/knowledge-atlas/tamp-precondition-effect.svg)
+
+**跟着算一遍**
+
+1. 教学例：pick前置条件为hand_empty=1、reachable=1；当前两者都为1。
+2. 技能发出后夹爪闭合，但物体高度仍为0，持有检测为0。
+3. 前置条件通过不等于执行成功；不能把holding直接设为1，应进入失败分支。
+
+**论文练习**　写出拿起杯子前必须成立的两个条件和动作后的一个可观察变化，再标出哪项来自几何检查。　[PDDLStream: Integrating Symbolic Planners and Blackbox Samplers via Optimistic Adaptive Planning ↗](https://ojs.aaai.org/index.php/ICAPS/article/view/6739)
 
 - [前置知识](../knowledge-atlas/planning-task-and-motion/tamp-precondition-effect/index.md#lesson-prerequisites)
 
@@ -127,6 +189,8 @@
 
 - [自测](../knowledge-atlas/planning-task-and-motion/tamp-precondition-effect/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/planning-task-and-motion/tamp-precondition-effect/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/planning-task-and-motion/tamp-precondition-effect/index.md#lesson-sources)
 
 </details>
@@ -135,6 +199,16 @@
 <summary>符号计划必须绑定真实抓取位姿</summary>
 
 - [阅读全文](../knowledge-atlas/planning-task-and-motion/tamp-geometric-binding/index.md)
+
+![Geometric grounding](../assets/knowledge-atlas/tamp-geometric-binding.svg)
+
+**跟着算一遍**
+
+1. 教学例：同一抓取步骤生成三个候选g1、g2、g3。
+2. g1无IK解；g2有IK但碰撞；g3有IK且碰撞检查通过。
+3. 只有g3可进入下一层时序与控制验证；三个文本描述同为抓取，几何结论却不同。
+
+**论文练习**　将“可抓取”拆成抓取姿态、逆解和无碰路径。为每一项写出采样器要返回的量。　[PDDLStream: Integrating Symbolic Planners and Blackbox Samplers via Optimistic Adaptive Planning ↗](https://ojs.aaai.org/index.php/ICAPS/article/view/6739)
 
 - [前置知识](../knowledge-atlas/planning-task-and-motion/tamp-geometric-binding/index.md#lesson-prerequisites)
 
@@ -148,6 +222,8 @@
 
 - [自测](../knowledge-atlas/planning-task-and-motion/tamp-geometric-binding/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/planning-task-and-motion/tamp-geometric-binding/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/planning-task-and-motion/tamp-geometric-binding/index.md#lesson-sources)
 
 </details>
@@ -156,6 +232,16 @@
 <summary>有用的技能还必须在当前状态可做</summary>
 
 - [阅读全文](../knowledge-atlas/planning-task-and-motion/tamp-affordance-ranking/index.md)
+
+![Affordance-weighted skill selection](../assets/knowledge-atlas/tamp-affordance-ranking.svg)
+
+**跟着算一遍**
+
+1. 教学例：技能A语言分0.9、可执行性0.1，B分别为0.6、0.8。
+2. 组合分A=0.09，B=0.48，因此在该打分规则下选B。
+3. 这只是排序示例，0.48不能未经校准就称为整条任务成功概率。
+
+**论文练习**　给两个技能分别打语言分 0.9、0.5 和可行性分 0.2、0.8。相乘后检查首选是否改变。　[Do As I Can, Not As I Say: Grounding Language in Robotic Affordances ↗](https://arxiv.org/abs/2204.01691)
 
 - [前置知识](../knowledge-atlas/planning-task-and-motion/tamp-affordance-ranking/index.md#lesson-prerequisites)
 
@@ -169,6 +255,8 @@
 
 - [自测](../knowledge-atlas/planning-task-and-motion/tamp-affordance-ranking/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/planning-task-and-motion/tamp-affordance-ranking/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/planning-task-and-motion/tamp-affordance-ranking/index.md#lesson-sources)
 
 </details>
@@ -177,6 +265,16 @@
 <summary>几何阻挡会迫使任务顺序改变</summary>
 
 - [阅读全文](../knowledge-atlas/planning-task-and-motion/tamp-blocker-reordering/index.md)
+
+![Task-motion coupling](../assets/knowledge-atlas/tamp-blocker-reordering.svg)
+
+**跟着算一遍**
+
+1. 教学例：目标A在盒内，物体B挡住唯一开口；直接抓A的可行标志为0。
+2. 选择空位C，将B放到C后重新检查，抓A可行标志变成1。
+3. 计划由抓A变成搬B到C→抓A；是否真的可行仍由两段轨迹验证。
+
+**论文练习**　设杯子被盒子挡住。对比直接抓杯与先移盒两条计划，标出是哪一次几何检查迫使顺序变化。　[PDDLStream: Integrating Symbolic Planners and Blackbox Samplers via Optimistic Adaptive Planning ↗](https://ojs.aaai.org/index.php/ICAPS/article/view/6739)
 
 - [前置知识](../knowledge-atlas/planning-task-and-motion/tamp-blocker-reordering/index.md#lesson-prerequisites)
 
@@ -190,6 +288,8 @@
 
 - [自测](../knowledge-atlas/planning-task-and-motion/tamp-blocker-reordering/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/planning-task-and-motion/tamp-blocker-reordering/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/planning-task-and-motion/tamp-blocker-reordering/index.md#lesson-sources)
 
 </details>
@@ -200,10 +300,22 @@
 
 - [阅读全文](../knowledge-atlas/planning-reasoning-recovery/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-planning-reasoning-recovery)
+
 <details>
 <summary>计划应引用带时间戳的当前证据</summary>
 
 - [阅读全文](../knowledge-atlas/planning-reasoning-recovery/recovery-state-grounding/index.md)
+
+![Grounded state and freshness](../assets/knowledge-atlas/recovery-state-grounding.svg)
+
+**跟着算一遍**
+
+1. 教学例：当前时钟10 s，杯子位置来自7 s图像，题设允许年龄0.5 s。
+2. 信息年龄10−7=3 s，超过阈值2.5 s。
+3. 本轮先重新观察；旧坐标可作为搜索提示，但不能直接充当新动作的可靠目标。
+
+**论文练习**　用同一张旧图和一张抓取后的新图各写一句反馈，标出哪条证据足以支持“杯子已拿起”。　[Inner Monologue: Embodied Reasoning through Planning with Language Models ↗](https://arxiv.org/abs/2207.05608)
 
 - [前置知识](../knowledge-atlas/planning-reasoning-recovery/recovery-state-grounding/index.md#lesson-prerequisites)
 
@@ -217,6 +329,8 @@
 
 - [自测](../knowledge-atlas/planning-reasoning-recovery/recovery-state-grounding/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/planning-reasoning-recovery/recovery-state-grounding/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/planning-reasoning-recovery/recovery-state-grounding/index.md#lesson-sources)
 
 </details>
@@ -225,6 +339,16 @@
 <summary>成功监控需要持续条件，避免瞬间抖动</summary>
 
 - [阅读全文](../knowledge-atlas/planning-reasoning-recovery/recovery-monitor-hysteresis/index.md)
+
+![Persistence and hysteresis](../assets/knowledge-atlas/recovery-monitor-hysteresis.svg)
+
+**跟着算一遍**
+
+1. 教学例：10 Hz高度采样[0.08,0.11,0.09,0.12,0.13,0.14] m。
+2. 要求高度>0.1 m连续3帧；第2帧单次越界后第3帧复位计数。
+3. 到第6帧才确认连续3帧通过；仍需检查是否真在夹爪中而非被抛起。
+
+**论文练习**　把成功信号设为 0、1、0、1、1、1，比较单帧判定与连续三帧判定分别在哪一步触发。　[Inner Monologue: Embodied Reasoning through Planning with Language Models ↗](https://arxiv.org/abs/2207.05608)
 
 - [前置知识](../knowledge-atlas/planning-reasoning-recovery/recovery-monitor-hysteresis/index.md#lesson-prerequisites)
 
@@ -238,6 +362,8 @@
 
 - [自测](../knowledge-atlas/planning-reasoning-recovery/recovery-monitor-hysteresis/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/planning-reasoning-recovery/recovery-monitor-hysteresis/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/planning-reasoning-recovery/recovery-monitor-hysteresis/index.md#lesson-sources)
 
 </details>
@@ -246,6 +372,16 @@
 <summary>恢复要有预算和退出状态</summary>
 
 - [阅读全文](../knowledge-atlas/planning-reasoning-recovery/recovery-bounded-retries/index.md)
+
+![Bounded recovery](../assets/knowledge-atlas/recovery-bounded-retries.svg)
+
+**跟着算一遍**
+
+1. 教学例：允许最多2次重新感知，每次预算1 s，总恢复预算3 s。
+2. 两次感知各用0.8 s仍未定位，消耗1.6 s；次数已达2。
+3. 即使还剩1.4 s时间，也应退出自动重试，因为次数门已触发。
+
+**论文练习**　在失败分支加入两次重试预算。画出观测无变化时转向重新定位或结束的条件。　[Inner Monologue: Embodied Reasoning through Planning with Language Models ↗](https://arxiv.org/abs/2207.05608)
 
 - [前置知识](../knowledge-atlas/planning-reasoning-recovery/recovery-bounded-retries/index.md#lesson-prerequisites)
 
@@ -259,6 +395,8 @@
 
 - [自测](../knowledge-atlas/planning-reasoning-recovery/recovery-bounded-retries/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/planning-reasoning-recovery/recovery-bounded-retries/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/planning-reasoning-recovery/recovery-bounded-retries/index.md#lesson-sources)
 
 </details>
@@ -267,6 +405,16 @@
 <summary>先找到首次失效环节，再选择恢复</summary>
 
 - [阅读全文](../knowledge-atlas/planning-reasoning-recovery/recovery-causal-diagnosis/index.md)
+
+![Failure localization](../assets/knowledge-atlas/recovery-causal-diagnosis.svg)
+
+**跟着算一遍**
+
+1. 教学例：五阶段标志为[1,1,0,0,0]，分别表示定位、接近、持有、搬运、放置通过与否。
+2. 首次必要条件失效是持有阶段，后两项失败不能单独归因于搬运或放置控制。
+3. 下一轮应检查抓取接触与持有检测，而不是首先扩大放置目标容差。
+
+**论文练习**　让场景识别、技能选择、抓取执行各错一次。写出最早能区分三种故障的反馈信号。　[Inner Monologue: Embodied Reasoning through Planning with Language Models ↗](https://arxiv.org/abs/2207.05608)
 
 - [前置知识](../knowledge-atlas/planning-reasoning-recovery/recovery-causal-diagnosis/index.md#lesson-prerequisites)
 
@@ -280,6 +428,8 @@
 
 - [自测](../knowledge-atlas/planning-reasoning-recovery/recovery-causal-diagnosis/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/planning-reasoning-recovery/recovery-causal-diagnosis/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/planning-reasoning-recovery/recovery-causal-diagnosis/index.md#lesson-sources)
 
 </details>
@@ -290,10 +440,22 @@
 
 - [阅读全文](../knowledge-atlas/task-manipulation/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-task-manipulation)
+
 <details>
 <summary>抓取位姿与接近路径必须一起设计</summary>
 
 - [阅读全文](../knowledge-atlas/task-manipulation/manipulation-pregrasp/index.md)
+
+![Pre-grasp approach](../assets/knowledge-atlas/manipulation-pregrasp.svg)
+
+**跟着算一遍**
+
+1. 教学例：沿x接近，预抓取x=0.3 m，抓取x=0.5 m；障碍占据x区间[0.39,0.41] m。
+2. 两端点均不在障碍区间，但连续直线路径必然经过0.4 m。
+3. 因此该接近路径碰撞；需要改接近方向或改变场景，而不是只调整最终手指位置。
+
+**论文练习**　画出两个相同的终点抓姿，一条接近路径被桌沿挡住。说明候选打分后还缺哪项可行性检查。　[Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics ↗](https://arxiv.org/abs/1703.09312)
 
 - [前置知识](../knowledge-atlas/task-manipulation/manipulation-pregrasp/index.md#lesson-prerequisites)
 
@@ -307,6 +469,8 @@
 
 - [自测](../knowledge-atlas/task-manipulation/manipulation-pregrasp/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/task-manipulation/manipulation-pregrasp/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/task-manipulation/manipulation-pregrasp/index.md#lesson-sources)
 
 </details>
@@ -315,6 +479,16 @@
 <summary>夹持是否防滑取决于摩擦与负载</summary>
 
 - [阅读全文](../knowledge-atlas/task-manipulation/manipulation-friction-grasp/index.md)
+
+![Frictional grasp support](../assets/knowledge-atlas/manipulation-friction-grasp.svg)
+
+**跟着算一遍**
+
+1. 教学例：m=0.5 kg，g=9.81 m/s²，μ=0.5，两侧法向力相同。
+2. 重量为4.905 N；每指N=4 N时，总摩擦上界2×0.5×4=4 N，不足。
+3. 理想临界值N=4.905 N/指；等号无裕量，不代表可安全抓持。
+
+**论文练习**　固定夹力，把教学模型的摩擦系数从 0.5 降到 0.3，比较可支撑的最大切向载荷与抓取外观。　[Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics ↗](https://arxiv.org/abs/1703.09312)
 
 - [前置知识](../knowledge-atlas/task-manipulation/manipulation-friction-grasp/index.md#lesson-prerequisites)
 
@@ -328,6 +502,8 @@
 
 - [自测](../knowledge-atlas/task-manipulation/manipulation-friction-grasp/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/task-manipulation/manipulation-friction-grasp/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/task-manipulation/manipulation-friction-grasp/index.md#lesson-sources)
 
 </details>
@@ -336,6 +512,16 @@
 <summary>接触时位置误差会通过刚度变成力</summary>
 
 - [阅读全文](../knowledge-atlas/task-manipulation/manipulation-compliance/index.md)
+
+![Compliance and impedance](../assets/knowledge-atlas/manipulation-compliance.svg)
+
+**跟着算一遍**
+
+1. 教学例：刚度k=1000 N/m，表面位置误差导致压缩δ=0.003 m。
+2. 接触力为1000×0.003=3 N；若刚度提高到5000 N/m，则为15 N。
+3. 位置误差相同，接触力放大5倍，说明接触任务不能只优化位置跟踪误差。
+
+**论文练习**　保持同一压入位移，将线性接触刚度加倍。预测法向力如何变化，再说明还需要什么观测才能识别滑移。　[Integrating and Evaluating Visuo-tactile Sensing with Haptic Feedback for Teleoperated Robot Manipulation ↗](https://arxiv.org/abs/2404.19585)
 
 - [前置知识](../knowledge-atlas/task-manipulation/manipulation-compliance/index.md#lesson-prerequisites)
 
@@ -349,6 +535,8 @@
 
 - [自测](../knowledge-atlas/task-manipulation/manipulation-compliance/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/task-manipulation/manipulation-compliance/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/task-manipulation/manipulation-compliance/index.md#lesson-sources)
 
 </details>
@@ -357,6 +545,16 @@
 <summary>放到目标附近与完成放置不同</summary>
 
 - [阅读全文](../knowledge-atlas/task-manipulation/manipulation-release-verification/index.md)
+
+![Placement and release verification](../assets/knowledge-atlas/manipulation-release-verification.svg)
+
+**跟着算一遍**
+
+1. 教学例：目标x区间[0.4,0.6] m，物体在x=0.5，但夹爪仍持有。
+2. 区域条件为1，释放条件为0；两者逻辑与为0，不能宣布成功。
+3. 释放后物体停在0.52 m且按协议保持1 s，才满足本例的放置检查。
+
+**论文练习**　将任务拆成到达、释放、物体静止。构造末端已到位但物体滚走的轨迹，给出该回合的判定。　[What Matters in Learning from Offline Human Demonstrations for Robot Manipulation ↗](https://arxiv.org/abs/2108.03298)
 
 - [前置知识](../knowledge-atlas/task-manipulation/manipulation-release-verification/index.md#lesson-prerequisites)
 
@@ -370,6 +568,8 @@
 
 - [自测](../knowledge-atlas/task-manipulation/manipulation-release-verification/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/task-manipulation/manipulation-release-verification/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/task-manipulation/manipulation-release-verification/index.md#lesson-sources)
 
 </details>
@@ -380,10 +580,22 @@
 
 - [阅读全文](../knowledge-atlas/task-dexterity-teleoperation/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-task-dexterity-teleoperation)
+
 <details>
 <summary>重定向不是复制人手关节角</summary>
 
 - [阅读全文](../knowledge-atlas/task-dexterity-teleoperation/dex-retarget-objective/index.md)
+
+![Kinematic retargeting objective](../assets/knowledge-atlas/dex-retarget-objective.svg)
+
+**跟着算一遍**
+
+1. 教学标量代理：目标关节角1.2 rad，上一角0.4 rad，代价2(q−1.2)²+(q−0.4)²。
+2. 求导令4(q−1.2)+2(q−0.4)=0，得q=5.6/6≈0.933 rad。
+3. 解没有完全追到1.2，因为平滑正则牺牲部分目标精度；真实手需用FK而非该标量代理。
+
+**论文练习**　为双手开盒列出指尖误差和盒盖角度误差。构造指尖轨迹接近示范、盒盖却没有转动的反例。　[DexMachina: Functional Retargeting for Bimanual Dexterous Manipulation ↗](https://arxiv.org/abs/2505.24853)
 
 - [前置知识](../knowledge-atlas/task-dexterity-teleoperation/dex-retarget-objective/index.md#lesson-prerequisites)
 
@@ -397,6 +609,8 @@
 
 - [自测](../knowledge-atlas/task-dexterity-teleoperation/dex-retarget-objective/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/task-dexterity-teleoperation/dex-retarget-objective/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/task-dexterity-teleoperation/dex-retarget-objective/index.md#lesson-sources)
 
 </details>
@@ -405,6 +619,16 @@
 <summary>可实现性要先于外观相似</summary>
 
 - [阅读全文](../knowledge-atlas/task-dexterity-teleoperation/dex-constraint-projection/index.md)
+
+![Joint and self-collision feasibility](../assets/knowledge-atlas/dex-constraint-projection.svg)
+
+**跟着算一遍**
+
+1. 教学例：目标角为[1.4,−0.2] rad，两关节范围均[0,1] rad。
+2. 逐项截断得[1,0]，平方角误差为0.4²+0.2²=0.20 rad²。
+3. 即使两角都合法，仍必须运行几何检查；区间内也可能手指相撞。
+
+**论文练习**　给两条几何误差相近的轨迹增加接触与物体跟踪检查。找出第一帧穿透、滑移或丢失接触的位置。　[SPIDER: Scalable Physics-Informed Dexterous Retargeting ↗](https://arxiv.org/abs/2511.09484)
 
 - [前置知识](../knowledge-atlas/task-dexterity-teleoperation/dex-constraint-projection/index.md#lesson-prerequisites)
 
@@ -418,6 +642,8 @@
 
 - [自测](../knowledge-atlas/task-dexterity-teleoperation/dex-constraint-projection/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/task-dexterity-teleoperation/dex-constraint-projection/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/task-dexterity-teleoperation/dex-constraint-projection/index.md#lesson-sources)
 
 </details>
@@ -426,6 +652,16 @@
 <summary>滤波降低抖动，同时引入跟随滞后</summary>
 
 - [阅读全文](../knowledge-atlas/task-dexterity-teleoperation/dex-filter-lag/index.md)
+
+![Smoothing versus lag](../assets/knowledge-atlas/dex-filter-lag.svg)
+
+**跟着算一遍**
+
+1. 教学例：初始y=0，输入突然变为1 rad并保持，α=0.2。
+2. 第一步y=0.2，第二步0.2+0.8×0.2=0.36，第三步0.488 rad。
+3. 三步后仍差0.512 rad；曲线平滑但尚未跟上目标。
+
+**论文练习**　对同一段捏合信号改变平滑系数，记录静止抖动和指尖首次闭合的时刻。两项指标会同时改善吗？　[AnyTeleop: A General Vision-Based Dexterous Robot Arm-Hand Teleoperation System ↗](https://arxiv.org/abs/2307.04577)
 
 - [前置知识](../knowledge-atlas/task-dexterity-teleoperation/dex-filter-lag/index.md#lesson-prerequisites)
 
@@ -439,6 +675,8 @@
 
 - [自测](../knowledge-atlas/task-dexterity-teleoperation/dex-filter-lag/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/task-dexterity-teleoperation/dex-filter-lag/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/task-dexterity-teleoperation/dex-filter-lag/index.md#lesson-sources)
 
 </details>
@@ -447,6 +685,16 @@
 <summary>求解器耗时不是端到端延迟</summary>
 
 - [阅读全文](../knowledge-atlas/task-dexterity-teleoperation/dex-end-to-end-latency/index.md)
+
+![End-to-end teleoperation latency](../assets/knowledge-atlas/dex-end-to-end-latency.svg)
+
+**跟着算一遍**
+
+1. 教学串行例：采集8 ms、重定向4 ms、传输6 ms、执行响应12 ms。
+2. 端到端为8+4+6+12=30 ms；重定向只占4/30≈13.3%。
+3. 把4 ms写成总延迟会漏掉26 ms，错误夸大系统及时性。
+
+**论文练习**　在曝光、姿态估计完成、重定向完成、执行器响应四处打时间戳。算出只报告求解时间漏掉了多少。　[AnyTeleop: A General Vision-Based Dexterous Robot Arm-Hand Teleoperation System ↗](https://arxiv.org/abs/2307.04577)
 
 - [前置知识](../knowledge-atlas/task-dexterity-teleoperation/dex-end-to-end-latency/index.md#lesson-prerequisites)
 
@@ -460,6 +708,8 @@
 
 - [自测](../knowledge-atlas/task-dexterity-teleoperation/dex-end-to-end-latency/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/task-dexterity-teleoperation/dex-end-to-end-latency/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/task-dexterity-teleoperation/dex-end-to-end-latency/index.md#lesson-sources)
 
 </details>
@@ -470,10 +720,22 @@
 
 - [阅读全文](../knowledge-atlas/task-navigation/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-task-navigation)
+
 <details>
 <summary>未知栅格不是空闲栅格</summary>
 
 - [阅读全文](../knowledge-atlas/task-navigation/navigation-occupancy-unknown/index.md)
+
+![Occupancy and unknown space](../assets/knowledge-atlas/navigation-occupancy-unknown.svg)
+
+**跟着算一遍**
+
+1. 教学3×3地图用0表示空闲、1表示障碍、−1表示未知，中央格为1，右列未知。
+2. 起点在左下；沿上方到右上会进入未知格，而不是一条已确认无障碍路线。
+3. 若协议不允许未知，则该路线暂不可采用；需重新观测或选择已知区域。
+
+**论文练习**　画一张三色小栅格。只标出与未知区相邻的已知空闲格，再解释把未知格填为空闲格后边界为何消失。　[Efficient Dense Frontier Detection for 2D Graph SLAM Based on Occupancy Grid Submaps ↗](https://arxiv.org/abs/1902.11061)
 
 - [前置知识](../knowledge-atlas/task-navigation/navigation-occupancy-unknown/index.md#lesson-prerequisites)
 
@@ -487,6 +749,8 @@
 
 - [自测](../knowledge-atlas/task-navigation/navigation-occupancy-unknown/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/task-navigation/navigation-occupancy-unknown/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/task-navigation/navigation-occupancy-unknown/index.md#lesson-sources)
 
 </details>
@@ -495,6 +759,16 @@
 <summary>里程计连续不等于全局位置准确</summary>
 
 - [阅读全文](../knowledge-atlas/task-navigation/navigation-odometry-drift/index.md)
+
+![Odometry drift and localization](../assets/knowledge-atlas/navigation-odometry-drift.svg)
+
+**跟着算一遍**
+
+1. 教学例：每走1 m，轮式里程计把距离高估1%，真实走10 m。
+2. 累计估计距离为10×1.01=10.1 m，误差0.1 m。
+3. 地图观测修正到10 m意味着估计变化，不是机器人倒退了0.1 m。
+
+**论文练习**　模拟一次回到原点但里程计仍有偏差的回环。区分需要更新的子图位姿和子图内部的测量。　[Efficient Dense Frontier Detection for 2D Graph SLAM Based on Occupancy Grid Submaps ↗](https://arxiv.org/abs/1902.11061)
 
 - [前置知识](../knowledge-atlas/task-navigation/navigation-odometry-drift/index.md#lesson-prerequisites)
 
@@ -508,6 +782,8 @@
 
 - [自测](../knowledge-atlas/task-navigation/navigation-odometry-drift/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/task-navigation/navigation-odometry-drift/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/task-navigation/navigation-odometry-drift/index.md#lesson-sources)
 
 </details>
@@ -516,6 +792,16 @@
 <summary>膨胀半径要反映车体和定位误差</summary>
 
 - [阅读全文](../knowledge-atlas/task-navigation/navigation-footprint-inflation/index.md)
+
+![Footprint and clearance](../assets/knowledge-atlas/navigation-footprint-inflation.svg)
+
+**跟着算一遍**
+
+1. 教学圆车：半径0.3 m，门宽0.8 m，居中时每侧几何间隙(0.8−0.6)/2=0.1 m。
+2. 若题设横向定位误差上界0.12 m，最坏一侧会多占0.12 m。
+3. 0.1<0.12，不能按该误差界保证通过；减速本身不会改变静态尺寸误差。
+
+**论文练习**　用同一条中心线比较两个不同半径的圆形底盘。标出轮廓变化使哪条速度候选失效。　[The Dynamic Window Approach to Collision Avoidance ↗](https://publications.ri.cmu.edu/the-dynamic-window-approach-to-collision-avoidance)
 
 - [前置知识](../knowledge-atlas/task-navigation/navigation-footprint-inflation/index.md#lesson-prerequisites)
 
@@ -529,6 +815,8 @@
 
 - [自测](../knowledge-atlas/task-navigation/navigation-footprint-inflation/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/task-navigation/navigation-footprint-inflation/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/task-navigation/navigation-footprint-inflation/index.md#lesson-sources)
 
 </details>
@@ -537,6 +825,16 @@
 <summary>全局路线与局部避障分别处理不同尺度</summary>
 
 - [阅读全文](../knowledge-atlas/task-navigation/navigation-global-local/index.md)
+
+![Global planning and local control](../assets/knowledge-atlas/navigation-global-local.svg)
+
+**跟着算一遍**
+
+1. 教学例：全局计划走6 m走廊，行人于t=2 s进入前方0.5 m处。
+2. 局部感知更新后停止命令覆盖原来的前进命令，而全局目标仍保持不变。
+3. 若行人离开则恢复，否则达到等待预算后重规划；停止不是丢失原任务目标。
+
+**论文练习**　画一个 U 形障碍，分别标出全局绕行方向和当前周期可选的速度，解释二者为何可能冲突。　[The Dynamic Window Approach to Collision Avoidance ↗](https://publications.ri.cmu.edu/the-dynamic-window-approach-to-collision-avoidance)
 
 - [前置知识](../knowledge-atlas/task-navigation/navigation-global-local/index.md#lesson-prerequisites)
 
@@ -550,6 +848,8 @@
 
 - [自测](../knowledge-atlas/task-navigation/navigation-global-local/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/task-navigation/navigation-global-local/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/task-navigation/navigation-global-local/index.md#lesson-sources)
 
 </details>
@@ -558,6 +858,16 @@
 <summary>反应延迟会直接增加停车距离</summary>
 
 - [阅读全文](../knowledge-atlas/task-navigation/navigation-stopping-distance/index.md)
+
+![Reaction and braking distance](../assets/knowledge-atlas/navigation-stopping-distance.svg)
+
+**跟着算一遍**
+
+1. 教学例：v=0.5 m/s，τ=0.2 s，a=1 m/s²。
+2. 反应距离0.1 m，制动距离0.25/2=0.125 m，总计0.225 m。
+3. 若障碍仅剩0.2 m，按这个理想模型也停不住，不能指望规划器更新更漂亮来弥补。
+
+**论文练习**　在课程算例中给理想制动距离加上 0.1 秒感知延迟对应的行程。比较两次筛选保留的候选。　[The Dynamic Window Approach to Collision Avoidance ↗](https://publications.ri.cmu.edu/the-dynamic-window-approach-to-collision-avoidance)
 
 - [前置知识](../knowledge-atlas/task-navigation/navigation-stopping-distance/index.md#lesson-prerequisites)
 
@@ -571,6 +881,8 @@
 
 - [自测](../knowledge-atlas/task-navigation/navigation-stopping-distance/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/task-navigation/navigation-stopping-distance/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/task-navigation/navigation-stopping-distance/index.md#lesson-sources)
 
 </details>
@@ -581,10 +893,22 @@
 
 - [阅读全文](../knowledge-atlas/task-locomotion-humanoids/index.md)
 
+[范式论文与练习](../paper-guide.md#papers-task-locomotion-humanoids)
+
 <details>
 <summary>静态支撑多边形只回答静态问题</summary>
 
 - [阅读全文](../knowledge-atlas/task-locomotion-humanoids/locomotion-support-polygon/index.md)
+
+![Static support polygon](../assets/knowledge-atlas/locomotion-support-polygon.svg)
+
+**跟着算一遍**
+
+1. 教学一维支撑区间[-0.1,0.1] m，重心投影x=0.06 m。
+2. 离左右边界分别0.16与0.04 m，最小静态几何余量0.04 m。
+3. 若x变为0.12 m，投影超出右界0.02 m；题设静态支撑条件不满足。
+
+**论文练习**　保持质心投影落在支撑区域，逐次增加水平速度。比较静态投影判据与捕获点给出的判断。　[Capture Point: A Step toward Humanoid Push Recovery ↗](https://doi.org/10.1109/ICHR.2006.321385)
 
 - [前置知识](../knowledge-atlas/task-locomotion-humanoids/locomotion-support-polygon/index.md#lesson-prerequisites)
 
@@ -598,6 +922,8 @@
 
 - [自测](../knowledge-atlas/task-locomotion-humanoids/locomotion-support-polygon/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/task-locomotion-humanoids/locomotion-support-polygon/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/task-locomotion-humanoids/locomotion-support-polygon/index.md#lesson-sources)
 
 </details>
@@ -606,6 +932,16 @@
 <summary>捕获点把重心速度也纳入平衡判断</summary>
 
 - [阅读全文](../knowledge-atlas/task-locomotion-humanoids/locomotion-capture-point/index.md)
+
+![Capture point in the LIP model](../assets/knowledge-atlas/locomotion-capture-point.svg)
+
+**跟着算一遍**
+
+1. 教学例：g=9.81 m/s²，h=1.09 m，所以ω=3 s⁻¹；x=0.05 m，v=0.3 m/s。
+2. ξ=0.05+0.3/3=0.15 m，而当前支撑右界0.1 m。
+3. 虽然x仍在脚内，捕获点已在脚外0.05 m，提示仅靠当前支撑可能不足以捕获该运动。
+
+**论文练习**　固定质心高度和位置，分别代入正、负水平速度。画出两次捕获点相对支撑脚的方向。　[Capture Point: A Step toward Humanoid Push Recovery ↗](https://doi.org/10.1109/ICHR.2006.321385)
 
 - [前置知识](../knowledge-atlas/task-locomotion-humanoids/locomotion-capture-point/index.md#lesson-prerequisites)
 
@@ -619,6 +955,8 @@
 
 - [自测](../knowledge-atlas/task-locomotion-humanoids/locomotion-capture-point/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/task-locomotion-humanoids/locomotion-capture-point/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/task-locomotion-humanoids/locomotion-capture-point/index.md#lesson-sources)
 
 </details>
@@ -627,6 +965,16 @@
 <summary>足底接触力不能任意指向</summary>
 
 - [阅读全文](../knowledge-atlas/task-locomotion-humanoids/locomotion-friction-cone/index.md)
+
+![Friction cone](../assets/knowledge-atlas/locomotion-friction-cone.svg)
+
+**跟着算一遍**
+
+1. 教学例：μ=0.5，Fn=100 N，最大允许切向力50 N。
+2. 候选Ft=40 N的比值0.4低于μ；候选Ft=60 N比值0.6高于μ。
+3. 第二个候选不满足题设无滑动约束，即使电机有能力施加该力。
+
+**论文练习**　从支撑期挑一个接触力向量，分出法向和切向分量。地面变滑时先检查哪个不等式？　[Learning agile and dynamic motor skills for legged robots ↗](https://arxiv.org/abs/1901.08652)
 
 - [前置知识](../knowledge-atlas/task-locomotion-humanoids/locomotion-friction-cone/index.md#lesson-prerequisites)
 
@@ -640,6 +988,8 @@
 
 - [自测](../knowledge-atlas/task-locomotion-humanoids/locomotion-friction-cone/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/task-locomotion-humanoids/locomotion-friction-cone/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/task-locomotion-humanoids/locomotion-friction-cone/index.md#lesson-sources)
 
 </details>
@@ -648,6 +998,16 @@
 <summary>摆动相与支撑相遵守不同约束</summary>
 
 - [阅读全文](../knowledge-atlas/task-locomotion-humanoids/locomotion-contact-schedule/index.md)
+
+![Hybrid contact phases](../assets/knowledge-atlas/locomotion-contact-schedule.svg)
+
+**跟着算一遍**
+
+1. 教学周期1 s：左脚0–0.6 s支撑，右脚0.4–1 s支撑。
+2. 0.4–0.6 s两脚都支撑，重叠0.2 s；0–0.4 s只有左脚支撑。
+3. 若右脚实际0.7 s才接触，而左脚仍0.6 s离地，会出现0.1 s无支撑间隙。
+
+**论文练习**　画一个步态周期，为每只足标记接触和摆动区间。删掉摆动足错误承担的支撑力，再检查合力。　[Learning agile and dynamic motor skills for legged robots ↗](https://arxiv.org/abs/1901.08652)
 
 - [前置知识](../knowledge-atlas/task-locomotion-humanoids/locomotion-contact-schedule/index.md#lesson-prerequisites)
 
@@ -661,6 +1021,8 @@
 
 - [自测](../knowledge-atlas/task-locomotion-humanoids/locomotion-contact-schedule/index.md#lesson-self-check)
 
+- [范式论文与迁移练习](../knowledge-atlas/task-locomotion-humanoids/locomotion-contact-schedule/index.md#lesson-paper)
+
 - [一手来源](../knowledge-atlas/task-locomotion-humanoids/locomotion-contact-schedule/index.md#lesson-sources)
 
 </details>
@@ -669,6 +1031,16 @@
 <summary>关节跟踪与电机可实现性是两道门</summary>
 
 - [阅读全文](../knowledge-atlas/task-locomotion-humanoids/locomotion-actuator-limits/index.md)
+
+![Actuator saturation and tracking](../assets/knowledge-atlas/locomotion-actuator-limits.svg)
+
+**跟着算一遍**
+
+1. 教学例：请求扭矩[10,30,40,15] N·m，简化上限25 N·m，各样本等时长。
+2. 实际输出[10,25,25,15]，第2和第3样本限幅，比例2/4=50%。
+3. 跟踪变差可能来自执行边界，不应先断言策略缺少训练数据。
+
+**论文练习**　把同一关节的目标轨迹与实测轨迹对齐。区分响应滞后和力矩饱和各需要哪一列额外日志。　[Learning agile and dynamic motor skills for legged robots ↗](https://arxiv.org/abs/1901.08652)
 
 - [前置知识](../knowledge-atlas/task-locomotion-humanoids/locomotion-actuator-limits/index.md#lesson-prerequisites)
 
@@ -681,6 +1053,8 @@
 - [误区](../knowledge-atlas/task-locomotion-humanoids/locomotion-actuator-limits/index.md#lesson-misconception)
 
 - [自测](../knowledge-atlas/task-locomotion-humanoids/locomotion-actuator-limits/index.md#lesson-self-check)
+
+- [范式论文与迁移练习](../knowledge-atlas/task-locomotion-humanoids/locomotion-actuator-limits/index.md#lesson-paper)
 
 - [一手来源](../knowledge-atlas/task-locomotion-humanoids/locomotion-actuator-limits/index.md#lesson-sources)
 

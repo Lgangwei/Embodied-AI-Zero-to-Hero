@@ -1,4 +1,5 @@
 ---
+title: "导航与移动具身智能体"
 hide:
   - toc
 ---
@@ -70,6 +71,13 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [Efficient Dense Frontier Detection for 2D Graph SLAM Based on Occupancy Grid Submaps ↗](https://arxiv.org/abs/1902.11061) · 2019　看已观测区域与未知区域之间如何形成探索边界。对照回环优化前后，判断子图位姿改变时哪些边界仍有效。
+- [The Dynamic Window Approach to Collision Avoidance ↗](https://publications.ri.cmu.edu/the-dynamic-window-approach-to-collision-avoidance) · 1997　在速度空间区分短时间可达的候选和能在障碍前停下的候选，再看目标方向与通行空间怎样参与评分。
+
+[按问题对照阅读](../../paper-guide.md#papers-task-navigation)
 
 ## 前置知识
 

@@ -1,4 +1,5 @@
 ---
+title: "外参拟合先问数据能约束哪些自由度"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 只对齐一个点，很多旋转和平移组合都能让这个点重合；低残差不一定表示外参被唯一确定。
 </div>
+
+[范式论文 · 2013 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-calibration-extrinsic-observability)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；每行是一对已知对应点。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;逐对点比较得到平移&quot;,&quot;caption&quot;:&quot;教学示意，非实测；每行是一对已知对应点。&quot;,&quot;values&quot;:[[0,0,0.5,0.2],[1,0,1.5,0.2],[0,1,0.5,1.2]],&quot;row_labels&quot;:[&quot;对应点 1&quot;,&quot;对应点 2&quot;,&quot;对应点 3&quot;],&quot;column_labels&quot;:[&quot;C 中 x&quot;,&quot;C 中 y&quot;,&quot;B 中 x&quot;,&quot;B 中 y&quot;],&quot;note&quot;:&quot;所有格子单位 m；第三列减第一列、第四列减第二列得到平移观测。&quot;}"></div>
+
 - 每行两组坐标不同，却描述同一个标定点，而非两个不同目标。
 - 图假定旋转已知为零，不能据此跳过真实手眼标定中的旋转估计。
 
@@ -118,6 +123,37 @@ hide:
 三次 y 差为 0.2、0.2、0.5 m，均值变成 0.3 m，其他点也会被系统性带偏；应先检查对应关系。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2013</p>
+
+## 6 · 带着问题读论文
+
+[Unified temporal and spatial calibration for multi-sensor systems ↗](https://doi.org/10.1109/IROS.2013.6696514)
+
+**原文看哪里**　对比先估时间差再求外参与联合估计，观察连续时间轨迹怎样把不同时间戳的测量放进同一问题。
+
+<div class="field-task"><b>迁移练习</b><p>先仅保留二维算例中的一对对应点，尝试两种旋转并调整平移使点重合。加回第二个不同位置的点后，哪一种自由度被约束了？</p></div>
+
+**结论边界**　联合优化仍需足够丰富的运动。静止时，改变时间偏移可能完全不改变预测。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Compare sequential and joint estimation of time offsets and extrinsics. Trace how a continuous-time trajectory connects measurements stamped at different times.
+
+**Try**　Keep one 2D point correspondence and fit a translation for each of two rotations. Add a second distinct correspondence. Which freedom disappears?
+
+**Scope**　Joint estimation still requires informative motion. At rest, changing the time offset may leave predictions identical.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-system-calibration-synchronization)
 
 </section>
 

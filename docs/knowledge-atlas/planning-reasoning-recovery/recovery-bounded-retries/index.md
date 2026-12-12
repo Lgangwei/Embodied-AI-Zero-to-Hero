@@ -1,4 +1,5 @@
 ---
+title: "恢复要有预算和退出状态"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 不停重试可能只是重复失败，也可能让风险持续累积。
 </div>
+
+[范式论文 · 2022 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-recovery-bounded-retries)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学计数与停止逻辑。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;恢复预算如何结束循环&quot;,&quot;caption&quot;:&quot;教学计数与停止逻辑。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;定位失败&quot;,&quot;detail&quot;:&quot;原因：未看到目标&quot;},{&quot;label&quot;:&quot;重感知1&quot;,&quot;detail&quot;:&quot;0.8 s，仍失败&quot;},{&quot;label&quot;:&quot;重感知2&quot;,&quot;detail&quot;:&quot;累计1.6 s&quot;},{&quot;label&quot;:&quot;预算退出&quot;,&quot;detail&quot;:&quot;次数2/2，报告失败&quot;}]}"></div>
+
 - 退出由次数上限触发，而不是等待总时间全部耗完。
 - 预算设置只是软件合同，不等价于硬件风险分析。
 
@@ -107,6 +112,37 @@ hide:
 只有新任务或明确复位流程定义允许时才行；不要无条件清除未处理的故障状态。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2022</p>
+
+## 6 · 带着问题读论文
+
+[Inner Monologue: Embodied Reasoning through Planning with Language Models ↗](https://arxiv.org/abs/2207.05608)
+
+**原文看哪里**　顺着一次失败案例，区分任务指令、场景描述和成功反馈。检查环境反馈如何改变下一次规划。
+
+<div class="field-task"><b>迁移练习</b><p>在失败分支加入两次重试预算。画出观测无变化时转向重新定位或结束的条件。</p></div>
+
+**结论边界**　反馈可以改变规划，但成功检测本身也会出错。下面的时间窗和重试预算是课程设计练习。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow a failure example. Separate the instruction, scene description and success feedback, then see how feedback changes the next plan.
+
+**Try**　Give the failure branch two retries. Draw the point where unchanged observations lead to relocalization or termination.
+
+**Scope**　Feedback may change a plan even when a detector is wrong. The timing and retry rules below are design exercises.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-planning-reasoning-recovery)
 
 </section>
 

@@ -1,4 +1,5 @@
 ---
+title: "失败运行和计算预算不能从报告中消失"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 只展示跑完的训练，会隐藏方法经常崩溃或预算超限的事实。
 </div>
+
+[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-statistics-negative-runs)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学完成标志与合法评测存在性。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;分数与运行状态分别记录&quot;,&quot;caption&quot;:&quot;教学完成标志与合法评测存在性。&quot;,&quot;values&quot;:[[1,1],[1,1],[1,1],[1,1],[0,0]],&quot;row_labels&quot;:[&quot;运行1&quot;,&quot;运行2&quot;,&quot;运行3&quot;,&quot;运行4&quot;,&quot;运行5&quot;],&quot;column_labels&quot;:[&quot;训练完成&quot;,&quot;有合法分数&quot;],&quot;note&quot;:&quot;0表示状态未满足，不是任务分数0；运行5分数保持null。&quot;}"></div>
+
 - 最后一行揭示条件均分省略的运行状态。
 - 该矩阵不显示崩溃原因，原因与预算需要日志佐证。
 
@@ -120,6 +125,37 @@ hide:
 要记录并解释外部原因；是否重跑按预定规则处理，原始失败记录不能消失。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2017</p>
+
+## 6 · 带着问题读论文
+
+[Deep Reinforcement Learning that Matters ↗](https://arxiv.org/abs/1709.06560)
+
+**原文看哪里**　对照种子、超参数和实现差异引起的性能变化。先记下比较预算，再判断分数差距能否归因于算法。
+
+<div class="field-task"><b>迁移练习</b><p>列出每次训练的预算、种子、退出原因和得分。比较只报最佳运行与报告所有运行能回答的问题。</p></div>
+
+**结论边界**　下面的双因素试验与多重选择练习是研究设计示例，具体数字来自课程。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Inspect variation due to seeds, hyperparameters and implementations. Compare budgets before attributing score gaps to algorithms.
+
+**Try**　Record budget, seed, exit reason and score per run. Contrast what the best run and the full set allow you to conclude.
+
+**Scope**　The two-factor and repeated-selection exercises below use course examples.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-eval-statistics-ablations)
 
 </section>
 

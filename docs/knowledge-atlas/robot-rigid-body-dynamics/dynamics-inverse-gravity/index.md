@@ -1,4 +1,5 @@
 ---
+title: "逆动力学先问需要什么力，再核对能否提供"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 向上加速的命令需要同时克服重力；只按质量乘目标加速度，会漏掉持续向下的载荷。
 </div>
+
+[范式论文 · 1980 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-dynamics-inverse-gravity)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；柱均表示力的大小，方向由标签和正文规定。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;重力与加速需求共同组成执行力&quot;,&quot;caption&quot;:&quot;教学示意，非实测；柱均表示力的大小，方向由标签和正文规定。&quot;,&quot;labels&quot;:[&quot;向下重力&quot;,&quot;额外向上净力&quot;,&quot;所需向上执行力&quot;],&quot;values&quot;:[19.62,2,21.62],&quot;axis_label&quot;:&quot;力的大小 (N)&quot;,&quot;note&quot;:&quot;第三根等于前两根大小之和；不是把三种力同向叠加。&quot;}"></div>
+
 - 21.62 N 中大部分用于平衡重力，只有 2 N 用于所需加速。
 - 图未计入摩擦、接触和执行延迟，真实需求可能不同。
 
@@ -118,6 +123,37 @@ hide:
 不能；最大净加速度为 (20-19.62)/2=0.19 m/s²，低于 1 m/s²。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1980</p>
+
+## 6 · 带着问题读论文
+
+[On-Line Computational Scheme for Mechanical Manipulators ↗](https://doi.org/10.1115/1.3149599)
+
+**原文看哪里**　沿牛顿–欧拉递推画两组箭头，先从基座向外传速度和加速度，再从末端向内传力和力矩。
+
+<div class="field-task"><b>迁移练习</b><p>把 2 kg 负载从匀速上升改成向上加速 1 m/s²，分开计算重力项与惯性项。若执行器上限为 20 N，实际能达到多大加速度？</p></div>
+
+**结论边界**　算出的关节力矩是模型要求值。电机能否在当前转速下持续输出仍须另查。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Draw both Newton–Euler passes. Propagate motion from base to tip, then forces and moments back to the base.
+
+**Try**　Switch a 2 kg load from steady ascent to 1 m/s² upward acceleration. Separate gravity from inertia. What acceleration is attainable with a 20 N force limit?
+
+**Scope**　The calculated joint torque is a model requirement. Sustained output at the current motor speed needs independent verification.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-robot-rigid-body-dynamics)
 
 </section>
 

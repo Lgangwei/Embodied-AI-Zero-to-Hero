@@ -1,4 +1,5 @@
 ---
+title: "点要加平移，自由向量不加"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 把相机位置转换给机器人时需要原点偏移；把风向或两点之间的位移换坐标时，原点不该改变向量。
 </div>
+
+[范式论文 · 2018 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-frames-point-versus-vector)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；R 与 t 在两栏完全相同。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;相同两个数字，不同几何语义&quot;,&quot;caption&quot;:&quot;教学示意，非实测；R 与 t 在两栏完全相同。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;点 p&quot;,&quot;lines&quot;:[&quot;齐次末项 1&quot;,&quot;(1,0) → (2,2) m&quot;,&quot;旋转并加原点位置&quot;]},{&quot;title&quot;:&quot;自由位移 d&quot;,&quot;lines&quot;:[&quot;齐次末项 0&quot;,&quot;(1,0) → (0,1) m&quot;,&quot;只改变坐标方向&quot;]}]}"></div>
+
 - 差异不是浮点误差，而是齐次末项与对象语义不同。
 - 这里讨论刚体坐标变换，非刚性缩放下的法向变换不能直接照搬。
 
@@ -107,6 +112,37 @@ hide:
 不改变；相减时 t 消掉，再由旋转保持位移范数。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2018</p>
+
+## 6 · 带着问题读论文
+
+[A micro Lie theory for state estimation in robotics ↗](https://arxiv.org/abs/1812.01537)
+
+**原文看哪里**　从附录 D 的 SE(3) 刚体运动入手，依次写出位姿、逆、复合和对点的作用。再把同一过程画成坐标系之间的箭头。
+
+<div class="field-task"><b>迁移练习</b><p>任取两个相机坐标点，用同一位姿分别变换后再相减。把结果与仅旋转原始差向量作比较，从算式中圈出抵消的平移项。</p></div>
+
+**结论边界**　本课固定列向量，并把 T_AB 读作从 B 到 A。平面算例保留旋转与平移的顺序，省略三维中其余自由度。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Start with SE(3) in Appendix D. Write a pose, its inverse, a composition and the action on a point, then draw the corresponding arrows between frames.
+
+**Try**　Transform two camera-frame points by the same pose and subtract them. Compare the result with rotating their original difference alone. Circle the translations that cancel.
+
+**Scope**　This course uses column vectors and reads T_AB as B to A. The planar example preserves the order of rotation and translation with fewer degrees of freedom.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-robot-coordinate-frames)
 
 </section>
 

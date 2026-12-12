@@ -1,4 +1,5 @@
 ---
+title: "多模态：维度对齐之后还要语义对齐"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 相机特征和文字特征来自不同编码器，能拼成同一矩阵只是融合的第一步。
 </div>
+
+[范式论文 · 2023 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-transformer-multimodal-projection)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学融合结构；并非所有VLA都按此方式拼接。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;投影后拼接的形状账本&quot;,&quot;caption&quot;:&quot;教学融合结构；并非所有VLA都按此方式拼接。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;视觉2×3&quot;,&quot;detail&quot;:&quot;投影3×4→2×4&quot;},{&quot;label&quot;:&quot;文本3×4&quot;,&quot;detail&quot;:&quot;保留共同隐藏维4&quot;},{&quot;label&quot;:&quot;序列5×4&quot;,&quot;detail&quot;:&quot;沿token轴拼接&quot;}],&quot;edges&quot;:[{&quot;from&quot;:0,&quot;to&quot;:2,&quot;label&quot;:&quot;2个视觉token&quot;},{&quot;from&quot;:1,&quot;to&quot;:2,&quot;label&quot;:&quot;3个文本token&quot;}]}"></div>
+
 - 两路输入汇入同一隐藏维，token数量相加。
 - 箭头只表达计算接口，不证明视觉对象与指令已正确关联。
 
@@ -107,6 +112,37 @@ hide:
 不一定；常见设计增加视觉token数量N_v，隐藏维可以不变，具体看编码与融合接口。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2023</p>
+
+## 6 · 带着问题读论文
+
+[PaLM-E: An Embodied Multimodal Language Model ↗](https://arxiv.org/abs/2303.03378)
+
+**原文看哪里**　查找 Token embedding space，沿传感器输入、连续向量、与词嵌入交错的序列追踪数据流。
+
+<div class="field-task"><b>迁移练习</b><p>将两个视觉词元投到四维，与三个文本词元拼接。打乱图文配对后再查形状，解释为何语义可能已错位。</p></div>
+
+**结论边界**　多模态输入能支持文本推理与规划。语言输出还需要执行接口才能驱动机器人。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Find Token embedding space. Trace sensor observations into continuous vectors interleaved with word embeddings.
+
+**Try**　Project two visual tokens to four dimensions and join three text tokens. Shuffle image–text pairings and explain why shapes still match.
+
+**Scope**　Multimodal inputs support language reasoning and planning. Text output still needs an execution interface.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-transformers-multimodal)
 
 </section>
 

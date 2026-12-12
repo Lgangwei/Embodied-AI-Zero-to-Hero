@@ -58,6 +58,8 @@ Dexterity, retargeting, and teleoperation · 本页拆成 **4 个小知识点**�
 <figcaption>教学标量二次目标，不是实测手部结果。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;目标与平滑项共同决定解&quot;,&quot;caption&quot;:&quot;教学标量二次目标，不是实测手部结果。&quot;,&quot;labels&quot;:[&quot;上一角&quot;,&quot;优化角&quot;,&quot;目标角&quot;],&quot;values&quot;:[0.4,0.9333,1.2],&quot;axis_label&quot;:&quot;关节角（rad）&quot;,&quot;note&quot;:&quot;目标权重2，平滑权重1；未加入实际手部几何。&quot;}"></div>
+
 - 中间柱位于两目标之间，位置由权重而不是简单等分决定。
 - 图不证明指尖几何匹配；必须回到机器人FK验证。
 
@@ -92,6 +94,10 @@ Dexterity, retargeting, and teleoperation · 本页拆成 **4 个小知识点**�
 1.2 rad，前提是仍满足关节约束；真实多关节问题可能存在多个解。
 
 </details>
+
+**范式论文 · 2025**　[DexMachina: Functional Retargeting for Bimanual Dexterous Manipulation ↗](https://arxiv.org/abs/2505.24853)
+
+为双手开盒列出指尖误差和盒盖角度误差。构造指尖轨迹接近示范、盒盖却没有转动的反例。 [查看导读与适用范围](../dex-retarget-objective/index.md#lesson-paper)
 
 **原始资料：**[Dex Retargeting 作者代码](https://github.com/dexsuite/dex-retargeting)
 
@@ -129,6 +135,8 @@ Dexterity, retargeting, and teleoperation · 本页拆成 **4 个小知识点**�
 <figcaption>教学候选准入检查。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;单关节合法与整体合法分开&quot;,&quot;caption&quot;:&quot;教学候选准入检查。&quot;,&quot;values&quot;:[[0,0],[1,1]],&quot;row_labels&quot;:[&quot;原目标&quot;,&quot;逐项clip后&quot;],&quot;column_labels&quot;:[&quot;关节1在界内&quot;,&quot;关节2在界内&quot;],&quot;note&quot;:&quot;矩阵只显示限位；自碰撞没有被这两列证明。&quot;}"></div>
+
 - 第二行全为1仅表示限位通过。
 - 图刻意没有自碰撞列，提醒读者证据缺失不能当通过。
 
@@ -162,6 +170,10 @@ Dexterity, retargeting, and teleoperation · 本页拆成 **4 个小知识点**�
 不宜；需要记录修正与残差，否则模型可能学习被破坏的动作语义。
 
 </details>
+
+**范式论文 · 2025**　[SPIDER: Scalable Physics-Informed Dexterous Retargeting ↗](https://arxiv.org/abs/2511.09484)
+
+给两条几何误差相近的轨迹增加接触与物体跟踪检查。找出第一帧穿透、滑移或丢失接触的位置。 [查看导读与适用范围](../dex-constraint-projection/index.md#lesson-paper)
 
 **原始资料：**[Dex Retargeting 作者代码](https://github.com/dexsuite/dex-retargeting) · [MIT Manipulation：Motion Planning](https://manipulation.mit.edu/trajectories.html)
 
@@ -198,6 +210,8 @@ Dexterity, retargeting, and teleoperation · 本页拆成 **4 个小知识点**�
 </picture>
 <figcaption>教学一阶递推，连线仅辅助读离散样本。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;平滑阶跃的跟随代价&quot;,&quot;caption&quot;:&quot;教学一阶递推，连线仅辅助读离散样本。&quot;,&quot;x_label&quot;:&quot;更新次数（步）&quot;,&quot;y_label&quot;:&quot;角度（rad）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;原始目标&quot;,&quot;points&quot;:[[0,0],[1,1],[2,1],[3,1],[4,1]]},{&quot;label&quot;:&quot;α=0.2输出&quot;,&quot;points&quot;:[[0,0],[1,0.2],[2,0.36],[3,0.488],[4,0.5904]]}]}"></div>
 
 - 输出逐步靠近目标，不能只比较曲线是否光滑。
 - 横轴是更新次数；换成真实时间还需要采样周期。
@@ -241,6 +255,10 @@ Dexterity, retargeting, and teleoperation · 本页拆成 **4 个小知识点**�
 
 </details>
 
+**范式论文 · 2023**　[AnyTeleop: A General Vision-Based Dexterous Robot Arm-Hand Teleoperation System ↗](https://arxiv.org/abs/2307.04577)
+
+对同一段捏合信号改变平滑系数，记录静止抖动和指尖首次闭合的时刻。两项指标会同时改善吗？ [查看导读与适用范围](../dex-filter-lag/index.md#lesson-paper)
+
 **原始资料：**[Dex Retargeting 作者代码](https://github.com/dexsuite/dex-retargeting)
 
 <a id="dex-end-to-end-latency"></a>
@@ -277,6 +295,8 @@ Dexterity, retargeting, and teleoperation · 本页拆成 **4 个小知识点**�
 <figcaption>教学串行预算，不是硬件测量。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;30 ms由哪些阶段组成&quot;,&quot;caption&quot;:&quot;教学串行预算，不是硬件测量。&quot;,&quot;unit&quot;:&quot;ms&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;采集&quot;,&quot;start&quot;:0,&quot;end&quot;:8},{&quot;label&quot;:&quot;重定向&quot;,&quot;start&quot;:8,&quot;end&quot;:12},{&quot;label&quot;:&quot;传输&quot;,&quot;start&quot;:12,&quot;end&quot;:18},{&quot;label&quot;:&quot;执行响应&quot;,&quot;start&quot;:18,&quot;end&quot;:30}],&quot;note&quot;:&quot;零点为曝光开始；本例假设无阶段重叠、无额外排队。&quot;}"></div>
+
 - 最短的求解段不能代表整条时间线。
 - 流水线重叠时不能照搬串行相加，应改用真实起止时间戳。
 
@@ -312,6 +332,10 @@ Dexterity, retargeting, and teleoperation · 本页拆成 **4 个小知识点**�
 28 ms，只减少2 ms；其余瓶颈没有改变。
 
 </details>
+
+**范式论文 · 2023**　[AnyTeleop: A General Vision-Based Dexterous Robot Arm-Hand Teleoperation System ↗](https://arxiv.org/abs/2307.04577)
+
+在曝光、姿态估计完成、重定向完成、执行器响应四处打时间戳。算出只报告求解时间漏掉了多少。 [查看导读与适用范围](../dex-end-to-end-latency/index.md#lesson-paper)
 
 **原始资料：**[ROS REP-103：单位与坐标约定](https://github.com/ros-infrastructure/rep/blob/master/rep-0103.rst)
 

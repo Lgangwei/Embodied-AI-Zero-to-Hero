@@ -24,6 +24,10 @@ def _render_node(node: dict, *, zh: bool) -> str:
     path = node.get("path")
     children = node.get("children") or []
     anchor = f' id="{escape(node["id"])}"' if node.get("id") else ""
+    if node.get("reading"):
+        anchor += f' id="read-{escape(node["reading"])}" data-reading="{escape(node["reading"])}"'
+    if node.get("alias"):
+        anchor += f' data-alias="{escape(node["alias"])}"'
     opening = f'<li class="project-tree__node"{anchor} markdown="block">'
     if not children:
         content = (
@@ -67,9 +71,9 @@ def render_site_tree(root_title: str, branches: list[dict], *, zh: bool) -> str:
         return ""
 
     instruction = (
-        "点击「＋」展开下一级。窄屏可在图内左右滑动。"
+        "点击「＋」展开下一级并查看对应论文。手机上可左右滑动。"
         if zh
-        else "Select + to expand a branch. Scroll inside the map on a narrow screen."
+        else "Select + to explore a branch and its papers. Swipe across on mobile."
     )
     region_label = "可展开的课程地图" if zh else "Expandable curriculum map"
     return "\n".join(

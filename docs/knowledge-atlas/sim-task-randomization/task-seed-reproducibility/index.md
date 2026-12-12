@@ -1,4 +1,5 @@
 ---
+title: "种子：复现采样不等于复现整个系统"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 相同seed有助于重用相同初态，但不同库、线程和环境版本仍可能改变运行。
 </div>
+
+[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-task-seed-reproducibility)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学评估索引，不是成功率表。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;配对初态让策略比较更可控&quot;,&quot;caption&quot;:&quot;教学评估索引，不是成功率表。&quot;,&quot;values&quot;:[[0.2,0.3,0.4],[0.2,0.3,0.4]],&quot;row_labels&quot;:[&quot;策略A&quot;,&quot;策略B&quot;],&quot;column_labels&quot;:[&quot;回合1&quot;,&quot;回合2&quot;,&quot;回合3&quot;],&quot;note&quot;:&quot;单元为初始位置m；同一列使用相同起点，不表示两策略输出相同。&quot;}"></div>
+
 - 先按列比较初态是否一致，再比较策略结果。
 - 相同初态控制了一个因素，不能控制全部计算与物理随机性。
 
@@ -117,6 +122,37 @@ hide:
 可能；生成器状态已向前推进，说明实际采样轨迹比seed字符串更具体。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2017</p>
+
+## 6 · 带着问题读论文
+
+[Deep Reinforcement Learning that Matters ↗](https://arxiv.org/abs/1709.06560)
+
+**原文看哪里**　读 Random Seeds and Trials，观察相同超参数下，两组不同种子的学习曲线能相差多大。
+
+<div class="field-task"><b>迁移练习</b><p>让两个策略共享初态清单，但分别记录训练种子。将同一策略跨种子的波动与两个策略之间的差距并排画出。</p></div>
+
+**结论边界**　不同种子展示运行间变异，单一种子也无法固定整个软件与硬件栈。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Read Random Seeds and Trials. Compare learning curves from different seed groups with identical hyperparameters.
+
+**Try**　Give both policies the same reset list and log training seeds separately. Plot within-policy spread next to the gap between policies.
+
+**Scope**　Seed variation estimates run-to-run spread. A fixed seed alone cannot freeze the full software and hardware stack.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-sim-task-randomization)
 
 </section>
 

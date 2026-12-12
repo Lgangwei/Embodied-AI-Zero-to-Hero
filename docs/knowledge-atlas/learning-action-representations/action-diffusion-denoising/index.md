@@ -1,4 +1,5 @@
 ---
+title: "扩散动作：逐步去噪得到一个动作序列"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 动作分布有多种合理解时，模型可以从噪声开始，在观测条件下逐步生成一条候选序列。
 </div>
+
+[范式论文 · 2023 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-action-diffusion-denoising)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学算术，不是完整扩散采样器或实际动作轨迹。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;一次示意去噪的数值账本&quot;,&quot;caption&quot;:&quot;教学算术，不是完整扩散采样器或实际动作轨迹。&quot;,&quot;values&quot;:[[0.8,-0.2],[0.6,-0.1],[0.5,-0.15]],&quot;row_labels&quot;:[&quot;当前向量&quot;,&quot;预测噪声&quot;,&quot;示意更新后&quot;],&quot;column_labels&quot;:[&quot;分量1&quot;,&quot;分量2&quot;],&quot;note&quot;:&quot;全部数值无量纲；第三行=第一行−0.5×第二行，仅解释更新方向。&quot;}"></div>
+
 - 逐列核对减去半个预测噪声后的数值。
 - 这三行不是三个机器人时刻，不能据此推断运动平滑性。
 
@@ -118,6 +123,37 @@ hide:
 不保证；需要相应采样器并验证质量与延迟，不能仅删除循环次数。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2023</p>
+
+## 6 · 带着问题读论文
+
+[Diffusion Policy: Visuomotor Policy Learning via Action Diffusion ↗](https://arxiv.org/abs/2303.04137)
+
+**原文看哪里**　沿条件去噪过程标出观测、带噪动作序列和网络预测的噪声。对照滚动时域控制，找到生成后实际执行的前缀。
+
+<div class="field-task"><b>迁移练习</b><p>在两步去噪草图旁单独画一条执行时间线。标出网络何时读入图像、何时更新整段动作、何时才发出首条命令。</p></div>
+
+**结论边界**　一次简化减法仅演示方向。完整采样还依赖噪声日程和更新系数。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace observations, noisy action sequences and predicted noise through conditional denoising. Locate the executed prefix in receding-horizon control.
+
+**Try**　Sketch two denoising iterations beside an execution timeline. Mark image conditioning, whole-sequence updates and the first command actually issued.
+
+**Scope**　A single subtraction illustrates direction only. Sampling also depends on the noise schedule and update coefficients.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-action-representations)
 
 </section>
 

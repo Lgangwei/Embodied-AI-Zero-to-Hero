@@ -1,4 +1,5 @@
 ---
+title: "求解器停止不等于任务成功"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 梯度很小可能因为在谷底，也可能站在山顶；返回 success 必须结合问题定义阅读。
 </div>
+
+[范式论文 · 2020 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-optimization-termination-evidence)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；稀疏点连线只是函数形状示意。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;零梯度也可能位于峰顶&quot;,&quot;caption&quot;:&quot;教学示意，非实测；稀疏点连线只是函数形状示意。&quot;,&quot;x_label&quot;:&quot;x (无量纲)&quot;,&quot;y_label&quot;:&quot;损失 (无量纲)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;(x²-1)²&quot;,&quot;points&quot;:[[-1.5,1.5625],[-1,0],[-0.5,0.5625],[0,1],[0.5,0.5625],[1,0],[1.5,1.5625]]}]}"></div>
+
 - 中心 x=0 两侧都有更小值，虽然该点梯度恰好为零。
 - 图仅覆盖一维函数，不能代替高维优化的系统诊断。
 
@@ -122,6 +127,37 @@ hide:
 不一定；约束最优可以位于边界，需检查可行方向和约束最优性，而非套无约束梯度等零条件。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2020</p>
+
+## 6 · 带着问题读论文
+
+[OSQP: An Operator Splitting Solver for Quadratic Programs ↗](https://web.stanford.edu/~boyd/papers/osqp.html)
+
+**原文看哪里**　从凸二次目标和线性约束读起，找到原始与对偶残差的停止判据，以及判别不可行的条件。
+
+<div class="field-task"><b>迁移练习</b><p>给一个关节同时设置至少 2 rad 和至多 1 rad 两条约束。找出论文如何报告不可行，再将它与达到迭代上限、抓取失败分成三类记录。</p></div>
+
+**结论边界**　求解状态针对写进模型的目标与约束。接触稳定性等未建模的要求仍要另行检查。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Start with the convex quadratic objective and linear constraints. Find the primal and dual stopping tests and the infeasibility checks.
+
+**Try**　Constrain one joint to be at least 2 rad and at most 1 rad. Find how the paper detects infeasibility, then log it separately from an iteration limit and a failed grasp.
+
+**Scope**　Solver status concerns the stated objective and constraints. Unmodelled requirements such as contact stability require separate checks.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-math-optimization)
 
 </section>
 

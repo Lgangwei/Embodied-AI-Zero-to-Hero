@@ -1,4 +1,5 @@
 ---
+title: "IK 先问可达，再问选择哪一个解"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 一个目标可能有两个肘部构型，也可能在机械臂内侧空洞中，任何迭代都碰不到。
 </div>
+
+[范式论文 · 1955 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-kinematics-ik-reachability)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；第二支角度为近似值。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;两个关节解对应同一末端&quot;,&quot;caption&quot;:&quot;教学示意，非实测；第二支角度为近似值。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;肘部支路 1&quot;,&quot;lines&quot;:[&quot;q1=0°&quot;,&quot;q2=90°&quot;,&quot;末端 (1,0.7) m&quot;]},{&quot;title&quot;:&quot;肘部支路 2&quot;,&quot;lines&quot;:[&quot;q1≈69.984°&quot;,&quot;q2=-90°&quot;,&quot;末端 (1,0.7) m&quot;]}]}"></div>
+
 - 末端位置相同不能说明关节状态相同，解的分支需要明确选择。
 - 图只针对位置任务，若额外指定末端朝向，解集可能缩小或消失。
 
@@ -107,6 +112,37 @@ hide:
 r=0.2 m 小于最短可达半径 |1-0.7|=0.3 m，落在内侧空洞；增加迭代次数无济于事。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1955</p>
+
+## 6 · 带着问题读论文
+
+[A Kinematic Notation for Lower-Pair Mechanisms Based on Matrices ↗](https://doi.org/10.1115/1.4011045)
+
+**原文看哪里**　沿相邻连杆的坐标系逐段跟踪矩阵乘积，找出转动关节的变量在哪一步进入末端位姿。
+
+<div class="field-task"><b>迁移练习</b><p>把肘上和肘下两组解分别代回正运动学，核对末端位置，再比较末端朝向。只给位置时能选定唯一解吗？</p></div>
+
+**结论边界**　连杆坐标系的选取会改变参数表。比较两张表前，先统一基座与工具坐标系。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow the product of adjacent frame transforms. Locate where a revolute joint variable enters the end pose.
+
+**Try**　Substitute the elbow-up and elbow-down solutions into forward kinematics. Compare tip positions and orientations. Does position alone select one solution?
+
+**Scope**　Different frame assignments give different parameter tables. Align base and tool frames before comparing them.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-robot-kinematics)
 
 </section>
 

@@ -1,4 +1,5 @@
 ---
+title: "归一化统计：只能从训练集学习"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 测试集均值看似只是一个数，也会把未来分布信息提前透露给训练流程。
 </div>
+
+[范式论文 · 2022 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-data-train-only-normalization)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>μ=1 m、σ=1 m的教学线性变换。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;固定训练统计量的映射&quot;,&quot;caption&quot;:&quot;μ=1 m、σ=1 m的教学线性变换。&quot;,&quot;x_label&quot;:&quot;原始位置（m）&quot;,&quot;y_label&quot;:&quot;归一化值（无量纲）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;z=x−1&quot;,&quot;points&quot;:[[0,-1],[1,0],[2,1],[4,3]]}]}"></div>
+
 - 测试位置4 m仍使用相同直线而不是另建一条映射。
 - 归一化不把未见输入变成已见数据，也不保证泛化。
 
@@ -119,6 +124,37 @@ hide:
 x=zσ+μ=1.5 m，必须使用同一套μ和σ。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2022</p>
+
+## 6 · 带着问题读论文
+
+[Leakage and the Reproducibility Crisis in ML-based Science ↗](https://arxiv.org/abs/2207.07048)
+
+**原文看哪里**　查找文中的泄漏分类，分别追踪样本相关性和预处理统计量如何让测试信息进入训练。
+
+<div class="field-task"><b>迁移练习</b><p>先用训练值 0、2 m 算均值和标准差，再混入一个极端测试值。比较同一训练样本在两种归一化下的位置。</p></div>
+
+**结论边界**　文章跨多个科学领域。机器人回合、相机和场景的分组方案要依据实际泛化问题确定。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Use the leakage taxonomy to trace two routes from test to training data, dependence among examples and shared preprocessing statistics.
+
+**Try**　Fit scaling on 0 and 2 m, then include an extreme test value. Compare the normalized value of the same training sample.
+
+**Scope**　The survey spans scientific domains. Group robot episodes, cameras or scenes according to the specific generalization question.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-data-quality-splits)
 
 </section>
 

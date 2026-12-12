@@ -1,4 +1,5 @@
 ---
+title: "世界模型与预测 rollout"
 hide:
   - toc
 ---
@@ -100,6 +101,14 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [Learning Latent Dynamics for Planning from Pixels ↗](https://arxiv.org/abs/1811.04551) · 2018　沿 PlaNet 的观测更新与隐空间预测两条路径追踪状态。阅读规划伪代码，找出候选动作序列如何评分，以及实际返回哪一步。
+- [Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models ↗](https://arxiv.org/abs/1805.12114) · 2018　在 PETS 中区分单个概率模型输出的分布与多个模型之间的分歧，追踪采样轨迹如何进入规划。
+- [Unleashing Large-Scale Video Generative Pre-training for Visual Robot Manipulation ↗](https://arxiv.org/abs/2312.13139) · 2023　对照 GR-1 的语言、历史图像与机器人状态输入，分别找到未来图像和动作两个预测输出。
+
+[按问题对照阅读](../../paper-guide.md#papers-planning-world-models)
 
 ## 前置知识
 

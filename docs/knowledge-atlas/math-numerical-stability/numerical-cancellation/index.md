@@ -1,4 +1,5 @@
 ---
+title: "数学等价的运算顺序，浮点结果可能不同"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 把很小的修正加到很大的坐标上，修正可能小到无法被该精度表示。
 </div>
+
+[范式论文 · 1991 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-numerical-cancellation)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；对应 IEEE 754 float64 示例。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;两种顺序留下不同结果&quot;,&quot;caption&quot;:&quot;教学示意，非实测；对应 IEEE 754 float64 示例。&quot;,&quot;labels&quot;:[&quot;先加小数再相减&quot;,&quot;先相减再加小数&quot;],&quot;values&quot;:[0,1],&quot;axis_label&quot;:&quot;结果 (无量纲)&quot;,&quot;note&quot;:&quot;差异来自舍入；不是不同随机种子的统计波动。&quot;}"></div>
+
 - 零结果不是证明修正为零，而是它在第一种顺序中被舍入丢失。
 - 换成不同精度或数值尺度，具体结果可能改变。
 
@@ -117,6 +122,37 @@ hide:
 不能；问题在数值表示与运算顺序。应改变尺度、算法或精度，而不是变量名称。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1991</p>
+
+## 6 · 带着问题读论文
+
+[What Every Computer Scientist Should Know About Floating-Point Arithmetic ↗](https://docs.oracle.com/cd/E19059-01/stud.10/819-0499/ncg_goldberg.html)
+
+**原文看哪里**　先读舍入误差，再看相消的例子，区分相减之前已丢失的有效位和相减后暴露出来的误差。
+
+<div class="field-task"><b>迁移练习</b><p>按 float64 的精度估计 10¹⁶ 附近相邻可表示数的间隔。在 (10¹⁶ + 1) − 10¹⁶ 中，标出 1 首次丢失的位置，再改变括号验证。</p></div>
+
+**结论边界**　此链接为经授权编辑的论文重印本。具体舍入结果还取决于精度、舍入模式和求值顺序。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Read the discussion of rounding, then the cancellation examples. Separate information lost before a subtraction from error exposed by that subtraction.
+
+**Try**　Estimate the float64 spacing near 10¹⁶. Mark where the 1 is first lost in (10¹⁶ + 1) − 10¹⁶, then regroup the expression to test your explanation.
+
+**Scope**　This is an authorized edited reprint. Actual rounding depends on precision, rounding mode and evaluation order.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-math-numerical-stability)
 
 </section>
 

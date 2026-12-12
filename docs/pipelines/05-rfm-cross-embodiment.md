@@ -1,5 +1,7 @@
 # 机器人基础模型与跨本体 / Robot Foundation Models and Cross-embodiment
 
+[Open X-Embodiment / RT-X](https://arxiv.org/abs/2310.08864) · [论文导读与练习](../paper-guide.md#papers-lab-05-rfm-cross-embodiment) · [Paper guide and exercise](../paper-guide-en.md#papers-lab-05-rfm-cross-embodiment)
+
 <a id="learn-english-contract" data-tree-zh="英文合同"></a>
 
 ## English contract

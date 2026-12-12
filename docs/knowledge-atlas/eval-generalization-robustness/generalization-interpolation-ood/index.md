@@ -1,4 +1,5 @@
 ---
+title: "范围内插值与范围外外推分开报告"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 模型在已见变化范围内表现好，并不能推出范围外也可靠。
 </div>
+
+[范式论文 · 2024 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-generalization-interpolation-ood)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学单因素支持范围，线段只标区间。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;测试点相对训练范围的位置&quot;,&quot;caption&quot;:&quot;教学单因素支持范围，线段只标区间。&quot;,&quot;x_label&quot;:&quot;物体质量（kg）&quot;,&quot;y_label&quot;:&quot;标记层（无单位）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;训练范围&quot;,&quot;points&quot;:[[0.8,1],[1.2,1]]},{&quot;label&quot;:&quot;测试位置&quot;,&quot;points&quot;:[[1,0],[1.5,0]]}]}"></div>
+
 - 上方线段是训练区间，下方两个点分别在其内外。
 - 下方连线不表示存在连续测试结果，图也未展示成功率。
 
@@ -119,6 +124,37 @@ hide:
 不能这样认定；需要检验联合分布以及参数交互效应。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2024</p>
+
+## 6 · 带着问题读论文
+
+[THE COLOSSEUM: A Benchmark for Evaluating Generalization for Robotic Manipulation ↗](https://arxiv.org/abs/2402.08191)
+
+**原文看哪里**　从环境扰动轴中选一个，跟踪标准场景和扰动场景如何配对，再读不同任务的性能变化。
+
+<div class="field-task"><b>迁移练习</b><p>将训练位置范围标在一条轴上，分别放置范围内的新位置和范围外的位置，给两组结果分栏。</p></div>
+
+**结论边界**　仿真扰动轴限定了可检验的变化。结论仍取决于所用场景、模型和评测协议。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Choose a variation axis. Trace how standard and perturbed scenes are compared and inspect the differences across tasks.
+
+**Try**　Draw the position range used for training. Place a new point inside and outside that range and report the groups separately.
+
+**Scope**　The simulated variations bound the test. Results depend on the scenes, models and protocol.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-eval-generalization-robustness)
 
 </section>
 

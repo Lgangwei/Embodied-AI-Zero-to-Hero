@@ -1,4 +1,5 @@
 ---
+title: "报警之后的概率取决于基础发生率"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 传感器对故障很敏感，不代表每次报警都真的有故障；正常情况也可能贡献大量误报。
 </div>
+
+[范式论文 · 1989 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-probability-bayes-base-rate)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；1000 个假想案例的期望计数。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;报警群体里正常案例更多&quot;,&quot;caption&quot;:&quot;教学示意，非实测；1000 个假想案例的期望计数。&quot;,&quot;labels&quot;:[&quot;真报警&quot;,&quot;误报警&quot;],&quot;values&quot;:[80,180],&quot;axis_label&quot;:&quot;期望案例数 (个)&quot;,&quot;note&quot;:&quot;只画报警子集，共 260 个；未报警的 740 个不在图中。&quot;}"></div>
+
 - 后验的分母是两根柱之和，不是所有 1000 个案例。
 - 结论依赖假设的先验与误报率，换分布后需重新估计。
 
@@ -117,6 +122,37 @@ hide:
 反而下降：0.008/(0.008+0.198)≈3.9%；稀少故障更容易被正常案例的误报淹没。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1989</p>
+
+## 6 · 带着问题读论文
+
+[Using Occupancy Grids for Mobile Robot Perception and Navigation ↗](https://doi.org/10.1109/2.30720)
+
+**原文看哪里**　跟踪一格地图的占用概率如何随测距证据更新，区分观测的似然与更新后的占用概率。
+
+<div class="field-task"><b>迁移练习</b><p>把报警类比成栅格被判为占用。固定检出率 90% 和误报率 10%，将占用先验从 10% 降到 1%，分别算出一次阳性观测后的占用概率。</p></div>
+
+**结论边界**　本课的故障报警是二元贝叶斯推断练习，没有沿用原论文的传感器参数。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Track how range evidence updates one cell’s occupancy probability. Separate measurement likelihood from posterior occupancy.
+
+**Try**　Treat an alarm as a positive occupancy reading. Keep detection at 90% and false positives at 10%. Compute posterior occupancy for priors of 10% and 1%.
+
+**Scope**　The fault-alarm example is a binary Bayesian exercise with its own sensor parameters.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-math-probability-statistics)
 
 </section>
 

@@ -1,4 +1,5 @@
 ---
+title: "多解动作：平均两条好路线可能走向障碍"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 遇到障碍可以从左绕也可以从右绕，左右动作的平均值可能恰好指向障碍。
 </div>
+
+[范式论文 · 2023 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-bc-multimodal-actions)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学分布，不是实际避障数据。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;两种演示模式与空缺的中间动作&quot;,&quot;caption&quot;:&quot;教学分布，不是实际避障数据。&quot;,&quot;labels&quot;:[&quot;向左−0.1 m&quot;,&quot;中间0 m&quot;,&quot;向右+0.1 m&quot;],&quot;values&quot;:[0.5,0,0.5],&quot;axis_label&quot;:&quot;演示动作概率（无量纲）&quot;,&quot;note&quot;:&quot;均值是0 m，但该动作在教学演示分布中概率为零。&quot;}"></div>
+
 - 两端都有质量，中间没有，显示双峰结构。
 - 柱状概率不包含完整轨迹动力学，不能单独规划安全路线。
 
@@ -118,6 +123,37 @@ hide:
 未必；连续左右切换可能破坏路线一致性，需要合适的时间相关性或动作块设计。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2023</p>
+
+## 6 · 带着问题读论文
+
+[Diffusion Policy: Visuomotor Policy Learning via Action Diffusion ↗](https://arxiv.org/abs/2303.04137)
+
+**原文看哪里**　看第 4.1 节对多峰动作分布的分析，区分给定观测下的一组可行动作与这些动作的平均值。
+
+<div class="field-task"><b>迁移练习</b><p>把左右两条绕行标签画成直方图，标出均值和两个峰。分别沿三条路线检查哪一条穿过障碍。</p></div>
+
+**结论边界**　生成模型能表示多个模式，样本是否避开障碍仍需用任务约束来验证。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Read Section 4.1 on multimodal actions. Distinguish plausible alternatives for one observation from their average.
+
+**Try**　Plot the two detour labels, mark both peaks and their mean, then check each resulting path against the obstacle.
+
+**Scope**　A generator can represent several modes. Collision avoidance still needs a task-level check.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-behavior-cloning)
 
 </section>
 

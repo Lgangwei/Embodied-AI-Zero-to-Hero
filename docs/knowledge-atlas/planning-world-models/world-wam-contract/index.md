@@ -1,4 +1,5 @@
 ---
+title: "世界模型与WAM先看输入输出合同"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 相似名称不代表相同能力：预测未来的模块未必会输出机器人动作。
 </div>
+
+[范式论文 · 2023 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-world-wam-contract)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学接口，不表示所有WAM都采用同一架构。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;两种不同的模块合同&quot;,&quot;caption&quot;:&quot;教学接口，不表示所有WAM都采用同一架构。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;条件世界模型&quot;,&quot;lines&quot;:[&quot;输入：状态+候选动作&quot;,&quot;输出：未来状态分布&quot;,&quot;动作由其他模块选择&quot;]},{&quot;title&quot;:&quot;DreamZero式WAM&quot;,&quot;lines&quot;:[&quot;输入：观测+指令&quot;,&quot;输出：对齐视觉未来+动作&quot;,&quot;动作仍需本体解码&quot;]}]}"></div>
+
 - 先读动作在哪一侧：作为输入还是作为生成输出。
 - 图不能推导性能排名；联合生成也不自动保证物理一致性。
 
@@ -107,6 +112,37 @@ hide:
 不能；还缺少把视觉目标映射为可执行动作的求解与验证层。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2023</p>
+
+## 6 · 带着问题读论文
+
+[Unleashing Large-Scale Video Generative Pre-training for Visual Robot Manipulation ↗](https://arxiv.org/abs/2312.13139)
+
+**原文看哪里**　对照 GR-1 的语言、历史图像与机器人状态输入，分别找到未来图像和动作两个预测输出。
+
+<div class="field-task"><b>迁移练习</b><p>为 GR-1 和接收候选动作的预测模型各画一张输入输出图，标出动作在哪一端出现，谁能直接给出下一条命令。</p></div>
+
+**结论边界**　联合预测动作与图像并不自动提供一个能给任意候选动作打分的规划器。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Match the language, image history and robot-state inputs of GR-1 to its future-image and action predictions.
+
+**Try**　Diagram GR-1 and a predictor conditioned on candidate actions. Mark whether actions enter or leave each model and which can issue the next command.
+
+**Scope**　Joint action and image prediction does not automatically provide a planner that scores arbitrary candidate actions.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-planning-world-models)
 
 </section>
 

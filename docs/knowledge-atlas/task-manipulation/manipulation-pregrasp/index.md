@@ -1,4 +1,5 @@
 ---
+title: "抓取位姿与接近路径必须一起设计"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 手指在最终位置放得下，不代表能从当前位置安全伸进去。
 </div>
+
+[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-manipulation-pregrasp)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学一维接近路径，障碍中心线用第二条线标出。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;端点可行，中间仍穿障碍&quot;,&quot;caption&quot;:&quot;教学一维接近路径，障碍中心线用第二条线标出。&quot;,&quot;x_label&quot;:&quot;接近进度（0–1）&quot;,&quot;y_label&quot;:&quot;x位置（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;手部中心路径&quot;,&quot;points&quot;:[[0,0.3],[0.5,0.4],[1,0.5]]},{&quot;label&quot;:&quot;障碍中心线&quot;,&quot;points&quot;:[[0,0.4],[1,0.4]]}]}"></div>
+
 - 两线相交指出路径经过障碍中心；实际障碍还有0.02 m厚度。
 - 图只用点状手部演示，完整手指体积可能让碰撞更早发生。
 
@@ -120,6 +125,37 @@ hide:
 不能；速度改变时间，不改变这条路径穿过障碍的几何事实。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2017</p>
+
+## 6 · 带着问题读论文
+
+[Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics ↗](https://arxiv.org/abs/1703.09312)
+
+**原文看哪里**　追踪合成深度观测、候选平行夹爪抓取和解析质量标签，区分训练时如何生成标签与推理时如何给候选打分。
+
+<div class="field-task"><b>迁移练习</b><p>画出两个相同的终点抓姿，一条接近路径被桌沿挡住。说明候选打分后还缺哪项可行性检查。</p></div>
+
+**结论边界**　抓取评分针对给定夹爪和任务。完整的接近、搬运与释放仍需分别检查。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace synthetic depth observations, parallel-jaw grasps and analytic labels. Distinguish label generation from candidate scoring at inference.
+
+**Try**　Draw identical final grasps with one approach blocked by a table edge. What feasibility test is missing after scoring?
+
+**Scope**　A grasp score is tied to the gripper and task. Approach, transport and release need separate tests.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-task-manipulation)
 
 </section>
 

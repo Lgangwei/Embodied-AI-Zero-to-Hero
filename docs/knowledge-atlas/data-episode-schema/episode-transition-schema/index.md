@@ -1,4 +1,5 @@
 ---
+title: "转移记录：动作作用在哪两个状态之间"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 一行数组若没说明时间关系，很容易把上一条动作当成下一条动作的标签。
 </div>
+
+[范式论文 · 2021 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-episode-transition-schema)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>理想位移模型的教学转移。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;动作把当前观测连接到下一观测&quot;,&quot;caption&quot;:&quot;理想位移模型的教学转移。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;观测t&quot;,&quot;detail&quot;:&quot;x=0.20 m&quot;},{&quot;label&quot;:&quot;动作t&quot;,&quot;detail&quot;:&quot;位移+0.03 m&quot;},{&quot;label&quot;:&quot;观测t+1&quot;,&quot;detail&quot;:&quot;x=0.23 m&quot;}]}"></div>
+
 - 中间动作对应的是左右这对状态，而非任意相邻行。
 - 真实执行误差存在时，下一状态不必等于动作的简单相加。
 
@@ -107,6 +112,37 @@ hide:
 需要11个连续状态端点；若采用逐行存前后观测，会有重复存储，但时间关系不变。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2021</p>
+
+## 6 · 带着问题读论文
+
+[RLDS: an Ecosystem to Generate, Share and Use Datasets in Reinforcement Learning ↗](https://arxiv.org/abs/2111.02767)
+
+**原文看哪里**　看 Step 的字段说明。沿相邻两条记录找出当前观测、动作、奖励和下一观测，再对照 is_last 与 is_terminal。
+
+<div class="field-task"><b>迁移练习</b><p>画出位置从 0.20 m 到 0.23 m 的两条记录，把位移标签放到正确的行，再遮住最后一行不存在的动作。</p></div>
+
+**结论边界**　末条观测可以有效，而该处的动作可能未定义。导出器的奖励对齐方式也要单独核对。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Read the Step schema. Trace the observation, action, reward and next observation across adjacent records, then compare is_last and is_terminal.
+
+**Try**　Draw the records for 0.20 m and 0.23 m, place the displacement on the correct row and mask the undefined final action.
+
+**Scope**　A final observation can be valid while its action is undefined. Check the exporter’s reward alignment separately.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-data-episode-schema)
 
 </section>
 

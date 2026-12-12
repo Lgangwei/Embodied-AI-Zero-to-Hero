@@ -1,5 +1,7 @@
 # 05 · 模仿学习：为什么看起来会了，执行却失败？
 
+[论文导读与练习 · DAgger 如何收集纠错示范](../paper-guide.md#papers-lab-05-imitation)
+
 上一章：[表征与模型](04-representations.md) · 下一章：[生成式策略](06-generative-policies.md)
 
 先修：监督学习、动作合同。目标：理解 BC、数据分布偏移、DAgger，以及离线动作误差与闭环成功的区别。

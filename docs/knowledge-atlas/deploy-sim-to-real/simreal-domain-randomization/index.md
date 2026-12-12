@@ -1,4 +1,5 @@
 ---
+title: "域随机化是训练分布设计，不是任意加噪"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 把所有参数乱改一遍，可能训练出适应虚构世界却不适应目标硬件的策略。
 </div>
+
+[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-simreal-domain-randomization)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学单因素范围示意。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;真实条件可能移出训练覆盖&quot;,&quot;caption&quot;:&quot;教学单因素范围示意。&quot;,&quot;x_label&quot;:&quot;质量（kg）&quot;,&quot;y_label&quot;:&quot;标记层（无单位）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;训练随机化范围&quot;,&quot;points&quot;:[[1,1],[2,1]]},{&quot;label&quot;:&quot;原目标与新负载&quot;,&quot;points&quot;:[[1.5,0],[2.4,0]]}]}"></div>
+
 - 新负载点落在线段之外，清楚显示哪一因素失去覆盖。
 - 图没有表示质量在界内就保证迁移，其他参数和联合组合仍重要。
 
@@ -119,6 +124,37 @@ hide:
 真实物体质量通常不会这样变化；逐步跳变会训练不同动力学问题，除非任务确实含相应变化。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2017</p>
+
+## 6 · 带着问题读论文
+
+[Sim-to-Real Transfer of Robotic Control with Dynamics Randomization ↗](https://arxiv.org/abs/1710.06537)
+
+**原文看哪里**　跟踪训练时如何改变仿真动力学，再看同一策略在现实任务上的表现。列出策略能够直接观测的变量。
+
+<div class="field-task"><b>迁移练习</b><p>选择一个动力学参数，分别写出标称值、训练范围和留出的测试范围。解释上下界来自哪一份观测。</p></div>
+
+**结论边界**　训练分布覆盖的变化是有限的，扩大范围也可能增加学习难度。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace changes in simulated dynamics during training and the policy evaluation on a real task. List variables directly visible to the policy.
+
+**Try**　Choose a dynamics parameter. Specify its nominal value, training range and held-out test range. Identify observations supporting the bounds.
+
+**Scope**　The distribution covers finite variation. Wider training ranges may also make learning harder.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-deploy-sim-to-real)
 
 </section>
 

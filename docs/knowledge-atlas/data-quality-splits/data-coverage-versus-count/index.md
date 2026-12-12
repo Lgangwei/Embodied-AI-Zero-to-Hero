@@ -1,4 +1,5 @@
 ---
+title: "覆盖与数量：一千段相似视频缺少什么"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 更多重复样本不一定补上关键失败状态，需要查看任务条件的覆盖。
 </div>
+
+[范式论文 · 2024 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-data-coverage-versus-count)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学100回合的分层计数。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;总量背后的场景覆盖&quot;,&quot;caption&quot;:&quot;教学100回合的分层计数。&quot;,&quot;values&quot;:[[90,8],[2,0]],&quot;row_labels&quot;:[&quot;明亮&quot;,&quot;暗光&quot;],&quot;column_labels&quot;:[&quot;正放&quot;,&quot;侧放&quot;],&quot;note&quot;:&quot;单元为独立回合数；颜色只表示数量，零表示此数据集中缺失。&quot;}"></div>
+
 - 右下角的零不会被左上角的大数量弥补。
 - 覆盖计数不能替代演示质量或策略成功率。
 
@@ -117,6 +122,37 @@ hide:
 不一定；需要结合目标分布、风险和采集预算，但必须明确空白带来的证据边界。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2024</p>
+
+## 6 · 带着问题读论文
+
+[DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset ↗](https://arxiv.org/abs/2403.12945)
+
+**原文看哪里**　先读表 I 对场景的定义，再找固定 7,000 条轨迹、改变场景多样性的对照。比较采集量与覆盖面的作用。
+
+<div class="field-task"><b>迁移练习</b><p>仿照等量数据对照，固定 100 回合预算。分别列出重复常见光照和补齐暗光侧放两种采样表，检查空单元格。</p></div>
+
+**结论边界**　场景多样性只是覆盖的一维。相机标定、动作单位和标签错误仍需另行检查。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Read the definition of a scene in Table I, then find the comparison that holds trajectory count at 7,000 while varying scene diversity.
+
+**Try**　Hold the budget at 100 episodes. Compare repeating common lighting with covering dim side poses. Count empty cells in both tables.
+
+**Scope**　Scene diversity is one dimension of coverage. Camera calibration, action units and annotation errors require separate checks.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-data-quality-splits)
 
 </section>
 

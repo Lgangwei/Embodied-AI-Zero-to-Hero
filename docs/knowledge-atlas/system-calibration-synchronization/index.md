@@ -1,4 +1,5 @@
 ---
+title: "标定与时间同步"
 hide:
   - toc
 ---
@@ -60,6 +61,13 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [A Flexible New Technique for Camera Calibration ↗](https://doi.org/10.1109/34.888718) · 2000　沿平面标定板的多视角单应矩阵追踪内参初值，再看非线性优化用哪些图像残差修正参数。
+- [Unified temporal and spatial calibration for multi-sensor systems ↗](https://doi.org/10.1109/IROS.2013.6696514) · 2013　对比先估时间差再求外参与联合估计，观察连续时间轨迹怎样把不同时间戳的测量放进同一问题。
+
+[按问题对照阅读](../../paper-guide.md#papers-system-calibration-synchronization)
 
 ## 前置知识
 

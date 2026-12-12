@@ -1,4 +1,5 @@
 ---
+title: "闭环层级：VLA不是全部控制系统"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 高层策略更新目标，底层控制器持续执行与监测；两者的任务和更新频率不同。
 </div>
+
+[范式论文 · 2023 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-vla-hierarchical-closed-loop)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学时序，不是OpenVLA基准延迟。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;慢策略与快执行回路并存&quot;,&quot;caption&quot;:&quot;教学时序，不是OpenVLA基准延迟。&quot;,&quot;unit&quot;:&quot;ms&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;策略参考保持&quot;,&quot;start&quot;:0,&quot;end&quot;:100},{&quot;label&quot;:&quot;低层第1周期&quot;,&quot;start&quot;:0,&quot;end&quot;:2},{&quot;label&quot;:&quot;低层第2周期&quot;,&quot;start&quot;:2,&quot;end&quot;:4},{&quot;label&quot;:&quot;下次策略更新&quot;,&quot;start&quot;:100,&quot;end&quot;:101}],&quot;note&quot;:&quot;仅画前两个低层周期；其余48次省略，策略更新时间只作示例。&quot;}"></div>
+
 - 快回路可以重复跟踪旧参考，不代表视觉信息同样新鲜。
 - 图没有独立保护链实现，不能作为部署安全证明。
 
@@ -119,6 +124,37 @@ VLA暂时无新输出，底层是否自动知道应该安全保持还是停止�
 不能假定；失联行为必须由明确控制协议与风险评估定义。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2023</p>
+
+## 6 · 带着问题读论文
+
+[RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control ↗](https://arxiv.org/abs/2307.15818)
+
+**原文看哪里**　沿图像和语言指令追到动作词元。对照网页视觉语言数据与机器人轨迹在联合微调时分别提供的监督。
+
+<div class="field-task"><b>迁移练习</b><p>把 RT-2 解码出的动作接到课堂低层回路。100 ms 内有多少个 2 ms 控制周期？标出哪些周期能获得新图像决策。</p></div>
+
+**结论边界**　语义迁移可以帮助选择目标，动作可达性和执行精度需要单独验证。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow image and instruction inputs to action tokens. Contrast the supervision from web vision-language data and robot trajectories during co-fine-tuning.
+
+**Try**　Connect RT-2’s decoded action to the example low-level loop. Count 2 ms ticks in 100 ms and mark ticks that get a new image-based decision.
+
+**Scope**　Semantic transfer can aid target selection. Reachability and execution precision require separate tests.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-vla)
 
 </section>
 

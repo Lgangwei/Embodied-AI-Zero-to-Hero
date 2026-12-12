@@ -1,4 +1,5 @@
 ---
+title: "物理步与策略步：一条动作保持多久"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 仿真器可能每毫秒推进，策略却每几十毫秒才输出动作；两种频率不能混为一谈。
 </div>
+
+[范式论文 · 2020 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-sim-substeps-control-rate)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学50 Hz策略与500 Hz物理推进。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;一条动作覆盖多个物理步&quot;,&quot;caption&quot;:&quot;教学50 Hz策略与500 Hz物理推进。&quot;,&quot;unit&quot;:&quot;ms&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;动作a0保持&quot;,&quot;start&quot;:0,&quot;end&quot;:20},{&quot;label&quot;:&quot;动作a1保持&quot;,&quot;start&quot;:20,&quot;end&quot;:40},{&quot;label&quot;:&quot;物理步0&quot;,&quot;start&quot;:0,&quot;end&quot;:2},{&quot;label&quot;:&quot;物理步1&quot;,&quot;start&quot;:2,&quot;end&quot;:4}],&quot;note&quot;:&quot;0为仿真时钟起点；仅展示前两个物理步，不表示其余步骤不存在。&quot;}"></div>
+
 - 一个20 ms动作窗口容纳十个2 ms物理步。
 - 仿真时间轴不等于计算机实际耗费的墙钟时间。
 
@@ -119,6 +124,37 @@ hide:
 25 Hz；动作保持更久，需要重新检查反馈和任务定义。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2020</p>
+
+## 6 · 带着问题读论文
+
+[robosuite: A Modular Simulation Framework and Benchmark for Robot Learning ↗](https://arxiv.org/abs/2009.12293)
+
+**原文看哪里**　从仿真环境、控制器与传感器模块追踪一次策略决策，分别列出动作写入和观测返回的时刻。
+
+<div class="field-task"><b>迁移练习</b><p>原设置每 2 ms 积分一次，每条动作保持 10 步。把物理步长改成 1 ms，算出保持策略频率不变需要多少个子步。</p></div>
+
+**结论边界**　2020 年为预印本首发年。复现实验时需注明所读版本及其观测配置、控制频率与物理步长。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace a policy decision through the environment, controller and sensor modules. Mark when the action is written and the observation is returned.
+
+**Try**　The original simulator integrates every 2 ms and holds each action for 10 steps. With a 1 ms step, how many substeps preserve the policy rate?
+
+**Scope**　The preprint first appeared in 2020. Record the revision, observation settings, control rate and physics step for replication.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-sim-scene-dynamics)
 
 </section>
 

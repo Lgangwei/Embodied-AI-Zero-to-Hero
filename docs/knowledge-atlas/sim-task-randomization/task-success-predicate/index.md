@@ -1,4 +1,5 @@
 ---
+title: "成功条件：把看起来完成变成可检查规则"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 物体短暂经过目标上方和稳定放入容器不同，视频印象不适合充当唯一成功标准。
 </div>
+
+[范式论文 · 2023 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-task-success-predicate)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学成功判据，时间按完整采样区间累计。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;短暂满足与持续满足&quot;,&quot;caption&quot;:&quot;教学成功判据，时间按完整采样区间累计。&quot;,&quot;unit&quot;:&quot;s&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;满足但仅0.4 s&quot;,&quot;start&quot;:0,&quot;end&quot;:0.4},{&quot;label&quot;:&quot;条件失效&quot;,&quot;start&quot;:0.4,&quot;end&quot;:0.5},{&quot;label&quot;:&quot;重新保持0.5 s&quot;,&quot;start&quot;:0.5,&quot;end&quot;:1}],&quot;note&quot;:&quot;0为首次进入条件区间的教学时刻；真实检测还受采样分辨率影响。&quot;}"></div>
+
 - 前一段累计不能跨过失败间隔直接拼接。
 - 时间轴只解释规则，不构成某模型已经完成任务的证据。
 
@@ -118,6 +123,37 @@ hide:
 不满足速度条件；即使位置正确，也必须重新满足连续保持要求。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2023</p>
+
+## 6 · 带着问题读论文
+
+[ManiSkill2: A Unified Benchmark for Generalizable Manipulation Skills ↗](https://arxiv.org/abs/2302.04659)
+
+**原文看哪里**　并排读 PickCube 和 StackCube 的任务定义。前者给定目标位置，后者要求把一个方块叠到另一个上面。记录两种任务各自需要观察哪些量。
+
+<div class="field-task"><b>迁移练习</b><p>为叠方块分别写出位置到位和稳定保持的判据，用第 5 步速度超限的记录检查两者何时分歧。</p></div>
+
+**结论边界**　位置误差、速度阈值和持续时间要分开定义。本课的连续步数是练习设定。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Compare the PickCube and StackCube definitions. One gives a target position and the other asks for stacking. List the observations needed to judge each task.
+
+**Try**　Write separate tests for correct placement and stable stacking. Run both on the trace whose speed exceeds the limit on step five.
+
+**Scope**　Define pose error, speed limits and hold time separately. The consecutive-step rule belongs to the exercise.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-sim-task-randomization)
 
 </section>
 

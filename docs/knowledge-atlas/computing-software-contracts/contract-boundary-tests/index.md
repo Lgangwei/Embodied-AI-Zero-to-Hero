@@ -1,4 +1,5 @@
 ---
+title: "边界测试要证明错误被挡住"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 测试一个正常角度能通过，不能说明越界、NaN 或错误单位会被拒绝。
 </div>
+
+[范式论文 · 2024 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-contract-boundary-tests)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；1=通过、0=拒绝。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;五个输入的期望判定&quot;,&quot;caption&quot;:&quot;教学示意，非实测；1=通过、0=拒绝。&quot;,&quot;labels&quot;:[&quot;-1&quot;,&quot;0&quot;,&quot;1&quot;,&quot;1.01&quot;,&quot;NaN&quot;],&quot;values&quot;:[1,1,1,0,0],&quot;axis_label&quot;:&quot;期望通过标记 (无量纲)&quot;,&quot;note&quot;:&quot;横轴输入单位 rad；标记不是成功率。&quot;}"></div>
+
 - 端点通过体现闭区间，1.01 被拒绝体现越界检查。
 - 这些例子只能证明指定输入行为，不能覆盖所有物理风险。
 
@@ -120,6 +125,37 @@ hide:
 不能；与 NaN 的普通大小比较通常为假，所以还必须显式检查有限性。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2024</p>
+
+## 6 · 带着问题读论文
+
+[Gymnasium: A Standard Interface for Reinforcement Learning Environments ↗](https://arxiv.org/abs/2407.17032)
+
+**原文看哪里**　从环境接口示例追踪 reset、step、观测空间和动作空间。先标出每个调用的输入，再标出返回结果。
+
+<div class="field-task"><b>迁移练习</b><p>把动作空间定义为闭区间 [−1, 1] rad。用端点、1.01 和 NaN 做接口测试，逐一写出哪项应在 step 调用前被拒绝及理由。</p></div>
+
+**结论边界**　空间能描述可接受的数据范围。物理单位、采样周期和执行含义还要查具体环境。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace reset, step, observation space and action space in the environment API example. Mark what goes in and what comes back.
+
+**Try**　Define the action interval as [−1, 1] rad. Test both endpoints, 1.01 and NaN. Which inputs should a validator reject before step, and why?
+
+**Scope**　Spaces describe admissible data. Units, sampling period and actuator semantics depend on the environment.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-computing-software-contracts)
 
 </section>
 

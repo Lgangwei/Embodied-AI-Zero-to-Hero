@@ -1,4 +1,5 @@
 ---
+title: "积分步长：连续动力学如何变成下一帧"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 仿真不是每帧重新猜位置，而是用当前状态和动力学推进；推进方法会产生数值误差。
 </div>
+
+[范式论文 · 2015 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-sim-integration-step)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>恒加速度教学算例，不是MuJoCo精度基准。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;同一时刻的积分结果&quot;,&quot;caption&quot;:&quot;恒加速度教学算例，不是MuJoCo精度基准。&quot;,&quot;labels&quot;:[&quot;显式Euler&quot;,&quot;连续解析&quot;,&quot;半隐式Euler&quot;],&quot;values&quot;:[0,0.01,0.02],&quot;axis_label&quot;:&quot;0.1 s位置（m）&quot;,&quot;note&quot;:&quot;单步Δt=0.1 s，初始位置与速度均为零。&quot;}"></div>
+
 - 相同动力学与步长，不同更新顺序得到不同位置。
 - 单个算例不能决定所有接触系统应该使用哪种积分器。
 
@@ -118,6 +123,37 @@ hide:
 先到0.005 m，再到0.015 m，比单步0.02 m更接近解析0.01 m。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2015</p>
+
+## 6 · 带着问题读论文
+
+[Simulation tools for model-based robotics: Comparison of Bullet, Havok, MuJoCo, ODE and PhysX ↗](https://doi.org/10.1109/ICRA.2015.7139807)
+
+**原文看哪里**　对照不同步长下的速度与一致性曲线，比较自由运动和抓取接触在误差来源上的差异。
+
+<div class="field-task"><b>迁移练习</b><p>以恒加速度 2 m/s² 从静止出发，在同一 0.1 s 内比较一次大步与两次半步的显式欧拉位置，再对照解析解 0.01 m。</p></div>
+
+**结论边界**　减小步长后轨迹趋于一致，只说明数值收敛情况。与真实物体对齐还需要独立测量。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Compare speed and consistency across time steps. Contrast error sources in free motion with those in grasping contact.
+
+**Try**　Start at rest with constant acceleration 2 m/s². Compare one explicit Euler step and two half steps over 0.1 s against the exact displacement of 0.01 m.
+
+**Scope**　Agreement as the time step shrinks addresses numerical convergence. Physical accuracy needs independent measurements.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-sim-scene-dynamics)
 
 </section>
 

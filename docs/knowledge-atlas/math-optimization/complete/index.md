@@ -58,6 +58,8 @@ Objectives, constraints, and optimization · 本页拆成 **4 个小知识点**�
 <figcaption>教学示意，非实测；连线只连接离散迭代点。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;误差每次缩小一半&quot;,&quot;caption&quot;:&quot;教学示意，非实测；连线只连接离散迭代点。&quot;,&quot;x_label&quot;:&quot;迭代次数 (次)&quot;,&quot;y_label&quot;:&quot;x (无量纲)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;α=0.5&quot;,&quot;points&quot;:[[0,0],[1,1.5],[2,2.25],[3,2.625]]},{&quot;label&quot;:&quot;最优值&quot;,&quot;points&quot;:[[0,3],[3,3]]}]}"></div>
+
 - 曲线逐步接近 3，而每次移动距离递减。
 - 这是一维凸二次函数的精确推导，不保证神经网络损失全局收敛。
 
@@ -96,6 +98,10 @@ Objectives, constraints, and optimization · 本页拆成 **4 个小知识点**�
 
 </details>
 
+**范式论文 · 2014**　[Adam: A Method for Stochastic Optimization ↗](https://arxiv.org/abs/1412.6980)
+
+令初始参数为 0、梯度为 −3，固定学习率为 0.5。先算普通梯度下降的一步，再按算法 1 从零矩估计出发算 Adam 第一步，比较偏差修正后的步幅。 [查看导读与适用范围](../optimization-gradient-step/index.md#lesson-paper)
+
 **原始资料：**[Boyd and Vandenberghe: Convex Optimization](https://web.stanford.edu/~boyd/cvxbook/)
 
 <a id="optimization-hard-constraints"></a>
@@ -132,6 +138,8 @@ Objectives, constraints, and optimization · 本页拆成 **4 个小知识点**�
 <figcaption>教学示意，非实测；损失单位 rad²。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;最低损失未必可执行&quot;,&quot;caption&quot;:&quot;教学示意，非实测；损失单位 rad²。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;无约束解&quot;,&quot;lines&quot;:[&quot;q=2 rad&quot;,&quot;损失 0&quot;,&quot;违反 q≤1 rad&quot;]},{&quot;title&quot;:&quot;约束最优解&quot;,&quot;lines&quot;:[&quot;q=1 rad&quot;,&quot;损失 1 rad²&quot;,&quot;满足区间但残差非零&quot;]}]}"></div>
+
 - 右侧不是数值求解失败，而是目标与限制共同决定的最优折中。
 - 只有单个关节角约束，尚未包含碰撞、速度和力矩限制。
 
@@ -155,6 +163,10 @@ Objectives, constraints, and optimization · 本页拆成 **4 个小知识点**�
 与 q≤1 冲突，可行域为空；应报告不可行，不能随意返回某个折中值假装满足硬约束。
 
 </details>
+
+**范式论文 · 2020**　[OSQP: An Operator Splitting Solver for Quadratic Programs ↗](https://web.stanford.edu/~boyd/papers/osqp.html)
+
+把目标角度 2 rad、关节下限 −1 rad、上限 1 rad 写成单变量二次规划。指出目标函数和约束各写在哪里，再解释最优点为什么落在边界。 [查看导读与适用范围](../optimization-hard-constraints/index.md#lesson-paper)
 
 **原始资料：**[Boyd and Vandenberghe: Convex Optimization](https://web.stanford.edu/~boyd/cvxbook/)
 
@@ -192,6 +204,8 @@ Objectives, constraints, and optimization · 本页拆成 **4 个小知识点**�
 <figcaption>教学示意，非实测；三值由同一闭式解计算。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;正则权重改变解幅度&quot;,&quot;caption&quot;:&quot;教学示意，非实测；三值由同一闭式解计算。&quot;,&quot;labels&quot;:[&quot;λ=0&quot;,&quot;λ=0.01&quot;,&quot;λ=0.09&quot;],&quot;values&quot;:[10,5,1],&quot;axis_label&quot;:&quot;最优 x (无量纲)&quot;,&quot;note&quot;:&quot;较低柱只代表较小输入，不代表较低预测误差。&quot;}"></div>
+
 - 第一到第三根柱递减，对应对大解的惩罚增强。
 - 判断效果还需读取正文中的输出 1、0.5、0.1，不能只看柱高。
 
@@ -226,6 +240,10 @@ Objectives, constraints, and optimization · 本页拆成 **4 个小知识点**�
 不能默认沿用；数据项和惩罚项的相对尺度改变了，需要重新无量纲化或调整权重。
 
 </details>
+
+**范式论文 · 1970**　[Ridge Regression: Biased Estimation for Nonorthogonal Problems ↗](https://www.stat.cmu.edu/technometrics/70-79/VOL-12-01/v1201055.pdf)
+
+对损失 (0.1x − 1)² + λx²，分别取 λ 为 0、0.01、0.1。列出最优 x 和数据残差，画出一条单参数岭迹。 [查看导读与适用范围](../optimization-regularization-tradeoff/index.md#lesson-paper)
 
 **原始资料：**[Boyd and Vandenberghe: regularized least squares](https://web.stanford.edu/~boyd/cvxbook/)
 
@@ -262,6 +280,8 @@ Objectives, constraints, and optimization · 本页拆成 **4 个小知识点**�
 </picture>
 <figcaption>教学示意，非实测；稀疏点连线只是函数形状示意。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;零梯度也可能位于峰顶&quot;,&quot;caption&quot;:&quot;教学示意，非实测；稀疏点连线只是函数形状示意。&quot;,&quot;x_label&quot;:&quot;x (无量纲)&quot;,&quot;y_label&quot;:&quot;损失 (无量纲)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;(x²-1)²&quot;,&quot;points&quot;:[[-1.5,1.5625],[-1,0],[-0.5,0.5625],[0,1],[0.5,0.5625],[1,0],[1.5,1.5625]]}]}"></div>
 
 - 中心 x=0 两侧都有更小值，虽然该点梯度恰好为零。
 - 图仅覆盖一维函数，不能代替高维优化的系统诊断。
@@ -301,6 +321,10 @@ Objectives, constraints, and optimization · 本页拆成 **4 个小知识点**�
 不一定；约束最优可以位于边界，需检查可行方向和约束最优性，而非套无约束梯度等零条件。
 
 </details>
+
+**范式论文 · 2020**　[OSQP: An Operator Splitting Solver for Quadratic Programs ↗](https://web.stanford.edu/~boyd/papers/osqp.html)
+
+给一个关节同时设置至少 2 rad 和至多 1 rad 两条约束。找出论文如何报告不可行，再将它与达到迭代上限、抓取失败分成三类记录。 [查看导读与适用范围](../optimization-termination-evidence/index.md#lesson-paper)
 
 **原始资料：**[SciPy OptimizeResult termination fields](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.OptimizeResult.html)
 

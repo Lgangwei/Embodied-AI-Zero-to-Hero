@@ -1,4 +1,5 @@
 ---
+title: "变换链的中间 frame 必须接得上"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 手眼标定常把相机、夹爪、机械臂基座串起来；乘法顺序错误会改变平移的方向。
 </div>
+
+[范式论文 · 2018 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-frames-chain-order)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；箭头表示换坐标，不表示空间运动。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;同一个点经过两个坐标表达&quot;,&quot;caption&quot;:&quot;教学示意，非实测；箭头表示换坐标，不表示空间运动。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;C 表达&quot;,&quot;detail&quot;:&quot;(1,0) m&quot;},{&quot;label&quot;:&quot;T_BC&quot;,&quot;detail&quot;:&quot;得到 B 中 (1,2) m&quot;},{&quot;label&quot;:&quot;T_AB&quot;,&quot;detail&quot;:&quot;先旋转再平移&quot;},{&quot;label&quot;:&quot;A 表达&quot;,&quot;detail&quot;:&quot;(-1,1) m&quot;}]}"></div>
+
 - 从左到右处理点，对应矩阵乘积从右向左作用。
 - 图未包含时间变化；移动机器人时，还要使用匹配时间戳的变换。
 
@@ -107,6 +112,37 @@ hide:
 为 (-1,0) m，恰好是复合变换的平移列，可用于单独检查链。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2018</p>
+
+## 6 · 带着问题读论文
+
+[A micro Lie theory for state estimation in robotics ↗](https://arxiv.org/abs/1812.01537)
+
+**原文看哪里**　从附录 D 的 SE(3) 刚体运动入手，依次写出位姿、逆、复合和对点的作用。再把同一过程画成坐标系之间的箭头。
+
+<div class="field-task"><b>迁移练习</b><p>将相机、腕部和基座分别记为 C、B、A。按附录 D 复合 T_AB 与 T_BC，取相机原点为测试点，标出第二段平移在哪个坐标系里旋转。</p></div>
+
+**结论边界**　本课固定列向量，并把 T_AB 读作从 B 到 A。平面算例保留旋转与平移的顺序，省略三维中其余自由度。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Start with SE(3) in Appendix D. Write a pose, its inverse, a composition and the action on a point, then draw the corresponding arrows between frames.
+
+**Try**　Let C, B and A denote camera, wrist and base. Compose T_AB and T_BC as in Appendix D. Use the camera origin as a test point and identify how the B-frame translation is rotated into A.
+
+**Scope**　This course uses column vectors and reads T_AB as B to A. The planar example preserves the order of rotation and translation with fewer degrees of freedom.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-robot-coordinate-frames)
 
 </section>
 

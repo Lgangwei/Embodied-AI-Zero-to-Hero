@@ -1,4 +1,5 @@
 ---
+title: "全局路线与局部避障分别处理不同尺度"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 地图上的最佳路线遇到临时行人时，需要局部停止或调整，而不是盲目跟线。
 </div>
+
+[范式论文 · 1997 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-navigation-global-local)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学分层导航仲裁。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;路线建议服从新鲜障碍信息&quot;,&quot;caption&quot;:&quot;教学分层导航仲裁。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;全局路线&quot;,&quot;detail&quot;:&quot;前往目标，剩6 m&quot;},{&quot;label&quot;:&quot;局部新观测&quot;,&quot;detail&quot;:&quot;行人在前方0.5 m&quot;},{&quot;label&quot;:&quot;命令仲裁&quot;,&quot;detail&quot;:&quot;停止优先于前进&quot;},{&quot;label&quot;:&quot;恢复或重规划&quot;,&quot;detail&quot;:&quot;依照进度与预算&quot;}]}"></div>
+
 - 路线目标没有消失，但当前执行命令会改变。
 - 图没有提供停止距离保证，需另查延迟和制动能力。
 
@@ -107,6 +112,37 @@ hide:
 不应；达到进度或等待门限后，应把阻塞信息反馈给全局层。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1997</p>
+
+## 6 · 带着问题读论文
+
+[The Dynamic Window Approach to Collision Avoidance ↗](https://publications.ri.cmu.edu/the-dynamic-window-approach-to-collision-avoidance)
+
+**原文看哪里**　在速度空间区分短时间可达的候选和能在障碍前停下的候选，再看目标方向与通行空间怎样参与评分。
+
+<div class="field-task"><b>迁移练习</b><p>画一个 U 形障碍，分别标出全局绕行方向和当前周期可选的速度，解释二者为何可能冲突。</p></div>
+
+**结论边界**　局部速度选择依赖当前模型和观测。它不能保证全局可达性。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Separate velocities reachable in a short interval from those admitting a stop before an obstacle. Trace heading and clearance into scoring.
+
+**Try**　Draw a U-shaped obstacle. Compare the global detour with the velocities available now and explain the conflict.
+
+**Scope**　Local velocity selection depends on current models and observations. It does not establish global reachability.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-task-navigation)
 
 </section>
 

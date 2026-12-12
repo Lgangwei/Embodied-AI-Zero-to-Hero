@@ -1,4 +1,5 @@
 ---
+title: "消融要分清单独贡献与交互作用"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 两个模块一起有效，不能把全部提升都归给其中一个。
 </div>
+
+[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-statistics-factorial-ablation)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学成功率，每格100个独立评估回合，不是真实模型结果。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;两模块的完整实验格&quot;,&quot;caption&quot;:&quot;教学成功率，每格100个独立评估回合，不是真实模型结果。&quot;,&quot;values&quot;:[[50,55],[60,80]],&quot;row_labels&quot;:[&quot;A关&quot;,&quot;A开&quot;],&quot;column_labels&quot;:[&quot;B关&quot;,&quot;B开&quot;],&quot;note&quot;:&quot;每格分母100，单元格单位%；全开80不等于基线50加10加5。&quot;}"></div>
+
 - 先沿列看A的效果，两列增量分别10和25。
 - 颜色差不能代替统计检验，也不能消除预算不匹配。
 
@@ -117,6 +122,37 @@ hide:
 不能；它只是样本点估计，还需要训练与评测变异分析。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2017</p>
+
+## 6 · 带着问题读论文
+
+[Deep Reinforcement Learning that Matters ↗](https://arxiv.org/abs/1709.06560)
+
+**原文看哪里**　对照种子、超参数和实现差异引起的性能变化。先记下比较预算，再判断分数差距能否归因于算法。
+
+<div class="field-task"><b>迁移练习</b><p>将数据增强和残差修正各设开关，写出四组实验。比较增强开启与关闭时残差带来的增益。</p></div>
+
+**结论边界**　下面的双因素试验与多重选择练习是研究设计示例，具体数字来自课程。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Inspect variation due to seeds, hyperparameters and implementations. Compare budgets before attributing score gaps to algorithms.
+
+**Try**　Cross data augmentation with residual correction in four runs. Compare the residual gain with and without augmentation.
+
+**Scope**　The two-factor and repeated-selection exercises below use course examples.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-eval-statistics-ablations)
 
 </section>
 

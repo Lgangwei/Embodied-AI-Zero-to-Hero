@@ -1,4 +1,5 @@
 ---
+title: "成功率分母应是独立任务回合，而不是视频帧"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 同一个成功过程录得更长，不应该使算法的成功次数增加。
 </div>
+
+[范式论文 · 1927 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-statistics-denominator-unit)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学数据量与独立回合数比较，不代表有效样本倍增。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;相同数据的不同计数单位&quot;,&quot;caption&quot;:&quot;教学数据量与独立回合数比较，不代表有效样本倍增。&quot;,&quot;labels&quot;:[&quot;独立回合&quot;,&quot;视频帧&quot;,&quot;复制3份后帧数&quot;],&quot;values&quot;:[10,1000,3000],&quot;axis_label&quot;:&quot;记录数量（各标签所示单位）&quot;,&quot;note&quot;:&quot;只有10次任务尝试；不同单位的柱高不能直接比较统计信息量。&quot;}"></div>
+
 - 大柱子表示存储记录多，并不表示独立证据多。
 - 真实独立性还取决于场景和重置协议，10回合也可能相关。
 
@@ -118,6 +123,37 @@ hide:
 不会；没有新增独立任务初始条件或结果。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1927</p>
+
+## 6 · 带着问题读论文
+
+[Probable Inference, the Law of Succession, and Statistical Inference ↗](https://doi.org/10.1080/01621459.1927.10502953)
+
+**原文看哪里**　从二项成功次数和独立试验数出发，比较样本比例和反演得分检验得到的区间，尤其注意接近全胜的样本。
+
+<div class="field-task"><b>迁移练习</b><p>10 次独立抓取各录 100 帧，8 次成功。解释为什么纳入 Wilson 区间的分母是 10。</p></div>
+
+**结论边界**　独立同分布的二项试验是这里的建模假设。同一回合的连续视频帧并非独立重复。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Start from successes and independent trials. Compare the sample proportion with the inverted score interval, especially near perfect success.
+
+**Try**　Ten independent grasps each produce 100 frames and eight grasps succeed. Explain the denominator in the Wilson interval.
+
+**Scope**　The binomial model assumes independent trials with a common probability. Consecutive video frames share an episode.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-eval-statistics-ablations)
 
 </section>
 

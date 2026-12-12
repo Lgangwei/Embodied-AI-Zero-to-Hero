@@ -1,4 +1,5 @@
 ---
+title: "夹住与能托住重量是两项条件"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 两指已经碰到物体，仍可能因为向上的摩擦能力不足而滑落。
 </div>
+
+[范式论文 · 2014 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-contact-pinch-force-balance)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；能力值是模型上限，不是实测接触力。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;理想摩擦能力与重量&quot;,&quot;caption&quot;:&quot;教学示意，非实测；能力值是模型上限，不是实测接触力。&quot;,&quot;labels&quot;:[&quot;单指摩擦上限&quot;,&quot;双指总上限&quot;,&quot;0.2 kg 重量&quot;,&quot;0.4 kg 重量&quot;],&quot;values&quot;:[1.5,3,1.962,3.924],&quot;axis_label&quot;:&quot;竖直力的大小 (N)&quot;,&quot;note&quot;:&quot;图只比较竖直力平衡，没有检查物体转动或接触破坏。&quot;}"></div>
+
 - 0.2 kg 重量低于总上限，而 0.4 kg 高于上限，说明模型下后者无法静止支撑。
 - 有正余量也不能推出真实安全抓取，需要验证材料、动态扰动和传感器误差。
 
@@ -119,6 +124,37 @@ hide:
 可以；向上支撑来自两接触点的切向摩擦，水平法向力抵消不意味着所有接触力为零。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2014</p>
+
+## 6 · 带着问题读论文
+
+[A direct method for trajectory optimization of rigid bodies through contact ↗](https://doi.org/10.1177/0278364913506757)
+
+**原文看哪里**　对照平面接触的互补约束，逐一标出间隙、法向接触力与切向摩擦分量，观察求解器如何选择接触状态。
+
+<div class="field-task"><b>迁移练习</b><p>给两指各画一个局部摩擦锥。保持总重量不变，把质心从中点右移 20 mm，联立力矩平衡后判断哪根手指先超限。</p></div>
+
+**结论边界**　刚体接触模型有明确假设。软指垫的变形、接触面积和扭转摩擦需要额外建模。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace the planar complementarity constraints. Identify gap, normal load and tangential friction components, then follow how the solver selects contact modes.
+
+**Try**　Draw a friction cone at each fingertip. Shift the center of mass 20 mm right at fixed weight and use moment balance to identify the first overloaded finger.
+
+**Scope**　The rigid-contact assumptions leave soft-pad deformation, patch area and torsional friction to separate models.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-robot-contact-friction)
 
 </section>
 

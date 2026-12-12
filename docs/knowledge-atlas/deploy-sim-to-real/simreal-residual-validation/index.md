@@ -1,4 +1,5 @@
 ---
+title: "校准改善要用未参与调参的数据验证"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 反复调到某一段日志完全吻合，可能只是记住了那段运动。
 </div>
+
+[范式论文 · 2018 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-simreal-residual-validation)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学三个留出采样点，连线仅为阅读辅助。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;有符号残差不要只看均值&quot;,&quot;caption&quot;:&quot;教学三个留出采样点，连线仅为阅读辅助。&quot;,&quot;x_label&quot;:&quot;留出样本（序号）&quot;,&quot;y_label&quot;:&quot;位置残差（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;仿真减观测&quot;,&quot;points&quot;:[[1,0.01],[2,-0.01],[3,0.02]]},{&quot;label&quot;:&quot;零误差&quot;,&quot;points&quot;:[[1,0],[3,0]]}]}"></div>
+
 - 跨过零线会抵消均值，但误差幅值没有消失。
 - 三个点不能覆盖所有接触、速度和负载条件。
 
@@ -120,6 +125,37 @@ hide:
 不能；预测拟合与闭环任务性能是不同评估目标。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2018</p>
+
+## 6 · 带着问题读论文
+
+[Sim-to-Real: Learning Agile Locomotion For Quadruped Robots ↗](https://arxiv.org/abs/1804.10332)
+
+**原文看哪里**　把系统辨识、执行器建模和时延模拟放在一边，把随机化、扰动训练放在另一边。分别找出它们试图缩小的误差。
+
+<div class="field-task"><b>迁移练习</b><p>在一条轨迹上拟合时延，用未参与拟合的另一条轨迹比较校正前后的相位和幅值残差。</p></div>
+
+**结论边界**　论文评估了特定四足平台和步态。把同样的方法用于其他本体需要重新辨识和评测。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Separate system identification, actuator modeling and latency simulation from randomization and perturbation training. Match each to an error source.
+
+**Try**　Fit latency on one trace. Compare phase and magnitude residuals before and after correction on a separate trace.
+
+**Scope**　The evaluated quadruped and gaits bound the reported results. Other embodiments require new identification and evaluation.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-deploy-sim-to-real)
 
 </section>
 

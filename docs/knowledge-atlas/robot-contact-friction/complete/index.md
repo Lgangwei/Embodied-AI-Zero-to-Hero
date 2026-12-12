@@ -58,6 +58,8 @@ Contact, friction, and grasp stability · 本页拆成 **4 个小知识点**。
 <figcaption>教学示意，非实测；省略落地冲击过程。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;分离与静止支撑是不同状态&quot;,&quot;caption&quot;:&quot;教学示意，非实测；省略落地冲击过程。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;尚未接触&quot;,&quot;lines&quot;:[&quot;g=0.01 m&quot;,&quot;Fn=0 N&quot;,&quot;只有重力时向下加速&quot;]},{&quot;title&quot;:&quot;静止支撑&quot;,&quot;lines&quot;:[&quot;g=0 m&quot;,&quot;Fn=1.962 N&quot;,&quot;支撑平衡重力&quot;]}]}"></div>
+
 - 有间隙时没有支撑力，零间隙时才可能出现正支撑。
 - 图省略冲击与变形，不能预测落地瞬间的力峰值。
 
@@ -81,6 +83,10 @@ Contact, friction, and grasp stability · 本页拆成 **4 个小知识点**。
 不能；两者乘积非零，意味着地面跨越间隙提供支撑，违反无黏附刚性接触模型。
 
 </details>
+
+**范式论文 · 2014**　[A direct method for trajectory optimization of rigid bodies through contact ↗](https://doi.org/10.1177/0278364913506757)
+
+画出物体悬空、刚好接触但未受压、压在桌上三种状态。为每种状态填入间隙和法向力，检查哪两种都允许零间隙。 [查看导读与适用范围](../contact-unilateral-constraint/index.md#lesson-paper)
 
 **原始资料：**[Modern Robotics: single-contact analysis](https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-1-1-first-order-analysis-of-a-single-contact/)
 
@@ -117,6 +123,8 @@ Contact, friction, and grasp stability · 本页拆成 **4 个小知识点**。
 </picture>
 <figcaption>教学示意，非实测；直线来自固定 μs=0.5 的理想模型。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;二维摩擦锥截面&quot;,&quot;caption&quot;:&quot;教学示意，非实测；直线来自固定 μs=0.5 的理想模型。&quot;,&quot;x_label&quot;:&quot;法向力 Fn (N)&quot;,&quot;y_label&quot;:&quot;允许切向力 Ft (N)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;正边界&quot;,&quot;points&quot;:[[0,0],[5,2.5],[10,5],[15,7.5]]},{&quot;label&quot;:&quot;负边界&quot;,&quot;points&quot;:[[0,0],[5,-2.5],[10,-5],[15,-7.5]]}]}"></div>
 
 - Fn=10 N 处允许 Ft 位于 -5 到 5 N 之间，而非必须在边界线上。
 - μ 随材料、状态和模型变化；此图不是某个真实夹爪的测量。
@@ -158,6 +166,10 @@ Fn 减少到 4 N，3 N 切向需求还能靠静摩擦保持吗？
 
 </details>
 
+**范式论文 · 2014**　[A direct method for trajectory optimization of rigid bodies through contact ↗](https://doi.org/10.1177/0278364913506757)
+
+将法向力固定为 10 N、摩擦系数设为 0.5，依次标出 2、5、6 N 的切向需求。哪些落在锥内、边界和锥外？ [查看导读与适用范围](../contact-friction-cone/index.md#lesson-paper)
+
 **原始资料：**[Modern Robotics: friction](https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-1-friction/)
 
 <a id="contact-pinch-force-balance"></a>
@@ -193,6 +205,8 @@ Fn 减少到 4 N，3 N 切向需求还能靠静摩擦保持吗？
 </picture>
 <figcaption>教学示意，非实测；能力值是模型上限，不是实测接触力。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;理想摩擦能力与重量&quot;,&quot;caption&quot;:&quot;教学示意，非实测；能力值是模型上限，不是实测接触力。&quot;,&quot;labels&quot;:[&quot;单指摩擦上限&quot;,&quot;双指总上限&quot;,&quot;0.2 kg 重量&quot;,&quot;0.4 kg 重量&quot;],&quot;values&quot;:[1.5,3,1.962,3.924],&quot;axis_label&quot;:&quot;竖直力的大小 (N)&quot;,&quot;note&quot;:&quot;图只比较竖直力平衡，没有检查物体转动或接触破坏。&quot;}"></div>
 
 - 0.2 kg 重量低于总上限，而 0.4 kg 高于上限，说明模型下后者无法静止支撑。
 - 有正余量也不能推出真实安全抓取，需要验证材料、动态扰动和传感器误差。
@@ -230,6 +244,10 @@ Fn 减少到 4 N，3 N 切向需求还能靠静摩擦保持吗？
 
 </details>
 
+**范式论文 · 2014**　[A direct method for trajectory optimization of rigid bodies through contact ↗](https://doi.org/10.1177/0278364913506757)
+
+给两指各画一个局部摩擦锥。保持总重量不变，把质心从中点右移 20 mm，联立力矩平衡后判断哪根手指先超限。 [查看导读与适用范围](../contact-pinch-force-balance/index.md#lesson-paper)
+
 **原始资料：**[Modern Robotics: force closure](https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-3-force-closure/)
 
 <a id="contact-retention-evidence"></a>
@@ -265,6 +283,8 @@ Fn 减少到 4 N，3 N 切向需求还能靠静摩擦保持吗？
 </picture>
 <figcaption>教学示意，非实测；稀疏点间连线只示意变化。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;达到高度后仍可能滑落&quot;,&quot;caption&quot;:&quot;教学示意，非实测；稀疏点间连线只示意变化。&quot;,&quot;x_label&quot;:&quot;时间 (s)&quot;,&quot;y_label&quot;:&quot;物体高度 (m)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;假想物体高度&quot;,&quot;points&quot;:[[0,0],[0.5,0.1],[1,0.08],[1.5,0.04]]},{&quot;label&quot;:&quot;保持下限&quot;,&quot;points&quot;:[[0.5,0.09],[1.5,0.09]]}]}"></div>
 
 - 0.5 s 时已经抬升，但 1.0 s 的采样明确违反保持下限。
 - 连线不能代替未采样时刻的证据；实际评估需要足够采样率和缺测策略。
@@ -303,6 +323,10 @@ Fn 减少到 4 N，3 N 切向需求还能靠静摩擦保持吗？
 不能；中间状态未被验证，应报告缺测或按明确缺测规则处理，而不是补成成功。
 
 </details>
+
+**范式论文 · 2017**　[Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics ↗](https://arxiv.org/abs/1703.09312)
+
+把一条抬高后滑落的轨迹分别按接触、抬升、搬运后保持评分。只看最高点会把哪类失败计为成功？ [查看导读与适用范围](../contact-retention-evidence/index.md#lesson-paper)
 
 **原始资料：**[MuJoCo computation: contacts and constraints](https://mujoco.readthedocs.io/en/stable/computation/index.html#contact)
 

@@ -1,4 +1,5 @@
 ---
+title: "跨本体适配与机器人基础模型"
 hide:
   - toc
 ---
@@ -60,6 +61,13 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [Open X-Embodiment: Robotic Learning Datasets and RT-X Models ↗](https://arxiv.org/abs/2310.08864) · 2023　从两个机器人的演示各取一步，跟踪数据如何变成可共同训练的观测与动作。比较跨本体训练与单一机器人训练的评估设置。
+- [Octo: An Open-Source Generalist Robot Policy ↗](https://arxiv.org/abs/2405.12213) · 2024　在架构图中找到观测分词器、共享 Transformer 和动作读出。看换相机或换控制接口时哪些组件需要适配。
+
+[按问题对照阅读](../../paper-guide.md#papers-learning-cross-embodiment)
 
 ## 前置知识
 

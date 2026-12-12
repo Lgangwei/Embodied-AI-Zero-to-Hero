@@ -1,4 +1,5 @@
 ---
+title: "先给每根轴命名，再看 shape"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 形状只说明有多少格，不说明格里是时间、关节还是机器人。轴含义弄反，程序可能照常运行，却控制错对象。
 </div>
+
+[范式论文 · 2020 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-numpy-axis-semantics)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；数值对应算例 q。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;行是时间，列是关节&quot;,&quot;caption&quot;:&quot;教学示意，非实测；数值对应算例 q。&quot;,&quot;values&quot;:[[0,1],[1,2],[2,3]],&quot;row_labels&quot;:[&quot;0 s&quot;,&quot;1 s&quot;,&quot;2 s&quot;],&quot;column_labels&quot;:[&quot;关节 1&quot;,&quot;关节 2&quot;],&quot;note&quot;:&quot;每格单位 rad；颜色编码角度大小，不表示误差或置信度。&quot;}"></div>
+
 - 沿一列向下读是单关节随时间变化，沿一行读是同一时刻的状态。
 - 矩阵没有给出速度或插值方式，不能直接当作可执行轨迹。
 
@@ -118,6 +123,37 @@ q[2,0] 和 q[:,0] 分别是什么？
 前者是第三时刻第一关节的 2 rad；后者是该关节的整条轨迹 [0,1,2] rad。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2020</p>
+
+## 6 · 带着问题读论文
+
+[Array Programming with NumPy ↗](https://arxiv.org/abs/2006.10256)
+
+**原文看哪里**　沿图 1a、1b、1e、1f 看同一块内存如何被解释、切片、广播和按轴汇总。
+
+<div class="field-task"><b>迁移练习</b><p>对照图 1f，在三行两列的关节表上先圈出要消去的轴。沿时间取均值后，应留下几个量，各代表哪个关节？</p></div>
+
+**结论边界**　论文解释数组运算。关节顺序、时间轴和深度单位由具体数据接口规定。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow Fig. 1a, b, e and f from array metadata through slicing, broadcasting and reduction.
+
+**Try**　Using Fig. 1f, circle the axis to reduce in the 3 × 2 joint table. How many means remain after averaging over time, and which joint does each describe?
+
+**Scope**　The paper explains array operations. Joint order, time axes and depth units come from the dataset interface.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-computing-python-numpy)
 
 </section>
 

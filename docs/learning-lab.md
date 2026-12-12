@@ -44,6 +44,8 @@ Clicks and checkpoint answers are not proficiency certificates. Transfer tasks r
 
 ## 01 · Frames: name the mapping before calculating
 
+[Paper guide and exercise · Inverse transforms in A micro Lie theory](paper-guide-en.md#papers-lab-frames-guide)
+
 **Model and units.** Map a point from local sensor frame S to world frame W in a plane. Angle controls use degrees; trigonometric calculations use radians. Coordinates and translations are in meters. The columns of $R_{WS}$ are S's axes expressed in W, and $t_{WS}$ is S's origin expressed in W.
 
 $$
@@ -83,6 +85,8 @@ For the example, $R^\mathsf{T}((0.5,1.5)-(0.5,0.5))=(1,0)$. The incorrect expres
 
 ## 02 · Kinematics: reachable position is not arbitrary local velocity
 
+[Paper guide and exercise · Yoshikawa’s manipulability ellipsoid](paper-guide-en.md#papers-lab-kinematics-guide)
+
 **Model and units.** Two revolute joints and rigid links of lengths $l_1=1$ m and $l_2=0.7$ m. Angle $q_1$ is relative to world x; $q_2$ is relative to link 1. Computation uses radians. Collision, joint limits, and dynamics are excluded.
 
 $$
@@ -117,6 +121,8 @@ At full extension along x, the first-order x velocity vanishes. Bending the join
 <a id="control-guide"></a>
 
 ## 03 · Control: gains, delay, and saturation interact
+
+[Paper guide and exercise · Actuator saturation in Integrator Windup and How to Avoid It](paper-guide-en.md#papers-lab-control-guide)
 
 **Model and units.** A 1D mass $m=1$ kg has viscous damping $b=0.2$ N·s/m. Initial position and velocity are zero; the reference is $r=1$ m. Force is limited to ±10 N and the integration step is 0.005 s. Both measured position and velocity are delayed by $\tau$. Sensor noise, contact, static friction, and hardware communication are excluded.
 
@@ -159,6 +165,8 @@ Only the ideal damping ratio is preserved. The initial 64 N request is clipped t
 
 ## 04 · Timing: fewer inference calls do not guarantee better feedback
 
+[Paper guide and exercise · Prediction and execution horizons in Diffusion Policy](paper-guide-en.md#papers-lab-timing-guide)
+
 **Model and units.** Each cycle acquires an observation, waits for inference, executes the first $K$ predicted actions, and observes again. Prediction horizon is $H$, with $1\leq K\leq H$; inference latency $L$ and action interval $\Delta t$ are in milliseconds. This is synchronous, serial execution with no new actions during inference. A real low-level controller still needs an explicit hold or safety behavior.
 
 $$
@@ -197,6 +205,8 @@ Waiting overhead falls, but the policy goes longer without using new observation
 
 ## 05 · Evaluation: a percentage needs a denominator
 
+[Paper guide and exercise · Wilson intervals for perfect success rates](paper-guide-en.md#papers-lab-evaluation-guide)
+
 **Model and units.** Fix the success criterion and count k successes from n independent binary trials under one evaluation distribution. The estimate is $\hat p=k/n$. The lab uses $z=1.96$ for a two-sided approximate 95% Wilson interval:
 
 $$
@@ -232,6 +242,8 @@ Likewise, overlap of two intervals is not a universal significance test for mode
 <a id="contact-guide"></a>
 
 ## 06 · Contact and residual correction
+
+[Paper guide and exercise · Rigid contact and friction constraints in Posa et al.](paper-guide-en.md#papers-lab-contact-guide)
 
 **Model and units.** Two parallel fingers hold an object against gravity. The center of mass and contacts are symmetric, both contacts are established, and the object is static. Both fingers have the same normal force, with ideal execution of the clipped force command. Mass m is in kg, gravity is 9.81 m/s², and μ is the dimensionless static friction coefficient. All normal-force commands and corrections are in N.
 
@@ -282,6 +294,8 @@ The learner sets ΔN manually here. A learning experiment also needs observation
 <a id="vla-guide"></a>
 
 ## 07 · VLA: explain the action value and its timing together
+
+[Paper guide and exercise · Action quantization ranges in OpenVLA](paper-guide-en.md#papers-lab-vla-guide)
 
 **Model and units.** This teaching contract maps a normalized scalar u in [-1,1] to an end-effector displacement in the robot base-frame +x direction. The training bounds l and h are in millimeters. They are normalization statistics for this example, not hardware limits. This scalar is neither a joint angle nor an absolute position.
 

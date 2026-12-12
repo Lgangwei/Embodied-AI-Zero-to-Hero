@@ -1,4 +1,5 @@
 ---
+title: "任务指标与失败分类"
 hide:
   - toc
 ---
@@ -60,6 +61,13 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [On Evaluation of Embodied Navigation Agents ↗](https://arxiv.org/abs/1807.06757) · 2018　找到 SPL 的成功指示量、最短路径长度与实际路径长度。先判断是否成功，再检查成功路径的效率。
+- [The Tail at Scale ↗](https://research.google/pubs/the-tail-at-scale/) · 2013　读尾延迟如何影响多个组件共同完成的请求，再把一条机器人观测到执行的链路分段计时。
+
+[按问题对照阅读](../../paper-guide.md#papers-eval-task-metrics)
 
 ## 前置知识
 

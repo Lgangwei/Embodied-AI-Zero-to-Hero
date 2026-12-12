@@ -1,4 +1,5 @@
 ---
+title: "反向传播：分支梯度要相加"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 共享参数能通过多条路径影响损失，遗漏一条就会得到错误更新方向或大小。
 </div>
+
+[范式论文 · 1986 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-nn-backprop-accumulation)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>无量纲二分支教学计算。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;共享参数收到的分支梯度&quot;,&quot;caption&quot;:&quot;无量纲二分支教学计算。&quot;,&quot;labels&quot;:[&quot;第一分支&quot;,&quot;第二分支&quot;,&quot;总梯度&quot;],&quot;values&quot;:[8,18,26],&quot;axis_label&quot;:&quot;dL/dw（无量纲）&quot;,&quot;note&quot;:&quot;总梯度等于8+18；不是把两分支梯度相乘。&quot;}"></div>
+
 - 总柱高展示梯度汇合规则。
 - 图不包含学习率，因此不能直接读出参数更新量。
 
@@ -118,6 +123,37 @@ hide:
 18；共享参数梯度的26来自两条实际存在的依赖路径。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1986</p>
+
+## 6 · 带着问题读论文
+
+[Learning representations by back-propagating errors ↗](https://doi.org/10.1038/323533a0)
+
+**原文看哪里**　沿前向加权求和、输出误差、隐层误差信号、权重变化四步读反向传播，区分神经元的输出与参数的梯度。
+
+<div class="field-task"><b>迁移练习</b><p>沿两条损失分支各走一次反向传播，把到达共享权重的贡献相加。与直接对总损失求导核对。</p></div>
+
+**结论边界**　原文用可微激活说明学习过程。本课的 ReLU 与分支损失是迁移练习。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow weighted sums, output error, hidden error signals and weight changes. Separate neuron outputs from parameter gradients.
+
+**Try**　Backpropagate down each loss branch and sum contributions at the shared weight. Check against differentiating the total loss.
+
+**Scope**　The paper uses differentiable activations. ReLU and the branched loss are extensions in this lesson.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-learning-neural-networks)
 
 </section>
 

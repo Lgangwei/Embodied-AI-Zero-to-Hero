@@ -64,6 +64,8 @@ Rates, watchdogs, state machines, and safety · 本页拆成 **4 个小知识点
 <figcaption>三次教学执行时间；周期为10 ms。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;平均达标但单次超时&quot;,&quot;caption&quot;:&quot;三次教学执行时间；周期为10 ms。&quot;,&quot;labels&quot;:[&quot;第1次&quot;,&quot;第2次&quot;,&quot;第3次&quot;],&quot;values&quot;:[4,4,14],&quot;axis_label&quot;:&quot;执行时长（ms）&quot;,&quot;note&quot;:&quot;第三次超过10 ms截止预算；没有表示完整真机链路。&quot;}"></div>
+
 - 比较最高柱与10 ms预算，而不只比较柱高平均值。
 - 三个样本不足以估计可靠的尾延迟分布。
 
@@ -98,6 +100,10 @@ GPU推理4 ms、相机等待8 ms、传输2 ms，可直接称4 ms闭环吗？
 不能；若三段串行则为14 ms，还未包括执行生效延迟。
 
 </details>
+
+**范式论文 · 2019**　[Response-Time Analysis of ROS 2 Processing Chains Under Reservation-Based Scheduling ↗](https://doi.org/10.4230/LIPIcs.ECRTS.2019.6)
+
+把 4、4、14 ms 三次运行画在 10 ms 周期线上。标出超期次数与最大超期量，再解释为什么均值会漏掉这次事件。 [查看导读与适用范围](../realtime-deadline-jitter/index.md#lesson-paper)
 
 **原始资料：**[ROS 2 Design: Real-time Programming](https://design.ros2.org/articles/realtime_background.html)
 
@@ -135,6 +141,8 @@ GPU推理4 ms、相机等待8 ms、传输2 ms，可直接称4 ms闭环吗？
 <figcaption>单时钟教学时序，不是硬件超时配置建议。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;从最后有效命令计算年龄&quot;,&quot;caption&quot;:&quot;单时钟教学时序，不是硬件超时配置建议。&quot;,&quot;unit&quot;:&quot;ms&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;有效命令0&quot;,&quot;start&quot;:0,&quot;end&quot;:1},{&quot;label&quot;:&quot;有效命令1&quot;,&quot;start&quot;:20,&quot;end&quot;:21},{&quot;label&quot;:&quot;距末命令30 ms&quot;,&quot;start&quot;:20,&quot;end&quot;:50},{&quot;label&quot;:&quot;检查已过期&quot;,&quot;start&quot;:55,&quot;end&quot;:56}],&quot;note&quot;:&quot;0为接收器时钟起点；事件1 ms宽仅为可视标记，不代表传输耗时。&quot;}"></div>
+
 - 从20 ms而不是进程启动时刻计算当前命令年龄。
 - 时间轴只有检测事件，没有证明机械停止。
 
@@ -170,6 +178,10 @@ GPU推理4 ms、相机等待8 ms、传输2 ms，可直接称4 ms闭环吗？
 不应仅因到包刷新；需按协议确认新鲜性，重复旧包不能冒充新决策。
 
 </details>
+
+**范式论文 · 2014**　[Real-Time Reachability for Verified Simplex Design ↗](https://doi.org/10.1109/RTSS.2014.21)
+
+最后一次有效命令在 20 ms 到达。用 30 ms 的教学预算分别标出 49、50、51 ms 的命令年龄，写明边界时刻采用的判断规则。 [查看导读与适用范围](../realtime-watchdog-freshness/index.md#lesson-paper)
 
 **原始资料：**[ROS 2 Design: QoS Deadline, Liveliness and Lifespan](https://design.ros2.org/articles/qos_deadline_liveliness_lifespan.html)
 
@@ -207,6 +219,8 @@ GPU推理4 ms、相机等待8 ms、传输2 ms，可直接称4 ms闭环吗？
 <figcaption>教学软件逻辑示例，不是认证安全控制器。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;动作资格的显式状态转换&quot;,&quot;caption&quot;:&quot;教学软件逻辑示例，不是认证安全控制器。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;DISABLED&quot;,&quot;detail&quot;:&quot;不允许动作&quot;},{&quot;label&quot;:&quot;READY&quot;,&quot;detail&quot;:&quot;检查通过待启动&quot;},{&quot;label&quot;:&quot;RUNNING&quot;,&quot;detail&quot;:&quot;持续检查条件&quot;},{&quot;label&quot;:&quot;FAULT&quot;,&quot;detail&quot;:&quot;撤销资格待复位&quot;}],&quot;edges&quot;:[{&quot;from&quot;:0,&quot;to&quot;:1,&quot;label&quot;:&quot;校验通过&quot;},{&quot;from&quot;:1,&quot;to&quot;:2,&quot;label&quot;:&quot;明确启动&quot;},{&quot;from&quot;:2,&quot;to&quot;:3,&quot;label&quot;:&quot;故障或过期&quot;}]}"></div>
+
 - READY不是RUNNING，中间保留明确的启动门槛。
 - 图未给出完整安全设计，不能替代风险评估和独立保护。
 
@@ -230,6 +244,10 @@ GPU推理4 ms、相机等待8 ms、传输2 ms，可直接称4 ms闭环吗？
 不可以；未知保护条件不能视为通过，软件状态机也不能替代硬件急停。
 
 </details>
+
+**范式论文 · 2014**　[Real-Time Reachability for Verified Simplex Design ↗](https://doi.org/10.1109/RTSS.2014.21)
+
+把配置加载、校验、启动和观测过期画成事件序列。只在仿真中插入一次校验失败，标明哪些状态迁移必须被拒绝。 [查看导读与适用范围](../realtime-state-machine/index.md#lesson-paper)
 
 **原始资料：**[ROS 2 Design: Managed Nodes](https://design.ros2.org/articles/node_lifecycle.html)
 
@@ -267,6 +285,8 @@ GPU推理4 ms、相机等待8 ms、传输2 ms，可直接称4 ms闭环吗？
 <figcaption>仅为运动学教学，不构成安全距离建议。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;理想停止距离的组成&quot;,&quot;caption&quot;:&quot;仅为运动学教学，不构成安全距离建议。&quot;,&quot;labels&quot;:[&quot;延迟距离&quot;,&quot;制动距离&quot;,&quot;合计&quot;],&quot;values&quot;:[0.05,0.125,0.175],&quot;axis_label&quot;:&quot;模型距离（m）&quot;,&quot;note&quot;:&quot;假定一维、固定初速度、先延迟后恒定减速；忽略所有硬件不确定性。&quot;}"></div>
+
 - 停止请求后的位移包含两部分，不能只算制动段。
 - 未给出最坏故障或验证数据，不可把0.175 m用于布置真机防护。
 
@@ -301,6 +321,10 @@ GPU推理4 ms、相机等待8 ms、传输2 ms，可直接称4 ms闭环吗？
 0.025+0.125=0.15 m；只减少延迟项，制动距离不变。
 
 </details>
+
+**范式论文 · 2017**　[Implementing speed and separation monitoring in collaborative robot workcells ↗](https://doi.org/10.1016/j.rcim.2016.08.001)
+
+仅在纸上把响应时间从 0.1 s 改成 0.2 s，保持初速和减速度不变。分别计算响应位移与制动位移，列出遗漏的防护间距项。 [查看导读与适用范围](../realtime-stop-distance/index.md#lesson-paper)
 
 **原始资料：**[OSHA Technical Manual: Industrial Robot Systems and Safety](https://www.osha.gov/otm/section-4-safety-hazards/chapter-4)
 

@@ -1,4 +1,5 @@
 ---
+title: "复位：每回合从哪个分布开始"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 只会从一个熟悉初态开始的策略，未必能处理稍有变化的摆放。
 </div>
+
+[范式论文 · 2023 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-task-reset-distribution)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ episode、随机变量
 <figcaption>教学均匀采样变换，不是实际初态样本频率。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;从单位随机数映射到初始位置&quot;,&quot;caption&quot;:&quot;教学均匀采样变换，不是实际初态样本频率。&quot;,&quot;x_label&quot;:&quot;u（无量纲）&quot;,&quot;y_label&quot;:&quot;初始x（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;x=0.2+0.2u&quot;,&quot;points&quot;:[[0,0.2],[0.5,0.3],[1,0.4]]}]}"></div>
+
 - 映射的斜率决定位置区间宽度。
 - 这条线没有验证碰撞、可达性或任务公平性。
 
@@ -118,6 +123,37 @@ episode、随机变量
 不能；初态难度也变了，需要在相同测试初态上比较。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2023</p>
+
+## 6 · 带着问题读论文
+
+[ManiSkill2: A Unified Benchmark for Generalizable Manipulation Skills ↗](https://arxiv.org/abs/2302.04659)
+
+**原文看哪里**　并排读 PickCube 和 StackCube 的任务定义。前者给定目标位置，后者要求把一个方块叠到另一个上面。记录两种任务各自需要观察哪些量。
+
+<div class="field-task"><b>迁移练习</b><p>把方块初始横坐标从均匀分布改成只采区间中点，列出因此消失的边缘抓取情形。</p></div>
+
+**结论边界**　位置误差、速度阈值和持续时间要分开定义。本课的连续步数是练习设定。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Compare the PickCube and StackCube definitions. One gives a target position and the other asks for stacking. List the observations needed to judge each task.
+
+**Try**　Replace uniform cube resets with just the midpoint. Which edge grasps disappear from the evaluation?
+
+**Scope**　Define pose error, speed limits and hold time separately. The consecutive-step rule belongs to the exercise.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-sim-task-randomization)
 
 </section>
 

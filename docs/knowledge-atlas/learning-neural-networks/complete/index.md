@@ -61,6 +61,8 @@ Neural networks and optimization loops · 本页拆成 **7 个小知识点**。
 <figcaption>教学权重；还需乘输入并加偏置。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;权重矩阵逐行生成输出&quot;,&quot;caption&quot;:&quot;教学权重；还需乘输入并加偏置。&quot;,&quot;values&quot;:[[1,2],[-1,3]],&quot;row_labels&quot;:[&quot;输出1权重&quot;,&quot;输出2权重&quot;],&quot;column_labels&quot;:[&quot;输入x1&quot;,&quot;输入x2&quot;],&quot;note&quot;:&quot;单元为无量纲权重；正负颜色表达影响方向，不是输入值或网络准确率。&quot;}"></div>
+
 - 沿第一行与输入(2,1)点积，再加0.5。
 - 仅看权重矩阵不能得到输出，还需要具体输入和偏置。
 
@@ -94,6 +96,10 @@ Neural networks and optimization loops · 本页拆成 **7 个小知识点**。
 输出(0.5,−0.5)，由偏置决定而不是必然为零。
 
 </details>
+
+**范式论文 · 1986**　[Learning representations by back-propagating errors ↗](https://doi.org/10.1038/323533a0)
+
+用权重矩阵每一行分别与输入向量点乘，再加偏置。把第二个输入置零，指出两个输出各减少多少。 [查看导读与适用范围](../nn-linear-layer/index.md#lesson-paper)
 
 **原始资料：**[PyTorch: Linear](https://docs.pytorch.org/docs/stable/generated/torch.nn.Linear.html)
 
@@ -130,6 +136,8 @@ Neural networks and optimization loops · 本页拆成 **7 个小知识点**。
 </picture>
 <figcaption>确切的分段线性函数，不是训练结果。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;ReLU在零点改变斜率&quot;,&quot;caption&quot;:&quot;确切的分段线性函数，不是训练结果。&quot;,&quot;x_label&quot;:&quot;预激活z（无量纲）&quot;,&quot;y_label&quot;:&quot;ReLU输出（无量纲）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;max(0,z)&quot;,&quot;points&quot;:[[-2,0],[-1,0],[0,0],[1,1],[3,3]]}]}"></div>
 
 - 负半轴平坦，正半轴斜率为1。
 - 这张单元曲线不能说明整个网络是否学会复杂任务。
@@ -168,6 +176,10 @@ Neural networks and optimization loops · 本页拆成 **7 个小知识点**。
 
 </details>
 
+**范式论文 · 1986**　[Learning representations by back-propagating errors ↗](https://doi.org/10.1038/323533a0)
+
+对 −2、0、3 分别计算 sigmoid 与 ReLU 的输出，标出负输入处两种激活的梯度差异。 [查看导读与适用范围](../nn-nonlinear-activation/index.md#lesson-paper)
+
 **原始资料：**[PyTorch: ReLU](https://docs.pytorch.org/docs/stable/generated/torch.nn.ReLU.html)
 
 <a id="nn-loss-function"></a>
@@ -204,6 +216,8 @@ Neural networks and optimization loops · 本页拆成 **7 个小知识点**。
 <figcaption>两个位置回归样本的教学计算。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;每个样本对MSE的贡献&quot;,&quot;caption&quot;:&quot;两个位置回归样本的教学计算。&quot;,&quot;labels&quot;:[&quot;样本1平方误差&quot;,&quot;样本2平方误差&quot;,&quot;均方误差&quot;],&quot;values&quot;:[0.04,0.01,0.025],&quot;axis_label&quot;:&quot;平方误差（m²）&quot;,&quot;note&quot;:&quot;最后一柱是前两柱平均值，不是第三个独立样本。&quot;}"></div>
+
 - 更大残差在平方后获得更大权重。
 - 图没有任何闭环执行，不能换算成成功率。
 
@@ -238,6 +252,10 @@ Neural networks and optimization loops · 本页拆成 **7 个小知识点**。
 残差20和−10 cm，MSE=(400+100)/2=250 cm²；是单位变化，不是模型退化。
 
 </details>
+
+**范式论文 · 1986**　[Learning representations by back-propagating errors ↗](https://doi.org/10.1038/323533a0)
+
+把两个位置残差分别平方，比较求和与取均值时的梯度倍率。若位置改用厘米，平方损失如何缩放？ [查看导读与适用范围](../nn-loss-function/index.md#lesson-paper)
 
 **原始资料：**[PyTorch: MSELoss](https://docs.pytorch.org/docs/stable/generated/torch.nn.MSELoss.html)
 
@@ -275,6 +293,8 @@ Neural networks and optimization loops · 本页拆成 **7 个小知识点**。
 <figcaption>无量纲函数L=(3w+1)²的具体教学计算图。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;前向数值与局部导数&quot;,&quot;caption&quot;:&quot;无量纲函数L=(3w+1)²的具体教学计算图。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;w=1&quot;,&quot;detail&quot;:&quot;待学习参数&quot;},{&quot;label&quot;:&quot;z=4&quot;,&quot;detail&quot;:&quot;z=3w+1&quot;},{&quot;label&quot;:&quot;L=16&quot;,&quot;detail&quot;:&quot;L=z²&quot;}],&quot;edges&quot;:[{&quot;from&quot;:0,&quot;to&quot;:1,&quot;label&quot;:&quot;局部导数3&quot;},{&quot;from&quot;:1,&quot;to&quot;:2,&quot;label&quot;:&quot;局部导数8&quot;}]}"></div>
+
 - 前向由左向右算值，梯度沿依赖关系反向使用边上的导数。
 - 24是一阶局部敏感度，不是下次更新后必然减少的损失。
 
@@ -298,6 +318,10 @@ Neural networks and optimization loops · 本页拆成 **7 个小知识点**。
 不是；此时z=1，梯度为2×1×3=6，导数取决于当前参数点。
 
 </details>
+
+**范式论文 · 1986**　[Learning representations by back-propagating errors ↗](https://doi.org/10.1038/323533a0)
+
+给计算图每条边标上局部导数，从损失沿路径乘回权重，再用微小扰动核对梯度符号。 [查看导读与适用范围](../nn-chain-rule/index.md#lesson-paper)
 
 **原始资料：**[PyTorch: Automatic Differentiation with Autograd](https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html)
 
@@ -335,6 +359,8 @@ Neural networks and optimization loops · 本页拆成 **7 个小知识点**。
 <figcaption>无量纲二分支教学计算。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;共享参数收到的分支梯度&quot;,&quot;caption&quot;:&quot;无量纲二分支教学计算。&quot;,&quot;labels&quot;:[&quot;第一分支&quot;,&quot;第二分支&quot;,&quot;总梯度&quot;],&quot;values&quot;:[8,18,26],&quot;axis_label&quot;:&quot;dL/dw（无量纲）&quot;,&quot;note&quot;:&quot;总梯度等于8+18；不是把两分支梯度相乘。&quot;}"></div>
+
 - 总柱高展示梯度汇合规则。
 - 图不包含学习率，因此不能直接读出参数更新量。
 
@@ -369,6 +395,10 @@ Neural networks and optimization loops · 本页拆成 **7 个小知识点**。
 18；共享参数梯度的26来自两条实际存在的依赖路径。
 
 </details>
+
+**范式论文 · 1986**　[Learning representations by back-propagating errors ↗](https://doi.org/10.1038/323533a0)
+
+沿两条损失分支各走一次反向传播，把到达共享权重的贡献相加。与直接对总损失求导核对。 [查看导读与适用范围](../nn-backprop-accumulation/index.md#lesson-paper)
 
 **原始资料：**[PyTorch: Autograd and Computational Graphs](https://docs.pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html)
 
@@ -406,6 +436,8 @@ Neural networks and optimization loops · 本页拆成 **7 个小知识点**。
 <figcaption>解析二次函数上的教学梯度下降；点间连线仅标记迭代顺序。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;同一损失的迭代下降&quot;,&quot;caption&quot;:&quot;解析二次函数上的教学梯度下降；点间连线仅标记迭代顺序。&quot;,&quot;x_label&quot;:&quot;优化步（步）&quot;,&quot;y_label&quot;:&quot;损失（无量纲）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;η=0.25&quot;,&quot;points&quot;:[[0,2],[1,1.125],[2,0.6328125],[3,0.35595703125]]}]}"></div>
+
 - 每个点来自更新参数后的重新计算。
 - 这条简单曲线不能保证深度策略训练同样单调。
 
@@ -442,6 +474,10 @@ w1=−4，损失8，比初始2更大；更新方向正确也可能因步长过�
 
 </details>
 
+**范式论文 · 2014**　[Adam: A Method for Stochastic Optimization ↗](https://arxiv.org/abs/1412.6980)
+
+令初始梯度为 2，在同一学习率下手算普通梯度下降与 Adam 第一步，说明偏差校正后分母有何作用。 [查看导读与适用范围](../nn-optimizer-learning-rate/index.md#lesson-paper)
+
 **原始资料：**[PyTorch: Optimizing Model Parameters](https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html)
 
 <a id="nn-validation-generalization"></a>
@@ -477,6 +513,8 @@ w1=−4，损失8，比初始2更大；更新方向正确也可能因步长过�
 </picture>
 <figcaption>人为构造的教学损失曲线，连线只连接epoch样本。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;训练改善但验证开始退化&quot;,&quot;caption&quot;:&quot;人为构造的教学损失曲线，连线只连接epoch样本。&quot;,&quot;x_label&quot;:&quot;epoch（轮）&quot;,&quot;y_label&quot;:&quot;平均损失（无量纲）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;训练&quot;,&quot;points&quot;:[[1,1],[2,0.6],[3,0.3],[4,0.2]]},{&quot;label&quot;:&quot;验证&quot;,&quot;points&quot;:[[1,1.1],[2,0.7],[3,0.8],[4,1]]}]}"></div>
 
 - 两条曲线在第2轮后朝不同方向变化。
 - 图提示选择问题，但不能仅凭形状证明唯一原因是过拟合。
@@ -517,6 +555,10 @@ w1=−4，损失8，比初始2更大；更新方向正确也可能因步长过�
 不再独立；它已参与模型选择，应另留未用于选择的最终评估集。
 
 </details>
+
+**范式论文 · 2021**　[What Matters in Learning from Offline Human Demonstrations for Robot Manipulation ↗](https://arxiv.org/abs/2108.03298)
+
+按四轮验证损失选一次模型，再写出用独立机器人回合检验它的方案。哪项结果会让你质疑损失排序？ [查看导读与适用范围](../nn-validation-generalization/index.md#lesson-paper)
 
 **原始资料：**[PyTorch: Optimization and Testing Loop](https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html)
 

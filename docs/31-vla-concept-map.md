@@ -6,6 +6,8 @@ hide:
 
 # VLA 知识框架图
 
+[论文导读与练习 · π₀ 的动作专家如何利用观察信息](paper-guide.md#papers-lab-31-vla-concept-map)
+
 从中心 **VLA** 沿十条主干展开：先看全貌，再点一条分支看二级分组和具体知识点。实线表示学习分组，虚线表示标明名称的关联；这些视角可以交叉。
 
 <div class="vla-framework" data-vla-framework></div>

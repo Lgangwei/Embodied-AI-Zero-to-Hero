@@ -1,4 +1,5 @@
 ---
+title: "点乘读出沿指定方向的分量"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 机器人朝前走了多少，不是总路程，而是位移在前向轴上的投影。
 </div>
+
+[范式论文 · 1987 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-linear-dot-projection)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；箭头都从公共原点画出。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;vectors&quot;,&quot;title&quot;:&quot;位移分成前向与横向&quot;,&quot;caption&quot;:&quot;教学示意，非实测；箭头都从公共原点画出。&quot;,&quot;vectors&quot;:[{&quot;label&quot;:&quot;a&quot;,&quot;x&quot;:3,&quot;y&quot;:2},{&quot;label&quot;:&quot;前向投影&quot;,&quot;x&quot;:3,&quot;y&quot;:0},{&quot;label&quot;:&quot;横向残差&quot;,&quot;x&quot;:0,&quot;y&quot;:2}],&quot;unit&quot;:&quot;m&quot;,&quot;note&quot;:&quot;投影与残差之和为 a；残差箭头为了比较被平移到公共原点。&quot;}"></div>
+
 - 横向残差垂直前向轴；两分量的平方和等于总长度平方。
 - 图是位移分解，不描述真实行走顺序。
 
@@ -118,6 +123,37 @@ hide:
 标量为 -3 m；乘 u 后投影向量仍为 (3,0) m。改变轴的正向会改标量符号，但不改变投影直线。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1987</p>
+
+## 6 · 带着问题读论文
+
+[A Unified Approach for Motion and Force Control of Robot Manipulators: The Operational Space Formulation ↗](https://khatib.stanford.edu/publications/pdfs/Khatib_1987_RA.pdf)
+
+**原文看哪里**　找出关节速度到末端速度、末端力到关节力矩的两条映射。用瞬时功率相等解释为什么第二条映射出现转置。
+
+<div class="field-task"><b>迁移练习</b><p>用指向接触面法向的单位向量 (1, 0) 投影末端力 (3, 2) N。分离法向和切向分量，再解释为什么总力的长度不能直接当作法向力。</p></div>
+
+**结论边界**　本课的二维向量只隔离一种几何关系。完整的操作空间控制还涉及惯性和约束。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Find the velocity map from joints to end effector and the force map back to the joints. Explain the transpose by equating instantaneous power.
+
+**Try**　Project a (3, 2) N tip force onto the contact normal (1, 0). Separate normal and tangential forces and explain why the full magnitude cannot stand in for the normal component.
+
+**Scope**　The planar exercises isolate individual geometric relations. Full operational-space control also accounts for inertia and constraints.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-math-linear-algebra)
 
 </section>
 

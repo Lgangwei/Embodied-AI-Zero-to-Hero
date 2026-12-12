@@ -20,10 +20,18 @@ Label the time and joint axes and units, then average each joint over time.
 
 - [Read the full text](../knowledge-atlas/computing-python-numpy/index.md)
 
+[Paper study](../paper-guide-en.md#papers-computing-python-numpy)
+
 <details>
 <summary>Tensor axis semantics</summary>
 
 - [Read the full text](../knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md)
+
+![Tensor axis semantics](../assets/knowledge-atlas/numpy-axis-semantics.svg)
+
+**Try it**　Using Fig. 1f, circle the axis to reduce in the 3 × 2 joint table. How many means remain after averaging over time, and which joint does each describe?
+
+**Paper**　[Array Programming with NumPy ↗](https://arxiv.org/abs/2006.10256)
 
 - [Prerequisites](../knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md#lesson-prerequisites)
 
@@ -37,6 +45,8 @@ Label the time and joint axes and units, then average each joint over time.
 
 - [Self-check](../knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md#lesson-sources)
 
 </details>
@@ -45,6 +55,12 @@ Label the time and joint axes and units, then average each joint over time.
 <summary>Broadcasting</summary>
 
 - [Read the full text](../knowledge-atlas/computing-python-numpy/numpy-broadcast-alignment/index.md)
+
+![Broadcasting](../assets/knowledge-atlas/numpy-broadcast-alignment.svg)
+
+**Try it**　Adapt Fig. 1e to addition. Use (1, 2) first as a row and then as a column. Compare row 2, column 1 to identify a per-joint versus a per-time offset.
+
+**Paper**　[Array Programming with NumPy ↗](https://arxiv.org/abs/2006.10256)
 
 - [Prerequisites](../knowledge-atlas/computing-python-numpy/numpy-broadcast-alignment/index.md#lesson-prerequisites)
 
@@ -58,6 +74,8 @@ Label the time and joint axes and units, then average each joint over time.
 
 - [Self-check](../knowledge-atlas/computing-python-numpy/numpy-broadcast-alignment/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/computing-python-numpy/numpy-broadcast-alignment/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/computing-python-numpy/numpy-broadcast-alignment/index.md#lesson-sources)
 
 </details>
@@ -66,6 +84,12 @@ Label the time and joint axes and units, then average each joint over time.
 <summary>Data type and units</summary>
 
 - [Read the full text](../knowledge-atlas/computing-python-numpy/numpy-dtype-physical-unit/index.md)
+
+![Data type and units](../assets/knowledge-atlas/numpy-dtype-physical-unit.svg)
+
+**Try it**　Locate dtype in Fig. 1a. Cast a 500 mm reading to float, then divide by 1000. Which operation changes the type and which converts the reading to metres?
+
+**Paper**　[Array Programming with NumPy ↗](https://arxiv.org/abs/2006.10256)
 
 - [Prerequisites](../knowledge-atlas/computing-python-numpy/numpy-dtype-physical-unit/index.md#lesson-prerequisites)
 
@@ -79,6 +103,8 @@ Label the time and joint axes and units, then average each joint over time.
 
 - [Self-check](../knowledge-atlas/computing-python-numpy/numpy-dtype-physical-unit/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/computing-python-numpy/numpy-dtype-physical-unit/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/computing-python-numpy/numpy-dtype-physical-unit/index.md#lesson-sources)
 
 </details>
@@ -87,6 +113,12 @@ Label the time and joint axes and units, then average each joint over time.
 <summary>Copies and views</summary>
 
 - [Read the full text](../knowledge-atlas/computing-python-numpy/numpy-copy-aliasing/index.md)
+
+![Copies and views](../assets/knowledge-atlas/numpy-copy-aliasing.svg)
+
+**Try it**　Compare Fig. 1b with 1c. Select the first two elements by slicing and by integer-array indexing, set the first result element to 9, and inspect the original observation in each trial.
+
+**Paper**　[Array Programming with NumPy ↗](https://arxiv.org/abs/2006.10256)
 
 - [Prerequisites](../knowledge-atlas/computing-python-numpy/numpy-copy-aliasing/index.md#lesson-prerequisites)
 
@@ -100,6 +132,8 @@ Label the time and joint axes and units, then average each joint over time.
 
 - [Self-check](../knowledge-atlas/computing-python-numpy/numpy-copy-aliasing/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/computing-python-numpy/numpy-copy-aliasing/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/computing-python-numpy/numpy-copy-aliasing/index.md#lesson-sources)
 
 </details>
@@ -110,10 +144,18 @@ Label the time and joint axes and units, then average each joint over time.
 
 - [Read the full text](../knowledge-atlas/computing-software-contracts/index.md)
 
+[Paper study](../paper-guide-en.md#papers-computing-software-contracts)
+
 <details>
 <summary>Schema validation</summary>
 
 - [Read the full text](../knowledge-atlas/computing-software-contracts/contract-required-fields/index.md)
+
+![Schema validation](../assets/knowledge-atlas/contract-required-fields.svg)
+
+**Try it**　Draw a message from a localization node to a planner. Include position, frame and measurement time. Hide the frame and ask whether the receiver can still place that pair of numbers uniquely on the map.
+
+**Paper**　[Robot Operating System 2: Design, Architecture, and Uses In The Wild ↗](https://arxiv.org/abs/2211.07752)
 
 - [Prerequisites](../knowledge-atlas/computing-software-contracts/contract-required-fields/index.md#lesson-prerequisites)
 
@@ -127,6 +169,8 @@ Label the time and joint axes and units, then average each joint over time.
 
 - [Self-check](../knowledge-atlas/computing-software-contracts/contract-required-fields/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/computing-software-contracts/contract-required-fields/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/computing-software-contracts/contract-required-fields/index.md#lesson-sources)
 
 </details>
@@ -135,6 +179,12 @@ Label the time and joint axes and units, then average each joint over time.
 <summary>Action semantics and rate</summary>
 
 - [Read the full text](../knowledge-atlas/computing-software-contracts/contract-action-rate/index.md)
+
+![Action semantics and rate](../assets/knowledge-atlas/contract-action-rate.svg)
+
+**Try it**　Give two environments identical action bounds. Interpret 0.1 as 0.1 m per step in one and 0.1 m/s in the other. Compute both displacements after five 20 ms steps.
+
+**Paper**　[Gymnasium: A Standard Interface for Reinforcement Learning Environments ↗](https://arxiv.org/abs/2407.17032)
 
 - [Prerequisites](../knowledge-atlas/computing-software-contracts/contract-action-rate/index.md#lesson-prerequisites)
 
@@ -148,6 +198,8 @@ Label the time and joint axes and units, then average each joint over time.
 
 - [Self-check](../knowledge-atlas/computing-software-contracts/contract-action-rate/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/computing-software-contracts/contract-action-rate/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/computing-software-contracts/contract-action-rate/index.md#lesson-sources)
 
 </details>
@@ -156,6 +208,12 @@ Label the time and joint axes and units, then average each joint over time.
 <summary>Resolved configuration</summary>
 
 - [Read the full text](../knowledge-atlas/computing-software-contracts/contract-config-resolution/index.md)
+
+![Resolved configuration](../assets/knowledge-atlas/contract-config-resolution.svg)
+
+**Try it**　Suppose the publisher runs at the command-line rate of 50 Hz while the subscriber integrates using 20 Hz from a file. Compute both assumed periods and record each node’s effective settings.
+
+**Paper**　[Robot Operating System 2: Design, Architecture, and Uses In The Wild ↗](https://arxiv.org/abs/2211.07752)
 
 - [Prerequisites](../knowledge-atlas/computing-software-contracts/contract-config-resolution/index.md#lesson-prerequisites)
 
@@ -169,6 +227,8 @@ Label the time and joint axes and units, then average each joint over time.
 
 - [Self-check](../knowledge-atlas/computing-software-contracts/contract-config-resolution/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/computing-software-contracts/contract-config-resolution/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/computing-software-contracts/contract-config-resolution/index.md#lesson-sources)
 
 </details>
@@ -177,6 +237,12 @@ Label the time and joint axes and units, then average each joint over time.
 <summary>Boundary and negative tests</summary>
 
 - [Read the full text](../knowledge-atlas/computing-software-contracts/contract-boundary-tests/index.md)
+
+![Boundary and negative tests](../assets/knowledge-atlas/contract-boundary-tests.svg)
+
+**Try it**　Define the action interval as [−1, 1] rad. Test both endpoints, 1.01 and NaN. Which inputs should a validator reject before step, and why?
+
+**Paper**　[Gymnasium: A Standard Interface for Reinforcement Learning Environments ↗](https://arxiv.org/abs/2407.17032)
 
 - [Prerequisites](../knowledge-atlas/computing-software-contracts/contract-boundary-tests/index.md#lesson-prerequisites)
 
@@ -190,6 +256,8 @@ Label the time and joint axes and units, then average each joint over time.
 
 - [Self-check](../knowledge-atlas/computing-software-contracts/contract-boundary-tests/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/computing-software-contracts/contract-boundary-tests/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/computing-software-contracts/contract-boundary-tests/index.md#lesson-sources)
 
 </details>
@@ -200,10 +268,18 @@ Label the time and joint axes and units, then average each joint over time.
 
 - [Read the full text](../knowledge-atlas/computing-experiment-workflow/index.md)
 
+[Paper study](../paper-guide-en.md#papers-computing-experiment-workflow)
+
 <details>
 <summary>Experiment provenance</summary>
 
 - [Read the full text](../knowledge-atlas/computing-experiment-workflow/workflow-run-receipt/index.md)
+
+![Experiment provenance](../assets/knowledge-atlas/workflow-run-receipt.svg)
+
+**Try it**　Audit an 8/10 grasp report using the checklist. With only model M1 and no dataset D1 or control period, which conditions can a peer reproduce? Complete the run record.
+
+**Paper**　[Improving Reproducibility in Machine Learning Research (A Report from the NeurIPS 2019 Reproducibility Program) ↗](https://arxiv.org/abs/2003.12206)
 
 - [Prerequisites](../knowledge-atlas/computing-experiment-workflow/workflow-run-receipt/index.md#lesson-prerequisites)
 
@@ -217,6 +293,8 @@ Label the time and joint axes and units, then average each joint over time.
 
 - [Self-check](../knowledge-atlas/computing-experiment-workflow/workflow-run-receipt/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/computing-experiment-workflow/workflow-run-receipt/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/computing-experiment-workflow/workflow-run-receipt/index.md#lesson-sources)
 
 </details>
@@ -225,6 +303,12 @@ Label the time and joint axes and units, then average each joint over time.
 <summary>Random streams and reproducibility</summary>
 
 - [Read the full text](../knowledge-atlas/computing-experiment-workflow/workflow-random-stream/index.md)
+
+![Random streams and reproducibility](../assets/knowledge-atlas/workflow-random-stream.svg)
+
+**Try it**　Sketch a shared random stream for resets and policy sampling. Insert an extra draw, mark the first affected reset, then design separate streams.
+
+**Paper**　[Deep Reinforcement Learning that Matters ↗](https://arxiv.org/abs/1709.06560)
 
 - [Prerequisites](../knowledge-atlas/computing-experiment-workflow/workflow-random-stream/index.md#lesson-prerequisites)
 
@@ -238,6 +322,8 @@ Label the time and joint axes and units, then average each joint over time.
 
 - [Self-check](../knowledge-atlas/computing-experiment-workflow/workflow-random-stream/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/computing-experiment-workflow/workflow-random-stream/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/computing-experiment-workflow/workflow-random-stream/index.md#lesson-sources)
 
 </details>
@@ -246,6 +332,12 @@ Label the time and joint axes and units, then average each joint over time.
 <summary>Content hashes</summary>
 
 - [Read the full text](../knowledge-atlas/computing-experiment-workflow/workflow-content-identity/index.md)
+
+![Content hashes](../assets/knowledge-atlas/workflow-content-identity.svg)
+
+**Try it**　Apply dataset traceability to two identically named files. Compare their bytes and hashes, then explain why the preprocessing code version still matters.
+
+**Paper**　[Improving Reproducibility in Machine Learning Research (A Report from the NeurIPS 2019 Reproducibility Program) ↗](https://arxiv.org/abs/2003.12206)
 
 - [Prerequisites](../knowledge-atlas/computing-experiment-workflow/workflow-content-identity/index.md#lesson-prerequisites)
 
@@ -259,6 +351,8 @@ Label the time and joint axes and units, then average each joint over time.
 
 - [Self-check](../knowledge-atlas/computing-experiment-workflow/workflow-content-identity/index.md#lesson-self-check)
 
+- [Paper and exercise](../knowledge-atlas/computing-experiment-workflow/workflow-content-identity/index.md#lesson-paper)
+
 - [Primary sources](../knowledge-atlas/computing-experiment-workflow/workflow-content-identity/index.md#lesson-sources)
 
 </details>
@@ -267,6 +361,12 @@ Label the time and joint axes and units, then average each joint over time.
 <summary>Numerical reproducibility tolerance</summary>
 
 - [Read the full text](../knowledge-atlas/computing-experiment-workflow/workflow-numerical-tolerance/index.md)
+
+![Numerical reproducibility tolerance](../assets/knowledge-atlas/workflow-numerical-tolerance.svg)
+
+**Try it**　Record the absolute error and allowed error for 1.000 m versus 1.001 m. Which tolerance must change if both positions are expressed in millimetres?
+
+**Paper**　[Improving Reproducibility in Machine Learning Research (A Report from the NeurIPS 2019 Reproducibility Program) ↗](https://arxiv.org/abs/2003.12206)
 
 - [Prerequisites](../knowledge-atlas/computing-experiment-workflow/workflow-numerical-tolerance/index.md#lesson-prerequisites)
 
@@ -279,6 +379,8 @@ Label the time and joint axes and units, then average each joint over time.
 - [Misconception](../knowledge-atlas/computing-experiment-workflow/workflow-numerical-tolerance/index.md#lesson-misconception)
 
 - [Self-check](../knowledge-atlas/computing-experiment-workflow/workflow-numerical-tolerance/index.md#lesson-self-check)
+
+- [Paper and exercise](../knowledge-atlas/computing-experiment-workflow/workflow-numerical-tolerance/index.md#lesson-paper)
 
 - [Primary sources](../knowledge-atlas/computing-experiment-workflow/workflow-numerical-tolerance/index.md#lesson-sources)
 

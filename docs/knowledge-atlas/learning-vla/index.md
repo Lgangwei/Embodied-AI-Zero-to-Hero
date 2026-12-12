@@ -1,4 +1,5 @@
 ---
+title: "视觉-语言-动作策略"
 hide:
   - toc
 ---
@@ -60,6 +61,13 @@ VLA输出不是可以无条件直连电机的命令；它必须经过训练数�
 </section>
 
 </div>
+
+## 范式论文
+
+- [RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control ↗](https://arxiv.org/abs/2307.15818) · 2023　沿图像和语言指令追到动作词元。对照网页视觉语言数据与机器人轨迹在联合微调时分别提供的监督。
+- [OpenVLA: An Open-Source Vision-Language-Action Model ↗](https://arxiv.org/abs/2406.09246) · 2024　先看训练数据如何决定动作量化范围，再读微调对照，记录改变了哪些参数、训练数据与评测条件。
+
+[按问题对照阅读](../../paper-guide.md#papers-learning-vla)
 
 ## 前置知识
 

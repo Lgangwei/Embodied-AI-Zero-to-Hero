@@ -1,4 +1,5 @@
 ---
+title: "接触与摩擦：不是任意方向都能施力"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 物体不滑动依赖接触法向支撑和摩擦能力，不能把表面接触当成胶水。
 </div>
+
+[范式论文 · 2015 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-sim-contact-friction-cone)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>库仑摩擦教学近似；两边界之间才是可行切向力。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;二维静摩擦可行边界&quot;,&quot;caption&quot;:&quot;库仑摩擦教学近似；两边界之间才是可行切向力。&quot;,&quot;x_label&quot;:&quot;法向力（N）&quot;,&quot;y_label&quot;:&quot;切向力（N）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;+μFn&quot;,&quot;points&quot;:[[0,0],[4,2],[10,5]]},{&quot;label&quot;:&quot;−μFn&quot;,&quot;points&quot;:[[0,0],[4,-2],[10,-5]]}]}"></div>
+
 - 法向力增大时，可用切向力区间张开。
 - 处于界内只满足一个简化约束，不证明抓取整体稳定。
 
@@ -121,6 +126,37 @@ Fn=0时，还能在此模型里维持3 N切向力吗？
 不能；摩擦界限为零，模型不包括黏附或吸附机制。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2015</p>
+
+## 6 · 带着问题读论文
+
+[Simulation tools for model-based robotics: Comparison of Bullet, Havok, MuJoCo, ODE and PhysX ↗](https://doi.org/10.1109/ICRA.2015.7139807)
+
+**原文看哪里**　对照不同步长下的速度与一致性曲线，比较自由运动和抓取接触在误差来源上的差异。
+
+<div class="field-task"><b>迁移练习</b><p>保持 10 N 法向力和 0.5 摩擦系数不变，在仿真中分别施加 4 N 与 6 N 切向载荷。减半步长，比较滑移判断是否改变。</p></div>
+
+**结论边界**　减小步长后轨迹趋于一致，只说明数值收敛情况。与真实物体对齐还需要独立测量。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Compare speed and consistency across time steps. Contrast error sources in free motion with those in grasping contact.
+
+**Try**　Keep a 10 N normal force and friction coefficient 0.5. Simulate tangential loads of 4 and 6 N. Halve the time step and compare slip predictions.
+
+**Scope**　Agreement as the time step shrinks addresses numerical convergence. Physical accuracy needs independent measurements.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-sim-scene-dynamics)
 
 </section>
 

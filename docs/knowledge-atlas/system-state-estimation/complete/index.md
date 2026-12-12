@@ -58,6 +58,8 @@ Filtering, fusion, and state estimation · 本页拆成 **4 个小知识点**。
 <figcaption>教学模型在固定速度假设下的计算，不是跟踪精度实测。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;匀速模型的预测位置&quot;,&quot;caption&quot;:&quot;教学模型在固定速度假设下的计算，不是跟踪精度实测。&quot;,&quot;x_label&quot;:&quot;时间（s）&quot;,&quot;y_label&quot;:&quot;位置（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;v=0.2 m/s&quot;,&quot;points&quot;:[[0,1],[0.5,1.1],[1,1.2]]}]}"></div>
+
 - 横轴前进0.5 s，纵轴增加0.1 m，斜率对应速度。
 - 图未画测量和不确定性，不能据此判断真实机器人误差。
 
@@ -92,6 +94,10 @@ Filtering, fusion, and state estimation · 本页拆成 **4 个小知识点**。
 位置为1.2 m；方差不能据此直接翻倍，必须说明过程噪声如何随时间离散化。
 
 </details>
+
+**范式论文 · 1960**　[A New Approach to Linear Filtering and Prediction Problems ↗](https://doi.org/10.1115/1.3662552)
+
+在速度已知且恒定的标量模型中跳过一次观测。每步都加入相同的过程噪声方差 Q，写出下一次观测前的位置与方差。 [查看导读与适用范围](../estimate-motion-prediction/index.md#lesson-paper)
 
 **原始资料：**[Kalman: A New Approach to Linear Filtering and Prediction Problems](https://doi.org/10.1115/1.3662552)
 
@@ -129,6 +135,8 @@ Filtering, fusion, and state estimation · 本页拆成 **4 个小知识点**。
 <figcaption>教学读数与同一噪声模型的数值比较。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;同一预测下的两种创新&quot;,&quot;caption&quot;:&quot;教学读数与同一噪声模型的数值比较。&quot;,&quot;labels&quot;:[&quot;测量1.2 m&quot;,&quot;测量2.1 m&quot;],&quot;values&quot;:[0.25,25],&quot;axis_label&quot;:&quot;r²/S（无量纲）&quot;,&quot;note&quot;:&quot;高度是残差相对方差的大小，不是故障概率。&quot;}"></div>
+
 - 25远大于0.25，说明第二条测量与先验更不一致。
 - 柱高不能区分传感器错误和运动模型失配。
 
@@ -162,6 +170,10 @@ Filtering, fusion, and state estimation · 本页拆成 **4 个小知识点**。
 归一化创新平方从0.25增至1；模型声称更确定，因此同样偏差显得更意外。
 
 </details>
+
+**范式论文 · 1960**　[A New Approach to Linear Filtering and Prediction Problems ↗](https://doi.org/10.1115/1.3662552)
+
+用测量减预测得到两次创新量，再分别除以创新标准差。把结果与原始米制残差并列，解释为什么必须同时报告不确定性。 [查看导读与适用范围](../estimate-innovation/index.md#lesson-paper)
 
 **原始资料：**[Kalman: Linear Filtering and Prediction](https://doi.org/10.1115/1.3662552)
 
@@ -199,6 +211,8 @@ Filtering, fusion, and state estimation · 本页拆成 **4 个小知识点**。
 <figcaption>同一时刻的一维位置融合算例。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;从预测移向测量&quot;,&quot;caption&quot;:&quot;同一时刻的一维位置融合算例。&quot;,&quot;labels&quot;:[&quot;预测&quot;,&quot;融合&quot;,&quot;测量&quot;],&quot;values&quot;:[1,1.24,1.3],&quot;axis_label&quot;:&quot;位置（m）&quot;,&quot;note&quot;:&quot;K=0.8决定在两读数之间移动的比例，不代表80%成功率。&quot;}"></div>
+
 - 融合比预测更接近1.3 m测量。
 - 图不包含真实位置；更接近测量不等于证明更准确。
 
@@ -233,6 +247,10 @@ Filtering, fusion, and state estimation · 本页拆成 **4 个小知识点**。
 K=0.5，位置变为1.15 m；这次等权平均来自相等且独立的方差假设。
 
 </details>
+
+**范式论文 · 1960**　[A New Approach to Linear Filtering and Prediction Problems ↗](https://doi.org/10.1115/1.3662552)
+
+交换预测方差 0.04 与测量方差 0.01，保持两个位置读数不变。分别算增益和更新位置，标出结果更靠近哪一端。 [查看导读与适用范围](../estimate-kalman-gain/index.md#lesson-paper)
 
 **原始资料：**[Kalman: Linear Filtering and Prediction](https://doi.org/10.1115/1.3662552)
 
@@ -270,6 +288,8 @@ K=0.5，位置变为1.15 m；这次等权平均来自相等且独立的方差假
 <figcaption>状态分量单位不同，矩阵单元应结合列单位读。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;两时刻的位置测量关系&quot;,&quot;caption&quot;:&quot;状态分量单位不同，矩阵单元应结合列单位读。&quot;,&quot;values&quot;:[[1,0],[1,1]],&quot;row_labels&quot;:[&quot;t=0位置&quot;,&quot;t=1 s位置&quot;],&quot;column_labels&quot;:[&quot;初始位置x&quot;,&quot;初始速度v&quot;],&quot;note&quot;:&quot;第一列系数无量纲，第二列系数单位s；颜色只编码数值大小，不代表同一种物理量。&quot;}"></div>
+
 - 第二行新增速度系数，提供第一行没有的信息。
 - 满秩只说明此线性无噪声模型可解，不说明实际估计足够精确。
 
@@ -303,6 +323,10 @@ K=0.5，位置变为1.15 m；这次等权平均来自相等且独立的方差假
 不一定；速度由位置差除以很小时间间隔得到，位置噪声会被显著放大。
 
 </details>
+
+**范式论文 · 1964**　[Observing the State of a Linear System ↗](https://doi.org/10.1109/TME.1964.4323124)
+
+给匀速模型两次位置读数，先令时间间隔为 1 s，再把它改为零。写出两行观测方程，检查何时能唯一求出速度。 [查看导读与适用范围](../estimate-observability/index.md#lesson-paper)
 
 **原始资料：**[MIT Underactuated Robotics: State Estimation](https://underactuated.mit.edu/state_estimation.html)
 

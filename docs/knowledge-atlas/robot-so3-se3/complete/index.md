@@ -65,6 +65,8 @@ SO(3), SE(3), and rotation representations · 本页拆成 **5 个小知识点**
 <figcaption>教学示意，非实测；使用列向量与右手坐标约定。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;z 轴 90°旋转矩阵&quot;,&quot;caption&quot;:&quot;教学示意，非实测；使用列向量与右手坐标约定。&quot;,&quot;values&quot;:[[0,-1,0],[1,0,0],[0,0,1]],&quot;row_labels&quot;:[&quot;输出 x&quot;,&quot;输出 y&quot;,&quot;输出 z&quot;],&quot;column_labels&quot;:[&quot;输入 x&quot;,&quot;输入 y&quot;,&quot;输入 z&quot;],&quot;note&quot;:&quot;系数无量纲；第一列说明 x 轴转向 y 正轴，负格子表示方向翻转而非错误。&quot;}"></div>
+
 - 第三列不变表示绕 z 轴旋转时 z 方向保持。
 - 合法旋转矩阵只说明几何一致性，不保证机械臂可达到该姿态。
 
@@ -99,6 +101,10 @@ diag(-1,1,1) 是否属于 SO(3)？
 不是；它保持长度但 det=-1，是沿 x 方向镜像，而不是三维纯旋转。
 
 </details>
+
+**范式论文 · 2017**　[Quaternion kinematics for the error-state Kalman filter ↗](https://arxiv.org/abs/1711.02508)
+
+依照第 2.3 节检查本课的 90° 旋转矩阵。把第一列变号后重新算转置乘原矩阵及行列式，说明只验证保长会错过哪种变换。 [查看导读与适用范围](../rotation-so3-invariants/index.md#lesson-paper)
 
 **原始资料：**[Modern Robotics: rotation matrices](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-2-1-rotation-matrices-part-1-of-2/)
 
@@ -136,6 +142,8 @@ diag(-1,1,1) 是否属于 SO(3)？
 <figcaption>教学示意，非实测；全部绕固定世界轴主动旋转。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;相同角度，不同次序&quot;,&quot;caption&quot;:&quot;教学示意，非实测；全部绕固定世界轴主动旋转。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;先 x 后 z&quot;,&quot;lines&quot;:[&quot;(1,0,0) m&quot;,&quot;Rx90 → (1,0,0)&quot;,&quot;Rz90 → (0,1,0)&quot;]},{&quot;title&quot;:&quot;先 z 后 x&quot;,&quot;lines&quot;:[&quot;(1,0,0) m&quot;,&quot;Rz90 → (0,1,0)&quot;,&quot;Rx90 → (0,0,1)&quot;]}]}"></div>
+
 - 最后一行不同，说明三维旋转不满足一般交换律。
 - 两栏是两种不同操作，不是同一操作的两种等价坐标写法。
 
@@ -159,6 +167,10 @@ diag(-1,1,1) 是否属于 SO(3)？
 在列向量约定下先 Rx，再 Rz；若使用行向量约定，必须重新推导顺序，不能机械照抄。
 
 </details>
+
+**范式论文 · 2017**　[Quaternion kinematics for the error-state Kalman filter ↗](https://arxiv.org/abs/1711.02508)
+
+以固定世界轴作主动旋转，先绕 x 后绕 z 各转 90°。写出矩阵乘积，再交换顺序作用在单位 x 向量上，比较两个终点。 [查看导读与适用范围](../rotation-euler-order/index.md#lesson-paper)
 
 **原始资料：**[SciPy Rotation.from_euler](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.Rotation.from_euler.html)
 
@@ -196,6 +208,8 @@ diag(-1,1,1) 是否属于 SO(3)？
 <figcaption>教学示意，非实测；数值为 sqrt(1/2) 的近似。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;符号相反，旋转相同&quot;,&quot;caption&quot;:&quot;教学示意，非实测；数值为 sqrt(1/2) 的近似。&quot;,&quot;values&quot;:[[0.707107,0,0,0.707107],[-0.707107,0,0,-0.707107]],&quot;row_labels&quot;:[&quot;q&quot;,&quot;-q&quot;],&quot;column_labels&quot;:[&quot;w&quot;,&quot;x&quot;,&quot;y&quot;,&quot;z&quot;],&quot;note&quot;:&quot;分量无量纲；颜色正负相反不代表物体旋转方向相反。&quot;}"></div>
+
 - 两行看起来完全反号，但经四元数旋转公式得到同一个 R。
 - 小数截断使范数只能近似为 1，工程中仍需检查容差和零范数输入。
 
@@ -229,6 +243,10 @@ scalar-last 的单位旋转是什么？
 是 (0,0,0,1)；把 scalar-first 的 (1,0,0,0) 直接传入会被解释为另一旋转。
 
 </details>
+
+**范式论文 · 2017**　[Quaternion kinematics for the error-state Kalman filter ↗](https://arxiv.org/abs/1711.02508)
+
+按第 2.4.6 节分别将 q 和 −q 转为矩阵。比较矩阵差与四元数分量距离，判断直接最小化分量距离何时会把相同姿态判成远离。 [查看导读与适用范围](../rotation-quaternion-cover/index.md#lesson-paper)
 
 **原始资料：**[SciPy quaternion conventions](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.Rotation.from_quat.html)
 
@@ -266,6 +284,8 @@ scalar-last 的单位旋转是什么？
 <figcaption>教学示意，非实测；相同输入和 0.1 rad 转角。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;精确旋转与一阶近似&quot;,&quot;caption&quot;:&quot;教学示意，非实测；相同输入和 0.1 rad 转角。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;精确&quot;,&quot;lines&quot;:[&quot;p′≈(0.995004,0.0998334) m&quot;,&quot;长度 1 m&quot;,&quot;RᵀR=I&quot;]},{&quot;title&quot;:&quot;一阶近似&quot;,&quot;lines&quot;:[&quot;p′=(1,0.1) m&quot;,&quot;长度约 1.00499 m&quot;,&quot;只在局部近似成立&quot;]}]}"></div>
+
 - 两栏数值接近，但是否严格保长度是不同的问题。
 - 这里没有展示三维不同轴旋转的组合误差，不能推广为任意大姿态更新。
 
@@ -289,6 +309,10 @@ scalar-last 的单位旋转是什么？
 不能：三角函数近似要求小弧度；90° 为约 1.571 rad，本来就不在小角度范围。
 
 </details>
+
+**范式论文 · 2017**　[Quaternion kinematics for the error-state Kalman filter ↗](https://arxiv.org/abs/1711.02508)
+
+对绕 z 轴的 0.1 rad 和 1 rad 旋转，分别用 Rodrigues 公式和一阶近似变换单位 x 向量。比较两种结果的长度及方向误差。 [查看导读与适用范围](../rotation-axis-angle-local/index.md#lesson-paper)
 
 **原始资料：**[Modern Robotics: exponential coordinates of rotation](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-2-3-exponential-coordinates-of-rotation-part-1-of-2/)
 
@@ -326,6 +350,8 @@ scalar-last 的单位旋转是什么？
 <figcaption>教学示意，非实测；箭头表示姿态作用后的方向，不是末端移动路径。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;vectors&quot;,&quot;title&quot;:&quot;三时刻的单位长测试向量&quot;,&quot;caption&quot;:&quot;教学示意，非实测；箭头表示姿态作用后的方向，不是末端移动路径。&quot;,&quot;vectors&quot;:[{&quot;label&quot;:&quot;0 s / 0°&quot;,&quot;x&quot;:1,&quot;y&quot;:0},{&quot;label&quot;:&quot;0.5 s / 45°&quot;,&quot;x&quot;:0.707107,&quot;y&quot;:0.707107},{&quot;label&quot;:&quot;1 s / 90°&quot;,&quot;x&quot;:0,&quot;y&quot;:1}],&quot;unit&quot;:&quot;m&quot;,&quot;note&quot;:&quot;三个向量长度均约 1 m；中点取平方根近似。&quot;}"></div>
+
 - 中间箭头没有缩短，体现姿态插值保持旋转的长度性质。
 - 图只展示 z 轴旋转的一例，未展示接近 180°时路径选择的歧义。
 
@@ -360,6 +386,10 @@ scalar-last 的单位旋转是什么？
 此例为 90°/s，即 π/2 rad/s；改变总时长会改变角速度，即使姿态路径相同。
 
 </details>
+
+**范式论文 · 2017**　[Quaternion kinematics for the error-state Kalman filter ↗](https://arxiv.org/abs/1711.02508)
+
+沿第 2.7 节的短弧，从 0° 插值到绕 z 轴 90°。在四分之一时刻比较 SLERP 与归一化线性插值的转角，再说明只检查中点为何容易漏掉差异。 [查看导读与适用范围](../rotation-slerp-path/index.md#lesson-paper)
 
 **原始资料：**[SciPy Slerp](https://docs.scipy.org/doc/scipy/reference/generated/scipy.spatial.transform.Slerp.html)
 

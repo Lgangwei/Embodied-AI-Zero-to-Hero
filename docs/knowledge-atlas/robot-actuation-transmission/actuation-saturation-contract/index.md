@@ -1,4 +1,5 @@
 ---
+title: "请求力矩与实际可提供力矩分开记"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 策略请求 3 N·m，电机只允许 2 N·m；后续轨迹按 3 N·m 预测就会系统性偏离。
 </div>
+
+[范式论文 · 2013 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-actuation-saturation-contract)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；折线精确表示本例 clip 函数。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;限幅把两端请求截平&quot;,&quot;caption&quot;:&quot;教学示意，非实测；折线精确表示本例 clip 函数。&quot;,&quot;x_label&quot;:&quot;请求力矩 (N·m)&quot;,&quot;y_label&quot;:&quot;实际力矩 (N·m)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;±2 N·m 限幅&quot;,&quot;points&quot;:[[-3,-2],[-2,-2],[-1,-1],[0,0],[1,1],[2,2],[3,2]]}]}"></div>
+
 - 中间斜率为 1，两端斜率为 0，继续增加请求不再增加实际输出。
 - 这是一张静态输入输出图，不含电机达到该力矩的时间动态。
 
@@ -122,6 +127,37 @@ hide:
 为 4/0.01=400 N·m/s；即使两端幅值合法，也可能违反独立变化率限制。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2013</p>
+
+## 6 · 带着问题读论文
+
+[Decoupled torque control of tendon-driven fingers with tension management ↗](https://doi.org/10.1177/0278364912468302)
+
+**原文看哪里**　对比 Robonaut 2 的腱空间与关节空间控制，沿张力分配步骤找出各条腱的上下界。
+
+<div class="field-task"><b>迁移练习</b><p>先把目标关节力矩换成所需张力，再逐条裁剪到张力上限并反算关节力矩。比较裁剪前后的力矩方向。</p></div>
+
+**结论边界**　论文研究多腱系统。单腱练习只能展示耦合关系，不能体现多余驱动带来的分配自由度。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Compare tendon-space and joint-space control on Robonaut 2. Locate each tendon’s limits in the tension allocation step.
+
+**Try**　Map target torques to tendon tensions. Clip each tension to its upper limit and map back to torques. Compare the torque-vector directions before and after clipping.
+
+**Scope**　The paper studies multiple tendons. A single-tendon exercise shows coupling but lacks the allocation freedom of a redundant drive.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-robot-actuation-transmission)
 
 </section>
 

@@ -1,4 +1,5 @@
 ---
+title: "因果对齐：训练时也不能偷看未来"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 离线文件包含整个未来，部署策略却只能使用当时已经到达的观测。
 </div>
+
+[范式论文 · 2024 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-episode-causal-alignment)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学消息延迟时间轴。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;采集更晚的帧不一定来得及用&quot;,&quot;caption&quot;:&quot;教学消息延迟时间轴。&quot;,&quot;unit&quot;:&quot;ms&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;帧B采集到可用&quot;,&quot;start&quot;:80,&quot;end&quot;:95},{&quot;label&quot;:&quot;帧A采集到可用&quot;,&quot;start&quot;:90,&quot;end&quot;:105},{&quot;label&quot;:&quot;决策起点&quot;,&quot;start&quot;:100,&quot;end&quot;:101}],&quot;note&quot;:&quot;所有设备已映射至同一时钟；1 ms决策条仅为起点标记。&quot;}"></div>
+
 - 比较每条观测的结束时刻与100 ms决策起点。
 - 时间轴不说明图像内容质量，较旧可用帧仍可能不够及时。
 
@@ -118,6 +123,37 @@ hide:
 不是；预测未来动作是合法监督目标。问题在于输入包含部署时不可获得的未来信息。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2024</p>
+
+## 6 · 带着问题读论文
+
+[Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots ↗](https://arxiv.org/abs/2402.10329)
+
+**原文看哪里**　对照 PD1.1、PD1.2 与图 5。先看各路传感器如何对齐到共同的观测时刻，再看执行延迟如何影响动作序列的使用。
+
+<div class="field-task"><b>迁移练习</b><p>把 100 ms 画成决策截止线。对每帧同时标注采集与到达时间，圈出采集更早却来不及使用的帧。</p></div>
+
+**结论边界**　已完成采集的日志可以回看未来样本。在线控制只能用决策前已到达的数据。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Compare PD1.1, PD1.2 and Figure 5. Trace how streams are aligned to a common observation time and how actuation delay affects the action sequence.
+
+**Try**　Draw the 100 ms decision deadline. Mark capture and arrival for each frame and flag a frame captured before the deadline but received too late.
+
+**Scope**　Recorded logs allow look-ahead. An online decision can only use measurements already received.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-data-episode-schema)
 
 </section>
 

@@ -1,4 +1,5 @@
 ---
+title: "广播是对齐轴，不是猜测意图"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 给一批关节状态减去同一个零位很方便，但少写一个轴也可能把两组向量扩成一张表。
 </div>
+
+[范式论文 · 2020 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-numpy-broadcast-alignment)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；显示 q-b 的结果。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;共享零位后的两帧角度&quot;,&quot;caption&quot;:&quot;教学示意，非实测；显示 q-b 的结果。&quot;,&quot;values&quot;:[[0,1],[2,3]],&quot;row_labels&quot;:[&quot;时刻 1&quot;,&quot;时刻 2&quot;],&quot;column_labels&quot;:[&quot;关节 1&quot;,&quot;关节 2&quot;],&quot;note&quot;:&quot;每列减去 1 rad，格子和颜色表示结果角度 rad。&quot;}"></div>
+
 - 两行复用同一零位，不是把第一行与第二行互减。
 - 图中结果正确依赖零位按关节排序；广播本身不能检查关节名称。
 
@@ -117,6 +122,37 @@ hide:
 不能，末轴 3 与 4 不相等且都不是 1；若想每行减一个数，需要把后者写成 (4,1)。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2020</p>
+
+## 6 · 带着问题读论文
+
+[Array Programming with NumPy ↗](https://arxiv.org/abs/2006.10256)
+
+**原文看哪里**　沿图 1a、1b、1e、1f 看同一块内存如何被解释、切片、广播和按轴汇总。
+
+<div class="field-task"><b>迁移练习</b><p>把图 1e 的广播改成加偏置。将本课偏置改为 (1, 2)，分别排成一行和一列，比较第二行第一列的读数，辨认偏置是按关节还是按时刻生效。</p></div>
+
+**结论边界**　论文解释数组运算。关节顺序、时间轴和深度单位由具体数据接口规定。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow Fig. 1a, b, e and f from array metadata through slicing, broadcasting and reduction.
+
+**Try**　Adapt Fig. 1e to addition. Use (1, 2) first as a row and then as a column. Compare row 2, column 1 to identify a per-joint versus a per-time offset.
+
+**Scope**　The paper explains array operations. Joint order, time axes and depth units come from the dataset interface.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-computing-python-numpy)
 
 </section>
 

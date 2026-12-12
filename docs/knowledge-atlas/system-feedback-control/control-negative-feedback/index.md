@@ -1,4 +1,5 @@
 ---
+title: "负反馈：为什么要减去实际状态"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 只发送目标不能知道是否到达；反馈用实际误差决定下一次修正方向。
 </div>
+
+[范式论文 · 2001 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-control-negative-feedback)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>离散教学样本；连线仅用于读数，不表示步间连续运动。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;负反馈逐步减小误差&quot;,&quot;caption&quot;:&quot;离散教学样本；连线仅用于读数，不表示步间连续运动。&quot;,&quot;x_label&quot;:&quot;控制步（步）&quot;,&quot;y_label&quot;:&quot;位置（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;k=0.5&quot;,&quot;points&quot;:[[0,0],[1,0.5],[2,0.75],[3,0.875]]},{&quot;label&quot;:&quot;目标&quot;,&quot;points&quot;:[[0,1],[3,1]]}]}"></div>
+
 - 每一步离目标更近，但修正步长逐渐减小。
 - 没有真实执行器或延迟，图不能证明机器人闭环稳定。
 
@@ -121,6 +126,37 @@ hide:
 变为−1.5 m，幅值反而增大；这只是离散积分器算例，不能拿增益区间直接调真机。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2001</p>
+
+## 6 · 带着问题读论文
+
+[The future of PID control ↗](https://doi.org/10.1016/S0967-0661%2801%2900062-4)
+
+**原文看哪里**　借这篇综述区分比例、积分和微分作用。画出参考输入与测量反馈两条通路，标出微分作用在哪个信号上。
+
+<div class="field-task"><b>迁移练习</b><p>用同一初值分别按目标减实测、实测减目标更新两步，逐次算误差绝对值。哪种接线让偏差缩小？</p></div>
+
+**结论边界**　本节用一维离散模型演示反馈。振荡与稳定范围还会受被控对象、采样周期和时延影响。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Use this review to separate proportional, integral and derivative action. Draw reference and feedback paths and mark which signal is differentiated.
+
+**Try**　Starting from the same value, simulate two steps with reference minus measurement and then the opposite sign. Which wiring reduces absolute error?
+
+**Scope**　The lesson uses a scalar discrete model. The plant, sampling interval and delay affect oscillation and stability limits.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-system-feedback-control)
 
 </section>
 

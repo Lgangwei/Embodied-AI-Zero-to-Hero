@@ -1,4 +1,5 @@
 ---
+title: "Python、NumPy 与张量形状"
 hide:
   - toc
 ---
@@ -60,6 +61,12 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [Array Programming with NumPy ↗](https://arxiv.org/abs/2006.10256) · 2020　沿图 1a、1b、1e、1f 看同一块内存如何被解释、切片、广播和按轴汇总。
+
+[按问题对照阅读](../../paper-guide.md#papers-computing-python-numpy)
 
 ## 从理解走向证据
 

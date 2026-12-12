@@ -1,4 +1,5 @@
 ---
+title: "质量门槛：异常不应静默混入训练"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 一个单位错误或错位标签就能制造极大训练梯度，先验证数据比盲目调模型更有效。
 </div>
+
+[范式论文 · 2024 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-data-quality-validation)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学记录纠错，保留原始来源。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;同一数字在不同单位下差1000倍&quot;,&quot;caption&quot;:&quot;教学记录纠错，保留原始来源。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;错误解释&quot;,&quot;lines&quot;:[&quot;原值10&quot;,&quot;误当10 m&quot;,&quot;远离其他动作量级&quot;]},{&quot;title&quot;:&quot;核实后修正&quot;,&quot;lines&quot;:[&quot;来源单位mm&quot;,&quot;10 mm=0.01 m&quot;,&quot;附单位转换记录&quot;]}]}"></div>
+
 - 先检查单位元数据，再解释异常大小。
 - 图只解决已确认的单位错误，不能为其他离群点自动指定处理。
 
@@ -107,6 +112,37 @@ hide:
 不是；任务结果与数据有效性不同，合法失败可用于诊断或适当的学习目标。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2024</p>
+
+## 6 · 带着问题读论文
+
+[DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset ↗](https://arxiv.org/abs/2403.12945)
+
+**原文看哪里**　先读表 I 对场景的定义，再找固定 7,000 条轨迹、改变场景多样性的对照。比较采集量与覆盖面的作用。
+
+<div class="field-task"><b>迁移练习</b><p>给多场景采集增加一项单位检查。隔离 10 m 的异常位移，回查原始单位与时间戳，再决定修正或剔除。</p></div>
+
+**结论边界**　场景多样性只是覆盖的一维。相机标定、动作单位和标签错误仍需另行检查。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Read the definition of a scene in Table I, then find the comparison that holds trajectory count at 7,000 while varying scene diversity.
+
+**Try**　Add a unit check to a multi-scene collection. Quarantine the 10 m displacement and inspect raw units and timestamps before correcting or discarding it.
+
+**Scope**　Scene diversity is one dimension of coverage. Camera calibration, action units and annotation errors require separate checks.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-data-quality-splits)
 
 </section>
 

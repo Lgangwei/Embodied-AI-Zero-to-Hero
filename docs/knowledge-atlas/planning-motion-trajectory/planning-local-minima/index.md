@@ -1,4 +1,5 @@
 ---
+title: "局部优化与全局搜索解决不同困难"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 沿局部坡度改进，可能找不到需要先绕远的通道。
 </div>
+
+[范式论文 · 2014 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-planning-local-minima)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学代价变化，代价单位由题设定义。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;两种初值落入不同解&quot;,&quot;caption&quot;:&quot;教学代价变化，代价单位由题设定义。&quot;,&quot;labels&quot;:[&quot;上绕初值&quot;,&quot;上绕终值&quot;,&quot;下绕初值&quot;,&quot;下绕终值&quot;],&quot;values&quot;:[6,5.5,4,3.8],&quot;axis_label&quot;:&quot;路径代价（示意单位）&quot;,&quot;note&quot;:&quot;数值为构造案例，不是规划器跑分。&quot;}"></div>
+
 - 每条通道都改善了，但不同终值说明初值影响结果。
 - 柱子不展示障碍具体形状，也不提供全局最优证据。
 
@@ -119,6 +124,37 @@ hide:
 一般不能；它增加搜索覆盖，但没有穷尽或下界证明。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2014</p>
+
+## 6 · 带着问题读论文
+
+[Motion planning with sequential convex optimization and convex collision checking ↗](https://doi.org/10.1177/0278364914528132)
+
+**原文看哪里**　对照 TrajOpt 的顺序凸优化、逐步提高的碰撞罚项和连续时间碰撞检查，追踪一次局部轨迹修正。
+
+<div class="field-task"><b>迁移练习</b><p>分别以上绕和下绕路径初始化同一局部求解器，比较最终代价与最小间距。哪种差异需要更换初值来解释？</p></div>
+
+**结论边界**　局部求解可能依赖初值。最终轨迹仍需独立检查约束残差。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace a local TrajOpt update through sequential convex optimization, growing collision penalties and continuous-time collision checking.
+
+**Try**　Initialize one local solver with paths above and below the obstacle. Compare cost and clearance and identify sensitivity to initialization.
+
+**Scope**　Local optimization can depend on initialization. Verify final constraint residuals separately.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-planning-motion-trajectory)
 
 </section>
 

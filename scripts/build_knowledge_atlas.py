@@ -20,6 +20,11 @@ import unicodedata
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
+if __package__:
+    from . import reading_guide as reader
+else:
+    import reading_guide as reader
+
 ROOT = Path(__file__).resolve().parents[1]
 AUTHOR_DIR = ROOT / "curriculum/knowledge/atlas"
 LESSONS = ROOT / "docs/knowledge-atlas"
@@ -32,6 +37,7 @@ LESSON_PARTS = {
     "lesson-diagram": ("图解", "Diagram"),
     "lesson-misconception": ("误区", "Misconception"),
     "lesson-self-check": ("自测", "Self-check"),
+    "lesson-paper": ("范式论文与迁移练习", "Paper and exercise"),
     "lesson-sources": ("一手来源", "Primary sources"),
 }
 KINDS = {"flow", "compare", "plot", "matrix", "timeline", "vectors", "bars"}
@@ -641,13 +647,31 @@ def relative_link(source: Path, target: Path) -> str:
 
 def picture(atom: dict, page: Path) -> str:
     base = relative_link(page, ASSETS / atom["id"])
-    return f'''<figure class="atlas-visual" tabindex="0" aria-label="{esc(atom["visual"]["title"])}；窄屏可在图内横向滚动">
+    data = html.escape(json.dumps(atom["visual"], ensure_ascii=False, separators=(",", ":")), quote=True)
+    figure = f'''<figure class="atlas-visual" tabindex="0" aria-label="{esc(atom["visual"]["title"])}；窄屏可在图内横向滚动">
 <picture>
 <source media="(max-width: 600px)" srcset="{base}-mobile.svg">
 <img src="{base}.svg" alt="{esc(atom["visual"]["title"] + "：" + atom["visual"]["caption"])}" loading="lazy">
 </picture>
 <figcaption>{esc(atom["visual"]["caption"])}</figcaption>
-</figure>'''
+</figure>
+
+<div class="figure-player" data-visual="{data}"></div>'''
+    if atom["id"] not in {"sensor-point-cloud", "sensor-triangle-mesh"}:
+        return figure
+    mode = "cloud" if atom["id"] == "sensor-point-cloud" else "mesh"
+    image = relative_link(page, ROOT / "docs/assets/point-cloud-mesh.gif")
+    return "\n\n".join([
+        '<a id="geometry-' + mode + '"></a>',
+        f'<div class="geometry-lab" data-mode="{mode}"></div>',
+        '<details class="cube-preview" open markdown="block">\n<summary>三种表示并排看 · 动图</summary>',
+        f'![近面采样、全表面点云和可移除三角面的方块]({image})',
+        "左侧在近面取 3 × 3 个点。中间改用已知的完整方块，每条棱采 5 个点，去掉重复的棱和角，表面共有 5³ − 3³ = 98 个点。右侧保留 8 个顶点，移除一个三角面后，面数从 12 变为 11。",
+        "</details>",
+        "**先预测再操作**　把近面的采样密度调高，旋转视角，看看背面有没有点。切到完整表面，再移除一个面，观察点数和顶点数有无变化。",
+        "[下载同一算例的 Python 源码，导出 PLY 与 OBJ](https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/examples/point_cloud_mesh.py)",
+        figure,
+    ])
 
 
 def data_table(v: dict) -> str:
@@ -744,6 +768,7 @@ def complete_lesson(node: dict, atoms: list[dict], nodes: dict) -> str:
             '<details class="atlas-answer" markdown="1">\n<summary>展开答案与推理</summary>\n\n'
             + atom["check"]["answer"]
             + "\n\n</details>",
+            reader.card(atom, compact=True),
             "**原始资料：**" + " · ".join(f"[{s['title']}]({s['url']})" for s in atom["sources"]),
         ]
     lines += [
@@ -788,13 +813,14 @@ def atom_lesson(node: dict, atom: dict, siblings: list[dict], nodes: dict) -> st
         else f"[回原课程动手验证 →]({original})"
     )
     lines = [
-        "---\nhide:\n  - navigation\n---",
+        "---\ntitle: " + json.dumps(atom["title"], ensure_ascii=False) + "\nhide:\n  - navigation\n---",
         f"<!-- {GENERATED_MARKER} -->",
         f'<nav class="study-breadcrumb" aria-label="学习位置" markdown="1">\n[知识目录]({back}) / [{node["title_zh"]}]({chapter})\n</nav>',
         f'<p class="study-eyebrow">L{node["stage"]} · 本章第 {position + 1} / {len(siblings)} 节</p>',
         f"# {atom['title']}",
         f'<div class="study-lesson" data-study-id="{atom["id"]}" data-study-title="{html.escape(atom["title"], quote=True)}" data-study-chapter="{node["id"]}" data-study-position="{position + 1}" data-study-total="{len(siblings)}"></div>',
         f'<div class="study-lead" markdown="1">\n**{atom["english"]}**\n\n{atom["intuition"]}\n</div>',
+        f'[范式论文 · {reader.reference(atom)[0]["year"]} ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-{atom["id"]})',
         '<a id="lesson-prerequisites"></a>',
         '<details class="study-prerequisites" markdown="1">\n<summary>先确认：这些前置知识我懂了吗？</summary>\n\n'
         + "、".join(atom["prerequisites"])
@@ -831,6 +857,7 @@ def atom_lesson(node: dict, atom: dict, siblings: list[dict], nodes: dict) -> st
         ),
         '<a id="lesson-self-check"></a>',
         section("5 · 先独立回答", atom["check"]["question"] + "\n\n" + answer, "study-check"),
+        reader.card(atom),
         '<a id="lesson-sources"></a>',
         '<details class="study-sources" markdown="1">\n<summary>继续查阅原始资料</summary>\n\n'
         + source_links
@@ -846,7 +873,7 @@ def node_lesson(node: dict, atoms: list[dict], nodes: dict) -> str:
     page = LESSONS / node["id"] / "index.md"
     original = relative_link(page, ROOT / node["document"])
     lines = [
-        "---\nhide:\n  - toc\n---",
+        "---\ntitle: " + json.dumps(node["title_zh"], ensure_ascii=False) + "\nhide:\n  - toc\n---",
         f"<!-- {GENERATED_MARKER} -->",
         "[← 全部知识点](../index.md)",
         f'<p class="study-eyebrow">L{node["stage"]} · {len(atoms)} 个小节 · 章节目录</p>',
@@ -862,7 +889,10 @@ def node_lesson(node: dict, atoms: list[dict], nodes: dict) -> str:
             f'<a id="{atom["id"]}"></a>',
             f'<section class="study-syllabus-item" markdown="1">\n\n### {i:02d} · [{atom["title"]}]({relative_link(page, atom_path(atom))})\n\n{atom["intuition"]}\n\n</section>',
         ]
-    lines += ["</div>"]
+    lines += [
+        "</div>", "## 范式论文", reader.chapter_list(node),
+        f'[按问题对照阅读](../../paper-guide.md#papers-{node["id"]})',
+    ]
     if node["prerequisites"]:
         lines += [
             "## 前置知识",
@@ -889,6 +919,8 @@ def node_lesson(node: dict, atoms: list[dict], nodes: dict) -> str:
 def outputs(graph, atoms, counts) -> dict[Path, str]:
     files: dict[Path, str] = {}
     nodes = {n["id"]: n for n in graph["nodes"]}
+    if all(count >= 4 for count in counts.values()):
+        reader.verify_coverage(graph, atoms)
     grouped = {identifier: [a for a in atoms if a["node_id"] == identifier] for identifier in nodes}
     for identifier, group in grouped.items():
         if group:
@@ -906,8 +938,8 @@ def outputs(graph, atoms, counts) -> dict[Path, str]:
         "---\nhide:\n  - toc\n---",
         "# 选择现在要学的知识点",
         f"<!-- {GENERATED_MARKER} -->",
-        "[原知识体系](../knowledge-system/README_CN.md) · [基础课程](../foundations/00-roadmap.md) · [交互实验室](../learning-lab-cn.md)",
-        f"{len(nodes)} 章 · {len(atoms)} 个独立小节。每次只学一个概念：原理 → 算例 → 图 → 自测。也可以打开章节的完整讲义连续阅读。",
+        "[原知识体系](../knowledge-system/README_CN.md) · [基础课程](../foundations/00-roadmap.md) · [交互实验室](../learning-lab-cn.md) · [范式论文导读](../paper-guide.md)",
+        f"{len(nodes)} 章 · {len(atoms)} 个独立小节。每次只学一个概念：原理 → 算例 → 图 → 自测 → 读论文。也可以打开章节的完整讲义连续阅读。",
         "[第一次学？从 Python 开始](computing-python-numpy/index.md){ .md-button .md-button--primary } [先确定学习路线](../start-here-cn.md){ .md-button }",
         '<div class="study-filter" hidden><label for="study-find">搜索章节或关键词</label><input id="study-find" type="search" placeholder="例如：坐标、Transformer、摩擦" autocomplete="off"><p class="study-filter-status" role="status" aria-live="polite"></p></div>',
     ]
@@ -931,6 +963,7 @@ def outputs(graph, atoms, counts) -> dict[Path, str]:
         for n in relevant:
             keywords = " ".join(
                 [n["title"], n["title_zh"]]
+                + [p["title"] for p in reader.readings()[n["id"]]["papers"]]
                 + [a["title"] + " " + a["english"] for a in grouped[n["id"]]]
             )
             index += [

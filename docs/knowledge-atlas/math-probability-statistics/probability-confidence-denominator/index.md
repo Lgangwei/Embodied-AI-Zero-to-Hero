@@ -1,4 +1,5 @@
 ---
+title: "成功率区间为什么必须看分母"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 8/10 和 80/100 都写成 80%，却提供不同强度的抽样证据。
 </div>
+
+[范式论文 · 1927 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-probability-confidence-denominator)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；柱值为给定计数推导的比例。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;同为 80%，区间端点不同&quot;,&quot;caption&quot;:&quot;教学示意，非实测；柱值为给定计数推导的比例。&quot;,&quot;labels&quot;:[&quot;8/10 下界&quot;,&quot;8/10 估计&quot;,&quot;8/10 上界&quot;,&quot;80/100 下界&quot;,&quot;80/100 估计&quot;,&quot;80/100 上界&quot;],&quot;values&quot;:[0.49,0.8,0.943,0.711,0.8,0.867],&quot;axis_label&quot;:&quot;成功概率 / 比例 (无量纲)&quot;,&quot;note&quot;:&quot;端点为约 95% Wilson 区间；各根柱不是不同算法。&quot;}"></div>
+
 - 两个点估计柱一样高，但第二组上下界更靠近估计。
 - 图无法检查独立性；重复同一片段不能自动当成新增独立试验。
 
@@ -121,6 +126,37 @@ hide:
 不能；同样的 Wilson 区间下界约为 0.722，上界为 1，小样本仍与较低成功概率相容。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1927</p>
+
+## 6 · 带着问题读论文
+
+[Probable Inference, the Law of Succession, and Statistical Inference ↗](https://doi.org/10.1080/01621459.1927.10502953)
+
+**原文看哪里**　阅读对二项比例不确定性的处理，考察哪些候选成功概率与观测次数相容，再看区间的上下限。
+
+<div class="field-task"><b>迁移练习</b><p>画出 8/10 和 80/100 两组结果的 95% Wilson 区间，把共同点估计标在图上。若十次抓取都来自同一物体，还缺哪方面的泛化证据？</p></div>
+
+**结论边界**　在这里每次独立回合贡献一次成败观察。连续视频帧不能直接替代独立试验。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Examine how the paper treats uncertainty in a binomial proportion. Ask which candidate probabilities are compatible with the counts and locate the interval endpoints.
+
+**Try**　Plot the 95% Wilson intervals for 8/10 and 80/100 and mark their shared point estimate. If all ten grasps use one object, what generalization evidence is still missing?
+
+**Scope**　Each independent episode contributes one binary outcome here. Consecutive video frames cannot substitute for independent trials.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-math-probability-statistics)
 
 </section>
 

@@ -1,4 +1,5 @@
 ---
+title: "接触时位置误差会通过刚度变成力"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 自由空间里几毫米位置误差不起眼，碰到硬表面后却可能变成明显接触力。
 </div>
+
+[范式论文 · 2024 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-manipulation-compliance)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学线性弹簧关系。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;毫米误差对应多少接触力&quot;,&quot;caption&quot;:&quot;教学线性弹簧关系。&quot;,&quot;x_label&quot;:&quot;压缩量（mm）&quot;,&quot;y_label&quot;:&quot;接触力（N）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;k=1000 N/m&quot;,&quot;points&quot;:[[0,0],[1,1],[2,2],[3,3]]},{&quot;label&quot;:&quot;k=5000 N/m&quot;,&quot;points&quot;:[[0,0],[1,5],[2,10],[3,15]]}]}"></div>
+
 - 直线斜率表示刚度；横轴mm换成m后才可代入F=kδ。
 - 图未包含动态冲击，不能用于认证真实接触峰值力。
 
@@ -123,6 +128,37 @@ hide:
 不能；也可能导致支撑不足、振荡或掉落，需要完整接触与控制验证。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　2024</p>
+
+## 6 · 带着问题读论文
+
+[Integrating and Evaluating Visuo-tactile Sensing with Haptic Feedback for Teleoperated Robot Manipulation ↗](https://arxiv.org/abs/2404.19585)
+
+**原文看哪里**　沿触觉传感器到操作者的反馈链，分清法向力、剪切力和滑移各描述哪种接触变化。
+
+<div class="field-task"><b>迁移练习</b><p>保持同一压入位移，将线性接触刚度加倍。预测法向力如何变化，再说明还需要什么观测才能识别滑移。</p></div>
+
+**结论边界**　触觉反馈实验不能直接给出自主控制器的刚度参数。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Trace feedback from tactile sensing to the operator. Separate normal force, shear and slip in the evaluation.
+
+**Try**　Double linear contact stiffness at the same indentation. Predict the normal force change and name the extra observation needed to detect slip.
+
+**Scope**　These haptic feedback experiments do not determine stiffness gains for an autonomous controller.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-task-manipulation)
 
 </section>
 

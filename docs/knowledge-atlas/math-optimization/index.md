@@ -1,4 +1,5 @@
 ---
+title: "目标、约束与优化"
 hide:
   - toc
 ---
@@ -60,6 +61,14 @@ hide:
 </section>
 
 </div>
+
+## 范式论文
+
+- [Adam: A Method for Stochastic Optimization ↗](https://arxiv.org/abs/1412.6980) · 2014　读算法 1，顺着梯度、一阶矩、二阶原始矩、偏差修正到参数更新，找出学习率乘在哪一步。
+- [OSQP: An Operator Splitting Solver for Quadratic Programs ↗](https://web.stanford.edu/~boyd/papers/osqp.html) · 2020　从凸二次目标和线性约束读起，找到原始与对偶残差的停止判据，以及判别不可行的条件。
+- [Ridge Regression: Biased Estimation for Nonorthogonal Problems ↗](https://www.stat.cmu.edu/technometrics/70-79/VOL-12-01/v1201055.pdf) · 1970　看正规方程的对角线如何加入正数，再沿岭迹图跟踪回归系数对这一参数的敏感度。
+
+[按问题对照阅读](../../paper-guide.md#papers-math-optimization)
 
 ## 前置知识
 

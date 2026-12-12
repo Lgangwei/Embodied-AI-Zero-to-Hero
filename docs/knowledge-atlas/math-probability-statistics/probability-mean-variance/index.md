@@ -1,4 +1,5 @@
 ---
+title: "均值说明中心，方差说明散布"
 hide:
   - navigation
 ---
@@ -20,6 +21,8 @@ hide:
 
 两个传感器的平均读数相同，并不代表它们一样稳定。
 </div>
+
+[范式论文 · 1960 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-probability-mean-variance)
 
 <a id="lesson-prerequisites"></a>
 
@@ -72,6 +75,8 @@ hide:
 <figcaption>教学示意，非实测；两个分布由题目明确指定。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;均值相同，方差不同&quot;,&quot;caption&quot;:&quot;教学示意，非实测；两个分布由题目明确指定。&quot;,&quot;labels&quot;:[&quot;A: 0 或 2 m&quot;,&quot;B: 恒为 1 m&quot;],&quot;values&quot;:[1,0],&quot;axis_label&quot;:&quot;方差 (m²)&quot;,&quot;note&quot;:&quot;柱高描述分布散布，不描述偏差或传感器真实质量。&quot;}"></div>
+
 - B 的零方差只意味着本模型输出不变，不保证校准正确。
 - A 的标准差是 1 m，不是 1 m²；图刻度显示的是方差。
 
@@ -117,6 +122,37 @@ hide:
 方差乘 100²，变成 10000 cm²；标准差则从 1 m 变为 100 cm。
 
 </details>
+
+</section>
+
+<a id="lesson-paper"></a>
+
+<section class="field-paper" markdown="block">
+
+<p class="field-code">PAPER　/　1960</p>
+
+## 6 · 带着问题读论文
+
+[A New Approach to Linear Filtering and Prediction Problems ↗](https://doi.org/10.1115/1.3662552)
+
+**原文看哪里**　关注估计误差协方差的递推，以及它怎样参与决定滤波系数。区分状态估计值与对误差大小的描述。
+
+<div class="field-task"><b>迁移练习</b><p>假设真实距离为 1 m。传感器 A 等概率报 0 或 2 m，B 总报 1 m。分别计算误差均值和方差，再判断只传均值会丢掉什么。</p></div>
+
+**结论边界**　滤波推导依赖系统与噪声模型。只有样本均值和方差还不足以选择实际传感器。
+
+<details class="paper-english" markdown="block">
+<summary>English reading guide</summary>
+
+**Read**　Follow the recursion for estimation-error covariance and its role in determining filter coefficients. Separate the state estimate from the uncertainty attached to it.
+
+**Try**　Assume a true distance of 1 m. A reports 0 or 2 m with equal probability and B always reports 1 m. Compute both error means and variances. What is lost if only the means are reported?
+
+**Scope**　The filtering derivation relies on system and noise models. Sample mean and variance alone cannot qualify a physical sensor.
+
+</details>
+
+[比较本章论文](../../../paper-guide.md#papers-math-probability-statistics)
 
 </section>
 
