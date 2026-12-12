@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3961,11 +4019,13 @@
 <li>刚度决定静态力位移斜率，阻尼决定对运动的响应；实际稳定性还依赖采样、接触和执行器。</li>
 </ol>
 <h3 id="_6">手算或追踪一个例子<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学输入K=100 N/m，B=0，偏离0.01、0.02、0.03 m。</li>
-<li>代入得到恢复力−1、−2、−3 N。</li>
-<li>相同0.02 m偏离若K减半，恢复力为−1 N；这说明柔顺程度改变而非定位精度得到保证。</li>
+<li>教学输入K=100 N/m，B=0，偏离0.01、0.02、0.03 m。<br><span class="step-why">刚度表示每偏离一米产生多少牛顿的弹簧力，阻尼设为零可以单独观察偏移对力的影响。</span></li>
+<li>代入得到恢复力−1、−2、−3 N。<br><span class="step-why">以 0.02 米为例，100 × 0.02 得 2 牛顿。恢复力把手往平衡点拉，所以取负号。</span></li>
+<li>相同0.02 m偏离若K减半，恢复力为−1 N；这说明柔顺程度改变而非定位精度得到保证。<br><span class="step-why">保持偏移量不变才能单独比较刚度。新刚度 50 乘 0.02 得 1 牛顿，回拉作用减弱。</span></li>
 </ol>
+</div>
 <h3 id="_7">用图理解<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="虚拟刚度的力位移关系；窄屏可在图内横向滚动">
 <picture>
@@ -4062,11 +4122,13 @@
 <li>再将速度积分成位置参考，交给已有运动控制器；测量偏置和内环延迟会影响整体行为。</li>
 </ol>
 <h3 id="_12">手算或追踪一个例子<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学输入M=2 kg、B=4 N·s/m、v=0，恒力F=2 N。</li>
-<li>初始加速度=(2−4×0)/2=1 m/s²；若持续恒力，稳态速度F/B=0.5 m/s。</li>
-<li>解析速度v(t)=0.5(1−exp(−2t))；t=0.5 s约0.316 m/s，t=1 s约0.432 m/s。</li>
+<li>教学输入M=2 kg、B=4 N·s/m、v=0，恒力F=2 N。<br><span class="step-why">把外力推动的对象想成一个带阻力的虚拟质量块。它从静止出发，最初的阻力为零。</span></li>
+<li>初始加速度=(2−4×0)/2=1 m/s²；若持续恒力，稳态速度F/B=0.5 m/s。<br><span class="step-why">加速后阻力 Bv 逐渐增大。稳态加速度为零，外力与阻力平衡，解 4v = 2 得到最终速度。</span></li>
+<li>解析速度v(t)=0.5(1−exp(−2t))；t=0.5 s约0.316 m/s，t=1 s约0.432 m/s。<br><span class="step-why">时间常数 M/B 为 0.5 秒。两个时刻分别对应稳态速度的 1 − e⁻¹ 和 1 − e⁻²。</span></li>
 </ol>
+</div>
 <h3 id="_13">用图理解<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="恒力下的导纳速度；窄屏可在图内横向滚动">
 <picture>
@@ -4143,11 +4205,13 @@
 <li>理想受约束方向不能同时任意指定独立位置和力；实际表面柔性会改变近似关系。</li>
 </ol>
 <h3 id="_18">手算或追踪一个例子<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学目标是沿x移动0.1 m，同时保持z方向力5 N；数字仅用于接口说明。</li>
-<li>把位置目标投影到x通道，把力目标投影到z通道。</li>
-<li>产生一个位移约束与一个力约束，而不是把0.1 m与5 N直接相加。</li>
+<li>教学目标是沿x移动0.1 m，同时保持z方向力5 N；数字仅用于接口说明。<br><span class="step-why">先把坐标系对准接触面，沿面移动用长度描述，垂直压紧用力描述，分别指定目标。</span></li>
+<li>把位置目标投影到x通道，把力目标投影到z通道。<br><span class="step-why">位置通道只保留沿面的分量，力通道只保留法向分量，避免对同一方向提出相互冲突的要求。</span></li>
+<li>产生一个位移约束与一个力约束，而不是把0.1 m与5 N直接相加。<br><span class="step-why">检查结果时分别量出移动距离和实际接触力，只有各自与同单位的目标比较才有意义。</span></li>
 </ol>
+</div>
 <h3 id="_19">用图理解<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="位置任务的方向选择；窄屏可在图内横向滚动">
 <picture>
@@ -4214,11 +4278,13 @@
 <li>负载重力也会随姿态投影变化；六维wrench还包含力矩，变换原点时必须考虑力臂。</li>
 </ol>
 <h3 id="_24">手算或追踪一个例子<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学输入Fs=(2,0) N，偏置b=(0.5,0) N，传感器x轴相对世界逆时针90°。</li>
-<li>减偏置得(1.5,0) N，旋转后得到世界力(0,1.5) N。</li>
-<li>不减偏置会报告2 N；不旋转会把正确大小放在错误方向。</li>
+<li>教学输入Fs=(2,0) N，偏置b=(0.5,0) N，传感器x轴相对世界逆时针90°。<br><span class="step-why">先在传感器自身坐标系里标出力与零点偏移，再画出传感器正 X 轴在世界坐标系中的指向。</span></li>
+<li>减偏置得(1.5,0) N，旋转后得到世界力(0,1.5) N。<br><span class="step-why">同一轴上先减 2 − 0.5。逆时针转 90° 会将 (x,y) 变为 (−y,x)，力的大小不变。</span></li>
+<li>不减偏置会报告2 N；不旋转会把正确大小放在错误方向。<br><span class="step-why">对照两种遗漏，前者造成大小多报 0.5 牛顿，后者会把世界正 Y 方向错当成正 X。</span></li>
 </ol>
+</div>
 <h3 id="_25">用图理解<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="同一校正力的两种坐标表示；窄屏可在图内横向滚动">
 <picture>
@@ -4366,6 +4432,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

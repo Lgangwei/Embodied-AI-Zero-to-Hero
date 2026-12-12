@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Integration and energy diagnostics</strong></p>
 <p>没有摩擦的弹簧在仿真中越弹越高，可能是积分器在注入数值能量。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2003 ↓</a>　<a href="../../../index_cn/#read-dynamics-integration-energy">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-dynamics-integration-energy">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学 x0=1 m、v0=0、h=0.1 s，初始能量 0.5 J。</li>
-<li>显式 Euler 得 x1=1、v1=-0.1，能量 0.505 J。</li>
-<li>半隐式得 v1=-0.1、x1=0.99，能量 0.49505 J；两者都不在该步精确守恒。</li>
+<li>教学 x0=1 m、v0=0、h=0.1 s，初始能量 0.5 J。<br><span class="step-why">单位质量和单位刚度下，动能与势能之和为 (v²+x²)/2。初始速度为零，能量全部来自弹簧。</span></li>
+<li>显式 Euler 得 x1=1、v1=-0.1，能量 0.505 J。<br><span class="step-why">显式法用旧速度 0 推进位置，位置不变。用旧加速度 −1 更新速度，额外的动能为 0.1²/2。</span></li>
+<li>半隐式得 v1=-0.1、x1=0.99，能量 0.49505 J；两者都不在该步精确守恒。<br><span class="step-why">半隐式法改用新速度推进位置，1+0.1×(−0.1) = 0.99。代入 (0.99²+0.1²)/2 复核。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3741,14 +3801,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2003</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://doi.org/10.1017/S0962492902000144">Geometric numerical integration illustrated by the Störmer–Verlet method ↗</a></p>
 <p><strong>原文看哪里</strong>　对照时间可逆性与辛结构两段，追踪长期能量误差为何可能保持有界。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　模拟无阻尼弹簧时，关心很多周期后轨迹是否持续漂移。先用单位质量、单位刚度的模型，让位置 q 产生回复力 −q，动量记为 p。</li>
+<li><strong>表示与假设</strong>　把一个时长 h 的步子拆成三段。先在旧位置用半步力更新动量，得到 pₕ = p − hq/2。此时位置还没有变。</li>
+<li><strong>方法如何运作</strong>　用中间动量走完整步得到 q′ = q + hpₕ，再用新位置的力补另一半动量，p′ = pₕ − hq′/2。对称顺序使反向步能按相反次序撤销更新。</li>
+<li><strong>动手验证</strong>　练习　取 q = 1、p = 0、h = 0.1，依次得 −0.05、0.995、−0.09975。用 −0.1 回退，再画多个周期的能量 (q²+p²)/2，检查波动与漂移。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>在同一无阻尼振子上比较显式欧拉与 Verlet。固定总时长、将步长减半，分别画出能量误差，分辨持续漂移和有界振荡。</p></div>
 <p><strong>结论边界</strong>　长期能量表现依赖系统与步长。带摩擦、碰撞或外部控制输入的场景另有能量收支。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Read the discussions of reversibility and symplectic structure. Trace why energy error can remain bounded over long runs.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　For an undamped spring, ask whether the trajectory drifts over many periods. Start with unit mass and stiffness. Position q produces restoring force −q, and p denotes momentum.</li>
+<li><strong>Representation</strong>　Split one step of length h into three substeps. Apply the force at the old position for half a step to obtain intermediate momentum pₕ = p − hq/2. Position is unchanged.</li>
+<li><strong>Method</strong>　Drift for the full step to q′ = q + hpₕ. Apply the new force for the remaining half step, p′ = pₕ − hq′/2. The symmetric order allows a reversed step to undo the updates.</li>
+<li><strong>Check it</strong>　Exercise. Start at q = 1, p = 0 with h = 0.1. The three results are −0.05, 0.995 and −0.09975. Step back with −0.1, then plot energy (q²+p²)/2 over many periods to distinguish oscillation from drift.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Compare explicit Euler and Verlet on the same undamped oscillator. Halve the step at fixed duration and plot energy error to distinguish drift from bounded oscillation.</p>
 <p><strong>Scope</strong>　Long-run behavior depends on the system and step size. Friction, impacts and external controls change the energy balance.</p>
 </details>
@@ -3864,6 +3942,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

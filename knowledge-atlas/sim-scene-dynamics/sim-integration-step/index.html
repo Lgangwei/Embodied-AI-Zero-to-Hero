@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Numerical integration</strong></p>
 <p>仿真不是每帧重新猜位置，而是用当前状态和动力学推进；推进方法会产生数值误差。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2015 ↓</a>　<a href="../../../index_cn/#read-sim-integration-step">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-sim-integration-step">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学输入x=0、v=0、a=2 m/s²、Δt=0.1 s。</li>
-<li>显式Euler得到x=0、v=0.2；半隐式Euler得到x=0.02 m、v=0.2。</li>
-<li>连续解析位置是0.5×2×0.1²=0.01 m；两种离散方法分别落在两侧。</li>
+<li>教学输入x=0、v=0、a=2 m/s²、Δt=0.1 s。<br><span class="step-why">先标出这是第一个时间步开始时的位置和速度。两种方法使用相同的加速度与步长，便于对照。</span></li>
+<li>显式Euler得到x=0、v=0.2；半隐式Euler得到x=0.02 m、v=0.2。<br><span class="step-why">速度都增加 2 × 0.1。更新位置时显式法用旧速度 0，半隐式法用新速度 0.2。</span></li>
+<li>连续解析位置是0.5×2×0.1²=0.01 m；两种离散方法分别落在两侧。<br><span class="step-why">匀加速这段时间的平均速度为 (0 + 0.2) ÷ 2。乘步长后得到解析位移，正好位于两个近似值中间。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3741,14 +3801,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2015</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://doi.org/10.1109/ICRA.2015.7139807">Simulation tools for model-based robotics: Comparison of Bullet, Havok, MuJoCo, ODE and PhysX ↗</a></p>
 <p><strong>原文看哪里</strong>　对照不同步长下的速度与一致性曲线，比较自由运动和抓取接触在误差来源上的差异。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　比较多个物理引擎时，步长不同会同时改变计算开销和误差。先固定任务、模型和初态，再把每个引擎的步长作为可调变量。</li>
+<li><strong>表示与假设</strong>　每个引擎先以很小步长产生自己的参考轨迹。从这条轨迹上选多个起点，用相同状态启动更大步长的短时仿真。</li>
+<li><strong>方法如何运作</strong>　对齐同一物理时刻，计算短段末状态对参考值的偏差并汇总。短段重启减少早期误差不断放大的影响，再把一致性误差和运行速度画在一起。</li>
+<li><strong>动手验证</strong>　练习 · 固定相同的误差预算，分别在自由运动和抓取曲线上读出可达到的速度。判断排名是否改变，并说明为何还需要实测轨迹验证真实性。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>以恒加速度 2 m/s² 从静止出发，在同一 0.1 s 内比较一次大步与两次半步的显式欧拉位置，再对照解析解 0.01 m。</p></div>
 <p><strong>结论边界</strong>　减小步长后轨迹趋于一致，只说明数值收敛情况。与真实物体对齐还需要独立测量。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Compare speed and consistency across time steps. Contrast error sources in free motion with those in grasping contact.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　Changing a physics engine’s time step affects both cost and error. Fix a task, model and initial state, then vary the step size for each engine.</li>
+<li><strong>Representation</strong>　Each engine first produces its own fine-step reference trajectory. Select several states along it and launch short, coarser simulations from those same states.</li>
+<li><strong>Method</strong>　Compare each short segment’s final state with the reference at the same physical time and average the discrepancies. Restarts limit error propagation. Plot consistency error against speed.</li>
+<li><strong>Check it</strong>　Exercise · At a fixed error budget, read off speeds on the free-motion and grasping curves. Check whether rankings change and explain why physical fidelity still needs measurements.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Start at rest with constant acceleration 2 m/s². Compare one explicit Euler step and two half steps over 0.1 s against the exact displacement of 0.01 m.</p>
 <p><strong>Scope</strong>　Agreement as the time step shrinks addresses numerical convergence. Physical accuracy needs independent measurements.</p>
 </details>
@@ -3864,6 +3942,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

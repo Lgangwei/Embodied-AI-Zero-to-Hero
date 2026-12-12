@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Evidence level and execution environment</strong></p>
 <p>在仿真里看到机器人动，与在真实机器人上完成受控评测，不是同一类证据。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2024 ↓</a>　<a href="../../../index_cn/#read-hardware-evidence-axes">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-hardware-evidence-axes">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学记录A：100次仿真回合80成功且协议固定；B：实机接口导入成功，但未发送动作。</li>
-<li>A可报告该仿真协议下80/100；B只能报告接口可用，实机任务成功率仍未评测。</li>
-<li>不能因B包含真实硬件一词，就把它写成比A更强的策略性能证据。</li>
+<li>教学记录A：100次仿真回合80成功且协议固定；B：实机接口导入成功，但未发送动作。<br><span class="step-why">给记录分别标明运行环境、实际执行的步骤和可观察结果。接口导入与任务完成属于两类事件。</span></li>
+<li>A可报告该仿真协议下80/100；B只能报告接口可用，实机任务成功率仍未评测。<br><span class="step-why">只有 A 提供完整尝试次数。B 没有任务回合，分母为零，成功率未定义，不能写成 0%。</span></li>
+<li>不能因B包含真实硬件一词，就把它写成比A更强的策略性能证据。<br><span class="step-why">比较证据时先问它回答了哪个问题。需要真实任务成绩时，保留“未评测”可以避免把接口结果误填成任务指标。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3715,14 +3775,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2024</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/2405.05941">Evaluating Real-World Robot Manipulation Policies in Simulation ↗</a></p>
 <p><strong>原文看哪里</strong>　看 SIMPLER 怎样为策略配对仿真评测和真机评测，比较方法排名与绝对成功率这两个问题。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　怎样知道模拟器适合筛选操作策略？先选同一任务中有真机评测结果的多种策略，统一成功定义。</li>
+<li><strong>表示与假设</strong>　尽量匹配相机视角、物体布局和机器人控制。再构建场景变体，观察结论对外观差异是否敏感。</li>
+<li><strong>方法如何运作</strong>　对每种策略形成一对仿真和真机成功率。分别检查排序是否颠倒、差值有多大，并查看各任务的偏差。</li>
+<li><strong>动手验证</strong>　练习两策略仿真为 90%、70%，真机为 60%、40%。排序一致，两项都高估了 30 个百分点。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>给一份仿真回放和一份真机执行记录分别标注环境、控制方式和成功条件。哪几列决定两行能否直接比较？</p></div>
 <p><strong>结论边界</strong>　已有平台上的相关性只能支持给定评测范围。更换相机、机器人或任务后要重新确认。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Follow SIMPLER&#x27;s paired simulated and real evaluations. Distinguish agreement in policy ranking from agreement in absolute success rates.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　Can simulation help shortlist manipulation policies? Select policies with real evaluations of the same task and align success criteria.</li>
+<li><strong>Representation</strong>　Match viewpoint, object layout and robot control as closely as possible. Create scene variants to measure sensitivity to appearance.</li>
+<li><strong>Method</strong>　Pair simulated and real success rates per policy. Examine ranking reversals, absolute gaps and task-specific discrepancies.</li>
+<li><strong>Check it</strong>　Exercise. Two policies score 90% and 70% in simulation versus 60% and 40% in reality. Ranking agrees while both overestimate by 30 points.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Label a simulated replay and a hardware run by environment, control mode and success criterion. Which fields determine comparability?</p>
 <p><strong>Scope</strong>　Observed correlations apply within the evaluation scope. Camera, robot or task changes call for a new comparison.</p>
 </details>
@@ -3838,6 +3916,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

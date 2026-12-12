@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Multiple comparisons</strong></p>
 <p>反复试参数直到找到p&lt;0.05，会把调参运气包装成方法进步。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2017 ↓</a>　<a href="../../../index_cn/#read-statistics-multiple-testing">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-statistics-multiple-testing">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：20个真实无差异且相互独立的检验，每项假阳性概率0.05。</li>
-<li>至少一次假阳性的概率1−0.95²⁰≈0.6415，即64.15%。</li>
-<li>Bonferroni总体α=0.05时每项阈值0.05/20=0.0025；其上界控制不要求检验独立。</li>
+<li>教学例：20个真实无差异且相互独立的检验，每项假阳性概率0.05。<br><span class="step-why">先把单项误报概率转成不误报的概率，1−0.05=0.95。至少一次误报的反面是全部不误报。</span></li>
+<li>至少一次假阳性的概率1−0.95²⁰≈0.6415，即64.15%。<br><span class="step-why">独立条件下连乘 20 个 0.95 得约 0.3585。再用 1 减去它，得到至少一次误报的概率。</span></li>
+<li>Bonferroni总体α=0.05时每项阈值0.05/20=0.0025；其上界控制不要求检验独立。<br><span class="step-why">把总的误报预算均分给 20 项，各项上界相加不超过 0.05。这一步依赖并集上界，无需再假设独立。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3737,14 +3797,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2017</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/1709.06560">Deep Reinforcement Learning that Matters ↗</a></p>
 <p><strong>原文看哪里</strong>　对照种子、超参数和实现差异引起的性能变化。先记下比较预算，再判断分数差距能否归因于算法。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　两条强化学习曲线一高一低，差距可能来自算法、初始化或调参。比较前先固定环境版本、交互预算和回报定义。</li>
+<li><strong>表示与假设</strong>　把一次独立训练视为一个样本，记录它的随机种子和超参数。一次训练产生的相邻检查点彼此相关，不能代替多次独立训练。</li>
+<li><strong>方法如何运作</strong>　对每种配置重复训练，按相同交互步数对齐评估。先看同一算法各次运行的分散程度，再把这种波动与算法间差距比较。</li>
+<li><strong>动手验证</strong>　练习　两组回报分别为 (10,10,10) 与 (1,1,28)。两组均值都是 10，若只展示最好的一次，结论会怎样改变？</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>假设 10 次独立检验且所有零假设成立，每次误报概率 0.05。用 1 − 0.95¹⁰ 算至少一次误报的概率。</p></div>
 <p><strong>结论边界</strong>　下面的双因素试验与多重选择练习是研究设计示例，具体数字来自课程。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Inspect variation due to seeds, hyperparameters and implementations. Compare budgets before attributing score gaps to algorithms.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　Two reinforcement learning curves differ. The cause might be the algorithm, initialization or tuning. Fix the environment version, interaction budget and return definition first.</li>
+<li><strong>Representation</strong>　Treat each independent training run as one sample and record its seed and hyperparameters. Adjacent checkpoints of one run are correlated and cannot replace independent runs.</li>
+<li><strong>Method</strong>　Repeat training per configuration and align evaluations by environment steps. Inspect within-algorithm spread before comparing it with the difference between algorithms.</li>
+<li><strong>Check it</strong>　Exercise. Returns (10,10,10) and (1,1,28) both average 10. How would a comparison based solely on the best run change the conclusion?</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Assume ten independent tests with true nulls and a 0.05 false positive rate. Evaluate 1 − 0.95¹⁰ for at least one false positive.</p>
 <p><strong>Scope</strong>　The two-factor and repeated-selection exercises below use course examples.</p>
 </details>
@@ -3860,6 +3938,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

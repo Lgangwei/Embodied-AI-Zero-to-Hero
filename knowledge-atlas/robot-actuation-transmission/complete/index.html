@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3961,11 +4019,13 @@
 <li>机械功率 P=τω，所以输出约为 η 倍输入；效率损耗和反向回驱需另行建模。</li>
 </ol>
 <h3 id="_6">手算或追踪一个例子<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学 N=10、η=0.8，电机 τm=0.2 N·m、ωm=100 rad/s。</li>
-<li>得到 τj=1.6 N·m、ωj=10 rad/s。</li>
-<li>输入功率 20 W，输出 16 W，损耗 4 W；力矩变大并不意味着输出功率变大。</li>
+<li>教学 N=10、η=0.8，电机 τm=0.2 N·m、ωm=100 rad/s。<br><span class="step-why">N 表示电机转十圈关节转一圈。η 表示正向传动中，有八成输入机械功率可传到关节。</span></li>
+<li>得到 τj=1.6 N·m、ωj=10 rad/s。<br><span class="step-why">先算理想关节力矩 10×0.2 = 2 N·m，再乘效率得 1.6。角速度则除以减速比，即 100/10。</span></li>
+<li>输入功率 20 W，输出 16 W，损耗 4 W；力矩变大并不意味着输出功率变大。<br><span class="step-why">分别把同一侧的力矩与角速度相乘，0.2×100 与 1.6×10 相差 4 W，输出与输入之比恰为 0.8。</span></li>
 </ol>
+</div>
 <h3 id="_7">用图理解<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="力矩放大不创造功率；窄屏可在图内横向滚动">
 <picture>
@@ -4033,11 +4093,13 @@
 <li>平方关系意味着高减速比可能显著提高关节侧等效惯性；实际回驱还受摩擦等影响。</li>
 </ol>
 <h3 id="_12">手算或追踪一个例子<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学电机转子惯量 Im=0.001 kg·m²。</li>
-<li>N=10 时反射惯量为 100×0.001=0.1 kg·m²。</li>
-<li>N=20 时变成 400×0.001=0.4 kg·m²，是前者 4 倍；还未加连杆自身惯量。</li>
+<li>教学电机转子惯量 Im=0.001 kg·m²。<br><span class="step-why">要比较两种传动，先固定电机本身的惯量。接下来变化的是从关节这一侧看见的等效惯量。</span></li>
+<li>N=10 时反射惯量为 100×0.001=0.1 kg·m²。<br><span class="step-why">转子角速度是关节角速度的 10 倍。动能中速度要平方，改写到关节侧后，惯量系数就乘 10²。</span></li>
+<li>N=20 时变成 400×0.001=0.4 kg·m²，是前者 4 倍；还未加连杆自身惯量。<br><span class="step-why">减速比之比为 20/10 = 2，等效惯量之比是 2²。这里仅比较转子贡献，不能把总惯量一并乘四。</span></li>
 </ol>
+</div>
 <h3 id="_13">用图理解<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="反射惯量随减速比平方增长；窄屏可在图内横向滚动">
 <picture>
@@ -4105,11 +4167,13 @@
 <li>只有一个独立 F 时，可生成的两关节力矩只沿固定比例变化，无法覆盖任意力矩组合。</li>
 </ol>
 <h3 id="_18">手算或追踪一个例子<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学 r1=0.01 m、r2=0.02 m，腱绳拉力 F=20 N。</li>
-<li>得到 τ1=0.2 N·m、τ2=0.4 N·m。</li>
-<li>要求 τ1=0.2 而 τ2=0，不能仅靠改变这一个 F 实现；需要其他驱动或约束作用。</li>
+<li>教学 r1=0.01 m、r2=0.02 m，腱绳拉力 F=20 N。<br><span class="step-why">同一根腱绳在本例两关节处张力相同，先把两个力臂换成 1 cm 和 2 cm，便于看出长度之比。</span></li>
+<li>得到 τ1=0.2 N·m、τ2=0.4 N·m。<br><span class="step-why">分别用米作单位算 0.01×20 和 0.02×20。相同拉力下，第二个力臂长一倍，力矩也是两倍。</span></li>
+<li>要求 τ1=0.2 而 τ2=0，不能仅靠改变这一个 F 实现；需要其他驱动或约束作用。<br><span class="step-why">要让第二项为零，因其力臂非零，只能令拉力为零。这样第一项也为零，与所需 0.2 N·m 冲突。</span></li>
 </ol>
+</div>
 <h3 id="_19">用图理解<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="相同拉力产生固定力矩比例；窄屏可在图内横向滚动">
 <picture>
@@ -4173,11 +4237,13 @@
 <li>记录请求、限幅量、持续时间和故障状态；幅值限制还不能代替速度、温度和变化率限制。</li>
 </ol>
 <h3 id="_24">手算或追踪一个例子<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学请求依次为 [-3,-1,0,1,3] N·m。</li>
-<li>限幅后得到 [-2,-1,0,1,2] N·m，中间范围不改变。</li>
-<li>若惯量为 1 kg·m²且无其他力矩，最后请求对应实际加速度 2 rad/s²，而不是 3 rad/s²。</li>
+<li>教学请求依次为 [-3,-1,0,1,3] N·m。<br><span class="step-why">把五个请求画在数轴上，同时标出 −2 和 +2 两条边界。先区分哪些请求位于可执行范围以外。</span></li>
+<li>限幅后得到 [-2,-1,0,1,2] N·m，中间范围不改变。<br><span class="step-why">小于 −2 的取 −2，大于 2 的取 2。其余三项已经可执行，保留原符号和原大小。</span></li>
+<li>若惯量为 1 kg·m²且无其他力矩，最后请求对应实际加速度 2 rad/s²，而不是 3 rad/s²。<br><span class="step-why">计算加速度时用真正施加的力矩除以惯量。最后一步实际为 2/1，请求与实际差了 1 N·m。</span></li>
 </ol>
+</div>
 <h3 id="_25">用图理解<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="限幅把两端请求截平；窄屏可在图内横向滚动">
 <picture>
@@ -4350,6 +4416,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

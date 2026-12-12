@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Affine linear layer</strong></p>
 <p>网络首先要把输入特征组合成新的特征，权重决定每个输入对输出的影响。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 1986 ↓</a>　<a href="../../../index_cn/#read-nn-linear-layer">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-nn-linear-layer">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学输入x=(2,1)，W的两行为(1,2)、(−1,3)，b=(0.5,−0.5)。</li>
-<li>第一个输出1×2+2×1+0.5=4.5；第二个输出−1×2+3×1−0.5=0.5。</li>
-<li>得到两个新特征(4.5,0.5)；此层共有4个权重和2个偏置，共6个参数。</li>
+<li>教学输入x=(2,1)，W的两行为(1,2)、(−1,3)，b=(0.5,−0.5)。<br><span class="step-why">把输入看成一列，权重矩阵的每一行负责一个输出，偏置也按输出编号配对。</span></li>
+<li>第一个输出1×2+2×1+0.5=4.5；第二个输出−1×2+3×1−0.5=0.5。<br><span class="step-why">先做行乘列得到 2＋2＝4 和 −2＋3＝1，再按顺序加上各自的偏置。</span></li>
+<li>得到两个新特征(4.5,0.5)；此层共有4个权重和2个偏置，共6个参数。<br><span class="step-why">两个输出各要读取两个输入，故每个输出有两个权重、一个偏置，合计 2×3 个参数。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3740,14 +3800,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　1986</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://doi.org/10.1038/323533a0">Learning representations by back-propagating errors ↗</a></p>
 <p><strong>原文看哪里</strong>　沿前向加权求和、输出误差、隐层误差信号、权重变化四步读反向传播，区分神经元的输出与参数的梯度。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　网络只知道最终预测和目标相差多少，怎样决定隐藏层的每条连接该怎么改？先为一个训练样本保存各层的输入与输出。</li>
+<li><strong>表示与假设</strong>　前向计算时，把上一层各输出乘各自的连接权重并求和，再经激活函数得到当前输出。用预测与目标之差计算平方误差损失。</li>
+<li><strong>方法如何运作</strong>　从输出层往回，把下游误差信号按连接权重加总，再乘本层激活函数的局部导数。所得信号乘该连接的输入，就是损失对这条权重的梯度。</li>
+<li><strong>动手验证</strong>　算例 · 若连接输入为 2，加权和处的损失导数为 0.3，则权重梯度为 0.6。用学习率 0.1 做一次普通梯度下降，权重从 1 变为 0.94。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>用权重矩阵每一行分别与输入向量点乘，再加偏置。把第二个输入置零，指出两个输出各减少多少。</p></div>
 <p><strong>结论边界</strong>　原文用可微激活说明学习过程。本课的 ReLU 与分支损失是迁移练习。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Follow weighted sums, output error, hidden error signals and weight changes. Separate neuron outputs from parameter gradients.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　Given only the final prediction error, how should each hidden connection change? Save the inputs and outputs of every layer for one training example.</li>
+<li><strong>Representation</strong>　Multiply each incoming activation by its connection weight, sum the products and apply the activation function. Compute a squared-error loss from prediction and target.</li>
+<li><strong>Method</strong>　Work backward by summing downstream error signals weighted by their connections, then multiplying by the local activation derivative. Multiply this signal by the connection input to obtain the loss gradient for that weight.</li>
+<li><strong>Check it</strong>　Example · With input 2 and a loss derivative of 0.3 at the weighted sum, the weight gradient is 0.6. Plain gradient descent with learning rate 0.1 moves a weight from 1 to 0.94.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Dot each weight row with the input and add bias. Zero the second input and find each output’s decrease.</p>
 <p><strong>Scope</strong>　The paper uses differentiable activations. ReLU and the branched loss are extensions in this lesson.</p>
 </details>
@@ -3863,6 +3941,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

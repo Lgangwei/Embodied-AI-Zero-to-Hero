@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Latency and stopping distance</strong></p>
 <p>发出停止请求时物体不会瞬间静止；等待和减速都会继续消耗空间。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2017 ↓</a>　<a href="../../../index_cn/#read-realtime-stop-distance">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-realtime-stop-distance">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学输入v=0.5 m/s、τ=0.1 s、a=1 m/s²。</li>
-<li>延迟距离0.05 m；制动距离0.25/2=0.125 m。</li>
-<li>总模型距离0.175 m；把速度翻倍至1 m/s时总距离变为0.1+0.5=0.6 m。</li>
+<li>教学输入v=0.5 m/s、τ=0.1 s、a=1 m/s²。<br><span class="step-why">先把运动分成延迟内的匀速段和开始减速后的制动段。这里的 a 表示减速度的正数大小。</span></li>
+<li>延迟距离0.05 m；制动距离0.25/2=0.125 m。<br><span class="step-why">第一段用速度乘延迟。第二段制动用时 0.5 秒，平均速度 0.25 米每秒，两者相乘得 0.125 米。</span></li>
+<li>总模型距离0.175 m；把速度翻倍至1 m/s时总距离变为0.1+0.5=0.6 m。<br><span class="step-why">延迟段随初速翻倍，制动段随初速平方变成四倍。本例忽略负载等因素，不能作为现场安全距离。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3741,14 +3801,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2017</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://doi.org/10.1016/j.rcim.2016.08.001">Implementing speed and separation monitoring in collaborative robot workcells ↗</a></p>
 <p><strong>原文看哪里</strong>　拆开防护间距中的响应过程和制动过程，再找出人员运动与测量不确定性对应的项。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　人在靠近运动中的机器人时，从感知到完全停下会经过一段时间。论文把这个期间双方可能缩短的距离拆开计算。</li>
+<li><strong>表示与假设</strong>　在时间轴上标出检测、开始制动和停止三个时刻。人员可能在整个时段移动，机器人在制动前与制动中具有不同的速度变化。</li>
+<li><strong>方法如何运作</strong>　分别累计人员接近距离、机器人响应阶段行程和制动距离，再考虑侵入余量与双方定位的不确定性。速度和负载变化时，实际制动数据也会改变。</li>
+<li><strong>动手验证</strong>　练习 · 只在离线记录中把制动起点向后平移，标出哪些距离项随之增加。此图用于理解组成，不能用它设定现场防护间距。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>仅在纸上把响应时间从 0.1 s 改成 0.2 s，保持初速和减速度不变。分别计算响应位移与制动位移，列出遗漏的防护间距项。</p></div>
 <p><strong>结论边界</strong>　单轴匀减速练习只描述机器人位移，不能据此设置实机安全距离或确认合规。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Separate reaction and braking contributions to protective separation. Identify the terms for human motion and measurement uncertainty.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　When a person approaches a moving robot, time elapses between sensing and a complete stop. The paper separates the contributions to closing distance during that interval.</li>
+<li><strong>Representation</strong>　Mark detection, braking onset and standstill on a timeline. The person may move throughout, while the robot follows different speed profiles before and during braking.</li>
+<li><strong>Method</strong>　Accumulate human approach, robot travel during response and robot braking distance. Include intrusion allowance and both position uncertainties. Stopping behavior can vary with speed and payload.</li>
+<li><strong>Check it</strong>　Exercise · Move braking onset later on an offline trace and mark which distance terms grow. This illustration cannot establish a protective distance for a real workcell.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　On paper, increase response time from 0.1 to 0.2 s at fixed initial speed and deceleration. Calculate reaction and braking distances separately and list missing separation terms.</p>
 <p><strong>Scope</strong>　The scalar constant-deceleration exercise describes only robot displacement. It cannot set hardware safety distances or establish compliance.</p>
 </details>
@@ -3864,6 +3942,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

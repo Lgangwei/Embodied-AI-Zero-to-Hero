@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>PPO clipped surrogate objective</strong></p>
 <p>同一批轨迹反复优化可能让新策略偏离采集策略太多，PPO用保守代理目标抑制部分过大变化的收益。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2017 ↓</a>　<a href="../../../index_cn/#read-rl-ppo-clipping">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-rl-ppo-clipping">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学采样动作旧概率0.5、新概率0.7，优势A=2分。</li>
-<li>ρ=1.4，未裁剪项2.8，裁剪后项1.2×2=2.4。</li>
-<li>代理项取2.4，继续增大该概率不再提高这个正优势样本的裁剪分支收益。</li>
+<li>教学采样动作旧概率0.5、新概率0.7，优势A=2分。<br><span class="step-why">比较同一状态下同一动作的概率。正优势表示这次表现好于基准，训练倾向于增加它的概率。</span></li>
+<li>ρ=1.4，未裁剪项2.8，裁剪后项1.2×2=2.4。<br><span class="step-why">用 0.7 除以 0.5 得 1.4，高于上限 1.2。把原比值和截到上限的比值分别乘以优势。</span></li>
+<li>代理项取2.4，继续增大该概率不再提高这个正优势样本的裁剪分支收益。<br><span class="step-why">取两项中较小者。若新概率再升到 0.8，原项升到 3.2，较小项仍为 2.4，可见限制的是收益。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3760,14 +3820,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2017</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/1707.06347">Proximal Policy Optimization Algorithms ↗</a></p>
 <p><strong>原文看哪里</strong>　在裁剪替代目标中先固定优势符号，分别画出新旧策略概率比与两项取小值后的目标。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　用一批旧策略采到的数据多次更新，策略可能变化过快。PPO 的裁剪版本先记录采样动作的旧概率，再估计优势 A，表示该动作相对基准好多少。</li>
+<li><strong>表示与假设</strong>　用新策略对同一状态和动作重新打分，新概率除以旧概率得到比值 r。连续动作使用概率密度。r 大于 1，表示新策略更倾向于这个动作。</li>
+<li><strong>方法如何运作</strong>　分别计算 r×A 和裁剪后比值乘 A，取较小者再对样本求平均并最大化。正优势限制继续抬高概率的收益，负优势限制继续压低概率的收益。</li>
+<li><strong>动手验证</strong>　练习 · 设裁剪区间为 0.8 到 1.2，r＝1.5。A＝2 时取 3 和 2.4 中的 2.4。A＝−2 时取 −3 和 −2.4 中的 −3，所以裁剪没有硬性锁住 r。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>用概率比 1.4、裁剪半宽 0.2，分别代入优势 2 和 −2，逐项计算取小值后哪一侧仍有梯度。</p></div>
 <p><strong>结论边界</strong>　裁剪改变样本对优化目标的激励。它没有给整条策略的变化幅度提供硬约束。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Fix the sign of the advantage and plot the clipped surrogate against the new-to-old policy probability ratio.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　Repeatedly updating on one batch can change a policy too quickly. Clipped PPO records the old probability of the sampled action and estimates its advantage A relative to a baseline.</li>
+<li><strong>Representation</strong>　Score the same action in the same state under the new policy. The ratio r is the new probability divided by the old one, using densities for continuous actions. A ratio above 1 means increased preference.</li>
+<li><strong>Method</strong>　Compare r×A with the clipped ratio times A. Maximize the batch average of the smaller term. Positive advantages limit the incentive to raise probability further. Negative advantages limit the incentive to lower it further.</li>
+<li><strong>Check it</strong>　Exercise. With a clip range of 0.8 to 1.2 and r = 1.5, A = 2 gives the smaller of 3 and 2.4, or 2.4. With A = −2 the smaller value is −3. Clipping does not impose a hard bound on r.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　For ratio 1.4 and clip width 0.2, substitute advantages 2 and −2. Compute both terms and identify which case retains a gradient after taking the minimum.</p>
 <p><strong>Scope</strong>　Clipping alters each sample’s optimization incentive. It imposes no hard bound on the entire policy change.</p>
 </details>
@@ -3883,6 +3961,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

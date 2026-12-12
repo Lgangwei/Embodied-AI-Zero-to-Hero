@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3961,11 +4019,13 @@
 <li>接近过程中若场景、目标或状态估计改变，应重新检查，不能把旧路径当永远有效。</li>
 </ol>
 <h3 id="_6">手算或追踪一个例子<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：沿x接近，预抓取x=0.3 m，抓取x=0.5 m；障碍占据x区间[0.39,0.41] m。</li>
-<li>两端点均不在障碍区间，但连续直线路径必然经过0.4 m。</li>
-<li>因此该接近路径碰撞；需要改接近方向或改变场景，而不是只调整最终手指位置。</li>
+<li>教学例：沿x接近，预抓取x=0.3 m，抓取x=0.5 m；障碍占据x区间[0.39,0.41] m。<br><span class="step-why">先将手的位置简化成一维点，把障碍画成一段实心区间。此时问题等价于两区间是否重叠。</span></li>
+<li>两端点均不在障碍区间，但连续直线路径必然经过0.4 m。<br><span class="step-why">令进度 s 从 0 变到 1，x=0.3+0.2s。代入 s=0.5 正好得到 0.4，落在障碍内部。</span></li>
+<li>因此该接近路径碰撞；需要改接近方向或改变场景，而不是只调整最终手指位置。<br><span class="step-why">若起点、终点和这条直线不变，改手指闭合时刻仍会经过碰撞点。回到路径规划这一步修改。</span></li>
 </ol>
+</div>
 <h3 id="_7">用图理解<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="端点可行，中间仍穿障碍；窄屏可在图内横向滚动">
 <picture>
@@ -4047,11 +4107,13 @@
 <li>实际还需考虑力矩、接触几何、表面变化与损伤限制，不能直接把算出的力当硬件设定值。</li>
 </ol>
 <h3 id="_12">手算或追踪一个例子<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：m=0.5 kg，g=9.81 m/s²，μ=0.5，两侧法向力相同。</li>
-<li>重量为4.905 N；每指N=4 N时，总摩擦上界2×0.5×4=4 N，不足。</li>
-<li>理想临界值N=4.905 N/指；等号无裕量，不代表可安全抓持。</li>
+<li>教学例：m=0.5 kg，g=9.81 m/s²，μ=0.5，两侧法向力相同。<br><span class="step-why">先画物体受力图。左右指法向力互相抵消，真正托住重力的是两侧向上的静摩擦力。</span></li>
+<li>重量为4.905 N；每指N=4 N时，总摩擦上界2×0.5×4=4 N，不足。<br><span class="step-why">每指最多提供 μN=0.5×4=2 N，合计比重量少 0.905 N。这里算的是上界，静摩擦会按需求变化。</span></li>
+<li>理想临界值N=4.905 N/指；等号无裕量，不代表可安全抓持。<br><span class="step-why">从 2μN≥mg 两边同除以 2μ，得每指至少 mg/(2μ)。本例 2μ 恰好等于 1，所以数值与重量相同。</span></li>
 </ol>
+</div>
 <h3 id="_13">用图理解<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="摩擦支持与重量比较；窄屏可在图内横向滚动">
 <picture>
@@ -4119,11 +4181,13 @@
 <li>真实接触还有阻尼、摩擦、控制延迟和离散稳定性，不能把静态弹簧等式当完整控制器。</li>
 </ol>
 <h3 id="_18">手算或追踪一个例子<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：刚度k=1000 N/m，表面位置误差导致压缩δ=0.003 m。</li>
-<li>接触力为1000×0.003=3 N；若刚度提高到5000 N/m，则为15 N。</li>
-<li>位置误差相同，接触力放大5倍，说明接触任务不能只优化位置跟踪误差。</li>
+<li>教学例：刚度k=1000 N/m，表面位置误差导致压缩δ=0.003 m。<br><span class="step-why">把表面简化成线性弹簧。刚度按每米给出，所以要先把 3 mm 换成 0.003 m。</span></li>
+<li>接触力为1000×0.003=3 N；若刚度提高到5000 N/m，则为15 N。<br><span class="step-why">用 F=kδ 求力的大小。k 的单位 N/m 与位移的 m 相乘，长度单位约掉，剩下 N。</span></li>
+<li>位置误差相同，接触力放大5倍，说明接触任务不能只优化位置跟踪误差。<br><span class="step-why">把两次力相除，公共的 δ 约掉，得到 5000/1000=5。只有压缩量相同，这个比例才成立。</span></li>
 </ol>
+</div>
 <h3 id="_19">用图理解<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="毫米误差对应多少接触力；窄屏可在图内横向滚动">
 <picture>
@@ -4220,11 +4284,13 @@
 <li>释放后继续观察一段明示时间，排除滑落或弹出；监控时长取决于任务协议。</li>
 </ol>
 <h3 id="_24">手算或追踪一个例子<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：目标x区间[0.4,0.6] m，物体在x=0.5，但夹爪仍持有。</li>
-<li>区域条件为1，释放条件为0；两者逻辑与为0，不能宣布成功。</li>
-<li>释放后物体停在0.52 m且按协议保持1 s，才满足本例的放置检查。</li>
+<li>教学例：目标x区间[0.4,0.6] m，物体在x=0.5，但夹爪仍持有。<br><span class="step-why">把任务拆成两个可观测条件。物体进入区域后再检查它是否脱离夹爪，避免把经过目标算成放置。</span></li>
+<li>区域条件为1，释放条件为0；两者逻辑与为0，不能宣布成功。<br><span class="step-why">把满足写成 1，未满足写成 0。逻辑与要求所有条件都成立，这里等价于 1×0。</span></li>
+<li>释放后物体停在0.52 m且按协议保持1 s，才满足本例的放置检查。<br><span class="step-why">从释放时开始计时，连续检查位置是否在区间内。只在第 1 秒拍一张照片无法证明期间始终满足。</span></li>
 </ol>
+</div>
 <h3 id="_25">用图理解<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="把放置结果拆成必要条件；窄屏可在图内横向滚动">
 <picture>
@@ -4375,6 +4441,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

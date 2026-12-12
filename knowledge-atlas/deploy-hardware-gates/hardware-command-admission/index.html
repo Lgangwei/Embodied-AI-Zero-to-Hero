@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Command admission</strong></p>
 <p>策略输出只是候选命令，不应直接等同允许硬件执行的命令。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2021 ↓</a>　<a href="../../../index_cn/#read-hardware-command-admission">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-hardware-command-admission">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学纯离线夹具：允许角度[−1,1] rad，命令A=0.6 rad，B=1.2 rad，C=NaN。</li>
-<li>A通过该范围检查，B超上界0.2 rad被拒绝，C在有限性检查阶段被拒绝。</li>
-<li>A仍未通过其他准入项目，不能凭这个单项测试触发真实运动。</li>
+<li>教学纯离线夹具：允许角度[−1,1] rad，命令A=0.6 rad，B=1.2 rad，C=NaN。<br><span class="step-why">先确认三条离线测试数据的单位与字段类型。NaN 表示无有效数值，需要单独处理。</span></li>
+<li>A通过该范围检查，B超上界0.2 rad被拒绝，C在有限性检查阶段被拒绝。<br><span class="step-why">先查有限性，再比较上下界。B 与上限之差是 1.2−1.0=0.2 rad，C 没有可比较的正常数值。</span></li>
+<li>A仍未通过其他准入项目，不能凭这个单项测试触发真实运动。<br><span class="step-why">把结果写成“单项范围测试通过”。维度、时序和其他接口条件在这组三条数据中都没有得到验证。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3745,14 +3805,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2021</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/2109.06325">safe-control-gym: a Unified Benchmark Suite for Safe Learning-based Control and Reinforcement Learning in Robotics ↗</a></p>
 <p><strong>原文看哪里</strong>　把任务目标、显式约束和扰动分列。跟踪控制器得到高回报时仍可能在哪一项约束上出现违例。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　两种控制器都能跟踪目标，谁更常越界？先在同一仿真任务中写明目标、初值和状态或动作约束。</li>
+<li><strong>表示与假设</strong>　用统一的环境接口提供观测与动作，并声明控制器能用的模型、约束和扰动信息。</li>
+<li><strong>方法如何运作</strong>　逐步记录状态、控制量和约束函数，分别累计跟踪代价与违规次数或幅度，保留扰动条件。</li>
+<li><strong>动手验证</strong>　练习给仿真位置设上限 1，轨迹是 0.8、1.1、0.9。只有第二步越界，超出 0.1。平均位置会掩盖这一事件。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>在离线日志中找一条回报较高但越过约束的动作。分别记录策略输出、约束检查结果和实际采用值。</p></div>
 <p><strong>结论边界</strong>　仿真基准可比较约束行为。真实硬件的运行许可需要单独的工程验证。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　List objectives, constraints and disturbances separately. Check how a high-return controller might still violate a constraint.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　Two controllers track a target. Which violates constraints more often? Specify objective, initial conditions and state or action constraints in the same simulation.</li>
+<li><strong>Representation</strong>　Use the same environment interface and declare what model, constraints and disturbance information each controller receives.</li>
+<li><strong>Method</strong>　Log state, control and constraint values step by step. Compute tracking cost separately from violation counts or magnitudes under each disturbance.</li>
+<li><strong>Check it</strong>　Exercise. A simulated trace of 0.8, 1.1, 0.9 exceeds a limit of 1 only at step two by 0.1. Its average hides that event.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Find a high-return action violating a constraint in an offline log. Record policy output, constraint result and applied value separately.</p>
 <p><strong>Scope</strong>　Simulated benchmarks compare constraint behavior. They cannot authorize hardware operation.</p>
 </details>
@@ -3868,6 +3946,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

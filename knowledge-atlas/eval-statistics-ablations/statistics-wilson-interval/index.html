@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Binomial uncertainty and Wilson interval</strong></p>
 <p>8/10和80/100都是80%，但能排除的真实成功概率范围不同。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 1927 ↓</a>　<a href="../../../index_cn/#read-statistics-wilson-interval">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-statistics-wilson-interval">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：k=8，n=10，p=0.8，z²=3.8416；分母D=1+3.8416/10=1.38416。</li>
-<li>中心=(0.8+3.8416/20)/D≈0.71674；半宽=1.96×√(0.8×0.2/10+3.8416/400)/D≈0.22658。</li>
-<li>区间约[0.490,0.943]；同法80/100约[0.711,0.867]，点估计相同但区间更窄。</li>
+<li>教学例：k=8，n=10，p=0.8，z²=3.8416；分母D=1+3.8416/10=1.38416。<br><span class="step-why">先用成功数除以总数得到样本比例。双侧 95% Wilson 区间用 z=1.96，所以 z 的平方是 3.8416。</span></li>
+<li>中心=(0.8+3.8416/20)/D≈0.71674；半宽=1.96×√(0.8×0.2/10+3.8416/400)/D≈0.22658。<br><span class="step-why">中心分子是 0.99208。根号内两项分别是 0.016 与 0.009604，相加后先开方，再乘 1.96 并除以 D。</span></li>
+<li>区间约[0.490,0.943]；同法80/100约[0.711,0.867]，点估计相同但区间更窄。<br><span class="step-why">下界用中心减半宽，上界用中心加半宽。扩大样本量时比例不变，根号内两项分别按 1/n 和 1/n² 缩小，所以 n 增大时区间收窄。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3750,14 +3810,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　1927</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://doi.org/10.1080/01621459.1927.10502953">Probable Inference, the Law of Succession, and Statistical Inference ↗</a></p>
 <p><strong>原文看哪里</strong>　从二项成功次数和独立试验数出发，比较样本比例和反演得分检验得到的区间，尤其注意接近全胜的样本。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机器人抓取 10 次成功 10 次，能否断言长期成功率为 100%？先假设各次独立且成功概率 p 固定，用成功次数除以试验次数 n 得样本比例。</li>
+<li><strong>表示与假设</strong>　先猜一个候选 p，再问观测比例离它有多远。候选 p 下比例的标准差为 √(p(1−p)/n)，波动大小随候选值而变。</li>
+<li><strong>方法如何运作</strong>　用常见的双侧 95% 近似，保留距离不超过 1.96 倍该标准差的候选值。把不等式平方、整理成关于 p 的二次式，两端的根给出 Wilson 区间。</li>
+<li><strong>动手验证</strong>　练习　全部成功时，下限简化为 n/(n+1.96²)。10 次全成约为 0.72，100 次全成约为 0.96。两组观测比例相同，区间宽度不同。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>在实验中比较 8/10 和 80/100 的 95% 区间，再把前者改成 10/10，观察下界是否等于 1。</p></div>
 <p><strong>结论边界</strong>　独立同分布的二项试验是这里的建模假设。同一回合的连续视频帧并非独立重复。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Start from successes and independent trials. Compare the sample proportion with the inverted score interval, especially near perfect success.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　A robot succeeds in 10 of 10 grasps. Does that establish perfect long-run success? Assume independent trials with common probability p and compute the observed fraction from n trials.</li>
+<li><strong>Representation</strong>　Propose a candidate p and measure its distance from the observed proportion. The standard deviation under that candidate is √(p(1−p)/n), which varies with p.</li>
+<li><strong>Method</strong>　For the usual two-sided 95% approximation, retain p if its distance from the observed fraction is at most 1.96 × √(p(1−p)/n). Squaring gives a quadratic in p whose roots are the Wilson limits.</li>
+<li><strong>Check it</strong>　Exercise. With all successes the lower limit is n/(n+1.96²). It is about 0.72 for 10 trials and 0.96 for 100. The observed proportions match but interval widths differ.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Compare 95% intervals for 8/10 and 80/100. Change the first to 10/10 and inspect whether its lower bound reaches one.</p>
 <p><strong>Scope</strong>　The binomial model assumes independent trials with a common probability. Consecutive video frames share an episode.</p>
 </details>
@@ -3873,6 +3951,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

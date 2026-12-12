@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Affordance-weighted skill selection</strong></p>
 <p>最符合语言的动作，可能恰好是当前机器人做不到的动作。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2022 ↓</a>　<a href="../../../index_cn/#read-tamp-affordance-ranking">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-tamp-affordance-ranking">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：技能A语言分0.9、可执行性0.1，B分别为0.6、0.8。</li>
-<li>组合分A=0.09，B=0.48，因此在该打分规则下选B。</li>
-<li>这只是排序示例，0.48不能未经校准就称为整条任务成功概率。</li>
+<li>教学例：技能A语言分0.9、可执行性0.1，B分别为0.6、0.8。<br><span class="step-why">第一项表示技能是否有助于完成指令，第二项表示当前状态下能否做成。两个分数应在同一技能内配对。</span></li>
+<li>组合分A=0.09，B=0.48，因此在该打分规则下选B。<br><span class="step-why">分别计算 0.9×0.1 和 0.6×0.8。A 虽然语言上更匹配，却被较低的执行分数拉低了排序。</span></li>
+<li>这只是排序示例，0.48不能未经校准就称为整条任务成功概率。<br><span class="step-why">要估计整条任务的成功率，还须把后续步骤与失败恢复都纳入完整回合，记录成功数和总次数。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3745,14 +3805,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2022</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/2204.01691">Do As I Can, Not As I Say: Grounding Language in Robotic Affordances ↗</a></p>
 <p><strong>原文看哪里</strong>　看 SayCan 怎样把语言给出的任务相关性和技能价值函数估计的可执行性合并，再选择下一步技能。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　面对“给我拿水”，语言上合理的下一步未必在当前场景可行。SayCan 给定任务指令、已完成步骤、当前观测和一组机器人已会的技能。</li>
+<li><strong>表示与假设</strong>　给每个候选技能算两个分数。语言模型根据指令和历史判断这一步有多合适，技能价值函数根据当前状态估计它能否成功。</li>
+<li><strong>方法如何运作</strong>　将同一技能的两项分数相乘并排序，选择高分技能交给低层策略执行。再把所选步骤加入历史，根据新状态选下一步，直到选择结束。</li>
+<li><strong>动手验证</strong>　练习 · 直接抓瓶子的两项分数为 0.9 和 0.1，先靠近为 0.6 和 0.8。乘积为 0.09 和 0.48，因此先靠近。移动后重新估计抓取可行性。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>给两个技能分别打语言分 0.9、0.5 和可行性分 0.2、0.8。相乘后检查首选是否改变。</p></div>
 <p><strong>结论边界</strong>　技能得分用于排序。选择一个技能后仍需要观测它是否真正完成。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Follow how SayCan combines language relevance with a value estimate of skill feasibility to select the next skill.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　For “bring me water,” a plausible next step may be infeasible in the current scene. SayCan starts with the instruction, previous steps, current observations and a repertoire of learned skills.</li>
+<li><strong>Representation</strong>　Assign two scores to each candidate skill. The language model evaluates relevance given the instruction and history. A skill value function estimates the chance of success from the current state.</li>
+<li><strong>Method</strong>　Multiply the two scores for each skill and rank the candidates. Execute the selected skill with its low-level policy. Append the step to the history and choose again from the updated state until termination is selected.</li>
+<li><strong>Check it</strong>　Exercise. Grasping scores 0.9 and 0.1. Approaching scores 0.6 and 0.8. The products are 0.09 and 0.48, so approach first. Reassess grasp feasibility after moving.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Assign relevance scores of 0.9 and 0.5 and feasibility scores of 0.2 and 0.8. Multiply each pair and inspect the ranking.</p>
 <p><strong>Scope</strong>　The score ranks skills. Completion must still be observed after the selected skill runs.</p>
 </details>
@@ -3868,6 +3946,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

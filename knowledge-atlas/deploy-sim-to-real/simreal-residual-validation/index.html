@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Held-out sim-to-real residuals</strong></p>
 <p>反复调到某一段日志完全吻合，可能只是记住了那段运动。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2018 ↓</a>　<a href="../../../index_cn/#read-simreal-residual-validation">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-simreal-residual-validation">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学留出位置残差为[0.01,−0.01,0.02] m。</li>
-<li>RMSE=√((0.0001+0.0001+0.0004)/3)=√0.0002≈0.01414 m。</li>
-<li>平均有符号误差仅0.00667 m，正负抵消不能说明每时刻都准确；应同时保留残差轨迹。</li>
+<li>教学留出位置残差为[0.01,−0.01,0.02] m。<br><span class="step-why">先把预测与实测按时间对应，并固定相减顺序。有符号残差能区分模型高估和低估的位置。</span></li>
+<li>RMSE=√((0.0001+0.0001+0.0004)/3)=√0.0002≈0.01414 m。<br><span class="step-why">先平方消除正负号，再平均得到单位 m² 的均方误差，最后开方把单位变回 m。</span></li>
+<li>平均有符号误差仅0.00667 m，正负抵消不能说明每时刻都准确；应同时保留残差轨迹。<br><span class="step-why">有符号和是 0.02 m，除以 3 是平均偏差。它与 RMSE 回答不同问题，前者看方向，后者看典型误差大小。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3755,14 +3815,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2018</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/1804.10332">Sim-to-Real: Learning Agile Locomotion For Quadruped Robots ↗</a></p>
 <p><strong>原文看哪里</strong>　把系统辨识、执行器建模和时延模拟放在一边，把随机化、扰动训练放在另一边。分别找出它们试图缩小的误差。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　仿真学会的步态为何上机失效？把同一命令在仿真和真实记录中的关节响应按时间对齐。</li>
+<li><strong>表示与假设</strong>　先辨识可测的物理参数，在模拟器中表示执行器响应和通信延迟，使标称模型接近记录。</li>
+<li><strong>方法如何运作</strong>　对仍不确定的物理条件做随机化，并在扰动下训练策略。这样策略会遇到多个响应模型，减少对单一参数的依赖。</li>
+<li><strong>动手验证</strong>　练习在未参与辨识的记录上比较两种模拟器的相位差。另用留出扰动评估策略，分别回答建模和控制是否改善。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>在一条轨迹上拟合时延，用未参与拟合的另一条轨迹比较校正前后的相位和幅值残差。</p></div>
 <p><strong>结论边界</strong>　论文评估了特定四足平台和步态。把同样的方法用于其他本体需要重新辨识和评测。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Separate system identification, actuator modeling and latency simulation from randomization and perturbation training. Match each to an error source.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　Why might a gait fail in transfer? Align simulated and recorded joint responses to the same command in time.</li>
+<li><strong>Representation</strong>　Identify measurable physical parameters and model actuator response and communication latency to better match recorded behaviour.</li>
+<li><strong>Method</strong>　Randomize uncertain physical conditions and train under disturbances so that the policy experiences multiple response models.</li>
+<li><strong>Check it</strong>　Exercise. Compare phase lag on held-out logs for two simulators. Evaluate policies under unseen disturbances separately to distinguish model fit from control performance.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Fit latency on one trace. Compare phase and magnitude residuals before and after correction on a separate trace.</p>
 <p><strong>Scope</strong>　The evaluated quadruped and gaits bound the reported results. Other embodiments require new identification and evaluation.</p>
 </details>
@@ -3879,6 +3957,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>End-to-end teleoperation latency</strong></p>
 <p>一次重定向只算4 ms，不代表机器人在4 ms内响应人手。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2023 ↓</a>　<a href="../../../index_cn/#read-dex-end-to-end-latency">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-dex-end-to-end-latency">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学串行例：采集8 ms、重定向4 ms、传输6 ms、执行响应12 ms。</li>
-<li>端到端为8+4+6+12=30 ms；重定向只占4/30≈13.3%。</li>
-<li>把4 ms写成总延迟会漏掉26 ms，错误夸大系统及时性。</li>
+<li>教学串行例：采集8 ms、重定向4 ms、传输6 ms、执行响应12 ms。<br><span class="step-why">给同一帧数据标出从曝光到响应的时间戳。题设各段按顺序发生，没有并行重叠，才能直接相加。</span></li>
+<li>端到端为8+4+6+12=30 ms；重定向只占4/30≈13.3%。<br><span class="step-why">画一条时间轴，四个终点依次落在 8、12、18、30 ms。重定向占的是 8 到 12 ms 之间的一小段。</span></li>
+<li>把4 ms写成总延迟会漏掉26 ms，错误夸大系统及时性。<br><span class="step-why">用总时长减去求解时长，得到即使求解瞬间完成也仍要等待的部分。流水线还需要单独区分吞吐率和单帧延迟。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3750,14 +3810,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2023</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/2307.04577">AnyTeleop: A General Vision-Based Dexterous Robot Arm-Hand Teleoperation System ↗</a></p>
 <p><strong>原文看哪里</strong>　从相机输入沿手部估计、机械手重定向和机械臂运动追到执行。圈出换手型后必须改变的映射和仍可共享的输入。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　要用摄像头遥控机械臂和多指手，必须同时回答手腕要移动到哪里、手指要摆成什么形状。AnyTeleop 把这两个目标分开求解。</li>
+<li><strong>表示与假设</strong>　从图像估计相机坐标系中的手腕位置与朝向，以及手腕坐标系中的手指关键点。后者跟着手腕一起移动，所以平移整只手时仍可保留同一手型。</li>
+<li><strong>方法如何运作</strong>　把人手关键点间的向量按比例映射到机械手，用正运动学算出候选关节角对应的向量。调节关节角以减小两者偏差和相邻帧跳变，同时满足关节限位。机械臂另行规划到达手腕目标的路径。</li>
+<li><strong>动手验证</strong>　练习 · 在录像里保持捏合手型，整只手向右移。画出腕部轨迹和拇指到食指的相对向量，检查哪一项应明显变化，再换一只机械手重查对应点。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>在曝光、姿态估计完成、重定向完成、执行器响应四处打时间戳。算出只报告求解时间漏掉了多少。</p></div>
 <p><strong>结论边界</strong>　整套遥操作系统的表现同时受跟踪、通信和执行影响，不能单独归因于关节求解器。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Trace camera input through hand estimation, retargeting and arm motion to execution. Identify what can be shared when the hand changes.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　Camera-based teleoperation must determine both where the wrist goes and how the fingers bend. AnyTeleop separates these two objectives.</li>
+<li><strong>Representation</strong>　Estimate the wrist pose in camera coordinates and finger keypoints in the wrist frame. Because the local frame moves with the wrist, translating the whole hand can preserve the same finger configuration.</li>
+<li><strong>Method</strong>　Scale human keypoint vectors and compare them with robot vectors from forward kinematics. Optimize finger joints within limits to reduce vector errors and sudden changes. The arm planner separately tracks the wrist target.</li>
+<li><strong>Check it</strong>　Exercise. In a recorded clip, move a pinched hand to the right. Plot the wrist path and thumb-to-index vector. Decide which should change substantially, then check the point correspondences for a different robot hand.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Timestamp exposure, pose completion, retargeting completion and actuator response. How much delay does solver time omit?</p>
 <p><strong>Scope</strong>　Tracking, communication and execution also affect teleoperation. System performance does not isolate a joint solver.</p>
 </details>
@@ -3873,6 +3951,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

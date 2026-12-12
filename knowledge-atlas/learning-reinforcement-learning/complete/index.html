@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4129,11 +4187,13 @@
 <li>图像通常是部分观测而非完整状态，需要历史或状态估计；不能因接口名叫state就假定满足马尔可夫性。</li>
 </ol>
 <h3 id="_6">手算或追踪一个例子<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学只有“近目标”和“远目标”两个状态，固定动作“靠近”。</li>
-<li>若当前远，下一步近的概率0.6、仍远0.4；若当前近，则保持近0.9、变远0.1。</li>
-<li>从远出发的一步期望“近目标指示值”为0.6，不是保证每次都会靠近。</li>
+<li>教学只有“近目标”和“远目标”两个状态，固定动作“靠近”。<br><span class="step-why">先固定动作，让两条转移规律的区别只来自起始状态，便于逐行读概率表。</span></li>
+<li>若当前远，下一步近的概率0.6、仍远0.4；若当前近，则保持近0.9、变远0.1。<br><span class="step-why">每行都列出下一步的两种可能，概率之和必须为 1。起点不同，应切换到相应的行。</span></li>
+<li>从远出发的一步期望“近目标指示值”为0.6，不是保证每次都会靠近。<br><span class="step-why">规定“近”记 1、“远”记 0，从远出发的平均值就是 0.6×1＋0.4×0，单次结果仍只有 0 或 1。</span></li>
 </ol>
+</div>
 <h3 id="_7">用图理解<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="固定动作下的状态转移概率；窄屏可在图内横向滚动">
 <picture>
@@ -4200,11 +4260,13 @@
 <li>折扣反映问题设定中的时间偏好或数学处理，不自动等于任务终止概率；改变控制时间步需重新考虑时间尺度。</li>
 </ol>
 <h3 id="_12">手算或追踪一个例子<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学三步奖励为0、0、10分，随后终止，γ=0.9。</li>
-<li>回报为0+0.9×0+0.9²×10=8.1分。</li>
-<li>若同样10分在下一步就获得，回报是10分；延迟收益的折扣权重较小。</li>
+<li>教学三步奖励为0、0、10分，随后终止，γ=0.9。<br><span class="step-why">把三个奖励按先后写在时间轴上。第一笔立即收到，第二笔要多等一步，第三笔多等两步。</span></li>
+<li>回报为0+0.9×0+0.9²×10=8.1分。<br><span class="step-why">等待一步就乘一次折扣，第三笔的权重是 0.9×0.9＝0.81，所以 10 分只计入 8.1 分。</span></li>
+<li>若同样10分在下一步就获得，回报是10分；延迟收益的折扣权重较小。<br><span class="step-why">若首个动作后立即得到 10 分，折扣指数为零，权重为 1。两步延迟让当前回报减少了 1.9 分。</span></li>
 </ol>
+</div>
 <h3 id="_13">用图理解<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="未来奖励的折扣权重；窄屏可在图内横向滚动">
 <picture>
@@ -4276,11 +4338,14 @@
 <li>误差δ=y−V(s)驱动更新，但目标中的V也可能有偏差，不能视作精确标签。</li>
 </ol>
 <h3 id="_18">手算或追踪一个例子<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="rl-bellman-bootstrap">
+<p><img alt="Bellman目标：一步经验如何连接长期价值 · 分步示意" src="../../../assets/step-scenes/rl-bellman-bootstrap.gif" /></p>
 <ol>
-<li>教学当前V(s)=3分，奖励r=1分，γ=0.9，下一状态估值5分且未终止。</li>
-<li>目标y=1+0.9×5=5.5分，TD误差2.5分。</li>
-<li>若更新步长α=0.2，则新估值3+0.2×2.5=3.5分，而不是直接改成5.5。</li>
+<li>教学当前V(s)=3分，奖励r=1分，γ=0.9，下一状态估值5分且未终止。<br><span class="step-why">把当前状态的旧估值 3 与下一状态的估值 5 分开标记，前者要被修正，后者参与构造目标。</span></li>
+<li>目标y=1+0.9×5=5.5分，TD误差2.5分。<br><span class="step-why">下一状态的 5 分要先乘 0.9 折回当前。用目标 5.5 减旧值 3，正差表示旧估值偏低。</span></li>
+<li>若更新步长α=0.2，则新估值3+0.2×2.5=3.5分，而不是直接改成5.5。<br><span class="step-why">步长 0.2 表示只补上差距的五分之一，即 0.5 分，更新后仍距目标 2 分。</span></li>
 </ol>
+</div>
 <h3 id="_19">用图理解<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="当前估值向TD目标移动一小步；窄屏可在图内横向滚动">
 <picture>
@@ -4348,11 +4413,13 @@
 <li>重要性比π(a|s)/μ(a|s)是某些估计的校正因子；需要行为策略对目标动作有足够支持。</li>
 </ol>
 <h3 id="_24">手算或追踪一个例子<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学两个动作左、右，μ概率为0.8、0.2，π概率为0.5、0.5。</li>
-<li>左动作的重要性比0.5/0.8=0.625，右动作比0.5/0.2=2.5。</li>
-<li>右动作样本更稀少，需要更大校正权重，也可能增大估计方差。</li>
+<li>教学两个动作左、右，μ概率为0.8、0.2，π概率为0.5、0.5。<br><span class="step-why">先给两组概率标上来源。μ 描述实际收集到的样本比例，π 描述想评价的策略会怎样选。</span></li>
+<li>左动作的重要性比0.5/0.8=0.625，右动作比0.5/0.2=2.5。<br><span class="step-why">分母取实际采样概率。验证左侧时，原比例 0.8 乘 0.625 后恰好恢复目标比例 0.5。</span></li>
+<li>右动作样本更稀少，需要更大校正权重，也可能增大估计方差。<br><span class="step-why">右侧每个样本要承担 2.5 倍权重，偶然出现的极高或极低回报也会被放大，估计就更容易波动。</span></li>
 </ol>
+</div>
 <h3 id="_25">用图理解<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="采集策略与目标策略的动作分布；窄屏可在图内横向滚动">
 <picture>
@@ -4419,11 +4486,13 @@
 <li>在满足相应假设时，与动作无关的基线可减小方差而不改变期望梯度；样本优势仍有噪声。</li>
 </ol>
 <h3 id="_30">手算或追踪一个例子<a class="headerlink" href="#_30" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学二动作策略用logit θ控制左动作概率p=sigmoid(θ)，θ=0时p=0.5。</li>
-<li>采到左动作，G=3分、基线1分，所以A=2；对数概率梯度为1−p=0.5。</li>
-<li>梯度上升步长0.1给θ新=0+0.1×2×0.5=0.1，新左概率约0.525。</li>
+<li>教学二动作策略用logit θ控制左动作概率p=sigmoid(θ)，θ=0时p=0.5。<br><span class="step-why">用 p＝1÷(1＋exp(−θ)) 计算，θ 为零时分母为 2，左右动作最初等可能。</span></li>
+<li>采到左动作，G=3分、基线1分，所以A=2；对数概率梯度为1−p=0.5。<br><span class="step-why">真实回报减基线得优势。对数求导先除以 p，再乘 sigmoid 的导数 p(1−p)，约去 p 得 1−p。</span></li>
+<li>梯度上升步长0.1给θ新=0+0.1×2×0.5=0.1，新左概率约0.525。<br><span class="step-why">左动作表现高于基线，故沿梯度上升。先更新 θ，再用 sigmoid 转回概率，不能直接给 p 加 0.1。</span></li>
 </ol>
+</div>
 <h3 id="_31">用图理解<a class="headerlink" href="#_31" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="一次正优势样本的小幅概率更新；窄屏可在图内横向滚动">
 <picture>
@@ -4487,11 +4556,13 @@
 <li>裁剪约束的是目标激励，不是对每个参数或概率比的硬约束，也不保证KL或硬件安全。</li>
 </ol>
 <h3 id="_36">手算或追踪一个例子<a class="headerlink" href="#_36" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学采样动作旧概率0.5、新概率0.7，优势A=2分。</li>
-<li>ρ=1.4，未裁剪项2.8，裁剪后项1.2×2=2.4。</li>
-<li>代理项取2.4，继续增大该概率不再提高这个正优势样本的裁剪分支收益。</li>
+<li>教学采样动作旧概率0.5、新概率0.7，优势A=2分。<br><span class="step-why">比较同一状态下同一动作的概率。正优势表示这次表现好于基准，训练倾向于增加它的概率。</span></li>
+<li>ρ=1.4，未裁剪项2.8，裁剪后项1.2×2=2.4。<br><span class="step-why">用 0.7 除以 0.5 得 1.4，高于上限 1.2。把原比值和截到上限的比值分别乘以优势。</span></li>
+<li>代理项取2.4，继续增大该概率不再提高这个正优势样本的裁剪分支收益。<br><span class="step-why">取两项中较小者。若新概率再升到 0.8，原项升到 3.2，较小项仍为 2.4，可见限制的是收益。</span></li>
 </ol>
+</div>
 <h3 id="_37">用图理解<a class="headerlink" href="#_37" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="正优势下PPO代理收益的平台；窄屏可在图内横向滚动">
 <picture>
@@ -4659,6 +4730,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

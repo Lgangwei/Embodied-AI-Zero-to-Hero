@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Gearing and power</strong></p>
 <p>齿轮能让小电机输出更大关节力矩，却不能凭空创造更多机械功率。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2017 ↓</a>　<a href="../../../index_cn/#read-actuation-gear-power">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-actuation-gear-power">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学 N=10、η=0.8，电机 τm=0.2 N·m、ωm=100 rad/s。</li>
-<li>得到 τj=1.6 N·m、ωj=10 rad/s。</li>
-<li>输入功率 20 W，输出 16 W，损耗 4 W；力矩变大并不意味着输出功率变大。</li>
+<li>教学 N=10、η=0.8，电机 τm=0.2 N·m、ωm=100 rad/s。<br><span class="step-why">N 表示电机转十圈关节转一圈。η 表示正向传动中，有八成输入机械功率可传到关节。</span></li>
+<li>得到 τj=1.6 N·m、ωj=10 rad/s。<br><span class="step-why">先算理想关节力矩 10×0.2 = 2 N·m，再乘效率得 1.6。角速度则除以减速比，即 100/10。</span></li>
+<li>输入功率 20 W，输出 16 W，损耗 4 W；力矩变大并不意味着输出功率变大。<br><span class="step-why">分别把同一侧的力矩与角速度相乘，0.2×100 与 1.6×10 相差 4 W，输出与输入之比恰为 0.8。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3741,14 +3801,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2017</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://doi.org/10.1109/TRO.2016.2640183">Proprioceptive Actuator Design in the MIT Cheetah: Impact Mitigation and High-Bandwidth Physical Interaction for Dynamic Legged Robots ↗</a></p>
 <p><strong>原文看哪里</strong>　读低减速比设计的取舍，比较传动比对输出力矩、反射惯量、发热和反驱能力的影响。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　腿部触地时既要迅速调节力，又要减小冲击。设计者要在电机自身力矩、传动减速比和足端感受到的惯性之间取舍。</li>
+<li><strong>表示与假设</strong>　设减速比 N 为电机速度除以关节速度。理想传动下，关节力矩是电机力矩的 N 倍。把电机动能改写到关节侧，转子惯量则乘上 N²。</li>
+<li><strong>方法如何运作</strong>　用高力矩密度电机配较低减速比，减少反射惯量带来的阻碍。利用电流估计电机力矩，经传动和腿部几何关系分析足端力，仍需考虑摩擦与动态误差。</li>
+<li><strong>动手验证</strong>　练习　同一转子把减速比从 10 降到 5，反射惯量降至原来的四分之一。若仍要相同理想关节力矩，电机力矩需翻倍，再检查这一变化对发热的影响。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>取效率 0.8、减速比 10，分别算输出力矩和转速，再乘回机械功率。若减速比加倍且效率不变，功率会变吗？</p></div>
 <p><strong>结论边界</strong>　腿式机器人有特定速度和载荷需求。选择手指驱动器还需结合体积、传动摩擦及持续工作时间。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Study the low-ratio design trade-off. Relate transmission ratio to output torque, reflected inertia, heating and backdrivability.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　At touchdown, a leg should regulate force quickly while limiting impact. The design trades motor torque, gear reduction and inertia felt at the foot.</li>
+<li><strong>Representation</strong>　Define reduction N as motor speed divided by joint speed. An ideal transmission multiplies torque by N. Expressing rotor kinetic energy at the joint instead multiplies rotor inertia by N².</li>
+<li><strong>Method</strong>　Pair a high-torque-density motor with modest reduction to limit reflected inertia. Estimate motor torque from current and relate it to foot force through transmission and leg geometry, accounting for friction and dynamic errors.</li>
+<li><strong>Check it</strong>　Exercise. Reducing the ratio from 10 to 5 with the same rotor quarters reflected inertia. Maintaining ideal joint torque doubles required motor torque. Examine how that affects heating.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　With efficiency 0.8 and ratio 10, compute output torque and speed, then multiply them. Does power change if the ratio doubles at fixed efficiency?</p>
 <p><strong>Scope</strong>　A leg has a particular speed and load envelope. Finger actuators also face packaging, friction and duty-cycle constraints.</p>
 </details>
@@ -3864,6 +3942,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

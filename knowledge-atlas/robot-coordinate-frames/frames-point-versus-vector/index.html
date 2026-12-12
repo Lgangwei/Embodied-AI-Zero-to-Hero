@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Points and free vectors</strong></p>
 <p>把相机位置转换给机器人时需要原点偏移；把风向或两点之间的位移换坐标时，原点不该改变向量。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2018 ↓</a>　<a href="../../../index_cn/#read-frames-point-versus-vector">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-frames-point-versus-vector">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学 R 为平面 90°旋转，t=(2,1) m，点 p=(1,0) m。</li>
-<li>点变为 (2,2) m；同数值的位移 d=(1,0) m 则变为 (0,1) m。</li>
-<li>若给位移也加 t，会错误得到 (2,2) m，长度从 1 m 变成 √8 m。</li>
+<li>教学 R 为平面 90°旋转，t=(2,1) m，点 p=(1,0) m。<br><span class="step-why">先问坐标描述的是某个位置，还是两个位置之间的差。换原点会改变前者，却不改变两点间的差。</span></li>
+<li>点变为 (2,2) m；同数值的位移 d=(1,0) m 则变为 (0,1) m。<br><span class="step-why">90° 旋转把两者都变成 (0,1)。只有点还要计入新原点偏移，所以另加 (2,1)。</span></li>
+<li>若给位移也加 t，会错误得到 (2,2) m，长度从 1 m 变成 √8 m。<br><span class="step-why">设位移为终点减起点，把两个点同时平移，差中出现 t−t = 0。长度改变说明多加了平移。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3715,14 +3775,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2018</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/1812.01537">A micro Lie theory for state estimation in robotics ↗</a></p>
 <p><strong>原文看哪里</strong>　从附录 D 的 SE(3) 刚体运动入手，依次写出位姿、逆、复合和对点的作用。再把同一过程画成坐标系之间的箭头。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　相机看到一个抓取点，控制器需要它在机器人基座中的坐标。已知相机相对手腕、手腕相对基座的位姿，先写清每段的方向。</li>
+<li><strong>表示与假设</strong>　把刚体位姿记为 T = (R,t)。R 把坐标轴方向对齐，t 是源坐标系原点在目标系中的位置，点 p 的新坐标为 Rp+t。</li>
+<li><strong>方法如何运作</strong>　先用相机到手腕的变换，再用手腕到基座的变换。展开两次代入后，内层的平移也要被外层旋转，这就是位姿复合时不能直接加两段平移的原因。</li>
+<li><strong>动手验证</strong>　练习　点在手腕系为 (1,0,0) m，手腕到基座绕 z 轴正转 90° 后平移 (2,0,0) m，得 (2,1,0) m。减去平移再反向旋转，核对能否恢复原来的点。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>任取两个相机坐标点，用同一位姿分别变换后再相减。把结果与仅旋转原始差向量作比较，从算式中圈出抵消的平移项。</p></div>
 <p><strong>结论边界</strong>　本课固定列向量，并把 T_AB 读作从 B 到 A。平面算例保留旋转与平移的顺序，省略三维中其余自由度。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Start with SE(3) in Appendix D. Write a pose, its inverse, a composition and the action on a point, then draw the corresponding arrows between frames.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　A camera sees a grasp point, but the controller needs base coordinates. Given camera-to-wrist and wrist-to-base poses, first record the direction of each transform.</li>
+<li><strong>Representation</strong>　Write a rigid pose as T = (R,t). Rotation R aligns axes and translation t locates the source origin in the destination frame. Point p becomes Rp+t.</li>
+<li><strong>Method</strong>　Apply camera-to-wrist first and wrist-to-base second. Expanding the nested expressions shows that the outer rotation acts on the inner translation too. Translations generally cannot simply be added.</li>
+<li><strong>Check it</strong>　Exercise. Rotate wrist point (1,0,0) m by +90° about z and translate by (2,0,0) m to obtain (2,1,0) m. Subtract the translation and undo the rotation to recover the original point.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Transform two camera-frame points by the same pose and subtract them. Compare the result with rotating their original difference alone. Circle the translations that cancel.</p>
 <p><strong>Scope</strong>　This course uses column vectors and reads T_AB as B to A. The planar example preserves the order of rotation and translation with fewer degrees of freedom.</p>
 </details>
@@ -3838,6 +3916,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Holdout factors</strong></p>
 <p>新图片不一定是新场景，新场景也不一定包含新任务。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2024 ↓</a>　<a href="../../../index_cn/#read-generalization-holdout-axis">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-generalization-holdout-axis">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学数据含对象A、B、C，每对象在两个房间各10回合。</li>
-<li>把对象C的20回合全部留出，可测试新对象；若只随机留出其中几帧，则C已出现在训练中。</li>
-<li>若测试只包含房间2里的C，则对象和场景因素可能纠缠，不能只称对象泛化。</li>
+<li>教学数据含对象A、B、C，每对象在两个房间各10回合。<br><span class="step-why">画一张三行两列的表，行是对象，列是房间，每格有 10 回合。先选定要考察的泛化轴。</span></li>
+<li>把对象C的20回合全部留出，可测试新对象；若只随机留出其中几帧，则C已出现在训练中。<br><span class="step-why">按对象划分要把 C 所在的整行移到测试集，2×10=20。按帧划分会让同一对象同时出现在两边。</span></li>
+<li>若测试只包含房间2里的C，则对象和场景因素可能纠缠，不能只称对象泛化。<br><span class="step-why">对每个房间都保留可比较的已见对象作为参照，再看 C 的差异。缺少交叉条件时，很难排除房间影响。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3745,14 +3805,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2024</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/2402.08191">THE COLOSSEUM: A Benchmark for Evaluating Generalization for Robotic Manipulation ↗</a></p>
 <p><strong>原文看哪里</strong>　从环境扰动轴中选一个，跟踪标准场景和扰动场景如何配对，再读不同任务的性能变化。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　抓取策略换了背景就失败，问题出在物体、照明还是相机？先固定任务定义与成功判据。</li>
+<li><strong>表示与假设</strong>　把环境变化拆成可控扰动轴，保留基准场景。单轴测试一次只改变一个因素，便于定位敏感条件。</li>
+<li><strong>方法如何运作</strong>　在基准、单项扰动和组合变化下评估同一策略。按任务保留成功次数与总尝试数，再比较性能降幅。</li>
+<li><strong>动手验证</strong>　练习中基准 18/20、换光照 12/20，下降 30 个百分点。加上颜色变化再测，检查单因素结果能否解释组合失败。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>分别设计新颜色、同色新物体两个测试集，每个测试只改一个因素。说明各自能支持哪一种泛化结论。</p></div>
 <p><strong>结论边界</strong>　仿真扰动轴限定了可检验的变化。结论仍取决于所用场景、模型和评测协议。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Choose a variation axis. Trace how standard and perturbed scenes are compared and inspect the differences across tasks.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　If grasping fails after a scene change, is the object, light or camera responsible? Fix the task and success rule.</li>
+<li><strong>Representation</strong>　Define a reference scene and controllable perturbation axes. Change one axis at a time to isolate sensitivity.</li>
+<li><strong>Method</strong>　Run the same policy under reference, single and combined variations. Keep successes and trial counts per task before comparing drops.</li>
+<li><strong>Check it</strong>　Exercise. A drop from 18/20 to 12/20 under new lighting is 30 percentage points. Add a colour shift to test whether individual effects explain combined failures.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Make separate tests for a new color and a new object of the same color. State the generalization claim each supports.</p>
 <p><strong>Scope</strong>　The simulated variations bound the test. Results depend on the scenes, models and protocol.</p>
 </details>
@@ -3869,6 +3947,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3975,11 +4033,13 @@
 <li>方差是 Σp(x)(x-均值)²，单位是原单位的平方；标准差开根号后才回到原单位。</li>
 </ol>
 <h3 id="_7">手算或追踪一个例子<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学传感器 A 等概率返回 0 或 2 m；B 总返回 1 m。</li>
-<li>两者均值都为 1 m；A 方差为 0.5×1²+0.5×1²=1 m²。</li>
-<li>B 方差为 0；相同均值不意味着相同噪声，也不意味着两者都接近真实目标。</li>
+<li>教学传感器 A 等概率返回 0 或 2 m；B 总返回 1 m。<br><span class="step-why">把 A 的两个可能结果各填进半张频率表，B 的全部概率都落在 1 m，这样便能逐项加权。</span></li>
+<li>两者均值都为 1 m；A 方差为 0.5×1²+0.5×1²=1 m²。<br><span class="step-why">A 的均值是 0×0.5+2×0.5 = 1。两种结果减均值分别为 −1 和 1，平方后再按概率相加。</span></li>
+<li>B 方差为 0；相同均值不意味着相同噪声，也不意味着两者都接近真实目标。<br><span class="step-why">B 每次结果都等于自身均值，所以偏差平方为零。判断准确度还需要独立的真实距离。</span></li>
 </ol>
+</div>
 <h3 id="_8">用图理解<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="均值相同，方差不同；窄屏可在图内横向滚动">
 <picture>
@@ -4043,11 +4103,13 @@
 <li>观察到报警后，只在报警群体里重新归一化，P(F|A)=0.08/(0.08+0.18)。</li>
 </ol>
 <h3 id="_13">手算或追踪一个例子<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学使用 1000 个假想案例，其中 100 故障、900 正常。</li>
-<li>按给定概率期望得到 80 个真报警、180 个误报警，共 260 个报警。</li>
-<li>报警后故障概率约 80/260=30.8%，不是 80%；这些计数为模型期望，不是实测样本。</li>
+<li>教学使用 1000 个假想案例，其中 100 故障、900 正常。<br><span class="step-why">先按真实状态分组，100/1000 = 10% 是故障的先验概率。报警器会同时面对这两组。</span></li>
+<li>按给定概率期望得到 80 个真报警、180 个误报警，共 260 个报警。<br><span class="step-why">真报警按 100×0.8 算，误报警按 900×0.2 算。误报率虽低，正常设备的基数却更大。</span></li>
+<li>报警后故障概率约 80/260=30.8%，不是 80%；这些计数为模型期望，不是实测样本。<br><span class="step-why">知道已经报警后，只在 260 个报警中数故障。80% 则以全部 100 个故障为分母，条件正好反过来。</span></li>
 </ol>
+</div>
 <h3 id="_14">用图理解<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="报警群体里正常案例更多；窄屏可在图内横向滚动">
 <picture>
@@ -4111,11 +4173,13 @@
 <li>正协方差表示同向变化，负协方差表示反向变化；零协方差一般不等于独立。</li>
 </ol>
 <h3 id="_19">手算或追踪一个例子<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学误差等概率为 (-1,-1) m 与 (1,1) m，均值为 (0,0)。</li>
-<li>x²、y²、xy 每次都为 1 m²，所以协方差为 [[1,1],[1,1]] m²。</li>
-<li>x-y 恒为 0，说明差分方向没有波动；x+y 却在 -2 与 2 m 间变化。</li>
+<li>教学误差等概率为 (-1,-1) m 与 (1,1) m，均值为 (0,0)。<br><span class="step-why">对两个坐标分别求均值，正负刚好抵消。两组样本中 x 和 y 同号变化，这条联系不能丢掉。</span></li>
+<li>x²、y²、xy 每次都为 1 m²，所以协方差为 [[1,1],[1,1]] m²。<br><span class="step-why">因均值为零，直接取各分量乘积的平均。即使在负样本中，(−1)×(−1) 也等于 1。</span></li>
+<li>x-y 恒为 0，说明差分方向没有波动；x+y 却在 -2 与 2 m 间变化。<br><span class="step-why">沿两个方向分别把每对数字相减或相加。同向变化在相减时被抵消，在相加时被叠加。</span></li>
 </ol>
+</div>
 <h3 id="_20">用图理解<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="正相关误差的协方差；窄屏可在图内横向滚动">
 <picture>
@@ -4182,11 +4246,13 @@
 <li>增加独立样本通常缩小区间，但不能修复测试泄漏、场景缺失或相关试验。</li>
 </ol>
 <h3 id="_25">手算或追踪一个例子<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学比较 k=8,n=10 与 k=80,n=100，两者 p̂=0.8。</li>
-<li>使用 z=1.96 的双侧 Wilson 计算，区间约为 [0.490,0.943] 与 [0.711,0.867]。</li>
-<li>第二个区间更窄；它并不说明跨场景性能更好，因为输入只包含成功数与试验数。</li>
+<li>教学比较 k=8,n=10 与 k=80,n=100，两者 p̂=0.8。<br><span class="step-why">固定总次数 n，把一次失败改成成功，比例会增加 1/n。两组分别增加 0.1 和 0.01。</span></li>
+<li>使用 z=1.96 的双侧 Wilson 计算，区间约为 [0.490,0.943] 与 [0.711,0.867]。<br><span class="step-why">取 n = 10、100，分别解 n(0.8−p)² ≤ 1.96²p(1−p)，求成功率 p 的范围。</span></li>
+<li>第二个区间更窄；它并不说明跨场景性能更好，因为输入只包含成功数与试验数。<br><span class="step-why">用未舍入端点相减，区间宽度从约 0.4532 降到 0.1555。这个变化只说明样本比例的统计不确定性减小。</span></li>
 </ol>
+</div>
 <h3 id="_26">用图理解<a class="headerlink" href="#_26" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="同为 80%，区间端点不同；窄屏可在图内横向滚动">
 <picture>
@@ -4347,6 +4413,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3961,11 +4019,13 @@
 <li>保存group清单和切分版本，调参与最终报告使用不同数据角色。</li>
 </ol>
 <h3 id="_6">手算或追踪一个例子<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学数据有场景A两回合、场景B两回合，每回合100帧。</li>
-<li>若目标是跨场景，训练使用A的200帧，测试使用B的200帧。</li>
-<li>按帧随机各取200帧虽然数量相同，却不再测量未见场景泛化。</li>
+<li>教学数据有场景A两回合、场景B两回合，每回合100帧。<br><span class="step-why">先理清层级，一个场景包含两回合，一个回合再分成一百帧。相邻帧往往共享背景和动作。</span></li>
+<li>若目标是跨场景，训练使用A的200帧，测试使用B的200帧。<br><span class="step-why">先把整个场景划给一侧，再展开回合和帧。核对两边场景编号没有交集，才能检验跨场景表现。</span></li>
+<li>按帧随机各取200帧虽然数量相同，却不再测量未见场景泛化。<br><span class="step-why">若两边都含场景 A 的相邻帧，模型可能仅凭熟悉的背景就表现很好。帧数相等无法消除这种关联。</span></li>
 </ol>
+</div>
 <h3 id="_7">用图理解<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="按场景隔离而非随机拆帧；窄屏可在图内横向滚动">
 <picture>
@@ -4038,11 +4098,13 @@
 <li>将统计量与模型版本一起保存，部署用同一变换并在需要时正确反归一化。</li>
 </ol>
 <h3 id="_12">手算或追踪一个例子<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学训练位置为0和2 m，采用总体标准差得到μ=1 m、σ=1 m。</li>
-<li>训练值映射成−1和1；测试位置4 m映射成3。</li>
-<li>测试值超出训练归一化范围不是应重算μ的理由，而是分布差异信号。</li>
+<li>教学训练位置为0和2 m，采用总体标准差得到μ=1 m、σ=1 m。<br><span class="step-why">两项偏离均值分别为 −1 和 1。平方后平均得到 1，再开方得总体标准差，分母用样本总数 2。</span></li>
+<li>训练值映射成−1和1；测试位置4 m映射成3。<br><span class="step-why">每项都先减去训练均值，再除以训练标准差。测试位置 4 米比训练均值高出三个标准差。</span></li>
+<li>测试值超出训练归一化范围不是应重算μ的理由，而是分布差异信号。<br><span class="step-why">把测试值也纳入均值计算会改变训练样本的坐标，等于提前用测试分布调整了处理规则。</span></li>
 </ol>
+</div>
 <h3 id="_13">用图理解<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="固定训练统计量的映射；窄屏可在图内横向滚动">
 <picture>
@@ -4119,11 +4181,13 @@
 <li>寻找空白或稀少组合，并按真实目标分布决定补采或分层评估。</li>
 </ol>
 <h3 id="_18">手算或追踪一个例子<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学四类场景回合数为明亮正放90、明亮侧放8、暗光正放2、暗光侧放0。</li>
-<li>总数100回合，但暗光侧放完全未覆盖。</li>
-<li>再添加100个明亮正放回合会把总数翻倍，却仍保留同一个零覆盖单元。</li>
+<li>教学四类场景回合数为明亮正放90、明亮侧放8、暗光正放2、暗光侧放0。<br><span class="step-why">把亮度作为行、物体朝向作为列，形成四个格子。这样能检查两个条件的组合是否都曾出现。</span></li>
+<li>总数100回合，但暗光侧放完全未覆盖。<br><span class="step-why">暗光和侧放分别出现过，但它们的交叉格为空，单独统计任一条件都会掩盖这个缺口。</span></li>
+<li>再添加100个明亮正放回合会把总数翻倍，却仍保留同一个零覆盖单元。<br><span class="step-why">新增样本只把第一格从 90 改成 190，仍只有三个非空格。若要补齐组合，应优先采集暗光侧放。</span></li>
 </ol>
+</div>
 <h3 id="_19">用图理解<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="总量背后的场景覆盖；窄屏可在图内横向滚动">
 <picture>
@@ -4190,11 +4254,13 @@
 <li>报告拒收原因和比例，再区分真实困难情况、传感器故障与单位错误。</li>
 </ol>
 <h3 id="_24">手算或追踪一个例子<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学动作单位规定m，四条位移为0.01、0.02、10、0.015。</li>
-<li>第三条比其他量级大，回查发现它实际是10 mm，正确换算为0.01 m。</li>
-<li>记录单位修正与来源；若无法确认，隔离该样本而非猜测裁剪。</li>
+<li>教学动作单位规定m，四条位移为0.01、0.02、10、0.015。<br><span class="step-why">先把每项都按声明的米换成厘米，得到 1、2、1000、1.5，第三项值得回查原始单位。</span></li>
+<li>第三条比其他量级大，回查发现它实际是10 mm，正确换算为0.01 m。<br><span class="step-why">用原始设备日志确认单位后再将 10 除以 1000，所得 0.01 米与第一条位移相同。</span></li>
+<li>记录单位修正与来源；若无法确认，隔离该样本而非猜测裁剪。<br><span class="step-why">保留原值、原单位和换算规则，便于复查。直接截到常见范围会丢掉判断真实动作大小的依据。</span></li>
 </ol>
+</div>
 <h3 id="_25">用图理解<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="同一数字在不同单位下差1000倍；窄屏可在图内横向滚动">
 <picture>
@@ -4317,6 +4383,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

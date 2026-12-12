@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Inverse dynamics and gravity compensation</strong></p>
 <p>向上加速的命令需要同时克服重力；只按质量乘目标加速度，会漏掉持续向下的载荷。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 1980 ↓</a>　<a href="../../../index_cn/#read-dynamics-inverse-gravity">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-dynamics-inverse-gravity">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学 m=2 kg、g=9.81 m/s²，希望向上加速度 1 m/s²。</li>
-<li>重力为 19.62 N，额外加速净力为 2 N。</li>
-<li>需要向上执行力 21.62 N；若只提供 19.62 N，加速度为 0，但已有速度不一定为 0。</li>
+<li>教学 m=2 kg、g=9.81 m/s²，希望向上加速度 1 m/s²。<br><span class="step-why">把向上规定为正，写出执行力减重力等于质量乘加速度。这样可以明确重力项移到哪一侧。</span></li>
+<li>重力为 19.62 N，额外加速净力为 2 N。<br><span class="step-why">先算 2×9.81，这是抵消下拉所需的力。再算 2×1，这是实现指定加速度还要多出的力。</span></li>
+<li>需要向上执行力 21.62 N；若只提供 19.62 N，加速度为 0，但已有速度不一定为 0。<br><span class="step-why">向上提供 19.62+2 才有目标净力。若两力正好抵消，速度保持原值，物体仍可能在运动。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3741,14 +3801,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　1980</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://doi.org/10.1115/1.3149599">On-Line Computational Scheme for Mechanical Manipulators ↗</a></p>
 <p><strong>原文看哪里</strong>　沿牛顿–欧拉递推画两组箭头，先从基座向外传速度和加速度，再从末端向内传力和力矩。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　已知一条运动轨迹在当前时刻的关节角、速度和加速度，想求实现它所需的关节力矩。还需给出连杆惯性参数、重力和外载。</li>
+<li><strong>表示与假设</strong>　从基座沿连杆向外传播角速度与加速度，再利用质心相对于关节的位置求各质心的线加速度。每段都沿用前一段已经算出的结果。</li>
+<li><strong>方法如何运作</strong>　用牛顿和欧拉方程求各段所需的力与力矩。再从末端向内，换到相同坐标系和参考点后合并远端负载，对转动关节取沿关节轴的力矩分量。</li>
+<li><strong>动手验证</strong>　练习　静止的水平杆末端悬挂 2 kg，力臂 0.3 m，忽略杆重，取重力加速度 9.8 m/s²。支撑力矩大小应为 2×9.8×0.3 = 5.88 N·m。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>把 2 kg 负载从匀速上升改成向上加速 1 m/s²，分开计算重力项与惯性项。若执行器上限为 20 N，实际能达到多大加速度？</p></div>
 <p><strong>结论边界</strong>　算出的关节力矩是模型要求值。电机能否在当前转速下持续输出仍须另查。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Draw both Newton–Euler passes. Propagate motion from base to tip, then forces and moments back to the base.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　A trajectory gives joint angles, rates and accelerations at one instant. To find the required torques, also supply link inertia parameters, gravity and external loads.</li>
+<li><strong>Representation</strong>　Propagate angular velocities and accelerations outward from the base. Use each center-of-mass offset to obtain its linear acceleration. Each link reuses the previous link’s results.</li>
+<li><strong>Method</strong>　Use Newton and Euler equations for each link’s required force and moment. Sweep inward, expressing distal loads in a common frame and about a common point. For a revolute joint, project moment onto its axis.</li>
+<li><strong>Check it</strong>　Exercise. Hang 2 kg at a 0.3 m moment arm on a stationary horizontal massless link. With gravitational acceleration 9.8 m/s², the supporting torque magnitude is 2×9.8×0.3 = 5.88 N·m.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Switch a 2 kg load from steady ascent to 1 m/s² upward acceleration. Separate gravity from inertia. What acceleration is attainable with a 20 N force limit?</p>
 <p><strong>Scope</strong>　The calculated joint torque is a model requirement. Sustained output at the current motor speed needs independent verification.</p>
 </details>
@@ -3864,6 +3942,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

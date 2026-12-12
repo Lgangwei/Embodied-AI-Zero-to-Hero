@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4129,11 +4187,13 @@
 <li>公式 u=fx X/Z+cx、v=fy Y/Z+cy；单个像素仅提供一条射线，不自动给出深度。</li>
 </ol>
 <h3 id="_6">手算或追踪一个例子<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学 fx=fy=500 px，主点 (320,240) px，点 (X,Y,Z)=(0.2,0.1,2) m。</li>
-<li>u=500×0.2/2+320=370 px；v=500×0.1/2+240=265 px。</li>
-<li>保持 X、Y 不变，Z=1、2、4 m 时横向像素偏移分别为 100、50、25 px，纵向为 50、25、12.5 px。</li>
+<li>教学 fx=fy=500 px，主点 (320,240) px，点 (X,Y,Z)=(0.2,0.1,2) m。<br><span class="step-why">把相机光心当作原点，X 和 Y 描述偏到哪一侧，Z 给出沿光轴的距离。</span></li>
+<li>u=500×0.2/2+320=370 px；v=500×0.1/2+240=265 px。<br><span class="step-why">横向先算 X/Z = 0.1，乘焦距得 50 像素的偏移，再加主点横坐标得到像素列。</span></li>
+<li>保持 X、Y 不变，Z=1、2、4 m 时横向像素偏移分别为 100、50、25 px，纵向为 50、25、12.5 px。<br><span class="step-why">偏移的分子固定，分母 Z 翻倍就让偏移减半，投影点因而向主点靠近。</span></li>
 </ol>
+</div>
 <h3 id="_7">用图理解<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="深度增加，像素偏移减小；窄屏可在图内横向滚动">
 <picture>
@@ -4220,11 +4280,13 @@
 <li>若读数是 ρ，则必须先把方向归一化，再乘 ρ；不能把 ρ 当作 Z。</li>
 </ol>
 <h3 id="_12">手算或追踪一个例子<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学点 P=(0.6,0,0.8) m，轴向 Z=0.8 m。</li>
-<li>射线距离 ρ=√(0.36+0.64)=1 m；归一化图像方向为 (0.75,0,1)。</li>
-<li>用 Z 反投影得 (0.6,0,0.8) m；误把 ρ=1 当 Z，会得到 (0.75,0,1) m，距离变成 1.25 m。</li>
+<li>教学点 P=(0.6,0,0.8) m，轴向 Z=0.8 m。<br><span class="step-why">把光心到点 P 的线段投到 Z 轴上，读出的是直角三角形的一条直角边。</span></li>
+<li>射线距离 ρ=√(0.36+0.64)=1 m；归一化图像方向为 (0.75,0,1)。<br><span class="step-why">斜边由勾股定理求出。再把三个坐标同除以 0.8，使射线方向的第三项恰好为 1。</span></li>
+<li>用 Z 反投影得 (0.6,0,0.8) m；误把 ρ=1 当 Z，会得到 (0.75,0,1) m，距离变成 1.25 m。<br><span class="step-why">方向向量的长度是 1.25。若手里只有斜距，应先除以这个长度再乘斜距。</span></li>
 </ol>
+</div>
 <h3 id="_13">用图理解<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="同一个点的两种距离定义；窄屏可在图内横向滚动">
 <picture>
@@ -4293,12 +4355,14 @@
 <li>把 N 个点排成 N×3 的坐标表，每行存一个 (X,Y,Z)。只保留坐标时，换行序不改变点集，表中也没有指定哪些点连成面。</li>
 </ol>
 <h3 id="_18">手算或追踪一个例子<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>方块边长 0.10 m，近面 Z=0.50 m，远面 Z=0.60 m，X、Y 都从 −0.05 到 +0.05 m。设 fx=fy=500 px，主点为 (320,240) px。</li>
-<li>在近面取三列 u=270、320、370 和三行 v=190、240、290。每个交点都取 Z=0.50 m，共得到 3×3=9 个采样点。</li>
-<li>左上角 (270,190) 的 X=(270−320)×0.50/500=−0.05 m，Y=(190−240)×0.50/500=−0.05 m。中心点是 (0,0,0.50) m。</li>
-<li>相邻两列相差 50 px，横向间距是 50×0.50/500=0.05 m。跨两格正好是方块的边长 0.10 m。</li>
+<li>方块边长 0.10 m，近面 Z=0.50 m，远面 Z=0.60 m，X、Y 都从 −0.05 到 +0.05 m。设 fx=fy=500 px，主点为 (320,240) px。<br><span class="step-why">从近面中心向两边各走半条边就是两个边界。深度用米，焦距和像素偏移则要统一用像素。</span></li>
+<li>在近面取三列 u=270、320、370 和三行 v=190、240、290。每个交点都取 Z=0.50 m，共得到 3×3=9 个采样点。<br><span class="step-why">由 500 × 0.05 ÷ 0.50 得每侧偏移 50 像素，主点加减这个偏移正好给出三行三列。</span></li>
+<li>左上角 (270,190) 的 X=(270−320)×0.50/500=−0.05 m，Y=(190−240)×0.50/500=−0.05 m。中心点是 (0,0,0.50) m。<br><span class="step-why">左上角相对主点向左、向上各偏 50 像素。由于相机轴朝右、朝下，这两个偏移都带负号。</span></li>
+<li>相邻两列相差 50 px，横向间距是 50×0.50/500=0.05 m。跨两格正好是方块的边长 0.10 m。<br><span class="step-why">三列样本只有两个间隔。用最右与最左的 X 坐标相减，可以独立核对反投影的尺度。</span></li>
 </ol>
+</div>
 <h3 id="_19">用图理解<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
 <p><a id="geometry-cloud"></a></p>
 <div class="geometry-lab" data-mode="cloud"></div>
@@ -4397,12 +4461,14 @@
 <li>对非退化三角形，先从起点构造两条边 Vj−Vi 和 Vk−Vi，按此顺序做叉积。结果垂直于三角面，除以自身长度便得到单位法向量。</li>
 </ol>
 <h3 id="_24">手算或追踪一个例子<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>边长 0.10 m，近面 Z=0.50 m。按左上、右上、右下、左下编号 0、1、2、3，对应的 (X,Y) 依次是 (−0.05,−0.05)、(0.05,−0.05)、(0.05,0.05)、(−0.05,0.05) m。</li>
-<li>远面 Z=0.60 m，保持相同的 X、Y 顺序，编号 4、5、6、7。六个正方形面各分为两个三角形，所以 V 有 8 行 3 列，F 有 12 行 3 列。</li>
-<li>用 (0,2,1) 和 (0,3,2) 拼近面。第一个三角形沿 0 到 2 走，第二个沿 2 到 0 走，公共边正是对角线。</li>
-<li>对 (0,2,1)，两条边为 (0.10,0.10,0) m 和 (0.10,0,0) m。叉积的 Z 分量是 0.10×0−0.10×0.10=−0.01 m²，归一化得 (0,0,−1)，朝向相机。</li>
+<li>边长 0.10 m，近面 Z=0.50 m。按左上、右上、右下、左下编号 0、1、2、3，对应的 (X,Y) 依次是 (−0.05,−0.05)、(0.05,−0.05)、(0.05,0.05)、(−0.05,0.05) m。<br><span class="step-why">先按顺序标好四个角，后面只写编号就能引用同一点，避免相邻三角形把公共角存两遍。</span></li>
+<li>远面 Z=0.60 m，保持相同的 X、Y 顺序，编号 4、5、6、7。六个正方形面各分为两个三角形，所以 V 有 8 行 3 列，F 有 12 行 3 列。<br><span class="step-why">V 的三列是坐标，F 的三列是编号。取出 F 的一行，要去 V 查三次才能还原三角形。</span></li>
+<li>用 (0,2,1) 和 (0,3,2) 拼近面。第一个三角形沿 0 到 2 走，第二个沿 2 到 0 走，公共边正是对角线。<br><span class="step-why">沿每个三角形依次走一圈，最后还要从末点回到起点，所以第二个三角形包含从 2 到 0 的边。</span></li>
+<li>对 (0,2,1)，两条边为 (0.10,0.10,0) m 和 (0.10,0,0) m。叉积的 Z 分量是 0.10×0−0.10×0.10=−0.01 m²，归一化得 (0,0,−1)，朝向相机。<br><span class="step-why">从顶点 0 分别指向 2 和 1。叉积长度是 0.01，三个分量同除以它后只保留朝向。</span></li>
 </ol>
+</div>
 <h3 id="_25">用图理解<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
 <p><a id="geometry-mesh"></a></p>
 <div class="geometry-lab" data-mode="mesh"></div>
@@ -4494,11 +4560,13 @@
 <li>需要参考标准或其他可辨识信息估计偏差；不能从重复性单独推断准确度。</li>
 </ol>
 <h3 id="_30">手算或追踪一个例子<a class="headerlink" href="#_30" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学参考距离 x=1 m，三次读数为 [1.08,1.10,1.12] m。</li>
-<li>均值为 1.10 m，相对参考偏差估计为 +0.10 m。</li>
-<li>中心化残差为 [-0.02,0,0.02] m，样本标准差为 0.02 m；散布比偏差小，但二者含义不同。</li>
+<li>教学参考距离 x=1 m，三次读数为 [1.08,1.10,1.12] m。<br><span class="step-why">先用独立参考量固定真实距离，再重复测量，才有办法分辨读数集中和读数准确。</span></li>
+<li>均值为 1.10 m，相对参考偏差估计为 +0.10 m。<br><span class="step-why">三次读数之和是 3.30 米，除以 3 再减参考值。差为正说明这批读数整体偏大。</span></li>
+<li>中心化残差为 [-0.02,0,0.02] m，样本标准差为 0.02 m；散布比偏差小，但二者含义不同。<br><span class="step-why">残差平方和为 0.0008。样本均值已由这三次估计，样本方差除以 3 − 1，再开方。</span></li>
 </ol>
+</div>
 <h3 id="_31">用图理解<a class="headerlink" href="#_31" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="围绕错误中心的稳定读数；窄屏可在图内横向滚动">
 <picture>
@@ -4590,11 +4658,13 @@
 <li>采样相位也影响看到的值；采样点全相同不证明连续信号没有变化。</li>
 </ol>
 <h3 id="_36">手算或追踪一个例子<a class="headerlink" href="#_36" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学 x(t)=sin(2π×10t)，幅度无量纲、频率 10 Hz。</li>
-<li>以 10 Hz 在 t=0、0.1、0.2 s 采样，三个值全部为 0。</li>
-<li>以 40 Hz 在 0、0.025、0.05、0.075、0.1 s 采样，依次为 0、1、0、-1、0，能看到振荡。</li>
+<li>教学 x(t)=sin(2π×10t)，幅度无量纲、频率 10 Hz。<br><span class="step-why">每秒完成 10 次振荡，每个周期就是 1 ÷ 10 = 0.1 秒。把它与采样间隔比较。</span></li>
+<li>以 10 Hz 在 t=0、0.1、0.2 s 采样，三个值全部为 0。<br><span class="step-why">每隔一个完整周期才读一次，代入的相位恰好是 0、2π、4π，每次都在同一个过零点。</span></li>
+<li>以 40 Hz 在 0、0.025、0.05、0.075、0.1 s 采样，依次为 0、1、0、-1、0，能看到振荡。<br><span class="step-why">一个周期内有四个不同相位，间隔 π/2。第五次读数已是下一周期的起点。</span></li>
 </ol>
+</div>
 <h3 id="_37">用图理解<a class="headerlink" href="#_37" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="同一信号的两种采样结果；窄屏可在图内横向滚动">
 <picture>
@@ -4792,6 +4862,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3975,11 +4033,13 @@
 <li>同时固定动作维度、单位和坐标系，使加载器能拒绝错位或错维字段。</li>
 </ol>
 <h3 id="_6">手算或追踪一个例子<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学一维记录位置x_t=0.2 m，动作是位移+0.03 m。</li>
-<li>执行后理想位置x_t+1=0.23 m；将这两个位置与同一action_t组成转移。</li>
-<li>如果把下一时刻另一个+0.01 m动作写入本行，监督标签与状态转移就不一致。</li>
+<li>教学一维记录位置x_t=0.2 m，动作是位移+0.03 m。<br><span class="step-why">先看动作字段的语义。这里记录从当前位置再走多远，所以正号表示沿坐标轴正向增加。</span></li>
+<li>执行后理想位置x_t+1=0.23 m；将这两个位置与同一action_t组成转移。<br><span class="step-why">用起点加本次位移预测终点，再把起点、动作和终点作为同一条记录，保留动作发生的先后关系。</span></li>
+<li>如果把下一时刻另一个+0.01 m动作写入本行，监督标签与状态转移就不一致。<br><span class="step-why">从终点减起点可反推本次位移是 0.03 米，与误填的 0.01 米差 0.02 米，提示标签错位。</span></li>
 </ol>
+</div>
 <h3 id="_7">用图理解<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="动作把当前观测连接到下一观测；窄屏可在图内横向滚动">
 <picture>
@@ -4021,11 +4081,13 @@
 <li>插值只能补齐已有时间样本，不能恢复漏失的高速接触事件。</li>
 </ol>
 <h3 id="_12">手算或追踪一个例子<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学关节样本在0 ms为0 rad、10 ms为0.1 rad；图像采集于6 ms。</li>
-<li>线性插值权重为6/10=0.6，得到对应角度0.06 rad。</li>
-<li>若图像20 ms才到达，仍应保留6 ms采集时刻，不能拿20 ms状态冒充同时观测。</li>
+<li>教学关节样本在0 ms为0 rad、10 ms为0.1 rad；图像采集于6 ms。<br><span class="step-why">先找采集时刻左右各一条关节读数。6 毫秒落在这两条之间，因此可以在局部匀速假设下插值。</span></li>
+<li>线性插值权重为6/10=0.6，得到对应角度0.06 rad。<br><span class="step-why">权重是已经过的时间除以总间隔，再用起始角度加权重乘角度增量，即 0 + 0.6 × 0.1。</span></li>
+<li>若图像20 ms才到达，仍应保留6 ms采集时刻，不能拿20 ms状态冒充同时观测。<br><span class="step-why">到达与采集之间隔了 14 毫秒。保留两种时间才能分别判断画面对应哪个状态、策略何时可用。</span></li>
 </ol>
+</div>
 <h3 id="_13">用图理解<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="把关节状态插值到图像时刻；窄屏可在图内横向滚动">
 <picture>
@@ -4102,11 +4164,14 @@
 <li>离线构造训练对时复现可用信息集合，未来动作标签可以用于监督，但未来观测不能混入因果输入。</li>
 </ol>
 <h3 id="_18">手算或追踪一个例子<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="episode-causal-alignment">
+<p><img alt="因果对齐：训练时也不能偷看未来 · 分步示意" src="../../../assets/step-scenes/episode-causal-alignment.gif" /></p>
 <ol>
-<li>教学决策在100 ms开始；帧A采集90 ms、到达105 ms，帧B采集80 ms、到达95 ms。</li>
-<li>100 ms时A尚不可用，B已经可用。</li>
-<li>选择B作为当时输入；用A会获得部署时不存在的额外信息。</li>
+<li>教学决策在100 ms开始；帧A采集90 ms、到达105 ms，帧B采集80 ms、到达95 ms。<br><span class="step-why">在时间轴上画出 100 毫秒的决策界线，给每帧分别标出相机曝光和数据可供策略读取的时间。</span></li>
+<li>100 ms时A尚不可用，B已经可用。<br><span class="step-why">先按到达时刻筛选。A 比决策开始时刻晚 5 毫秒，B 则在决策前 5 毫秒已经到达。</span></li>
+<li>选择B作为当时输入；用A会获得部署时不存在的额外信息。<br><span class="step-why">在可用数据里再选采集时间最近的一帧。若离线只看曝光时间，训练就会利用当时尚未收到的画面。</span></li>
 </ol>
+</div>
 <h3 id="_19">用图理解<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="采集更晚的帧不一定来得及用；窄屏可在图内横向滚动">
 <picture>
@@ -4178,11 +4243,13 @@
 <li>若时间上限本身属于有限时域任务，应将剩余时间纳入状态并按任务定义终止，而非机械套用规则。</li>
 </ol>
 <h3 id="_24">手算或追踪一个例子<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学r=1、折扣γ=0.9、下一状态估值V=5，奖励按无量纲教学分数。</li>
-<li>非终止或外部时间截断目标为1+0.9×5=5.5。</li>
-<li>真正终止的目标为1；把两个结束标记合并会错误地丢失4.5的bootstrap项。</li>
+<li>教学r=1、折扣γ=0.9、下一状态估值V=5，奖励按无量纲教学分数。<br><span class="step-why">把当前一步已经得到的分数 r 和之后可能得到的估值 V 分开。折扣只作用在未来部分。</span></li>
+<li>非终止或外部时间截断目标为1+0.9×5=5.5。<br><span class="step-why">采样被打断时，原任务仍可继续。用重置前最后状态的估值乘折扣，得到 4.5，再加当前奖励。</span></li>
+<li>真正终止的目标为1；把两个结束标记合并会错误地丢失4.5的bootstrap项。<br><span class="step-why">任务真正结束后未来部分为零。若把采样截止也当成终止，目标就会从 5.5 错降到 1。</span></li>
 </ol>
+</div>
 <h3 id="_25">用图理解<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="两类结束产生不同学习目标；窄屏可在图内横向滚动">
 <picture>
@@ -4327,6 +4394,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

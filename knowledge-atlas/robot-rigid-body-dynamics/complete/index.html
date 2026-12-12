@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3975,11 +4033,13 @@
 <li>本例力保持恒定，可用 v=v0+at、x=x0+v0t+0.5at² 精确计算；变力系统需积分。</li>
 </ol>
 <h3 id="_7">手算或追踪一个例子<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学质量 m=2 kg，沿 x 正向力 6 N、反向恒力 2 N，初始 x=v=0。</li>
-<li>净力 4 N，所以 a=2 m/s²。</li>
-<li>0.1 s 后 v=0.2 m/s、x=0.01 m；0.3 s 后 v=0.6 m/s、x=0.09 m。</li>
+<li>教学质量 m=2 kg，沿 x 正向力 6 N、反向恒力 2 N，初始 x=v=0。<br><span class="step-why">先选正 x 为正方向，把两股力分别记作 +6 N 与 −2 N。初始位置和初速度都为零，便于后续积分。</span></li>
+<li>净力 4 N，所以 a=2 m/s²。<br><span class="step-why">按方向相加得 6+(−2) = 4 N。由合力等于质量乘加速度，两边除以 2 kg 后得 2 m/s²。</span></li>
+<li>0.1 s 后 v=0.2 m/s、x=0.01 m；0.3 s 后 v=0.6 m/s、x=0.09 m。<br><span class="step-why">匀加速下 v = 2t，x = ½×2t²。从 0.1 s 到 0.3 s，时间变三倍，位移变九倍。</span></li>
 </ol>
+</div>
 <h3 id="_8">用图理解<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="恒定净力使速度线性增长；窄屏可在图内横向滚动">
 <picture>
@@ -4056,11 +4116,13 @@
 <li>因此力矩到加速度需解整个方程组，不能把每个 τi 分别除以 Mii 就结束。</li>
 </ol>
 <h3 id="_13">手算或追踪一个例子<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学 M=[[2,1],[1,2]] kg·m²，希望 q̈=(1,0) rad/s²。</li>
-<li>矩阵相乘得到 τ=(2,1) N·m，第二关节虽不加速也需要力矩。</li>
-<li>若只给 τ=(2,0) N·m，解出 q̈=(4/3,-2/3) rad/s²，第二关节反而会加速。</li>
+<li>教学 M=[[2,1],[1,2]] kg·m²，希望 q̈=(1,0) rad/s²。<br><span class="step-why">先把目标拆成第一关节加速度为 1、第二关节为 0。质量矩阵的非对角项表明两者互相影响。</span></li>
+<li>矩阵相乘得到 τ=(2,1) N·m，第二关节虽不加速也需要力矩。<br><span class="step-why">第一行给 2×1+1×0，第二行给 1×1+2×0。第二个力矩用于维持该关节的零加速度。</span></li>
+<li>若只给 τ=(2,0) N·m，解出 q̈=(4/3,-2/3) rad/s²，第二关节反而会加速。<br><span class="step-why">记两加速度为 a、b。第二行给 a+2b = 0，代入第一行 2a+b = 2，得 −3b = 2。</span></li>
 </ol>
+</div>
 <h3 id="_14">用图理解<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="非对角项产生关节耦合；窄屏可在图内横向滚动">
 <picture>
@@ -4127,11 +4189,13 @@
 <li>两者单步误差不同；检查能量随步长和时长变化，能帮助识别数值问题，但单步不能证明长期稳定。</li>
 </ol>
 <h3 id="_19">手算或追踪一个例子<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学 x0=1 m、v0=0、h=0.1 s，初始能量 0.5 J。</li>
-<li>显式 Euler 得 x1=1、v1=-0.1，能量 0.505 J。</li>
-<li>半隐式得 v1=-0.1、x1=0.99，能量 0.49505 J；两者都不在该步精确守恒。</li>
+<li>教学 x0=1 m、v0=0、h=0.1 s，初始能量 0.5 J。<br><span class="step-why">单位质量和单位刚度下，动能与势能之和为 (v²+x²)/2。初始速度为零，能量全部来自弹簧。</span></li>
+<li>显式 Euler 得 x1=1、v1=-0.1，能量 0.505 J。<br><span class="step-why">显式法用旧速度 0 推进位置，位置不变。用旧加速度 −1 更新速度，额外的动能为 0.1²/2。</span></li>
+<li>半隐式得 v1=-0.1、x1=0.99，能量 0.49505 J；两者都不在该步精确守恒。<br><span class="step-why">半隐式法改用新速度推进位置，1+0.1×(−0.1) = 0.99。代入 (0.99²+0.1²)/2 复核。</span></li>
 </ol>
+</div>
 <h3 id="_20">用图理解<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="同一步长，两种能量误差；窄屏可在图内横向滚动">
 <picture>
@@ -4199,11 +4263,13 @@
 <li>算出所需力后仍需检查执行器限制和模型误差；逆动力学不是硬件必然达到该加速度的保证。</li>
 </ol>
 <h3 id="_25">手算或追踪一个例子<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学 m=2 kg、g=9.81 m/s²，希望向上加速度 1 m/s²。</li>
-<li>重力为 19.62 N，额外加速净力为 2 N。</li>
-<li>需要向上执行力 21.62 N；若只提供 19.62 N，加速度为 0，但已有速度不一定为 0。</li>
+<li>教学 m=2 kg、g=9.81 m/s²，希望向上加速度 1 m/s²。<br><span class="step-why">把向上规定为正，写出执行力减重力等于质量乘加速度。这样可以明确重力项移到哪一侧。</span></li>
+<li>重力为 19.62 N，额外加速净力为 2 N。<br><span class="step-why">先算 2×9.81，这是抵消下拉所需的力。再算 2×1，这是实现指定加速度还要多出的力。</span></li>
+<li>需要向上执行力 21.62 N；若只提供 19.62 N，加速度为 0，但已有速度不一定为 0。<br><span class="step-why">向上提供 19.62+2 才有目标净力。若两力正好抵消，速度保持原值，物体仍可能在运动。</span></li>
 </ol>
+</div>
 <h3 id="_26">用图理解<a class="headerlink" href="#_26" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="重力与加速需求共同组成执行力；窄屏可在图内横向滚动">
 <picture>
@@ -4352,6 +4418,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

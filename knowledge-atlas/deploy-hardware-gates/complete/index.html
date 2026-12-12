@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3961,11 +4019,13 @@
 <li>声明必须同时指向具体产物和边界；有硬件接入也不自动证明策略任务性能。</li>
 </ol>
 <h3 id="_6">手算或追踪一个例子<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学记录A：100次仿真回合80成功且协议固定；B：实机接口导入成功，但未发送动作。</li>
-<li>A可报告该仿真协议下80/100；B只能报告接口可用，实机任务成功率仍未评测。</li>
-<li>不能因B包含真实硬件一词，就把它写成比A更强的策略性能证据。</li>
+<li>教学记录A：100次仿真回合80成功且协议固定；B：实机接口导入成功，但未发送动作。<br><span class="step-why">给记录分别标明运行环境、实际执行的步骤和可观察结果。接口导入与任务完成属于两类事件。</span></li>
+<li>A可报告该仿真协议下80/100；B只能报告接口可用，实机任务成功率仍未评测。<br><span class="step-why">只有 A 提供完整尝试次数。B 没有任务回合，分母为零，成功率未定义，不能写成 0%。</span></li>
+<li>不能因B包含真实硬件一词，就把它写成比A更强的策略性能证据。<br><span class="step-why">比较证据时先问它回答了哪个问题。需要真实任务成绩时，保留“未评测”可以避免把接口结果误填成任务指标。</span></li>
 </ol>
+</div>
 <h3 id="_7">用图理解<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="两条不同证据，不能偷换；窄屏可在图内横向滚动">
 <picture>
@@ -4007,11 +4067,13 @@
 <li>通过软件准入只是运行链中的一环，还需要硬件限位、急停、操作者和设备专用流程。</li>
 </ol>
 <h3 id="_12">手算或追踪一个例子<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学纯离线夹具：允许角度[−1,1] rad，命令A=0.6 rad，B=1.2 rad，C=NaN。</li>
-<li>A通过该范围检查，B超上界0.2 rad被拒绝，C在有限性检查阶段被拒绝。</li>
-<li>A仍未通过其他准入项目，不能凭这个单项测试触发真实运动。</li>
+<li>教学纯离线夹具：允许角度[−1,1] rad，命令A=0.6 rad，B=1.2 rad，C=NaN。<br><span class="step-why">先确认三条离线测试数据的单位与字段类型。NaN 表示无有效数值，需要单独处理。</span></li>
+<li>A通过该范围检查，B超上界0.2 rad被拒绝，C在有限性检查阶段被拒绝。<br><span class="step-why">先查有限性，再比较上下界。B 与上限之差是 1.2−1.0=0.2 rad，C 没有可比较的正常数值。</span></li>
+<li>A仍未通过其他准入项目，不能凭这个单项测试触发真实运动。<br><span class="step-why">把结果写成“单项范围测试通过”。维度、时序和其他接口条件在这组三条数据中都没有得到验证。</span></li>
 </ol>
+</div>
 <h3 id="_13">用图理解<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="三条候选命令的初步检查；窄屏可在图内横向滚动">
 <picture>
@@ -4083,11 +4145,13 @@
 <li>独立急停和人员流程仍需存在，软件心跳不替代完整风险控制。</li>
 </ol>
 <h3 id="_18">手算或追踪一个例子<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学离线状态机：最后合法心跳t=1.00 s，测试阈值0.10 s，当前t=1.15 s。</li>
-<li>心跳年龄0.15 s，超过阈值0.05 s，应进入超时状态而不是保持执行授权。</li>
-<li>测试只验证状态转换；0.10 s不是任何真实机器人的推荐安全参数。</li>
+<li>教学离线状态机：最后合法心跳t=1.00 s，测试阈值0.10 s，当前t=1.15 s。<br><span class="step-why">只在离线示例里用同一个时钟标注最后合法消息和当前检查时刻。阈值描述容许的最大消息年龄。</span></li>
+<li>心跳年龄0.15 s，超过阈值0.05 s，应进入超时状态而不是保持执行授权。<br><span class="step-why">用当前时刻减最后合法时刻得 0.15 s，再减阈值得 0.05 s。第一个差是年龄，第二个差是超过的时长。</span></li>
+<li>测试只验证状态转换；0.10 s不是任何真实机器人的推荐安全参数。<br><span class="step-why">写测试时可再构造早于、等于和晚于阈值的三个输入，核对边界处的比较符号是否符合离线协议。</span></li>
 </ol>
+</div>
 <h3 id="_19">用图理解<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="合法心跳过期后的状态变化；窄屏可在图内横向滚动">
 <picture>
@@ -4159,11 +4223,13 @@
 <li>按影响范围重新通过相应离线、仿真和设备专用门禁；旧产物保留为历史证据。</li>
 </ol>
 <h3 id="_24">手算或追踪一个例子<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学记录：报告R对应模型哈希a1、标定c1；今天模型仍a1但相机标定变成c2。</li>
-<li>即使权重没有变化，像素到机器人坐标的映射已经改变，原定位与避障验证可能失效。</li>
-<li>应保留R并创建新验证记录，明确c2的检查结果，而不是覆盖R日期假装连续有效。</li>
+<li>教学记录：报告R对应模型哈希a1、标定c1；今天模型仍a1但相机标定变成c2。<br><span class="step-why">把模型、标定和运行协议拼成记录的唯一标识。任何一项变更都要明确它影响哪些下游计算。</span></li>
+<li>即使权重没有变化，像素到机器人坐标的映射已经改变，原定位与避障验证可能失效。<br><span class="step-why">同一个像素在 c1 和 c2 下可能映射到不同三维位置。即使网络输出相同，传给后续模块的量仍会变化。</span></li>
+<li>应保留R并创建新验证记录，明确c2的检查结果，而不是覆盖R日期假装连续有效。<br><span class="step-why">新报告引用旧报告作为对照，分别记录复测结果和未测项。保留两版才能回查差异究竟从哪里开始。</span></li>
 </ol>
+</div>
 <h3 id="_25">用图理解<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="权重不变，证据条件也可能变化；窄屏可在图内横向滚动">
 <picture>
@@ -4286,6 +4352,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

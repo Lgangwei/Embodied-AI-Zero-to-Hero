@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Domain randomization</strong></p>
 <p>把所有参数乱改一遍，可能训练出适应虚构世界却不适应目标硬件的策略。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2017 ↓</a>　<a href="../../../index_cn/#read-simreal-domain-randomization">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-simreal-domain-randomization">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学质量随机化为每回合均匀采样[1,2] kg，目标系统估计质量1.5 kg。</li>
-<li>该估计位于训练范围；若目标后来加负载变成2.4 kg，则超出上界0.4 kg。</li>
-<li>过去的随机化覆盖不能证明新负载可用，需要重新辨识、评测与准入。</li>
+<li>教学质量随机化为每回合均匀采样[1,2] kg，目标系统估计质量1.5 kg。<br><span class="step-why">每次重置时取一个质量，并在该回合保持不变。这样模拟的是换负载，避免每一步质量突然跳变。</span></li>
+<li>该估计位于训练范围；若目标后来加负载变成2.4 kg，则超出上界0.4 kg。<br><span class="step-why">先用上下界判断是否覆盖。1.5 位于区间内，2.4−2=0.4 表明新增负载越过了训练上限。</span></li>
+<li>过去的随机化覆盖不能证明新负载可用，需要重新辨识、评测与准入。<br><span class="step-why">扩展随机化范围后还要留出独立测试条件。即使数值已覆盖，也要检查控制效果随负载怎样变化。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3750,14 +3810,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2017</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/1710.06537">Sim-to-Real Transfer of Robotic Control with Dynamics Randomization ↗</a></p>
 <p><strong>原文看哪里</strong>　跟踪训练时如何改变仿真动力学，再看同一策略在现实任务上的表现。列出策略能够直接观测的变量。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　同样的推杆动作，圆盘可能因摩擦不同停在不同位置。训练时给出圆盘当前状态和目标位置，环境的真实动力学参数在部署时未必可见。</li>
+<li><strong>表示与假设</strong>　在仿真中随机改变机械臂和圆盘的动力学参数以及控制环条件。相同动作因此产生不同后果，让策略接触多种可能的环境。</li>
+<li><strong>方法如何运作</strong>　循环网络把近期状态与动作压缩进内部记忆。训练时根据到达目标的回报更新策略，推断时可利用上一次推动后的位移来调整下一步。</li>
+<li><strong>动手验证</strong>　练习 · 让两种摩擦条件下的仿真从同一状态出发。记录第一次相同推力后的滑行距离，再比较保留或清空记忆时第二次动作的差别。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>选择一个动力学参数，分别写出标称值、训练范围和留出的测试范围。解释上下界来自哪一份观测。</p></div>
 <p><strong>结论边界</strong>　训练分布覆盖的变化是有限的，扩大范围也可能增加学习难度。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Trace changes in simulated dynamics during training and the policy evaluation on a real task. List variables directly visible to the policy.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　The same push can leave a puck in different places depending on friction. The policy observes state and goal, while the real dynamics parameters may be hidden at deployment.</li>
+<li><strong>Representation</strong>　Randomize arm and puck dynamics and control-loop conditions in simulation. Similar actions now lead to different outcomes, exposing the policy to a family of environments.</li>
+<li><strong>Method</strong>　A recurrent network compresses past states and actions into memory. Goal-reaching returns guide policy training. At inference, previous displacement can inform the next push.</li>
+<li><strong>Check it</strong>　Exercise · Start two simulations with different friction from the same state. Measure sliding distance after an identical push, then compare the next action with memory retained or reset.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Choose a dynamics parameter. Specify its nominal value, training range and held-out test range. Identify observations supporting the bounds.</p>
 <p><strong>Scope</strong>　The distribution covers finite variation. Wider training ranges may also make learning harder.</p>
 </details>
@@ -3874,6 +3952,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

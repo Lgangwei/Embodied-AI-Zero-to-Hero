@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Bounded recovery</strong></p>
 <p>不停重试可能只是重复失败，也可能让风险持续累积。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2022 ↓</a>　<a href="../../../index_cn/#read-recovery-bounded-retries">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-recovery-bounded-retries">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：允许最多2次重新感知，每次预算1 s，总恢复预算3 s。</li>
-<li>两次感知各用0.8 s仍未定位，消耗1.6 s；次数已达2。</li>
-<li>即使还剩1.4 s时间，也应退出自动重试，因为次数门已触发。</li>
+<li>教学例：允许最多2次重新感知，每次预算1 s，总恢复预算3 s。<br><span class="step-why">先列出单次耗时、累计耗时和重试次数三个限制，只有各项都有余量时才允许发起下一轮。</span></li>
+<li>两次感知各用0.8 s仍未定位，消耗1.6 s；次数已达2。<br><span class="step-why">每次 0.8 秒都在单次上限内，两次合计仍小于 3 秒，但已经用完全部尝试次数。</span></li>
+<li>即使还剩1.4 s时间，也应退出自动重试，因为次数门已触发。<br><span class="step-why">时间余额是 3−1.6＝1.4 秒。次数余额却是 2−2＝0，故应转入预定的失败处理分支。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3715,14 +3775,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2022</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/2207.05608">Inner Monologue: Embodied Reasoning through Planning with Language Models ↗</a></p>
 <p><strong>原文看哪里</strong>　顺着一次失败案例，区分任务指令、场景描述和成功反馈。检查环境反馈如何改变下一次规划。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　一次抓取失败后，如果规划器只记得自己发出过抓取指令，就可能继续安排放置。Inner Monologue 要把动作执行后的真实变化送回语言规划器。</li>
+<li><strong>表示与假设</strong>　用成功检测、物体识别或场景描述等模块产生语言反馈。将“刚尝试抓取”和“夹爪仍为空”分开记录，分别代表意图和观测。</li>
+<li><strong>方法如何运作</strong>　把任务、已尝试的步骤和新反馈一起放进上下文，让语言模型重新选择下一项技能。控制器执行后再观察，形成闭环。</li>
+<li><strong>动手验证</strong>　练习 · 把相同的抓取历史分别接上“杯子在手里”和“杯子还在桌上”。比较模型下一步选择，再故意交换两条反馈，分析错误检测怎样影响计划。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>在失败分支加入两次重试预算。画出观测无变化时转向重新定位或结束的条件。</p></div>
 <p><strong>结论边界</strong>　反馈可以改变规划，但成功检测本身也会出错。下面的时间窗和重试预算是课程设计练习。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Follow a failure example. Separate the instruction, scene description and success feedback, then see how feedback changes the next plan.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　After a failed grasp, a planner that remembers only its command may still request placement. Inner Monologue feeds observed consequences back into language planning.</li>
+<li><strong>Representation</strong>　Translate success detection, object recognition or scene descriptions into language feedback. Record “tried to grasp” separately from “gripper is empty” to distinguish intention from observation.</li>
+<li><strong>Method</strong>　Provide the goal, attempted steps and fresh feedback together as context. The language model chooses the next skill again. Execute it with a controller and observe the outcome to close the loop.</li>
+<li><strong>Check it</strong>　Exercise. Keep the same grasp history and append either “cup in hand” or “cup still on table.” Compare next steps, then swap the feedback deliberately to examine the effect of a faulty detector.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Give the failure branch two retries. Draw the point where unchanged observations lead to relocalization or termination.</p>
 <p><strong>Scope</strong>　Feedback may change a plan even when a detector is wrong. The timing and retry rules below are design exercises.</p>
 </details>
@@ -3839,6 +3917,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4297,11 +4355,13 @@
 <li>再乘希望走的距离 s，得到长度为 s 的位移；零向量没有唯一方向，需要单独处理。</li>
 </ol>
 <h3 id="_6">手算或追踪一个例子<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学目标位移 d=(3,4) m。</li>
-<li>长度为 √(9+16)=5 m，单位方向为 (0.6,0.8)。</li>
-<li>沿目标方向走 1 m，应执行位移 (0.6,0.8) m，而不是直接走完整个 d。</li>
+<li>教学目标位移 d=(3,4) m。<br><span class="step-why">两个分量分别是沿互相垂直的坐标轴走的距离，把它们画成直角三角形的两条直角边。</span></li>
+<li>长度为 √(9+16)=5 m，单位方向为 (0.6,0.8)。<br><span class="step-why">先用勾股定理得到斜边长度 5，再让每个分量都除以 5，方向不变且新向量长为 1。</span></li>
+<li>沿目标方向走 1 m，应执行位移 (0.6,0.8) m，而不是直接走完整个 d。<br><span class="step-why">把单位方向乘计划步长 1 m。用 0.6²+0.8² = 1 复核，这一步恰好只走一米。</span></li>
 </ol>
+</div>
 <h3 id="_7">用图理解<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="同方向，两种行走距离；窄屏可在图内横向滚动">
 <picture>
@@ -4368,11 +4428,13 @@
 <li>因此 C 有 m 行 k 列；A 的权重无量纲时，输出保持 B 的物理单位。</li>
 </ol>
 <h3 id="_12">手算或追踪一个例子<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学 A=[[1,0,2],[0,1,3]]，B=[[1,2],[3,4],[5,6]] m。</li>
-<li>第一行结果为 [1×1+0×3+2×5, 1×2+0×4+2×6]=[11,14] m。</li>
-<li>第二行为 [18,22] m，输出 shape=(2,2)；逐元素乘法无法表达这项求和。</li>
+<li>教学 A=[[1,0,2],[0,1,3]]，B=[[1,2],[3,4],[5,6]] m。<br><span class="step-why">A 为 2 行 3 列，B 为 3 行 2 列。内侧的两个 3 相等，意味着每个输出项都能配出三对乘积。</span></li>
+<li>第一行结果为 [1×1+0×3+2×5, 1×2+0×4+2×6]=[11,14] m。<br><span class="step-why">固定 A 的第一行。B 的第一列为 (1,3,5)，第二列为 (2,4,6)，分别与该行点乘。</span></li>
+<li>第二行为 [18,22] m，输出 shape=(2,2)；逐元素乘法无法表达这项求和。<br><span class="step-why">换到 A 的第二行，结果是 0+3+15 = 18 和 0+4+18 = 22。两行各有两项，形状也对上了。</span></li>
 </ol>
+</div>
 <h3 id="_13">用图理解<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="两种输出、两组输入；窄屏可在图内横向滚动">
 <picture>
@@ -4439,11 +4501,13 @@
 <li>残差 a-投影与投影方向正交，所以点乘还能分解沿轴和横向误差。</li>
 </ol>
 <h3 id="_18">手算或追踪一个例子<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学 a=(3,2) m，前向 u=(1,0)。</li>
-<li>a·u=3 m，前向投影为 (3,0) m。</li>
-<li>残差为 (0,2) m，与 u 点乘为 0；总长度 √13 m 不等于前向位移 3 m。</li>
+<li>教学 a=(3,2) m，前向 u=(1,0)。<br><span class="step-why">先验算前向向量长度为 1，这样点积直接给出沿前向的有符号距离，无须再除以长度。</span></li>
+<li>a·u=3 m，前向投影为 (3,0) m。<br><span class="step-why">逐项相乘再相加得 3×1+2×0 = 3。把这个标量乘方向 (1,0)，才能得到投影向量。</span></li>
+<li>残差为 (0,2) m，与 u 点乘为 0；总长度 √13 m 不等于前向位移 3 m。<br><span class="step-why">原位移减去投影后只剩横向分量。点积为零可检查是否还遗漏了前向分量。</span></li>
 </ol>
+</div>
 <h3 id="_19">用图理解<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="位移分成前向与横向；窄屏可在图内横向滚动">
 <picture>
@@ -4515,11 +4579,13 @@
 <li>交换 r 与 F 会翻转方向；与力平行的那部分力臂不产生绕参考点的力矩。</li>
 </ol>
 <h3 id="_24">手算或追踪一个例子<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学 r=(0.2,0,0) m，F=(0,5,0) N，二者垂直。</li>
-<li>叉乘得到 τ=(0,0,1) N·m，沿 z 正方向。</li>
-<li>保持力 5 N，把力臂改为 0.1、0.3 m，力矩分别为 0.5、1.5 N·m。</li>
+<li>教学 r=(0.2,0,0) m，F=(0,5,0) N，二者垂直。<br><span class="step-why">从转轴向施力点画位置向量，再画力的方向。两者垂直时，整个 0.2 m 都是有效力臂。</span></li>
+<li>叉乘得到 τ=(0,0,1) N·m，沿 z 正方向。<br><span class="step-why">绕 z 轴的分量为 0.2×5−0×0 = 1。右手四指从正 x 弯向正 y，大拇指指向正 z。</span></li>
+<li>保持力 5 N，把力臂改为 0.1、0.3 m，力矩分别为 0.5、1.5 N·m。<br><span class="step-why">力和夹角不动，力矩只随垂直力臂成比例变化。把力臂从 0.1 增至 0.3，力矩也变成三倍。</span></li>
 </ol>
+</div>
 <h3 id="_25">用图理解<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="垂直力臂越长，力矩越大；窄屏可在图内横向滚动">
 <picture>
@@ -4587,11 +4653,13 @@
 <li>一般线性变换可以缩放或剪切；只有额外满足正交与行列式条件的矩阵才是纯旋转。</li>
 </ol>
 <h3 id="_30">手算或追踪一个例子<a class="headerlink" href="#_30" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学 A=[[2,0],[0,1]] 无量纲，输入 v=(1,1) m。</li>
-<li>第一基方向放大 2 倍，第二基方向保持不变。</li>
-<li>Av=(2,1) m；输入长度 √2 m，输出长度 √5 m，因此 A 不是旋转。</li>
+<li>教学 A=[[2,0],[0,1]] 无量纲，输入 v=(1,1) m。<br><span class="step-why">把输入拆成 (1,0) 与 (0,1) 两个分量，先看变换怎样作用在两个基础方向上。</span></li>
+<li>第一基方向放大 2 倍，第二基方向保持不变。<br><span class="step-why">矩阵的第一列就是 (1,0) 的像，第二列就是 (0,1) 的像。对角外为零，两个方向不会混合。</span></li>
+<li>Av=(2,1) m；输入长度 √2 m，输出长度 √5 m，因此 A 不是旋转。<br><span class="step-why">把两列相加得到输出。刚体旋转必须保持任意向量的长度，找到这一组长度变化就足以排除旋转。</span></li>
 </ol>
+</div>
 <h3 id="_31">用图理解<a class="headerlink" href="#_31" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="只拉伸 x 分量；窄屏可在图内横向滚动">
 <picture>
@@ -4658,11 +4726,13 @@
 <li>非零零空间意味着从输出反推输入不唯一；输出不在列空间中时则根本无精确解。</li>
 </ol>
 <h3 id="_36">手算或追踪一个例子<a class="headerlink" href="#_36" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学 A=[[1,1],[2,2]]，输入 x=(3,0)，所有量无量纲。</li>
-<li>两列相同，所以 rank=1；Ax=(3,6)。</li>
-<li>z=(-1,1) 满足 Az=0；x+z=(2,1) 仍映射为 (3,6)，但目标 (3,5) 不可精确达到。</li>
+<li>教学 A=[[1,1],[2,2]]，输入 x=(3,0)，所有量无量纲。<br><span class="step-why">先写出两个输出分别为 x₁+x₂ 和 2(x₁+x₂)，可以看到第二个输出始终被第一个约束。</span></li>
+<li>两列相同，所以 rank=1；Ax=(3,6)。<br><span class="step-why">两列都等于 (1,2)，只贡献一个独立方向。输入 (3,0) 就是取第一列三倍，再加第二列零倍。</span></li>
+<li>z=(-1,1) 满足 Az=0；x+z=(2,1) 仍映射为 (3,6)，但目标 (3,5) 不可精确达到。<br><span class="step-why">把第一个输入减 1、第二个加 1，和不变。若目标首项是 3，第二项只能为 6，达不到 5。</span></li>
 </ol>
+</div>
 <h3 id="_37">用图理解<a class="headerlink" href="#_37" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="两列重复，只保留一个输出方向；窄屏可在图内横向滚动">
 <picture>
@@ -4729,11 +4799,13 @@
 <li>一般形式 min||Ax-b||² 是把 b 投影到 A 的列空间；求解常用 QR 或 SVD，不必显式求逆。</li>
 </ol>
 <h3 id="_42">手算或追踪一个例子<a class="headerlink" href="#_42" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学输入 y=[1,2,3] m，模型只允许一个恒定位置。</li>
-<li>c=(1+2+3)/3=2 m；残差 c-y=[1,0,-1] m。</li>
-<li>平方残差和为 2 m²；选 c=1 m 时为 5 m²，所以 2 m 是更好的平方损失折中。</li>
+<li>教学输入 y=[1,2,3] m，模型只允许一个恒定位置。<br><span class="step-why">同一个常数要解释三次不同测量，无法逐点吻合。先约定用三个偏差的平方和比较候选值。</span></li>
+<li>c=(1+2+3)/3=2 m；残差 c-y=[1,0,-1] m。<br><span class="step-why">平方和对 c 的导数为 2[(c−1)+(c−2)+(c−3)]。令它为零得 3c = 6，所以取均值。</span></li>
+<li>平方残差和为 2 m²；选 c=1 m 时为 5 m²，所以 2 m 是更好的平方损失折中。<br><span class="step-why">分别算 1²+0²+(−1)² = 2 与 0²+(−1)²+(−2)² = 5，平方后正负偏差不会互相抵消。</span></li>
 </ol>
+</div>
 <h3 id="_43">用图理解<a class="headerlink" href="#_43" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="一个常数拟合三个观测；窄屏可在图内横向滚动">
 <picture>
@@ -4820,11 +4892,13 @@
 <li>满秩矩阵的 2-范数条件数是 σmax/σmin；它描述敏感性，不直接等于某一次误差。</li>
 </ol>
 <h3 id="_48">手算或追踪一个例子<a class="headerlink" href="#_48" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学 A=diag(1,0.01)，b=(1,0.01)，量均无量纲，解 x=(1,1)。</li>
-<li>只把 b2 改成 0.011，解变成 x=(1,1.1)：0.001 的输出扰动造成 0.1 的输入变化。</li>
-<li>奇异值为 1 与 0.01，条件数为 100；A 可逆但病态。</li>
+<li>教学 A=diag(1,0.01)，b=(1,0.01)，量均无量纲，解 x=(1,1)。<br><span class="step-why">展开对角方程得 x₁ = 1 和 0.01x₂ = 0.01。第二个方向传递到输出时缩小了 100 倍。</span></li>
+<li>只把 b2 改成 0.011，解变成 x=(1,1.1)：0.001 的输出扰动造成 0.1 的输入变化。<br><span class="step-why">第二项更新为 0.011/0.01 = 1.1。反求时要除以小系数，所以原本很小的读数变化会被放大。</span></li>
+<li>奇异值为 1 与 0.01，条件数为 100；A 可逆但病态。<br><span class="step-why">最大奇异值除以最小奇异值得 1/0.01 = 100。可逆只保证唯一解，不能保证解对误差不敏感。</span></li>
 </ol>
+</div>
 <h3 id="_49">用图理解<a class="headerlink" href="#_49" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="弱方向的缩放只有 0.01；窄屏可在图内横向滚动">
 <picture>
@@ -4969,6 +5043,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

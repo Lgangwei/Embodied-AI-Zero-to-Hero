@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Operational success criterion</strong></p>
 <p>“看起来完成”难以复查，评测需要别人拿同样日志也能算出同样结果。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2018 ↓</a>　<a href="../../../index_cn/#read-metric-success-definition">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-metric-success-definition">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：放置成功要求位置误差≤2 cm且已释放；三次误差为1、2.5、1.5 cm，释放标志[1,1,0]。</li>
-<li>逐次判定[1,0,0]；第三次虽位置达标但未释放。</li>
-<li>按预设定义成功1/3≈33.3%，不能只按位置宣称2/3。</li>
+<li>教学例：放置成功要求位置误差≤2 cm且已释放；三次误差为1、2.5、1.5 cm，释放标志[1,1,0]。<br><span class="step-why">先把厘米作为统一单位，用 2 cm 比较三次位置误差，得到位置通过标志 1、0、1。</span></li>
+<li>逐次判定[1,0,0]；第三次虽位置达标但未释放。<br><span class="step-why">把位置标志和释放标志按同一回合配对，分别算 1×1、0×1、1×0。</span></li>
+<li>按预设定义成功1/3≈33.3%，不能只按位置宣称2/3。<br><span class="step-why">分母是全部 3 次尝试，分子只计两条件同时满足的回合。少一个条件就改变了成功的定义。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3749,14 +3809,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2018</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/1807.06757">On Evaluation of Embodied Navigation Agents ↗</a></p>
 <p><strong>原文看哪里</strong>　找到 SPL 的成功指示量、最短路径长度与实际路径长度。先判断是否成功，再检查成功路径的效率。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　两台机器人都到达终点，绕路更多的那台应怎样计分？先统一每回合的起点、终点、停止和成功判据。</li>
+<li><strong>表示与假设</strong>　记成功指示为 S，最短可行路径长度为 L，实际路程为 P。L 与 P 用相同单位，且 L 为正。</li>
+<li><strong>方法如何运作</strong>　逐回合算 S × L/max(L,P)，再对全部回合平均得到 SPL。失败计零，分母取较大值把单次得分限制在 1 以内。</li>
+<li><strong>动手验证</strong>　练习中第一回合成功，最短 4 m、实际 5 m，得 0.8。第二回合失败，得 0。两回合 SPL 是 0.4，成功率是 0.5。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>给定目标距离阈值，分别考虑停在阈值内和仅路过阈值内。写出是否要求主动停止，再计算成功率。</p></div>
 <p><strong>结论边界</strong>　导航路径指标依赖任务定义。迁移到操作任务时，需要重新定义成功和代价。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Identify the success indicator, shortest path and actual path in SPL. Score success first and then the efficiency of successful paths.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　Both agents arrive, but one takes a detour. Fix start, goal, stopping rule and success definition for each episode.</li>
+<li><strong>Representation</strong>　Record binary success S, shortest feasible distance L and travelled length P in the same units. Use positive L.</li>
+<li><strong>Method</strong>　Compute S × L/max(L,P) per episode and average over all episodes to get SPL. Failure contributes zero and the denominator caps each score at one.</li>
+<li><strong>Check it</strong>　Exercise. A successful 5 m route with a 4 m optimum scores 0.8. A failed second run scores 0. SPL is 0.4 while success rate is 0.5.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Compare stopping inside the goal radius with merely passing through. Specify whether a stop is required before counting successes.</p>
 <p><strong>Scope</strong>　Navigation metrics depend on the task. Manipulation needs its own definition of success and cost.</p>
 </details>
@@ -3873,6 +3951,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

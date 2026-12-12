@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3961,11 +4019,13 @@
 <li>执行后用传感器验证效果，只有证据支持时才更新任务状态。</li>
 </ol>
 <h3 id="_6">手算或追踪一个例子<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：pick前置条件为hand_empty=1、reachable=1；当前两者都为1。</li>
-<li>技能发出后夹爪闭合，但物体高度仍为0，持有检测为0。</li>
-<li>前置条件通过不等于执行成功；不能把holding直接设为1，应进入失败分支。</li>
+<li>教学例：pick前置条件为hand_empty=1、reachable=1；当前两者都为1。<br><span class="step-why">把手是否空闲、目标能否触及当作两扇门。两项都满足只说明可以尝试执行抓取。</span></li>
+<li>技能发出后夹爪闭合，但物体高度仍为0，持有检测为0。<br><span class="step-why">合爪信号只记录夹爪自身的运动。再看物体是否跟着抬升，才能排查夹爪空合的情况。</span></li>
+<li>前置条件通过不等于执行成功；不能把holding直接设为1，应进入失败分支。<br><span class="step-why">下一步搬运依赖“物体已在手中”这个事实，若没有验证就写入成功，后续规划会用到错误的状态。</span></li>
 </ol>
+</div>
 <h3 id="_7">用图理解<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="技能合同的三个门；窄屏可在图内横向滚动">
 <picture>
@@ -4007,11 +4067,13 @@
 <li>若所有当前候选失败，应生成新几何候选或改变任务顺序，而不是把语言计划视为已解决。</li>
 </ol>
 <h3 id="_12">手算或追踪一个例子<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：同一抓取步骤生成三个候选g1、g2、g3。</li>
-<li>g1无IK解；g2有IK但碰撞；g3有IK且碰撞检查通过。</li>
-<li>只有g3可进入下一层时序与控制验证；三个文本描述同为抓取，几何结论却不同。</li>
+<li>教学例：同一抓取步骤生成三个候选g1、g2、g3。<br><span class="step-why">把“抓起”细化成不同的手腕朝向与接近位置。即使任务相同，每个候选也对应一套几何条件。</span></li>
+<li>g1无IK解；g2有IK但碰撞；g3有IK且碰撞检查通过。<br><span class="step-why">先求能达到指定姿态的关节配置，再检查该配置下连杆是否碰到环境，两个问题要逐项排查。</span></li>
+<li>只有g3可进入下一层时序与控制验证；三个文本描述同为抓取，几何结论却不同。<br><span class="step-why">几何检查通过仍需设置时间和跟踪方式，再看速度是否超限、手指是否在预定位置接触。</span></li>
 </ol>
+</div>
 <h3 id="_13">用图理解<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="同一技能的不同几何候选；窄屏可在图内横向滚动">
 <picture>
@@ -4083,11 +4145,13 @@
 <li>执行后重新读取当前状态，原先可做的技能可能因环境改变而不可做。</li>
 </ol>
 <h3 id="_18">手算或追踪一个例子<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：技能A语言分0.9、可执行性0.1，B分别为0.6、0.8。</li>
-<li>组合分A=0.09，B=0.48，因此在该打分规则下选B。</li>
-<li>这只是排序示例，0.48不能未经校准就称为整条任务成功概率。</li>
+<li>教学例：技能A语言分0.9、可执行性0.1，B分别为0.6、0.8。<br><span class="step-why">第一项表示技能是否有助于完成指令，第二项表示当前状态下能否做成。两个分数应在同一技能内配对。</span></li>
+<li>组合分A=0.09，B=0.48，因此在该打分规则下选B。<br><span class="step-why">分别计算 0.9×0.1 和 0.6×0.8。A 虽然语言上更匹配，却被较低的执行分数拉低了排序。</span></li>
+<li>这只是排序示例，0.48不能未经校准就称为整条任务成功概率。<br><span class="step-why">要估计整条任务的成功率，还须把后续步骤与失败恢复都纳入完整回合，记录成功数和总次数。</span></li>
 </ol>
+</div>
 <h3 id="_19">用图理解<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="语言高分被低可执行性抵消；窄屏可在图内横向滚动">
 <picture>
@@ -4159,11 +4223,13 @@
 <li>新放置位置也必须避免破坏后续动作，否则只是把阻挡搬到另一处。</li>
 </ol>
 <h3 id="_24">手算或追踪一个例子<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：目标A在盒内，物体B挡住唯一开口；直接抓A的可行标志为0。</li>
-<li>选择空位C，将B放到C后重新检查，抓A可行标志变成1。</li>
-<li>计划由抓A变成搬B到C→抓A；是否真的可行仍由两段轨迹验证。</li>
+<li>教学例：目标A在盒内，物体B挡住唯一开口；直接抓A的可行标志为0。<br><span class="step-why">先找直接抓取所缺的条件。唯一入口被占住，继续微调抓 A 的手型无法让入口自动腾空。</span></li>
+<li>选择空位C，将B放到C后重新检查，抓A可行标志变成1。<br><span class="step-why">选 C 时既要让 B 能放得下，又要避免它再次挡住入口。移动后用新场景重新检查通路。</span></li>
+<li>计划由抓A变成搬B到C→抓A；是否真的可行仍由两段轨迹验证。<br><span class="step-why">前一段改变了场景和机械臂位置。第二段路径应从搬完 B 的状态出发，不能沿用原始场景。</span></li>
 </ol>
+</div>
 <h3 id="_25">用图理解<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="让阻挡信息返回任务层；窄屏可在图内横向滚动">
 <picture>
@@ -4286,6 +4352,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

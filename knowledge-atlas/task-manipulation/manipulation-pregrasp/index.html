@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Pre-grasp approach</strong></p>
 <p>手指在最终位置放得下，不代表能从当前位置安全伸进去。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2017 ↓</a>　<a href="../../../index_cn/#read-manipulation-pregrasp">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-manipulation-pregrasp">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：沿x接近，预抓取x=0.3 m，抓取x=0.5 m；障碍占据x区间[0.39,0.41] m。</li>
-<li>两端点均不在障碍区间，但连续直线路径必然经过0.4 m。</li>
-<li>因此该接近路径碰撞；需要改接近方向或改变场景，而不是只调整最终手指位置。</li>
+<li>教学例：沿x接近，预抓取x=0.3 m，抓取x=0.5 m；障碍占据x区间[0.39,0.41] m。<br><span class="step-why">先将手的位置简化成一维点，把障碍画成一段实心区间。此时问题等价于两区间是否重叠。</span></li>
+<li>两端点均不在障碍区间，但连续直线路径必然经过0.4 m。<br><span class="step-why">令进度 s 从 0 变到 1，x=0.3+0.2s。代入 s=0.5 正好得到 0.4，落在障碍内部。</span></li>
+<li>因此该接近路径碰撞；需要改接近方向或改变场景，而不是只调整最终手指位置。<br><span class="step-why">若起点、终点和这条直线不变，改手指闭合时刻仍会经过碰撞点。回到路径规划这一步修改。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3755,14 +3815,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2017</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/1703.09312">Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics ↗</a></p>
 <p><strong>原文看哪里</strong>　追踪合成深度观测、候选平行夹爪抓取和解析质量标签，区分训练时如何生成标签与推理时如何给候选打分。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　从一幅深度图中挑出适合平行夹爪的抓取姿态。真实抓取试错成本高，先用已知三维物体模型合成训练样本。</li>
+<li><strong>表示与假设</strong>　对物体姿态、相机和抓取候选进行采样，渲染带噪声的深度图。利用接触几何与不确定性下的解析抓取指标，为候选生成训练标签。</li>
+<li><strong>方法如何运作</strong>　按候选中心和角度对齐局部深度图，连同抓取深度送进抓取质量网络。训练时按标签修正预测，部署时用实测深度为多个候选打分并选择可行抓取。</li>
+<li><strong>动手验证</strong>　练习　固定物体，改变一个候选的角度，记录图像裁剪、预测分数及仿真抓取结果。分别统计高分失败和低分成功，判断标签与执行之间的差异。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>画出两个相同的终点抓姿，一条接近路径被桌沿挡住。说明候选打分后还缺哪项可行性检查。</p></div>
 <p><strong>结论边界</strong>　抓取评分针对给定夹爪和任务。完整的接近、搬运与释放仍需分别检查。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Trace synthetic depth observations, parallel-jaw grasps and analytic labels. Distinguish label generation from candidate scoring at inference.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　Choose a parallel-jaw grasp from a depth image. Physical trial collection is expensive, so generate training examples from known 3D object models.</li>
+<li><strong>Representation</strong>　Sample object poses, camera views and candidate grasps, then render noisy depth images. Analytic grasp metrics based on contact geometry under uncertainty provide training labels.</li>
+<li><strong>Method</strong>　Align a local depth crop with each candidate’s center and orientation. Feed it and grasp depth to a grasp-quality network. Train against the labels, then score feasible candidates using measured depth at deployment.</li>
+<li><strong>Check it</strong>　Exercise. Fix the object and rotate a candidate. Record the aligned crop, score and simulated outcome. Count high-score failures and low-score successes separately to probe the gap between labels and execution.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Draw identical final grasps with one approach blocked by a table edge. What feasibility test is missing after scoring?</p>
 <p><strong>Scope</strong>　A grasp score is tied to the gripper and task. Approach, transport and release need separate tests.</p>
 </details>
@@ -3879,6 +3957,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

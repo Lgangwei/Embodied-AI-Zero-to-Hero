@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3975,19 +4033,22 @@
 <li>误差下一步=(1−k)e；本模型0&lt;k&lt;2时误差衰减，真机动力学、延迟与饱和会改变结论。</li>
 </ol>
 <h3 id="_7">手算或追踪一个例子<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="" markdown="block">
 <ol>
-<li>教学输入x0=0 m，k=0.5，r=1 m。</li>
-<li>第一步u=0.5 m，x1=0.5；第二步u=0.25 m，x2=0.75。</li>
-<li>第三步x3=0.875 m；误差逐步减半，不是一步瞬移到目标。</li>
+<li>教学输入x0=0 m，k=0.5，r=1 m。<br><span class="step-why">先算目标 r 减当前位置 x，正号表示需要向正向移动。增益 k 决定每次消除多少比例的偏差。</span></li>
+<li>第一步u=0.5 m，x1=0.5；第二步u=0.25 m，x2=0.75。<br><span class="step-why">每一步都重新测算剩余差距。第二步从 0.5 出发，剩余 0.5 米的一半才是这次移动量。</span></li>
+<li>第三步x3=0.875 m；误差逐步减半，不是一步瞬移到目标。<br><span class="step-why">第三步剩余 0.25 米，移动 0.125 米。一般地，新误差等于旧误差乘以 1 − k。</span></li>
 </ol>
+</div>
 <h3 id="_8">用图理解<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
-<p><figure class="atlas-visual" tabindex="0" aria-label="负反馈逐步减小误差；窄屏可在图内横向滚动">
+<figure class="atlas-visual" tabindex="0" aria-label="负反馈逐步减小误差；窄屏可在图内横向滚动">
 <picture>
 <source media="(max-width: 600px)" srcset="../../../assets/knowledge-atlas/control-negative-feedback-mobile.svg">
 <img src="../../../assets/knowledge-atlas/control-negative-feedback.svg" alt="负反馈逐步减小误差：离散教学样本；连线仅用于读数，不表示步间连续运动。" loading="lazy">
-</picture></p>
+</picture>
 <figcaption>离散教学样本；连线仅用于读数，不表示步间连续运动。</figcaption>
 </figure>
+
 <div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;负反馈逐步减小误差&quot;,&quot;caption&quot;:&quot;离散教学样本；连线仅用于读数，不表示步间连续运动。&quot;,&quot;x_label&quot;:&quot;控制步（步）&quot;,&quot;y_label&quot;:&quot;位置（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;k=0.5&quot;,&quot;points&quot;:[[0,0],[1,0.5],[2,0.75],[3,0.875]]},{&quot;label&quot;:&quot;目标&quot;,&quot;points&quot;:[[0,1],[3,1]]}]}"></div>
 
 <ul>
@@ -4065,11 +4126,13 @@
 <li>无延迟、无饱和的线性模型阻尼比ζ=Kd/(2√(mKp))；这个参数不包括接触和硬件限制。</li>
 </ol>
 <h3 id="_13">手算或追踪一个例子<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学输入误差0.1 m、速度0.2 m/s，Kp=4 N/m、Kd=4 N·s/m。</li>
-<li>P项0.4 N，D项−0.8 N，合力−0.4 N。</li>
-<li>物体尚未到目标却已获得制动力；该理想模型ζ=1，不代表实际系统必无超调。</li>
+<li>教学输入误差0.1 m、速度0.2 m/s，Kp=4 N/m、Kd=4 N·s/m。<br><span class="step-why">目标静止时，物体向正向运动使正误差变小，因此阻尼项取与速度相反的方向。</span></li>
+<li>P项0.4 N，D项−0.8 N，合力−0.4 N。<br><span class="step-why">位置项是 4 × 0.1，速度项是 −4 × 0.2。后者绝对值更大，相加后合力向负向。</span></li>
+<li>物体尚未到目标却已获得制动力；该理想模型ζ=1，不代表实际系统必无超调。<br><span class="step-why">代入质量 1 千克，阻尼比为 4 ÷ (2 × √4) = 1，临界阻尼来自这组模型假设。</span></li>
 </ol>
+</div>
 <h3 id="_14">用图理解<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="PD控制力的两项贡献；窄屏可在图内横向滚动">
 <picture>
@@ -4137,11 +4200,13 @@
 <li>若积分器仍累计无法实现的误差，可能产生windup；需要与执行限制协调的抗饱和设计。</li>
 </ol>
 <h3 id="_19">手算或追踪一个例子<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学请求依次为−4、−1、0、1、4 N。</li>
-<li>逐项裁剪得到−2、−1、0、1、2 N。</li>
-<li>请求从2升到4 N并未增加实际力；仅记录请求日志会误判执行器输出。</li>
+<li>教学请求依次为−4、−1、0、1、4 N。<br><span class="step-why">五个请求分别覆盖低于下限、区间内部和高于上限三种情况，便于看清限幅前后的对应。</span></li>
+<li>逐项裁剪得到−2、−1、0、1、2 N。<br><span class="step-why">小于 −2 的替换成 −2，大于 2 的替换成 2，中间三个值可被执行器原样接受。</span></li>
+<li>请求从2升到4 N并未增加实际力；仅记录请求日志会误判执行器输出。<br><span class="step-why">把请求与限幅后的命令同时画出，上限外的曲线变平。若要确认真实输出，还需测量反馈。</span></li>
 </ol>
+</div>
 <h3 id="_20">用图理解<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="力命令的裁剪映射；窄屏可在图内横向滚动">
 <picture>
@@ -4223,11 +4288,13 @@
 <li>速度为(6s−6s²)/T m/s，两端速度为零；端点加速度仍可与前后静止段不连续。</li>
 </ol>
 <h3 id="_25">手算或追踪一个例子<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学输入T=2 s，取t=0、0.5、1、1.5、2 s。</li>
-<li>对应s=0、0.25、0.5、0.75、1，位置为0、0.15625、0.5、0.84375、1 m。</li>
-<li>中点速度0.75 m/s；把T翻倍会把相同路径的各时刻速度减半。</li>
+<li>教学输入T=2 s，取t=0、0.5、1、1.5、2 s。<br><span class="step-why">用经过时间 t 除以总时长 T 就得到进度 s。这里每过半秒，进度增加四分之一。</span></li>
+<li>对应s=0、0.25、0.5、0.75、1，位置为0、0.15625、0.5、0.84375、1 m。<br><span class="step-why">第二个时刻代入 3 × 0.25² − 2 × 0.25³，得到 0.1875 − 0.03125 米。</span></li>
+<li>中点速度为 0.75 m/s。把 T 翻倍，沿相同路径在同一归一化进度处的速度减半。<br><span class="step-why">中点 s = 0.5，速度为 (3 − 1.5) ÷ 2。比较相同进度时，分子固定，时长加倍使速度减半。</span></li>
 </ol>
+</div>
 <h3 id="_26">用图理解<a class="headerlink" href="#_26" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="同一路径的三次时间标度；窄屏可在图内横向滚动">
 <picture>
@@ -4390,6 +4457,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

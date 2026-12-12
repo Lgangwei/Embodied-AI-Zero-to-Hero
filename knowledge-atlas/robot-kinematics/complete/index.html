@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3975,11 +4033,14 @@
 <li>把两根连杆的全局位移相加，得到 x=l1 cosq1+l2 cos(q1+q2)，y 同理用 sin。</li>
 </ol>
 <h3 id="_6">手算或追踪一个例子<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="kinematics-planar-fk">
+<p><img alt="正运动学要累加连杆的全局方向 · 分步示意" src="../../../assets/step-scenes/kinematics-planar-fk.gif" /></p>
 <ol>
-<li>教学 q1=0°、q2=90°。</li>
-<li>第一连杆位移为 (1,0) m，第二为 (0,0.7) m。</li>
-<li>末端位置为 (1,0.7) m；若把 q1 改为 90°且 q2 保持 90°，末端变为 (-0.7,1) m。</li>
+<li>教学 q1=0°、q2=90°。<br><span class="step-why">肘角以第一段的朝向为基准。因此第二段相对世界的角度为 q₁+q₂，包含肩角和肘角。</span></li>
+<li>第一连杆位移为 (1,0) m，第二为 (0,0.7) m。<br><span class="step-why">首段沿 x 走 1 m，次段朝 90°。水平走 0.7cos90°，竖直走 0.7sin90°。</span></li>
+<li>末端位置为 (1,0.7) m；若把 q1 改为 90°且 q2 保持 90°，末端变为 (-0.7,1) m。<br><span class="step-why">改动肩角后两段朝向分别为 90°、180°。首段贡献 (0,1)，次段贡献 (−0.7,0)，相加即得。</span></li>
 </ol>
+</div>
 <h3 id="_7">用图理解<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="两段位移相加得到末端；窄屏可在图内横向滚动">
 <picture>
@@ -4051,11 +4112,13 @@
 <li>多关节同时运动时，各列贡献按关节速度加权求和；符号表示方向，不表示算法错误。</li>
 </ol>
 <h3 id="_12">手算或追踪一个例子<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学 l1=1 m、l2=0.7 m，q1=0°、q2=90°，J=[[-0.7,-0.7],[1,0]] m/rad。</li>
-<li>输入 q̇=(0.1,0.2) rad/s，x 速度为 -0.7×0.1-0.7×0.2=-0.21 m/s。</li>
-<li>y 速度为 1×0.1+0×0.2=0.1 m/s，因此末端瞬时向左上方移动。</li>
+<li>教学 l1=1 m、l2=0.7 m，q1=0°、q2=90°，J=[[-0.7,-0.7],[1,0]] m/rad。<br><span class="step-why">末端相对两转轴的位置为 (1,0.7) 和 (0,0.7)。各自逆时针转 90°，得到雅可比矩阵的两列。</span></li>
+<li>输入 q̇=(0.1,0.2) rad/s，x 速度为 -0.7×0.1-0.7×0.2=-0.21 m/s。<br><span class="step-why">取矩阵第一行，分别乘两关节角速度。两个关节都使末端向左，贡献 −0.07 与 −0.14 m/s。</span></li>
+<li>y 速度为 1×0.1+0×0.2=0.1 m/s，因此末端瞬时向左上方移动。<br><span class="step-why">取第二行重复点乘。第二关节此刻只影响水平速度，因此竖直速度只由第一关节贡献。</span></li>
 </ol>
+</div>
 <h3 id="_13">用图理解<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="当前位形下的局部速度映射；窄屏可在图内横向滚动">
 <picture>
@@ -4122,11 +4185,13 @@
 <li>区间内部通常存在 q2 的正负两支，再通过目标方向求 q1；还需按限位、碰撞和连续性筛选。</li>
 </ol>
 <h3 id="_18">手算或追踪一个例子<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学 l1=1 m、l2=0.7 m，目标 (1,0.7) m，r²=1.49 m²。</li>
-<li>cosq2=(1.49-1-0.49)/1.4=0，所以 q2 可取 ±90°。</li>
-<li>一支为 q1=0°、q2=90°；另一支约为 q1=69.984°、q2=-90°，两者 FK 都返回同一目标。</li>
+<li>教学 l1=1 m、l2=0.7 m，目标 (1,0.7) m，r²=1.49 m²。<br><span class="step-why">目标到基座的距离是 √(1²+0.7²) ≈ 1.22 m，处在两杆可达半径 0.3 至 1.7 m 之间。</span></li>
+<li>cosq2=(1.49-1-0.49)/1.4=0，所以 q2 可取 ±90°。<br><span class="step-why">分母 1.4 来自 2×1×0.7。分子为零表示两段垂直，向左弯或向右弯都符合这个夹角条件。</span></li>
+<li>一支为 q1=0°、q2=90°；另一支约为 q1=69.984°、q2=-90°，两者 FK 都返回同一目标。<br><span class="step-why">目标方位为 arctan(0.7) ≈ 34.992°。两支肩角分别为该角减去或加上 34.992°。</span></li>
 </ol>
+</div>
 <h3 id="_19">用图理解<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="两个关节解对应同一末端；窄屏可在图内横向滚动">
 <picture>
@@ -4168,11 +4233,13 @@
 <li>弯曲后 x 位移仍可出现，但最初是关节变化的二阶量；一阶方向缺失不等于永久位置不可达。</li>
 </ol>
 <h3 id="_24">手算或追踪一个例子<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学 l1=1 m、l2=0.7 m，q1=q2=0，J=[[0,0],[1.7,0.7]] m/rad。</li>
-<li>任意有限 q̇ 经过 J，都只能得到 x 速度为 0 的瞬时末端速度。</li>
-<li>取 q̇=(0.1,0.2) rad/s，得到 (0,0.31) m/s；而一般弯曲位形可有二维速度。</li>
+<li>教学 l1=1 m、l2=0.7 m，q1=q2=0，J=[[0,0],[1.7,0.7]] m/rad。<br><span class="step-why">两杆同时指向正 x。绕肩和肘旋转时，末端切向都竖直，对应半径分别为 1+0.7 和 0.7 m。</span></li>
+<li>任意有限 q̇ 经过 J，都只能得到 x 速度为 0 的瞬时末端速度。<br><span class="step-why">雅可比矩阵第一行是两个零，所以无论角速度怎样组合，瞬时水平分量总是 0×q̇₁+0×q̇₂。</span></li>
+<li>取 q̇=(0.1,0.2) rad/s，得到 (0,0.31) m/s；而一般弯曲位形可有二维速度。<br><span class="step-why">用第二行得到 1.7×0.1+0.7×0.2 = 0.31。这里限制的是当下速度，弯曲后的矩阵会改变。</span></li>
 </ol>
+</div>
 <h3 id="_25">用图理解<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="完全伸直时 x 方向整行为零；窄屏可在图内横向滚动">
 <picture>
@@ -4320,6 +4387,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

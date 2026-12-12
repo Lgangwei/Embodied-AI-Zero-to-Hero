@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Reaction and braking distance</strong></p>
 <p>收到停止命令之前，机器人已经继续往前走了一段。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 1997 ↓</a>　<a href="../../../index_cn/#read-navigation-stopping-distance">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-navigation-stopping-distance">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：v=0.5 m/s，τ=0.2 s，a=1 m/s²。</li>
-<li>反应距离0.1 m，制动距离0.25/2=0.125 m，总计0.225 m。</li>
-<li>若障碍仅剩0.2 m，按这个理想模型也停不住，不能指望规划器更新更漂亮来弥补。</li>
+<li>教学例：v=0.5 m/s，τ=0.2 s，a=1 m/s²。<br><span class="step-why">把停车拆成尚未开始减速和匀减速至静止两段。τ 只属于第一段，a 取第二段减速度的正值。</span></li>
+<li>反应距离0.1 m，制动距离0.25/2=0.125 m，总计0.225 m。<br><span class="step-why">第一段用 vτ=0.5×0.2。第二段由末速平方 0=v²−2as 解出 s=v²/(2a)，再将两段相加。</span></li>
+<li>若障碍仅剩0.2 m，按这个理想模型也停不住，不能指望规划器更新更漂亮来弥补。<br><span class="step-why">可用距离减所需距离得到 −0.025 m。这只是理想算例的缺口，尚未考虑打滑、额外延迟和测距误差。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3741,14 +3801,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　1997</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://publications.ri.cmu.edu/the-dynamic-window-approach-to-collision-avoidance">The Dynamic Window Approach to Collision Avoidance ↗</a></p>
 <p><strong>原文看哪里</strong>　在速度空间区分短时间可达的候选和能在障碍前停下的候选，再看目标方向与通行空间怎样参与评分。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　移动机器人本周期能转多快、走多快，取决于当前速度和加速度限制。动态窗口法直接搜索前进速度 v 和转向角速度 ω 的组合。</li>
+<li><strong>表示与假设</strong>　从速度上限允许的范围中，取一个控制周期内能够到达的部分。短时间保持一组速度时，机器人沿圆弧前进，角速度为零时走直线。</li>
+<li><strong>方法如何运作</strong>　沿每条候选路径估计到障碍的可用距离，筛去无法在障碍前停下的候选。再按朝向目标的程度、障碍间距和前进速度给剩余候选打分。</li>
+<li><strong>动手验证</strong>　练习 · 在纸面直线模型中忽略反应延迟，速度为每秒 1 米，恒定减速度为 1 米每二次方秒，制动距离为 1²÷(2×1)＝0.5 米。若可用距离仅 0.4 米，就应剔除这个候选。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>在课程算例中给理想制动距离加上 0.1 秒感知延迟对应的行程。比较两次筛选保留的候选。</p></div>
 <p><strong>结论边界</strong>　局部速度选择依赖当前模型和观测。它不能保证全局可达性。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Separate velocities reachable in a short interval from those admitting a stop before an obstacle. Trace heading and clearance into scoring.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　What speed and turn rate can a mobile robot reach this cycle? The dynamic window approach searches pairs of forward speed v and angular speed ω given current motion and acceleration limits.</li>
+<li><strong>Representation</strong>　Intersect hardware velocity limits with speeds reachable within one control period. Holding a speed pair briefly traces an arc, or a straight line when angular speed is zero.</li>
+<li><strong>Method</strong>　Estimate available distance to obstacles along each path and remove candidates that cannot stop in time under the model. Score the remaining candidates using heading, clearance and forward speed.</li>
+<li><strong>Check it</strong>　Exercise. In a simple straight-line model without delay, speed 1 m/s and constant deceleration 1 m/s² give stopping distance 1²/(2×1) = 0.5 m. With only 0.4 m available, reject that candidate.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　In the worked example, add travel during a 0.1 s sensing delay to ideal braking distance. Compare the surviving candidates.</p>
 <p><strong>Scope</strong>　Local velocity selection depends on current models and observations. It does not establish global reachability.</p>
 </details>
@@ -3864,6 +3942,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

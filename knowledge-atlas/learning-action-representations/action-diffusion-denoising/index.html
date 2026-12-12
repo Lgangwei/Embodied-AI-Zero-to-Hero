@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Diffusion action generation</strong></p>
 <p>动作分布有多种合理解时，模型可以从噪声开始，在观测条件下逐步生成一条候选序列。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2023 ↓</a>　<a href="../../../index_cn/#read-action-diffusion-denoising">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-action-diffusion-denoising">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学仅展示一次简化去噪算术：当前无量纲向量(0.8,−0.2)，预测噪声(0.6,−0.1)。</li>
-<li>若示意更新规则为a新=a旧−0.5×噪声，得到(0.5,−0.15)。</li>
-<li>此规则不是完整DDPM/DDIM采样方程；真实更新还取决于训练参数化和噪声日程。</li>
+<li>教学仅展示一次简化去噪算术：当前无量纲向量(0.8,−0.2)，预测噪声(0.6,−0.1)。<br><span class="step-why">先把两组数按分量一一对应。当前向量表示待修正的候选，网络提供同形状的噪声估计。</span></li>
+<li>若示意更新规则为a新=a旧−0.5×噪声，得到(0.5,−0.15)。<br><span class="step-why">噪声乘 0.5 后是 (0.3,−0.05)。第二项要算 −0.2−(−0.05)，减去负数会往零靠近。</span></li>
+<li>此规则不是完整DDPM/DDIM采样方程；真实更新还取决于训练参数化和噪声日程。<br><span class="step-why">复现时先查网络预测的是噪声还是干净动作，再查这个采样步的系数，不能固定减去一半。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3745,14 +3805,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2023</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/2303.04137">Diffusion Policy: Visuomotor Policy Learning via Action Diffusion ↗</a></p>
 <p><strong>原文看哪里</strong>　沿条件去噪过程标出观测、带噪动作序列和网络预测的噪声。对照滚动时域控制，找到生成后实际执行的前缀。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机械臂可以从杯子左边或右边绕过，平均两条轨迹却可能撞杯。Diffusion Policy 要根据最近的观测生成一整段协调的动作。</li>
+<li><strong>表示与假设</strong>　训练时取一段干净的示范动作，随机抽一个扩散步，按该步的系数混入已知高斯噪声。网络看到带噪动作、步号和观测，学习预测混入的噪声。</li>
+<li><strong>方法如何运作</strong>　执行时从新噪声开始，采样器反复用网络的预测更新动作序列。去噪结束后执行其中靠前的一段，再获取新观测重新生成，去噪中间值只留在计算机里。</li>
+<li><strong>动手验证</strong>　练习 · 固定同一幅绕杯画面，换五个随机种子，把最终轨迹分别画出来。逐条检查是否绕开杯子，再看平均轨迹是否也可行。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>在两步去噪草图旁单独画一条执行时间线。标出网络何时读入图像、何时更新整段动作、何时才发出首条命令。</p></div>
 <p><strong>结论边界</strong>　一次简化减法仅演示方向。完整采样还依赖噪声日程和更新系数。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Trace observations, noisy action sequences and predicted noise through conditional denoising. Locate the executed prefix in receding-horizon control.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　An arm can pass either side of a cup, while the average path may hit it. Diffusion Policy conditions a coherent action sequence on recent observations.</li>
+<li><strong>Representation</strong>　During training, draw a diffusion step and mix known Gaussian noise into a demonstrated action sequence using that step’s coefficients. Learn to predict the noise from the noisy sequence, step index and observations.</li>
+<li><strong>Method</strong>　At inference, start from fresh noise. A sampler repeatedly uses network predictions to refine the sequence. Execute a prefix of the finished plan, observe again and replan. Intermediate noisy values stay inside the computer.</li>
+<li><strong>Check it</strong>　Exercise. Hold the cup scene fixed and use five noise seeds. Plot the final paths, check each for clearance, then check whether their average path is feasible too.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Sketch two denoising iterations beside an execution timeline. Mark image conditioning, whole-sequence updates and the first command actually issued.</p>
 <p><strong>Scope</strong>　A single subtraction illustrates direction only. Sampling also depends on the noise schedule and update coefficients.</p>
 </details>
@@ -3868,6 +3946,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

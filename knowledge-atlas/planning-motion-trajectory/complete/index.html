@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3961,11 +4019,13 @@
 <li>轨迹必须分别检查位置、速度、加速度及动力学限制；无碰撞路径只是其中一步。</li>
 </ol>
 <h3 id="_6">手算或追踪一个例子<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：单关节路径从0到1 rad，用恒速段执行，忽略起停过渡。</li>
-<li>用1 s走完平均速度1 rad/s；用0.25 s走完则为4 rad/s。</li>
-<li>若速度上限2 rad/s，第一种通过恒速检查，第二种不通过；两者几何路径完全相同。</li>
+<li>教学例：单关节路径从0到1 rad，用恒速段执行，忽略起停过渡。<br><span class="step-why">两次都从同一角度出发，经过同样的 1 弧度角位移。只改变完成时间，就能单独考察速度。</span></li>
+<li>用1 s走完平均速度1 rad/s；用0.25 s走完则为4 rad/s。<br><span class="step-why">平均角速度等于角位移除以时长。让时间缩短为四分之一，所需角速度随之变成四倍。</span></li>
+<li>若速度上限2 rad/s，第一种通过恒速检查，第二种不通过；两者几何路径完全相同。<br><span class="step-why">按 2 弧度每秒的上限，理想恒速段至少需要 1÷2＝0.5 秒，实际起停还可能需要更多时间。</span></li>
 </ol>
+</div>
 <h3 id="_7">用图理解<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="相同终点的两种时间安排；窄屏可在图内横向滚动">
 <picture>
@@ -4042,11 +4102,13 @@
 <li>非圆形或关节机器人需考虑姿态和各连杆，不能套用一个半径完成所有检查。</li>
 </ol>
 <h3 id="_12">手算或追踪一个例子<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：机器人半径0.3 m，圆障碍半径0.2 m，中心间距0.45 m。</li>
-<li>最小无接触中心间距为0.3+0.2=0.5 m。</li>
-<li>0.45&lt;0.5，尽管两个中心不重合，仍发生几何重叠0.05 m。</li>
+<li>教学例：机器人半径0.3 m，圆障碍半径0.2 m，中心间距0.45 m。<br><span class="step-why">把两个圆心连起来。沿这条线看，机器人边缘和障碍边缘各占掉一段半径，剩余长度才是间隙。</span></li>
+<li>两圆恰好外切的临界中心间距为 0.3+0.2=0.5 m。完全不接触时，中心间距要严格大于 0.5 m。<br><span class="step-why">当两圆刚好相切时，两段半径的和等于中心距离。若完全不能接触，中心距离还要更大。</span></li>
+<li>0.45&lt;0.5，尽管两个中心不重合，仍发生几何重叠0.05 m。<br><span class="step-why">先算带符号间隙 0.45−0.5＝−0.05 米。负号表示发生了穿透，绝对值给出沿中心线的重叠深度。</span></li>
 </ol>
+</div>
 <h3 id="_13">用图理解<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="为什么中心没碰也算碰撞；窄屏可在图内横向滚动">
 <picture>
@@ -4114,11 +4176,13 @@
 <li>把碰撞只写成有限惩罚会允许优化器用其他收益补偿，是否接受必须明确。</li>
 </ol>
 <h3 id="_18">手算或追踪一个例子<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：候选A长度1 m且d=−0.02 m，B长度1.4 m且d=0.1 m。</li>
-<li>若代价仅为长度加10×穿透深度，A=1.2，B=1.4，错误偏好A。</li>
-<li>加入d≥0硬约束后先排除A，剩余B才参与代价比较。</li>
+<li>教学例：候选A长度1 m且d=−0.02 m，B长度1.4 m且d=0.1 m。<br><span class="step-why">先读带符号距离 d。负值表示已经穿入障碍，正值表示还有空隙，只有负值会产生穿透深度。</span></li>
+<li>若代价仅为长度加10×穿透深度，A=1.2，B=1.4，错误偏好A。<br><span class="step-why">A 的穿透深度是 0.02，权重 10 只增加 0.2 的代价。它节省的 0.4 路程仍足以抵消这项惩罚。</span></li>
+<li>加入d≥0硬约束后先排除A，剩余B才参与代价比较。<br><span class="step-why">把是否满足要求放在打分之前。即使把 A 的路线再缩短，只要仍穿透，它就没有资格入选。</span></li>
 </ol>
+</div>
 <h3 id="_19">用图理解<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="候选分数与可行性分开看；窄屏可在图内横向滚动">
 <picture>
@@ -4188,11 +4252,13 @@
 <li>用搜索或采样生成不同初值，再优化与验证，有助于探索不同通道，但有限尝试不是完整性证明。</li>
 </ol>
 <h3 id="_24">手算或追踪一个例子<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：起点S到终点G，中间有障碍；候选上绕初值代价6，下绕代价4。</li>
-<li>上绕局部优化收敛到5.5，下绕收敛到3.8；两个结果各自在本通道附近停止。</li>
-<li>只运行上绕不能宣称全局最优；比较两个可行解会选择3.8，但仍未排除其他通道。</li>
+<li>教学例：起点S到终点G，中间有障碍；候选上绕初值代价6，下绕代价4。<br><span class="step-why">先画出障碍上方和下方两个通道。切换通道可能需要大幅改变路径，局部小步调整未必做得到。</span></li>
+<li>上绕局部优化收敛到5.5，下绕收敛到3.8；两个结果各自在本通道附近停止。<br><span class="step-why">比较各自的起点和终值，上绕改善 0.5，下绕改善 0.2。改善更多的方案，最终代价也可能更高。</span></li>
+<li>只运行上绕不能宣称全局最优；比较两个可行解会选择3.8，但仍未排除其他通道。<br><span class="step-why">把各个初值求出的可行结果放在一起比较，得到的是已搜索范围内的最好结果，搜索范围决定了结论边界。</span></li>
 </ol>
+</div>
 <h3 id="_25">用图理解<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="两种初值落入不同解；窄屏可在图内横向滚动">
 <picture>
@@ -4345,6 +4411,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Capture point in the LIP model</strong></p>
 <p>同样站在脚中心，身体向前冲得越快，可能越需要把脚迈向前方。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2006 ↓</a>　<a href="../../../index_cn/#read-locomotion-capture-point">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-locomotion-capture-point">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,14 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="locomotion-capture-point">
+<p><img alt="捕获点把重心速度也纳入平衡判断 · 分步示意" src="../../../assets/step-scenes/locomotion-capture-point.gif" /></p>
 <ol>
-<li>教学例：g=9.81 m/s²，h=1.09 m，所以ω=3 s⁻¹；x=0.05 m，v=0.3 m/s。</li>
-<li>ξ=0.05+0.3/3=0.15 m，而当前支撑右界0.1 m。</li>
-<li>虽然x仍在脚内，捕获点已在脚外0.05 m，提示仅靠当前支撑可能不足以捕获该运动。</li>
+<li>教学例：g=9.81 m/s²，h=1.09 m，所以ω=3 s⁻¹；x=0.05 m，v=0.3 m/s。<br><span class="step-why">等高倒立摆的自然频率是 √(g/h)。9.81÷1.09=9，开方得 3，单位是每秒。</span></li>
+<li>ξ=0.05+0.3/3=0.15 m，而当前支撑右界0.1 m。<br><span class="step-why">速度除以频率的单位为米，0.3÷3=0.10 m。把这个由运动引起的偏移加到当前位置，得到捕获点。</span></li>
+<li>虽然x仍在脚内，捕获点已在脚外0.05 m，提示仅靠当前支撑可能不足以捕获该运动。<br><span class="step-why">将捕获点与右边界相减得到 0.05 m。把速度改为零，捕获点就退回 0.05 m 的当前位置。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3745,14 +3806,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2006</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://doi.org/10.1109/ICHR.2006.321385">Capture Point: A Step toward Humanoid Push Recovery ↗</a></p>
 <p><strong>原文看哪里</strong>　比较质心位置相同、速度不同的两种状态。从简化倒立摆出发，追踪为什么恢复平衡可能需要跨出一步。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　人被推后，脚应落在哪儿才能停住？先记录质心的水平位置 x、速度 v 和高度 h。</li>
+<li><strong>表示与假设</strong>　先看等高、无角动量变化的倒立摆。重力加速度 g 与高度给出频率 ω=√(g/h)，所以 v/ω 是一段距离。</li>
+<li><strong>方法如何运作</strong>　在这个特例里，落脚点取 x+v/ω 可消去发散分量。原文再引入飞轮模拟躯体角动量，研究可捕获区域。</li>
+<li><strong>动手验证</strong>　练习取 ω=3 /s、v=0.3 m/s，落脚点在质心前方 0.1 m。固定位置让速度反向，检查落点如何改变。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>固定质心高度和位置，分别代入正、负水平速度。画出两次捕获点相对支撑脚的方向。</p></div>
 <p><strong>结论边界</strong>　捕获点取决于动力学假设，真实落脚还受到步长、地面接触和关节限制。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Compare states with equal center-of-mass positions but different velocities. Trace why the simplified pendulum may need a recovery step.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　After a push, where could one step arrest the motion? Measure horizontal centre-of-mass position x, velocity v and height h.</li>
+<li><strong>Representation</strong>　Start with a constant-height inverted pendulum and no change in angular momentum. With gravity g, the frequency ω=√(g/h) converts velocity v into distance v/ω.</li>
+<li><strong>Method</strong>　In this special case, supporting at x+v/ω cancels the divergent component. The paper then adds a flywheel to model body angular momentum and studies a capture region.</li>
+<li><strong>Check it</strong>　Exercise. At ω=3 /s and v=0.3 m/s the point lies 0.1 m ahead. Reverse velocity at fixed position and check which way the point moves.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Hold height and position fixed and reverse horizontal velocity. Draw both capture points relative to the support foot.</p>
 <p><strong>Scope</strong>　Capture depends on model assumptions. Foot placement also depends on reach, contact and joint limits.</p>
 </details>
@@ -3868,6 +3947,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

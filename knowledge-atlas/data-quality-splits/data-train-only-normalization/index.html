@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Train-only normalization</strong></p>
 <p>测试集均值看似只是一个数，也会把未来分布信息提前透露给训练流程。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2022 ↓</a>　<a href="../../../index_cn/#read-data-train-only-normalization">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-data-train-only-normalization">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学训练位置为0和2 m，采用总体标准差得到μ=1 m、σ=1 m。</li>
-<li>训练值映射成−1和1；测试位置4 m映射成3。</li>
-<li>测试值超出训练归一化范围不是应重算μ的理由，而是分布差异信号。</li>
+<li>教学训练位置为0和2 m，采用总体标准差得到μ=1 m、σ=1 m。<br><span class="step-why">两项偏离均值分别为 −1 和 1。平方后平均得到 1，再开方得总体标准差，分母用样本总数 2。</span></li>
+<li>训练值映射成−1和1；测试位置4 m映射成3。<br><span class="step-why">每项都先减去训练均值，再除以训练标准差。测试位置 4 米比训练均值高出三个标准差。</span></li>
+<li>测试值超出训练归一化范围不是应重算μ的理由，而是分布差异信号。<br><span class="step-why">把测试值也纳入均值计算会改变训练样本的坐标，等于提前用测试分布调整了处理规则。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3750,14 +3810,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2022</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/2207.07048">Leakage and the Reproducibility Crisis in ML-based Science ↗</a></p>
 <p><strong>原文看哪里</strong>　查找文中的泄漏分类，分别追踪样本相关性和预处理统计量如何让测试信息进入训练。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　先写下模型未来要面对什么新数据。若目标是泛化到未见对象，同一对象的重复观测分布在训练和测试两侧，就可能让分数过于乐观。</li>
+<li><strong>表示与假设</strong>　追踪每条数据属于哪个对象、时间段或来源，再追踪预处理统计量使用了哪些样本。两条路径都可能把留出数据的信息带回训练。</li>
+<li><strong>方法如何运作</strong>　按目标泛化单位先划分数据，再仅用训练部分拟合标准化和特征选择。验证集用于选择模型，最终测试集留到选择结束再评估。</li>
+<li><strong>动手验证</strong>　练习 · 对机器人录像分别做随机逐帧划分和整段轨迹划分。固定模型，检查两边是否出现邻帧，并报告两种划分各自衡量的泛化能力。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>先用训练值 0、2 m 算均值和标准差，再混入一个极端测试值。比较同一训练样本在两种归一化下的位置。</p></div>
 <p><strong>结论边界</strong>　文章跨多个科学领域。机器人回合、相机和场景的分组方案要依据实际泛化问题确定。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Use the leakage taxonomy to trace two routes from test to training data, dependence among examples and shared preprocessing statistics.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　Define what will be new at prediction time. If the goal is generalization to unseen entities, repeated observations of one entity across training and test can inflate scores.</li>
+<li><strong>Representation</strong>　Trace each record to its entity, time period or source. Also trace which samples determine preprocessing statistics. Either path can leak information from held-out data.</li>
+<li><strong>Method</strong>　Split by the intended generalization unit first. Fit scaling and feature selection on training data, select models on validation data and reserve the test set for final evaluation.</li>
+<li><strong>Check it</strong>　Exercise · Compare a random frame split with a whole-trajectory split on robot video. Hold the model fixed, audit neighboring frames across splits and state which kind of generalization each test measures.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Fit scaling on 0 and 2 m, then include an extreme test value. Compare the normalized value of the same training sample.</p>
 <p><strong>Scope</strong>　The survey spans scientific domains. Group robot episodes, cameras or scenes according to the specific generalization question.</p>
 </details>
@@ -3873,6 +3951,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

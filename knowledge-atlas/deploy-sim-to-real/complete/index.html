@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3961,11 +4019,13 @@
 <li>在未参与拟合的轨迹上检验预测残差，避免只对辨识数据拟合得好。</li>
 </ol>
 <h3 id="_5">手算或追踪一个例子<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学离线数据：忽略摩擦与其他力，水平恒力F=5 N，测得加速度a=2 m/s²。</li>
-<li>由F=ma估计m=5/2=2.5 kg；另一段F=2 N时模型预测a=0.8 m/s²。</li>
-<li>若留出段实际0.6 m/s²，残差−0.2 m/s²提示模型或参数不完整，不能只宣布质量已准确辨识。</li>
+<li>教学离线数据：忽略摩擦与其他力，水平恒力F=5 N，测得加速度a=2 m/s²。<br><span class="step-why">要从运动反推质量，先说清楚测得的力是否等于合力。这里忽略摩擦才能直接代入牛顿第二定律。</span></li>
+<li>由F=ma估计m=5/2=2.5 kg；另一段F=2 N时模型预测a=0.8 m/s²。<br><span class="step-why">第一段把质量当未知量，m=F/a。第二段固定刚估出的质量，改用 a=F/m，这一步才是独立预测。</span></li>
+<li>若留出段实际0.6 m/s²，残差−0.2 m/s²提示模型或参数不完整，不能只宣布质量已准确辨识。<br><span class="step-why">按实测减预测定义残差，0.6−0.8=−0.2。负号表示模型高估了加速度，摩擦和测量偏差都可能造成它。</span></li>
 </ol>
+</div>
 <h3 id="_6">用图理解<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="拟合点通过，留出点仍需检查；窄屏可在图内横向滚动">
 <picture>
@@ -4029,11 +4089,13 @@
 <li>用多次记录估计延迟分布并在仿真中复现；单次对齐不足以描述抖动。</li>
 </ol>
 <h3 id="_11">手算或追踪一个例子<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学离线采样周期10 ms，命令在样本3改变，响应从样本5开始变化。</li>
-<li>两者相差2个采样间隔，名义延迟20 ms。</li>
-<li>若时间戳存在±5 ms对齐误差，就不能把20 ms当无误差真值，更不能细分成未测量的网络与电机段。</li>
+<li>教学离线采样周期10 ms，命令在样本3改变，响应从样本5开始变化。<br><span class="step-why">在同一时间基准上给命令边沿、响应开始各画一条竖线。样本编号差表示间隔数。</span></li>
+<li>两者相差2个采样间隔，名义延迟20 ms。<br><span class="step-why">从 3 到 4、4 到 5 是两段，不能把三个端点当三个周期。2×10 ms 得到 20 ms。</span></li>
+<li>若时间戳存在±5 ms对齐误差，就不能把20 ms当无误差真值，更不能细分成未测量的网络与电机段。<br><span class="step-why">若 ±5 ms 指两路之间的相对对齐不确定度，仅此一项就会把延迟估计扩展到 15 至 25 ms。</span></li>
 </ol>
+</div>
 <h3 id="_12">用图理解<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="两拍延迟换算成时间；窄屏可在图内横向滚动">
 <picture>
@@ -4105,11 +4167,13 @@
 <li>评估范围内、边界及范围外表现；范围扩大可能增加覆盖，也可能提高学习难度。</li>
 </ol>
 <h3 id="_17">手算或追踪一个例子<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学质量随机化为每回合均匀采样[1,2] kg，目标系统估计质量1.5 kg。</li>
-<li>该估计位于训练范围；若目标后来加负载变成2.4 kg，则超出上界0.4 kg。</li>
-<li>过去的随机化覆盖不能证明新负载可用，需要重新辨识、评测与准入。</li>
+<li>教学质量随机化为每回合均匀采样[1,2] kg，目标系统估计质量1.5 kg。<br><span class="step-why">每次重置时取一个质量，并在该回合保持不变。这样模拟的是换负载，避免每一步质量突然跳变。</span></li>
+<li>该估计位于训练范围；若目标后来加负载变成2.4 kg，则超出上界0.4 kg。<br><span class="step-why">先用上下界判断是否覆盖。1.5 位于区间内，2.4−2=0.4 表明新增负载越过了训练上限。</span></li>
+<li>过去的随机化覆盖不能证明新负载可用，需要重新辨识、评测与准入。<br><span class="step-why">扩展随机化范围后还要留出独立测试条件。即使数值已覆盖，也要检查控制效果随负载怎样变化。</span></li>
 </ol>
+</div>
 <h3 id="_18">用图理解<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="真实条件可能移出训练覆盖；窄屏可在图内横向滚动">
 <picture>
@@ -4186,11 +4250,13 @@
 <li>残差下降只支持相应预测改进，策略闭环结果与硬件准入仍需独立证据。</li>
 </ol>
 <h3 id="_23">手算或追踪一个例子<a class="headerlink" href="#_23" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学留出位置残差为[0.01,−0.01,0.02] m。</li>
-<li>RMSE=√((0.0001+0.0001+0.0004)/3)=√0.0002≈0.01414 m。</li>
-<li>平均有符号误差仅0.00667 m，正负抵消不能说明每时刻都准确；应同时保留残差轨迹。</li>
+<li>教学留出位置残差为[0.01,−0.01,0.02] m。<br><span class="step-why">先把预测与实测按时间对应，并固定相减顺序。有符号残差能区分模型高估和低估的位置。</span></li>
+<li>RMSE=√((0.0001+0.0001+0.0004)/3)=√0.0002≈0.01414 m。<br><span class="step-why">先平方消除正负号，再平均得到单位 m² 的均方误差，最后开方把单位变回 m。</span></li>
+<li>平均有符号误差仅0.00667 m，正负抵消不能说明每时刻都准确；应同时保留残差轨迹。<br><span class="step-why">有符号和是 0.02 m，除以 3 是平均偏差。它与 RMSE 回答不同问题，前者看方向，后者看典型误差大小。</span></li>
 </ol>
+</div>
 <h3 id="_24">用图理解<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="有符号残差不要只看均值；窄屏可在图内横向滚动">
 <picture>
@@ -4353,6 +4419,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

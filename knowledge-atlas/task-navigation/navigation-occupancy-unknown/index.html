@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Occupancy and unknown space</strong></p>
 <p>传感器没看见墙，不等于已证明那里没有墙。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2019 ↓</a>　<a href="../../../index_cn/#read-navigation-occupancy-unknown">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-navigation-occupancy-unknown">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学3×3地图用0表示空闲、1表示障碍、−1表示未知，中央格为1，右列未知。</li>
-<li>起点在左下；沿上方到右上会进入未知格，而不是一条已确认无障碍路线。</li>
-<li>若协议不允许未知，则该路线暂不可采用；需重新观测或选择已知区域。</li>
+<li>教学3×3地图用0表示空闲、1表示障碍、−1表示未知，中央格为1，右列未知。<br><span class="step-why">把地图逐格标成已知空闲、已知占据和未知。−1 是状态编码，不能用数值大小推断它最容易通过。</span></li>
+<li>起点在左下；沿上方到右上会进入未知格，而不是一条已确认无障碍路线。<br><span class="step-why">从左下往上，再沿顶行向右。即使绕开中央障碍，终点所在的右列仍没有可通行证据。</span></li>
+<li>若协议不允许未知，则该路线暂不可采用；需重新观测或选择已知区域。<br><span class="step-why">在禁止经过未知格的规则下，搜索只能扩展到值为 0 的格。新增观测把未知更新为空闲后才能重算路径。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3749,14 +3809,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2019</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/1902.11061">Efficient Dense Frontier Detection for 2D Graph SLAM Based on Occupancy Grid Submaps ↗</a></p>
 <p><strong>原文看哪里</strong>　看已观测区域与未知区域之间如何形成探索边界。对照回环优化前后，判断子图位姿改变时哪些边界仍有效。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　移动机器人要知道哪里值得继续探索。地图由多张各自带位姿的占据栅格子图组成，探索边界位于已知可通行区域与未知区域的交界处。</li>
+<li><strong>表示与假设</strong>　在仍接收新观测的子图中寻找局部候选，把位置保存在子图坐标系中。已经完成的子图可复用局部检测结果，减少整幅地图反复扫描。</li>
+<li><strong>方法如何运作</strong>　用子图位姿把候选投到其他重叠子图。若另一张子图已观测到该位置，就从全局边界中排除。回环优化会移动子图，因此要按更新后的相对位置重新检查。</li>
+<li><strong>动手验证</strong>　练习 · 在两张透明方格纸上各画一片已知区域。移动第二张纸盖住第一张的两个候选点，数一数全局还剩哪些边界，再解释为何第一张纸的局部记录可以不变。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>画一张三色小栅格。只标出与未知区相邻的已知空闲格，再解释把未知格填为空闲格后边界为何消失。</p></div>
 <p><strong>结论边界</strong>　找到探索边界后还要计算到达该处的可行路径。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Inspect the frontier between explored and unknown cells. Compare submap poses and frontier validity before and after loop closure.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　A mobile robot needs to know where exploration could reveal new space. Its map consists of occupancy submaps with their own poses. Frontiers mark the boundary of known free and unknown space.</li>
+<li><strong>Representation</strong>　Find local candidates in submaps receiving new observations and keep positions in submap coordinates. Reuse local results for finished submaps to avoid rescanning the entire map.</li>
+<li><strong>Method</strong>　Transform candidates into overlapping submaps. Exclude a candidate from the global frontier if another submap already observes that location. Loop closure moves submaps, so repeat the checks with the new relative poses.</li>
+<li><strong>Check it</strong>　Exercise. Draw known regions on two transparent grids. Slide the second over two candidates from the first. Count the remaining global frontiers and explain why the first grid’s local records can stay unchanged.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Draw a three-state grid. Mark known free cells adjacent to unknown space. Explain why relabeling unknown cells as free erases frontiers.</p>
 <p><strong>Scope</strong>　A frontier still needs a feasible route from the robot.</p>
 </details>
@@ -3872,6 +3950,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

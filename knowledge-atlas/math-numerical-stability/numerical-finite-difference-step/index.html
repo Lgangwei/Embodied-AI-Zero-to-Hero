@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Finite differences</strong></p>
 <p>用两个邻近位置估计 Jacobian 很方便，但点太远不够局部，太近又会相减丢精度。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 1991 ↓</a>　<a href="../../../index_cn/#read-numerical-finite-difference-step">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-numerical-finite-difference-step">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学输入 x=1，真实导数为 2，分别取 h=0.1、0.01、0.001。</li>
-<li>对应差分为 2.1、2.01、2.001。</li>
-<li>误差依次为 0.1、0.01、0.001；这是忽略舍入时的趋势，不保证任意小 h 都更准。</li>
+<li>教学输入 x=1，真实导数为 2，分别取 h=0.1、0.01、0.001。<br><span class="step-why">先用解析导数 2x 在 x = 1 处得到 2，作为参照。再逐次缩小两个采样点间的距离 h。</span></li>
+<li>对应差分为 2.1、2.01、2.001。<br><span class="step-why">展开 (1+h)²−1 = 2h+h²，再除以 h 得 2+h。分别加上三个步长即可复算这些数。</span></li>
+<li>误差依次为 0.1、0.01、0.001；这是忽略舍入时的趋势，不保证任意小 h 都更准。<br><span class="step-why">用近似值减去 2，刚好剩 h。若 h 小到使 1+h 被舍入成 1，差分的分子反而会变为零。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3755,14 +3815,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　1991</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://docs.oracle.com/cd/E19059-01/stud.10/819-0499/ncg_goldberg.html">What Every Computer Scientist Should Know About Floating-Point Arithmetic ↗</a></p>
 <p><strong>原文看哪里</strong>　先读舍入误差，再看相消的例子，区分相减之前已丢失的有效位和相减后暴露出来的误差。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　两次测距十分接近，想通过相减求微小位移。浮点数只能存有限位有效数字，输入在相减前就可能已被舍入。</li>
+<li><strong>表示与假设</strong>　看清有效数字与数量级的分工。同样的有效位数下，大数附近两个可表示数的间距，通常比小数附近更大。</li>
+<li><strong>方法如何运作</strong>　相减抵消了前面相同的数字。原来相对大读数很小的舍入误差，此时可能占位移的大部分，即使相减本身精确也会如此。</li>
+<li><strong>动手验证</strong>　练习　模拟十进制四位有效数字。1.2344 与 1.2341 都舍入到 1.234，差变为 0，原差为 0.0003。改用五位后重算。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>用前向差分估计 x² 在 1 处的导数。令 h 从 10⁻¹ 逐次缩小到 10⁻¹⁶，绘制绝对误差，解释最小步长为何可能偏离真值 2。</p></div>
 <p><strong>结论边界</strong>　此链接为经授权编辑的论文重印本。具体舍入结果还取决于精度、舍入模式和求值顺序。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Read the discussion of rounding, then the cancellation examples. Separate information lost before a subtraction from error exposed by that subtraction.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　Subtract two close distance readings to obtain a small displacement. Floating-point storage has finite precision, so values may already be rounded before subtraction.</li>
+<li><strong>Representation</strong>　Separate significant digits from the exponent. At fixed precision, adjacent representable values are generally farther apart at larger magnitudes.</li>
+<li><strong>Method</strong>　Subtraction cancels common leading digits. Rounding errors tiny relative to the original readings can dominate the displacement, even when the subtraction itself is exact.</li>
+<li><strong>Check it</strong>　Exercise. Simulate four significant decimal digits. Both 1.2344 and 1.2341 round to 1.234, producing zero instead of 0.0003. Repeat with five digits.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Estimate the derivative of x² at 1 by forward differences. Sweep h from 10⁻¹ to 10⁻¹⁶ and plot absolute error. Why can the smallest step miss the true value 2?</p>
 <p><strong>Scope</strong>　This is an authorized edited reprint. Actual rounding depends on precision, rounding mode and evaluation order.</p>
 </details>
@@ -3878,6 +3956,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

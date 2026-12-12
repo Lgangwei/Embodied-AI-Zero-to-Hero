@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Forward kinematics of a planar arm</strong></p>
 <p>第二个关节角通常相对第一根连杆，不能把两根连杆都当成相对世界轴旋转。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 1955 ↓</a>　<a href="../../../index_cn/#read-kinematics-planar-fk">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-kinematics-planar-fk">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,14 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="kinematics-planar-fk">
+<p><img alt="正运动学要累加连杆的全局方向 · 分步示意" src="../../../assets/step-scenes/kinematics-planar-fk.gif" /></p>
 <ol>
-<li>教学 q1=0°、q2=90°。</li>
-<li>第一连杆位移为 (1,0) m，第二为 (0,0.7) m。</li>
-<li>末端位置为 (1,0.7) m；若把 q1 改为 90°且 q2 保持 90°，末端变为 (-0.7,1) m。</li>
+<li>教学 q1=0°、q2=90°。<br><span class="step-why">肘角以第一段的朝向为基准。因此第二段相对世界的角度为 q₁+q₂，包含肩角和肘角。</span></li>
+<li>第一连杆位移为 (1,0) m，第二为 (0,0.7) m。<br><span class="step-why">首段沿 x 走 1 m，次段朝 90°。水平走 0.7cos90°，竖直走 0.7sin90°。</span></li>
+<li>末端位置为 (1,0.7) m；若把 q1 改为 90°且 q2 保持 90°，末端变为 (-0.7,1) m。<br><span class="step-why">改动肩角后两段朝向分别为 90°、180°。首段贡献 (0,1)，次段贡献 (−0.7,0)，相加即得。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3745,14 +3806,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　1955</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://doi.org/10.1115/1.4011045">A Kinematic Notation for Lower-Pair Mechanisms Based on Matrices ↗</a></p>
 <p><strong>原文看哪里</strong>　沿相邻连杆的坐标系逐段跟踪矩阵乘积，找出转动关节的变量在哪一步进入末端位姿。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　一串关节角怎样决定机械臂末端的位置和朝向？先给每段连杆固定一个局部坐标系，明确基座与末端各是哪一端。</li>
+<li><strong>表示与假设</strong>　按经典 DH 约定，把相邻坐标系的关系拆成关节角 θ、沿关节轴的偏移 d、两轴间的公法线距离 a 和扭转角 α。转动关节改变 θ，移动关节改变 d。</li>
+<li><strong>方法如何运作</strong>　每段按绕 z 转、沿 z 移、沿 x 移、绕 x 转写成一个齐次矩阵。按从基座到末端的顺序列出矩阵乘积，作用在末端坐标列向量时从最右段开始。</li>
+<li><strong>动手验证</strong>　练习　两段平面杆各长 1 m，关节角依次为 90° 和 −90°。第一段朝上，第二段的全局角度为 0°，末端落在 (1,1) m。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>把两段连杆各转 45°，逐段相乘。若把第二段的全局方向误写成 45°，末端横坐标会多出多少？</p></div>
 <p><strong>结论边界</strong>　连杆坐标系的选取会改变参数表。比较两张表前，先统一基座与工具坐标系。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Follow the product of adjacent frame transforms. Locate where a revolute joint variable enters the end pose.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　How do joint angles determine tool position and orientation? Attach a local frame to each link and identify the base and tool ends of the chain.</li>
+<li><strong>Representation</strong>　Under the classic DH convention, describe adjacent frames using joint angle θ, axial offset d, common-normal distance a and twist α. Revolute joints vary θ and prismatic joints vary d.</li>
+<li><strong>Method</strong>　For each link, combine rotation about z, translation along z, translation along x and rotation about x in a homogeneous matrix. List matrices from base to tool. The rightmost acts first on a tool-frame column vector.</li>
+<li><strong>Check it</strong>　Exercise. For two 1 m planar links with joint angles 90° and −90°, the first points up and the second has global angle 0°. The tip reaches (1,1) m.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Set both joints to 45° and compose the transforms. How much extra horizontal reach would you predict by using 45° as the second link’s global angle?</p>
 <p><strong>Scope</strong>　Different frame assignments give different parameter tables. Align base and tool frames before comparing them.</p>
 </details>
@@ -3868,6 +3947,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

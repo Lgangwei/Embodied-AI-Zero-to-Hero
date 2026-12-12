@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Termination versus truncation</strong></p>
 <p>日志都写done，会把真正终止和外部超时混在一起。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2017 ↓</a>　<a href="../../../index_cn/#read-mdp-termination-truncation">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-mdp-termination-truncation">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：一步奖励1、γ=0.9、下一状态价值估计4。</li>
-<li>若成功后terminated，目标为1；若只是外部录制达到时限，目标为1+0.9×4=4.6。</li>
-<li>把二者都当终止会把截断样本目标从4.6误写成1。</li>
+<li>教学例：一步奖励1、γ=0.9、下一状态价值估计4。<br><span class="step-why">区分“任务已结束”和“录像到此为止”。是否还有后续奖励，取决于任务定义，不能只看记录长度。</span></li>
+<li>若成功后terminated，目标为1；若只是外部录制达到时限，目标为1+0.9×4=4.6。<br><span class="step-why">外部截断时任务仍可继续，故从最后一帧估计后续价值，折回当前为 0.9×4＝3.6。</span></li>
+<li>把二者都当终止会把截断样本目标从4.6误写成1。<br><span class="step-why">两种写法相差的 3.6 分正是被丢掉的未来价值。截断时应取最终观测，避免误用下一回合的初始观测。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3715,14 +3775,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2017</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/1712.00378">Time Limits in Reinforcement Learning ↗</a></p>
 <p><strong>原文看哪里</strong>　对照有限时域问题中的剩余时间与持续任务的采样时限，观察它们分别如何影响状态和价值更新。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　两段轨迹都在第 100 步结束。一段任务本来就只有 100 步，另一段只是采集器每 100 步重置一次。相同的结束位置对应不同的未来。</li>
+<li><strong>表示与假设</strong>　在有限时域任务里，剩余时间改变最优决策，把它纳入状态。持续任务中的采集截止只形成截断，保留重置前的最后观测。</li>
+<li><strong>方法如何运作</strong>　若任务真正终止，最后一步的价值目标只有即时奖励。若只是截断，则加上折扣因子 γ 乘末次观测的估计价值，保留未采集到的未来。</li>
+<li><strong>动手验证</strong>　算例 · 奖励为 1，γ = 0.9，末次观测的估计价值为 5。终止目标为 1，截断目标为 1 + 0.9 × 5 = 5.5。切勿用下一回合的初始观测代替。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>固定一步奖励 1 和后继价值 4。分别为倒计时任务和持续任务的采样截断计算目标，并说明哪一种需要剩余时间。</p></div>
 <p><strong>结论边界</strong>　超时标记本身不能确定该不该自举，要先说明优化的目标时域。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Compare time remaining in a finite-horizon task with a sampling limit in a continuing task. Trace their effects on state and value updates.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　Two traces stop at step 100. One task lasts exactly 100 steps, while the other collector simply resets every 100 steps. Their final positions can have different futures.</li>
+<li><strong>Representation</strong>　In a finite-horizon task, remaining time can change the best decision, so include it in state. For a continuing task, preserve the final observation before an artificial reset.</li>
+<li><strong>Method</strong>　At actual termination the last target is the immediate reward. At truncation add the discount factor γ times the estimated value of the final observation, accounting for the unseen future.</li>
+<li><strong>Check it</strong>　Example · With reward 1, γ = 0.9 and estimated final value 5, the terminal target is 1 and the truncated target is 1 + 0.9 × 5 = 5.5. Keep the reset observation out of this calculation.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　With reward 1 and next value 4, compute targets at a task deadline and a sampling cutoff. Which state representation needs time remaining?</p>
 <p><strong>Scope</strong>　A timeout flag alone cannot determine bootstrapping. Specify the objective horizon first.</p>
 </details>
@@ -3838,6 +3916,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

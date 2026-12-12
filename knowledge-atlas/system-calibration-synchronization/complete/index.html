@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3975,11 +4033,13 @@
 <li>标定应保留原分辨率、裁剪和缩放约定，不能只保存九个矩阵数字。</li>
 </ol>
 <h3 id="_7">手算或追踪一个例子<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学 K 的 fx=fy=500 px、cx=320 px、cy=240 px，图像坐标缩放 s=0.5。</li>
-<li>新内参为 fx=fy=250 px、cx=160 px、cy=120 px。</li>
-<li>归一化横坐标 X/Z=0.1 的点，从 u=370 px 变成 185 px，与图像横坐标缩半一致。</li>
+<li>教学 K 的 fx=fy=500 px、cx=320 px、cy=240 px，图像坐标缩放 s=0.5。<br><span class="step-why">这里按同一原点把图像横纵坐标都缩半，物体和相机没有移动，空间方向应保持不变。</span></li>
+<li>新内参为 fx=fy=250 px、cx=160 px、cy=120 px。<br><span class="step-why">将 u = fx·X/Z + cx 两边同时乘 0.5，可见焦距项和主点项都要乘 0.5。</span></li>
+<li>归一化横坐标 X/Z=0.1 的点，从 u=370 px 变成 185 px，与图像横坐标缩半一致。<br><span class="step-why">用新参数直接算 250 × 0.1 + 160，再与 370 ÷ 2 对照，检验缩放前后是否一致。</span></li>
 </ol>
+</div>
 <h3 id="_8">用图理解<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="缩放一半后的内参；窄屏可在图内横向滚动">
 <picture>
@@ -4055,11 +4115,13 @@
 <li>对这些差求均值可拟合平移；若要估计完整刚体变换，还需要合适分布的多个点或充分运动激励。</li>
 </ol>
 <h3 id="_13">手算或追踪一个例子<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学相机点为 (0,0)、(1,0)、(0,1) m；对应基座点为 (0.5,0.2)、(1.5,0.2)、(0.5,1.2) m。</li>
-<li>每对差都是 (0.5,0.2) m，均值也是该值。</li>
-<li>得到平移 t_BC=(0.5,0.2) m、残差为零；零残差只针对这个无噪声、已知旋转算例。</li>
+<li>教学相机点为 (0,0)、(1,0)、(0,1) m；对应基座点为 (0.5,0.2)、(1.5,0.2)、(0.5,1.2) m。<br><span class="step-why">先按同一实物点配对。这里两组坐标轴方向相同，位置差就能直接反映原点平移。</span></li>
+<li>每对差都是 (0.5,0.2) m，均值也是该值。<br><span class="step-why">依次做基座坐标减相机坐标，例如第二对算出 (1.5 − 1, 0.2 − 0)，再分轴求平均。</span></li>
+<li>得到平移 t_BC=(0.5,0.2) m、残差为零；零残差只针对这个无噪声、已知旋转算例。<br><span class="step-why">把平移加回第三个相机点，得到 (0.5,1.2)。与对应基座点相减，两轴残差都是零。</span></li>
 </ol>
+</div>
 <h3 id="_14">用图理解<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="逐对点比较得到平移；窄屏可在图内横向滚动">
 <picture>
@@ -4139,11 +4201,13 @@
 <li>残余时间差 Δt 在匀速近似下造成位置错配 vΔt；同步容差应由任务运动尺度决定。</li>
 </ol>
 <h3 id="_19">手算或追踪一个例子<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学相机在共同时间 100 ms 采集、160 ms 到达；编码器在 120 ms 采集、130 ms 到达。</li>
-<li>编码器虽然先到，实际采集却比图像晚 20 ms。</li>
-<li>若目标速度为 0.5 m/s，20 ms 对应 0.01 m 位移错配；不能把消息到达顺序当成场景顺序。</li>
+<li>教学相机在共同时间 100 ms 采集、160 ms 到达；编码器在 120 ms 采集、130 ms 到达。<br><span class="step-why">为每条消息画一条从采集到到达的线段，长度分别是 60 和 10 毫秒，说明两路传输延迟不同。</span></li>
+<li>编码器虽然先到，实际采集却比图像晚 20 ms。<br><span class="step-why">按采集时间做差是 120 − 100 = 20 毫秒。相机消息在路上多花的 50 毫秒改变了到达顺序。</span></li>
+<li>若目标速度为 0.5 m/s，20 ms 对应 0.01 m 位移错配；不能把消息到达顺序当成场景顺序。<br><span class="step-why">先把毫秒除以 1000 换为秒，再用速度乘这段时间。假设匀速时，错配相当于整整 1 厘米。</span></li>
 </ol>
+</div>
 <h3 id="_20">用图理解<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="采集到到达的延迟不同；窄屏可在图内横向滚动">
 <picture>
@@ -4210,11 +4274,13 @@
 <li>还需用未参与拟合的姿态、不同图像区域及已知物理尺度验证；训练重投影误差不能排除退化或尺度错误。</li>
 </ol>
 <h3 id="_25">手算或追踪一个例子<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学三个观测点为 (100,100)、(200,100)、(100,200) px；预测为 (101,100)、(200,102)、(98,200) px。</li>
-<li>每点欧氏残差分别为 1、2、2 px，平方和为 9 px²。</li>
-<li>以点数 3 为分母，RMS=√(9/3)=√3≈1.732 px；若改按 6 个坐标分量平均会得到约 1.225 px，定义不同。</li>
+<li>教学三个观测点为 (100,100)、(200,100)、(100,200) px；预测为 (101,100)、(200,102)、(98,200) px。<br><span class="step-why">按同一角点逐对做预测减观测，得到 (1,0)、(0,2)、(−2,0)，保留方向有助于排查系统偏差。</span></li>
+<li>每点欧氏残差分别为 1、2、2 px，平方和为 9 px²。<br><span class="step-why">每对横纵残差先平方再相加，三项为 1、4、4，左右相反的偏差就不会互相抵消。</span></li>
+<li>以点数 3 为分母，RMS=√(9/3)=√3≈1.732 px；若改按 6 个坐标分量平均会得到约 1.225 px，定义不同。<br><span class="step-why">按点平均得到每个二维误差向量的均方长度，按坐标平均则多除以 2，开方后相差 √2 倍。</span></li>
 </ol>
+</div>
 <h3 id="_26">用图理解<a class="headerlink" href="#_26" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="每点误差与明确分母的 RMS；窄屏可在图内横向滚动">
 <picture>
@@ -4367,6 +4433,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

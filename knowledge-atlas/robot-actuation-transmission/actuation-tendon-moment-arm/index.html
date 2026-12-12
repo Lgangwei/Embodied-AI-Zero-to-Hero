@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Tendon moment arms and underactuation</strong></p>
 <p>两个关节会动，不代表你能独立指定它们的力矩；同一根腱绳把它们耦合起来。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2013 ↓</a>　<a href="../../../index_cn/#read-actuation-tendon-moment-arm">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-actuation-tendon-moment-arm">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学 r1=0.01 m、r2=0.02 m，腱绳拉力 F=20 N。</li>
-<li>得到 τ1=0.2 N·m、τ2=0.4 N·m。</li>
-<li>要求 τ1=0.2 而 τ2=0，不能仅靠改变这一个 F 实现；需要其他驱动或约束作用。</li>
+<li>教学 r1=0.01 m、r2=0.02 m，腱绳拉力 F=20 N。<br><span class="step-why">同一根腱绳在本例两关节处张力相同，先把两个力臂换成 1 cm 和 2 cm，便于看出长度之比。</span></li>
+<li>得到 τ1=0.2 N·m、τ2=0.4 N·m。<br><span class="step-why">分别用米作单位算 0.01×20 和 0.02×20。相同拉力下，第二个力臂长一倍，力矩也是两倍。</span></li>
+<li>要求 τ1=0.2 而 τ2=0，不能仅靠改变这一个 F 实现；需要其他驱动或约束作用。<br><span class="step-why">要让第二项为零，因其力臂非零，只能令拉力为零。这样第一项也为零，与所需 0.2 N·m 冲突。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3737,14 +3797,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2013</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://doi.org/10.1177/0278364912468302">Decoupled torque control of tendon-driven fingers with tension management ↗</a></p>
 <p><strong>原文看哪里</strong>　对比 Robonaut 2 的腱空间与关节空间控制，沿张力分配步骤找出各条腱的上下界。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　一根手指由多条腱牵引。腱能拉却不能推，同一个关节力矩可能由多组张力实现。目标是跟踪力矩，同时避免某条腱松弛或超限。</li>
+<li><strong>表示与假设</strong>　用带正负号的力臂表示每条腱对关节的作用方向和大小。把各腱张力分别乘力臂再相加，就得到对应关节的合力矩。</li>
+<li><strong>方法如何运作</strong>　先由目标力矩求张力分配，再在不改变合力矩的冗余方向调节预紧，使张力满足可行上下界。反馈调节各执行器，检查关节间的耦合和张力跟踪。</li>
+<li><strong>动手验证</strong>　练习　一对拮抗腱的力臂分别为 +0.01 m 和 −0.01 m，目标为 0.04 N·m。张力 (4,0) N 与 (6,2) N 都满足力矩要求，若每条至少 2 N，只有后一组达标。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>用 20 N 张力和 1、2 cm 力臂画出两关节的力矩对。若只想改变第一个关节的力矩，单独调整这一条腱够吗？</p></div>
 <p><strong>结论边界</strong>　论文研究多腱系统。单腱练习只能展示耦合关系，不能体现多余驱动带来的分配自由度。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Compare tendon-space and joint-space control on Robonaut 2. Locate each tendon’s limits in the tension allocation step.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　Several tendons drive a finger. They pull in only one direction, and multiple tension patterns may produce the same joint torque. Track torque while preventing slack or excessive tension.</li>
+<li><strong>Representation</strong>　Signed moment arms encode the direction and leverage of each tendon. Multiply each tension by its arm and sum these contributions to obtain net torque at the joint.</li>
+<li><strong>Method</strong>　Allocate tensions for the target torque, then adjust preload in a redundant direction that preserves net torque to satisfy feasible tension bounds. Actuator feedback allows checks of coupling and tension tracking.</li>
+<li><strong>Check it</strong>　Exercise. Opposing moment arms are +0.01 m and −0.01 m, and target torque is 0.04 N·m. Both (4,0) N and (6,2) N work mechanically. Only the second meets a 2 N minimum on each tendon.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Plot the torque pair for 20 N tension and moment arms of 1 and 2 cm. Can this tendon alone change only the first joint torque?</p>
 <p><strong>Scope</strong>　The paper studies multiple tendons. A single-tendon exercise shows coupling but lacks the allocation freedom of a redundant drive.</p>
 </details>
@@ -3860,6 +3938,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3961,11 +4019,13 @@
 <li>状态是否足够取决于任务动力学；接触、执行器内部状态或延迟也可能需要加入。</li>
 </ol>
 <h3 id="_5">手算或追踪一个例子<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：两物体当前都在x=1 m，速度分别+0.5和−0.5 m/s，采样间隔1 s。</li>
-<li>按x下一步=x+vΔt，下一步位置分别为1.5和0.5 m。</li>
-<li>相同x却有两个不同下一步，说明仅用位置不是这个模型的充分状态。</li>
+<li>教学例：两物体当前都在x=1 m，速度分别+0.5和−0.5 m/s，采样间隔1 s。<br><span class="step-why">把两次观测的位置设成相同，速度方向相反，检验单看位置是否漏掉了预测所需的信息。</span></li>
+<li>按x下一步=x+vΔt，下一步位置分别为1.5和0.5 m。<br><span class="step-why">一秒内位移分别是正、负 0.5 米。用同一个起点加上带符号的位移，就会得到两个终点。</span></li>
+<li>相同x却有两个不同下一步，说明仅用位置不是这个模型的充分状态。<br><span class="step-why">如果知道前一帧，就能从位置变化推断方向。过去仍能改善预测，说明应把速度补进当前状态。</span></li>
 </ol>
+</div>
 <h3 id="_6">用图理解<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="同位置、不同未来；窄屏可在图内横向滚动">
 <picture>
@@ -4052,11 +4112,13 @@
 <li>行动可能改变状态；完整POMDP先通过转移预测，再用观测修正，不能只做静态分类。</li>
 </ol>
 <h3 id="_11">手算或追踪一个例子<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：门开先验0.5；传感器报告开，在门开时概率0.8，在门关时概率0.2。</li>
-<li>未归一化权重为0.5×0.8=0.4和0.5×0.2=0.1。</li>
-<li>后验门开概率0.4/(0.4+0.1)=0.8，仍保留0.2门关可能。</li>
+<li>教学例：门开先验0.5；传感器报告开，在门开时概率0.8，在门关时概率0.2。<br><span class="step-why">先区分“门真开着”和“读数显示开”。即使门关着，也有两成机会出现同一个读数。</span></li>
+<li>未归一化权重为0.5×0.8=0.4和0.5×0.2=0.1。<br><span class="step-why">把两种真实情况分别乘以对应的报告概率，得到“门开且报开”和“门关却报开”的联合概率。</span></li>
+<li>后验门开概率0.4/(0.4+0.1)=0.8，仍保留0.2门关可能。<br><span class="step-why">两项之和 0.5 是收到开门读数的总概率。在这些读数中，真正开门的比例为 0.4÷0.5。</span></li>
 </ol>
+</div>
 <h3 id="_12">用图理解<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="一次观测怎样改变信念；窄屏可在图内横向滚动">
 <picture>
@@ -4124,11 +4186,13 @@
 <li>奖励只是设计的代理目标，仍需独立任务成功与损伤指标检查。</li>
 </ol>
 <h3 id="_17">手算或追踪一个例子<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：两步任务，γ=0.9；方案A奖励[3,−5]，方案B奖励[0,4]。</li>
-<li>A回报3+0.9×(−5)=−1.5；B回报0+0.9×4=3.6。</li>
-<li>虽然A第一步分数更高，按给定长期目标应选B。</li>
+<li>教学例：两步任务，γ=0.9；方案A奖励[3,−5]，方案B奖励[0,4]。<br><span class="step-why">把即时奖励和下一步奖励分成两列，首列完整计入，第二列要乘折扣，损失也遵循同一规则。</span></li>
+<li>A回报3+0.9×(−5)=−1.5；B回报0+0.9×4=3.6。<br><span class="step-why">A 的第二笔折回后为 −4.5，已超过首步赚到的 3。B 首步为零，后续贡献了 3.6。</span></li>
+<li>虽然A第一步分数更高，按给定长期目标应选B。<br><span class="step-why">计算长期回报差 3.6−(−1.5)＝5.1 分，可以量化只按第一步决策会损失多少。</span></li>
 </ol>
+</div>
 <h3 id="_18">用图理解<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="两种方案的奖励与回报；窄屏可在图内横向滚动">
 <picture>
@@ -4200,11 +4264,13 @@
 <li>若任务本身是有限时域，剩余时间应纳入状态，并把期限结束按该任务定义处理。</li>
 </ol>
 <h3 id="_23">手算或追踪一个例子<a class="headerlink" href="#_23" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：一步奖励1、γ=0.9、下一状态价值估计4。</li>
-<li>若成功后terminated，目标为1；若只是外部录制达到时限，目标为1+0.9×4=4.6。</li>
-<li>把二者都当终止会把截断样本目标从4.6误写成1。</li>
+<li>教学例：一步奖励1、γ=0.9、下一状态价值估计4。<br><span class="step-why">区分“任务已结束”和“录像到此为止”。是否还有后续奖励，取决于任务定义，不能只看记录长度。</span></li>
+<li>若成功后terminated，目标为1；若只是外部录制达到时限，目标为1+0.9×4=4.6。<br><span class="step-why">外部截断时任务仍可继续，故从最后一帧估计后续价值，折回当前为 0.9×4＝3.6。</span></li>
+<li>把二者都当终止会把截断样本目标从4.6误写成1。<br><span class="step-why">两种写法相差的 3.6 分正是被丢掉的未来价值。截断时应取最终观测，避免误用下一回合的初始观测。</span></li>
 </ol>
+</div>
 <h3 id="_24">用图理解<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="同样停止循环，不同学习目标；窄屏可在图内横向滚动">
 <picture>
@@ -4327,6 +4393,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

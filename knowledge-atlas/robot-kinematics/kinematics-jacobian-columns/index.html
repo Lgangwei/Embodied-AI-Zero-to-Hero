@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Velocity Jacobian</strong></p>
 <p>你想让末端向左一点，需要知道每个关节转一点会让末端朝哪边移动。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 1985 ↓</a>　<a href="../../../index_cn/#read-kinematics-jacobian-columns">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-kinematics-jacobian-columns">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学 l1=1 m、l2=0.7 m，q1=0°、q2=90°，J=[[-0.7,-0.7],[1,0]] m/rad。</li>
-<li>输入 q̇=(0.1,0.2) rad/s，x 速度为 -0.7×0.1-0.7×0.2=-0.21 m/s。</li>
-<li>y 速度为 1×0.1+0×0.2=0.1 m/s，因此末端瞬时向左上方移动。</li>
+<li>教学 l1=1 m、l2=0.7 m，q1=0°、q2=90°，J=[[-0.7,-0.7],[1,0]] m/rad。<br><span class="step-why">末端相对两转轴的位置为 (1,0.7) 和 (0,0.7)。各自逆时针转 90°，得到雅可比矩阵的两列。</span></li>
+<li>输入 q̇=(0.1,0.2) rad/s，x 速度为 -0.7×0.1-0.7×0.2=-0.21 m/s。<br><span class="step-why">取矩阵第一行，分别乘两关节角速度。两个关节都使末端向左，贡献 −0.07 与 −0.14 m/s。</span></li>
+<li>y 速度为 1×0.1+0×0.2=0.1 m/s，因此末端瞬时向左上方移动。<br><span class="step-why">取第二行重复点乘。第二关节此刻只影响水平速度，因此竖直速度只由第一关节贡献。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3740,14 +3800,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　1985</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://doi.org/10.1177/027836498500400201">Manipulability of Robotic Mechanisms ↗</a></p>
 <p><strong>原文看哪里</strong>　从关节速度的单位球出发，观察雅可比映射如何把它变成末端速度椭球。最短轴指向最难运动的方向。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　同一机械臂在不同姿态下，末端朝各方向运动的难易程度不同。固定一个姿态，并约定关节速度向量的长度最多为 1。</li>
+<li><strong>表示与假设</strong>　允许的关节速度组成单位球。把每个速度向量乘当前姿态的雅可比矩阵 J，所得末端速度集合形成椭球，也可能退化成低维集合。</li>
+<li><strong>方法如何运作</strong>　椭球的半轴长度来自 J 的奇异值，最短轴对应最受限的方向。任务维数不超过关节数时，半轴长度之积等于 √det(JJᵀ)，是体积的比例因子。</li>
+<li><strong>动手验证</strong>　练习　二维半轴为 2 和 0.5 时，乘积为 1，与两轴都为 1 时相同。比较最短轴，就能看出两种姿态的方向差异。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>在直角构型中，每次只让一个关节以 1 rad/s 转动。画出两个末端速度向量，再与雅可比的两列逐一核对。</p></div>
 <p><strong>结论边界</strong>　可操作度描述当前姿态的局部运动能力。目标位置能否到达还取决于整条运动链及关节限制。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Trace how the Jacobian maps a unit ball of joint velocities into an end-effector velocity ellipsoid. Inspect its shortest axis.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　Tool motion is easier in some directions than others, depending on posture. Fix a posture and bound the joint-rate vector’s norm by one.</li>
+<li><strong>Representation</strong>　Allowed joint rates fill a unit ball. Applying the posture-dependent Jacobian J to each rate maps it to a tool velocity ellipsoid that can collapse to a lower-dimensional set.</li>
+<li><strong>Method</strong>　The singular values of J give semiaxis lengths, and the shortest axis is the most restricted direction. With no more task dimensions than joints, their product √det(JJᵀ) scales the volume.</li>
+<li><strong>Check it</strong>　Exercise. Semiaxes 2 and 0.5 have product 1, the same as two unit semiaxes. Compare shortest axes to reveal the directional difference hidden by this scalar.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　At the right-angle pose, turn one joint at a time at 1 rad/s. Sketch the tip velocities and match them to the two Jacobian columns.</p>
 <p><strong>Scope</strong>　Manipulability is local to a posture. Global reachability also depends on the chain and joint limits.</p>
 </details>
@@ -3863,6 +3941,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

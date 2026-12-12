@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Watchdog and fail-safe transition</strong></p>
 <p>最后一条前进命令不能在控制程序断联后无限持续。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2019 ↓</a>　<a href="../../../index_cn/#read-hardware-watchdog">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-hardware-watchdog">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学离线状态机：最后合法心跳t=1.00 s，测试阈值0.10 s，当前t=1.15 s。</li>
-<li>心跳年龄0.15 s，超过阈值0.05 s，应进入超时状态而不是保持执行授权。</li>
-<li>测试只验证状态转换；0.10 s不是任何真实机器人的推荐安全参数。</li>
+<li>教学离线状态机：最后合法心跳t=1.00 s，测试阈值0.10 s，当前t=1.15 s。<br><span class="step-why">只在离线示例里用同一个时钟标注最后合法消息和当前检查时刻。阈值描述容许的最大消息年龄。</span></li>
+<li>心跳年龄0.15 s，超过阈值0.05 s，应进入超时状态而不是保持执行授权。<br><span class="step-why">用当前时刻减最后合法时刻得 0.15 s，再减阈值得 0.05 s。第一个差是年龄，第二个差是超过的时长。</span></li>
+<li>测试只验证状态转换；0.10 s不是任何真实机器人的推荐安全参数。<br><span class="step-why">写测试时可再构造早于、等于和晚于阈值的三个输入，核对边界处的比较符号是否符合离线协议。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3745,14 +3805,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2019</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/1904.12901">Challenges of Real-World Reinforcement Learning ↗</a></p>
 <p><strong>原文看哪里</strong>　区分感知延迟、动作延迟和环境变化，再检查评估指标有没有体现长尾行为和约束违反。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　离线得分很高，部署会遇到哪些新条件？把可用数据、可观察状态、延时和代价列成任务约束。</li>
+<li><strong>表示与假设</strong>　把感知滞后、执行滞后与部分可观测性分开。前两者改变信息或动作生效的时刻，后者会让不同状态看起来相同。</li>
+<li><strong>方法如何运作</strong>　沿论文的问题分类设计对照，先在基准条件测量，再逐项加入限制，同时记录回报分布、约束违反和交互开销。</li>
+<li><strong>动手验证</strong>　练习让模拟器分别晚一帧提供观测和晚一帧应用命令。比较两条时序记录，定位哪一项变旧。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>对照两段模拟日志，一段物体未被抓住，另一段观测或命令已过期。写出区分任务失败和通信失效需要的时间戳。</p></div>
 <p><strong>结论边界</strong>　论文列出真实系统面临的问题。本课的日志检查只用于分析模拟事件。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Separate sensing delays, actuation delays and environment changes. Check which metrics expose tail behavior and violations.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　What deployment conditions can an offline score miss? List data, observable state, delays and costs as task constraints.</li>
+<li><strong>Representation</strong>　Distinguish delayed sensing, delayed actuation and partial observability. Delays shift events in time, while missing information can make different states look identical.</li>
+<li><strong>Method</strong>　Use the paper’s challenge categories to design comparisons. Add one restriction at a time and log returns, constraint violations and interaction cost.</li>
+<li><strong>Check it</strong>　Exercise. Delay observations by one frame in one simulation and actions by one frame in another. Compare timestamps to identify which quantity becomes stale.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Compare a missed grasp with a stale observation or command in simulated logs. Which timestamps distinguish task failure from a communication fault?</p>
 <p><strong>Scope</strong>　The paper frames real-world challenges. The log exercise below is limited to simulated events.</p>
 </details>
@@ -3869,6 +3947,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

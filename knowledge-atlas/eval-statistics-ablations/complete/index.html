@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4143,11 +4201,13 @@
 <li>按对象、场景或种子聚类的数据应保留层级，必要时按独立组重采样。</li>
 </ol>
 <h3 id="_7">手算或追踪一个例子<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学记录10个回合，每回合100帧，其中8回合成功。</li>
-<li>正确回合成功率8/10=80%；1000帧不提供1000次独立任务尝试。</li>
-<li>把成功回合每帧都标成功虽仍得800/1000=80%，却把样本量虚增100倍并夸大确定性。</li>
+<li>教学记录10个回合，每回合100帧，其中8回合成功。<br><span class="step-why">先定评价单位。一次任务只有一个最终成败，连续拍 100 帧只是多次观测同一次尝试。</span></li>
+<li>正确回合成功率8/10=80%；1000帧不提供1000次独立任务尝试。<br><span class="step-why">分子计成功回合数，分母计尝试回合数。相邻帧共享同一初始情况和大部分轨迹，不能视为独立重复。</span></li>
+<li>把成功回合每帧都标成功虽仍得800/1000=80%，却把样本量虚增100倍并夸大确定性。<br><span class="step-why">此处每回合恰好等长，比值看起来没变。若失败回合更短，逐帧计数还会把成功率本身推高。</span></li>
 </ol>
+</div>
 <h3 id="_8">用图理解<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="相同数据的不同计数单位；窄屏可在图内横向滚动">
 <picture>
@@ -4215,11 +4275,13 @@
 <li>95%是名义置信水平，描述重复构造区间的约95%覆盖目标；有限n的实际覆盖率会随真实概率变化，并不严格恒定，更不是固定参数此刻有95%概率落在已算区间里。</li>
 </ol>
 <h3 id="_13">手算或追踪一个例子<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：k=8，n=10，p=0.8，z²=3.8416；分母D=1+3.8416/10=1.38416。</li>
-<li>中心=(0.8+3.8416/20)/D≈0.71674；半宽=1.96×√(0.8×0.2/10+3.8416/400)/D≈0.22658。</li>
-<li>区间约[0.490,0.943]；同法80/100约[0.711,0.867]，点估计相同但区间更窄。</li>
+<li>教学例：k=8，n=10，p=0.8，z²=3.8416；分母D=1+3.8416/10=1.38416。<br><span class="step-why">先用成功数除以总数得到样本比例。双侧 95% Wilson 区间用 z=1.96，所以 z 的平方是 3.8416。</span></li>
+<li>中心=(0.8+3.8416/20)/D≈0.71674；半宽=1.96×√(0.8×0.2/10+3.8416/400)/D≈0.22658。<br><span class="step-why">中心分子是 0.99208。根号内两项分别是 0.016 与 0.009604，相加后先开方，再乘 1.96 并除以 D。</span></li>
+<li>区间约[0.490,0.943]；同法80/100约[0.711,0.867]，点估计相同但区间更窄。<br><span class="step-why">下界用中心减半宽，上界用中心加半宽。扩大样本量时比例不变，根号内两项分别按 1/n 和 1/n² 缩小，所以 n 增大时区间收窄。</span></li>
 </ol>
+</div>
 <h3 id="_14">用图理解<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="同一80%的两条区间；窄屏可在图内横向滚动">
 <picture>
@@ -4296,11 +4358,13 @@
 <li>相同seed号码不自动保证相同状态，环境版本、随机源和初始化逻辑也需一致。</li>
 </ol>
 <h3 id="_19">手算或追踪一个例子<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学三组匹配任务得分：A=[0.2,0.5,0.8]，B=[0.3,0.6,0.9]。</li>
-<li>逐对B−A=[0.1,0.1,0.1]，平均改进0.1。</li>
-<li>三个点支持这三组的同向差异，但样本太少，不能据此宣布所有任务都提高0.1。</li>
+<li>教学三组匹配任务得分：A=[0.2,0.5,0.8]，B=[0.3,0.6,0.9]。<br><span class="step-why">每一列必须对应相同的任务条件或同一配对种子。先核对配对标识，不能按各自得分排序后凑对。</span></li>
+<li>逐对B−A=[0.1,0.1,0.1]，平均改进0.1。<br><span class="step-why">固定用 B 减 A，正数表示 B 更高。第一对是 0.3−0.2=0.1，三对差值之和 0.3 再除以 3。</span></li>
+<li>三个点支持这三组的同向差异，但样本太少，不能据此宣布所有任务都提高0.1。<br><span class="step-why">相同差值说明已观察的三对很一致。增加新任务和新种子，才能检验这个模式是否延续。</span></li>
 </ol>
+</div>
 <h3 id="_20">用图理解<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="配对线保留场景难度；窄屏可在图内横向滚动">
 <picture>
@@ -4387,11 +4451,13 @@
 <li>重复运行得到不确定性后再解释效果；改变参数量或预算的消融可能同时改变多个因素。</li>
 </ol>
 <h3 id="_25">手算或追踪一个例子<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：四个配置各评估100个独立回合，都关、只A、只B、全开分别成功50、60、55、80次，成功率为50%、60%、55%、80%。</li>
-<li>A在B关闭时增益10个百分点，在B打开时增益25个百分点。</li>
-<li>差中之差80−60−55+50=15个百分点，提示本例正交互，而不是简单10+5相加。</li>
+<li>教学例：四个配置各评估100个独立回合，都关、只A、只B、全开分别成功50、60、55、80次，成功率为50%、60%、55%、80%。<br><span class="step-why">用两行表示 B 的开关、两列表示 A 的开关。先把四种配置放在正确的格子里，防止跨条件比较。</span></li>
+<li>A在B关闭时增益10个百分点，在B打开时增益25个百分点。<br><span class="step-why">沿 B 关闭这行算 60−50，再沿 B 打开这行算 80−55。每次只有 A 发生变化。</span></li>
+<li>差中之差80−60−55+50=15个百分点，提示本例正交互，而不是简单10+5相加。<br><span class="step-why">把第二行的增益减第一行的增益得到 25−10=15。仅有主效应时会预期 50+10+5=65%，本例假设的数值比它高 15 个百分点。</span></li>
 </ol>
+</div>
 <h3 id="_26">用图理解<a class="headerlink" href="#_26" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="两模块的完整实验格；窄屏可在图内横向滚动">
 <picture>
@@ -4458,11 +4524,13 @@
 <li>预先定义比较集合并采用合适校正或独立确认集；Bonferroni把每项阈值分配为α/比较数。</li>
 </ol>
 <h3 id="_31">手算或追踪一个例子<a class="headerlink" href="#_31" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：20个真实无差异且相互独立的检验，每项假阳性概率0.05。</li>
-<li>至少一次假阳性的概率1−0.95²⁰≈0.6415，即64.15%。</li>
-<li>Bonferroni总体α=0.05时每项阈值0.05/20=0.0025；其上界控制不要求检验独立。</li>
+<li>教学例：20个真实无差异且相互独立的检验，每项假阳性概率0.05。<br><span class="step-why">先把单项误报概率转成不误报的概率，1−0.05=0.95。至少一次误报的反面是全部不误报。</span></li>
+<li>至少一次假阳性的概率1−0.95²⁰≈0.6415，即64.15%。<br><span class="step-why">独立条件下连乘 20 个 0.95 得约 0.3585。再用 1 减去它，得到至少一次误报的概率。</span></li>
+<li>Bonferroni总体α=0.05时每项阈值0.05/20=0.0025；其上界控制不要求检验独立。<br><span class="step-why">把总的误报预算均分给 20 项，各项上界相加不超过 0.05。这一步依赖并集上界，无需再假设独立。</span></li>
 </ol>
+</div>
 <h3 id="_32">用图理解<a class="headerlink" href="#_32" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="单次与20次择优的错误机会；窄屏可在图内横向滚动">
 <picture>
@@ -4526,11 +4594,13 @@
 <li>同时报告运行完成率与预算，让读者看到方法性能和工程可靠性两个维度。</li>
 </ol>
 <h3 id="_37">手算或追踪一个例子<a class="headerlink" href="#_37" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学安排5次训练，4次完成，合法得分[0.80,0.82,0.78,0.81]，另1次崩溃且分数null。</li>
-<li>已完成运行均分3.21/4=0.8025；运行完成率4/5=80%。</li>
-<li>应同时报告80.25%的条件均分与1次崩溃，不能声称5次平均80.25%，也不能把null改成0。</li>
+<li>教学安排5次训练，4次完成，合法得分[0.80,0.82,0.78,0.81]，另1次崩溃且分数null。<br><span class="step-why">给每次运行保留完成标志和得分两列。崩溃意味着未产生有效分数，零分则表示完成后得到了零。</span></li>
+<li>已完成运行均分3.21/4=0.8025；运行完成率4/5=80%。<br><span class="step-why">两个问题对应不同分母。平均得分只使用有定义的 4 次，完成率使用原计划的 5 次。</span></li>
+<li>应同时报告80.25%的条件均分与1次崩溃，不能声称5次平均80.25%，也不能把null改成0。<br><span class="step-why">若事前协议规定崩溃计惩罚分，可另按该规则报告。事后补零会改变原本要估计的量。</span></li>
 </ol>
+</div>
 <h3 id="_38">用图理解<a class="headerlink" href="#_38" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="分数与运行状态分别记录；窄屏可在图内横向滚动">
 <picture>
@@ -4693,6 +4763,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

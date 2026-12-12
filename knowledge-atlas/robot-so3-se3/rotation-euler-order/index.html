@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Euler angles and noncommutativity</strong></p>
 <p>同样两个 90°，先绕 x 再绕 z，与反过来做，最终朝向不同。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2017 ↓</a>　<a href="../../../index_cn/#read-rotation-euler-order">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-rotation-euler-order">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学测试向量 p=(1,0,0) m，两次旋转都是正 90°。</li>
-<li>先 Rx 后 Rz：p 先不变，再变成 (0,1,0) m。</li>
-<li>先 Rz 后 Rx：p 先到 (0,1,0)，再到 (0,0,1) m，证明顺序改变结果。</li>
+<li>教学测试向量 p=(1,0,0) m，两次旋转都是正 90°。<br><span class="step-why">固定世界坐标轴来描述两次旋转。用正 x 方向作测试，便于辨认每转一次后向量与哪根轴重合。</span></li>
+<li>先 Rx 后 Rz：p 先不变，再变成 (0,1,0) m。<br><span class="step-why">绕自身所在的 x 轴转不改变向量。再按右手定则绕正 z 轴转 90°，正 x 就对准正 y。</span></li>
+<li>先 Rz 后 Rx：p 先到 (0,1,0)，再到 (0,0,1) m，证明顺序改变结果。<br><span class="step-why">先转到正 y 后，向量已垂直于 x 轴。此时再绕正 x 转 90°，正 y 就会被带到正 z。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3715,14 +3775,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2017</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/1711.02508">Quaternion kinematics for the error-state Kalman filter ↗</a></p>
 <p><strong>原文看哪里</strong>　读第 2.3 节的旋转矩阵、第 2.4.6 节的双覆盖和第 2.7 节的球面插值。对照同一姿态的矩阵与四元数表示。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　连续两帧姿态由单位四元数给出。即使物体没有转动，四个分量也可能同时变号，直接计算分量差会制造虚假的大跳变。</li>
+<li><strong>表示与假设</strong>　采用标量在前的约定，绕单位轴 u 转 θ 时写作 (cos(θ/2), u sin(θ/2))。把角度再加一整圈会让四个分量一起反号，空间姿态却相同。</li>
+<li><strong>方法如何运作</strong>　若想沿最短弧插值，先算两四元数的点积。点积为负就把第二个取反，随后沿单位球面插值。若对齐后两者相同，直接保持姿态。</li>
+<li><strong>动手验证</strong>　练习　从 (1,0,0,0) 到 (−1,0,0,0)，点积为 −1。对齐后两端相同，而直接取分量均值会得到不能表示旋转的零向量。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>以固定世界轴作主动旋转，先绕 x 后绕 z 各转 90°。写出矩阵乘积，再交换顺序作用在单位 x 向量上，比较两个终点。</p></div>
 <p><strong>结论边界</strong>　先统一分量顺序、旋转方向和乘法约定。姿态插值描述几何路径，实际执行还要检查角速度和力矩。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Read §2.3 on rotation matrices, §2.4.6 on double coverage and §2.7 on spherical interpolation. Compare matrix and quaternion representations of the same orientation.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　Two successive orientations are unit quaternions. Even with no motion all four components can change sign, producing a spurious jump in component differences.</li>
+<li><strong>Representation</strong>　Using scalar-first notation, a rotation θ about unit axis u is (cos(θ/2), u sin(θ/2)). Adding a full turn flips all components while leaving the spatial orientation unchanged.</li>
+<li><strong>Method</strong>　For shortest-arc interpolation, compute the quaternion dot product. Negate the second quaternion if the dot product is negative, then interpolate on the unit sphere. Keep the pose fixed if aligned endpoints coincide.</li>
+<li><strong>Check it</strong>　Exercise. Endpoints (1,0,0,0) and (−1,0,0,0) have dot product −1. Sign alignment makes them identical. Their unadjusted component average is zero and cannot represent a rotation.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Use active rotations about fixed world axes. Rotate 90° about x and then z. Write the product and apply both orders to the unit x vector. Compare the endpoints.</p>
 <p><strong>Scope</strong>　Align component order, rotation direction and multiplication conventions first. Orientation interpolation describes geometry. Execution also requires angular-rate and torque checks.</p>
 </details>
@@ -3838,6 +3916,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Local minima and initialization</strong></p>
 <p>沿局部坡度改进，可能找不到需要先绕远的通道。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2014 ↓</a>　<a href="../../../index_cn/#read-planning-local-minima">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-planning-local-minima">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：起点S到终点G，中间有障碍；候选上绕初值代价6，下绕代价4。</li>
-<li>上绕局部优化收敛到5.5，下绕收敛到3.8；两个结果各自在本通道附近停止。</li>
-<li>只运行上绕不能宣称全局最优；比较两个可行解会选择3.8，但仍未排除其他通道。</li>
+<li>教学例：起点S到终点G，中间有障碍；候选上绕初值代价6，下绕代价4。<br><span class="step-why">先画出障碍上方和下方两个通道。切换通道可能需要大幅改变路径，局部小步调整未必做得到。</span></li>
+<li>上绕局部优化收敛到5.5，下绕收敛到3.8；两个结果各自在本通道附近停止。<br><span class="step-why">比较各自的起点和终值，上绕改善 0.5，下绕改善 0.2。改善更多的方案，最终代价也可能更高。</span></li>
+<li>只运行上绕不能宣称全局最优；比较两个可行解会选择3.8，但仍未排除其他通道。<br><span class="step-why">把各个初值求出的可行结果放在一起比较，得到的是已搜索范围内的最好结果，搜索范围决定了结论边界。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3745,14 +3805,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2014</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://doi.org/10.1177/0278364914528132">Motion planning with sequential convex optimization and convex collision checking ↗</a></p>
 <p><strong>原文看哪里</strong>　对照 TrajOpt 的顺序凸优化、逐步提高的碰撞罚项和连续时间碰撞检查，追踪一次局部轨迹修正。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机械臂的起点和终点都可行，中间却可能穿过障碍物。TrajOpt 从一条初始轨迹出发，调整沿途的一系列关节姿态。</li>
+<li><strong>表示与假设</strong>　用有符号距离描述间隙，距离低于要求时才产生碰撞罚项。围绕当前轨迹近似距离怎样随关节变化，限制每轮改动范围，让局部近似有意义。</li>
+<li><strong>方法如何运作</strong>　反复求解局部凸问题，用实际改善检验候选，必要时提高约束违反的代价。还要检查相邻姿态间扫过的区域，避免只测离散端点而漏掉碰撞。</li>
+<li><strong>动手验证</strong>　练习 · 在纸上画一条连接两个无碰撞端点的直线，把小障碍放在中点。增加一个绕行点，再检查两段路径的最小间隙。换初始路径比较局部解。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>分别以上绕和下绕路径初始化同一局部求解器，比较最终代价与最小间距。哪种差异需要更换初值来解释？</p></div>
 <p><strong>结论边界</strong>　局部求解可能依赖初值。最终轨迹仍需独立检查约束残差。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Trace a local TrajOpt update through sequential convex optimization, growing collision penalties and continuous-time collision checking.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　A robot arm can start and finish in free space while passing through an obstacle in between. TrajOpt starts with an initial path and adjusts its sequence of joint configurations.</li>
+<li><strong>Representation</strong>　Use signed distance for clearance and penalize shortfalls below a margin. Approximate how distance varies with joint changes near the current trajectory. Restrict each update so this approximation stays useful.</li>
+<li><strong>Method</strong>　Repeatedly solve local convex problems, check actual improvement and increase the cost of constraint violations when needed. Check swept motion between poses to catch collisions missed by endpoint tests.</li>
+<li><strong>Check it</strong>　Exercise. Draw a segment between two clear endpoints with an obstacle at its midpoint. Add a detour waypoint and check the minimum clearance along both segments. Compare solutions from different initial paths.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Initialize one local solver with paths above and below the obstacle. Compare cost and clearance and identify sensitivity to initialization.</p>
 <p><strong>Scope</strong>　Local optimization can depend on initialization. Verify final constraint residuals separately.</p>
 </details>
@@ -3869,6 +3947,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

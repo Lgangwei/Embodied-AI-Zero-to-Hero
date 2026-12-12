@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Acquisition time and synchronization</strong></p>
 <p>相机传输慢、编码器传输快，把最新消息直接拼在一起，可能拼出从未存在过的机器人状态。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2013 ↓</a>　<a href="../../../index_cn/#read-calibration-timestamp-alignment">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-calibration-timestamp-alignment">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学相机在共同时间 100 ms 采集、160 ms 到达；编码器在 120 ms 采集、130 ms 到达。</li>
-<li>编码器虽然先到，实际采集却比图像晚 20 ms。</li>
-<li>若目标速度为 0.5 m/s，20 ms 对应 0.01 m 位移错配；不能把消息到达顺序当成场景顺序。</li>
+<li>教学相机在共同时间 100 ms 采集、160 ms 到达；编码器在 120 ms 采集、130 ms 到达。<br><span class="step-why">为每条消息画一条从采集到到达的线段，长度分别是 60 和 10 毫秒，说明两路传输延迟不同。</span></li>
+<li>编码器虽然先到，实际采集却比图像晚 20 ms。<br><span class="step-why">按采集时间做差是 120 − 100 = 20 毫秒。相机消息在路上多花的 50 毫秒改变了到达顺序。</span></li>
+<li>若目标速度为 0.5 m/s，20 ms 对应 0.01 m 位移错配；不能把消息到达顺序当成场景顺序。<br><span class="step-why">先把毫秒除以 1000 换为秒，再用速度乘这段时间。假设匀速时，错配相当于整整 1 厘米。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3740,14 +3800,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2013</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://doi.org/10.1109/IROS.2013.6696514">Unified temporal and spatial calibration for multi-sensor systems ↗</a></p>
 <p><strong>原文看哪里</strong>　对比先估时间差再求外参与联合估计，观察连续时间轨迹怎样把不同时间戳的测量放进同一问题。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　两台传感器固定在同一平台，却可能有时钟偏差。平台转动时，两路观测对不齐，原因可能同时包含安装角度和采样时刻。</li>
+<li><strong>表示与假设</strong>　用连续时间样条表示平台姿态随时间的变化。选一路作时间基准，另一路时间戳 t 对应的姿态在 t + Δt 处查询，Δt 是待估偏移。</li>
+<li><strong>方法如何运作</strong>　将该时刻的平台姿态与固定外参组合，预测各路读数。联合调整轨迹、外参和时间差，让各传感器预测值与测量值的残差一起减小。</li>
+<li><strong>动手验证</strong>　算例 · 匀速转动 90°/s 时，晚 10 ms 相当于多转 0.9°。再把速度翻倍，时间偏差引起的角差也翻倍，固定安装角则不变。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>按到达时刻与采集时刻分别排列相机和编码器数据，写出两种排序下的时间差与符号。哪一组时间应进入轨迹插值？</p></div>
 <p><strong>结论边界</strong>　联合优化仍需足够丰富的运动。静止时，改变时间偏移可能完全不改变预测。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Compare sequential and joint estimation of time offsets and extrinsics. Trace how a continuous-time trajectory connects measurements stamped at different times.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　Two sensors share a rigid mount but may have different clock offsets. During a turn, both mounting angle and sample time can cause disagreement.</li>
+<li><strong>Representation</strong>　Represent the platform pose as a continuous-time spline. Fix one clock as the reference and evaluate the other stream at t + Δt, where Δt is the unknown offset.</li>
+<li><strong>Method</strong>　Compose the platform pose with the rigid sensor transform to predict measurements. Fit the trajectory, extrinsics and clock offset jointly against the sensor residuals.</li>
+<li><strong>Check it</strong>　Example · At 90°/s a 10 ms delay adds 0.9°. Double the turning rate. The timing effect doubles while a fixed mounting angle stays constant.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Order camera and encoder readings by arrival and then capture time. Compute both signed offsets. Which timestamps belong in trajectory interpolation?</p>
 <p><strong>Scope</strong>　Joint estimation still requires informative motion. At rest, changing the time offset may leave predictions identical.</p>
 </details>
@@ -3863,6 +3941,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

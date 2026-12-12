@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3961,11 +4019,13 @@
 <li>标量位置方差 P 用 m²；若独立过程噪声方差为 Q，则本简化模型 P−=P+Q。</li>
 </ol>
 <h3 id="_6">手算或追踪一个例子<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学输入 x=1 m、v=0.2 m/s、Δt=0.5 s，P=0.01 m²、Q=0.0025 m²。</li>
-<li>计算位移 0.2×0.5=0.1 m，预测位置为 1.1 m。</li>
-<li>预测方差为 0.0125 m²；标准差约 0.112 m，说明等待新观测时不确定性增大。</li>
+<li>教学输入 x=1 m、v=0.2 m/s、Δt=0.5 s，P=0.01 m²、Q=0.0025 m²。<br><span class="step-why">P 记录上次位置估计的方差，Q 记录这段预测新增的过程噪声方差，两者都用平方米。</span></li>
+<li>计算位移 0.2×0.5=0.1 m，预测位置为 1.1 m。<br><span class="step-why">匀速模型假设这半秒内速度不变。把新增的 0.1 米加到原位置，得到测量到来前的预测。</span></li>
+<li>预测方差为 0.0125 m²；标准差约 0.112 m，说明等待新观测时不确定性增大。<br><span class="step-why">假设新增噪声与原误差独立，方差相加为 0.01 + 0.0025，开方后才回到米这一单位。</span></li>
 </ol>
+</div>
 <h3 id="_7">用图理解<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="匀速模型的预测位置；窄屏可在图内横向滚动">
 <picture>
@@ -4037,11 +4097,13 @@
 <li>r²/S 是无量纲归一化创新平方；阈值应来自噪声假设与误报预算，不能任意指定为安全保证。</li>
 </ol>
 <h3 id="_12">手算或追踪一个例子<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学输入 x−=1.1 m，P−=0.01 m²，R=0.03 m²；比较测量1.2 m和2.1 m。</li>
-<li>S=0.04 m²；两个创新量分别为0.1 m和1 m。</li>
-<li>归一化创新平方分别为0.25和25；第二个读数更不符合当前不确定性模型，应检查原因。</li>
+<li>教学输入 x−=1.1 m，P−=0.01 m²，R=0.03 m²；比较测量1.2 m和2.1 m。<br><span class="step-why">上标减号表示测量更新前的预测。P− 和 R 分别量化预测与测量的误差，先统一用方差比较。</span></li>
+<li>S=0.04 m²；两个创新量分别为0.1 m和1 m。<br><span class="step-why">测量减预测就是创新量。两种误差独立且直接测位置时，差值的方差是 0.01 + 0.03。</span></li>
+<li>归一化创新平方分别为0.25和25；第二个读数更不符合当前不确定性模型，应检查原因。<br><span class="step-why">先开方得标准差 0.2 米。两个差值偏离预测 0.5 和 5 个标准差，再分别平方。</span></li>
 </ol>
+</div>
 <h3 id="_13">用图理解<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="同一预测下的两种创新；窄屏可在图内横向滚动">
 <picture>
@@ -4105,11 +4167,14 @@
 <li>后验方差 P+=(1−K)P−；多维系统需矩阵公式，不能逐项任意平均。</li>
 </ol>
 <h3 id="_18">手算或追踪一个例子<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="estimate-kalman-gain">
+<p><img alt="卡尔曼增益：该信测量多少 · 分步示意" src="../../../assets/step-scenes/estimate-kalman-gain.gif" /></p>
 <ol>
-<li>教学输入预测1 m、P−=0.04 m²，测量1.3 m、R=0.01 m²。</li>
-<li>K=0.04/0.05=0.8，创新量0.3 m，修正量0.24 m。</li>
-<li>融合位置1.24 m，P+=0.008 m²；它更靠近较精确的测量。</li>
+<li>教学输入预测1 m、P−=0.04 m²，测量1.3 m、R=0.01 m²。<br><span class="step-why">先把两种方差开方，预测标准差为 0.2 米，测量为 0.1 米，可预期更新时更相信测量。</span></li>
+<li>K=0.04/0.05=0.8，创新量0.3 m，修正量0.24 m。<br><span class="step-why">分母是两种方差之和。增益 0.8 表示从预测位置朝测量位置走完差距的八成。</span></li>
+<li>融合位置1.24 m，P+=0.008 m²；它更靠近较精确的测量。<br><span class="step-why">位置加上修正量，方差则乘剩余比例 1 − 0.8。用 0.04 × 0.2 核对更新后的方差。</span></li>
 </ol>
+</div>
 <h3 id="_19">用图理解<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="从预测移向测量；窄屏可在图内横向滚动">
 <picture>
@@ -4177,11 +4242,13 @@
 <li>把两个时刻的信息堆叠；两行独立时能在无噪声模型中解出两个初始未知量。</li>
 </ol>
 <h3 id="_24">手算或追踪一个例子<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学观测为t=0时位置2 m、t=1 s时位置2.5 m。</li>
-<li>由第一行得x=2 m；第二行给出2+v×1=2.5。</li>
-<li>得到v=0.5 m/s；若两次测量都在t=0，重复行不能提供速度信息。</li>
+<li>教学观测为t=0时位置2 m、t=1 s时位置2.5 m。<br><span class="step-why">把初始位置与恒定速度当成两个未知量，两个不同时刻的观测可以各提供一个方程。</span></li>
+<li>由第一行得x=2 m；第二行给出2+v×1=2.5。<br><span class="step-why">按匀速模型写出位置 = 初始位置 + 速度 × 时间。第一行的时间为零，速度项消失，便能先求初始位置。</span></li>
+<li>得到v=0.5 m/s；若两次测量都在t=0，重复行不能提供速度信息。<br><span class="step-why">用两次位置之差除以时间差即可求速度。若时刻相同，分母为零，速度也就无法确定。</span></li>
 </ol>
+</div>
 <h3 id="_25">用图理解<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="两时刻的位置测量关系；窄屏可在图内横向滚动">
 <picture>
@@ -4329,6 +4396,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

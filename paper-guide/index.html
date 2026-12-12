@@ -13,7 +13,7 @@
         <link rel="canonical" href="https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/paper-guide/">
       
       
-        <link rel="prev" href="..">
+        <link rel="prev" href="../step-lab-en/">
       
       
         <link rel="next" href="../paper-guide-en/">
@@ -74,6 +74,8 @@
       <link rel="stylesheet" href="../stylesheets/figure-player.css">
     
       <link rel="stylesheet" href="../stylesheets/paper-map.css">
+    
+      <link rel="stylesheet" href="../stylesheets/teaching-steps.css">
     
       <link rel="stylesheet" href="../stylesheets/learning-shell.css">
     
@@ -542,6 +544,62 @@
     
   
     English home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
   
 
     
@@ -1868,10 +1926,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="">
             
   
   
@@ -1889,8 +1947,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -5903,6 +5961,7 @@
 <p><a href="../index_cn/">← 知识地图</a>　<a href="../paper-guide-en/">English</a></p>
 <p>覆盖 45 章、203 个知识点与 47 个实战专题。按题名去重共 108 篇。先选问题，再看原文如何设计方法、检验结果。</p>
 <p>年份按所链论文的出版年或 arXiv 首次提交年标注。预印本日期不代表会议录用。迁移练习由课程设计。</p>
+<p><a href="https://github.com/Lgangwei/Embodied-AI-Paper-Analysis/blob/main/README.zh-CN.md">检索更多论文 ↗</a></p>
 <div class="paper-search" hidden data-locale="zh"><input type="search" aria-label="筛选论文" placeholder="搜知识点或论文，如 SPIDER、接触、OpenVLA"><button type="button">清空</button><span role="status"></span></div>
 
 <p><a href="#papers-stage-0">L0 入门与工具</a>　<a href="#papers-stage-1">L1 数学模型</a>　<a href="#papers-stage-2">L2 机器人闭环</a>　<a href="#papers-stage-3">L3 数据与学习</a>　<a href="#papers-stage-4">L4 任务智能</a>　<a href="#papers-stage-5">L5 证据与部署</a>　<a href="#papers-practice">实战与科研</a></p>
@@ -5915,6 +5974,15 @@
 <div class="paper-entry">
 <p><strong>2020</strong> · <a href="https://arxiv.org/abs/2006.10256">Array Programming with NumPy ↗</a></p>
 <p>沿图 1a、1b、1e、1f 看同一块内存如何被解释、切片、广播和按轴汇总。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　关节日志一行对应一个时刻、一列对应一个关节。怎样一次修正每个关节的零偏，并保留时间顺序？</li>
+<li><strong>表示与假设</strong>　数组用形状记录各轴长度，用步长记录沿某轴移动一格要跳过多少字节。普通切片可以只改这些描述，共用原数据。</li>
+<li><strong>方法如何运作</strong>　把长度等于列数的偏置向量对齐到最后一轴，广播让各行减去同一个向量。再沿第 0 轴求平均，就把多个时刻压成每个关节一个数。</li>
+<li><strong>动手验证</strong>　练习　两行读数为 (2,5)、(4,9)，偏置为 (1,2)。修正后两行为 (1,3)、(3,7)，逐列均值为 (2,5)。换成逐行求均值，会得到什么？</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　论文解释数组运算。关节顺序、时间轴和深度单位由具体数据接口规定。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 4</summary>
@@ -5931,6 +5999,15 @@
 <div class="paper-entry">
 <p><strong>2024</strong> · <a href="https://arxiv.org/abs/2407.17032">Gymnasium: A Standard Interface for Reinforcement Learning Environments ↗</a></p>
 <p>从环境接口示例追踪 reset、step、观测空间和动作空间。先标出每个调用的输入，再标出返回结果。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　一套策略要在多种仿真环境中反复试验。它需要知道观测是什么、能发哪些动作，以及何时开始下一回合。</li>
+<li><strong>表示与假设</strong>　先用观测空间和动作空间说明形状、类型与取值范围。调用 reset 得到初始观测和附加信息，再把观测交给策略。</li>
+<li><strong>方法如何运作</strong>　策略返回动作，step 推进环境，返回新观测、奖励、任务终止标志、外部截断标志和附加信息。任一标志成立就结束这次采集，保留两者供学习时区分。</li>
+<li><strong>动手验证</strong>　练习　一次到达目标，一次因外部步数上限提前停止。两次都要重新开始，但后一种情况可能仍需用最后观测估计未来回报。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　空间能描述可接受的数据范围。物理单位、采样周期和执行含义还要查具体环境。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -5941,6 +6018,15 @@
 <div class="paper-entry">
 <p><strong>2022</strong> · <a href="https://arxiv.org/abs/2211.07752">Robot Operating System 2: Design, Architecture, and Uses In The Wild ↗</a></p>
 <p>从 ROS 2 的模块化架构中选一条感知到决策的消息链，找出生产观测和消费观测的两个组件。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　相机不断采图，识别器和记录器都需要这些图。怎样让它们独立运行，又能识别彼此发送的数据？</li>
+<li><strong>表示与假设</strong>　把组件拆成节点，约定话题名称和消息类型。相机在话题上发布图像，两个消费者分别订阅，因此相机不用逐个调用它们。</li>
+<li><strong>方法如何运作</strong>　常用的 DDS 中间件会发现通信端点并检查服务质量配置是否相容。匹配后，订阅端通过回调处理到达的图像，回调执行还要等调度。</li>
+<li><strong>动手验证</strong>　练习　在仿真图像中加入序号，放慢记录器，分别记录两个订阅者收到的序号和处理时间。序号缺口与处理积压是两种不同现象。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　本课约定的字段校验和配置优先级是示例，部署时要以节点的真实接口为准。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -5955,6 +6041,15 @@
 <div class="paper-entry">
 <p><strong>2020</strong> · <a href="https://arxiv.org/abs/2003.12206">Improving Reproducibility in Machine Learning Research (A Report from the NeurIPS 2019 Reproducibility Program) ↗</a></p>
 <p>查找论文中的可复现性清单，分别标出复用代码、确认数据和解释实验结果所需的信息。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　读到一张模型排名表，另一个团队能否按相同条件得到可比较的结果？先明确要核查的是哪一行、哪个指标。</li>
+<li><strong>表示与假设</strong>　从该指标往回追，列出数据来源和划分、预处理、模型配置、训练预算及评估方式。每项都应能定位到论文、代码或运行记录。</li>
+<li><strong>方法如何运作</strong>　这项计划把论文清单、代码提交政策和独立复现挑战结合起来。清单提示缺失信息，代码展示实现，独立复跑暴露文字与实现之间的差异。</li>
+<li><strong>动手验证</strong>　练习　让同伴只看你给的记录复算验证集准确率。如果两人分母不同，先核查过滤规则和样本清单，再比较训练方法。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　清单帮助披露实验条件。哈希值、记录格式和数值容差是本课选择的实现。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 3</summary>
@@ -5966,6 +6061,15 @@
 <div class="paper-entry">
 <p><strong>2017</strong> · <a href="https://arxiv.org/abs/1709.06560">Deep Reinforcement Learning that Matters ↗</a></p>
 <p>比较文中不同随机种子和超参数下的强化学习结果，区分训练波动和算法差异。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　两条强化学习曲线一高一低，差距可能来自算法、初始化或调参。比较前先固定环境版本、交互预算和回报定义。</li>
+<li><strong>表示与假设</strong>　把一次独立训练视为一个样本，记录它的随机种子和超参数。一次训练产生的相邻检查点彼此相关，不能代替多次独立训练。</li>
+<li><strong>方法如何运作</strong>　对每种配置重复训练，按相同交互步数对齐评估。先看同一算法各次运行的分散程度，再把这种波动与算法间差距比较。</li>
+<li><strong>动手验证</strong>　练习　两组回报分别为 (10,10,10) 与 (1,1,28)。两组均值都是 10，若只展示最好的一次，结论会怎样改变？</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　文中任务的方差不能直接用来确定另一个机器人任务需要多少次重复。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -5983,6 +6087,15 @@
 <div class="paper-entry">
 <p><strong>1987</strong> · <a href="https://khatib.stanford.edu/publications/pdfs/Khatib_1987_RA.pdf">A Unified Approach for Motion and Force Control of Robot Manipulators: The Operational Space Formulation ↗</a></p>
 <p>找出关节速度到末端速度、末端力到关节力矩的两条映射。用瞬时功率相等解释为什么第二条映射出现转置。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　想让末端沿指定方向运动，并在接触方向施力。任务用末端坐标描述，电机却接受各关节力矩，因此需要双向联系两套量。</li>
+<li><strong>表示与假设</strong>　在当前姿态，雅可比矩阵 J 把关节速度 q̇ 映为末端速度 v，即 v = Jq̇。给定同一坐标系中的末端广义力 F，瞬时功率为 Fᵀv。</li>
+<li><strong>方法如何运作</strong>　代入速度关系，FᵀJq̇ = (JᵀF)ᵀq̇，因此实现该广义力的关节力矩项为 JᵀF。完整控制还要根据末端等效惯性和动力学补偿确定 F。</li>
+<li><strong>动手验证</strong>　练习　单关节垂直力臂 0.2 m，转速 1 rad/s，末端沿切向施力 5 N。末端功率 5×0.2 = 1 W，关节功率也是 1 N·m × 1 rad/s = 1 W。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　本课的二维向量只隔离一种几何关系。完整的操作空间控制还涉及惯性和约束。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 5</summary>
@@ -5996,6 +6109,15 @@
 <div class="paper-entry">
 <p><strong>1970</strong> · <a href="https://people.duke.edu/~hpgavin/SystemID/References/Golub%2BReinsch-NM-1970.pdf">Singular Value Decomposition and Least Squares Solutions ↗</a></p>
 <p>先看奇异值分解，再读最小二乘解的构造。跟踪观测在各个奇异方向上的分量如何进入解。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　多次测量组成方程 Ax ≈ b。A 描述未知量 x 怎样产生读数 b，测量有误差时，目标是让预测与实测的平方差之和最小。</li>
+<li><strong>表示与假设</strong>　先用正交反射把 A 化为双对角形式，再用 QR 迭代求出奇异值。最终 A = UΣVᵀ，U、V 分别给出输出与输入方向，Σ 记录各方向的增益。</li>
+<li><strong>方法如何运作</strong>　把 b 投影到 U 的各方向，沿非零奇异值方向除以对应增益，再用 V 变回原坐标。零增益方向对读数没有影响，取零可得最小范数解。</li>
+<li><strong>动手验证</strong>　练习　若两个方向的增益为 2 和 0.01，读数为 (4,0.03)，解是 (2,3)。第二个读数加 0.01，解的第二项就从 3 变到 4。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　线性残差与机器人任务误差之间需要明确的模型。数值秩还取决于尺度和容差。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 3</summary>
@@ -6011,6 +6133,15 @@
 <div class="paper-entry">
 <p><strong>1960</strong> · <a href="https://doi.org/10.1115/1.3662552">A New Approach to Linear Filtering and Prediction Problems ↗</a></p>
 <p>关注估计误差协方差的递推，以及它怎样参与决定滤波系数。区分状态估计值与对误差大小的描述。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机器人里程计预测的位置与新测量不一致。在线性模型下，已知过程和测量噪声的协方差，怎样根据可靠程度融合两者？</li>
+<li><strong>表示与假设</strong>　用运动模型推进上一次的状态估计，同时传播误差协方差并加入过程噪声。得到预测位置与它的不确定性，两者分别记录。</li>
+<li><strong>方法如何运作</strong>　简化为直接测位置、预测误差与测量噪声独立的标量例子。若预测方差为 P、测量噪声方差为 R，增益 K = P/(P+R)，用 K 乘测量与预测之差修正位置。</li>
+<li><strong>动手验证</strong>　练习　预测 2 m，测量 3 m，P = 4 m²、R = 1 m²，融合得 2.8 m，更新方差为 (1−K)P = 0.8 m²。交换 P 与 R，再看结果靠近谁。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　滤波推导依赖系统与噪声模型。只有样本均值和方差还不足以选择实际传感器。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -6021,6 +6152,15 @@
 <div class="paper-entry">
 <p><strong>1989</strong> · <a href="https://doi.org/10.1109/2.30720">Using Occupancy Grids for Mobile Robot Perception and Navigation ↗</a></p>
 <p>跟踪一格地图的占用概率如何随测距证据更新，区分观测的似然与更新后的占用概率。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　测距传感器给出到障碍物的距离，但机器人规划需要知道哪些位置可能被占据。给定传感器位姿，把地图切成小格。</li>
+<li><strong>表示与假设</strong>　每格保留占用概率。根据传感器模型，射线到命中点之前的格通常得到空闲证据，终点附近得到占用证据，后方被遮挡的格缺少新证据。</li>
+<li><strong>方法如何运作</strong>　对一格比较两种假设下出现该读数的可能性。把占用与空闲的先验概率分别乘相应似然，再除以两项之和，得到更新后的概率。</li>
+<li><strong>动手验证</strong>　练习　先验各为 0.5，读数在占用与空闲时的似然分别为 0.8 和 0.2。更新后的占用概率为 0.4/(0.4+0.1) = 0.8，未观测的格仍保留原值。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　本课的故障报警是二元贝叶斯推断练习，没有沿用原论文的传感器参数。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6030,6 +6170,15 @@
 <div class="paper-entry">
 <p><strong>1927</strong> · <a href="https://doi.org/10.1080/01621459.1927.10502953">Probable Inference, the Law of Succession, and Statistical Inference ↗</a></p>
 <p>阅读对二项比例不确定性的处理，考察哪些候选成功概率与观测次数相容，再看区间的上下限。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机器人抓取 10 次成功 10 次，能否断言长期成功率为 100%？先假设各次独立且成功概率 p 固定，用成功次数除以试验次数 n 得样本比例。</li>
+<li><strong>表示与假设</strong>　先猜一个候选 p，再问观测比例离它有多远。候选 p 下比例的标准差为 √(p(1−p)/n)，波动大小随候选值而变。</li>
+<li><strong>方法如何运作</strong>　用常见的双侧 95% 近似，保留距离不超过 1.96 倍该标准差的候选值。把不等式平方、整理成关于 p 的二次式，两端的根给出 Wilson 区间。</li>
+<li><strong>动手验证</strong>　练习　全部成功时，下限简化为 n/(n+1.96²)。10 次全成约为 0.72，100 次全成约为 0.96。两组观测比例相同，区间宽度不同。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　在这里每次独立回合贡献一次成败观察。连续视频帧不能直接替代独立试验。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6043,6 +6192,15 @@
 <div class="paper-entry">
 <p><strong>2014</strong> · <a href="https://arxiv.org/abs/1412.6980">Adam: A Method for Stochastic Optimization ↗</a></p>
 <p>读算法 1，顺着梯度、一阶矩、二阶原始矩、偏差修正到参数更新，找出学习率乘在哪一步。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　小批量梯度会抖动，不同参数的梯度尺度也不同。Adam 为每个参数保存两份历史统计量，以调整这一步的更新幅度。</li>
+<li><strong>表示与假设</strong>　用梯度的指数移动平均 m 记录方向趋势，用梯度平方的指数移动平均 v 记录幅度。衰减系数 β₁、β₂ 分别决定两份历史保留多少。</li>
+<li><strong>方法如何运作</strong>　两者从零开始，第 t 步分别除以 1−β₁ᵗ 和 1−β₂ᵗ 得到修正值 M、V。设学习率为 α，ε 是防止除零的小常数，从参数中减去 αM/(√V+ε)。</li>
+<li><strong>动手验证</strong>　练习　第一步梯度为 2，取 β₁ = 0.9、β₂ = 0.999，则 m = 0.2、v = 0.004，修正后为 2 和 4。忽略很小的稳定项，参数减少约一个学习率。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　本课的固定步长梯度下降提供对照。Adam 还会利用历史梯度调节每个坐标的步幅。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6052,6 +6210,15 @@
 <div class="paper-entry">
 <p><strong>2020</strong> · <a href="https://web.stanford.edu/~boyd/papers/osqp.html">OSQP: An Operator Splitting Solver for Quadratic Programs ↗</a></p>
 <p>从凸二次目标和线性约束读起，找到原始与对偶残差的停止判据，以及判别不可行的条件。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　想让优化变量 x 尽量接近期望值，又要求线性组合 Ax 落在给定上下界之间。目标是凸二次函数，约束可能互相冲突。</li>
+<li><strong>表示与假设</strong>　引入辅助量 z 表示 Ax，把复杂问题拆成满足 z = Ax 的联系和逐项检查 z 上下界两部分。两份量暂时可以不一致。</li>
+<li><strong>方法如何运作</strong>　交替方向乘子法反复解线性系统、把更新后的辅助候选值投影回允许区间，再按不一致量更新乘子。检查原始残差和对偶残差，分别核对可行性与最优性条件。</li>
+<li><strong>动手验证</strong>　练习　最小化 (x−3)²，限定 0 ≤ x ≤ 2。解为 2。再尝试同时要求 x ≤ 2 且 x ≥ 3，区分不可行证书与仅仅达到迭代上限。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　求解状态针对写进模型的目标与约束。接触稳定性等未建模的要求仍要另行检查。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -6062,6 +6229,15 @@
 <div class="paper-entry">
 <p><strong>1970</strong> · <a href="https://www.stat.cmu.edu/technometrics/70-79/VOL-12-01/v1201055.pdf">Ridge Regression: Biased Estimation for Nonorthogonal Problems ↗</a></p>
 <p>看正规方程的对角线如何加入正数，再沿岭迹图跟踪回归系数对这一参数的敏感度。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　两个传感器的读数几乎同步变化，拟合时很难判断各自应分到多大系数。目标是在轻微数据扰动下仍能得到稳定预测。</li>
+<li><strong>表示与假设</strong>　把中心化、尺度可比的特征排成矩阵 X，目标值记为 y。若两列接近相同，一列系数增加、另一列减少，预测几乎不变。</li>
+<li><strong>方法如何运作</strong>　岭回归在残差平方和上加 k 倍的系数平方和，k 为正。正规方程中 XᵀX 的对角线上因此加 k，弱方向不再除以接近零的值，代价是引入偏差。</li>
+<li><strong>动手验证</strong>　练习　一个方向的特征值为 0.01，右侧投影为 0.02。无惩罚时系数为 2，取 k = 0.09 后降至 0.2。用留出误差检查收缩是否过强。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　参数收缩会引入偏差。一个标量例子只能展示权衡，不能确定新数据集的最佳惩罚强度。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6075,6 +6251,15 @@
 <div class="paper-entry">
 <p><strong>1991</strong> · <a href="https://docs.oracle.com/cd/E19059-01/stud.10/819-0499/ncg_goldberg.html">What Every Computer Scientist Should Know About Floating-Point Arithmetic ↗</a></p>
 <p>先读舍入误差，再看相消的例子，区分相减之前已丢失的有效位和相减后暴露出来的误差。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　两次测距十分接近，想通过相减求微小位移。浮点数只能存有限位有效数字，输入在相减前就可能已被舍入。</li>
+<li><strong>表示与假设</strong>　看清有效数字与数量级的分工。同样的有效位数下，大数附近两个可表示数的间距，通常比小数附近更大。</li>
+<li><strong>方法如何运作</strong>　相减抵消了前面相同的数字。原来相对大读数很小的舍入误差，此时可能占位移的大部分，即使相减本身精确也会如此。</li>
+<li><strong>动手验证</strong>　练习　模拟十进制四位有效数字。1.2344 与 1.2341 都舍入到 1.234，差变为 0，原差为 0.0003。改用五位后重算。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　此链接为经授权编辑的论文重印本。具体舍入结果还取决于精度、舍入模式和求值顺序。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -6085,6 +6270,15 @@
 <div class="paper-entry">
 <p><strong>1998</strong> · <a href="https://www.cs.cmu.edu/~baraff/papers/sig98.pdf">Large Steps in Cloth Simulation ↗</a></p>
 <p>看布料中的高刚度为什么限制时间步长，再追踪隐式积分如何把下一步状态的求解转为线性系统。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　布料拉伸时回复力很强，显式方法若跨步过大容易振荡。给定布料各顶点的位置、速度、质量和受力模型，怎样推进更长的一步？</li>
+<li><strong>表示与假设</strong>　把整块布的顶点位置和速度分别堆成向量。隐式更新按下一时刻的状态计算力，因此未知速度增量也出现在力的表达式里。</li>
+<li><strong>方法如何运作</strong>　在当前状态附近，用力对位置、速度的导数近似力的变化。把下一步位置写成速度的函数，整理为稀疏线性系统，再在约束下求出速度增量。</li>
+<li><strong>动手验证</strong>　练习　固定布的一角，比较两种时间步长在同一模拟时刻的顶点位置和振幅。大步长即使没有发散，也可能让摆动衰减得更快。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　论文求解布料动力学。本课用一阶衰减模型比较积分方法，步长边界仅针对给定方程和方法。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6094,6 +6288,15 @@
 <div class="paper-entry">
 <p><strong>1986</strong> · <a href="https://doi.org/10.1109/TSMC.1986.289285">Manipulator Inverse Kinematic Solutions Based on Vector Formulations and Damped Least-Squares Methods ↗</a></p>
 <p>找出末端跟踪误差与关节解大小之间的权衡。沿一个小奇异值方向考察加入阻尼后的变化。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机械臂接近伸直时，一个很小的末端修正也可能要求很大的关节变化。给定末端误差 e，先研究当前位置附近的一小步。</li>
+<li><strong>表示与假设</strong>　雅可比矩阵 J 把关节改变量 Δq 近似映成末端改变量。用 JΔq 与 e 的差衡量尚未补上的误差，再单独计算 Δq 的大小。</li>
+<li><strong>方法如何运作</strong>　同时压低误差平方和与 λ² 倍的关节改变量平方和。对增益为 σ 的奇异方向，求解系数从 1/σ 改为 σ/(σ²+λ²)，小增益引起的放大因此受限。</li>
+<li><strong>动手验证</strong>　练习　令 σ = 0.01、λ = 0.1，该方向误差为 0.02。直接求逆给出 2，阻尼解约 0.0198。代回 J 检查这一步还剩多少误差。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　阻尼可减弱近奇异方向的放大效应。具体的关节限速和碰撞条件仍需单独建模。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6107,6 +6310,15 @@
 <div class="paper-entry">
 <p><strong>2018</strong> · <a href="https://arxiv.org/abs/1812.01537">A micro Lie theory for state estimation in robotics ↗</a></p>
 <p>从附录 D 的 SE(3) 刚体运动入手，依次写出位姿、逆、复合和对点的作用。再把同一过程画成坐标系之间的箭头。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　相机看到一个抓取点，控制器需要它在机器人基座中的坐标。已知相机相对手腕、手腕相对基座的位姿，先写清每段的方向。</li>
+<li><strong>表示与假设</strong>　把刚体位姿记为 T = (R,t)。R 把坐标轴方向对齐，t 是源坐标系原点在目标系中的位置，点 p 的新坐标为 Rp+t。</li>
+<li><strong>方法如何运作</strong>　先用相机到手腕的变换，再用手腕到基座的变换。展开两次代入后，内层的平移也要被外层旋转，这就是位姿复合时不能直接加两段平移的原因。</li>
+<li><strong>动手验证</strong>　练习　点在手腕系为 (1,0,0) m，手腕到基座绕 z 轴正转 90° 后平移 (2,0,0) m，得 (2,1,0) m。减去平移再反向旋转，核对能否恢复原来的点。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　本课固定列向量，并把 T_AB 读作从 B 到 A。平面算例保留旋转与平移的顺序，省略三维中其余自由度。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 4</summary>
@@ -6123,6 +6335,15 @@
 <div class="paper-entry">
 <p><strong>2017</strong> · <a href="https://arxiv.org/abs/1711.02508">Quaternion kinematics for the error-state Kalman filter ↗</a></p>
 <p>读第 2.3 节的旋转矩阵、第 2.4.6 节的双覆盖和第 2.7 节的球面插值。对照同一姿态的矩阵与四元数表示。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　连续两帧姿态由单位四元数给出。即使物体没有转动，四个分量也可能同时变号，直接计算分量差会制造虚假的大跳变。</li>
+<li><strong>表示与假设</strong>　采用标量在前的约定，绕单位轴 u 转 θ 时写作 (cos(θ/2), u sin(θ/2))。把角度再加一整圈会让四个分量一起反号，空间姿态却相同。</li>
+<li><strong>方法如何运作</strong>　若想沿最短弧插值，先算两四元数的点积。点积为负就把第二个取反，随后沿单位球面插值。若对齐后两者相同，直接保持姿态。</li>
+<li><strong>动手验证</strong>　练习　从 (1,0,0,0) 到 (−1,0,0,0)，点积为 −1。对齐后两端相同，而直接取分量均值会得到不能表示旋转的零向量。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　先统一分量顺序、旋转方向和乘法约定。姿态插值描述几何路径，实际执行还要检查角速度和力矩。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 5</summary>
@@ -6144,6 +6365,15 @@
 <div class="paper-entry">
 <p><strong>1955</strong> · <a href="https://doi.org/10.1115/1.4011045">A Kinematic Notation for Lower-Pair Mechanisms Based on Matrices ↗</a></p>
 <p>沿相邻连杆的坐标系逐段跟踪矩阵乘积，找出转动关节的变量在哪一步进入末端位姿。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　一串关节角怎样决定机械臂末端的位置和朝向？先给每段连杆固定一个局部坐标系，明确基座与末端各是哪一端。</li>
+<li><strong>表示与假设</strong>　按经典 DH 约定，把相邻坐标系的关系拆成关节角 θ、沿关节轴的偏移 d、两轴间的公法线距离 a 和扭转角 α。转动关节改变 θ，移动关节改变 d。</li>
+<li><strong>方法如何运作</strong>　每段按绕 z 转、沿 z 移、沿 x 移、绕 x 转写成一个齐次矩阵。按从基座到末端的顺序列出矩阵乘积，作用在末端坐标列向量时从最右段开始。</li>
+<li><strong>动手验证</strong>　练习　两段平面杆各长 1 m，关节角依次为 90° 和 −90°。第一段朝上，第二段的全局角度为 0°，末端落在 (1,1) m。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　连杆坐标系的选取会改变参数表。比较两张表前，先统一基座与工具坐标系。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -6154,6 +6384,15 @@
 <div class="paper-entry">
 <p><strong>1985</strong> · <a href="https://doi.org/10.1177/027836498500400201">Manipulability of Robotic Mechanisms ↗</a></p>
 <p>从关节速度的单位球出发，观察雅可比映射如何把它变成末端速度椭球。最短轴指向最难运动的方向。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　同一机械臂在不同姿态下，末端朝各方向运动的难易程度不同。固定一个姿态，并约定关节速度向量的长度最多为 1。</li>
+<li><strong>表示与假设</strong>　允许的关节速度组成单位球。把每个速度向量乘当前姿态的雅可比矩阵 J，所得末端速度集合形成椭球，也可能退化成低维集合。</li>
+<li><strong>方法如何运作</strong>　椭球的半轴长度来自 J 的奇异值，最短轴对应最受限的方向。任务维数不超过关节数时，半轴长度之积等于 √det(JJᵀ)，是体积的比例因子。</li>
+<li><strong>动手验证</strong>　练习　二维半轴为 2 和 0.5 时，乘积为 1，与两轴都为 1 时相同。比较最短轴，就能看出两种姿态的方向差异。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　可操作度描述当前姿态的局部运动能力。目标位置能否到达还取决于整条运动链及关节限制。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -6168,6 +6407,15 @@
 <div class="paper-entry">
 <p><strong>1983</strong> · <a href="https://doi.org/10.1177/027836498300200102">The Calculation of Robot Dynamics Using Articulated-Body Inertias ↗</a></p>
 <p>跟踪给定驱动力后如何递推求加速度，留意远端连杆的惯性怎样传回近端关节。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　给定开链机械臂的当前位置、速度、各关节驱动力及连杆质量分布，目标是预测各关节此刻会产生多大加速度。</li>
+<li><strong>表示与假设</strong>　从基座向外计算各连杆的运动和由速度带来的已知项。对每个关节，远端连杆彼此还能运动，因此要计算关节约束下整段机构呈现的等效惯性。</li>
+<li><strong>方法如何运作</strong>　从末端向内递推，逐个消去远端关节的未知加速度，把等效惯性和力传回父连杆。再从基座向外，利用已知的父连杆加速度逐个解出关节加速度。</li>
+<li><strong>动手验证</strong>　练习　先退化为单个转动关节，忽略其他力矩。惯量 0.5 kg·m²，力矩 1 N·m，加速度应为 2 rad/s²。再加远端质量观察结果变化。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　递推求加速度和数值积分是两步。加速度求得准确，仍需检验步长对轨迹的影响。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -6178,6 +6426,15 @@
 <div class="paper-entry">
 <p><strong>2003</strong> · <a href="https://doi.org/10.1017/S0962492902000144">Geometric numerical integration illustrated by the Störmer–Verlet method ↗</a></p>
 <p>对照时间可逆性与辛结构两段，追踪长期能量误差为何可能保持有界。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　模拟无阻尼弹簧时，关心很多周期后轨迹是否持续漂移。先用单位质量、单位刚度的模型，让位置 q 产生回复力 −q，动量记为 p。</li>
+<li><strong>表示与假设</strong>　把一个时长 h 的步子拆成三段。先在旧位置用半步力更新动量，得到 pₕ = p − hq/2。此时位置还没有变。</li>
+<li><strong>方法如何运作</strong>　用中间动量走完整步得到 q′ = q + hpₕ，再用新位置的力补另一半动量，p′ = pₕ − hq′/2。对称顺序使反向步能按相反次序撤销更新。</li>
+<li><strong>动手验证</strong>　练习　取 q = 1、p = 0、h = 0.1，依次得 −0.05、0.995、−0.09975。用 −0.1 回退，再画多个周期的能量 (q²+p²)/2，检查波动与漂移。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　长期能量表现依赖系统与步长。带摩擦、碰撞或外部控制输入的场景另有能量收支。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6187,6 +6444,15 @@
 <div class="paper-entry">
 <p><strong>1980</strong> · <a href="https://doi.org/10.1115/1.3149599">On-Line Computational Scheme for Mechanical Manipulators ↗</a></p>
 <p>沿牛顿–欧拉递推画两组箭头，先从基座向外传速度和加速度，再从末端向内传力和力矩。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　已知一条运动轨迹在当前时刻的关节角、速度和加速度，想求实现它所需的关节力矩。还需给出连杆惯性参数、重力和外载。</li>
+<li><strong>表示与假设</strong>　从基座沿连杆向外传播角速度与加速度，再利用质心相对于关节的位置求各质心的线加速度。每段都沿用前一段已经算出的结果。</li>
+<li><strong>方法如何运作</strong>　用牛顿和欧拉方程求各段所需的力与力矩。再从末端向内，换到相同坐标系和参考点后合并远端负载，对转动关节取沿关节轴的力矩分量。</li>
+<li><strong>动手验证</strong>　练习　静止的水平杆末端悬挂 2 kg，力臂 0.3 m，忽略杆重，取重力加速度 9.8 m/s²。支撑力矩大小应为 2×9.8×0.3 = 5.88 N·m。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　算出的关节力矩是模型要求值。电机能否在当前转速下持续输出仍须另查。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6200,6 +6466,15 @@
 <div class="paper-entry">
 <p><strong>2014</strong> · <a href="https://doi.org/10.1177/0278364913506757">A direct method for trajectory optimization of rigid bodies through contact ↗</a></p>
 <p>对照平面接触的互补约束，逐一标出间隙、法向接触力与切向摩擦分量，观察求解器如何选择接触状态。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　规划推物体的轨迹时，何时接触、何时分离往往未知。给定物体几何、初始状态和目标，让优化过程同时选择动作和接触状态。</li>
+<li><strong>表示与假设</strong>　将时间离散，在各步记录状态、控制量及候选接触力。令 g 表示表面间隙，f 表示压缩方向的法向力，两者都不能为负。</li>
+<li><strong>方法如何运作</strong>　用互补关系 gf = 0 排除隔空施力，再把摩擦条件和离散动力学一起交给非线性优化器。两表面贴合时，法向力仍需由运动和受力决定。</li>
+<li><strong>动手验证</strong>　练习　若 g = 2 mm 且 f = 3 N，则违反互补约束。若 g = 0 且 f = 0，两者可以刚好接触却未承力。分别检查间隙、力和乘积。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　刚体接触模型有明确假设。软指垫的变形、接触面积和扭转摩擦需要额外建模。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 3</summary>
@@ -6211,6 +6486,15 @@
 <div class="paper-entry">
 <p><strong>2017</strong> · <a href="https://arxiv.org/abs/1703.09312">Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics ↗</a></p>
 <p>把合成抓取质量标签与图 5 的实机试验协议并排读。抬升、搬运和摇动后，物体是否仍在夹爪内？</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　从一幅深度图中挑出适合平行夹爪的抓取姿态。真实抓取试错成本高，先用已知三维物体模型合成训练样本。</li>
+<li><strong>表示与假设</strong>　对物体姿态、相机和抓取候选进行采样，渲染带噪声的深度图。利用接触几何与不确定性下的解析抓取指标，为候选生成训练标签。</li>
+<li><strong>方法如何运作</strong>　按候选中心和角度对齐局部深度图，连同抓取深度送进抓取质量网络。训练时按标签修正预测，部署时用实测深度为多个候选打分并选择可行抓取。</li>
+<li><strong>动手验证</strong>　练习　固定物体，改变一个候选的角度，记录图像裁剪、预测分数及仿真抓取结果。分别统计高分失败和低分成功，判断标签与执行之间的差异。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　论文采用平行夹爪。多指灵巧手还要核对各指的接触位置、局部载荷和关节约束。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6224,6 +6508,15 @@
 <div class="paper-entry">
 <p><strong>2017</strong> · <a href="https://doi.org/10.1109/TRO.2016.2640183">Proprioceptive Actuator Design in the MIT Cheetah: Impact Mitigation and High-Bandwidth Physical Interaction for Dynamic Legged Robots ↗</a></p>
 <p>读低减速比设计的取舍，比较传动比对输出力矩、反射惯量、发热和反驱能力的影响。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　腿部触地时既要迅速调节力，又要减小冲击。设计者要在电机自身力矩、传动减速比和足端感受到的惯性之间取舍。</li>
+<li><strong>表示与假设</strong>　设减速比 N 为电机速度除以关节速度。理想传动下，关节力矩是电机力矩的 N 倍。把电机动能改写到关节侧，转子惯量则乘上 N²。</li>
+<li><strong>方法如何运作</strong>　用高力矩密度电机配较低减速比，减少反射惯量带来的阻碍。利用电流估计电机力矩，经传动和腿部几何关系分析足端力，仍需考虑摩擦与动态误差。</li>
+<li><strong>动手验证</strong>　练习　同一转子把减速比从 10 降到 5，反射惯量降至原来的四分之一。若仍要相同理想关节力矩，电机力矩需翻倍，再检查这一变化对发热的影响。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　腿式机器人有特定速度和载荷需求。选择手指驱动器还需结合体积、传动摩擦及持续工作时间。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -6234,6 +6527,15 @@
 <div class="paper-entry">
 <p><strong>2013</strong> · <a href="https://doi.org/10.1177/0278364912468302">Decoupled torque control of tendon-driven fingers with tension management ↗</a></p>
 <p>对比 Robonaut 2 的腱空间与关节空间控制，沿张力分配步骤找出各条腱的上下界。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　一根手指由多条腱牵引。腱能拉却不能推，同一个关节力矩可能由多组张力实现。目标是跟踪力矩，同时避免某条腱松弛或超限。</li>
+<li><strong>表示与假设</strong>　用带正负号的力臂表示每条腱对关节的作用方向和大小。把各腱张力分别乘力臂再相加，就得到对应关节的合力矩。</li>
+<li><strong>方法如何运作</strong>　先由目标力矩求张力分配，再在不改变合力矩的冗余方向调节预紧，使张力满足可行上下界。反馈调节各执行器，检查关节间的耦合和张力跟踪。</li>
+<li><strong>动手验证</strong>　练习　一对拮抗腱的力臂分别为 +0.01 m 和 −0.01 m，目标为 0.04 N·m。张力 (4,0) N 与 (6,2) N 都满足力矩要求，若每条至少 2 N，只有后一组达标。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　论文研究多腱系统。单腱练习只能展示耦合关系，不能体现多余驱动带来的分配自由度。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -6248,6 +6550,15 @@
 <div class="paper-entry">
 <p><strong>2012</strong> · <a href="https://doi.org/10.3390/s120201437">Accuracy and Resolution of Kinect Depth Data for Indoor Mapping Applications ↗</a></p>
 <p>先读视差到深度的几何模型，再对照图 10 的平面拟合残差、理论随机误差和深度分辨率。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　同一面平墙，离初代 Kinect 越远，点云为什么越厚？相机拍下投影器打出的红外斑点，先测斑点相对参考图案的位移。</li>
+<li><strong>表示与假设</strong>　把位移记为视差 d，把沿相机光轴的深度记为 Z。经标定后，深度的倒数满足 1/Z = a·d + b，其中 a 和 b 由设备几何与标定决定。</li>
+<li><strong>方法如何运作</strong>　对上式求导，深度对视差的敏感度大小为 |a|Z²。因此同样小的视差波动，在远处会转成更大的深度波动。</li>
+<li><strong>动手验证</strong>　算例 · 若距离翻倍且视差噪声不变，预计深度标准差约为原来的 4 倍。对照图 10，分别找平面残差的散布和相邻深度档位的间距。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　原文测量的是特定 Kinect 传感器。换用其他深度相机后，需重新测量误差随距离变化的规律。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 3</summary>
@@ -6259,6 +6570,15 @@
 <div class="paper-entry">
 <p><strong>1949</strong> · <a href="https://doi.org/10.1109/JRPROC.1949.232969">Communication in the Presence of Noise ↗</a></p>
 <p>读带限信号的采样定理，把信号最高频率与相邻样本之间的时间间隔对应起来。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　传感器每隔 T 秒只读一次，能否恢复读数之间的波形？先假设连续信号不含高于 B 赫兹的成分。</li>
+<li><strong>表示与假设</strong>　采样率为 1/T。等间隔采样会让频谱以这个间隔重复，每份频谱从中心向两侧各延伸 B 赫兹。</li>
+<li><strong>方法如何运作</strong>　令采样率大于 2B，频谱副本便分开了。理想低通滤波可以取回中央那一份。副本若重叠，采样后很难再拆开。</li>
+<li><strong>动手验证</strong>　算例 · 每秒取 10 点，在 t = n/10 代入 4 Hz 和 6 Hz 的零相位余弦。两列数完全相同，这就是混叠。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　理想带限与均匀采样是关键条件。真实传感器还有曝光、时间抖动和滤波延迟。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6268,6 +6588,15 @@
 <div class="paper-entry">
 <p><strong>2016</strong> · <a href="https://arxiv.org/abs/1612.00593">PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation ↗</a></p>
 <p>沿图 2 的分类分支，先看每个点如何经过共享网络，再看每个特征通道如何跨点取最大值。找出行序信息在哪一步消失。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　同一批三维点换个存储顺序，物体类别应该保持不变。把 N 个点写成 N 行，每行只有一个点的 X、Y、Z 坐标。</li>
+<li><strong>表示与假设</strong>　沿分类分支，每个点都经过同一组网络权重，得到一行特征。调换输入行，特征行也跟着调换。</li>
+<li><strong>方法如何运作</strong>　每列单独跨所有点取最大值，得到定长的全局向量，再把它送入分类器。哪个点提供最大值可以因列而异。</li>
+<li><strong>动手验证</strong>　算例 · 两行特征分别为 (2,5) 和 (4,1)，汇总得到 (4,5)。交换两行再算一次，随后删掉第二个原始点，比较两种改动。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　打乱点序保留全部采样位置。删除点会改变可用信息，分类特征对点序不敏感也无法保证恢复被遮挡的表面。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6277,6 +6606,15 @@
 <div class="paper-entry">
 <p><strong>2018</strong> · <a href="https://arxiv.org/abs/1809.05910">MeshCNN: A Network with an Edge ↗</a></p>
 <p>从一条内部边出发，找到它两侧的三角形和另外四条边。追踪卷积如何使用这个邻域，再看池化折叠边时连接关系怎样更新。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　三角网格除了坐标还记录哪些顶点连成面。MeshCNN 选一条内部边作计算中心，两个相邻三角形各提供另外两条边。</li>
+<li><strong>表示与假设</strong>　用二面角、两个对角和两个边长与相应高的比值描述中心边。把四条邻边按绕行顺序排好，仍有两个可能的起点。</li>
+<li><strong>方法如何运作</strong>　将顺序中相隔两位的邻边特征配对，取和与差的绝对值后参与卷积。池化时按学习到的特征大小选择可折叠的边，更新相邻关系。</li>
+<li><strong>动手验证</strong>　算例 · 给四条邻边的一个通道依次填 1、2、4、8。把起点向后移两位，检查两组和仍是 5、10，两组绝对差仍是 3、6。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　MeshCNN 从已有三角网格中学习特征。由单帧深度推断背面、补洞和决定三角形连接方式属于上游重建问题。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6290,6 +6628,15 @@
 <div class="paper-entry">
 <p><strong>2000</strong> · <a href="https://doi.org/10.1109/34.888718">A Flexible New Technique for Camera Calibration ↗</a></p>
 <p>沿平面标定板的多视角单应矩阵追踪内参初值，再看非线性优化用哪些图像残差修正参数。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　只有一块平面棋盘格，怎样求相机焦距和主点？给出角点在板上的已知坐标，拍摄多个不同倾斜角度的图像。</li>
+<li><strong>表示与假设</strong>　逐张匹配板上角点与图像像素，拟合平面到图像的单应矩阵 H。去掉相机内参的作用后，H 的前两列对应板上两个轴的方向，尺度相同且互相垂直。</li>
+<li><strong>方法如何运作</strong>　汇总多张图的等长与正交约束，解出共享内参初值和各自的板姿态。再加入径向畸变，联合调整参数，使投影角点接近实测像素。</li>
+<li><strong>动手验证</strong>　练习 · 留一张倾斜照片，用已求内参估计这张图的板姿态。比较中心与边缘角点的投影残差，看边缘是否仍有同向偏移。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　重投影误差依赖标定板几何与采样视角。验证米制尺度时仍需独立已知长度。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -6300,6 +6647,15 @@
 <div class="paper-entry">
 <p><strong>2013</strong> · <a href="https://doi.org/10.1109/IROS.2013.6696514">Unified temporal and spatial calibration for multi-sensor systems ↗</a></p>
 <p>对比先估时间差再求外参与联合估计，观察连续时间轨迹怎样把不同时间戳的测量放进同一问题。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　两台传感器固定在同一平台，却可能有时钟偏差。平台转动时，两路观测对不齐，原因可能同时包含安装角度和采样时刻。</li>
+<li><strong>表示与假设</strong>　用连续时间样条表示平台姿态随时间的变化。选一路作时间基准，另一路时间戳 t 对应的姿态在 t + Δt 处查询，Δt 是待估偏移。</li>
+<li><strong>方法如何运作</strong>　将该时刻的平台姿态与固定外参组合，预测各路读数。联合调整轨迹、外参和时间差，让各传感器预测值与测量值的残差一起减小。</li>
+<li><strong>动手验证</strong>　算例 · 匀速转动 90°/s 时，晚 10 ms 相当于多转 0.9°。再把速度翻倍，时间偏差引起的角差也翻倍，固定安装角则不变。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　联合优化仍需足够丰富的运动。静止时，改变时间偏移可能完全不改变预测。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -6314,6 +6670,15 @@
 <div class="paper-entry">
 <p><strong>1960</strong> · <a href="https://doi.org/10.1115/1.3662552">A New Approach to Linear Filtering and Prediction Problems ↗</a></p>
 <p>从状态转移追到误差协方差的递推，再看协方差如何确定滤波器系数，最后代回一维更新。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机器人里程计预测的位置与新测量不一致。在线性模型下，已知过程和测量噪声的协方差，怎样根据可靠程度融合两者？</li>
+<li><strong>表示与假设</strong>　用运动模型推进上一次的状态估计，同时传播误差协方差并加入过程噪声。得到预测位置与它的不确定性，两者分别记录。</li>
+<li><strong>方法如何运作</strong>　简化为直接测位置、预测误差与测量噪声独立的标量例子。若预测方差为 P、测量噪声方差为 R，增益 K = P/(P+R)，用 K 乘测量与预测之差修正位置。</li>
+<li><strong>动手验证</strong>　练习　预测 2 m，测量 3 m，P = 4 m²、R = 1 m²，融合得 2.8 m，更新方差为 (1−K)P = 0.8 m²。交换 P 与 R，再看结果靠近谁。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　最优性依赖线性模型与噪声假设。标定偏差和未建模的相关噪声会影响权重的解释。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 3</summary>
@@ -6325,6 +6690,15 @@
 <div class="paper-entry">
 <p><strong>1964</strong> · <a href="https://doi.org/10.1109/TME.1964.4323124">Observing the State of a Linear System ↗</a></p>
 <p>关注观测器如何结合已知输入和测得输出重建其余状态，区分直接测量量与推断量。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　电机输入已知，编码器只测角度，怎样估计转速？先确定角度随时间的变化是否足以区分不同初始转速。</li>
+<li><strong>表示与假设</strong>　把角度和转速合成状态 x。用矩阵 A 描述状态自身的变化，用 B 表示输入 u 的作用，C 从状态里选出可测输出 y。</li>
+<li><strong>方法如何运作</strong>　以全阶观测器为例，先按模型预测，再把实测角度与预测角度之差乘增益 L，加入状态变化率。选 L 使误差系统 A − LC 稳定，初始估错的影响就会衰减。</li>
+<li><strong>动手验证</strong>　练习 · 在同一段无噪声角度记录上分别从零速和非零速启动观测器。画出两条转速估计之差，检查它是否逐渐趋近零。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　能否重建状态取决于动力学与观测方程。重复同一时刻的读数无法提供新的运动信息。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6338,6 +6712,15 @@
 <div class="paper-entry">
 <p><strong>2001</strong> · <a href="https://doi.org/10.1016/S0967-0661%2801%2900062-4">The future of PID control ↗</a></p>
 <p>借这篇综述区分比例、积分和微分作用。画出参考输入与测量反馈两条通路，标出微分作用在哪个信号上。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　把小车目标位置记为 r，传感器读数记为 y。若只根据当前偏差 e = r − y 纠偏，恒定扰动下可能需要一直留着偏差才能提供补偿。</li>
+<li><strong>表示与假设</strong>　比例项按当前偏差出力，积分项按偏差累积量出力，微分项响应变化速度。先分别画出这三条信号，再看它们相加得到的控制请求。</li>
+<li><strong>方法如何运作</strong>　以微分只作用于测量的结构为例，把测量变化率取负后乘微分增益，再加到前两项。这样目标突然跳变时，微分项不会直接收到目标的尖峰。</li>
+<li><strong>动手验证</strong>　算例 · 令目标从 0 跳到 1，测量暂时保持 0。按相邻采样差计算，误差变化量是 1，测量变化量是 0，比较两种微分输入。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　本节用一维离散模型演示反馈。振荡与稳定范围还会受被控对象、采样周期和时延影响。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -6348,6 +6731,15 @@
 <div class="paper-entry">
 <p><strong>1989</strong> · <a href="https://doi.org/10.23919/ACC.1989.4790464">Integrator Windup and How to Avoid It ↗</a></p>
 <p>将控制输出和积分项的时间曲线对齐，找出执行器已经饱和但内部积分仍在增长的时段。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　执行器有输出上限，控制器却能请求更大的值。若目标长期达不到，积分器会把持续偏差存起来，等到该减速时仍在要求加速。</li>
+<li><strong>表示与假设</strong>　画出限幅前请求 v、限幅后输出 u 和积分项 I。未限幅时 u − v 为零，超过上限时这个差值为负。</li>
+<li><strong>方法如何运作</strong>　反算抗饱和把 (u − v)/T 加进 I 的变化率。T 是跟踪时间常数，差值提供与超限方向相反的修正，减少多余积累。</li>
+<li><strong>动手验证</strong>　算例 · 离线设 v = 12、u = 8、T = 2 秒，修正项为每秒 −2。若原积分增长率为每秒 3，修正后仍会以每秒 1 增长。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　没有积分项的 PD 控制也会饱和，但不会发生积分累积导致的恢复滞后。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6357,6 +6749,15 @@
 <div class="paper-entry">
 <p><strong>1985</strong> · <a href="https://doi.org/10.1177/027836498500400301">Time-Optimal Control of Robotic Manipulators Along Specified Paths ↗</a></p>
 <p>固定几何路径，观察执行器力矩上下限如何限制路径上的加减速切换。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机械臂沿指定曲线行进，起止速度和各关节力矩范围已知。问题是沿曲线每一处该跑多快，才能按约束尽早到达终点。</li>
+<li><strong>表示与假设</strong>　用标量 s 表示沿路径的进度，关节角写成 q(s)。对时间求导后，关节速度等于路径切向量乘进度速度，关节加速度还含路径弯曲带来的项。</li>
+<li><strong>方法如何运作</strong>　在给定进度和速度处，把关节动力学代入力矩限制，求所有关节都允许的进度加速度区间。由起点向前推最大加速曲线，由终点反推可制动曲线，检查交点与速度边界。</li>
+<li><strong>动手验证</strong>　算例 · 用一维简化模型走 1 米，起止静止，加速与减速能力均为 1 m/s²。前半程加速、后半程减速，在 0.5 米处以 1 m/s 切换。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　本节时间缩放只比较快慢。证明时间最优还需给出动力学、约束与边界条件。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6370,6 +6771,15 @@
 <div class="paper-entry">
 <p><strong>1985</strong> · <a href="https://doi.org/10.1115/1.3140702">Impedance Control: An Approach to Manipulation: Part I—Theory ↗</a></p>
 <p>把手和物体看成两个耦合系统，沿力与运动两种输入输出关系区分阻抗和导纳。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机器人推门时，手和门在接触处相互施力。门铰链的阻力一变，手的运动也会变，因此要描述两者相连后的动态关系。</li>
+<li><strong>表示与假设</strong>　固定正方向后，阻抗描述运动引起的力响应，导纳描述施加力引起的运动响应。画信号箭头时把输入与输出分清。</li>
+<li><strong>方法如何运作</strong>　用一维虚拟弹簧、阻尼器和质量块说明目标关系。外力等于质量乘偏移加速度、阻尼乘偏移速度和刚度乘位置偏移三项之和。</li>
+<li><strong>动手验证</strong>　算例 · 静止平衡时前两项为零，刚度 200 N/m、外力 2 N 对应偏移 0.01 m。把刚度减半，保持外力不变，重新算出偏移。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　线性弹簧与阻尼只保留了局部关系。接触切换、时延和力饱和会改变闭环行为。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -6380,6 +6790,15 @@
 <div class="paper-entry">
 <p><strong>1981</strong> · <a href="https://doi.org/10.1115/1.3139652">Hybrid Position/Force Control of Manipulators ↗</a></p>
 <p>沿约束坐标系划分受力方向与自由运动方向，比较腕部力反馈与关节位置反馈各走哪条路径。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　用笔沿平面划线，沿平面要跟踪轨迹，垂直平面要维持压力。若要求笔尖严格穿过刚性表面，就会产生冲突。</li>
+<li><strong>表示与假设</strong>　把坐标轴对准接触面，用选择矩阵标记哪些轴跟踪位置。互补的选择矩阵留下需要跟踪接触力的方向。</li>
+<li><strong>方法如何运作</strong>　由关节读数算笔尖位置，由腕部传感器得到接触力。两路反馈先统一到任务坐标系，再分别选取位置误差与力误差，经各自的控制器合成关节命令。</li>
+<li><strong>动手验证</strong>　练习 · 只看平移，令 X、Y 沿桌面，Z 沿法向。把桌面倾斜后，画出新的法向并指出为什么沿世界 Z 轴施力会带来切向分量。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　方向划分依赖接触几何。工件表面转动后，需要更新坐标系及投影方向。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -6394,6 +6813,15 @@
 <div class="paper-entry">
 <p><strong>2019</strong> · <a href="https://doi.org/10.4230/LIPIcs.ECRTS.2019.6">Response-Time Analysis of ROS 2 Processing Chains Under Reservation-Based Scheduling ↗</a></p>
 <p>从传感器回调追到控制回调，标记各段执行、等待与调度预算，再区分单个回调耗时和整条链的响应时间。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　传感器消息依次触发感知、规划和控制回调。即使每个回调只运行几毫秒，整条链也会因排队和等待处理器时间而延迟。</li>
+<li><strong>表示与假设</strong>　列出每个回调的执行需求、到达规律和所属处理器预留。预留规定一定周期内可获得的计算预算，耗完后就可能要等。</li>
+<li><strong>方法如何运作</strong>　把同一预留下的连续回调组成子链，结合调度干扰和可用预算求响应时间上界。上一段的完成时间会改变下一段的到达抖动，因此要迭代更新再合并。</li>
+<li><strong>动手验证</strong>　算例 · 一条记录在 0 ms 触发，第一段在 2 ms 完成，第二段在 7 ms 启动、10 ms 结束。两段共运行 5 ms，整链耗时 10 ms，这只是一次观测。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　文中分析对应特定 ROS 2 版本与调度模型。换用其他执行器或调度策略需要重建假设。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6403,6 +6831,15 @@
 <div class="paper-entry">
 <p><strong>2014</strong> · <a href="https://doi.org/10.1109/RTSS.2014.21">Real-Time Reachability for Verified Simplex Design ↗</a></p>
 <p>画出高性能控制器、监督逻辑与后备控制器，追踪可达性分析如何参与切换决策。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　若让高性能控制器再接管一个周期，之后切回后备控制器还来得及吗？从一个后备控制器可以接管的状态开始分析。</li>
+<li><strong>表示与假设</strong>　离线找出后备控制器能维持约束的状态区域。在线从当前状态出发，按模型把接下来一段时间所有可能到达的状态包进一个集合。</li>
+<li><strong>方法如何运作</strong>　检查候选控制周期内是否可能越界，再从周期末的状态集合检查后备控制能否维持约束并回到已验证区域。若无法证实，就提前交回后备控制器。</li>
+<li><strong>动手验证</strong>　练习 · 画两条位置相同、速度不同的仿真轨迹。逐时刻比较可达集合与约束边界，解释为什么只检查当前位置会漏掉速度的影响。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　超时检测只检查信息新鲜度。课堂状态图未进行论文中的可达性验证。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -6413,6 +6850,15 @@
 <div class="paper-entry">
 <p><strong>2017</strong> · <a href="https://doi.org/10.1016/j.rcim.2016.08.001">Implementing speed and separation monitoring in collaborative robot workcells ↗</a></p>
 <p>拆开防护间距中的响应过程和制动过程，再找出人员运动与测量不确定性对应的项。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　人在靠近运动中的机器人时，从感知到完全停下会经过一段时间。论文把这个期间双方可能缩短的距离拆开计算。</li>
+<li><strong>表示与假设</strong>　在时间轴上标出检测、开始制动和停止三个时刻。人员可能在整个时段移动，机器人在制动前与制动中具有不同的速度变化。</li>
+<li><strong>方法如何运作</strong>　分别累计人员接近距离、机器人响应阶段行程和制动距离，再考虑侵入余量与双方定位的不确定性。速度和负载变化时，实际制动数据也会改变。</li>
+<li><strong>动手验证</strong>　练习 · 只在离线记录中把制动起点向后平移，标出哪些距离项随之增加。此图用于理解组成，不能用它设定现场防护间距。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　单轴匀减速练习只描述机器人位移，不能据此设置实机安全距离或确认合规。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6426,6 +6872,15 @@
 <div class="paper-entry">
 <p><strong>2012</strong> · <a href="https://doi.org/10.1109/IROS.2012.6386109">MuJoCo: A physics engine for model-based control ↗</a></p>
 <p>沿模型编译与多关节递推的描述，把刚体层级、广义坐标和动力学参数分别标到一张结构图上。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　给定机械臂各关节的位置、速度和执行器输入，怎样算下一瞬间机械臂会在哪里？先写明哪根连杆连接哪根连杆，以及关节允许的运动。</li>
+<li><strong>表示与假设</strong>　模型编译器把刚体树、关节、惯性参数和几何体整理为计算所需的数组。广义坐标用关节等独立运动变量来描述构型。</li>
+<li><strong>方法如何运作</strong>　从根向末端递推各连杆位姿，结合惯性与外力求解动力学，接触时还要考虑约束作用。积分器据此更新速度和构型。</li>
+<li><strong>动手验证</strong>　练习 · 建立两节连杆，先固定第二个关节角，只改变第一个。检查末端坐标是否跟着变化，再区分固定的模型参数和随时间变化的状态。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　论文描述引擎设计。具体 URDF、MJCF 字段和默认值取决于使用的工具版本。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -6436,6 +6891,15 @@
 <div class="paper-entry">
 <p><strong>2017</strong> · <a href="https://doi.org/10.1177/0278364917700714">Yale-CMU-Berkeley dataset for robotic manipulation research ↗</a></p>
 <p>选择一个 YCB 物体，沿实物、图像、三维模型和 URDF 生成工具追踪每一步保留的几何信息。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　两个实验室都写了“抓杯子”，杯口大小和杯柄形状却可能不同。YCB 为实物指定统一身份，把同一物体的照片、深度和模型对应起来。</li>
+<li><strong>表示与假设</strong>　选定一个物体编号，在多个视角中找同一个表面。深度配合相机参数给出可见点的三维位置，把不同视角变换到共同坐标系就能合并这些点。</li>
+<li><strong>方法如何运作</strong>　由多视角数据重建三角网格并附加纹理。导入仿真时，用机器人描述文件关联视觉和碰撞几何，检查两者的单位与局部原点。</li>
+<li><strong>动手验证</strong>　练习 · 选择 YCB 杯子，在同一视角叠加网格轮廓与照片。若杯柄孔洞在碰撞模型里被填平，指出哪种穿柄抓法会被误判为碰撞。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　外观模型能辅助识别。用于接触仿真时，还需核对碰撞几何、单位与惯性参数。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -6450,6 +6914,15 @@
 <div class="paper-entry">
 <p><strong>2015</strong> · <a href="https://doi.org/10.1109/ICRA.2015.7139807">Simulation tools for model-based robotics: Comparison of Bullet, Havok, MuJoCo, ODE and PhysX ↗</a></p>
 <p>对照不同步长下的速度与一致性曲线，比较自由运动和抓取接触在误差来源上的差异。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　比较多个物理引擎时，步长不同会同时改变计算开销和误差。先固定任务、模型和初态，再把每个引擎的步长作为可调变量。</li>
+<li><strong>表示与假设</strong>　每个引擎先以很小步长产生自己的参考轨迹。从这条轨迹上选多个起点，用相同状态启动更大步长的短时仿真。</li>
+<li><strong>方法如何运作</strong>　对齐同一物理时刻，计算短段末状态对参考值的偏差并汇总。短段重启减少早期误差不断放大的影响，再把一致性误差和运行速度画在一起。</li>
+<li><strong>动手验证</strong>　练习 · 固定相同的误差预算，分别在自由运动和抓取曲线上读出可达到的速度。判断排名是否改变，并说明为何还需要实测轨迹验证真实性。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　减小步长后轨迹趋于一致，只说明数值收敛情况。与真实物体对齐还需要独立测量。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -6460,6 +6933,15 @@
 <div class="paper-entry">
 <p><strong>2020</strong> · <a href="https://arxiv.org/abs/2009.12293">robosuite: A Modular Simulation Framework and Benchmark for Robot Learning ↗</a></p>
 <p>从仿真环境、控制器与传感器模块追踪一次策略决策，分别列出动作写入和观测返回的时刻。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　策略发出“向右移动一点”，仿真器怎样让夹爪真的移动？先选定机械臂、夹爪、工作台和任务，再确定策略的动作接口。</li>
+<li><strong>表示与假设</strong>　以末端位姿控制为例，策略根据相机或机器人状态输出目标位姿变化。控制器把这个变化与当前位姿组合为目标，再根据跟踪误差生成关节控制量。</li>
+<li><strong>方法如何运作</strong>　一条策略动作可以跨越多个物理步。仿真器更新机器人和物体状态，环境按传感器配置提供新观测，并根据任务定义计算奖励。</li>
+<li><strong>动手验证</strong>　算例 · 若策略每 50 ms 更新一次，物理步长为 2 ms，一条动作跨 25 个物理步。记录一次动作前后的夹爪高度，检查命令方向与位移符号。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　2020 年为预印本首发年。复现实验时需注明所读版本及其观测配置、控制频率与物理步长。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -6478,6 +6960,15 @@
 <div class="paper-entry">
 <p><strong>2023</strong> · <a href="https://arxiv.org/abs/2302.04659">ManiSkill2: A Unified Benchmark for Generalizable Manipulation Skills ↗</a></p>
 <p>并排读 PickCube 和 StackCube 的任务定义。前者给定目标位置，后者要求把一个方块叠到另一个上面。记录两种任务各自需要观察哪些量。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　PickCube 和 StackCube 都需要抓起方块。前者直接给定三维目标位置，后者要求从另一个方块的位置推断放置目标。</li>
+<li><strong>表示与假设</strong>　先把被抓方块与目标放进同一坐标系。对于竖直摆放的等大方块，要让上方块中心比下方块中心高一个边长，水平方向对齐。</li>
+<li><strong>方法如何运作</strong>　按接近、抓取、搬运、释放拆解动作。搬运时追踪方块到目标的相对位置，释放后再检查堆叠关系，避免把夹爪托住的瞬间当成稳定堆叠。</li>
+<li><strong>动手验证</strong>　算例 · 底块中心高 2 cm，两个方块边长均为 4 cm，算出上块目标中心高 6 cm。将底块横移 3 cm，比较两项任务中目标是否跟着变。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　位置误差、速度阈值和持续时间要分开定义。本课的连续步数是练习设定。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -6488,6 +6979,15 @@
 <div class="paper-entry">
 <p><strong>2017</strong> · <a href="https://arxiv.org/abs/1710.06537">Sim-to-Real Transfer of Robotic Control with Dynamics Randomization ↗</a></p>
 <p>在推圆盘实验中找出随机化参数表，分开标注机器人连杆、被推物体和控制环里变化的量。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　同样的推杆动作，圆盘可能因摩擦不同停在不同位置。训练时给出圆盘当前状态和目标位置，环境的真实动力学参数在部署时未必可见。</li>
+<li><strong>表示与假设</strong>　在仿真中随机改变机械臂和圆盘的动力学参数以及控制环条件。相同动作因此产生不同后果，让策略接触多种可能的环境。</li>
+<li><strong>方法如何运作</strong>　循环网络把近期状态与动作压缩进内部记忆。训练时根据到达目标的回报更新策略，推断时可利用上一次推动后的位移来调整下一步。</li>
+<li><strong>动手验证</strong>　练习 · 让两种摩擦条件下的仿真从同一状态出发。记录第一次相同推力后的滑行距离，再比较保留或清空记忆时第二次动作的差别。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　推圆盘的迁移结果只覆盖对应装置与任务。换成灵巧手时要重新测量参数范围。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6497,6 +6997,15 @@
 <div class="paper-entry">
 <p><strong>2017</strong> · <a href="https://arxiv.org/abs/1709.06560">Deep Reinforcement Learning that Matters ↗</a></p>
 <p>读 Random Seeds and Trials，观察相同超参数下，两组不同种子的学习曲线能相差多大。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　两条强化学习曲线一高一低，差距可能来自算法、初始化或调参。比较前先固定环境版本、交互预算和回报定义。</li>
+<li><strong>表示与假设</strong>　把一次独立训练视为一个样本，记录它的随机种子和超参数。一次训练产生的相邻检查点彼此相关，不能代替多次独立训练。</li>
+<li><strong>方法如何运作</strong>　对每种配置重复训练，按相同交互步数对齐评估。先看同一算法各次运行的分散程度，再把这种波动与算法间差距比较。</li>
+<li><strong>动手验证</strong>　练习　两组回报分别为 (10,10,10) 与 (1,1,28)。两组均值都是 10，若只展示最好的一次，结论会怎样改变？</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　不同种子展示运行间变异，单一种子也无法固定整个软件与硬件栈。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6510,6 +7019,15 @@
 <div class="paper-entry">
 <p><strong>2021</strong> · <a href="https://arxiv.org/abs/2111.02767">RLDS: an Ecosystem to Generate, Share and Use Datasets in Reinforcement Learning ↗</a></p>
 <p>看 Step 的字段说明。沿相邻两条记录找出当前观测、动作、奖励和下一观测，再对照 is_last 与 is_terminal。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　把一次完整交互记作一回合。若最后一次动作之后的观测没有单独保存，训练时就拿不到最后一条转移的终点。</li>
+<li><strong>表示与假设</strong>　按 RLDS 的存储约定，第 t 行包含当前观测、从该观测执行的动作以及由它产生的奖励和折扣字段。动作执行后的观测放在第 t + 1 行。</li>
+<li><strong>方法如何运作</strong>　在同一回合内配对相邻两行。is_last 标识记录边界，最后一行只取观测和相关标记。is_terminal 表示环境是否真的到达终止状态。</li>
+<li><strong>动手验证</strong>　算例 · 三个连续观测 A、B、C 只能组成 A 到 B、B 到 C 两条转移。若 C 因采集超时标为最后一行，检查它的终止标记，再决定是否估计后续价值。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　末条观测可以有效，而该处的动作可能未定义。导出器的奖励对齐方式也要单独核对。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6519,6 +7037,15 @@
 <div class="paper-entry">
 <p><strong>2024</strong> · <a href="https://arxiv.org/abs/2402.10329">Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots ↗</a></p>
 <p>对照 PD1.1、PD1.2 与图 5。先看各路传感器如何对齐到共同的观测时刻，再看执行延迟如何影响动作序列的使用。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　手持夹爪示范里，画面和动作按采集时间配对。部署时相机、机械臂和夹爪各有延迟，最新收到的几条读数可能来自不同物理时刻。</li>
+<li><strong>表示与假设</strong>　测量各观测通道的延迟，用图像对应的观测时刻作基准。在相邻的机械臂和夹爪状态读数之间插值，得到同一时刻的输入。</li>
+<li><strong>方法如何运作</strong>　策略预测带目标时刻的一段动作。根据各执行器的延迟提前发送对应指令，跳过已经来不及执行的动作，保留后面仍可按时到达的部分。</li>
+<li><strong>动手验证</strong>　算例 · 动作目标时刻为 100、150、200 ms，推理在 130 ms 完成，执行延迟 30 ms。最早能在 160 ms 生效，因此第一项可用目标是 200 ms。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　已完成采集的日志可以回看未来样本。在线控制只能用决策前已到达的数据。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -6529,6 +7056,15 @@
 <div class="paper-entry">
 <p><strong>2017</strong> · <a href="https://arxiv.org/abs/1712.00378">Time Limits in Reinforcement Learning ↗</a></p>
 <p>区分带倒计时的有限时域任务和为便于采样而强制复位的持续任务。追踪两者在最后一条转移上如何计算后续价值。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　两段轨迹都在第 100 步结束。一段任务本来就只有 100 步，另一段只是采集器每 100 步重置一次。相同的结束位置对应不同的未来。</li>
+<li><strong>表示与假设</strong>　在有限时域任务里，剩余时间改变最优决策，把它纳入状态。持续任务中的采集截止只形成截断，保留重置前的最后观测。</li>
+<li><strong>方法如何运作</strong>　若任务真正终止，最后一步的价值目标只有即时奖励。若只是截断，则加上折扣因子 γ 乘末次观测的估计价值，保留未采集到的未来。</li>
+<li><strong>动手验证</strong>　算例 · 奖励为 1，γ = 0.9，末次观测的估计价值为 5。终止目标为 1，截断目标为 1 + 0.9 × 5 = 5.5。切勿用下一回合的初始观测代替。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　是否保留后续价值取决于任务语义与可用的末状态。复位后的新观测属于下一回合。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6542,6 +7078,15 @@
 <div class="paper-entry">
 <p><strong>2022</strong> · <a href="https://arxiv.org/abs/2207.07048">Leakage and the Reproducibility Crisis in ML-based Science ↗</a></p>
 <p>查找文中的泄漏分类，分别追踪样本相关性和预处理统计量如何让测试信息进入训练。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　先写下模型未来要面对什么新数据。若目标是泛化到未见对象，同一对象的重复观测分布在训练和测试两侧，就可能让分数过于乐观。</li>
+<li><strong>表示与假设</strong>　追踪每条数据属于哪个对象、时间段或来源，再追踪预处理统计量使用了哪些样本。两条路径都可能把留出数据的信息带回训练。</li>
+<li><strong>方法如何运作</strong>　按目标泛化单位先划分数据，再仅用训练部分拟合标准化和特征选择。验证集用于选择模型，最终测试集留到选择结束再评估。</li>
+<li><strong>动手验证</strong>　练习 · 对机器人录像分别做随机逐帧划分和整段轨迹划分。固定模型，检查两边是否出现邻帧，并报告两种划分各自衡量的泛化能力。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　文章跨多个科学领域。机器人回合、相机和场景的分组方案要依据实际泛化问题确定。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -6551,7 +7096,16 @@
 </div>
 <div class="paper-entry">
 <p><strong>2024</strong> · <a href="https://arxiv.org/abs/2403.12945">DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset ↗</a></p>
-<p>先读表 I 对场景的定义，再找固定 7,000 条轨迹、改变场景多样性的对照。比较采集量与覆盖面的作用。</p>
+<p>先读表 I 对场景的定义，再找固定 7,362 条轨迹、改变场景多样性的对照。比较采集量与覆盖面的作用。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　额外示范如果提高了策略在陌生场景的表现，原因是数量增加，还是见过的场景更多？先固定附加轨迹总数，再改变采样方式。</li>
+<li><strong>表示与假设</strong>　一组取示范最多的 20 个场景，共 7,362 条轨迹。另一组从更广的成功示范池中均匀随机抽取 7,362 条，得到更多场景。</li>
+<li><strong>方法如何运作</strong>　两组都把各自的 DROID 子集与具体任务数据按一比一混合训练，在相同的分布外测试条件下评估。这样数据量与混合比例都保持一致。</li>
+<li><strong>动手验证</strong>　对照图 10，场景更丰富的组平均表现更好。练习 · 检查物体种类和视角是否也随场景改变，解释为什么仍难把差异全部归因于场景数量。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　场景多样性只是覆盖的一维。相机标定、动作单位和标签错误仍需另行检查。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -6566,6 +7120,15 @@
 <div class="paper-entry">
 <p><strong>1986</strong> · <a href="https://doi.org/10.1038/323533a0">Learning representations by back-propagating errors ↗</a></p>
 <p>沿前向加权求和、输出误差、隐层误差信号、权重变化四步读反向传播，区分神经元的输出与参数的梯度。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　网络只知道最终预测和目标相差多少，怎样决定隐藏层的每条连接该怎么改？先为一个训练样本保存各层的输入与输出。</li>
+<li><strong>表示与假设</strong>　前向计算时，把上一层各输出乘各自的连接权重并求和，再经激活函数得到当前输出。用预测与目标之差计算平方误差损失。</li>
+<li><strong>方法如何运作</strong>　从输出层往回，把下游误差信号按连接权重加总，再乘本层激活函数的局部导数。所得信号乘该连接的输入，就是损失对这条权重的梯度。</li>
+<li><strong>动手验证</strong>　算例 · 若连接输入为 2，加权和处的损失导数为 0.3，则权重梯度为 0.6。用学习率 0.1 做一次普通梯度下降，权重从 1 变为 0.94。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　原文用可微激活说明学习过程。本课的 ReLU 与分支损失是迁移练习。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 5</summary>
@@ -6579,6 +7142,15 @@
 <div class="paper-entry">
 <p><strong>2014</strong> · <a href="https://arxiv.org/abs/1412.6980">Adam: A Method for Stochastic Optimization ↗</a></p>
 <p>对照算法 1 追踪梯度的一阶矩和二阶原点矩，再看偏差校正如何影响第一步更新。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　小批量梯度会抖动，不同参数的梯度尺度也不同。Adam 为每个参数保存两份历史统计量，以调整这一步的更新幅度。</li>
+<li><strong>表示与假设</strong>　用梯度的指数移动平均 m 记录方向趋势，用梯度平方的指数移动平均 v 记录幅度。衰减系数 β₁、β₂ 分别决定两份历史保留多少。</li>
+<li><strong>方法如何运作</strong>　两者从零开始，第 t 步分别除以 1−β₁ᵗ 和 1−β₂ᵗ 得到修正值 M、V。设学习率为 α，ε 是防止除零的小常数，从参数中减去 αM/(√V+ε)。</li>
+<li><strong>动手验证</strong>　练习　第一步梯度为 2，取 β₁ = 0.9、β₂ = 0.999，则 m = 0.2、v = 0.004，修正后为 2 和 4。忽略很小的稳定项，参数减少约一个学习率。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　Adam 的二阶原点矩来自梯度平方。它与损失函数的 Hessian 含义不同。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6588,6 +7160,15 @@
 <div class="paper-entry">
 <p><strong>2021</strong> · <a href="https://arxiv.org/abs/2108.03298">What Matters in Learning from Offline Human Demonstrations for Robot Manipulation ↗</a></p>
 <p>看模型选择对照，比较最低验证损失、最后一次训练和实际任务表现所选的检查点。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机器人能照着离线录像学会抓物体吗？先把一次完整示范按时间排好，每一步都有机器人看到的观测和操作者给出的动作。</li>
+<li><strong>表示与假设</strong>　用行为克隆作例子。把当前图像和机器人状态交给策略，示范动作是训练标签。若一张图看不出手在靠近还是撤回，可以让循环网络保留前几步的信息。</li>
+<li><strong>方法如何运作</strong>　保存训练中不同时间的模型。先在留出的示范上算动作预测损失，再让各模型闭环执行，观察小偏差累积后能否完成任务。</li>
+<li><strong>动手验证</strong>　练习 · 甲的验证损失为 0.02，抓取成功 6/10。乙为 0.03，成功 8/10。按两种标准各选一次模型，再用独立回合复测选中的模型，避免把选模成绩当成最终成绩。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　任务结果可以揭示指标错位。把最终测试回合用于挑模型会使评估失去独立性。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6601,6 +7182,15 @@
 <div class="paper-entry">
 <p><strong>2017</strong> · <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need ↗</a></p>
 <p>结合图 2 和公式 1 跟踪查询与键如何生成权重，再看权重在哪个轴上混合值向量。回到图 1 区分三类注意力。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　一句话里，当前词需要哪些上下文？给每个词元一个向量，加上表示位置的信号，使顺序能影响结果。</li>
+<li><strong>表示与假设</strong>　同一组输入分别乘三组可学习的矩阵，得到查询 Q、键 K 和值 V。查询表示要找什么，键用来对照，值携带要传递的内容。</li>
+<li><strong>方法如何运作</strong>　把一条查询和每个键做点积，再除以键维度的平方根，减轻高维点积过大带来的影响。沿键所在的轴做 softmax 让权重和为 1，按权重相加各个值。</li>
+<li><strong>动手验证</strong>　练习 · 两个标量值为 2、10，权重为 0.75、0.25，输出为 0.75×2＋0.25×10＝4。若第二个位置被因果掩码遮住，剩余权重归一化为 1，输出变成 2。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　原文的主要任务是机器翻译。机器人使用的视觉序列与掩码要依据可见信息重新设计。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 6</summary>
@@ -6615,6 +7205,15 @@
 <div class="paper-entry">
 <p><strong>2023</strong> · <a href="https://arxiv.org/abs/2303.03378">PaLM-E: An Embodied Multimodal Language Model ↗</a></p>
 <p>查找 Token embedding space，沿传感器输入、连续向量、与词嵌入交错的序列追踪数据流。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　要让语言模型根据房间里的实际情况安排下一步，需要同时输入指令和传感器观测。相机图像或连续状态估计无法直接当作普通词编号。</li>
+<li><strong>表示与假设</strong>　PaLM-E 用对应的编码器把每种观测变成一串与词嵌入同宽的向量，插到文本向量之间。这样模型读指令时也能关注现场信息。</li>
+<li><strong>方法如何运作</strong>　训练时让模型逐词预测目标文本。用它做机器人规划时，预测的文字可指定下一项技能，由低层控制器执行，再将新观测送回模型。</li>
+<li><strong>动手验证</strong>　练习 · 保持“取出零食”不变，分别提供抽屉开着、关着的画面。检查第一项技能会不会随画面改变，再单独检查控制器是否成功执行。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　多模态输入能支持文本推理与规划。语言输出还需要执行接口才能驱动机器人。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6628,6 +7227,15 @@
 <div class="paper-entry">
 <p><strong>2011</strong> · <a href="https://proceedings.mlr.press/v15/ross11a.html">A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning ↗</a></p>
 <p>对照独立示范上的监督学习和 DAgger 的伪代码，标记谁访问状态、谁提供标签、下一轮使用哪些样本。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　只在专家走过的位置学转向，机器人稍微偏离路线就可能遇到没见过的状态。DAgger 要为学习者自己会遇到的状态补上正确动作。</li>
+<li><strong>表示与假设</strong>　每轮先用当前策略采集轨迹，早期可按概率让专家接管。记下访问的状态，逐一询问专家在该处会做什么。</li>
+<li><strong>方法如何运作</strong>　把这些状态与专家给的动作配成样本，合入历轮数据再训练。若当时是学习者向左打错方向，监督标签仍应是专家给出的纠正动作。</li>
+<li><strong>动手验证</strong>　练习 · 在仿真中让车从偏右的位置出发，撤去专家帮助。比较首轮和聚合多轮后的策略需要几步回到中心线，同时记录未能回正的次数。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　论文分析依赖专家可查询等条件。采集到偏离轨迹但没有可靠纠正标签时，数据聚合本身无法补齐监督。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 3</summary>
@@ -6639,6 +7247,15 @@
 <div class="paper-entry">
 <p><strong>2023</strong> · <a href="https://arxiv.org/abs/2303.04137">Diffusion Policy: Visuomotor Policy Learning via Action Diffusion ↗</a></p>
 <p>看第 4.1 节对多峰动作分布的分析，区分给定观测下的一组可行动作与这些动作的平均值。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机械臂可以从杯子左边或右边绕过，平均两条轨迹却可能撞杯。Diffusion Policy 要根据最近的观测生成一整段协调的动作。</li>
+<li><strong>表示与假设</strong>　训练时取一段干净的示范动作，随机抽一个扩散步，按该步的系数混入已知高斯噪声。网络看到带噪动作、步号和观测，学习预测混入的噪声。</li>
+<li><strong>方法如何运作</strong>　执行时从新噪声开始，采样器反复用网络的预测更新动作序列。去噪结束后执行其中靠前的一段，再获取新观测重新生成，去噪中间值只留在计算机里。</li>
+<li><strong>动手验证</strong>　练习 · 固定同一幅绕杯画面，换五个随机种子，把最终轨迹分别画出来。逐条检查是否绕开杯子，再看平均轨迹是否也可行。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　生成模型能表示多个模式，样本是否避开障碍仍需用任务约束来验证。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6652,6 +7269,15 @@
 <div class="paper-entry">
 <p><strong>2023</strong> · <a href="https://arxiv.org/abs/2304.13705">Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware ↗</a></p>
 <p>把 ACT 的图 4 和图 5 连起来读。区分训练时编码示范动作的 CVAE 编码器与预测动作块的策略，再找同一执行时刻的多次预测如何融合。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　双臂配合插入零件时，相邻动作必须衔接。ACT 以相机图像和关节位置为条件，一次预测连续多步的关节目标，这一段叫动作块。</li>
+<li><strong>表示与假设</strong>　训练时，条件变分自编码器的编码端用当前关节位置和示范动作块推断风格变量 z 的分布。策略接收抽到的 z 与当前观测，重建这段动作。</li>
+<li><strong>方法如何运作</strong>　重建误差衡量动作是否接近示范，KL 项约束推断分布靠近先验。测试时移除编码端，原版取先验均值 z＝0。连续预测时，把指向同一执行时刻的不同预测加权融合。</li>
+<li><strong>动手验证</strong>　练习 · 第 0 步预测第 0、1、2 步，第 1 步预测第 1、2、3 步。要执行第 1 步，就取前一块的第二项和后一块的第一项，再按权重合并。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　一次前向可以给出多步预测。时序集成 会融合重叠预测，不能按块长直接推算重规划间隔。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -6662,6 +7288,15 @@
 <div class="paper-entry">
 <p><strong>2024</strong> · <a href="https://arxiv.org/abs/2406.09246">OpenVLA: An Open-Source Vision-Language-Action Model ↗</a></p>
 <p>找到动作离散化段落。每个动作维度使用训练数据第 1 至第 99 百分位的区间，均匀划成 256 档，再映射到词元。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机器人要按图像与指令移动，语言模型却逐个输出词元。OpenVLA 让动作的每个数值分量也能用词元表示。</li>
+<li><strong>表示与假设</strong>　对每一维，取训练数据的第 1 到第 99 百分位之间的区间，等分为 256 档。极端样本对分辨率的影响因此减小。把每档映射到词表中一个很少使用的位置。</li>
+<li><strong>方法如何运作</strong>　训练时把图像特征和指令交给模型，对动作词元计算下一词元预测损失。部署时逐个生成动作词元，查回对应数值，再按目标机器人的统计量还原尺度。</li>
+<li><strong>动手验证</strong>　练习 · 假设某一维的训练区间从 −128 到 128 毫米，档宽为 256÷256＝1 毫米。把同一档号放到宽度减半的区间，检查还原值为何改变。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　不同维度有各自的范围。相同档号在平移和旋转维度上代表不同物理量。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6671,6 +7306,15 @@
 <div class="paper-entry">
 <p><strong>2023</strong> · <a href="https://arxiv.org/abs/2303.04137">Diffusion Policy: Visuomotor Policy Learning via Action Diffusion ↗</a></p>
 <p>沿条件去噪过程标出观测、带噪动作序列和网络预测的噪声。对照滚动时域控制，找到生成后实际执行的前缀。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机械臂可以从杯子左边或右边绕过，平均两条轨迹却可能撞杯。Diffusion Policy 要根据最近的观测生成一整段协调的动作。</li>
+<li><strong>表示与假设</strong>　训练时取一段干净的示范动作，随机抽一个扩散步，按该步的系数混入已知高斯噪声。网络看到带噪动作、步号和观测，学习预测混入的噪声。</li>
+<li><strong>方法如何运作</strong>　执行时从新噪声开始，采样器反复用网络的预测更新动作序列。去噪结束后执行其中靠前的一段，再获取新观测重新生成，去噪中间值只留在计算机里。</li>
+<li><strong>动手验证</strong>　练习 · 固定同一幅绕杯画面，换五个随机种子，把最终轨迹分别画出来。逐条检查是否绕开杯子，再看平均轨迹是否也可行。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　一次简化减法仅演示方向。完整采样还依赖噪声日程和更新系数。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6684,6 +7328,15 @@
 <div class="paper-entry">
 <p><strong>2023</strong> · <a href="https://arxiv.org/abs/2307.15818">RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control ↗</a></p>
 <p>沿图像和语言指令追到动作词元。对照网页视觉语言数据与机器人轨迹在联合微调时分别提供的监督。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机器人示范能告诉模型怎样移动，网页图文能提供更广的语义知识。RT-2 要把两类经验用于同一条指令，比如根据物体用途选择抓取目标。</li>
+<li><strong>表示与假设</strong>　把示范中的末端移动、旋转和夹爪等动作分量离散化，连同停止标志编码为一串符号。这样机器人动作和普通文字都能通过模型的词元输出接口表达。</li>
+<li><strong>方法如何运作</strong>　联合微调时，网页样本提供文本目标，机器人样本提供动作目标。控制时输入当前图像和指令，限制输出为合法动作符号，再解码给控制器。</li>
+<li><strong>动手验证</strong>　练习 · 同一场景放海绵和杯子，分别提示“拿海绵”和“拿能擦水的东西”。先记录选中的物体，再记录是否抓稳，区分语义选择与控制表现。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　语义迁移可以帮助选择目标，动作可达性和执行精度需要单独验证。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -6694,6 +7347,15 @@
 <div class="paper-entry">
 <p><strong>2024</strong> · <a href="https://arxiv.org/abs/2406.09246">OpenVLA: An Open-Source Vision-Language-Action Model ↗</a></p>
 <p>先看训练数据如何决定动作量化范围，再读微调对照，记录改变了哪些参数、训练数据与评测条件。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机器人要按图像与指令移动，语言模型却逐个输出词元。OpenVLA 让动作的每个数值分量也能用词元表示。</li>
+<li><strong>表示与假设</strong>　对每一维，取训练数据的第 1 到第 99 百分位之间的区间，等分为 256 档。极端样本对分辨率的影响因此减小。把每档映射到词表中一个很少使用的位置。</li>
+<li><strong>方法如何运作</strong>　训练时把图像特征和指令交给模型，对动作词元计算下一词元预测损失。部署时逐个生成动作词元，查回对应数值，再按目标机器人的统计量还原尺度。</li>
+<li><strong>动手验证</strong>　练习 · 假设某一维的训练区间从 −128 到 128 毫米，档宽为 256÷256＝1 毫米。把同一档号放到宽度减半的区间，检查还原值为何改变。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　预训练、适配和实机部署产生不同证据。一次任务的成功率不能移植到另一套相机与控制器。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -6708,6 +7370,15 @@
 <div class="paper-entry">
 <p><strong>2013</strong> · <a href="https://arxiv.org/abs/1312.5602">Playing Atari with Deep Reinforcement Learning ↗</a></p>
 <p>从经验回放中的一条转移读到 Q 学习目标，找出即时奖励、下一状态的最大动作价值和终止分支。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　只看一帧游戏画面，很难判断球的运动方向。把最近几帧叠起来当状态 s，目标是给每个可选动作 a 估计从现在起的折扣总奖励 Q(s,a)。</li>
+<li><strong>表示与假设</strong>　卷积网络一次输出各动作的价值。采集时偶尔随机探索，把当前状态、动作、即时奖励、下一状态和是否终止存入回放池，之后随机抽取样本以削弱相邻帧的相关性。</li>
+<li><strong>方法如何运作</strong>　若回合继续，训练目标等于即时奖励加折扣系数乘下一状态的最大预测价值。若已终止，目标只有即时奖励。缩小所选动作的预测与该目标的平方误差。</li>
+<li><strong>动手验证</strong>　练习 · 即时奖励为 1，折扣系数为 0.9，下一状态的最大价值为 4。普通转移的目标是 1＋0.9×4＝4.6，若同一步已终止，目标变为 1。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　原文估计动作价值 Q。本课用状态价值 V 演示自举时，不再对动作取最大值。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 4</summary>
@@ -6720,6 +7391,15 @@
 <div class="paper-entry">
 <p><strong>2017</strong> · <a href="https://arxiv.org/abs/1707.06347">Proximal Policy Optimization Algorithms ↗</a></p>
 <p>在裁剪替代目标中先固定优势符号，分别画出新旧策略概率比与两项取小值后的目标。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　用一批旧策略采到的数据多次更新，策略可能变化过快。PPO 的裁剪版本先记录采样动作的旧概率，再估计优势 A，表示该动作相对基准好多少。</li>
+<li><strong>表示与假设</strong>　用新策略对同一状态和动作重新打分，新概率除以旧概率得到比值 r。连续动作使用概率密度。r 大于 1，表示新策略更倾向于这个动作。</li>
+<li><strong>方法如何运作</strong>　分别计算 r×A 和裁剪后比值乘 A，取较小者再对样本求平均并最大化。正优势限制继续抬高概率的收益，负优势限制继续压低概率的收益。</li>
+<li><strong>动手验证</strong>　练习 · 设裁剪区间为 0.8 到 1.2，r＝1.5。A＝2 时取 3 和 2.4 中的 2.4。A＝−2 时取 −3 和 −2.4 中的 −3，所以裁剪没有硬性锁住 r。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　裁剪改变样本对优化目标的激励。它没有给整条策略的变化幅度提供硬约束。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -6734,6 +7414,15 @@
 <div class="paper-entry">
 <p><strong>1998</strong> · <a href="https://doi.org/10.1016/S0004-3702%2898%2900023-X">Planning and acting in partially observable stochastic domains ↗</a></p>
 <p>找出状态转移、观测模型与信念更新。先根据动作预测隐状态分布，再用新观测的似然修正并归一化。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机器人看不到完整状态，传感器又会出错。部分可观测决策模型用信念 b 保存各个可能状态的概率，连同动作、转移、观测和奖励模型一起做决策。</li>
+<li><strong>表示与假设</strong>　先预测。执行一个动作后，逐个考虑先前可能的状态，把各自的概率乘上转移到某个新状态的概率，再将通往同一新状态的贡献相加。</li>
+<li><strong>方法如何运作</strong>　再校正。每个预测概率乘以该状态下出现当前读数的可能性，除以所有乘积之和。更新后的信念交给策略，便可权衡立即行动和再看一眼的价值。</li>
+<li><strong>动手验证</strong>　练习 · 物体在左、右的预测概率各为 0.5。当前读数在两种情况下出现的概率为 0.8、0.2。左侧更新为 0.4÷(0.4＋0.1)＝0.8，右侧仍有 0.2。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　精确信念更新依赖给定模型。真实传感器的似然需要校准。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 3</summary>
@@ -6745,6 +7434,15 @@
 <div class="paper-entry">
 <p><strong>2017</strong> · <a href="https://arxiv.org/abs/1712.00378">Time Limits in Reinforcement Learning ↗</a></p>
 <p>对照有限时域问题中的剩余时间与持续任务的采样时限，观察它们分别如何影响状态和价值更新。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　两段轨迹都在第 100 步结束。一段任务本来就只有 100 步，另一段只是采集器每 100 步重置一次。相同的结束位置对应不同的未来。</li>
+<li><strong>表示与假设</strong>　在有限时域任务里，剩余时间改变最优决策，把它纳入状态。持续任务中的采集截止只形成截断，保留重置前的最后观测。</li>
+<li><strong>方法如何运作</strong>　若任务真正终止，最后一步的价值目标只有即时奖励。若只是截断，则加上折扣因子 γ 乘末次观测的估计价值，保留未采集到的未来。</li>
+<li><strong>动手验证</strong>　算例 · 奖励为 1，γ = 0.9，末次观测的估计价值为 5。终止目标为 1，截断目标为 1 + 0.9 × 5 = 5.5。切勿用下一回合的初始观测代替。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　超时标记本身不能确定该不该自举，要先说明优化的目标时域。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6758,6 +7456,15 @@
 <div class="paper-entry">
 <p><strong>2017</strong> · <a href="https://arxiv.org/abs/1707.07239">A New Approach to Time-Optimal Path Parameterization based on Reachability Analysis ↗</a></p>
 <p>沿固定路径的离散点阅读可达性分析。追踪允许的路径速度如何受后续制动需求限制，再看前向选速。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机械臂要沿一条已定的几何路径尽快运动，同时满足关节约束和终点速度要求。TOPP-RA 选择路径各处的速度，几何路线保持不变。</li>
+<li><strong>表示与假设</strong>　令 s 表示沿路径的进度，x 表示进度速度的平方，u 表示进度加速度。若一小段内 u 恒定，下一点的 x 等于当前 x 加上 2u 乘进度增量。</li>
+<li><strong>方法如何运作</strong>　先从终点倒推，找出各点还能到达要求终速的可控速度平方区间。再从起点正向走，每步在约束内选尽量大的加速度，同时让下一点仍落在该区间。</li>
+<li><strong>动手验证</strong>　练习 · 令 s 为米，最后 0.5 米可用的最大减速度为 1 米每二次方秒，终速为零。代入得到入口速度平方至多为 2×1×0.5＝1，入口速度至多为 1 米每秒。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　算法给已有路径安排时间。若路径本身穿过障碍，仅靠改变速度无法绕开静止障碍。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6767,6 +7474,15 @@
 <div class="paper-entry">
 <p><strong>2014</strong> · <a href="https://doi.org/10.1177/0278364914528132">Motion planning with sequential convex optimization and convex collision checking ↗</a></p>
 <p>对照 TrajOpt 的顺序凸优化、逐步提高的碰撞罚项和连续时间碰撞检查，追踪一次局部轨迹修正。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机械臂的起点和终点都可行，中间却可能穿过障碍物。TrajOpt 从一条初始轨迹出发，调整沿途的一系列关节姿态。</li>
+<li><strong>表示与假设</strong>　用有符号距离描述间隙，距离低于要求时才产生碰撞罚项。围绕当前轨迹近似距离怎样随关节变化，限制每轮改动范围，让局部近似有意义。</li>
+<li><strong>方法如何运作</strong>　反复求解局部凸问题，用实际改善检验候选，必要时提高约束违反的代价。还要检查相邻姿态间扫过的区域，避免只测离散端点而漏掉碰撞。</li>
+<li><strong>动手验证</strong>　练习 · 在纸上画一条连接两个无碰撞端点的直线，把小障碍放在中点。增加一个绕行点，再检查两段路径的最小间隙。换初始路径比较局部解。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　局部求解可能依赖初值。最终轨迹仍需独立检查约束残差。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 3</summary>
@@ -6782,6 +7498,15 @@
 <div class="paper-entry">
 <p><strong>2018</strong> · <a href="https://arxiv.org/abs/1811.04551">Learning Latent Dynamics for Planning from Pixels ↗</a></p>
 <p>沿 PlaNet 的观测更新与隐空间预测两条路径追踪状态。阅读规划伪代码，找出候选动作序列如何评分，以及实际返回哪一步。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　给定图像、过去动作和训练时记录的奖励，PlaNet 要学会在内部预测“这样动会怎样”，从而在没有已知动力学方程时也能选动作。</li>
+<li><strong>表示与假设</strong>　模型用递归记忆保留历史，用随机隐变量表示仍不确定的部分。训练时根据真实图像修正状态，并学习只靠前一状态和动作做预测，让预测能解释后来的画面与奖励。</li>
+<li><strong>方法如何运作</strong>　执行时用最新图像更新隐状态，再在隐空间试跑多组动作序列。沿途累加预测奖励，用得分靠前的序列更新采样均值和方差，重复筛选。</li>
+<li><strong>动手验证</strong>　练习 · 若两条入选序列的首个标量动作为 0.2 和 0.4，更新后的首步均值为 0.3。执行这个首步后重新观测和规划，余下动作仍可改变。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　规划器在模型里比较未来。真实执行误差还取决于新观测如何修正状态。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 5</summary>
@@ -6795,6 +7520,15 @@
 <div class="paper-entry">
 <p><strong>2018</strong> · <a href="https://arxiv.org/abs/1805.12114">Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models ↗</a></p>
 <p>在 PETS 中区分单个概率模型输出的分布与多个模型之间的分歧，追踪采样轨迹如何进入规划。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　试几次推块后，模型既可能不清楚摩擦规律，也可能遇到同样动作产生不同位移。PETS 从状态、动作和下一状态的记录中学习这两类不确定性。</li>
+<li><strong>表示与假设</strong>　从已有记录中有放回地抽样，训练多个动力学网络。每个网络输出状态变化的均值和方差，单个分布的宽度反映模型估计的随机波动，网络间的分歧反映知识不足。</li>
+<li><strong>方法如何运作</strong>　把同一候选动作序列交给多条模拟轨迹，抽取模型和状态变化来推演。用各条轨迹累计奖励的平均值评价候选，优化动作序列后只执行首步。</li>
+<li><strong>动手验证</strong>　练习 · 方案甲三条模拟轨迹的回报为 9、0、0，乙为 4、4、4。平均回报分别为 3、4，按这个标准选乙。再看单条最高分会选谁。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　多个模型可能共享偏差。意见一致也不能证明模型在分布外正确。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -6805,6 +7539,15 @@
 <div class="paper-entry">
 <p><strong>2023</strong> · <a href="https://arxiv.org/abs/2312.13139">Unleashing Large-Scale Video Generative Pre-training for Visual Robot Manipulation ↗</a></p>
 <p>对照 GR-1 的语言、历史图像与机器人状态输入，分别找到未来图像和动作两个预测输出。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　带说明的人类视频能展示物体怎样变化，却没有机器人的关节指令。GR-1 先利用视频学预测，再用机器人示范把视觉变化与动作联系起来。</li>
+<li><strong>表示与假设</strong>　预训练把文字和历史图像编码为向量，由 Transformer 根据过去预测未来画面。将预测图块拼回图像，与真实未来帧逐像素比较，得到训练信号。</li>
+<li><strong>方法如何运作</strong>　微调时加入机器人状态，保留图像预测并增加动作输出。连续的机械臂动作按数值偏差训练，夹爪开合按二分类训练。执行时可以直接读动作，无需事先获得真实未来帧。</li>
+<li><strong>动手验证</strong>　练习 · 在一段合爪视频的接触前暂停，写出当下可见的画面和机器人状态。把下一帧与记录的合爪命令分别对到两个输出，检查是否误把未来帧当输入。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　联合预测动作与图像并不自动提供一个能给任意候选动作打分的规划器。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6822,6 +7565,15 @@
 <div class="paper-entry">
 <p><strong>2023</strong> · <a href="https://arxiv.org/abs/2310.08864">Open X-Embodiment: Robotic Learning Datasets and RT-X Models ↗</a></p>
 <p>从两个机器人的演示各取一步，跟踪数据如何变成可共同训练的观测与动作。比较跨本体训练与单一机器人训练的评估设置。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　不同机器人可能用不同的相机和控制方式。Open X-Embodiment 汇集多种本体的示范，RT-X 实验检验这些数据能否帮助另一台机器人完成任务。</li>
+<li><strong>表示与假设</strong>　在 RT-X 的数据处理中，选取相机视图并统一图像尺寸，把末端平移、旋转与夹爪整理为七个动作分量。按各数据集的尺度归一化后离散编码，另有终止信号。</li>
+<li><strong>方法如何运作</strong>　混合多台机器人的样本，训练策略从视觉与任务指令预测动作词元。部署时用目标本体的约定解码，同一向量在不同坐标系或绝对与增量控制下会产生不同运动。</li>
+<li><strong>动手验证</strong>　练习 · 当前位置为 0.30 米，某一维解码为 0.02 米。若它是绝对目标，终点为 0.02 米。若它是位置增量，目标为 0.32 米。先确认接口再比较迁移成功率。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　统一数据结构只解决了一部分对齐问题。坐标系、控制频率和末端接口仍需逐一核对。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -6832,6 +7584,15 @@
 <div class="paper-entry">
 <p><strong>2024</strong> · <a href="https://arxiv.org/abs/2405.12213">Octo: An Open-Source Generalist Robot Policy ↗</a></p>
 <p>在架构图中找到观测分词器、共享 Transformer 和动作读出。看换相机或换控制接口时哪些组件需要适配。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　一台机器人有腕部相机，另一台只有外部相机。Octo 要保留共享的动作决策能力，同时允许新观测类型和动作接口接入。</li>
+<li><strong>表示与假设</strong>　将任务描述或目标图像、各时刻的观测分别转成词元。共享 Transformer 汇集这些信息，在动作读出位置产生用于决策的特征向量。</li>
+<li><strong>方法如何运作</strong>　预训练的扩散动作头把读出特征作为条件，学习从加噪动作恢复示范动作。执行时从随机噪声逐步生成动作块。换本体时可接入新的输入编码器或输出头并微调。</li>
+<li><strong>动手验证</strong>　练习 · 给同一机器人增加腕部相机，标出新增图像词元进入的位置。再假设夹爪换成多指手，写出新增动作维度，检查原动作头的输出形状还能否满足要求。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　可适配多种输入输出不保证任意缺失模态都能在部署时被正确处理。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -6846,6 +7607,15 @@
 <div class="paper-entry">
 <p><strong>2020</strong> · <a href="https://ojs.aaai.org/index.php/ICAPS/article/view/6739">PDDLStream: Integrating Symbolic Planners and Blackbox Samplers via Optimistic Adaptive Planning ↗</a></p>
 <p>从抓取任务找一条符号动作，再找到为它提供具体姿态或轨迹的采样器。看规划器怎样利用采样得到的事实。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　“拿起杯子再放到托盘”能写成离散步骤，但每次抓取还需要连续的手腕姿态和可行路径。PDDLStream 要把这两类决策连起来。</li>
+<li><strong>表示与假设</strong>　把生成抓姿、求逆运动学、查路径等过程包装成采样器。给定物体或姿态后，每个采样器可返回具体结果，并声明这些结果满足哪些条件。</li>
+<li><strong>方法如何运作</strong>　乐观规划先用占位结果构造候选方案，再优先调用这条方案需要的采样器。成功就把真实结果和事实加入规划，失败则继续采样或寻找其他方案。</li>
+<li><strong>动手验证</strong>　练习 · 候选抓姿甲可握住杯柄，但手腕到不了。划掉依赖该逆解的方案，换一个抓姿后重查手腕可达性、接近路径和放置路径，记录哪个条件仍缺证据。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　规划中的可行性依赖采样器与模型。有限次采样失败不能证明不存在可行解。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 3</summary>
@@ -6857,6 +7627,15 @@
 <div class="paper-entry">
 <p><strong>2022</strong> · <a href="https://arxiv.org/abs/2204.01691">Do As I Can, Not As I Say: Grounding Language in Robotic Affordances ↗</a></p>
 <p>看 SayCan 怎样把语言给出的任务相关性和技能价值函数估计的可执行性合并，再选择下一步技能。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　面对“给我拿水”，语言上合理的下一步未必在当前场景可行。SayCan 给定任务指令、已完成步骤、当前观测和一组机器人已会的技能。</li>
+<li><strong>表示与假设</strong>　给每个候选技能算两个分数。语言模型根据指令和历史判断这一步有多合适，技能价值函数根据当前状态估计它能否成功。</li>
+<li><strong>方法如何运作</strong>　将同一技能的两项分数相乘并排序，选择高分技能交给低层策略执行。再把所选步骤加入历史，根据新状态选下一步，直到选择结束。</li>
+<li><strong>动手验证</strong>　练习 · 直接抓瓶子的两项分数为 0.9 和 0.1，先靠近为 0.6 和 0.8。乘积为 0.09 和 0.48，因此先靠近。移动后重新估计抓取可行性。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　技能得分用于排序。选择一个技能后仍需要观测它是否真正完成。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6870,6 +7649,15 @@
 <div class="paper-entry">
 <p><strong>2022</strong> · <a href="https://arxiv.org/abs/2207.05608">Inner Monologue: Embodied Reasoning through Planning with Language Models ↗</a></p>
 <p>顺着一次失败案例，区分任务指令、场景描述和成功反馈。检查环境反馈如何改变下一次规划。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　一次抓取失败后，如果规划器只记得自己发出过抓取指令，就可能继续安排放置。Inner Monologue 要把动作执行后的真实变化送回语言规划器。</li>
+<li><strong>表示与假设</strong>　用成功检测、物体识别或场景描述等模块产生语言反馈。将“刚尝试抓取”和“夹爪仍为空”分开记录，分别代表意图和观测。</li>
+<li><strong>方法如何运作</strong>　把任务、已尝试的步骤和新反馈一起放进上下文，让语言模型重新选择下一项技能。控制器执行后再观察，形成闭环。</li>
+<li><strong>动手验证</strong>　练习 · 把相同的抓取历史分别接上“杯子在手里”和“杯子还在桌上”。比较模型下一步选择，再故意交换两条反馈，分析错误检测怎样影响计划。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　反馈可以改变规划，但成功检测本身也会出错。下面的时间窗和重试预算是课程设计练习。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 4</summary>
@@ -6886,6 +7674,15 @@
 <div class="paper-entry">
 <p><strong>2017</strong> · <a href="https://arxiv.org/abs/1703.09312">Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics ↗</a></p>
 <p>追踪合成深度观测、候选平行夹爪抓取和解析质量标签，区分训练时如何生成标签与推理时如何给候选打分。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　从一幅深度图中挑出适合平行夹爪的抓取姿态。真实抓取试错成本高，先用已知三维物体模型合成训练样本。</li>
+<li><strong>表示与假设</strong>　对物体姿态、相机和抓取候选进行采样，渲染带噪声的深度图。利用接触几何与不确定性下的解析抓取指标，为候选生成训练标签。</li>
+<li><strong>方法如何运作</strong>　按候选中心和角度对齐局部深度图，连同抓取深度送进抓取质量网络。训练时按标签修正预测，部署时用实测深度为多个候选打分并选择可行抓取。</li>
+<li><strong>动手验证</strong>　练习　固定物体，改变一个候选的角度，记录图像裁剪、预测分数及仿真抓取结果。分别统计高分失败和低分成功，判断标签与执行之间的差异。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　抓取评分针对给定夹爪和任务。完整的接近、搬运与释放仍需分别检查。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -6896,6 +7693,15 @@
 <div class="paper-entry">
 <p><strong>2024</strong> · <a href="https://arxiv.org/abs/2404.19585">Integrating and Evaluating Visuo-tactile Sensing with Haptic Feedback for Teleoperated Robot Manipulation ↗</a></p>
 <p>沿触觉传感器到操作者的反馈链，分清法向力、剪切力和滑移各描述哪种接触变化。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　遥操作夹爪夹起软物时，操作者仅看视频很难判断有没有压得太紧。装在指端的 GelSight 用相机记录软胶表面在接触时发生的形变。</li>
+<li><strong>表示与假设</strong>　一种方法跟踪胶面标记点的移动，把位移强度汇总为力的近似指标。另一种用神经网络从触觉图像估计力向量，再取向量长度。</li>
+<li><strong>方法如何运作</strong>　把力信号映射成手套振动强度，操作者据此调整夹持。单独的测试装置可控制沿表面的拉力，检查卸载后物体是否移位，帮助评估滑移。</li>
+<li><strong>动手验证</strong>　练习 · 画出垂直压紧和沿面拉动两支箭头。若拉力已经增大但物体仍未滑动，解释为何剪切力、实际滑移和手套振动强度要分开记录。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　触觉反馈实验不能直接给出自主控制器的刚度参数。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6905,6 +7711,15 @@
 <div class="paper-entry">
 <p><strong>2021</strong> · <a href="https://arxiv.org/abs/2108.03298">What Matters in Learning from Offline Human Demonstrations for Robot Manipulation ↗</a></p>
 <p>从多阶段操作任务中挑一次放置，区分示范质量、训练目标与整回合成功条件。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机器人能照着离线录像学会抓物体吗？先把一次完整示范按时间排好，每一步都有机器人看到的观测和操作者给出的动作。</li>
+<li><strong>表示与假设</strong>　用行为克隆作例子。把当前图像和机器人状态交给策略，示范动作是训练标签。若一张图看不出手在靠近还是撤回，可以让循环网络保留前几步的信息。</li>
+<li><strong>方法如何运作</strong>　保存训练中不同时间的模型。先在留出的示范上算动作预测损失，再让各模型闭环执行，观察小偏差累积后能否完成任务。</li>
+<li><strong>动手验证</strong>　练习 · 甲的验证损失为 0.02，抓取成功 6/10。乙为 0.03，成功 8/10。按两种标准各选一次模型，再用独立回合复测选中的模型，避免把选模成绩当成最终成绩。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　单个阶段做对只说明局部行为，整回合还可能在后续步骤失败。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6918,6 +7733,15 @@
 <div class="paper-entry">
 <p><strong>2025</strong> · <a href="https://arxiv.org/abs/2505.24853">DexMachina: Functional Retargeting for Bimanual Dexterous Manipulation ↗</a></p>
 <p>从双手操作铰接物体的目标状态倒推。训练初期虚拟物体控制器提供帮助，帮助逐渐减弱，策略需要接管物体运动。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　双手打开铰接物体时，不同手型可能用不同指法达到同一开合角。DexMachina 把示范中的物体位姿和关节变化作为机器人要跟踪的任务目标。</li>
+<li><strong>表示与假设</strong>　先用运动学映射得到机器人关节和关键点参考，再按人手与物体表面的距离近似接触时刻与位置。这样策略既有运动线索，也知道哪些部位应当接触。</li>
+<li><strong>方法如何运作</strong>　训练初期由虚拟控制器带动物体靠近目标，强化学习策略练习跟随和接触。学习稳定后逐步降低辅助增益，使双手逐渐承担驱动物体的任务。</li>
+<li><strong>动手验证</strong>　练习 · 在仿真中关闭辅助并运行学到的策略。对照铰链目标角与实际角，若手指轨迹相似但铰链没转，指出任务在哪一步失败。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　功能重定向关注物体状态。评价时需要注明辅助是否仍在，以及实验是在仿真还是真机中进行。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6927,6 +7751,15 @@
 <div class="paper-entry">
 <p><strong>2025</strong> · <a href="https://arxiv.org/abs/2511.09484">SPIDER: Scalable Physics-Informed Dexterous Retargeting ↗</a></p>
 <p>在流程图中分开人类运动给出的任务参考和采样求解器产生的机器人轨迹。找出物理约束在哪一步影响候选。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　人手示范记录了手和物体怎样运动，通常缺少机器人该施加的控制量。SPIDER 保留示范的物体运动目标与接触意图，求出适合目标机器人的控制序列。</li>
+<li><strong>表示与假设</strong>　先用运动学重定向得到初值，再围绕当前控制序列采样多组扰动。在物理仿真里逐条推进，检查候选会让机器人和物体实际走到哪里。</li>
+<li><strong>方法如何运作</strong>　根据仿真轨迹与参考的偏差更新候选，逐步缩小搜索范围。早期可用虚拟约束维持预期的相对接触关系，随求解推进逐渐放松，让真实接触动力学接管。</li>
+<li><strong>动手验证</strong>　练习 · 撤去虚拟引导，在仿真里回放求得的控制序列。逐帧比较物体高度与指尖滑移，找出首次失去支撑的时刻。若要在扰动后主动纠偏，还要另测反馈策略。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　物理求解生成的轨迹和可根据新观测纠错的部署策略是两类输出。还要单独检查执行偏差。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -6936,6 +7769,15 @@
 <div class="paper-entry">
 <p><strong>2023</strong> · <a href="https://arxiv.org/abs/2307.04577">AnyTeleop: A General Vision-Based Dexterous Robot Arm-Hand Teleoperation System ↗</a></p>
 <p>从相机输入沿手部估计、机械手重定向和机械臂运动追到执行。圈出换手型后必须改变的映射和仍可共享的输入。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　要用摄像头遥控机械臂和多指手，必须同时回答手腕要移动到哪里、手指要摆成什么形状。AnyTeleop 把这两个目标分开求解。</li>
+<li><strong>表示与假设</strong>　从图像估计相机坐标系中的手腕位置与朝向，以及手腕坐标系中的手指关键点。后者跟着手腕一起移动，所以平移整只手时仍可保留同一手型。</li>
+<li><strong>方法如何运作</strong>　把人手关键点间的向量按比例映射到机械手，用正运动学算出候选关节角对应的向量。调节关节角以减小两者偏差和相邻帧跳变，同时满足关节限位。机械臂另行规划到达手腕目标的路径。</li>
+<li><strong>动手验证</strong>　练习 · 在录像里保持捏合手型，整只手向右移。画出腕部轨迹和拇指到食指的相对向量，检查哪一项应明显变化，再换一只机械手重查对应点。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　整套遥操作系统的表现同时受跟踪、通信和执行影响，不能单独归因于关节求解器。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -6950,6 +7792,15 @@
 <div class="paper-entry">
 <p><strong>2019</strong> · <a href="https://arxiv.org/abs/1902.11061">Efficient Dense Frontier Detection for 2D Graph SLAM Based on Occupancy Grid Submaps ↗</a></p>
 <p>看已观测区域与未知区域之间如何形成探索边界。对照回环优化前后，判断子图位姿改变时哪些边界仍有效。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　移动机器人要知道哪里值得继续探索。地图由多张各自带位姿的占据栅格子图组成，探索边界位于已知可通行区域与未知区域的交界处。</li>
+<li><strong>表示与假设</strong>　在仍接收新观测的子图中寻找局部候选，把位置保存在子图坐标系中。已经完成的子图可复用局部检测结果，减少整幅地图反复扫描。</li>
+<li><strong>方法如何运作</strong>　用子图位姿把候选投到其他重叠子图。若另一张子图已观测到该位置，就从全局边界中排除。回环优化会移动子图，因此要按更新后的相对位置重新检查。</li>
+<li><strong>动手验证</strong>　练习 · 在两张透明方格纸上各画一片已知区域。移动第二张纸盖住第一张的两个候选点，数一数全局还剩哪些边界，再解释为何第一张纸的局部记录可以不变。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　找到探索边界后还要计算到达该处的可行路径。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -6960,6 +7811,15 @@
 <div class="paper-entry">
 <p><strong>1997</strong> · <a href="https://publications.ri.cmu.edu/the-dynamic-window-approach-to-collision-avoidance">The Dynamic Window Approach to Collision Avoidance ↗</a></p>
 <p>在速度空间区分短时间可达的候选和能在障碍前停下的候选，再看目标方向与通行空间怎样参与评分。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　移动机器人本周期能转多快、走多快，取决于当前速度和加速度限制。动态窗口法直接搜索前进速度 v 和转向角速度 ω 的组合。</li>
+<li><strong>表示与假设</strong>　从速度上限允许的范围中，取一个控制周期内能够到达的部分。短时间保持一组速度时，机器人沿圆弧前进，角速度为零时走直线。</li>
+<li><strong>方法如何运作</strong>　沿每条候选路径估计到障碍的可用距离，筛去无法在障碍前停下的候选。再按朝向目标的程度、障碍间距和前进速度给剩余候选打分。</li>
+<li><strong>动手验证</strong>　练习 · 在纸面直线模型中忽略反应延迟，速度为每秒 1 米，恒定减速度为 1 米每二次方秒，制动距离为 1²÷(2×1)＝0.5 米。若可用距离仅 0.4 米，就应剔除这个候选。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　局部速度选择依赖当前模型和观测。它不能保证全局可达性。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 3</summary>
@@ -6975,6 +7835,15 @@
 <div class="paper-entry">
 <p><strong>2006</strong> · <a href="https://doi.org/10.1109/ICHR.2006.321385">Capture Point: A Step toward Humanoid Push Recovery ↗</a></p>
 <p>比较质心位置相同、速度不同的两种状态。从简化倒立摆出发，追踪为什么恢复平衡可能需要跨出一步。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　人被推后，脚应落在哪儿才能停住？先记录质心的水平位置 x、速度 v 和高度 h。</li>
+<li><strong>表示与假设</strong>　先看等高、无角动量变化的倒立摆。重力加速度 g 与高度给出频率 ω=√(g/h)，所以 v/ω 是一段距离。</li>
+<li><strong>方法如何运作</strong>　在这个特例里，落脚点取 x+v/ω 可消去发散分量。原文再引入飞轮模拟躯体角动量，研究可捕获区域。</li>
+<li><strong>动手验证</strong>　练习取 ω=3 /s、v=0.3 m/s，落脚点在质心前方 0.1 m。固定位置让速度反向，检查落点如何改变。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　捕获点取决于动力学假设，真实落脚还受到步长、地面接触和关节限制。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -6985,6 +7854,15 @@
 <div class="paper-entry">
 <p><strong>2019</strong> · <a href="https://arxiv.org/abs/1901.08652">Learning agile and dynamic motor skills for legged robots ↗</a></p>
 <p>看 ANYmal 的执行器模型如何连接仿真训练与真机执行。对照策略给出的目标和真实关节响应。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　策略在仿真里能跑，换到真机会怎样？先把期望机身速度、关节状态与电机实际输出分开。</li>
+<li><strong>表示与假设</strong>　真实执行器对命令有滞后。用关节误差与速度的历史去拟合力矩响应，让模拟器保留这段动态。</li>
+<li><strong>方法如何运作</strong>　在带执行器模型的仿真中反复试动作，按速度跟踪和代价更新策略。部署时策略给出关节目标，实际驱动器产生力矩。</li>
+<li><strong>动手验证</strong>　练习对同一速度指令画出两条仿真曲线，一条用理想执行器，一条用拟合模型。先比上升时间，再比稳态偏差。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　四足机器人的验证结果不能直接外推到双足机器人。以下接触分析沿用本课模型。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 3</summary>
@@ -7004,6 +7882,15 @@
 <div class="paper-entry">
 <p><strong>2018</strong> · <a href="https://arxiv.org/abs/1807.06757">On Evaluation of Embodied Navigation Agents ↗</a></p>
 <p>找到 SPL 的成功指示量、最短路径长度与实际路径长度。先判断是否成功，再检查成功路径的效率。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　两台机器人都到达终点，绕路更多的那台应怎样计分？先统一每回合的起点、终点、停止和成功判据。</li>
+<li><strong>表示与假设</strong>　记成功指示为 S，最短可行路径长度为 L，实际路程为 P。L 与 P 用相同单位，且 L 为正。</li>
+<li><strong>方法如何运作</strong>　逐回合算 S × L/max(L,P)，再对全部回合平均得到 SPL。失败计零，分母取较大值把单次得分限制在 1 以内。</li>
+<li><strong>动手验证</strong>　练习中第一回合成功，最短 4 m、实际 5 m，得 0.8。第二回合失败，得 0。两回合 SPL 是 0.4，成功率是 0.5。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　导航路径指标依赖任务定义。迁移到操作任务时，需要重新定义成功和代价。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 3</summary>
@@ -7015,6 +7902,15 @@
 <div class="paper-entry">
 <p><strong>2013</strong> · <a href="https://research.google/pubs/the-tail-at-scale/">The Tail at Scale ↗</a></p>
 <p>读尾延迟如何影响多个组件共同完成的请求，再把一条机器人观测到执行的链路分段计时。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　一次请求要等许多并行子任务都返回，为什么单个服务偶尔变慢会拖累整条链？先记录每个分支的完成时刻。</li>
+<li><strong>表示与假设</strong>　并发分支同时开始且都要完成，耗时由最大值决定。若按顺序依赖，则要沿依赖路径累加耗时。</li>
+<li><strong>方法如何运作</strong>　读备用请求机制。主请求超过等待阈值后再给另一个副本发请求，采用先回来的结果，并考虑额外负载。</li>
+<li><strong>动手验证</strong>　练习假定各分支独立，单支按时概率 0.99。十支全部按时的概率是 0.99¹⁰≈0.904。若它们共享故障，独立假设就需要重查。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　原文讨论大规模服务。机器人控制周期的分位数和截止时间要用自己的日志计算。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7028,6 +7924,15 @@
 <div class="paper-entry">
 <p><strong>2024</strong> · <a href="https://arxiv.org/abs/2402.08191">THE COLOSSEUM: A Benchmark for Evaluating Generalization for Robotic Manipulation ↗</a></p>
 <p>从环境扰动轴中选一个，跟踪标准场景和扰动场景如何配对，再读不同任务的性能变化。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　抓取策略换了背景就失败，问题出在物体、照明还是相机？先固定任务定义与成功判据。</li>
+<li><strong>表示与假设</strong>　把环境变化拆成可控扰动轴，保留基准场景。单轴测试一次只改变一个因素，便于定位敏感条件。</li>
+<li><strong>方法如何运作</strong>　在基准、单项扰动和组合变化下评估同一策略。按任务保留成功次数与总尝试数，再比较性能降幅。</li>
+<li><strong>动手验证</strong>　练习中基准 18/20、换光照 12/20，下降 30 个百分点。加上颜色变化再测，检查单因素结果能否解释组合失败。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　仿真扰动轴限定了可检验的变化。结论仍取决于所用场景、模型和评测协议。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 3</summary>
@@ -7039,6 +7944,15 @@
 <div class="paper-entry">
 <p><strong>2021</strong> · <a href="https://arxiv.org/abs/2108.03298">What Matters in Learning from Offline Human Demonstrations for Robot Manipulation ↗</a></p>
 <p>先记下任务、演示来源和质量，再看算法选择怎样影响闭环表现。试着区分任务难度和示范质量。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机器人能照着离线录像学会抓物体吗？先把一次完整示范按时间排好，每一步都有机器人看到的观测和操作者给出的动作。</li>
+<li><strong>表示与假设</strong>　用行为克隆作例子。把当前图像和机器人状态交给策略，示范动作是训练标签。若一张图看不出手在靠近还是撤回，可以让循环网络保留前几步的信息。</li>
+<li><strong>方法如何运作</strong>　保存训练中不同时间的模型。先在留出的示范上算动作预测损失，再让各模型闭环执行，观察小偏差累积后能否完成任务。</li>
+<li><strong>动手验证</strong>　练习 · 甲的验证损失为 0.02，抓取成功 6/10。乙为 0.03，成功 8/10。按两种标准各选一次模型，再用独立回合复测选中的模型，避免把选模成绩当成最终成绩。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　演示内部的帧具有时间相关性。按回合重新划分是本课的复查练习。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7052,6 +7966,15 @@
 <div class="paper-entry">
 <p><strong>1927</strong> · <a href="https://doi.org/10.1080/01621459.1927.10502953">Probable Inference, the Law of Succession, and Statistical Inference ↗</a></p>
 <p>从二项成功次数和独立试验数出发，比较样本比例和反演得分检验得到的区间，尤其注意接近全胜的样本。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机器人抓取 10 次成功 10 次，能否断言长期成功率为 100%？先假设各次独立且成功概率 p 固定，用成功次数除以试验次数 n 得样本比例。</li>
+<li><strong>表示与假设</strong>　先猜一个候选 p，再问观测比例离它有多远。候选 p 下比例的标准差为 √(p(1−p)/n)，波动大小随候选值而变。</li>
+<li><strong>方法如何运作</strong>　用常见的双侧 95% 近似，保留距离不超过 1.96 倍该标准差的候选值。把不等式平方、整理成关于 p 的二次式，两端的根给出 Wilson 区间。</li>
+<li><strong>动手验证</strong>　练习　全部成功时，下限简化为 n/(n+1.96²)。10 次全成约为 0.72，100 次全成约为 0.96。两组观测比例相同，区间宽度不同。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　独立同分布的二项试验是这里的建模假设。同一回合的连续视频帧并非独立重复。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -7062,6 +7985,15 @@
 <div class="paper-entry">
 <p><strong>2021</strong> · <a href="https://arxiv.org/abs/2108.13264">Deep Reinforcement Learning at the Edge of the Statistical Precipice ↗</a></p>
 <p>先找每项任务运行了几次，再看分层自助法的区间、性能剖面和四分位均值如何补充单个平均分。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　强化学习的随机种子很少，平均分差多少才可信？保留每个任务每次独立运行的原始分数。</li>
+<li><strong>表示与假设</strong>　先把任务分数转到可比较的尺度。计算四分位均值时，去掉最低与最高各四分之一，再平均中间的一半。</li>
+<li><strong>方法如何运作</strong>　分层自助法在各任务内部有放回地重采样运行，反复重算汇总量，用这一分布估计区间。另画超过不同阈值的比例。</li>
+<li><strong>动手验证</strong>　练习把四个分数 1、2、3、100 的均值 26.5 与四分位均值 2.5 对照。再改变极端值，检查哪种统计量受影响。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　跨任务汇总的置信区间与单任务二项成功率区间估计的对象不同。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7071,6 +8003,15 @@
 <div class="paper-entry">
 <p><strong>2017</strong> · <a href="https://arxiv.org/abs/1709.06560">Deep Reinforcement Learning that Matters ↗</a></p>
 <p>对照种子、超参数和实现差异引起的性能变化。先记下比较预算，再判断分数差距能否归因于算法。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　两条强化学习曲线一高一低，差距可能来自算法、初始化或调参。比较前先固定环境版本、交互预算和回报定义。</li>
+<li><strong>表示与假设</strong>　把一次独立训练视为一个样本，记录它的随机种子和超参数。一次训练产生的相邻检查点彼此相关，不能代替多次独立训练。</li>
+<li><strong>方法如何运作</strong>　对每种配置重复训练，按相同交互步数对齐评估。先看同一算法各次运行的分散程度，再把这种波动与算法间差距比较。</li>
+<li><strong>动手验证</strong>　练习　两组回报分别为 (10,10,10) 与 (1,1,28)。两组均值都是 10，若只展示最好的一次，结论会怎样改变？</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　下面的双因素试验与多重选择练习是研究设计示例，具体数字来自课程。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 3</summary>
@@ -7086,6 +8027,15 @@
 <div class="paper-entry">
 <p><strong>2018</strong> · <a href="https://arxiv.org/abs/1804.10332">Sim-to-Real: Learning Agile Locomotion For Quadruped Robots ↗</a></p>
 <p>把系统辨识、执行器建模和时延模拟放在一边，把随机化、扰动训练放在另一边。分别找出它们试图缩小的误差。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　仿真学会的步态为何上机失效？把同一命令在仿真和真实记录中的关节响应按时间对齐。</li>
+<li><strong>表示与假设</strong>　先辨识可测的物理参数，在模拟器中表示执行器响应和通信延迟，使标称模型接近记录。</li>
+<li><strong>方法如何运作</strong>　对仍不确定的物理条件做随机化，并在扰动下训练策略。这样策略会遇到多个响应模型，减少对单一参数的依赖。</li>
+<li><strong>动手验证</strong>　练习在未参与辨识的记录上比较两种模拟器的相位差。另用留出扰动评估策略，分别回答建模和控制是否改善。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　论文评估了特定四足平台和步态。把同样的方法用于其他本体需要重新辨识和评测。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 3</summary>
@@ -7097,6 +8047,15 @@
 <div class="paper-entry">
 <p><strong>2017</strong> · <a href="https://arxiv.org/abs/1710.06537">Sim-to-Real Transfer of Robotic Control with Dynamics Randomization ↗</a></p>
 <p>跟踪训练时如何改变仿真动力学，再看同一策略在现实任务上的表现。列出策略能够直接观测的变量。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　同样的推杆动作，圆盘可能因摩擦不同停在不同位置。训练时给出圆盘当前状态和目标位置，环境的真实动力学参数在部署时未必可见。</li>
+<li><strong>表示与假设</strong>　在仿真中随机改变机械臂和圆盘的动力学参数以及控制环条件。相同动作因此产生不同后果，让策略接触多种可能的环境。</li>
+<li><strong>方法如何运作</strong>　循环网络把近期状态与动作压缩进内部记忆。训练时根据到达目标的回报更新策略，推断时可利用上一次推动后的位移来调整下一步。</li>
+<li><strong>动手验证</strong>　练习 · 让两种摩擦条件下的仿真从同一状态出发。记录第一次相同推力后的滑行距离，再比较保留或清空记忆时第二次动作的差别。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　训练分布覆盖的变化是有限的，扩大范围也可能增加学习难度。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7110,6 +8069,15 @@
 <div class="paper-entry">
 <p><strong>2024</strong> · <a href="https://arxiv.org/abs/2405.05941">Evaluating Real-World Robot Manipulation Policies in Simulation ↗</a></p>
 <p>看 SIMPLER 怎样为策略配对仿真评测和真机评测，比较方法排名与绝对成功率这两个问题。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　怎样知道模拟器适合筛选操作策略？先选同一任务中有真机评测结果的多种策略，统一成功定义。</li>
+<li><strong>表示与假设</strong>　尽量匹配相机视角、物体布局和机器人控制。再构建场景变体，观察结论对外观差异是否敏感。</li>
+<li><strong>方法如何运作</strong>　对每种策略形成一对仿真和真机成功率。分别检查排序是否颠倒、差值有多大，并查看各任务的偏差。</li>
+<li><strong>动手验证</strong>　练习两策略仿真为 90%、70%，真机为 60%、40%。排序一致，两项都高估了 30 个百分点。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　已有平台上的相关性只能支持给定评测范围。更换相机、机器人或任务后要重新确认。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 2</summary>
@@ -7120,6 +8088,15 @@
 <div class="paper-entry">
 <p><strong>2021</strong> · <a href="https://arxiv.org/abs/2109.06325">safe-control-gym: a Unified Benchmark Suite for Safe Learning-based Control and Reinforcement Learning in Robotics ↗</a></p>
 <p>把任务目标、显式约束和扰动分列。跟踪控制器得到高回报时仍可能在哪一项约束上出现违例。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　两种控制器都能跟踪目标，谁更常越界？先在同一仿真任务中写明目标、初值和状态或动作约束。</li>
+<li><strong>表示与假设</strong>　用统一的环境接口提供观测与动作，并声明控制器能用的模型、约束和扰动信息。</li>
+<li><strong>方法如何运作</strong>　逐步记录状态、控制量和约束函数，分别累计跟踪代价与违规次数或幅度，保留扰动条件。</li>
+<li><strong>动手验证</strong>　练习给仿真位置设上限 1，轨迹是 0.8、1.1、0.9。只有第二步越界，超出 0.1。平均位置会掩盖这一事件。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　仿真基准可比较约束行为。真实硬件的运行许可需要单独的工程验证。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7129,6 +8106,15 @@
 <div class="paper-entry">
 <p><strong>2019</strong> · <a href="https://arxiv.org/abs/1904.12901">Challenges of Real-World Reinforcement Learning ↗</a></p>
 <p>区分感知延迟、动作延迟和环境变化，再检查评估指标有没有体现长尾行为和约束违反。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　离线得分很高，部署会遇到哪些新条件？把可用数据、可观察状态、延时和代价列成任务约束。</li>
+<li><strong>表示与假设</strong>　把感知滞后、执行滞后与部分可观测性分开。前两者改变信息或动作生效的时刻，后者会让不同状态看起来相同。</li>
+<li><strong>方法如何运作</strong>　沿论文的问题分类设计对照，先在基准条件测量，再逐项加入限制，同时记录回报分布、约束违反和交互开销。</li>
+<li><strong>动手验证</strong>　练习让模拟器分别晚一帧提供观测和晚一帧应用命令。比较两条时序记录，定位哪一项变旧。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　论文列出真实系统面临的问题。本课的日志检查只用于分析模拟事件。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7146,6 +8132,15 @@
 <div class="paper-entry">
 <p><strong>2021</strong> · <a href="https://proceedings.mlr.press/v139/koh21a.html">WILDS: A Benchmark of in-the-Wild Distribution Shifts ↗</a></p>
 <p>看 WILDS 如何按采集地点等条件划分数据，区分域内表现和跨域泛化。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　随机切分时得分很好，换到新医院或新地点会怎样？先明确域标签，例如医院编号、地点或时间。</li>
+<li><strong>表示与假设</strong>　按数据集的真实变化来源划分训练、验证和测试域。将来自同一来源的相关样本保留在指定分组中。</li>
+<li><strong>方法如何运作</strong>　用规定的验证集选择模型，在域内与域外数据上按同一任务的评价规则比较表现，必要时看最弱群组。</li>
+<li><strong>动手验证</strong>　练习把不同相机当作域。若测试相机的图像已用于计算归一化统计量，先移除这些图像再评估。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　按房间划分机器人示范是本课对域偏移评测的迁移练习。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7159,6 +8154,15 @@
 <div class="paper-entry">
 <p><strong>1986</strong> · <a href="https://doi.org/10.1038/323533a0">Learning representations by back-propagating errors ↗</a></p>
 <p>顺着输出误差向前一层追，观察下游权重如何影响隐藏单元收到的梯度。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　网络只知道最终预测和目标相差多少，怎样决定隐藏层的每条连接该怎么改？先为一个训练样本保存各层的输入与输出。</li>
+<li><strong>表示与假设</strong>　前向计算时，把上一层各输出乘各自的连接权重并求和，再经激活函数得到当前输出。用预测与目标之差计算平方误差损失。</li>
+<li><strong>方法如何运作</strong>　从输出层往回，把下游误差信号按连接权重加总，再乘本层激活函数的局部导数。所得信号乘该连接的输入，就是损失对这条权重的梯度。</li>
+<li><strong>动手验证</strong>　算例 · 若连接输入为 2，加权和处的损失导数为 0.3，则权重梯度为 0.6。用学习率 0.1 做一次普通梯度下降，权重从 1 变为 0.94。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　有限差分适合抽查反向传播的结果，逐个扰动大模型参数的代价很高。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7172,6 +8176,15 @@
 <div class="paper-entry">
 <p><strong>2017</strong> · <a href="https://arxiv.org/abs/1711.05101">Decoupled Weight Decay Regularization ↗</a></p>
 <p>对照 Adam 和 AdamW 的更新式，找出权重衰减是否参加自适应梯度缩放。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　用 Adam 训练时，想让过大的权重逐步缩小。先区分数据损失的梯度 g、学习率 η 和衰减系数 λ。</li>
+<li><strong>表示与假设</strong>　若把 λw 加入梯度，权重 w 的惩罚也进入梯度的一阶和二阶矩，随后会按参数历史进行缩放。</li>
+<li><strong>方法如何运作</strong>　AdamW 用数据梯度计算自适应更新，另对旧权重施加乘法衰减。常用写法把衰减部分记成 (1−ηλ)w，再减去自适应更新量。</li>
+<li><strong>动手验证</strong>　练习令自适应更新为零，w=2、η=0.1、λ=0.01。衰减系数是 0.999，新权重是 1.998。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　相同的正则系数在不同优化器下可能产生不同的参数变化。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7185,6 +8198,15 @@
 <div class="paper-entry">
 <p><strong>2021</strong> · <a href="https://arxiv.org/abs/2103.00020">Learning Transferable Visual Models From Natural Language Supervision ↗</a></p>
 <p>读 CLIP 的批内图文相似度矩阵，观察一对匹配样本如何同时参与两个方向的检索。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　给定一批图像和各自的文字描述，怎样让配对内容在向量空间靠近？先保留每张图的配对索引。</li>
+<li><strong>表示与假设</strong>　图像和文本分别经过编码器，投影到同一维度并归一化。两两做点积得到图文相似度矩阵。</li>
+<li><strong>方法如何运作</strong>　将相似度按温度缩放，分别按行找文字、按列找图片。用两种方向的交叉熵共同更新编码器。</li>
+<li><strong>动手验证</strong>　练习取两张图和两句话，正确配对在对角线上。若两行都偏好第一句话，圈出哪张图的配对出错，再查列方向。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　图文匹配分数刻画语义关联，抓取位姿还需要空间信息和控制监督。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7198,6 +8220,15 @@
 <div class="paper-entry">
 <p><strong>2011</strong> · <a href="https://proceedings.mlr.press/v15/ross11a.html">A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning ↗</a></p>
 <p>看 DAgger 如何在学习者参与执行时收集访问状态，请专家标注，再把样本加入下一轮训练。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　只在专家走过的位置学转向，机器人稍微偏离路线就可能遇到没见过的状态。DAgger 要为学习者自己会遇到的状态补上正确动作。</li>
+<li><strong>表示与假设</strong>　每轮先用当前策略采集轨迹，早期可按概率让专家接管。记下访问的状态，逐一询问专家在该处会做什么。</li>
+<li><strong>方法如何运作</strong>　把这些状态与专家给的动作配成样本，合入历轮数据再训练。若当时是学习者向左打错方向，监督标签仍应是专家给出的纠正动作。</li>
+<li><strong>动手验证</strong>　练习 · 在仿真中让车从偏右的位置出发，撤去专家帮助。比较首轮和聚合多轮后的策略需要几步回到中心线，同时记录未能回正的次数。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　偏离示范路径后的纠正动作需要可靠的专家标注。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7211,6 +8242,15 @@
 <div class="paper-entry">
 <p><strong>2023</strong> · <a href="https://arxiv.org/abs/2303.04137">Diffusion Policy: Visuomotor Policy Learning via Action Diffusion ↗</a></p>
 <p>顺着条件去噪过程看完整动作序列怎样生成，再看滚动执行时何处引入新观测。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机械臂可以从杯子左边或右边绕过，平均两条轨迹却可能撞杯。Diffusion Policy 要根据最近的观测生成一整段协调的动作。</li>
+<li><strong>表示与假设</strong>　训练时取一段干净的示范动作，随机抽一个扩散步，按该步的系数混入已知高斯噪声。网络看到带噪动作、步号和观测，学习预测混入的噪声。</li>
+<li><strong>方法如何运作</strong>　执行时从新噪声开始，采样器反复用网络的预测更新动作序列。去噪结束后执行其中靠前的一段，再获取新观测重新生成，去噪中间值只留在计算机里。</li>
+<li><strong>动手验证</strong>　练习 · 固定同一幅绕杯画面，换五个随机种子，把最终轨迹分别画出来。逐条检查是否绕开杯子，再看平均轨迹是否也可行。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　去噪迭代次数、预测动作数和实际执行动作数分别计量不同过程。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7224,6 +8264,15 @@
 <div class="paper-entry">
 <p><strong>2017</strong> · <a href="https://arxiv.org/abs/1712.00378">Time Limits in Reinforcement Learning ↗</a></p>
 <p>比较任务自身有时限和为了训练方便而截断轨迹两种情形，看价值目标如何变化。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　两段轨迹都在第 100 步结束。一段任务本来就只有 100 步，另一段只是采集器每 100 步重置一次。相同的结束位置对应不同的未来。</li>
+<li><strong>表示与假设</strong>　在有限时域任务里，剩余时间改变最优决策，把它纳入状态。持续任务中的采集截止只形成截断，保留重置前的最后观测。</li>
+<li><strong>方法如何运作</strong>　若任务真正终止，最后一步的价值目标只有即时奖励。若只是截断，则加上折扣因子 γ 乘末次观测的估计价值，保留未采集到的未来。</li>
+<li><strong>动手验证</strong>　算例 · 奖励为 1，γ = 0.9，末次观测的估计价值为 5。终止目标为 1，截断目标为 1 + 0.9 × 5 = 5.5。切勿用下一回合的初始观测代替。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　能否在末尾继续估计未来回报取决于任务定义，单个结束标记可能掩盖区别。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7237,6 +8286,15 @@
 <div class="paper-entry">
 <p><strong>2018</strong> · <a href="https://arxiv.org/abs/1812.03201">Residual Reinforcement Learning for Robot Control ↗</a></p>
 <p>看接触操作中基础控制器和强化学习残差怎样合成最终指令。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　基础控制器能把物体推到附近，接触时仍有偏差。先写清反馈状态以及原控制器输出的动作单位。</li>
+<li><strong>表示与假设</strong>　用基础控制律产生动作 u，再让策略根据状态给出同单位、同坐标系的补偿量 r。</li>
+<li><strong>方法如何运作</strong>　合成动作 u+r 与环境交互。下一状态和任务奖励反映合成动作的后果，强化学习据此更新残差策略。</li>
+<li><strong>动手验证</strong>　练习只在仿真中取 u=4 mm、r=−1 mm，合成为 3 mm。把 r 置零重跑同一初态，对比末端误差与接触结果。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　将基础控制器换成人手重定向轨迹是课程延伸，需另测接触和稳定性。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7250,6 +8308,15 @@
 <div class="paper-entry">
 <p><strong>2023</strong> · <a href="https://arxiv.org/abs/2307.15818">RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control ↗</a></p>
 <p>看 RT-2 如何把机器人动作编码成词元，并联合使用网络视觉语言数据和机器人示范微调。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机器人示范能告诉模型怎样移动，网页图文能提供更广的语义知识。RT-2 要把两类经验用于同一条指令，比如根据物体用途选择抓取目标。</li>
+<li><strong>表示与假设</strong>　把示范中的末端移动、旋转和夹爪等动作分量离散化，连同停止标志编码为一串符号。这样机器人动作和普通文字都能通过模型的词元输出接口表达。</li>
+<li><strong>方法如何运作</strong>　联合微调时，网页样本提供文本目标，机器人样本提供动作目标。控制时输入当前图像和指令，限制输出为合法动作符号，再解码给控制器。</li>
+<li><strong>动手验证</strong>　练习 · 同一场景放海绵和杯子，分别提示“拿海绵”和“拿能擦水的东西”。先记录选中的物体，再记录是否抓稳，区分语义选择与控制表现。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　理解物体语义和可靠完成抓取需要分开评估。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7263,6 +8330,15 @@
 <div class="paper-entry">
 <p><strong>2018</strong> · <a href="https://arxiv.org/abs/1812.01537">A micro Lie theory for state estimation in robotics ↗</a></p>
 <p>读刚体变换对点的作用和逆变换。用传感器原点做测试，看看逆变换中平移项为何也要旋转。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　相机看到一个抓取点，控制器需要它在机器人基座中的坐标。已知相机相对手腕、手腕相对基座的位姿，先写清每段的方向。</li>
+<li><strong>表示与假设</strong>　把刚体位姿记为 T = (R,t)。R 把坐标轴方向对齐，t 是源坐标系原点在目标系中的位置，点 p 的新坐标为 Rp+t。</li>
+<li><strong>方法如何运作</strong>　先用相机到手腕的变换，再用手腕到基座的变换。展开两次代入后，内层的平移也要被外层旋转，这就是位姿复合时不能直接加两段平移的原因。</li>
+<li><strong>动手验证</strong>　练习　点在手腕系为 (1,0,0) m，手腕到基座绕 z 轴正转 90° 后平移 (2,0,0) m，得 (2,1,0) m。减去平移再反向旋转，核对能否恢复原来的点。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　固定变换时，两套坐标描述同一点。拖动传感器角度时，固定在传感器上的点也会跟着转。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7276,6 +8352,15 @@
 <div class="paper-entry">
 <p><strong>1985</strong> · <a href="https://doi.org/10.1177/027836498500400201">Manipulability of Robotic Mechanisms ↗</a></p>
 <p>看关节速度单位球经过雅可比映射后得到的椭球。在平面上画出椭圆，区分整体转向和短轴缩短。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　同一机械臂在不同姿态下，末端朝各方向运动的难易程度不同。固定一个姿态，并约定关节速度向量的长度最多为 1。</li>
+<li><strong>表示与假设</strong>　允许的关节速度组成单位球。把每个速度向量乘当前姿态的雅可比矩阵 J，所得末端速度集合形成椭球，也可能退化成低维集合。</li>
+<li><strong>方法如何运作</strong>　椭球的半轴长度来自 J 的奇异值，最短轴对应最受限的方向。任务维数不超过关节数时，半轴长度之积等于 √det(JJᵀ)，是体积的比例因子。</li>
+<li><strong>动手验证</strong>　练习　二维半轴为 2 和 0.5 时，乘积为 1，与两轴都为 1 时相同。比较最短轴，就能看出两种姿态的方向差异。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　本例的位置雅可比是二阶方阵，行列式绝对值给出面积缩放率。单看它无法读出最难移动的方向。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7289,6 +8374,15 @@
 <div class="paper-entry">
 <p><strong>1989</strong> · <a href="https://doi.org/10.23919/ACC.1989.4790464">Integrator Windup and How to Avoid It ↗</a></p>
 <p>沿论文的抗积分饱和回路，找出控制器请求与执行器输出的差值，追踪这个差值怎样影响积分状态。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　执行器有输出上限，控制器却能请求更大的值。若目标长期达不到，积分器会把持续偏差存起来，等到该减速时仍在要求加速。</li>
+<li><strong>表示与假设</strong>　画出限幅前请求 v、限幅后输出 u 和积分项 I。未限幅时 u − v 为零，超过上限时这个差值为负。</li>
+<li><strong>方法如何运作</strong>　反算抗饱和把 (u − v)/T 加进 I 的变化率。T 是跟踪时间常数，差值提供与超限方向相反的修正，减少多余积累。</li>
+<li><strong>动手验证</strong>　算例 · 离线设 v = 12、u = 8、T = 2 秒，修正项为每秒 −2。若原积分增长率为每秒 3，修正后仍会以每秒 1 增长。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　实验的 PD 控制器没有积分项。图中可观察到力限幅，积分累积和抗饱和恢复要另建模型。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7302,6 +8396,15 @@
 <div class="paper-entry">
 <p><strong>2023</strong> · <a href="https://arxiv.org/abs/2303.04137">Diffusion Policy: Visuomotor Policy Learning via Action Diffusion ↗</a></p>
 <p>在滚动时域控制图中圈出模型一次生成的动作和真正发出的前几步，标出下一帧观测何时参与规划。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机械臂可以从杯子左边或右边绕过，平均两条轨迹却可能撞杯。Diffusion Policy 要根据最近的观测生成一整段协调的动作。</li>
+<li><strong>表示与假设</strong>　训练时取一段干净的示范动作，随机抽一个扩散步，按该步的系数混入已知高斯噪声。网络看到带噪动作、步号和观测，学习预测混入的噪声。</li>
+<li><strong>方法如何运作</strong>　执行时从新噪声开始，采样器反复用网络的预测更新动作序列。去噪结束后执行其中靠前的一段，再获取新观测重新生成，去噪中间值只留在计算机里。</li>
+<li><strong>动手验证</strong>　练习 · 固定同一幅绕杯画面，换五个随机种子，把最终轨迹分别画出来。逐条检查是否绕开杯子，再看平均轨迹是否也可行。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　实验将推理和动作发送串行排列，并固定每次推理耗时。时间线只能说明这套调度下的观测年龄。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7315,6 +8418,15 @@
 <div class="paper-entry">
 <p><strong>1927</strong> · <a href="https://doi.org/10.1080/01621459.1927.10502953">Probable Inference, the Law of Succession, and Statistical Inference ↗</a></p>
 <p>看 Wilson 如何从候选成功概率反推与观测次数相容的范围。用全胜样本检查区间下界为何仍低于 100%。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机器人抓取 10 次成功 10 次，能否断言长期成功率为 100%？先假设各次独立且成功概率 p 固定，用成功次数除以试验次数 n 得样本比例。</li>
+<li><strong>表示与假设</strong>　先猜一个候选 p，再问观测比例离它有多远。候选 p 下比例的标准差为 √(p(1−p)/n)，波动大小随候选值而变。</li>
+<li><strong>方法如何运作</strong>　用常见的双侧 95% 近似，保留距离不超过 1.96 倍该标准差的候选值。把不等式平方、整理成关于 p 的二次式，两端的根给出 Wilson 区间。</li>
+<li><strong>动手验证</strong>　练习　全部成功时，下限简化为 n/(n+1.96²)。10 次全成约为 0.72，100 次全成约为 0.96。两组观测比例相同，区间宽度不同。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　区间宽度反映独立、同成功概率试验的抽样不确定性。把同一回合拆成多帧会夸大独立样本量。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7328,6 +8440,15 @@
 <div class="paper-entry">
 <p><strong>2014</strong> · <a href="https://doi.org/10.1177/0278364913506757">A direct method for trajectory optimization of rigid bodies through contact ↗</a></p>
 <p>读平面接触约束，将每个接触点的法向力与切向摩擦上限配对。思考偏心载荷下哪一指先达到上限。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　规划推物体的轨迹时，何时接触、何时分离往往未知。给定物体几何、初始状态和目标，让优化过程同时选择动作和接触状态。</li>
+<li><strong>表示与假设</strong>　将时间离散，在各步记录状态、控制量及候选接触力。令 g 表示表面间隙，f 表示压缩方向的法向力，两者都不能为负。</li>
+<li><strong>方法如何运作</strong>　用互补关系 gf = 0 排除隔空施力，再把摩擦条件和离散动力学一起交给非线性优化器。两表面贴合时，法向力仍需由运动和受力决定。</li>
+<li><strong>动手验证</strong>　练习　若 g = 2 mm 且 f = 3 N，则违反互补约束。若 g = 0 且 f = 0，两者可以刚好接触却未承力。分别检查间隙、力和乘积。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　实验手动给出残差，并假定两指已有接触。静力余量只检查给定抓姿，原文还要沿轨迹求解接触状态。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7341,6 +8462,15 @@
 <div class="paper-entry">
 <p><strong>2024</strong> · <a href="https://arxiv.org/abs/2406.09246">OpenVLA: An Open-Source Vision-Language-Action Model ↗</a></p>
 <p>看 OpenVLA 如何用训练数据中各动作维度的分位数确定量化范围。选一个平移通道，追踪动作编号如何对应物理位移。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机器人要按图像与指令移动，语言模型却逐个输出词元。OpenVLA 让动作的每个数值分量也能用词元表示。</li>
+<li><strong>表示与假设</strong>　对每一维，取训练数据的第 1 到第 99 百分位之间的区间，等分为 256 档。极端样本对分辨率的影响因此减小。把每档映射到词表中一个很少使用的位置。</li>
+<li><strong>方法如何运作</strong>　训练时把图像特征和指令交给模型，对动作词元计算下一词元预测损失。部署时逐个生成动作词元，查回对应数值，再按目标机器人的统计量还原尺度。</li>
+<li><strong>动手验证</strong>　练习 · 假设某一维的训练区间从 −128 到 128 毫米，档宽为 256÷256＝1 毫米。把同一档号放到宽度减半的区间，检查还原值为何改变。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　实验用连续值和对称区间演示反归一化。离散动作解码还要知道具体模型的分箱、数据集统计量和坐标系。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7354,6 +8484,15 @@
 <div class="paper-entry">
 <p><strong>2017</strong> · <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need ↗</a></p>
 <p>对照第 3.2.1 节的缩放点积注意力，依次找到查询、键、权重和值向量。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　一句话里，当前词需要哪些上下文？给每个词元一个向量，加上表示位置的信号，使顺序能影响结果。</li>
+<li><strong>表示与假设</strong>　同一组输入分别乘三组可学习的矩阵，得到查询 Q、键 K 和值 V。查询表示要找什么，键用来对照，值携带要传递的内容。</li>
+<li><strong>方法如何运作</strong>　把一条查询和每个键做点积，再除以键维度的平方根，减轻高维点积过大带来的影响。沿键所在的轴做 softmax 让权重和为 1，按权重相加各个值。</li>
+<li><strong>动手验证</strong>　练习 · 两个标量值为 2、10，权重为 0.75、0.25，输出为 0.75×2＋0.25×10＝4。若第二个位置被因果掩码遮住，剩余权重归一化为 1，输出变成 2。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　三位置单头算例解释一次加权汇总，完整模型还会组合多个头和多层表示。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7367,6 +8506,15 @@
 <div class="paper-entry">
 <p><strong>2023</strong> · <a href="https://arxiv.org/abs/2304.13705">Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware ↗</a></p>
 <p>看 ACT 如何从一次观测预测整段动作，再把不同观测对同一执行时刻的预测加权融合。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　双臂配合插入零件时，相邻动作必须衔接。ACT 以相机图像和关节位置为条件，一次预测连续多步的关节目标，这一段叫动作块。</li>
+<li><strong>表示与假设</strong>　训练时，条件变分自编码器的编码端用当前关节位置和示范动作块推断风格变量 z 的分布。策略接收抽到的 z 与当前观测，重建这段动作。</li>
+<li><strong>方法如何运作</strong>　重建误差衡量动作是否接近示范，KL 项约束推断分布靠近先验。测试时移除编码端，原版取先验均值 z＝0。连续预测时，把指向同一执行时刻的不同预测加权融合。</li>
+<li><strong>动手验证</strong>　练习 · 第 0 步预测第 0、1、2 步，第 1 步预测第 1、2、3 步。要执行第 1 步，就取前一块的第二项和后一块的第一项，再按权重合并。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　ACT 的时间集成融合重叠预测。扩散去噪和流场积分发生在各自动作生成器内部。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7380,6 +8528,15 @@
 <div class="paper-entry">
 <p><strong>2025</strong> · <a href="https://arxiv.org/abs/2506.07339">Real-Time Execution of Action Chunking Flow Policies ↗</a></p>
 <p>看 RTC 如何在执行旧块时生成新块，用已承诺的动作前缀约束后续动作补全。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机械臂执行旧动作块时，新观测已经到达。若生成新块需要若干控制周期，哪些命令仍来得及改变？</li>
+<li><strong>表示与假设</strong>　把生成延迟换算成控制步数。对齐两块的绝对执行时刻，标记新块完成前必须由旧块执行的前缀。</li>
+<li><strong>方法如何运作</strong>　在生成过程中用已承诺的前缀约束动作补全，让后续段与既定动作相容。交接时跳过已执行部分，继续执行未过期动作。</li>
+<li><strong>动手验证</strong>　练习控制周期 20 ms、生成耗时 60 ms，整周期对齐时有 3 步已承诺。画出时间轴，检查交接后是否重复执行了这 3 步。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　时间戳能定位过期动作，交接是否平滑还取决于新旧轨迹的衔接。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7393,6 +8550,15 @@
 <div class="paper-entry">
 <p><strong>2019</strong> · <a href="https://arxiv.org/abs/1909.12271">RLBench: The Robot Learning Benchmark &amp; Learning Environment ↗</a></p>
 <p>看规划器如何串联任务路点，生成一条带多视角观测的示范。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　怎样为多种机器人操作任务生成示范？先定义场景、任务变化、成功条件及一组有先后关系的路点。</li>
+<li><strong>表示与假设</strong>　把任务拆成接近、操作和撤离等路段。为路点设置位姿以及需要发生的夹爪事件。</li>
+<li><strong>方法如何运作</strong>　在仿真中用运动规划器连接路点，执行时同步保存多视角观测与机器人状态，检查任务成功信号。</li>
+<li><strong>动手验证</strong>　练习把夹爪闭合提前一个路点。逐帧检查即使路径依旧可达，物体有没有被夹住。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　同一条示范的多个视角共享一次执行，不能当成多次独立试验。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7406,6 +8572,15 @@
 <div class="paper-entry">
 <p><strong>2024</strong> · <a href="https://arxiv.org/abs/2406.09246">OpenVLA: An Open-Source Vision-Language-Action Model ↗</a></p>
 <p>从图像与指令追到离散动作词元，再看每一维如何还原成连续指令。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机器人要按图像与指令移动，语言模型却逐个输出词元。OpenVLA 让动作的每个数值分量也能用词元表示。</li>
+<li><strong>表示与假设</strong>　对每一维，取训练数据的第 1 到第 99 百分位之间的区间，等分为 256 档。极端样本对分辨率的影响因此减小。把每档映射到词表中一个很少使用的位置。</li>
+<li><strong>方法如何运作</strong>　训练时把图像特征和指令交给模型，对动作词元计算下一词元预测损失。部署时逐个生成动作词元，查回对应数值，再按目标机器人的统计量还原尺度。</li>
+<li><strong>动手验证</strong>　练习 · 假设某一维的训练区间从 −128 到 128 毫米，档宽为 256÷256＝1 毫米。把同一档号放到宽度减半的区间，检查还原值为何改变。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　相同词元的物理含义取决于数据集的归一化统计量和控制接口。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7419,6 +8594,15 @@
 <div class="paper-entry">
 <p><strong>2018</strong> · <a href="https://arxiv.org/abs/1811.04551">Learning Latent Dynamics for Planning from Pixels ↗</a></p>
 <p>看 PlaNet 如何在隐状态中推演候选动作序列，用交叉熵方法筛选高回报方案。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　给定图像、过去动作和训练时记录的奖励，PlaNet 要学会在内部预测“这样动会怎样”，从而在没有已知动力学方程时也能选动作。</li>
+<li><strong>表示与假设</strong>　模型用递归记忆保留历史，用随机隐变量表示仍不确定的部分。训练时根据真实图像修正状态，并学习只靠前一状态和动作做预测，让预测能解释后来的画面与奖励。</li>
+<li><strong>方法如何运作</strong>　执行时用最新图像更新隐状态，再在隐空间试跑多组动作序列。沿途累加预测奖励，用得分靠前的序列更新采样均值和方差，重复筛选。</li>
+<li><strong>动手验证</strong>　练习 · 若两条入选序列的首个标量动作为 0.2 和 0.4，更新后的首步均值为 0.3。执行这个首步后重新观测和规划，余下动作仍可改变。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　模型预测的回报可能随推演长度偏离真实回报。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7432,6 +8616,15 @@
 <div class="paper-entry">
 <p><strong>2017</strong> · <a href="https://arxiv.org/abs/1707.06347">Proximal Policy Optimization Algorithms ↗</a></p>
 <p>对照 PPO 的两个代理目标项，观察优势符号怎样改变裁剪生效的方向。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　用一批旧策略采到的数据多次更新，策略可能变化过快。PPO 的裁剪版本先记录采样动作的旧概率，再估计优势 A，表示该动作相对基准好多少。</li>
+<li><strong>表示与假设</strong>　用新策略对同一状态和动作重新打分，新概率除以旧概率得到比值 r。连续动作使用概率密度。r 大于 1，表示新策略更倾向于这个动作。</li>
+<li><strong>方法如何运作</strong>　分别计算 r×A 和裁剪后比值乘 A，取较小者再对样本求平均并最大化。正优势限制继续抬高概率的收益，负优势限制继续压低概率的收益。</li>
+<li><strong>动手验证</strong>　练习 · 设裁剪区间为 0.8 到 1.2，r＝1.5。A＝2 时取 3 和 2.4 中的 2.4。A＝−2 时取 −3 和 −2.4 中的 −3，所以裁剪没有硬性锁住 r。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　裁剪限制了单个样本对目标的激励，无法保证整条策略的 KL 散度上限。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7445,6 +8638,15 @@
 <div class="paper-entry">
 <p><strong>2023</strong> · <a href="https://arxiv.org/abs/2310.08864">Open X-Embodiment: Robotic Learning Datasets and RT-X Models ↗</a></p>
 <p>从多机器人数据到 RT-X 联合训练，检查各平台如何表示末端运动和夹爪动作。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　不同机器人可能用不同的相机和控制方式。Open X-Embodiment 汇集多种本体的示范，RT-X 实验检验这些数据能否帮助另一台机器人完成任务。</li>
+<li><strong>表示与假设</strong>　在 RT-X 的数据处理中，选取相机视图并统一图像尺寸，把末端平移、旋转与夹爪整理为七个动作分量。按各数据集的尺度归一化后离散编码，另有终止信号。</li>
+<li><strong>方法如何运作</strong>　混合多台机器人的样本，训练策略从视觉与任务指令预测动作词元。部署时用目标本体的约定解码，同一向量在不同坐标系或绝对与增量控制下会产生不同运动。</li>
+<li><strong>动手验证</strong>　练习 · 当前位置为 0.30 米，某一维解码为 0.02 米。若它是绝对目标，终点为 0.02 米。若它是位置增量，目标为 0.32 米。先确认接口再比较迁移成功率。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　动作向量等长仍可能使用不同坐标系、单位和开合约定。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7458,6 +8660,15 @@
 <div class="paper-entry">
 <p><strong>2022</strong> · <a href="https://arxiv.org/abs/2204.01691">Do As I Can, Not As I Say: Grounding Language in Robotic Affordances ↗</a></p>
 <p>看 SayCan 怎样用语言分数衡量步骤相关性，用技能价值估计当前可行性。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　面对“给我拿水”，语言上合理的下一步未必在当前场景可行。SayCan 给定任务指令、已完成步骤、当前观测和一组机器人已会的技能。</li>
+<li><strong>表示与假设</strong>　给每个候选技能算两个分数。语言模型根据指令和历史判断这一步有多合适，技能价值函数根据当前状态估计它能否成功。</li>
+<li><strong>方法如何运作</strong>　将同一技能的两项分数相乘并排序，选择高分技能交给低层策略执行。再把所选步骤加入历史，根据新状态选下一步，直到选择结束。</li>
+<li><strong>动手验证</strong>　练习 · 直接抓瓶子的两项分数为 0.9 和 0.1，先靠近为 0.6 和 0.8。乘积为 0.09 和 0.48，因此先靠近。移动后重新估计抓取可行性。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　技能选择受已有技能库和可行性估计限制。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7471,6 +8682,15 @@
 <div class="paper-entry">
 <p><strong>2017</strong> · <a href="https://arxiv.org/abs/1703.06907">Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World ↗</a></p>
 <p>看作者怎样改变仿真渲染条件，再用真实图像评估物体定位误差。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　只用仿真图片训练的定位器，怎样应对真实图像？先定义图像输入与物体三维位置标签。</li>
+<li><strong>表示与假设</strong>　从模拟器读出真实的场景坐标作为标签，改变纹理、光照、相机和干扰物，保持标签与当前坐标系一致。</li>
+<li><strong>方法如何运作</strong>　在多种渲染外观上训练同一定位网络，促使模型利用更稳定的几何线索。用真实图片单独评估定位误差。</li>
+<li><strong>动手验证</strong>　练习中固定物体和相机只改桌布。若预测随纹理移动，检查训练集中桌布与位置是否偶然绑定。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　视觉迁移的结果不能单独证明摩擦和执行器动力学也已对齐。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7484,6 +8704,15 @@
 <div class="paper-entry">
 <p><strong>2025</strong> · <a href="https://arxiv.org/abs/2511.09484">SPIDER: Scalable Physics-Informed Dexterous Retargeting ↗</a></p>
 <p>看 SPIDER 的采样求解器如何利用任务结构，在物理仿真中把人手示范转成机器人轨迹。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　人手示范记录了手和物体怎样运动，通常缺少机器人该施加的控制量。SPIDER 保留示范的物体运动目标与接触意图，求出适合目标机器人的控制序列。</li>
+<li><strong>表示与假设</strong>　先用运动学重定向得到初值，再围绕当前控制序列采样多组扰动。在物理仿真里逐条推进，检查候选会让机器人和物体实际走到哪里。</li>
+<li><strong>方法如何运作</strong>　根据仿真轨迹与参考的偏差更新候选，逐步缩小搜索范围。早期可用虚拟约束维持预期的相对接触关系，随求解推进逐渐放松，让真实接触动力学接管。</li>
+<li><strong>动手验证</strong>　练习 · 撤去虚拟引导，在仿真里回放求得的控制序列。逐帧比较物体高度与指尖滑移，找出首次失去支撑的时刻。若要在扰动后主动纠偏，还要另测反馈策略。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　求得一条可执行轨迹后，仍要单独检验策略能否从新初态完成任务。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7497,6 +8726,15 @@
 <div class="paper-entry">
 <p><strong>2017</strong> · <a href="https://arxiv.org/abs/1708.03852">VINS-Mono: A Robust and Versatile Monocular Visual-Inertial State Estimator ↗</a></p>
 <p>沿相邻关键帧检查视觉特征和 IMU 预积分如何共同约束位姿。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　单目图像难以单独确定尺度，惯性积分又会漂移。先将图像特征轨迹与高频惯性测量按时间对应。</li>
+<li><strong>表示与假设</strong>　把两帧之间的加速度和角速度读数预积分成相对运动约束，用视觉和惯性信息初始化尺度、重力与速度。</li>
+<li><strong>方法如何运作</strong>　在滑动窗口内同时减小特征重投影残差和惯性残差，更新位姿、速度与偏置。识别出回环后再约束长期漂移。</li>
+<li><strong>动手验证</strong>　练习把惯性时间戳平移一帧，比较转弯处的两类残差。时间错位能否解释它们同时升高？</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　位姿估计还受相机与 IMU 的时间同步和外参标定影响。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7510,6 +8748,15 @@
 <div class="paper-entry">
 <p><strong>2020</strong> · <a href="https://arxiv.org/abs/2004.05155">Learning to Explore using Active Neural SLAM ↗</a></p>
 <p>从地图与位姿估计追到全局探索目标、路径规划器和局部动作策略。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机器人要在有限步数内探索更多区域。每一步只看到局部图像，还能得到带误差的里程计信息。</li>
+<li><strong>表示与假设</strong>　用学习到的建图与定位模块把局部观测放回全局地图，同时估计当前位置、障碍和已探索区。</li>
+<li><strong>方法如何运作</strong>　全局策略选远目标，路径规划器从地图上取短期目标，局部策略依据当前图像和短期目标产生下一动作。</li>
+<li><strong>动手验证</strong>　练习固定远目标，在通道中加入障碍。检查先改变的是路径、短期目标还是全局探索决策，并记录新增探索面积。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　探索覆盖率衡量访问范围，无法衡量足式机器人的步态稳定性。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7523,6 +8770,15 @@
 <div class="paper-entry">
 <p><strong>2025</strong> · <a href="https://arxiv.org/abs/2505.24853">DexMachina: Functional Retargeting for Bimanual Dexterous Manipulation ↗</a></p>
 <p>看双手操作带关节物体时，虚拟物体控制器的辅助如何在课程训练中逐步减弱。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　双手打开铰接物体时，不同手型可能用不同指法达到同一开合角。DexMachina 把示范中的物体位姿和关节变化作为机器人要跟踪的任务目标。</li>
+<li><strong>表示与假设</strong>　先用运动学映射得到机器人关节和关键点参考，再按人手与物体表面的距离近似接触时刻与位置。这样策略既有运动线索，也知道哪些部位应当接触。</li>
+<li><strong>方法如何运作</strong>　训练初期由虚拟控制器带动物体靠近目标，强化学习策略练习跟随和接触。学习稳定后逐步降低辅助增益，使双手逐渐承担驱动物体的任务。</li>
+<li><strong>动手验证</strong>　练习 · 在仿真中关闭辅助并运行学到的策略。对照铰链目标角与实际角，若手指轨迹相似但铰链没转，指出任务在哪一步失败。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　有辅助时物体跟随参考轨迹的程度，不能直接代表独立操作能力。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7536,6 +8792,15 @@
 <div class="paper-entry">
 <p><strong>2025</strong> · <a href="https://arxiv.org/abs/2504.16054">π₀.₅: a Vision-Language-Action Model with Open-World Generalization ↗</a></p>
 <p>从多来源联合训练读到陌生家庭测试，追踪高层子任务预测与低层连续动作生成的分工。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　指令“整理厨房”远比单次抓取长。先观察现有场景，再判断下一小段动作应该服务于哪个子任务。</li>
+<li><strong>表示与假设</strong>　把不同机器人示范、高层语义标注和视觉语言数据放在联合训练框架中，区分预测子任务的文本监督与连续动作监督。</li>
+<li><strong>方法如何运作</strong>　运行时根据指令和场景预测语义子任务，再让连续动作生成器以子任务为条件产生动作块。执行后更新观测，随任务进展调整子任务。</li>
+<li><strong>动手验证</strong>　练习把“拿起杯子”换成“打开抽屉”，保持图像不变。检查高层选错目标与低层碰不到目标应分别查哪组输出。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　陌生家庭中的成功率取决于测试环境与任务范围，不能直接外推到任意机器人。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7549,6 +8814,15 @@
 <div class="paper-entry">
 <p><strong>2022</strong> · <a href="https://arxiv.org/abs/2212.06817">RT-1: Robotics Transformer for Real-World Control at Scale ↗</a></p>
 <p>沿 RT-1 的结构图看指令怎样调节连续几帧的图像特征，再追踪 Transformer 输出的离散动作。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　如何把口头指令变成每一步的控制命令？先取最近几帧图像与同一条指令，并规定每个动作维度的范围。</li>
+<li><strong>表示与假设</strong>　语言嵌入调节图像特征，TokenLearner 从每帧选取少量信息丰富的视觉表示，降低跨帧处理成本。</li>
+<li><strong>方法如何运作</strong>　按时间排列视觉表示，交给 Transformer 预测离散动作。训练用示范动作分箱作监督，执行时把预测类别映射回各维控制量。</li>
+<li><strong>动手验证</strong>　练习把同一幅图的“拿红杯”改成“拿蓝杯”。保持历史不变，检查特征调节的位置以及动作分布会在哪一步变化。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　RT-1 使用短图像序列和语言指令。其他策略是否还读取关节状态，要查各自的输入定义。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7562,6 +8836,15 @@
 <div class="paper-entry">
 <p><strong>2024</strong> · <a href="https://arxiv.org/abs/2410.24164">π₀: A Vision-Language-Action Flow Model for General Robot Control ↗</a></p>
 <p>沿 π₀ 的结构图追踪图像、语言和机器人状态如何为动作专家提供条件。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　目标是从图像、语言指令和本体状态生成一段连续动作。先区分机器人将执行的时间序列与生成器内部的求解进度。</li>
+<li><strong>表示与假设</strong>　训练时从示范动作 A 和同形噪声 ε 取一个中间状态。按噪声到动作的记号，进度 t 对应 (1−t)ε+tA。</li>
+<li><strong>方法如何运作</strong>　动作专家结合条件、进度和中间状态拟合速度，直线路径的样本目标是 A−ε。推理时从新噪声出发，用预测速度积分，未提供示范终点。</li>
+<li><strong>动手验证</strong>　练习将一个维度设为 ε=−1、A=3，t=0.25 时中间值为 0、目标速度为 4。这个 4 描述生成进度中的变化率，不能当作关节速度。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　π₀ 采用流匹配生成连续动作，其他 VLA 可以选择不同的动作表示和训练目标。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7575,6 +8858,15 @@
 <div class="paper-entry">
 <p><strong>2025</strong> · <a href="https://arxiv.org/abs/2501.09747">FAST: Efficient Action Tokenization for Vision-Language-Action Models ↗</a></p>
 <p>跟着图 4，把一段归一化动作沿时间轴做离散余弦变换，再量化系数、排序并用字节对编码压缩。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　连续高频动作里相邻时刻常很相似。逐时刻编码会重复表示这些变化很小的数，怎样利用整段的相关性？</li>
+<li><strong>表示与假设</strong>　先归一化动作，再沿时间轴对每个维度做离散余弦变换。缓慢变化主要集中在低频系数，高频系数描述细节。</li>
+<li><strong>方法如何运作</strong>　量化系数后按固定顺序展开，再用字节对编码合并常见序列。解码要依次拆分、恢复系数、做逆变换并还原动作尺度。</li>
+<li><strong>动手验证</strong>　练习对照常数序列与正负交替序列，固定量化精度。比较非零频率成分、令牌数与重建误差，检查压缩是否抹掉快速变化。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　系数量化会损失精度。字节对编码可无损还原量化后的整数序列。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7588,6 +8880,15 @@
 <div class="paper-entry">
 <p><strong>2024</strong> · <a href="https://arxiv.org/abs/2403.12945">DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset ↗</a></p>
 <p>查附录 B，将三路相机、机器人状态和控制指令等逐步记录，与整条轨迹的语言描述、采集信息分开。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　额外示范如果提高了策略在陌生场景的表现，原因是数量增加，还是见过的场景更多？先固定附加轨迹总数，再改变采样方式。</li>
+<li><strong>表示与假设</strong>　一组取示范最多的 20 个场景，共 7,362 条轨迹。另一组从更广的成功示范池中均匀随机抽取 7,362 条，得到更多场景。</li>
+<li><strong>方法如何运作</strong>　两组都把各自的 DROID 子集与具体任务数据按一比一混合训练，在相同的分布外测试条件下评估。这样数据量与混合比例都保持一致。</li>
+<li><strong>动手验证</strong>　对照图 10，场景更丰富的组平均表现更好。练习 · 检查物体种类和视角是否也随场景改变，解释为什么仍难把差异全部归因于场景数量。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　一条轨迹可以配多条语言描述。改写指令增加了表达方式，独立执行次数仍为一次。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7601,6 +8902,15 @@
 <div class="paper-entry">
 <p><strong>2025</strong> · <a href="https://arxiv.org/abs/2506.01844">SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics ↗</a></p>
 <p>查 SmolVLA 的仿真实验设置，区分冻结的视觉语言主干和参与训练的动作专家。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　小型策略怎样在有限算力下处理多相机图像、语言和机器人状态？先确认每种输入的更新频率。</li>
+<li><strong>表示与假设</strong>　用轻量视觉语言模型提取上下文，动作专家读取这些表示。区分前向计算仍需要的特征与反向更新的参数。</li>
+<li><strong>方法如何运作</strong>　动作专家用流匹配训练，生成时从噪声逐步得到连续动作块。异步执行让推理与已有动作的执行重叠，减少等待。</li>
+<li><strong>动手验证</strong>　练习在仿真实验表中标出冻结模块，再对比同步和异步回放的空闲时长。冻结参数和减少执行等待分别影响哪个过程？</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　论文的参数规模描述特定实验。实际微调范围还取决于软件版本、投影层开关和优化器分组。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7614,6 +8924,15 @@
 <div class="paper-entry">
 <p><strong>2024</strong> · <a href="https://arxiv.org/abs/2405.12213">Octo: An Open-Source Generalist Robot Policy ↗</a></p>
 <p>对照图 2，追踪任务和观测怎样进入共享主干，再看读出词元如何把信息交给动作头。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　一台机器人有腕部相机，另一台只有外部相机。Octo 要保留共享的动作决策能力，同时允许新观测类型和动作接口接入。</li>
+<li><strong>表示与假设</strong>　将任务描述或目标图像、各时刻的观测分别转成词元。共享 Transformer 汇集这些信息，在动作读出位置产生用于决策的特征向量。</li>
+<li><strong>方法如何运作</strong>　预训练的扩散动作头把读出特征作为条件，学习从加噪动作恢复示范动作。执行时从随机噪声逐步生成动作块。换本体时可接入新的输入编码器或输出头并微调。</li>
+<li><strong>动手验证</strong>　练习 · 给同一机器人增加腕部相机，标出新增图像词元进入的位置。再假设夹爪换成多指手，写出新增动作维度，检查原动作头的输出形状还能否满足要求。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　预训练为新平台提供初始权重。传感器输入和动作空间改变后，还需适配与闭环评测。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7627,6 +8946,15 @@
 <div class="paper-entry">
 <p><strong>2026</strong> · <a href="https://arxiv.org/abs/2611.03103">VLALagBench: Understanding When and Why VLA Inference Latency Matters ↗</a></p>
 <p>看 VLALagBench 怎样改变目标速度和推理延迟，对照同步与异步执行的成功率和推理请求次数。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　面对移动目标，延迟多久会明显损害成功率？先区分取图、推理完成、执行起点三个时间。</li>
+<li><strong>表示与假设</strong>　按任务、目标速度、策略和执行模式组织条件。在各组中改变推理延迟，并把每回合结果放回对应条件。</li>
+<li><strong>方法如何运作</strong>　用成功率曲线定位敏感区，同时记录异步模式的推理请求量。再用部分标定点拟合经验模型，留出其他条件检查预测误差。</li>
+<li><strong>动手验证</strong>　练习让目标以 0.2 m/s 匀速运动，观测滞后 0.1 s 就移动了 2 cm。把位移与容许偏差比较，仍需另测任务成功率。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　同样的延迟对不同任务影响不同。异步执行还会改变推理服务的负载。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7640,6 +8968,15 @@
 <div class="paper-entry">
 <p><strong>2026</strong> · <a href="https://arxiv.org/abs/2611.08373">SLA: Scaling Spatial-Language-Action Model via Continual Pre-training ↗</a></p>
 <p>对照第 3.2 节，看门控如何汇聚多层视觉特征，再用冻结的三维教师提供空间对齐目标。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　模型能认出杯子，却可能判断错杯子与夹爪的相对位置。SLA 从已有 π₀.₅ 出发，给中间视觉表示增加空间监督。</li>
+<li><strong>表示与假设</strong>　训练时，冻结的三维教师从图像及可用的深度、标定信息提取目标特征。学生的门控模块根据特征为多层视觉表示分配权重并汇聚。</li>
+<li><strong>方法如何运作</strong>　让汇聚后的表示对齐教师特征，同时保留动作学习目标。更新学生侧可训练参数，教师保持冻结。部署时移除辅助分支，仍由原有动作生成部分输出动作。</li>
+<li><strong>动手验证</strong>　练习把教师输出、门控权重、学生参数和动作块分别画在训练与部署图中。再区分“探针能从特征读出深度”和“抓取成功”需要的两种实验。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　教师与空间对齐模块只在训练时提供监督。部署沿用原策略的推理架构。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7653,6 +8990,15 @@
 <div class="paper-entry">
 <p><strong>2026</strong> · <a href="https://arxiv.org/abs/2602.15922">World Action Models are Zero-shot Policies ↗</a></p>
 <p>看 DreamZero 如何利用预训练视频扩散骨干，联合预测未来画面和机器人动作。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　如何让模型同时描述动作和动作之后的世界？把观测、任务条件、未来画面与机器人动作按时间对齐。</li>
+<li><strong>表示与假设</strong>　从预训练视频生成骨干出发，用未来视频表示外部世界变化，用动作序列表示机器人要输出的控制量。</li>
+<li><strong>方法如何运作</strong>　训练时联合学习未来视觉和动作预测，使两种信号可交换信息。部署时从当前条件联合生成，将动作送给执行端，再用真实新观测更新条件。</li>
+<li><strong>动手验证</strong>　练习把预测中的“杯子抬起”、动作中的“夹爪闭合”和真实回放中的“杯子离桌”并列。只看到第一项时还缺什么证据？</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　生成画面看起来合理时，仍要用执行结果检验物体是否按预期运动。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7666,6 +9012,15 @@
 <div class="paper-entry">
 <p><strong>2024</strong> · <a href="https://arxiv.org/abs/2410.24164">π₀: A Vision-Language-Action Flow Model for General Robot Control ↗</a></p>
 <p>从 π₀ 图 1 的动作专家开始，沿输入找出图像、指令和机器人状态，再沿输出追到一段连续动作。下一次预测时，哪些输入会更新？</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　目标是从图像、语言指令和本体状态生成一段连续动作。先区分机器人将执行的时间序列与生成器内部的求解进度。</li>
+<li><strong>表示与假设</strong>　训练时从示范动作 A 和同形噪声 ε 取一个中间状态。按噪声到动作的记号，进度 t 对应 (1−t)ε+tA。</li>
+<li><strong>方法如何运作</strong>　动作专家结合条件、进度和中间状态拟合速度，直线路径的样本目标是 A−ε。推理时从新噪声出发，用预测速度积分，未提供示范终点。</li>
+<li><strong>动手验证</strong>　练习将一个维度设为 ε=−1、A=3，t=0.25 时中间值为 0、目标速度为 4。这个 4 描述生成进度中的变化率，不能当作关节速度。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　适配器通过形状和单位检查，只能说明动作接口兼容。要验证策略理解指令，还需在同一场景改变指令。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7679,6 +9034,15 @@
 <div class="paper-entry">
 <p><strong>2021</strong> · <a href="https://arxiv.org/abs/2108.03298">What Matters in Learning from Offline Human Demonstrations for Robot Manipulation ↗</a></p>
 <p>在多操作者数据中挑出 Can 任务，对照不同熟练度的示范。跟踪接近、抓取、放置三个阶段，看示范中的停顿和纠正动作如何改变训练样本。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机器人能照着离线录像学会抓物体吗？先把一次完整示范按时间排好，每一步都有机器人看到的观测和操作者给出的动作。</li>
+<li><strong>表示与假设</strong>　用行为克隆作例子。把当前图像和机器人状态交给策略，示范动作是训练标签。若一张图看不出手在靠近还是撤回，可以让循环网络保留前几步的信息。</li>
+<li><strong>方法如何运作</strong>　保存训练中不同时间的模型。先在留出的示范上算动作预测损失，再让各模型闭环执行，观察小偏差累积后能否完成任务。</li>
+<li><strong>动手验证</strong>　练习 · 甲的验证损失为 0.02，抓取成功 6/10。乙为 0.03，成功 8/10。按两种标准各选一次模型，再用独立回合复测选中的模型，避免把选模成绩当成最终成绩。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　熟练度和操作者身份可能同时变化。即使示范条数相同，轨迹长度和实际训练样本数也可能不同。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7692,6 +9056,15 @@
 <div class="paper-entry">
 <p><strong>2025</strong> · <a href="https://arxiv.org/abs/2511.09484">SPIDER: Scalable Physics-Informed Dexterous Retargeting ↗</a></p>
 <p>对照 SPIDER 图 2 与第 2.3 节，标出人手参考、候选机器人轨迹和虚拟接触引导。找出引导在哪一步改变了搜索结果。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　人手示范记录了手和物体怎样运动，通常缺少机器人该施加的控制量。SPIDER 保留示范的物体运动目标与接触意图，求出适合目标机器人的控制序列。</li>
+<li><strong>表示与假设</strong>　先用运动学重定向得到初值，再围绕当前控制序列采样多组扰动。在物理仿真里逐条推进，检查候选会让机器人和物体实际走到哪里。</li>
+<li><strong>方法如何运作</strong>　根据仿真轨迹与参考的偏差更新候选，逐步缩小搜索范围。早期可用虚拟约束维持预期的相对接触关系，随求解推进逐渐放松，让真实接触动力学接管。</li>
+<li><strong>动手验证</strong>　练习 · 撤去虚拟引导，在仿真里回放求得的控制序列。逐帧比较物体高度与指尖滑移，找出首次失去支撑的时刻。若要在扰动后主动纠偏，还要另测反馈策略。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　虚拟接触可以帮助寻找轨迹。判断抓取能否维持，需要关闭额外引导并单独记录物体运动。仿真保持成功也不能证明真机可用。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7705,6 +9078,15 @@
 <div class="paper-entry">
 <p><strong>2020</strong> · <a href="https://arxiv.org/abs/2004.05155">Learning to Explore using Active Neural SLAM ↗</a></p>
 <p>沿 Active Neural SLAM 的数据流，把地图和位姿、全局策略选出的远期目标、规划器给出的短期目标、局部策略输出的动作连起来。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机器人要在有限步数内探索更多区域。每一步只看到局部图像，还能得到带误差的里程计信息。</li>
+<li><strong>表示与假设</strong>　用学习到的建图与定位模块把局部观测放回全局地图，同时估计当前位置、障碍和已探索区。</li>
+<li><strong>方法如何运作</strong>　全局策略选远目标，路径规划器从地图上取短期目标，局部策略依据当前图像和短期目标产生下一动作。</li>
+<li><strong>动手验证</strong>　练习固定远目标，在通道中加入障碍。检查先改变的是路径、短期目标还是全局探索决策，并记录新增探索面积。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　原文研究探索覆盖。给定终点下的绕障与恢复需要单独评测。网格实验只隔离规划与恢复逻辑，无法检验视觉建图质量。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7718,6 +9100,15 @@
 <div class="paper-entry">
 <p><strong>2019</strong> · <a href="https://arxiv.org/abs/1901.08652">Learning agile and dynamic motor skills for legged robots ↗</a></p>
 <p>分别读 ANYmal 的速度指令跟踪和跌倒后起身实验。为两项实验各写出初始姿态、期望运动和成功判据，区分持续跟踪与恢复能力。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　策略在仿真里能跑，换到真机会怎样？先把期望机身速度、关节状态与电机实际输出分开。</li>
+<li><strong>表示与假设</strong>　真实执行器对命令有滞后。用关节误差与速度的历史去拟合力矩响应，让模拟器保留这段动态。</li>
+<li><strong>方法如何运作</strong>　在带执行器模型的仿真中反复试动作，按速度跟踪和代价更新策略。部署时策略给出关节目标，实际驱动器产生力矩。</li>
+<li><strong>动手验证</strong>　练习对同一速度指令画出两条仿真曲线，一条用理想执行器，一条用拟合模型。先比上升时间，再比稳态偏差。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　四足平台的支撑条件与双足不同。把实验设计迁移到人形机器人时，需重新定义跌倒、恢复和终止条件。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7731,6 +9122,15 @@
 <div class="paper-entry">
 <p><strong>2018</strong> · <a href="https://arxiv.org/abs/1805.12114">Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models ↗</a></p>
 <p>在 PETS 的轨迹采样中，分别追踪单个模型预测的随机性和集成成员之间的分歧。观察同一动作序列为什么会得到多条未来轨迹。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　试几次推块后，模型既可能不清楚摩擦规律，也可能遇到同样动作产生不同位移。PETS 从状态、动作和下一状态的记录中学习这两类不确定性。</li>
+<li><strong>表示与假设</strong>　从已有记录中有放回地抽样，训练多个动力学网络。每个网络输出状态变化的均值和方差，单个分布的宽度反映模型估计的随机波动，网络间的分歧反映知识不足。</li>
+<li><strong>方法如何运作</strong>　把同一候选动作序列交给多条模拟轨迹，抽取模型和状态变化来推演。用各条轨迹累计奖励的平均值评价候选，优化动作序列后只执行首步。</li>
+<li><strong>动手验证</strong>　练习 · 方案甲三条模拟轨迹的回报为 9、0、0，乙为 4、4、4。平均回报分别为 3、4，按这个标准选乙。再看单条最高分会选谁。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　动力学预测的区间覆盖率只反映给定输入下的表现。相机标定误差和时间错位会改变起始状态，需要独立排查。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7744,6 +9144,15 @@
 <div class="paper-entry">
 <p><strong>2024</strong> · <a href="https://arxiv.org/abs/2405.05941">Evaluating Real-World Robot Manipulation Policies in Simulation ↗</a></p>
 <p>对照 SIMPLER 第六节的视觉匹配与多变体汇总两种评测。分别检查同一策略的仿真与实测成功率差距，以及多种策略的排序是否一致。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　怎样知道模拟器适合筛选操作策略？先选同一任务中有真机评测结果的多种策略，统一成功定义。</li>
+<li><strong>表示与假设</strong>　尽量匹配相机视角、物体布局和机器人控制。再构建场景变体，观察结论对外观差异是否敏感。</li>
+<li><strong>方法如何运作</strong>　对每种策略形成一对仿真和真机成功率。分别检查排序是否颠倒、差值有多大，并查看各任务的偏差。</li>
+<li><strong>动手验证</strong>　练习两策略仿真为 90%、70%，真机为 60%、40%。排序一致，两项都高估了 30 个百分点。</li>
+</ol>
+</details>
 <p><strong>结论边界</strong>　策略排序一致时，仿真仍可能系统性高估成功率。缺少配对实测数据的任务只能报告仿真结果，不能计算仿真到现实的差距。</p>
 <details class="paper-prompts">
 <summary>按知识点练习 · 1</summary>
@@ -7795,7 +9204,7 @@
       <nav class="md-footer__inner md-grid" aria-label="页脚" >
         
           
-          <a href=".." class="md-footer__link md-footer__link--prev" aria-label="上一页: English home">
+          <a href="../step-lab-en/" class="md-footer__link md-footer__link--prev" aria-label="上一页: Animated lessons">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
@@ -7805,7 +9214,7 @@
                 上一页
               </span>
               <div class="md-ellipsis">
-                English home
+                Animated lessons
               </div>
             </div>
           </a>
@@ -7885,6 +9294,10 @@
         <script src="../javascripts/paper-map.js"></script>
       
         <script src="../javascripts/study-map.js"></script>
+      
+        <script src="../javascripts/step-scenes.js"></script>
+      
+        <script src="../javascripts/teaching-steps.js"></script>
       
         <script src="../javascripts/learning-shell.js"></script>
       

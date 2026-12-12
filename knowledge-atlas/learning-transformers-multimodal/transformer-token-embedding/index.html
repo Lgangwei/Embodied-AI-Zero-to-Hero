@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Tokenization and embeddings</strong></p>
 <p>文本先变成离散编号，再查成可学习向量；编号只是索引，不能当作连续物理量。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2017 ↓</a>　<a href="../../../index_cn/#read-transformer-token-embedding">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-transformer-token-embedding">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学自定义词表将“拿”编号4、“杯”编号9，设D=2。</li>
-<li>Embedding表第4行为(1,0)，第9行为(0,1)，得到2×2特征矩阵。</li>
-<li>交换token顺序会交换矩阵行；编号差9−4=5没有“语义相隔5单位”的含义。</li>
+<li>教学自定义词表将“拿”编号4、“杯”编号9，设D=2。<br><span class="step-why">先区分查表地址与向量宽度。4 和 9 决定查哪一行，D 决定每行取几个数。</span></li>
+<li>Embedding表第4行为(1,0)，第9行为(0,1)，得到2×2特征矩阵。<br><span class="step-why">按“拿、杯”的顺序逐行抄出向量，序列有两个词元，每行两列，故形状是 2×2。</span></li>
+<li>交换token顺序会交换矩阵行；编号差9−4=5没有“语义相隔5单位”的含义。<br><span class="step-why">即使交换两个编号并同步交换表中两行，查到的向量也不变，可见编号大小不衡量相似度。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3740,14 +3800,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2017</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need ↗</a></p>
 <p><strong>原文看哪里</strong>　结合图 2 和公式 1 跟踪查询与键如何生成权重，再看权重在哪个轴上混合值向量。回到图 1 区分三类注意力。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　一句话里，当前词需要哪些上下文？给每个词元一个向量，加上表示位置的信号，使顺序能影响结果。</li>
+<li><strong>表示与假设</strong>　同一组输入分别乘三组可学习的矩阵，得到查询 Q、键 K 和值 V。查询表示要找什么，键用来对照，值携带要传递的内容。</li>
+<li><strong>方法如何运作</strong>　把一条查询和每个键做点积，再除以键维度的平方根，减轻高维点积过大带来的影响。沿键所在的轴做 softmax 让权重和为 1，按权重相加各个值。</li>
+<li><strong>动手验证</strong>　练习 · 两个标量值为 2、10，权重为 0.75、0.25，输出为 0.75×2＋0.25×10＝4。若第二个位置被因果掩码遮住，剩余权重归一化为 1，输出变成 2。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>交换“拿”和“杯”的词表编号，同时交换嵌入矩阵对应行。逐词检查送入注意力的向量是否变化。</p></div>
 <p><strong>结论边界</strong>　原文的主要任务是机器翻译。机器人使用的视觉序列与掩码要依据可见信息重新设计。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Trace how queries and keys produce weights in Figure 2 and Equation 1. Identify the axis mixing values and locate the three attention roles in Figure 1.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　Which context matters for a token? Give each token an embedding and add a position signal so word order can affect the result.</li>
+<li><strong>Representation</strong>　In self-attention, project inputs through three learned matrices. A query Q specifies what to look for, a key K is matched against it, and a value V carries the information to pass on.</li>
+<li><strong>Method</strong>　Dot one query with each key. Divide by the square root of the key dimension to limit the scale of large dot products. Softmax across keys makes the weights sum to one. Use them to average the values.</li>
+<li><strong>Check it</strong>　Exercise. With values 2 and 10 and weights 0.75 and 0.25, the result is 0.75×2 + 0.25×10 = 4. If a causal mask hides the second position, the first gets weight 1 and the result becomes 2.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Swap the token IDs for two words and the matching embedding rows. Check each vector entering attention.</p>
 <p><strong>Scope</strong>　The main experiments concern translation. Robot vision sequences and masks depend on what observations are available.</p>
 </details>
@@ -3863,6 +3941,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Random streams and reproducibility</strong></p>
 <p>相同 seed 后多调用一次随机数，后续场景就可能全部移位；seed 不是一张结果保证书。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2017 ↓</a>　<a href="../../../index_cn/#read-workflow-random-stream">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-workflow-random-stream">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学序列假定为 [0.2,0.8,0.4]，不是任何具体 seed 的实测输出。</li>
-<li>程序 A 直接取前两项作目标，得到 [0.2,0.8]；程序 B 先取一项作日志示例。</li>
-<li>B 的目标变成 [0.8,0.4]；相同初始状态不能抵消调用次数变化。</li>
+<li>教学序列假定为 [0.2,0.8,0.4]，不是任何具体 seed 的实测输出。<br><span class="step-why">把随机数想成一串依次领取的号码，先标出读取指针在第一项，便于追踪每次调用。</span></li>
+<li>程序 A 直接取前两项作目标，得到 [0.2,0.8]；程序 B 先取一项作日志示例。<br><span class="step-why">A 把 0.2 留作第一个目标，B 却把它用于日志。两者分歧就发生在第一次领取之后。</span></li>
+<li>B 的目标变成 [0.8,0.4]；相同初始状态不能抵消调用次数变化。<br><span class="step-why">日志已让指针移至第二项，所以 B 从 0.8 开始。把日志与任务分用独立随机流可避免这种干扰。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3715,14 +3775,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2017</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/1709.06560">Deep Reinforcement Learning that Matters ↗</a></p>
 <p><strong>原文看哪里</strong>　比较文中不同随机种子和超参数下的强化学习结果，区分训练波动和算法差异。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　两条强化学习曲线一高一低，差距可能来自算法、初始化或调参。比较前先固定环境版本、交互预算和回报定义。</li>
+<li><strong>表示与假设</strong>　把一次独立训练视为一个样本，记录它的随机种子和超参数。一次训练产生的相邻检查点彼此相关，不能代替多次独立训练。</li>
+<li><strong>方法如何运作</strong>　对每种配置重复训练，按相同交互步数对齐评估。先看同一算法各次运行的分散程度，再把这种波动与算法间差距比较。</li>
+<li><strong>动手验证</strong>　练习　两组回报分别为 (10,10,10) 与 (1,1,28)。两组均值都是 10，若只展示最好的一次，结论会怎样改变？</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>先画出环境复位与策略采样共用一条随机序列的顺序。插入一次额外采样，标出哪次复位先受影响，再设计分开的随机流。</p></div>
 <p><strong>结论边界</strong>　文中任务的方差不能直接用来确定另一个机器人任务需要多少次重复。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Compare reinforcement learning results across random seeds and hyperparameters to distinguish run variation from algorithm differences.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　Two reinforcement learning curves differ. The cause might be the algorithm, initialization or tuning. Fix the environment version, interaction budget and return definition first.</li>
+<li><strong>Representation</strong>　Treat each independent training run as one sample and record its seed and hyperparameters. Adjacent checkpoints of one run are correlated and cannot replace independent runs.</li>
+<li><strong>Method</strong>　Repeat training per configuration and align evaluations by environment steps. Inspect within-algorithm spread before comparing it with the difference between algorithms.</li>
+<li><strong>Check it</strong>　Exercise. Returns (10,10,10) and (1,1,28) both average 10. How would a comparison based solely on the best run change the conclusion?</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Sketch a shared random stream for resets and policy sampling. Insert an extra draw, mark the first affected reset, then design separate streams.</p>
 <p><strong>Scope</strong>　Variance on these tasks does not determine how many runs a different robot task requires.</p>
 </details>
@@ -3838,6 +3916,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

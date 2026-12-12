@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Vectors and norms</strong></p>
 <p>目标离机器人多远，与朝哪个方向走，是同一个位移向量的两种信息。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 1987 ↓</a>　<a href="../../../index_cn/#read-linear-vector-magnitude">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-linear-vector-magnitude">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学目标位移 d=(3,4) m。</li>
-<li>长度为 √(9+16)=5 m，单位方向为 (0.6,0.8)。</li>
-<li>沿目标方向走 1 m，应执行位移 (0.6,0.8) m，而不是直接走完整个 d。</li>
+<li>教学目标位移 d=(3,4) m。<br><span class="step-why">两个分量分别是沿互相垂直的坐标轴走的距离，把它们画成直角三角形的两条直角边。</span></li>
+<li>长度为 √(9+16)=5 m，单位方向为 (0.6,0.8)。<br><span class="step-why">先用勾股定理得到斜边长度 5，再让每个分量都除以 5，方向不变且新向量长为 1。</span></li>
+<li>沿目标方向走 1 m，应执行位移 (0.6,0.8) m，而不是直接走完整个 d。<br><span class="step-why">把单位方向乘计划步长 1 m。用 0.6²+0.8² = 1 复核，这一步恰好只走一米。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3740,14 +3800,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　1987</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://khatib.stanford.edu/publications/pdfs/Khatib_1987_RA.pdf">A Unified Approach for Motion and Force Control of Robot Manipulators: The Operational Space Formulation ↗</a></p>
 <p><strong>原文看哪里</strong>　找出关节速度到末端速度、末端力到关节力矩的两条映射。用瞬时功率相等解释为什么第二条映射出现转置。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　想让末端沿指定方向运动，并在接触方向施力。任务用末端坐标描述，电机却接受各关节力矩，因此需要双向联系两套量。</li>
+<li><strong>表示与假设</strong>　在当前姿态，雅可比矩阵 J 把关节速度 q̇ 映为末端速度 v，即 v = Jq̇。给定同一坐标系中的末端广义力 F，瞬时功率为 Fᵀv。</li>
+<li><strong>方法如何运作</strong>　代入速度关系，FᵀJq̇ = (JᵀF)ᵀq̇，因此实现该广义力的关节力矩项为 JᵀF。完整控制还要根据末端等效惯性和动力学补偿确定 F。</li>
+<li><strong>动手验证</strong>　练习　单关节垂直力臂 0.2 m，转速 1 rad/s，末端沿切向施力 5 N。末端功率 5×0.2 = 1 W，关节功率也是 1 N·m × 1 rad/s = 1 W。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>把末端位移 (3, 4) m 写成长度与单位方向的乘积。若末端以 0.2 m/s 沿此方向运动，两轴速度各是多少？</p></div>
 <p><strong>结论边界</strong>　本课的二维向量只隔离一种几何关系。完整的操作空间控制还涉及惯性和约束。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Find the velocity map from joints to end effector and the force map back to the joints. Explain the transpose by equating instantaneous power.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　A tool should move along one direction and exert force along a contact direction. The task uses tool coordinates while actuators receive joint torques, so both descriptions must be connected.</li>
+<li><strong>Representation</strong>　At the current posture, the Jacobian J maps joint rates q̇ to tool velocity v = Jq̇. For a compatible task wrench F in the same frame, instantaneous power is Fᵀv.</li>
+<li><strong>Method</strong>　Substitution gives FᵀJq̇ = (JᵀF)ᵀq̇, so the joint torque contribution is JᵀF. The full controller also uses task-space inertia and dynamics compensation to determine F.</li>
+<li><strong>Check it</strong>　Exercise. With a 0.2 m moment arm, 1 rad/s joint speed and 5 N tangential force, tool power is 5 × 0.2 = 1 W. Joint power is also 1 N·m × 1 rad/s = 1 W.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Factor a (3, 4) m end-effector displacement into length and unit direction. What velocity components give 0.2 m/s along this direction?</p>
 <p><strong>Scope</strong>　The planar exercises isolate individual geometric relations. Full operational-space control also accounts for inertia and constraints.</p>
 </details>
@@ -3863,6 +3941,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

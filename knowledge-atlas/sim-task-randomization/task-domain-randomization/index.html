@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Domain randomization</strong></p>
 <p>训练时只见一种质量或光照，策略可能依赖偶然细节；随机化让它接触多种设定。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2017 ↓</a>　<a href="../../../index_cn/#read-task-domain-randomization">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-task-domain-randomization">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学质量采样0.8、1、1.2 kg，保持同一净力1 N。</li>
-<li>由a=F/m得到加速度1.25、1、0.833 m/s²。</li>
-<li>如果策略只适配1 kg响应，其他质量会改变同一动作的结果。</li>
+<li>教学质量采样0.8、1、1.2 kg，保持同一净力1 N。<br><span class="step-why">让质量成为唯一变化量，并且固定物体实际受到的净力，才能单独看出质量对运动响应的影响。</span></li>
+<li>由a=F/m得到加速度1.25、1、0.833 m/s²。<br><span class="step-why">把 1 牛顿分别除以三种质量。较重的物体同样受力时速度增加得较慢，最后一项取三位小数。</span></li>
+<li>如果策略只适配1 kg响应，其他质量会改变同一动作的结果。<br><span class="step-why">若都从静止受力一秒，末速度的数值与上一步加速度相同，比较它们就能看出动作迁移误差。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3741,14 +3801,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2017</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/1710.06537">Sim-to-Real Transfer of Robotic Control with Dynamics Randomization ↗</a></p>
 <p><strong>原文看哪里</strong>　在推圆盘实验中找出随机化参数表，分开标注机器人连杆、被推物体和控制环里变化的量。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　同样的推杆动作，圆盘可能因摩擦不同停在不同位置。训练时给出圆盘当前状态和目标位置，环境的真实动力学参数在部署时未必可见。</li>
+<li><strong>表示与假设</strong>　在仿真中随机改变机械臂和圆盘的动力学参数以及控制环条件。相同动作因此产生不同后果，让策略接触多种可能的环境。</li>
+<li><strong>方法如何运作</strong>　循环网络把近期状态与动作压缩进内部记忆。训练时根据到达目标的回报更新策略，推断时可利用上一次推动后的位移来调整下一步。</li>
+<li><strong>动手验证</strong>　练习 · 让两种摩擦条件下的仿真从同一状态出发。记录第一次相同推力后的滑行距离，再比较保留或清空记忆时第二次动作的差别。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>选原文中的物体质量，只改变质量，计算同一净力下三种加速度。再列出同时随机化摩擦会混入的影响。</p></div>
 <p><strong>结论边界</strong>　推圆盘的迁移结果只覆盖对应装置与任务。换成灵巧手时要重新测量参数范围。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　In the puck-pushing study, sort the randomized parameters into robot links, object properties and control-loop settings.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　The same push can leave a puck in different places depending on friction. The policy observes state and goal, while the real dynamics parameters may be hidden at deployment.</li>
+<li><strong>Representation</strong>　Randomize arm and puck dynamics and control-loop conditions in simulation. Similar actions now lead to different outcomes, exposing the policy to a family of environments.</li>
+<li><strong>Method</strong>　A recurrent network compresses past states and actions into memory. Goal-reaching returns guide policy training. At inference, previous displacement can inform the next push.</li>
+<li><strong>Check it</strong>　Exercise · Start two simulations with different friction from the same state. Measure sliding distance after an identical push, then compare the next action with memory retained or reset.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Vary only object mass and compute three accelerations under a fixed net force. What would also change if friction were randomized?</p>
 <p><strong>Scope</strong>　The transfer experiment concerns a specific pushing setup. A dexterous hand needs its own measured ranges.</p>
 </details>
@@ -3864,6 +3942,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

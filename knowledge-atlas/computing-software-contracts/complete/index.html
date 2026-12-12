@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3961,11 +4019,13 @@
 <li>跨字段规则仍需业务验证，例如关节名数量必须等于角度数量；失败应返回明确原因并阻断执行。</li>
 </ol>
 <h3 id="_6">手算或追踪一个例子<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学合同要求 position 有 2 个有限数，frame='world'，timestamp 是秒。</li>
-<li>输入 position=[0.2,0.3]、frame='world' 却缺 timestamp，解析成功但合同失败。</li>
-<li>补入 timestamp=1.25 后通过结构检查；是否太旧仍需与接收时钟比较。</li>
+<li>教学合同要求 position 有 2 个有限数，frame='world'，timestamp 是秒。<br><span class="step-why">先逐项写出接收端判断位置所需的信息，数值说明多远，坐标系说明相对谁，时间说明何时。</span></li>
+<li>输入 position=[0.2,0.3]、frame='world' 却缺 timestamp，解析成功但合同失败。<br><span class="step-why">解析器能读出已有字段，但接收端无法从位置反推采样时刻。缺字段这一项必须单独检查。</span></li>
+<li>补入 timestamp=1.25 后通过结构检查；是否太旧仍需与接收时钟比较。<br><span class="step-why">时间字段齐全后，用同一时钟下的接收时间减 1.25 s，再与任务允许的数据年龄比较。</span></li>
 </ol>
+</div>
 <h3 id="_7">用图理解<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="结构通过之后还有语义门；窄屏可在图内横向滚动">
 <picture>
@@ -4007,11 +4067,13 @@
 <li>若执行器接口接收位置，适配层累计增量；若它接收速度，就不能再重复积分。</li>
 </ol>
 <h3 id="_12">手算或追踪一个例子<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学输入起点 x=0，速度 0.1 m/s，执行 5 步，每步 0.02 s。</li>
-<li>总时长 0.1 s；正确位置为 0.1×0.1=0.01 m。</li>
-<li>若每步把 0.1 当作位置增量，5 步会得到 0.5 m，偏大 50 倍。</li>
+<li>教学输入起点 x=0，速度 0.1 m/s，执行 5 步，每步 0.02 s。<br><span class="step-why">速度表示一秒走多远。先把每一步的持续时间写在速度旁边，防止把每秒的量直接当成每步的量。</span></li>
+<li>总时长 0.1 s；正确位置为 0.1×0.1=0.01 m。<br><span class="step-why">每步位移是 0.1 m/s × 0.02 s = 0.002 m。五步相加与用总时长相乘应当一致。</span></li>
+<li>若每步把 0.1 当作位置增量，5 步会得到 0.5 m，偏大 50 倍。<br><span class="step-why">错误结果与正确结果的比值为 0.5/0.01。每秒有 50 步，正好解释了这次放大的倍数。</span></li>
 </ol>
+</div>
 <h3 id="_13">用图理解<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="相同数字造成不同位移；窄屏可在图内横向滚动">
 <picture>
@@ -4108,11 +4170,13 @@
 <li>在初始化前验证最终值，再连同运行产物保存，避免只留下被覆盖的旧值。</li>
 </ol>
 <h3 id="_18">手算或追踪一个例子<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学默认 rate=10 Hz，文件设 rate=20 Hz，命令行设 rate=50 Hz。</li>
-<li>依次合并后最终 rate=50 Hz，对应周期 0.02 s。</li>
-<li>回执应保存 50 Hz 及覆盖来源；仅抄文件的 20 Hz 会把周期错记为 0.05 s。</li>
+<li>教学默认 rate=10 Hz，文件设 rate=20 Hz，命令行设 rate=50 Hz。<br><span class="step-why">把同名设置按本例规定的优先级从低到高排好，才能确定哪一个值真的进入运行。</span></li>
+<li>依次合并后最终 rate=50 Hz，对应周期 0.02 s。<br><span class="step-why">先用文件里的 20 覆盖 10，再用命令行的 50 覆盖 20。每秒 50 次意味着每次间隔 1/50 秒。</span></li>
+<li>回执应保存 50 Hz 及覆盖来源；仅抄文件的 20 Hz 会把周期错记为 0.05 s。<br><span class="step-why">记录最终值时同时写出来源，复跑者才知道为什么只加载配置文件会得到 1/20 秒的周期。</span></li>
 </ol>
+</div>
 <h3 id="_19">用图理解<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="逐级覆盖得到唯一周期；窄屏可在图内横向滚动">
 <picture>
@@ -4154,11 +4218,13 @@
 <li>参数化测试逐例比对；异常应发生在发送动作之前，不能只在日志里报警。</li>
 </ol>
 <h3 id="_24">手算或追踪一个例子<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学输入分别为 -1、0、1、1.01 rad 及 NaN。</li>
-<li>有限性和上下界检查使前三个通过，后两个拒绝。</li>
-<li>预期结果为 [1,1,1,0,0]；若 1 被拒绝，则实现误用了开区间。</li>
+<li>教学输入分别为 -1、0、1、1.01 rad 及 NaN。<br><span class="step-why">用两端点、一个内部值、一个刚超界的值和一个非数值，分别检查不同的判定分支。</span></li>
+<li>有限性和上下界检查使前三个通过，后两个拒绝。<br><span class="step-why">先排除 NaN，再检查 −1 ≤ 输入 ≤ 1。端点满足等号，1.01 比上界多 0.01。</span></li>
+<li>预期结果为 [1,1,1,0,0]；若 1 被拒绝，则实现误用了开区间。<br><span class="step-why">按输入顺序把通过记为 1、拒绝记为 0。第三位专门检验上界处的等号是否保留。</span></li>
 </ol>
+</div>
 <h3 id="_25">用图理解<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="五个输入的期望判定；窄屏可在图内横向滚动">
 <picture>
@@ -4315,6 +4381,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

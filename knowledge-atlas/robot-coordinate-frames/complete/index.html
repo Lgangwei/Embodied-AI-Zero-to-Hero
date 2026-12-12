@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3975,11 +4033,13 @@
 <li>变换固定时，这是对同一个物理点换坐标表达；改变变换参数则意味着传感器摆放改变。</li>
 </ol>
 <h3 id="_7">手算或追踪一个例子<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学 p_S=(1,0) m，S 相对 W 逆时针转 90°，t_WS=(0.5,0.5) m。</li>
-<li>旋转后 R_WS p_S=(0,1) m。</li>
-<li>加平移得到 p_W=(0.5,1.5) m；不能只把局部 x 数字当世界 x。</li>
+<li>教学 p_S=(1,0) m，S 相对 W 逆时针转 90°，t_WS=(0.5,0.5) m。<br><span class="step-why">p 的下标 S 表示从 S 原点量起，t 的下标 WS 表示 S 原点在 W 中的位置。先分清两个起点。</span></li>
+<li>旋转后 R_WS p_S=(0,1) m。<br><span class="step-why">局部正 x 方向随 S 逆时针转到世界正 y 方向。旋转只改变方向，距 S 原点仍为 1 m。</span></li>
+<li>加平移得到 p_W=(0.5,1.5) m；不能只把局部 x 数字当世界 x。<br><span class="step-why">现在偏移和原点都用 W 的轴表示，可逐分量相加得到 (0+0.5, 1+0.5)。</span></li>
 </ol>
+</div>
 <h3 id="_8">用图理解<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="先旋转表达，再加世界平移；窄屏可在图内横向滚动">
 <picture>
@@ -4021,11 +4081,13 @@
 <li>因此逆变换平移项为 -Rᵀt，不是 -t；往返应恢复原局部点，而非返回零点。</li>
 </ol>
 <h3 id="_13">手算或追踪一个例子<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学沿用 R=90°，t=(0.5,0.5) m，已知 p_W=(0.5,1.5) m。</li>
-<li>先相减得到 (0,1) m，再顺时针旋转 90°得到 (1,0) m。</li>
-<li>若先旋转 p_W 再减原 t，会得到 (1,-1) m，正是混用平移 frame 的错误。</li>
+<li>教学沿用 R=90°，t=(0.5,0.5) m，已知 p_W=(0.5,1.5) m。<br><span class="step-why">这次已知的是点在 W 中的位置，要倒推 S 中的数值。正向最后做的平移应当最先撤销。</span></li>
+<li>先相减得到 (0,1) m，再顺时针旋转 90°得到 (1,0) m。<br><span class="step-why">相减得 (0.5−0.5,1.5−0.5)，这是相对 S 原点的偏移。顺时针旋转将正 y 转回正 x。</span></li>
+<li>若先旋转 p_W 再减原 t，会得到 (1,-1) m，正是混用平移 frame 的错误。<br><span class="step-why">先转后得到 (1.5,−0.5)。若坚持先转，就应减旋转后的平移 (0.5,−0.5)，而非原平移。</span></li>
 </ol>
+</div>
 <h3 id="_14">用图理解<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="二维齐次逆变换；窄屏可在图内横向滚动">
 <picture>
@@ -4101,11 +4163,13 @@
 <li>复合平移为 R_AB t_BC+t_AB，第二段平移要先转换到 A，不能直接逐项相加。</li>
 </ol>
 <h3 id="_19">手算或追踪一个例子<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学 T_AB 为逆时针 90°加平移 (1,0) m；T_BC 为零旋转加平移 (0,2) m。</li>
-<li>对 p_C=(1,0) m，先得到 p_B=(1,2) m。</li>
-<li>再转到 A 得到 R_AB(1,2)+(1,0)=(-1,1) m；复合平移本身为 (-1,0) m。</li>
+<li>教学 T_AB 为逆时针 90°加平移 (1,0) m；T_BC 为零旋转加平移 (0,2) m。<br><span class="step-why">用下标读路径，T_BC 把 C 变到 B，T_AB 再把 B 变到 A。相邻的 B 表示两步能衔接。</span></li>
+<li>对 p_C=(1,0) m，先得到 p_B=(1,2) m。<br><span class="step-why">C 到 B 没有旋转，直接按分量相加，(1+0, 0+2) 得到点相对 B 原点的位置。</span></li>
+<li>再转到 A 得到 R_AB(1,2)+(1,0)=(-1,1) m；复合平移本身为 (-1,0) m。<br><span class="step-why">先把点 (1,2) 转成 (−2,1)。只求复合平移时，将 (0,2) 转成 (−2,0) 再加 (1,0)。</span></li>
 </ol>
+</div>
 <h3 id="_20">用图理解<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="同一个点经过两个坐标表达；窄屏可在图内横向滚动">
 <picture>
@@ -4147,11 +4211,13 @@
 <li>齐次表示用末项 1 表示点、0 表示自由向量；这让同一矩阵正确选择是否加入平移。</li>
 </ol>
 <h3 id="_25">手算或追踪一个例子<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学 R 为平面 90°旋转，t=(2,1) m，点 p=(1,0) m。</li>
-<li>点变为 (2,2) m；同数值的位移 d=(1,0) m 则变为 (0,1) m。</li>
-<li>若给位移也加 t，会错误得到 (2,2) m，长度从 1 m 变成 √8 m。</li>
+<li>教学 R 为平面 90°旋转，t=(2,1) m，点 p=(1,0) m。<br><span class="step-why">先问坐标描述的是某个位置，还是两个位置之间的差。换原点会改变前者，却不改变两点间的差。</span></li>
+<li>点变为 (2,2) m；同数值的位移 d=(1,0) m 则变为 (0,1) m。<br><span class="step-why">90° 旋转把两者都变成 (0,1)。只有点还要计入新原点偏移，所以另加 (2,1)。</span></li>
+<li>若给位移也加 t，会错误得到 (2,2) m，长度从 1 m 变成 √8 m。<br><span class="step-why">设位移为终点减起点，把两个点同时平移，差中出现 t−t = 0。长度改变说明多加了平移。</span></li>
 </ol>
+</div>
 <h3 id="_26">用图理解<a class="headerlink" href="#_26" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="相同两个数字，不同几何语义；窄屏可在图内横向滚动">
 <picture>
@@ -4274,6 +4340,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

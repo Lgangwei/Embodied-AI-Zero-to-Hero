@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Mass and rotational inertia</strong></p>
 <p>相同形状可以很轻或很重，转动难度还取决于质量离转轴多远。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2012 ↓</a>　<a href="../../../index_cn/#read-model-inertial-properties">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-model-inertial-properties">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学细杆m=2 kg、L=0.6 m。</li>
-<li>绕中心的惯量为2×0.6²/12=0.06 kg·m²。</li>
-<li>若长度翻倍而质量仍为2 kg，惯量变为0.24 kg·m²，是原来的四倍。</li>
+<li>教学细杆m=2 kg、L=0.6 m。<br><span class="step-why">先确认细杆均匀，转轴穿过中心且与杆垂直。换到端点转轴时，即使质量相同，惯量也会改变。</span></li>
+<li>绕中心的惯量为2×0.6²/12=0.06 kg·m²。<br><span class="step-why">先把长度平方得 0.36 平方米，再乘质量 2，最后除以均匀细杆中心转轴公式中的 12。</span></li>
+<li>若长度翻倍而质量仍为2 kg，惯量变为0.24 kg·m²，是原来的四倍。<br><span class="step-why">质量固定时，杆上对应各小段距转轴的距离都翻倍。惯量按距离平方加权，因此整体乘 4。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3741,14 +3801,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2012</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://doi.org/10.1109/IROS.2012.6386109">MuJoCo: A physics engine for model-based control ↗</a></p>
 <p><strong>原文看哪里</strong>　沿模型编译与多关节递推的描述，把刚体层级、广义坐标和动力学参数分别标到一张结构图上。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　给定机械臂各关节的位置、速度和执行器输入，怎样算下一瞬间机械臂会在哪里？先写明哪根连杆连接哪根连杆，以及关节允许的运动。</li>
+<li><strong>表示与假设</strong>　模型编译器把刚体树、关节、惯性参数和几何体整理为计算所需的数组。广义坐标用关节等独立运动变量来描述构型。</li>
+<li><strong>方法如何运作</strong>　从根向末端递推各连杆位姿，结合惯性与外力求解动力学，接触时还要考虑约束作用。积分器据此更新速度和构型。</li>
+<li><strong>动手验证</strong>　练习 · 建立两节连杆，先固定第二个关节角，只改变第一个。检查末端坐标是否跟着变化，再区分固定的模型参数和随时间变化的状态。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>对 2 kg、0.6 m 的均匀细杆，分别取穿过中心和端点且垂直杆身的转轴。用平行轴定理解释两次惯量的差。</p></div>
 <p><strong>结论边界</strong>　论文描述引擎设计。具体 URDF、MJCF 字段和默认值取决于使用的工具版本。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Trace model compilation and recursive multijoint dynamics. Label the body hierarchy, generalized coordinates and dynamic parameters on one diagram.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　Given joint positions, velocities and actuator inputs, where will the arm be next? Start with the link hierarchy and the motion allowed at each joint.</li>
+<li><strong>Representation</strong>　The compiler turns bodies, joints, inertia parameters and geometry into arrays. Generalized coordinates encode the configuration through motion variables such as joint angles.</li>
+<li><strong>Method</strong>　Propagate link poses from the root to the tip. Solve the dynamics using inertia and applied forces, accounting for constraints during contact. Integrate to update velocity and configuration.</li>
+<li><strong>Check it</strong>　Exercise · Hold the second angle of a two-link arm fixed and vary the first. Check the tip coordinates, then separate fixed model parameters from changing state variables.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　For a uniform 2 kg, 0.6 m rod, compare perpendicular axes through its center and end. Use the parallel-axis theorem to explain the inertia difference.</p>
 <p><strong>Scope</strong>　The paper describes the engine design. URDF and MJCF fields and defaults depend on the software version.</p>
 </details>
@@ -3864,6 +3942,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

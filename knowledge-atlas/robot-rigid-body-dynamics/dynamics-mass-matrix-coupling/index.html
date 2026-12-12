@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Mass matrix coupling</strong></p>
 <p>只想加速一个关节，另一个电机也可能需要出力，因为连杆的运动是耦合的。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 1983 ↓</a>　<a href="../../../index_cn/#read-dynamics-mass-matrix-coupling">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-dynamics-mass-matrix-coupling">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学 M=[[2,1],[1,2]] kg·m²，希望 q̈=(1,0) rad/s²。</li>
-<li>矩阵相乘得到 τ=(2,1) N·m，第二关节虽不加速也需要力矩。</li>
-<li>若只给 τ=(2,0) N·m，解出 q̈=(4/3,-2/3) rad/s²，第二关节反而会加速。</li>
+<li>教学 M=[[2,1],[1,2]] kg·m²，希望 q̈=(1,0) rad/s²。<br><span class="step-why">先把目标拆成第一关节加速度为 1、第二关节为 0。质量矩阵的非对角项表明两者互相影响。</span></li>
+<li>矩阵相乘得到 τ=(2,1) N·m，第二关节虽不加速也需要力矩。<br><span class="step-why">第一行给 2×1+1×0，第二行给 1×1+2×0。第二个力矩用于维持该关节的零加速度。</span></li>
+<li>若只给 τ=(2,0) N·m，解出 q̈=(4/3,-2/3) rad/s²，第二关节反而会加速。<br><span class="step-why">记两加速度为 a、b。第二行给 a+2b = 0，代入第一行 2a+b = 2，得 −3b = 2。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3740,14 +3800,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　1983</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://doi.org/10.1177/027836498300200102">The Calculation of Robot Dynamics Using Articulated-Body Inertias ↗</a></p>
 <p><strong>原文看哪里</strong>　跟踪给定驱动力后如何递推求加速度，留意远端连杆的惯性怎样传回近端关节。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　给定开链机械臂的当前位置、速度、各关节驱动力及连杆质量分布，目标是预测各关节此刻会产生多大加速度。</li>
+<li><strong>表示与假设</strong>　从基座向外计算各连杆的运动和由速度带来的已知项。对每个关节，远端连杆彼此还能运动，因此要计算关节约束下整段机构呈现的等效惯性。</li>
+<li><strong>方法如何运作</strong>　从末端向内递推，逐个消去远端关节的未知加速度，把等效惯性和力传回父连杆。再从基座向外，利用已知的父连杆加速度逐个解出关节加速度。</li>
+<li><strong>动手验证</strong>　练习　先退化为单个转动关节，忽略其他力矩。惯量 0.5 kg·m²，力矩 1 N·m，加速度应为 2 rad/s²。再加远端质量观察结果变化。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>忽略重力和速度项，给两关节施加力矩 (2, 0) N·m。分别用原质量矩阵和去掉非对角项的矩阵求加速度，检查第二关节的符号。</p></div>
 <p><strong>结论边界</strong>　递推求加速度和数值积分是两步。加速度求得准确，仍需检验步长对轨迹的影响。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Trace how actuator forces yield accelerations recursively and how distal inertia enters the calculation at a proximal joint.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　Given an open chain’s configuration, velocities, joint efforts and link mass properties, predict the instantaneous joint accelerations.</li>
+<li><strong>Representation</strong>　Sweep outward from the base for link motion and known velocity-dependent terms. Because distal links can move relative to each other, each joint sees an effective inertia shaped by downstream constraints.</li>
+<li><strong>Method</strong>　Sweep inward, eliminating distal joint accelerations and passing effective inertia and force terms to each parent. Then sweep outward and recover each acceleration using its parent’s known acceleration.</li>
+<li><strong>Check it</strong>　Exercise. Start with one revolute joint and no other torques. Inertia 0.5 kg·m² and torque 1 N·m give 2 rad/s². Add distal mass and inspect the change.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Ignore gravity and velocity terms. Apply (2, 0) N·m and solve with the full mass matrix and its diagonal approximation. Check the sign at joint two.</p>
 <p><strong>Scope</strong>　Computing accelerations and integrating them are separate tasks. Accurate accelerations still require a step-size check.</p>
 </details>
@@ -3863,6 +3941,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

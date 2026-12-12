@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Depth versus range</strong></p>
 <p>深度图中的一个数有时是 Z，有时是到传感器的距离；不确认定义就反投影，会让点云形状扭曲。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2012 ↓</a>　<a href="../../../index_cn/#read-sensor-depth-versus-range">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-sensor-depth-versus-range">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学点 P=(0.6,0,0.8) m，轴向 Z=0.8 m。</li>
-<li>射线距离 ρ=√(0.36+0.64)=1 m；归一化图像方向为 (0.75,0,1)。</li>
-<li>用 Z 反投影得 (0.6,0,0.8) m；误把 ρ=1 当 Z，会得到 (0.75,0,1) m，距离变成 1.25 m。</li>
+<li>教学点 P=(0.6,0,0.8) m，轴向 Z=0.8 m。<br><span class="step-why">把光心到点 P 的线段投到 Z 轴上，读出的是直角三角形的一条直角边。</span></li>
+<li>射线距离 ρ=√(0.36+0.64)=1 m；归一化图像方向为 (0.75,0,1)。<br><span class="step-why">斜边由勾股定理求出。再把三个坐标同除以 0.8，使射线方向的第三项恰好为 1。</span></li>
+<li>用 Z 反投影得 (0.6,0,0.8) m；误把 ρ=1 当 Z，会得到 (0.75,0,1) m，距离变成 1.25 m。<br><span class="step-why">方向向量的长度是 1.25。若手里只有斜距，应先除以这个长度再乘斜距。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3741,14 +3801,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2012</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://doi.org/10.3390/s120201437">Accuracy and Resolution of Kinect Depth Data for Indoor Mapping Applications ↗</a></p>
 <p><strong>原文看哪里</strong>　先读视差到深度的几何模型，再对照图 10 的平面拟合残差、理论随机误差和深度分辨率。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　同一面平墙，离初代 Kinect 越远，点云为什么越厚？相机拍下投影器打出的红外斑点，先测斑点相对参考图案的位移。</li>
+<li><strong>表示与假设</strong>　把位移记为视差 d，把沿相机光轴的深度记为 Z。经标定后，深度的倒数满足 1/Z = a·d + b，其中 a 和 b 由设备几何与标定决定。</li>
+<li><strong>方法如何运作</strong>　对上式求导，深度对视差的敏感度大小为 |a|Z²。因此同样小的视差波动，在远处会转成更大的深度波动。</li>
+<li><strong>动手验证</strong>　算例 · 若距离翻倍且视差噪声不变，预计深度标准差约为原来的 4 倍。对照图 10，分别找平面残差的散布和相邻深度档位的间距。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>在相机侧视图上标出点 (0.6, 0, 0.8) m 的轴向深度和射线长度。把射线长度误填为 Z 后，反投影的 X 会偏多少？</p></div>
 <p><strong>结论边界</strong>　原文测量的是特定 Kinect 传感器。换用其他深度相机后，需重新测量误差随距离变化的规律。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Read the disparity-to-depth geometry, then compare plane-fit residuals, predicted random error and depth resolution in Figure 10.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　Why does a flat wall look thicker in a distant point cloud? The original Kinect measures how far projected infrared speckles shift from a reference pattern.</li>
+<li><strong>Representation</strong>　Call the shift disparity d and the axial depth Z. Calibration supplies the constants a and b in the relation 1/Z = a·d + b.</li>
+<li><strong>Method</strong>　Differentiating gives a sensitivity magnitude of |a|Z². The same small disparity fluctuation creates a larger depth fluctuation farther away.</li>
+<li><strong>Check it</strong>　Example · Doubling depth at fixed disparity noise predicts roughly four times the depth standard deviation. In Fig. 10 distinguish the spread of plane residuals from the spacing of depth levels.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Draw the axial depth and ray length for (0.6, 0, 0.8) m. If the ray length replaces Z in back-projection, how far does X shift?</p>
 <p><strong>Scope</strong>　The measurements concern a particular Kinect. Recheck the error-versus-distance curve for a different depth camera.</p>
 </details>
@@ -3864,6 +3942,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

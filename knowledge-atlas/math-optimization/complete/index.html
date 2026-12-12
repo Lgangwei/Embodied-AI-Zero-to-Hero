@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3961,11 +4019,14 @@
 <li>此二次函数的误差满足 e新=(1-α)e旧；只有 |1-α|&lt;1 才会收敛到 3。</li>
 </ol>
 <h3 id="_6">手算或追踪一个例子<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="optimization-gradient-step">
+<p><img alt="梯度给方向，步长决定走多远 · 分步示意" src="../../../assets/step-scenes/optimization-gradient-step.gif" /></p>
 <ol>
-<li>教学 x0=0，α=0.5，初始梯度 -3。</li>
-<li>第一次更新为 0-0.5×(-3)=1.5，第二次为 2.25。</li>
-<li>第三次为 2.625；误差每次减半，不是每次减少固定距离。</li>
+<li>教学 x0=0，α=0.5，初始梯度 -3。<br><span class="step-why">把 x₀ = 0 代入斜率公式 x−3。负号表示往右增大 x 可使附近的损失下降。</span></li>
+<li>第一次更新为 0-0.5×(-3)=1.5，第二次为 2.25。<br><span class="step-why">更新一次后应重新算斜率，1.5−3 = −1.5。再算 1.5−0.5×(−1.5) = 2.25。</span></li>
+<li>第三次为 2.625；误差每次减半，不是每次减少固定距离。<br><span class="step-why">剩余距离为 3−2.25 = 0.75。这次只补一半，即 0.375，加回 2.25 才得到 2.625。</span></li>
 </ol>
+</div>
 <h3 id="_7">用图理解<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="误差每次缩小一半；窄屏可在图内横向滚动">
 <picture>
@@ -4052,11 +4113,13 @@
 <li>在这个一维凸问题中，可行点越接近 2 损失越小，因此约束最优位于边界 q=1。</li>
 </ol>
 <h3 id="_12">手算或追踪一个例子<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学目标 2 rad，允许区间 [-1,1] rad。</li>
-<li>q=0 时损失 4 rad²；q=1 时损失 1 rad²。</li>
-<li>可行最优为 1 rad，但仍有 1 rad 跟踪残差；不能把优化结束写成到达目标。</li>
+<li>教学目标 2 rad，允许区间 [-1,1] rad。<br><span class="step-why">先在数轴上标出允许区间和目标。目标比上界多 1 rad，因此不存在误差为零的可行解。</span></li>
+<li>q=0 时损失 4 rad²；q=1 时损失 1 rad²。<br><span class="step-why">将两个候选值分别代入 (q−2)²，得到 (−2)² 和 (−1)²，这里的损失单位也要平方。</span></li>
+<li>可行最优为 1 rad，但仍有 1 rad 跟踪残差；不能把优化结束写成到达目标。<br><span class="step-why">区间内任意 q 都不超过 1，所以距离 2 至少为 1。到达上界已是最优，却仍与目标有距离。</span></li>
 </ol>
+</div>
 <h3 id="_13">用图理解<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="最低损失未必可执行；窄屏可在图内横向滚动">
 <picture>
@@ -4098,11 +4161,13 @@
 <li>λ 越大，解幅度越小，但输出越偏离目标；正则化不是无代价地恢复丢失信息。</li>
 </ol>
 <h3 id="_18">手算或追踪一个例子<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学无正则 λ=0 时 x=10，可精确得到 y=1。</li>
-<li>λ=0.01 时 x=5，输出 y=0.5；λ=0.09 时 x=1，输出 y=0.1。</li>
-<li>输入缩小的同时拟合偏差扩大，必须按任务需求选择权衡。</li>
+<li>教学无正则 λ=0 时 x=10，可精确得到 y=1。<br><span class="step-why">没有惩罚时，只要 0.1x = 1 即可把损失降到零。两边同除以 0.1，得到 x = 10。</span></li>
+<li>λ=0.01 时 x=5，输出 y=0.5；λ=0.09 时 x=1，输出 y=0.1。<br><span class="step-why">将两种 λ 依次代入，分母为 0.02 和 0.10。用 0.1 分别除以它们，再把所得输入乘回 0.1。</span></li>
+<li>输入缩小的同时拟合偏差扩大，必须按任务需求选择权衡。<br><span class="step-why">把三组结果并排写，输入从 10 降至 5、1，输出与目标的差依次为 0、0.5、0.9。</span></li>
 </ol>
+</div>
 <h3 id="_19">用图理解<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="正则权重改变解幅度；窄屏可在图内横向滚动">
 <picture>
@@ -4170,11 +4235,13 @@
 <li>最终还需验证约束可行性、任务残差与错误状态；数值收敛只是一层证据。</li>
 </ol>
 <h3 id="_24">手算或追踪一个例子<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学从 x=0 出发，此时梯度为 0，损失为 1。</li>
-<li>若只检查梯度阈值，算法可能立即停止。</li>
-<li>检查 x=±1 得到损失 0，说明 x=0 不是最小解；小步长或小梯度不足以证明全局最优。</li>
+<li>教学从 x=0 出发，此时梯度为 0，损失为 1。<br><span class="step-why">代入 4x(x²−1)，因 x 为零，整个乘积为零。再代入原损失 (0²−1)²，却得到 1。</span></li>
+<li>若只检查梯度阈值，算法可能立即停止。<br><span class="step-why">梯度只测当前位置附近的一阶变化。山顶和谷底都可能有水平切线，单看斜率分不清两者。</span></li>
+<li>检查 x=±1 得到损失 0，说明 x=0 不是最小解；小步长或小梯度不足以证明全局最优。<br><span class="step-why">代入 ±1 时括号内变为零。由于平方项不会小于零，这两个候选点还给出了全局最低损失。</span></li>
 </ol>
+</div>
 <h3 id="_25">用图理解<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="零梯度也可能位于峰顶；窄屏可在图内横向滚动">
 <picture>
@@ -4347,6 +4414,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

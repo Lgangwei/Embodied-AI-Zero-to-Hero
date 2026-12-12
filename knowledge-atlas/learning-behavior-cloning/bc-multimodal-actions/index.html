@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Multimodal action distributions</strong></p>
 <p>遇到障碍可以从左绕也可以从右绕，左右动作的平均值可能恰好指向障碍。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2023 ↓</a>　<a href="../../../index_cn/#read-bc-multimodal-actions">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-bc-multimodal-actions">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学横向绕行动作标签为−0.1和+0.1 m，各出现一半；中间方向被障碍占据。</li>
-<li>输出0时MSE为0.01 m²；输出−0.1时MSE为0.02 m²。</li>
-<li>MSE偏好0，却可能对应不可行方向，说明损失与多解结构需要一起考虑。</li>
+<li>教学横向绕行动作标签为−0.1和+0.1 m，各出现一半；中间方向被障碍占据。<br><span class="step-why">先在纸上把左右两条可行路线标出来，中点恰好落在障碍上，因此动作均值可能违反几何约束。</span></li>
+<li>输出0时MSE为0.01 m²；输出−0.1时MSE为0.02 m²。<br><span class="step-why">选左路时两次偏差分别为 0 和 −0.2，平方后取平均得 0.02。居中时两次偏差的大小都为 0.1。</span></li>
+<li>MSE偏好0，却可能对应不可行方向，说明损失与多解结构需要一起考虑。<br><span class="step-why">要检验策略能否绕开障碍，可分别画出采样得到的路径，并检查每条路径的碰撞情况。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3741,14 +3801,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2023</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/2303.04137">Diffusion Policy: Visuomotor Policy Learning via Action Diffusion ↗</a></p>
 <p><strong>原文看哪里</strong>　看第 4.1 节对多峰动作分布的分析，区分给定观测下的一组可行动作与这些动作的平均值。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机械臂可以从杯子左边或右边绕过，平均两条轨迹却可能撞杯。Diffusion Policy 要根据最近的观测生成一整段协调的动作。</li>
+<li><strong>表示与假设</strong>　训练时取一段干净的示范动作，随机抽一个扩散步，按该步的系数混入已知高斯噪声。网络看到带噪动作、步号和观测，学习预测混入的噪声。</li>
+<li><strong>方法如何运作</strong>　执行时从新噪声开始，采样器反复用网络的预测更新动作序列。去噪结束后执行其中靠前的一段，再获取新观测重新生成，去噪中间值只留在计算机里。</li>
+<li><strong>动手验证</strong>　练习 · 固定同一幅绕杯画面，换五个随机种子，把最终轨迹分别画出来。逐条检查是否绕开杯子，再看平均轨迹是否也可行。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>把左右两条绕行标签画成直方图，标出均值和两个峰。分别沿三条路线检查哪一条穿过障碍。</p></div>
 <p><strong>结论边界</strong>　生成模型能表示多个模式，样本是否避开障碍仍需用任务约束来验证。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Read Section 4.1 on multimodal actions. Distinguish plausible alternatives for one observation from their average.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　An arm can pass either side of a cup, while the average path may hit it. Diffusion Policy conditions a coherent action sequence on recent observations.</li>
+<li><strong>Representation</strong>　During training, draw a diffusion step and mix known Gaussian noise into a demonstrated action sequence using that step’s coefficients. Learn to predict the noise from the noisy sequence, step index and observations.</li>
+<li><strong>Method</strong>　At inference, start from fresh noise. A sampler repeatedly uses network predictions to refine the sequence. Execute a prefix of the finished plan, observe again and replan. Intermediate noisy values stay inside the computer.</li>
+<li><strong>Check it</strong>　Exercise. Hold the cup scene fixed and use five noise seeds. Plot the final paths, check each for clearance, then check whether their average path is feasible too.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Plot the two detour labels, mark both peaks and their mean, then check each resulting path against the obstacle.</p>
 <p><strong>Scope</strong>　A generator can represent several modes. Collision avoidance still needs a task-level check.</p>
 </details>
@@ -3864,6 +3942,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

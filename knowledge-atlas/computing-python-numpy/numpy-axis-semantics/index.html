@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Tensor axis semantics</strong></p>
 <p>形状只说明有多少格，不说明格里是时间、关节还是机器人。轴含义弄反，程序可能照常运行，却控制错对象。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2020 ↓</a>　<a href="../../../index_cn/#read-numpy-axis-semantics">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-numpy-axis-semantics">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3673,11 +3731,14 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="numpy-axis-semantics">
+<p><img alt="先给每根轴命名，再看 shape · 分步示意" src="../../../assets/step-scenes/numpy-axis-semantics.gif" /></p>
 <ol>
-<li>教学输入 q=[[0,1],[1,2],[2,3]] rad，行对应 t=0、1、2 s。</li>
-<li>时间均值分别为 (0+1+2)/3=1、(1+2+3)/3=2 rad。</li>
-<li>结果 shape=(2,)，不是 (3,)；若得到 [0.5,1.5,2.5]，说明平均了关节轴。</li>
+<li>教学输入 q=[[0,1],[1,2],[2,3]] rad，行对应 t=0、1、2 s。<br><span class="step-why">先在表左边写三个时刻，在上方写两个关节名，确定每列记录同一个关节。</span></li>
+<li>时间均值分别为 (0+1+2)/3=1、(1+2+3)/3=2 rad。<br><span class="step-why">沿时间轴取均值就是固定关节编号，把该列三个读数相加，再除以时刻数 3。</span></li>
+<li>结果 shape=(2,)，不是 (3,)；若得到 [0.5,1.5,2.5]，说明平均了关节轴。<br><span class="step-why">划掉被平均的时间轴，只剩两个关节。若首项是 0.5，说明算了首行的 (0+1)/2。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3744,14 +3805,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2020</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/2006.10256">Array Programming with NumPy ↗</a></p>
 <p><strong>原文看哪里</strong>　沿图 1a、1b、1e、1f 看同一块内存如何被解释、切片、广播和按轴汇总。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　关节日志一行对应一个时刻、一列对应一个关节。怎样一次修正每个关节的零偏，并保留时间顺序？</li>
+<li><strong>表示与假设</strong>　数组用形状记录各轴长度，用步长记录沿某轴移动一格要跳过多少字节。普通切片可以只改这些描述，共用原数据。</li>
+<li><strong>方法如何运作</strong>　把长度等于列数的偏置向量对齐到最后一轴，广播让各行减去同一个向量。再沿第 0 轴求平均，就把多个时刻压成每个关节一个数。</li>
+<li><strong>动手验证</strong>　练习　两行读数为 (2,5)、(4,9)，偏置为 (1,2)。修正后两行为 (1,3)、(3,7)，逐列均值为 (2,5)。换成逐行求均值，会得到什么？</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>对照图 1f，在三行两列的关节表上先圈出要消去的轴。沿时间取均值后，应留下几个量，各代表哪个关节？</p></div>
 <p><strong>结论边界</strong>　论文解释数组运算。关节顺序、时间轴和深度单位由具体数据接口规定。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Follow Fig. 1a, b, e and f from array metadata through slicing, broadcasting and reduction.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　A joint log has one row per instant and one column per joint. How can we remove each joint’s offset without losing time order?</li>
+<li><strong>Representation</strong>　Shape records the length of each axis. Strides give the byte jump per index step, so a basic slice can reuse the data with different metadata.</li>
+<li><strong>Method</strong>　Align the offset vector with the last axis. Broadcasting subtracts it from each row. Averaging over axis 0 then collapses time to one number per joint.</li>
+<li><strong>Check it</strong>　Exercise. Subtract (1,2) from rows (2,5) and (4,9). The corrected rows are (1,3) and (3,7) and their column means are (2,5). What changes if you average each row instead?</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Using Fig. 1f, circle the axis to reduce in the 3 × 2 joint table. How many means remain after averaging over time, and which joint does each describe?</p>
 <p><strong>Scope</strong>　The paper explains array operations. Joint order, time axes and depth units come from the dataset interface.</p>
 </details>
@@ -3867,6 +3946,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Triangle meshes and face orientation</strong></p>
 <p>在方块的一个正方形面上画一条对角线，就得到两个三角形。三角网格把角点的位置和每块三角形用到的角点编号分别存起来。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2018 ↓</a>　<a href="../../../index_cn/#read-sensor-triangle-mesh">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-sensor-triangle-mesh">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3675,12 +3733,14 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>边长 0.10 m，近面 Z=0.50 m。按左上、右上、右下、左下编号 0、1、2、3，对应的 (X,Y) 依次是 (−0.05,−0.05)、(0.05,−0.05)、(0.05,0.05)、(−0.05,0.05) m。</li>
-<li>远面 Z=0.60 m，保持相同的 X、Y 顺序，编号 4、5、6、7。六个正方形面各分为两个三角形，所以 V 有 8 行 3 列，F 有 12 行 3 列。</li>
-<li>用 (0,2,1) 和 (0,3,2) 拼近面。第一个三角形沿 0 到 2 走，第二个沿 2 到 0 走，公共边正是对角线。</li>
-<li>对 (0,2,1)，两条边为 (0.10,0.10,0) m 和 (0.10,0,0) m。叉积的 Z 分量是 0.10×0−0.10×0.10=−0.01 m²，归一化得 (0,0,−1)，朝向相机。</li>
+<li>边长 0.10 m，近面 Z=0.50 m。按左上、右上、右下、左下编号 0、1、2、3，对应的 (X,Y) 依次是 (−0.05,−0.05)、(0.05,−0.05)、(0.05,0.05)、(−0.05,0.05) m。<br><span class="step-why">先按顺序标好四个角，后面只写编号就能引用同一点，避免相邻三角形把公共角存两遍。</span></li>
+<li>远面 Z=0.60 m，保持相同的 X、Y 顺序，编号 4、5、6、7。六个正方形面各分为两个三角形，所以 V 有 8 行 3 列，F 有 12 行 3 列。<br><span class="step-why">V 的三列是坐标，F 的三列是编号。取出 F 的一行，要去 V 查三次才能还原三角形。</span></li>
+<li>用 (0,2,1) 和 (0,3,2) 拼近面。第一个三角形沿 0 到 2 走，第二个沿 2 到 0 走，公共边正是对角线。<br><span class="step-why">沿每个三角形依次走一圈，最后还要从末点回到起点，所以第二个三角形包含从 2 到 0 的边。</span></li>
+<li>对 (0,2,1)，两条边为 (0.10,0.10,0) m 和 (0.10,0,0) m。叉积的 Z 分量是 0.10×0−0.10×0.10=−0.01 m²，归一化得 (0,0,−1)，朝向相机。<br><span class="step-why">从顶点 0 分别指向 2 和 1。叉积长度是 0.01，三个分量同除以它后只保留朝向。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3766,14 +3826,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2018</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/1809.05910">MeshCNN: A Network with an Edge ↗</a></p>
 <p><strong>原文看哪里</strong>　从一条内部边出发，找到它两侧的三角形和另外四条边。追踪卷积如何使用这个邻域，再看池化折叠边时连接关系怎样更新。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　三角网格除了坐标还记录哪些顶点连成面。MeshCNN 选一条内部边作计算中心，两个相邻三角形各提供另外两条边。</li>
+<li><strong>表示与假设</strong>　用二面角、两个对角和两个边长与相应高的比值描述中心边。把四条邻边按绕行顺序排好，仍有两个可能的起点。</li>
+<li><strong>方法如何运作</strong>　将顺序中相隔两位的邻边特征配对，取和与差的绝对值后参与卷积。池化时按学习到的特征大小选择可折叠的边，更新相邻关系。</li>
+<li><strong>动手验证</strong>　算例 · 给四条邻边的一个通道依次填 1、2、4、8。把起点向后移两位，检查两组和仍是 5、10，两组绝对差仍是 3、6。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>圈出近面对角线 0–2。用面表写出它的四条邻边，再把对角线换成 1–3。哪些边保留了？为何仅凭顶点坐标无法知道选了哪条对角线？</p></div>
 <p><strong>结论边界</strong>　MeshCNN 从已有三角网格中学习特征。由单帧深度推断背面、补洞和决定三角形连接方式属于上游重建问题。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Start at one interior edge. Find its two incident triangles and their four other edges. Trace how convolution uses that neighborhood and how edge-collapse pooling changes connectivity.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　A triangle mesh stores which vertices form faces. MeshCNN centers its calculation on an interior edge. Its two incident triangles supply two other edges each.</li>
+<li><strong>Representation</strong>　Describe the center edge by its dihedral angle, two opposite angles and two edge-length-to-height ratios. The four ordered neighbors still admit two starting choices.</li>
+<li><strong>Method</strong>　Pair neighbors two positions apart. Their sums and absolute differences enter the convolution. Pooling uses learned feature magnitudes to select valid edge collapses and updates connectivity.</li>
+<li><strong>Check it</strong>　Example · Assign one channel the values 1, 2, 4 and 8. Start two positions later and verify that the sums remain 5 and 10 and the absolute differences remain 3 and 6.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Circle the near-face diagonal 0–2. List its four neighboring edges from the face table, then switch to diagonal 1–3. Which edges remain? Why can the vertex coordinates alone not identify the chosen diagonal?</p>
 <p><strong>Scope</strong>　MeshCNN learns features from an existing triangle mesh. Inferring hidden surfaces from one depth frame, filling holes and choosing connectivity belong to reconstruction.</p>
 </details>
@@ -3890,6 +3968,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

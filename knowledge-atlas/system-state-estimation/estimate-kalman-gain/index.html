@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Scalar Kalman gain</strong></p>
 <p>融合不是永远取平均；不确定性更小的信息应在符合模型假设时获得更大权重。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 1960 ↓</a>　<a href="../../../index_cn/#read-estimate-kalman-gain">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-estimate-kalman-gain">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,14 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="estimate-kalman-gain">
+<p><img alt="卡尔曼增益：该信测量多少 · 分步示意" src="../../../assets/step-scenes/estimate-kalman-gain.gif" /></p>
 <ol>
-<li>教学输入预测1 m、P−=0.04 m²，测量1.3 m、R=0.01 m²。</li>
-<li>K=0.04/0.05=0.8，创新量0.3 m，修正量0.24 m。</li>
-<li>融合位置1.24 m，P+=0.008 m²；它更靠近较精确的测量。</li>
+<li>教学输入预测1 m、P−=0.04 m²，测量1.3 m、R=0.01 m²。<br><span class="step-why">先把两种方差开方，预测标准差为 0.2 米，测量为 0.1 米，可预期更新时更相信测量。</span></li>
+<li>K=0.04/0.05=0.8，创新量0.3 m，修正量0.24 m。<br><span class="step-why">分母是两种方差之和。增益 0.8 表示从预测位置朝测量位置走完差距的八成。</span></li>
+<li>融合位置1.24 m，P+=0.008 m²；它更靠近较精确的测量。<br><span class="step-why">位置加上修正量，方差则乘剩余比例 1 − 0.8。用 0.04 × 0.2 核对更新后的方差。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3741,14 +3802,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　1960</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://doi.org/10.1115/1.3662552">A New Approach to Linear Filtering and Prediction Problems ↗</a></p>
 <p><strong>原文看哪里</strong>　从状态转移追到误差协方差的递推，再看协方差如何确定滤波器系数，最后代回一维更新。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机器人里程计预测的位置与新测量不一致。在线性模型下，已知过程和测量噪声的协方差，怎样根据可靠程度融合两者？</li>
+<li><strong>表示与假设</strong>　用运动模型推进上一次的状态估计，同时传播误差协方差并加入过程噪声。得到预测位置与它的不确定性，两者分别记录。</li>
+<li><strong>方法如何运作</strong>　简化为直接测位置、预测误差与测量噪声独立的标量例子。若预测方差为 P、测量噪声方差为 R，增益 K = P/(P+R)，用 K 乘测量与预测之差修正位置。</li>
+<li><strong>动手验证</strong>　练习　预测 2 m，测量 3 m，P = 4 m²、R = 1 m²，融合得 2.8 m，更新方差为 (1−K)P = 0.8 m²。交换 P 与 R，再看结果靠近谁。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>交换预测方差 0.04 与测量方差 0.01，保持两个位置读数不变。分别算增益和更新位置，标出结果更靠近哪一端。</p></div>
 <p><strong>结论边界</strong>　最优性依赖线性模型与噪声假设。标定偏差和未建模的相关噪声会影响权重的解释。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Follow state transition into the error-covariance recursion, then trace how covariance sets the filter coefficients in a scalar update.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　An odometry prediction disagrees with a new position measurement. Given a linear model and process and measurement noise covariances, how should reliability affect fusion?</li>
+<li><strong>Representation</strong>　Propagate the previous estimate through the motion model. Propagate its error covariance too and add process noise, keeping the prediction and its uncertainty separate.</li>
+<li><strong>Method</strong>　For a direct scalar measurement with independent prediction error and measurement noise, let P and R be their variances. The gain K = P/(P+R) scales the measured-minus-predicted difference added to the prediction.</li>
+<li><strong>Check it</strong>　Exercise. Predict 2 m, measure 3 m and use P = 4 m² and R = 1 m². Fusion gives 2.8 m with variance (1−K)P = 0.8 m². Swap the variances and see which estimate dominates.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Swap prior variance 0.04 and measurement variance 0.01, keeping the two positions fixed. Recompute the gain and updated position. Which endpoint is closer now?</p>
 <p><strong>Scope</strong>　Optimality relies on the linear model and noise assumptions. Calibration bias and unmodeled correlations affect the interpretation of weights.</p>
 </details>
@@ -3864,6 +3943,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

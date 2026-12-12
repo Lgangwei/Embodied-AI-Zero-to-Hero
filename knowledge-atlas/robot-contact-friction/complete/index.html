@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3961,11 +4019,13 @@
 <li>接触建立后 Fn 由运动和约束共同求出，不等于一检测到碰撞就固定给某个力。</li>
 </ol>
 <h3 id="_6">手算或追踪一个例子<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学物体质量 0.2 kg，地面水平，重力 9.81 m/s²。</li>
-<li>底部离地 g=0.01 m 时，Fn=0，物体在无其他力时会向下加速。</li>
-<li>落地后若处于静止支撑状态，g=0 且 Fn=1.962 N；这两个状态满足同一互补规则。</li>
+<li>教学物体质量 0.2 kg，地面水平，重力加速度 9.81 m/s²。<br><span class="step-why">先算重量 0.2×9.81 = 1.962 N。下文用 g 记间隙，单位为米，注意和重力加速度区分。</span></li>
+<li>底部离地 g=0.01 m 时，Fn=0，物体在无其他力时会向下加速。<br><span class="step-why">间隙为正，按互补关系 g×Fn = 0，法向力只能为零。未接触时地面无法给出支撑。</span></li>
+<li>落地后若处于静止支撑状态，g=0 且 Fn=1.962 N；这两个状态满足同一互补规则。<br><span class="step-why">静止要求竖直合力为零，故支撑力等于重量。这里由静力平衡求出力值，单靠间隙为零还不够。</span></li>
 </ol>
+</div>
 <h3 id="_7">用图理解<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="分离与静止支撑是不同状态；窄屏可在图内横向滚动">
 <picture>
@@ -4007,11 +4067,13 @@
 <li>需求超出上限时不能保持静止；滑动后的力还需动摩擦模型，不能直接沿用静摩擦上限。</li>
 </ol>
 <h3 id="_12">手算或追踪一个例子<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学 Fn=10 N、μs=0.5，最大静摩擦大小为 5 N。</li>
-<li>外部向右推 3 N 时，静止条件下摩擦向左 3 N，而不是 5 N。</li>
-<li>若向右推 6 N，需求超过 5 N，理想静止平衡不再可行。</li>
+<li>教学 Fn=10 N、μs=0.5，最大静摩擦大小为 5 N。<br><span class="step-why">摩擦系数乘法向力得到静摩擦的可用上限。先把 5 N 标在数轴两侧，形成允许区间 [−5,5] N。</span></li>
+<li>外部向右推 3 N 时，静止条件下摩擦向左 3 N，而不是 5 N。<br><span class="step-why">水平合力为零要求摩擦力为 −3 N。它落在允许区间内，距离左端点尚有 2 N 余量。</span></li>
+<li>若向右推 6 N，需求超过 5 N，理想静止平衡不再可行。<br><span class="step-why">平衡需要 −6 N，已越过左端点 1 N。此后若要计算滑动加速度，还需知道动摩擦条件。</span></li>
 </ol>
+</div>
 <h3 id="_13">用图理解<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="二维摩擦锥截面；窄屏可在图内横向滚动">
 <picture>
@@ -4108,11 +4170,13 @@
 <li>两指合计上限 3 N；这只是特定载荷方向的必要力平衡检查，不是完整六维 force closure 证明。</li>
 </ol>
 <h3 id="_18">手算或追踪一个例子<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学物体质量 0.2 kg，重量为 0.2×9.81=1.962 N。</li>
-<li>两指均分重量时，每指所需摩擦为 0.981 N，小于 1.5 N。</li>
-<li>理想总力余量为 3-1.962=1.038 N；若质量增至 0.4 kg，重量 3.924 N 则超出上限。</li>
+<li>教学物体质量 0.2 kg，重量为 0.2×9.81=1.962 N。<br><span class="step-why">先把质量换成竖直向下的力。两指施加的水平法向力互相抵消，向上的支撑任务落在摩擦力上。</span></li>
+<li>两指均分重量时，每指所需摩擦为 0.981 N，小于 1.5 N。<br><span class="step-why">把 1.962 除以 2 得到每指承担的重量。每指可用摩擦上限为 0.5×3，所以还剩 0.519 N。</span></li>
+<li>理想总力余量为 3-1.962=1.038 N；若质量增至 0.4 kg，重量 3.924 N 则超出上限。<br><span class="step-why">两指余量相加为 2×0.519。重量翻倍后，摩擦容量若保持不变，竖直方向将短缺 0.924 N。</span></li>
 </ol>
+</div>
 <h3 id="_19">用图理解<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="理想摩擦能力与重量；窄屏可在图内横向滚动">
 <picture>
@@ -4184,11 +4248,13 @@
 <li>检查整个窗口的状态和缺测情况；某一帧达到高度不能替代持续保持。</li>
 </ol>
 <h3 id="_24">手算或追踪一个例子<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学假想轨迹在 t=0 高度 0，t=0.5 s 达到 0.10 m。</li>
-<li>之后 t=1.0 s 降到 0.08 m，t=1.5 s 降到 0.04 m。</li>
-<li>它完成了抬升，却在保持窗口内低于 0.09 m，不能判为保持成功。</li>
+<li>教学假想轨迹在 t=0 高度 0，t=0.5 s 达到 0.10 m。<br><span class="step-why">先找达到目标高度的时刻。0.5 s 时读数在允许区间内，可以从这里开始检查是否持续保持。</span></li>
+<li>之后 t=1.0 s 降到 0.08 m，t=1.5 s 降到 0.04 m。<br><span class="step-why">把后两个读数分别与下限比较。0.08 m 已低了 0.01 m，0.04 m 则低了 0.05 m。</span></li>
+<li>它完成了抬升，却在保持窗口内低于 0.09 m，不能判为保持成功。<br><span class="step-why">持续满足要求必须覆盖整个时间窗。只要找到一个越界时刻，就可以否决保持成功，无须等到末帧。</span></li>
 </ol>
+</div>
 <h3 id="_25">用图理解<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="达到高度后仍可能滑落；窄屏可在图内横向滚动">
 <picture>
@@ -4356,6 +4422,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

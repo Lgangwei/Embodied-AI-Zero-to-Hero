@@ -25,7 +25,7 @@
       card, text: normalize([
         card.closest(".paper-group").querySelector("h2").textContent,
         card.closest(".paper-chapter").querySelector("h3").textContent, card.textContent
-      ].join(" ")), prompts: card.querySelector("details")
+      ].join(" ")), prompts: card.querySelector(".paper-prompts")
     }));
     const update = () => {
       const query = input.value.trim();
@@ -79,6 +79,14 @@
     dock.hidden = true;
     guide.append(dock);
     let current;
+    let lessonMode = false;
+    const modes = make("div","dock-modes");
+    const learn = button("",t("学原理", "Lesson"));
+    const extend = button("",t("课后论文","Paper"));
+    modes.append(learn,extend);
+    body.before(modes);
+    learn.addEventListener("click",()=>show(select.value,true));
+    extend.addEventListener("click",()=>show(select.value,false));
     const hash = id => {
       if (location.protocol !== "file:") history.replaceState(history.state, "", "#" + id);
     };
@@ -89,7 +97,7 @@
       guide.classList.remove("reading-mode");
       jump.textContent = t("阶段练习 ↓", "Practice ↓");
     }
-    function show(id) {
+    function show(id, asLesson=false) {
       const entry = byTopic.get(id) || byTopic.get(catalog[id]?.topics[0][0]);
       if (!entry || !lookup(id)) return false;
       const {key, chapter, topic} = entry;
@@ -118,23 +126,38 @@
         make("b", "paper-label", t("结论边界", "What the results cover")),
         make("p", "", paper.boundary), lesson
       );
+      const isLesson = !key.startsWith("lab-");
+      lessonMode = asLesson && isLesson;
+      modes.hidden = !isLesson;
+      learn.setAttribute("aria-pressed",String(lessonMode));
+      extend.setAttribute("aria-pressed",String(!lessonMode));
+      if (lessonMode) {
+        const diagram = make("img","dock-diagram");
+        diagram.src = new URL("../../../assets/knowledge-atlas/"+topic[0]+"-mobile.svg",lesson.href).href;
+        diagram.alt = topic[1];
+        const worked = make("a","paper-lesson",t("跟着算一遍 →","Worked example →"));
+        worked.href = lesson.href.split("#")[0]+"#lesson-example";
+        lesson.className="dock-start";
+        lesson.textContent=t("从原理开始 →","Start with the concept →");
+        body.replaceChildren(make("p","",chapter.introductions?.[topic[0]] || topic[1]),diagram,worked,lesson);
+      }
       if (label.hidden) body.prepend(make("strong", "paper-topic", topic[1]));
       dock.hidden = false;
       guide.classList.add("reading-mode");
-      jump.textContent = t("看论文 ↓", "Paper ↓");
-      hash("read-" + id);
+      jump.textContent = lessonMode ? t("看例题 ↓","Lesson ↓") : t("看论文 ↓", "Paper ↓");
+      hash((lessonMode?"learn-":"read-") + id);
       return true;
     }
-    function open(id) {
+    function open(id, asLesson=false) {
       const item = lookup(id);
       if (!item) return false;
       const node = item.querySelector("summary, a");
-      reveal(node);
+      reveal(node,asLesson);
       return true;
     }
     select.addEventListener("change", () => {
       const y = window.scrollY;
-      open(select.value);
+      open(select.value,lessonMode);
       select.focus({preventScroll: true});
       window.scrollTo({top: y, behavior: "instant"});
     });

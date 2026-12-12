@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Causal observation alignment</strong></p>
 <p>离线文件包含整个未来，部署策略却只能使用当时已经到达的观测。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2024 ↓</a>　<a href="../../../index_cn/#read-episode-causal-alignment">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-episode-causal-alignment">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,14 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="episode-causal-alignment">
+<p><img alt="因果对齐：训练时也不能偷看未来 · 分步示意" src="../../../assets/step-scenes/episode-causal-alignment.gif" /></p>
 <ol>
-<li>教学决策在100 ms开始；帧A采集90 ms、到达105 ms，帧B采集80 ms、到达95 ms。</li>
-<li>100 ms时A尚不可用，B已经可用。</li>
-<li>选择B作为当时输入；用A会获得部署时不存在的额外信息。</li>
+<li>教学决策在100 ms开始；帧A采集90 ms、到达105 ms，帧B采集80 ms、到达95 ms。<br><span class="step-why">在时间轴上画出 100 毫秒的决策界线，给每帧分别标出相机曝光和数据可供策略读取的时间。</span></li>
+<li>100 ms时A尚不可用，B已经可用。<br><span class="step-why">先按到达时刻筛选。A 比决策开始时刻晚 5 毫秒，B 则在决策前 5 毫秒已经到达。</span></li>
+<li>选择B作为当时输入；用A会获得部署时不存在的额外信息。<br><span class="step-why">在可用数据里再选采集时间最近的一帧。若离线只看曝光时间，训练就会利用当时尚未收到的画面。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3745,14 +3806,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2024</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/2402.10329">Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots ↗</a></p>
 <p><strong>原文看哪里</strong>　对照 PD1.1、PD1.2 与图 5。先看各路传感器如何对齐到共同的观测时刻，再看执行延迟如何影响动作序列的使用。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　手持夹爪示范里，画面和动作按采集时间配对。部署时相机、机械臂和夹爪各有延迟，最新收到的几条读数可能来自不同物理时刻。</li>
+<li><strong>表示与假设</strong>　测量各观测通道的延迟，用图像对应的观测时刻作基准。在相邻的机械臂和夹爪状态读数之间插值，得到同一时刻的输入。</li>
+<li><strong>方法如何运作</strong>　策略预测带目标时刻的一段动作。根据各执行器的延迟提前发送对应指令，跳过已经来不及执行的动作，保留后面仍可按时到达的部分。</li>
+<li><strong>动手验证</strong>　算例 · 动作目标时刻为 100、150、200 ms，推理在 130 ms 完成，执行延迟 30 ms。最早能在 160 ms 生效，因此第一项可用目标是 200 ms。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>把 100 ms 画成决策截止线。对每帧同时标注采集与到达时间，圈出采集更早却来不及使用的帧。</p></div>
 <p><strong>结论边界</strong>　已完成采集的日志可以回看未来样本。在线控制只能用决策前已到达的数据。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Compare PD1.1, PD1.2 and Figure 5. Trace how streams are aligned to a common observation time and how actuation delay affects the action sequence.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　A handheld gripper demonstration pairs images with actions in time. At deployment, camera, arm and gripper delays mean the latest arrivals can describe different physical moments.</li>
+<li><strong>Representation</strong>　Measure observation delays and use the image capture time as a reference. Interpolate neighboring arm and gripper state samples to reconstruct inputs for that instant.</li>
+<li><strong>Method</strong>　Predict an action sequence with target times. Send commands early according to each actuator’s delay, skipping targets that can no longer be reached on time.</li>
+<li><strong>Check it</strong>　Example · Targets are due at 100, 150 and 200 ms. Inference ends at 130 ms and execution adds 30 ms. The earliest effect is at 160 ms, leaving 200 ms as the first usable target.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Draw the 100 ms decision deadline. Mark capture and arrival for each frame and flag a frame captured before the deadline but received too late.</p>
 <p><strong>Scope</strong>　Recorded logs allow look-ahead. An online decision can only use measurements already received.</p>
 </details>
@@ -3868,6 +3947,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

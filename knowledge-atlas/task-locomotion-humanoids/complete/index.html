@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4045,11 +4103,13 @@
 <li>动态行走需要进一步考虑惯性、接触力矩、角动量和可迈步区域，不能只检查静态投影。</li>
 </ol>
 <h3 id="_6">手算或追踪一个例子<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学一维支撑区间[-0.1,0.1] m，重心投影x=0.06 m。</li>
-<li>离左右边界分别0.16与0.04 m，最小静态几何余量0.04 m。</li>
-<li>若x变为0.12 m，投影超出右界0.02 m；题设静态支撑条件不满足。</li>
+<li>教学一维支撑区间[-0.1,0.1] m，重心投影x=0.06 m。<br><span class="step-why">将脚底接触区域投影到一条水平轴。这里先忽略速度，只问重心投影是否落在支撑范围。</span></li>
+<li>离左右边界分别0.16与0.04 m，最小静态几何余量0.04 m。<br><span class="step-why">到左边界用 0.06−(−0.1)，到右边界用 0.1−0.06。取较小值，因为朝这个方向最先越界。</span></li>
+<li>若x变为0.12 m，投影超出右界0.02 m；题设静态支撑条件不满足。<br><span class="step-why">同样计算右侧带符号余量 0.1−0.12=−0.02。由正变负说明投影已经越过边缘。</span></li>
 </ol>
+</div>
 <h3 id="_7">用图理解<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="投影到两侧边界的距离；窄屏可在图内横向滚动">
 <picture>
@@ -4113,11 +4173,14 @@
 <li>捕获点是否可由支撑或下一落脚位置覆盖，可用于这个模型中的恢复分析，不是完整人体或机器人稳定判据。</li>
 </ol>
 <h3 id="_12">手算或追踪一个例子<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="locomotion-capture-point">
+<p><img alt="捕获点把重心速度也纳入平衡判断 · 分步示意" src="../../../assets/step-scenes/locomotion-capture-point.gif" /></p>
 <ol>
-<li>教学例：g=9.81 m/s²，h=1.09 m，所以ω=3 s⁻¹；x=0.05 m，v=0.3 m/s。</li>
-<li>ξ=0.05+0.3/3=0.15 m，而当前支撑右界0.1 m。</li>
-<li>虽然x仍在脚内，捕获点已在脚外0.05 m，提示仅靠当前支撑可能不足以捕获该运动。</li>
+<li>教学例：g=9.81 m/s²，h=1.09 m，所以ω=3 s⁻¹；x=0.05 m，v=0.3 m/s。<br><span class="step-why">等高倒立摆的自然频率是 √(g/h)。9.81÷1.09=9，开方得 3，单位是每秒。</span></li>
+<li>ξ=0.05+0.3/3=0.15 m，而当前支撑右界0.1 m。<br><span class="step-why">速度除以频率的单位为米，0.3÷3=0.10 m。把这个由运动引起的偏移加到当前位置，得到捕获点。</span></li>
+<li>虽然x仍在脚内，捕获点已在脚外0.05 m，提示仅靠当前支撑可能不足以捕获该运动。<br><span class="step-why">将捕获点与右边界相减得到 0.05 m。把速度改为零，捕获点就退回 0.05 m 的当前位置。</span></li>
 </ol>
+</div>
 <h3 id="_13">用图理解<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="位置项与速度项形成捕获点；窄屏可在图内横向滚动">
 <picture>
@@ -4189,11 +4252,13 @@
 <li>μ依赖材料和状态；控制还要考虑力分配、接触面积和力矩限制。</li>
 </ol>
 <h3 id="_18">手算或追踪一个例子<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：μ=0.5，Fn=100 N，最大允许切向力50 N。</li>
-<li>候选Ft=40 N的比值0.4低于μ；候选Ft=60 N比值0.6高于μ。</li>
-<li>第二个候选不满足题设无滑动约束，即使电机有能力施加该力。</li>
+<li>教学例：μ=0.5，Fn=100 N，最大允许切向力50 N。<br><span class="step-why">把地面对脚的作用力分成垂直地面的法向分量和沿地面的切向分量。静摩擦上界是两者之间的约束。</span></li>
+<li>候选Ft=40 N的比值0.4低于μ；候选Ft=60 N比值0.6高于μ。<br><span class="step-why">保持法向力不变，把每个候选的切向力大小除以 100 N。比值没有单位，因此能和摩擦系数直接比较。</span></li>
+<li>第二个候选不满足题设无滑动约束，即使电机有能力施加该力。<br><span class="step-why">第二个候选比上界多 10 N。驱动能力回答能否产生力矩，摩擦约束回答接触面能否传递所需的力。</span></li>
 </ol>
+</div>
 <h3 id="_19">用图理解<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="接触力的无滑动边界；窄屏可在图内横向滚动">
 <picture>
@@ -4275,11 +4340,13 @@
 <li>阶段切换需由计划与实际接触检测共同判断，提前或延后接触会改变动力学。</li>
 </ol>
 <h3 id="_24">手算或追踪一个例子<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学周期1 s：左脚0–0.6 s支撑，右脚0.4–1 s支撑。</li>
-<li>0.4–0.6 s两脚都支撑，重叠0.2 s；0–0.4 s只有左脚支撑。</li>
-<li>若右脚实际0.7 s才接触，而左脚仍0.6 s离地，会出现0.1 s无支撑间隙。</li>
+<li>教学周期1 s：左脚0–0.6 s支撑，右脚0.4–1 s支撑。<br><span class="step-why">在同一条秒刻度上画两条色带，涂色表示对应脚处于支撑状态，空白表示摆动。</span></li>
+<li>0.4–0.6 s两脚都支撑，重叠0.2 s；0–0.4 s只有左脚支撑。<br><span class="step-why">重叠从两个起点中较晚的 0.4 开始，到终点中较早的 0.6 结束。相减就是双支撑时长。</span></li>
+<li>若右脚实际0.7 s才接触，而左脚仍0.6 s离地，会出现0.1 s无支撑间隙。<br><span class="step-why">把右脚色带起点后移到 0.7。两条色带间留下 0.7−0.6 秒空白，这段不能继续套用有脚支撑的模型。</span></li>
 </ol>
+</div>
 <h3 id="_25">用图理解<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="计划接触与迟到接触的差异；窄屏可在图内横向滚动">
 <picture>
@@ -4351,11 +4418,13 @@
 <li>评价步态要同时报告跟踪误差、饱和时长、接触和跌倒，不只看关节曲线。</li>
 </ol>
 <h3 id="_30">手算或追踪一个例子<a class="headerlink" href="#_30" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：请求扭矩[10,30,40,15] N·m，简化上限25 N·m，各样本等时长。</li>
-<li>实际输出[10,25,25,15]，第2和第3样本限幅，比例2/4=50%。</li>
-<li>跟踪变差可能来自执行边界，不应先断言策略缺少训练数据。</li>
+<li>教学例：请求扭矩[10,30,40,15] N·m，简化上限25 N·m，各样本等时长。<br><span class="step-why">区分策略请求和经过执行器限制后的输出。每个采样持续同样时间，才能用样本比例代表时间比例。</span></li>
+<li>实际输出[10,25,25,15]，第2和第3样本限幅，比例2/4=50%。<br><span class="step-why">逐项取请求值与 25 中较小的值。被截去的扭矩依次为 0、5、15、0 N·m，第三次偏差最大。</span></li>
+<li>跟踪变差可能来自执行边界，不应先断言策略缺少训练数据。<br><span class="step-why">先在时间轴上对齐限幅和跟踪误差。若两者同一时段出现，再改变仿真限幅做对照以检验原因。</span></li>
 </ol>
+</div>
 <h3 id="_31">用图理解<a class="headerlink" href="#_31" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="请求扭矩与限幅后扭矩；窄屏可在图内横向滚动">
 <picture>
@@ -4533,6 +4602,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

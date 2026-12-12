@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3975,11 +4033,13 @@
 <li>动作发布前执行单位与范围校验，并与数据标签定义一致。</li>
 </ol>
 <h3 id="_6">手算或追踪一个例子<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学当前位置x=0.4 m，动作数值为0.1 m。</li>
-<li>若协议为世界绝对位置，目标是0.1 m；若为世界平移增量，目标是0.5 m。</li>
-<li>两个解释相差0.4 m，模型输出长度和dtype却完全一样。</li>
+<li>教学当前位置x=0.4 m，动作数值为0.1 m。<br><span class="step-why">同样写成米的数值，可能表示目的地的坐标，也可能表示从现在起还要移动多远。</span></li>
+<li>若协议为世界绝对位置，目标是0.1 m；若为世界平移增量，目标是0.5 m。<br><span class="step-why">绝对目标直接读取动作值，增量目标要把当前坐标作基准，再加上动作值。</span></li>
+<li>两个解释相差0.4 m，模型输出长度和dtype却完全一样。<br><span class="step-why">用 0.5 减 0.1 得到终点间距。检查接口时要写明绝对或增量约定，光看数组无法区分。</span></li>
 </ol>
+</div>
 <h3 id="_7">用图理解<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="同一0.1 m输出的两种目标；窄屏可在图内横向滚动">
 <picture>
@@ -4047,11 +4107,14 @@
 <li>K增大可摊薄等待时间，却增加最后动作所依据观测的年龄；异步系统需另建模型。</li>
 </ol>
 <h3 id="_12">手算或追踪一个例子<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="action-chunk-horizon">
+<p><img alt="动作分块：预测长度与执行长度分开 · 分步示意" src="../../../assets/step-scenes/action-chunk-horizon.gif" /></p>
 <ol>
-<li>教学H=8、K=2、L=100 ms、Δt=50 ms。</li>
-<li>先推理100 ms，再执行两个50 ms动作，周期200 ms。</li>
-<li>第二个动作在150 ms开始，使用周期起点观测；仅把H改成16且L不变，周期仍为200 ms。</li>
+<li>教学H=8、K=2、L=100 ms、Δt=50 ms。<br><span class="step-why">把四个数依次对应到预测长度、实际执行步数、推理耗时和单步执行间隔，先分清两种长度。</span></li>
+<li>先推理100 ms，再执行两个50 ms动作，周期200 ms。<br><span class="step-why">画时间轴，前 100 毫秒等待推理，随后两段各占 50 毫秒。串行假设下这些时间要相加。</span></li>
+<li>第二个动作在150 ms开始，使用周期起点观测；仅把H改成16且L不变，周期仍为200 ms。<br><span class="step-why">第二个动作前已有一次推理和一次执行。若只预测得更远却不多执行，旧观测的使用时长就不变。</span></li>
 </ol>
+</div>
 <h3 id="_13">用图理解<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="预测八步，只执行前两步；窄屏可在图内横向滚动">
 <picture>
@@ -4128,11 +4191,13 @@
 <li>量化引入分辨率误差；真实动作tokenizer可能采用非均匀、频域或学习表示，不能全部视作此方案。</li>
 </ol>
 <h3 id="_18">手算或追踪一个例子<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学bin中心为−0.075、−0.025、0.025、0.075 m；左闭右开，最右端点包含。</li>
-<li>动作0.04 m落入索引2的[0,0.05)区间。</li>
-<li>解码为0.025 m，误差−0.015 m；区间内最大中心量化误差为0.025 m。</li>
+<li>教学bin中心为−0.075、−0.025、0.025、0.075 m；左闭右开，最右端点包含。<br><span class="step-why">相邻中心差 0.05 米，分隔线在两中心的中点。先标出 −0.05、0 和 0.05 三条内部分界。</span></li>
+<li>动作0.04 m落入索引2的[0,0.05)区间。<br><span class="step-why">从索引 0 开始数，0.04 落在第三档。若恰好等于 0.05，按约定进入下一档。</span></li>
+<li>解码为0.025 m，误差−0.015 m；区间内最大中心量化误差为0.025 m。<br><span class="step-why">同档动作都还原到中心，误差按还原值减原值计算。离中心最远的档边只相距半个档宽。</span></li>
 </ol>
+</div>
 <h3 id="_19">用图理解<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="四个动作Token的解码中心；窄屏可在图内横向滚动">
 <picture>
@@ -4204,11 +4269,13 @@
 <li>采样步骤不是机器人执行步骤；输出还需反归一化、检查接口并按闭环方案执行。</li>
 </ol>
 <h3 id="_24">手算或追踪一个例子<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学仅展示一次简化去噪算术：当前无量纲向量(0.8,−0.2)，预测噪声(0.6,−0.1)。</li>
-<li>若示意更新规则为a新=a旧−0.5×噪声，得到(0.5,−0.15)。</li>
-<li>此规则不是完整DDPM/DDIM采样方程；真实更新还取决于训练参数化和噪声日程。</li>
+<li>教学仅展示一次简化去噪算术：当前无量纲向量(0.8,−0.2)，预测噪声(0.6,−0.1)。<br><span class="step-why">先把两组数按分量一一对应。当前向量表示待修正的候选，网络提供同形状的噪声估计。</span></li>
+<li>若示意更新规则为a新=a旧−0.5×噪声，得到(0.5,−0.15)。<br><span class="step-why">噪声乘 0.5 后是 (0.3,−0.05)。第二项要算 −0.2−(−0.05)，减去负数会往零靠近。</span></li>
+<li>此规则不是完整DDPM/DDIM采样方程；真实更新还取决于训练参数化和噪声日程。<br><span class="step-why">复现时先查网络预测的是噪声还是干净动作，再查这个采样步的系数，不能固定减去一半。</span></li>
 </ol>
+</div>
 <h3 id="_25">用图理解<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="一次示意去噪的数值账本；窄屏可在图内横向滚动">
 <picture>
@@ -4361,6 +4428,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

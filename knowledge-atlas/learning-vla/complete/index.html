@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3975,11 +4033,13 @@
 <li>能够输出动作不等于具备任意长程推理或安全规划能力，必须保持任务与训练覆盖边界。</li>
 </ol>
 <h3 id="_6">手算或追踪一个例子<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学场景左边是红杯，右边是蓝杯；相机与物体保持不变。</li>
-<li>分别给“拿红杯”和“拿蓝杯”，按任务定义正确目标应从左切换到右。</li>
-<li>若两次始终选左侧，需要检查语言是否被模型使用、目标歧义和数据偏差，不能只看动作格式合法。</li>
+<li>教学场景左边是红杯，右边是蓝杯；相机与物体保持不变。<br><span class="step-why">固定画面能排除物体移动和视角变化的影响，留下指令中的颜色作为主要变化因素。</span></li>
+<li>分别给“拿红杯”和“拿蓝杯”，按任务定义正确目标应从左切换到右。<br><span class="step-why">先把颜色与杯子对应，再根据杯子位置判断运动方向，这样能分别检查识别与动作选择。</span></li>
+<li>若两次始终选左侧，需要检查语言是否被模型使用、目标歧义和数据偏差，不能只看动作格式合法。<br><span class="step-why">再把两只杯子的位置互换。若模型仍偏左，可进一步检查训练记录中左侧目标是否占多数。</span></li>
 </ol>
+</div>
 <h3 id="_7">用图理解<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="固定视觉场景，只改变语言条件；窄屏可在图内横向滚动">
 <picture>
@@ -4021,11 +4081,14 @@
 <li>只在完成接口校验与安全资格检查后交给已有控制系统；模型输出合法不证明动作安全。</li>
 </ol>
 <h3 id="_12">手算或追踪一个例子<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="vla-action-decoding-contract">
+<p><img alt="动作解码：模型输出到机器人接口之间 · 分步示意" src="../../../assets/step-scenes/vla-action-decoding-contract.gif" /></p>
 <ol>
-<li>教学连续动作z=0.5，假设线性归一化范围[−1,1]对应位移[−0.05,0.05] m。</li>
-<li>反变换得到0.025 m，随后按指定坐标系解释为位移。</li>
-<li>若错误使用[−0.5,0.5] m统计，会变成0.25 m，放大十倍；此例不是某OpenVLA检查点的真实统计。</li>
+<li>教学连续动作z=0.5，假设线性归一化范围[−1,1]对应位移[−0.05,0.05] m。<br><span class="step-why">先找出归一化区间与物理区间的中点。两者都以零为中心，便可直接按半宽缩放。</span></li>
+<li>反变换得到0.025 m，随后按指定坐标系解释为位移。<br><span class="step-why">0.5 表示从中点朝正端走一半，所以位移为 0.5×0.05＝0.025 米，即 25 毫米。</span></li>
+<li>若错误使用[−0.5,0.5] m统计，会变成0.25 m，放大十倍；此例不是某OpenVLA检查点的真实统计。<br><span class="step-why">把物理半宽从 0.05 换为 0.5，输入没变，换算系数却增大十倍，因此统计量也要跟随模型保存。</span></li>
 </ol>
+</div>
 <h3 id="_13">用图理解<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="从模型输出到有资格的控制请求；窄屏可在图内横向滚动">
 <picture>
@@ -4067,11 +4130,13 @@
 <li>重新观测后策略才能纠正任务级偏差；独立看门狗和硬件保护不应依赖VLA输出文本判断。</li>
 </ol>
 <h3 id="_18">手算或追踪一个例子<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学架构设策略周期100 ms、低层周期2 ms；这不是任何模型实测频率。</li>
-<li>一次策略窗口中低层运行50次，但仍可能跟踪同一条较旧参考。</li>
-<li>若目标以0.2 m/s移动，100 ms内会移动0.02 m，显示任务级反馈年龄仍需考虑。</li>
+<li>教学架构设策略周期100 ms、低层周期2 ms；这不是任何模型实测频率。<br><span class="step-why">把两层画成两排刻度。上排每 100 毫秒更新任务目标，下排每 2 毫秒跟踪一次。</span></li>
+<li>一次策略窗口中低层运行50次，但仍可能跟踪同一条较旧参考。<br><span class="step-why">同一时间窗内用 100 除以 2 得到 50。低层可以反复纠正跟踪误差，任务目标却可能仍停在旧位置。</span></li>
+<li>若目标以0.2 m/s移动，100 ms内会移动0.02 m，显示任务级反馈年龄仍需考虑。<br><span class="step-why">先把 100 毫秒换成 0.1 秒，再用速度乘时间。算出的 2 厘米是目标位移，实际跟踪误差还要测量。</span></li>
 </ol>
+</div>
 <h3 id="_19">用图理解<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="慢策略与快执行回路并存；窄屏可在图内横向滚动">
 <picture>
@@ -4148,11 +4213,13 @@
 <li>分别报告已见与未见条件的结果；模型作者报告、仓库复现和本机实测必须分开标注。</li>
 </ol>
 <h3 id="_24">手算或追踪一个例子<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>纯教学表假设适配前后各在两个固定条件上测试10回合，成功数分别为(6,2)与(8,3)。</li>
-<li>已见条件从6/10到8/10，未见条件从2/10到3/10；两列都保留分母。</li>
-<li>样本很少且差异有不确定性，不能仅由这张示例表宣布广泛泛化或统计显著。</li>
+<li>纯教学表假设适配前后各在两个固定条件上测试10回合，成功数分别为(6,2)与(8,3)。<br><span class="step-why">先按条件分列，再按适配前后分行。每个格子都有十次尝试，可以在同一列里比较。</span></li>
+<li>已见条件从6/10到8/10，未见条件从2/10到3/10；两列都保留分母。<br><span class="step-why">把成功数除以各自的 10，已见条件从 60% 到 80%，未见条件从 20% 到 30%。</span></li>
+<li>样本很少且差异有不确定性，不能仅由这张示例表宣布广泛泛化或统计显著。<br><span class="step-why">每格多成功一次就会改变十个百分点。需要增加独立试验并给出不确定范围，才能判断差异是否稳定。</span></li>
 </ol>
+</div>
 <h3 id="_25">用图理解<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="适配结果按条件拆开报告；窄屏可在图内横向滚动">
 <picture>
@@ -4300,6 +4367,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

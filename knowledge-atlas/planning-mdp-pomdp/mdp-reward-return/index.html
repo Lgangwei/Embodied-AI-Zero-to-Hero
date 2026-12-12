@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Reward and return</strong></p>
 <p>为了眼前少走一步而抓坏物体，可能让整个任务失败。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 1998 ↓</a>　<a href="../../../index_cn/#read-mdp-reward-return">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-mdp-reward-return">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：两步任务，γ=0.9；方案A奖励[3,−5]，方案B奖励[0,4]。</li>
-<li>A回报3+0.9×(−5)=−1.5；B回报0+0.9×4=3.6。</li>
-<li>虽然A第一步分数更高，按给定长期目标应选B。</li>
+<li>教学例：两步任务，γ=0.9；方案A奖励[3,−5]，方案B奖励[0,4]。<br><span class="step-why">把即时奖励和下一步奖励分成两列，首列完整计入，第二列要乘折扣，损失也遵循同一规则。</span></li>
+<li>A回报3+0.9×(−5)=−1.5；B回报0+0.9×4=3.6。<br><span class="step-why">A 的第二笔折回后为 −4.5，已超过首步赚到的 3。B 首步为零，后续贡献了 3.6。</span></li>
+<li>虽然A第一步分数更高，按给定长期目标应选B。<br><span class="step-why">计算长期回报差 3.6−(−1.5)＝5.1 分，可以量化只按第一步决策会损失多少。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3745,14 +3805,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　1998</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://doi.org/10.1016/S0004-3702%2898%2900023-X">Planning and acting in partially observable stochastic domains ↗</a></p>
 <p><strong>原文看哪里</strong>　找出状态转移、观测模型与信念更新。先根据动作预测隐状态分布，再用新观测的似然修正并归一化。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机器人看不到完整状态，传感器又会出错。部分可观测决策模型用信念 b 保存各个可能状态的概率，连同动作、转移、观测和奖励模型一起做决策。</li>
+<li><strong>表示与假设</strong>　先预测。执行一个动作后，逐个考虑先前可能的状态，把各自的概率乘上转移到某个新状态的概率，再将通往同一新状态的贡献相加。</li>
+<li><strong>方法如何运作</strong>　再校正。每个预测概率乘以该状态下出现当前读数的可能性，除以所有乘积之和。更新后的信念交给策略，便可权衡立即行动和再看一眼的价值。</li>
+<li><strong>动手验证</strong>　练习 · 物体在左、右的预测概率各为 0.5。当前读数在两种情况下出现的概率为 0.8、0.2。左侧更新为 0.4÷(0.4＋0.1)＝0.8，右侧仍有 0.2。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>比较两条两步路径在只看第一步和折扣 0.9 时的排序，求出两条路径回报相等时的折扣。</p></div>
 <p><strong>结论边界</strong>　精确信念更新依赖给定模型。真实传感器的似然需要校准。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Locate the transition, observation and belief-update models. Predict hidden states after an action, then weight by observation likelihood and normalize.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　A robot has incomplete and noisy observations. A partially observable decision model uses a belief b, a probability distribution over possible states, together with actions, transitions, observations and rewards.</li>
+<li><strong>Representation</strong>　Predict first. For each possible previous state, multiply its probability by the probability of transitioning to a given new state under the action. Sum all contributions to that new state.</li>
+<li><strong>Method</strong>　Then correct. Multiply each prediction by the likelihood of the current reading in that state and divide by the sum of these products. The policy uses this updated belief to weigh acting now against gathering information.</li>
+<li><strong>Check it</strong>　Exercise. Left and right each have prior probability 0.5. The reading has likelihood 0.8 on the left and 0.2 on the right. The updated left probability is 0.4/(0.4 + 0.1) = 0.8, leaving 0.2 on the right.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Rank both two-step paths by immediate reward and by return at discount 0.9. Solve for the discount at which they tie.</p>
 <p><strong>Scope</strong>　Exact belief updates rely on specified models. Real sensor likelihoods require calibration.</p>
 </details>
@@ -3868,6 +3946,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

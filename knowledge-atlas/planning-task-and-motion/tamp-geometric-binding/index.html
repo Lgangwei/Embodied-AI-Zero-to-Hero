@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Geometric grounding</strong></p>
 <p>一句“从左边拿杯子”还缺少机器人能到达的具体位置和姿态。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2020 ↓</a>　<a href="../../../index_cn/#read-tamp-geometric-binding">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-tamp-geometric-binding">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：同一抓取步骤生成三个候选g1、g2、g3。</li>
-<li>g1无IK解；g2有IK但碰撞；g3有IK且碰撞检查通过。</li>
-<li>只有g3可进入下一层时序与控制验证；三个文本描述同为抓取，几何结论却不同。</li>
+<li>教学例：同一抓取步骤生成三个候选g1、g2、g3。<br><span class="step-why">把“抓起”细化成不同的手腕朝向与接近位置。即使任务相同，每个候选也对应一套几何条件。</span></li>
+<li>g1无IK解；g2有IK但碰撞；g3有IK且碰撞检查通过。<br><span class="step-why">先求能达到指定姿态的关节配置，再检查该配置下连杆是否碰到环境，两个问题要逐项排查。</span></li>
+<li>只有g3可进入下一层时序与控制验证；三个文本描述同为抓取，几何结论却不同。<br><span class="step-why">几何检查通过仍需设置时间和跟踪方式，再看速度是否超限、手指是否在预定位置接触。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3745,14 +3805,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2020</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://ojs.aaai.org/index.php/ICAPS/article/view/6739">PDDLStream: Integrating Symbolic Planners and Blackbox Samplers via Optimistic Adaptive Planning ↗</a></p>
 <p><strong>原文看哪里</strong>　从抓取任务找一条符号动作，再找到为它提供具体姿态或轨迹的采样器。看规划器怎样利用采样得到的事实。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　“拿起杯子再放到托盘”能写成离散步骤，但每次抓取还需要连续的手腕姿态和可行路径。PDDLStream 要把这两类决策连起来。</li>
+<li><strong>表示与假设</strong>　把生成抓姿、求逆运动学、查路径等过程包装成采样器。给定物体或姿态后，每个采样器可返回具体结果，并声明这些结果满足哪些条件。</li>
+<li><strong>方法如何运作</strong>　乐观规划先用占位结果构造候选方案，再优先调用这条方案需要的采样器。成功就把真实结果和事实加入规划，失败则继续采样或寻找其他方案。</li>
+<li><strong>动手验证</strong>　练习 · 候选抓姿甲可握住杯柄，但手腕到不了。划掉依赖该逆解的方案，换一个抓姿后重查手腕可达性、接近路径和放置路径，记录哪个条件仍缺证据。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>将“可抓取”拆成抓取姿态、逆解和无碰路径。为每一项写出采样器要返回的量。</p></div>
 <p><strong>结论边界</strong>　规划中的可行性依赖采样器与模型。有限次采样失败不能证明不存在可行解。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Pair a symbolic pick action with a sampler that supplies a pose or trajectory. Trace how the planner uses a certified fact.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　“Pick up the cup and place it on the tray” is a discrete plan, yet each grasp requires a continuous wrist pose and a feasible path. PDDLStream connects the two decisions.</li>
+<li><strong>Representation</strong>　Wrap grasp generation, inverse kinematics and path queries as streams. Given objects or poses, a stream can return concrete outputs together with facts certifying what they satisfy.</li>
+<li><strong>Method</strong>　Optimistic planning first uses hypothetical outputs to construct a candidate plan. It then prioritizes the streams needed by that plan. Successful evaluations add concrete results and facts. Failures prompt more sampling or a different plan.</li>
+<li><strong>Check it</strong>　Exercise. Grasp A fits the handle, but the wrist cannot reach it. Discard that candidate solution. Try another grasp and check reachability, approach and placement paths. Identify any conditions still lacking evidence.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Decompose a feasible pick into grasp pose, IK and collision-free motion. Specify what each sampler returns.</p>
 <p><strong>Scope</strong>　Feasibility depends on the sampler and model. A finite sequence of failed samples cannot rule out a solution.</p>
 </details>
@@ -3869,6 +3947,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

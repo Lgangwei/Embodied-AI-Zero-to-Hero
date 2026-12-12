@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Impedance control</strong></p>
 <p>接触时不应只追求位置绝对不动；阻抗规定被推开后以怎样的力响应。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 1985 ↓</a>　<a href="../../../index_cn/#read-force-impedance-spring">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-force-impedance-spring">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学输入K=100 N/m，B=0，偏离0.01、0.02、0.03 m。</li>
-<li>代入得到恢复力−1、−2、−3 N。</li>
-<li>相同0.02 m偏离若K减半，恢复力为−1 N；这说明柔顺程度改变而非定位精度得到保证。</li>
+<li>教学输入K=100 N/m，B=0，偏离0.01、0.02、0.03 m。<br><span class="step-why">刚度表示每偏离一米产生多少牛顿的弹簧力，阻尼设为零可以单独观察偏移对力的影响。</span></li>
+<li>代入得到恢复力−1、−2、−3 N。<br><span class="step-why">以 0.02 米为例，100 × 0.02 得 2 牛顿。恢复力把手往平衡点拉，所以取负号。</span></li>
+<li>相同0.02 m偏离若K减半，恢复力为−1 N；这说明柔顺程度改变而非定位精度得到保证。<br><span class="step-why">保持偏移量不变才能单独比较刚度。新刚度 50 乘 0.02 得 1 牛顿，回拉作用减弱。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3770,14 +3830,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　1985</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://doi.org/10.1115/1.3140702">Impedance Control: An Approach to Manipulation: Part I—Theory ↗</a></p>
 <p><strong>原文看哪里</strong>　把手和物体看成两个耦合系统，沿力与运动两种输入输出关系区分阻抗和导纳。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机器人推门时，手和门在接触处相互施力。门铰链的阻力一变，手的运动也会变，因此要描述两者相连后的动态关系。</li>
+<li><strong>表示与假设</strong>　固定正方向后，阻抗描述运动引起的力响应，导纳描述施加力引起的运动响应。画信号箭头时把输入与输出分清。</li>
+<li><strong>方法如何运作</strong>　用一维虚拟弹簧、阻尼器和质量块说明目标关系。外力等于质量乘偏移加速度、阻尼乘偏移速度和刚度乘位置偏移三项之和。</li>
+<li><strong>动手验证</strong>　算例 · 静止平衡时前两项为零，刚度 200 N/m、外力 2 N 对应偏移 0.01 m。把刚度减半，保持外力不变，重新算出偏移。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>把刚度从 100 提高到 200 N/m，保持位置偏差 0.02 m 且速度为零。算出两次恢复力的大小，并画箭头说明方向。</p></div>
 <p><strong>结论边界</strong>　线性弹簧与阻尼只保留了局部关系。接触切换、时延和力饱和会改变闭环行为。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Draw hand and object as coupled systems. Distinguish impedance from admittance by tracing the force and motion input-output directions.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　A robot hand and a door exchange forces at contact. Changing hinge resistance changes hand motion, so their coupled dynamics matter.</li>
+<li><strong>Representation</strong>　Choose a positive direction. Impedance maps imposed motion to force response, while admittance maps applied force to motion response. Label the input and output arrows.</li>
+<li><strong>Method</strong>　Illustrate a target relation with a virtual mass, damper and spring. External force equals mass times deviation acceleration plus damping times deviation velocity plus stiffness times displacement from equilibrium.</li>
+<li><strong>Check it</strong>　Example · At rest the first two terms vanish. With stiffness 200 N/m and force 2 N, displacement is 0.01 m. Halve stiffness at fixed force and recompute.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Raise stiffness from 100 to 200 N/m at a fixed 0.02 m displacement and zero speed. Compute the restoring force magnitudes and draw their directions.</p>
 <p><strong>Scope</strong>　A linear spring and damper capture a local relation. Contact transitions, latency and force saturation change the closed loop.</p>
 </details>
@@ -3893,6 +3971,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

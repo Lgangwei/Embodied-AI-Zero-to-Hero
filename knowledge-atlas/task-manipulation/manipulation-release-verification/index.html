@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Placement and release verification</strong></p>
 <p>手移动到盒子上方但仍夹着物体，不叫完成放置。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2021 ↓</a>　<a href="../../../index_cn/#read-manipulation-release-verification">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-manipulation-release-verification">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：目标x区间[0.4,0.6] m，物体在x=0.5，但夹爪仍持有。</li>
-<li>区域条件为1，释放条件为0；两者逻辑与为0，不能宣布成功。</li>
-<li>释放后物体停在0.52 m且按协议保持1 s，才满足本例的放置检查。</li>
+<li>教学例：目标x区间[0.4,0.6] m，物体在x=0.5，但夹爪仍持有。<br><span class="step-why">把任务拆成两个可观测条件。物体进入区域后再检查它是否脱离夹爪，避免把经过目标算成放置。</span></li>
+<li>区域条件为1，释放条件为0；两者逻辑与为0，不能宣布成功。<br><span class="step-why">把满足写成 1，未满足写成 0。逻辑与要求所有条件都成立，这里等价于 1×0。</span></li>
+<li>释放后物体停在0.52 m且按协议保持1 s，才满足本例的放置检查。<br><span class="step-why">从释放时开始计时，连续检查位置是否在区间内。只在第 1 秒拍一张照片无法证明期间始终满足。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3743,14 +3803,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2021</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/2108.03298">What Matters in Learning from Offline Human Demonstrations for Robot Manipulation ↗</a></p>
 <p><strong>原文看哪里</strong>　从多阶段操作任务中挑一次放置，区分示范质量、训练目标与整回合成功条件。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机器人能照着离线录像学会抓物体吗？先把一次完整示范按时间排好，每一步都有机器人看到的观测和操作者给出的动作。</li>
+<li><strong>表示与假设</strong>　用行为克隆作例子。把当前图像和机器人状态交给策略，示范动作是训练标签。若一张图看不出手在靠近还是撤回，可以让循环网络保留前几步的信息。</li>
+<li><strong>方法如何运作</strong>　保存训练中不同时间的模型。先在留出的示范上算动作预测损失，再让各模型闭环执行，观察小偏差累积后能否完成任务。</li>
+<li><strong>动手验证</strong>　练习 · 甲的验证损失为 0.02，抓取成功 6/10。乙为 0.03，成功 8/10。按两种标准各选一次模型，再用独立回合复测选中的模型，避免把选模成绩当成最终成绩。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>将任务拆成到达、释放、物体静止。构造末端已到位但物体滚走的轨迹，给出该回合的判定。</p></div>
 <p><strong>结论边界</strong>　单个阶段做对只说明局部行为，整回合还可能在后续步骤失败。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Choose a placement in a multistage task. Separate demonstration quality, training objective and episode success.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　Can a robot learn to grasp from recorded demonstrations? In each episode, pair what the robot sensed at each step with the action the operator took.</li>
+<li><strong>Representation</strong>　Take behavior cloning. The policy receives images and robot state, with demonstrated actions as labels. A recurrent network can keep recent history to distinguish approaching an object from withdrawing.</li>
+<li><strong>Method</strong>　Save policies at several training checkpoints. Measure action loss on held-out demonstrations, then roll out each policy to see whether it finishes the task as its own errors accumulate.</li>
+<li><strong>Check it</strong>　Exercise. A has loss 0.02 and 6 successes in 10 attempts. B has 0.03 and 8 in 10. Select by each criterion, then estimate performance on fresh episodes to keep selection separate from testing.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Split placement into arrival, release and settling. Score an episode where the gripper arrives but the object rolls away.</p>
 <p><strong>Scope</strong>　One correct stage leaves subsequent steps of the episode untested.</p>
 </details>
@@ -3866,6 +3944,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

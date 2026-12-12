@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Query, key and value projections</strong></p>
 <p>匹配用的描述与最终取回的内容可以不同，就像用书名检索但取回的是正文。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2017 ↓</a>　<a href="../../../index_cn/#read-transformer-query-key-value">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-transformer-query-key-value">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学query q=(1,0)，两个key为(1,0)、(0,1)，两个value为(10,0)、(0,20)。</li>
-<li>点积得分为1与0，第一key与query在本表示下更匹配。</li>
-<li>归一化权重若为0.75和0.25，则取回value加权和(7.5,5)；这里权重人为指定，下一小点再计算softmax。</li>
+<li>教学query q=(1,0)，两个key为(1,0)、(0,1)，两个value为(10,0)、(0,20)。<br><span class="step-why">把键和值按位置配好对。键决定查询看重哪个位置，值决定那个位置能传回什么内容。</span></li>
+<li>点积得分为1与0，第一key与query在本表示下更匹配。<br><span class="step-why">点积分别是 1×1＋0×0 和 1×0＋0×1。第二个键只在查询为零的维度上有值。</span></li>
+<li>归一化权重若为0.75和0.25，则取回value加权和(7.5,5)；这里权重人为指定，下一小点再计算softmax。<br><span class="step-why">先把两个值向量缩放为 (7.5,0) 与 (0,5)，再逐坐标相加。这里直接给定权重。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3735,14 +3795,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2017</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need ↗</a></p>
 <p><strong>原文看哪里</strong>　结合图 2 和公式 1 跟踪查询与键如何生成权重，再看权重在哪个轴上混合值向量。回到图 1 区分三类注意力。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　一句话里，当前词需要哪些上下文？给每个词元一个向量，加上表示位置的信号，使顺序能影响结果。</li>
+<li><strong>表示与假设</strong>　同一组输入分别乘三组可学习的矩阵，得到查询 Q、键 K 和值 V。查询表示要找什么，键用来对照，值携带要传递的内容。</li>
+<li><strong>方法如何运作</strong>　把一条查询和每个键做点积，再除以键维度的平方根，减轻高维点积过大带来的影响。沿键所在的轴做 softmax 让权重和为 1，按权重相加各个值。</li>
+<li><strong>动手验证</strong>　练习 · 两个标量值为 2、10，权重为 0.75、0.25，输出为 0.75×2＋0.25×10＝4。若第二个位置被因果掩码遮住，剩余权重归一化为 1，输出变成 2。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>保持查询和键不变，只交换两个值向量。比较交换前后的注意力权重和最终读出的内容。</p></div>
 <p><strong>结论边界</strong>　原文的主要任务是机器翻译。机器人使用的视觉序列与掩码要依据可见信息重新设计。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Trace how queries and keys produce weights in Figure 2 and Equation 1. Identify the axis mixing values and locate the three attention roles in Figure 1.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　Which context matters for a token? Give each token an embedding and add a position signal so word order can affect the result.</li>
+<li><strong>Representation</strong>　In self-attention, project inputs through three learned matrices. A query Q specifies what to look for, a key K is matched against it, and a value V carries the information to pass on.</li>
+<li><strong>Method</strong>　Dot one query with each key. Divide by the square root of the key dimension to limit the scale of large dot products. Softmax across keys makes the weights sum to one. Use them to average the values.</li>
+<li><strong>Check it</strong>　Exercise. With values 2 and 10 and weights 0.75 and 0.25, the result is 0.75×2 + 0.25×10 = 4. If a causal mask hides the second position, the first gets weight 1 and the result becomes 2.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Keep queries and keys fixed and swap only the two values. Compare the weights and the retrieved content.</p>
 <p><strong>Scope</strong>　The main experiments concern translation. Robot vision sequences and masks depend on what observations are available.</p>
 </details>
@@ -3858,6 +3936,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

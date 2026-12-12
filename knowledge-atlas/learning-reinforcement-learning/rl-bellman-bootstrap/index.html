@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Bellman targets and bootstrapping</strong></p>
 <p>不必等所有未来都发生才学习，可以把当前奖励和下一状态估值组合起来更新。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2013 ↓</a>　<a href="../../../index_cn/#read-rl-bellman-bootstrap">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-rl-bellman-bootstrap">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,14 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="rl-bellman-bootstrap">
+<p><img alt="Bellman目标：一步经验如何连接长期价值 · 分步示意" src="../../../assets/step-scenes/rl-bellman-bootstrap.gif" /></p>
 <ol>
-<li>教学当前V(s)=3分，奖励r=1分，γ=0.9，下一状态估值5分且未终止。</li>
-<li>目标y=1+0.9×5=5.5分，TD误差2.5分。</li>
-<li>若更新步长α=0.2，则新估值3+0.2×2.5=3.5分，而不是直接改成5.5。</li>
+<li>教学当前V(s)=3分，奖励r=1分，γ=0.9，下一状态估值5分且未终止。<br><span class="step-why">把当前状态的旧估值 3 与下一状态的估值 5 分开标记，前者要被修正，后者参与构造目标。</span></li>
+<li>目标y=1+0.9×5=5.5分，TD误差2.5分。<br><span class="step-why">下一状态的 5 分要先乘 0.9 折回当前。用目标 5.5 减旧值 3，正差表示旧估值偏低。</span></li>
+<li>若更新步长α=0.2，则新估值3+0.2×2.5=3.5分，而不是直接改成5.5。<br><span class="step-why">步长 0.2 表示只补上差距的五分之一，即 0.5 分，更新后仍距目标 2 分。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3741,14 +3802,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2013</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/1312.5602">Playing Atari with Deep Reinforcement Learning ↗</a></p>
 <p><strong>原文看哪里</strong>　从经验回放中的一条转移读到 Q 学习目标，找出即时奖励、下一状态的最大动作价值和终止分支。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　只看一帧游戏画面，很难判断球的运动方向。把最近几帧叠起来当状态 s，目标是给每个可选动作 a 估计从现在起的折扣总奖励 Q(s,a)。</li>
+<li><strong>表示与假设</strong>　卷积网络一次输出各动作的价值。采集时偶尔随机探索，把当前状态、动作、即时奖励、下一状态和是否终止存入回放池，之后随机抽取样本以削弱相邻帧的相关性。</li>
+<li><strong>方法如何运作</strong>　若回合继续，训练目标等于即时奖励加折扣系数乘下一状态的最大预测价值。若已终止，目标只有即时奖励。缩小所选动作的预测与该目标的平方误差。</li>
+<li><strong>动手验证</strong>　练习 · 即时奖励为 1，折扣系数为 0.9，下一状态的最大价值为 4。普通转移的目标是 1＋0.9×4＝4.6，若同一步已终止，目标变为 1。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>先用状态价值 5 算一步目标并减去当前估计 3，再写出换成 DQN 时要从下一状态读取的动作价值集合。</p></div>
 <p><strong>结论边界</strong>　原文估计动作价值 Q。本课用状态价值 V 演示自举时，不再对动作取最大值。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Follow a replay transition into the Q-learning target. Identify immediate reward, the maximum next-state action value and the terminal case.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　A single game frame hides the ball’s direction. Stack recent frames into state s. For each available action a, estimate Q(s,a), the expected discounted return from taking that action.</li>
+<li><strong>Representation</strong>　A convolutional network outputs one value per action. Occasionally explore at random. Store state, action, reward, next state and termination in replay memory, then sample randomly to reduce correlation between consecutive frames.</li>
+<li><strong>Method</strong>　For a continuing episode, add the immediate reward to the discounted maximum predicted value at the next state. At termination keep only the reward. Reduce the squared error for the action actually taken.</li>
+<li><strong>Check it</strong>　Exercise. With reward 1, discount 0.9 and maximum next value 4, the continuing target is 1 + 0.9×4 = 4.6. If that step ends the episode, the target is 1.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Use next-state value 5 to compute a one-step target and subtract 3. Identify the action values DQN would instead read at the next state.</p>
 <p><strong>Scope</strong>　The paper estimates action values Q. The lesson’s state-value example bootstraps V without maximizing over actions.</p>
 </details>
@@ -3864,6 +3943,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

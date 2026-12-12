@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Termination versus truncation</strong></p>
 <p>任务已经结束与只是评估预算耗尽不同，后续是否还有价值会影响学习目标。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2017 ↓</a>　<a href="../../../index_cn/#read-episode-termination-truncation">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-episode-termination-truncation">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学r=1、折扣γ=0.9、下一状态估值V=5，奖励按无量纲教学分数。</li>
-<li>非终止或外部时间截断目标为1+0.9×5=5.5。</li>
-<li>真正终止的目标为1；把两个结束标记合并会错误地丢失4.5的bootstrap项。</li>
+<li>教学r=1、折扣γ=0.9、下一状态估值V=5，奖励按无量纲教学分数。<br><span class="step-why">把当前一步已经得到的分数 r 和之后可能得到的估值 V 分开。折扣只作用在未来部分。</span></li>
+<li>非终止或外部时间截断目标为1+0.9×5=5.5。<br><span class="step-why">采样被打断时，原任务仍可继续。用重置前最后状态的估值乘折扣，得到 4.5，再加当前奖励。</span></li>
+<li>真正终止的目标为1；把两个结束标记合并会错误地丢失4.5的bootstrap项。<br><span class="step-why">任务真正结束后未来部分为零。若把采样截止也当成终止，目标就会从 5.5 错降到 1。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3737,14 +3797,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2017</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/1712.00378">Time Limits in Reinforcement Learning ↗</a></p>
 <p><strong>原文看哪里</strong>　区分带倒计时的有限时域任务和为便于采样而强制复位的持续任务。追踪两者在最后一条转移上如何计算后续价值。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　两段轨迹都在第 100 步结束。一段任务本来就只有 100 步，另一段只是采集器每 100 步重置一次。相同的结束位置对应不同的未来。</li>
+<li><strong>表示与假设</strong>　在有限时域任务里，剩余时间改变最优决策，把它纳入状态。持续任务中的采集截止只形成截断，保留重置前的最后观测。</li>
+<li><strong>方法如何运作</strong>　若任务真正终止，最后一步的价值目标只有即时奖励。若只是截断，则加上折扣因子 γ 乘末次观测的估计价值，保留未采集到的未来。</li>
+<li><strong>动手验证</strong>　算例 · 奖励为 1，γ = 0.9，末次观测的估计价值为 5。终止目标为 1，截断目标为 1 + 0.9 × 5 = 5.5。切勿用下一回合的初始观测代替。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>对奖励 1、折扣 0.9、后继价值 5 的记录，分别填入自然终止和采样截断的目标值，解释差出的 4.5 分。</p></div>
 <p><strong>结论边界</strong>　是否保留后续价值取决于任务语义与可用的末状态。复位后的新观测属于下一回合。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Compare a finite-horizon task with a continuing task reset for sampling. Trace the continuation value on each final transition.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　Two traces stop at step 100. One task lasts exactly 100 steps, while the other collector simply resets every 100 steps. Their final positions can have different futures.</li>
+<li><strong>Representation</strong>　In a finite-horizon task, remaining time can change the best decision, so include it in state. For a continuing task, preserve the final observation before an artificial reset.</li>
+<li><strong>Method</strong>　At actual termination the last target is the immediate reward. At truncation add the discount factor γ times the estimated value of the final observation, accounting for the unseen future.</li>
+<li><strong>Check it</strong>　Example · With reward 1, γ = 0.9 and estimated final value 5, the terminal target is 1 and the truncated target is 1 + 0.9 × 5 = 5.5. Keep the reset observation out of this calculation.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　For reward 1, discount 0.9 and next value 5, compute both the terminal and cutoff targets. Account for the 4.5-point difference.</p>
 <p><strong>Scope</strong>　Continuation depends on task semantics and a valid final state. The observation after reset belongs to the next episode.</p>
 </details>
@@ -3860,6 +3938,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

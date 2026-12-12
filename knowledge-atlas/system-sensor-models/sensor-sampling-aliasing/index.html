@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Sampling and aliasing</strong></p>
 <p>视频里轮子似乎倒转，或传感器看不到振动，可能是采样造成的假象。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 1949 ↓</a>　<a href="../../../index_cn/#read-sensor-sampling-aliasing">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-sensor-sampling-aliasing">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学 x(t)=sin(2π×10t)，幅度无量纲、频率 10 Hz。</li>
-<li>以 10 Hz 在 t=0、0.1、0.2 s 采样，三个值全部为 0。</li>
-<li>以 40 Hz 在 0、0.025、0.05、0.075、0.1 s 采样，依次为 0、1、0、-1、0，能看到振荡。</li>
+<li>教学 x(t)=sin(2π×10t)，幅度无量纲、频率 10 Hz。<br><span class="step-why">每秒完成 10 次振荡，每个周期就是 1 ÷ 10 = 0.1 秒。把它与采样间隔比较。</span></li>
+<li>以 10 Hz 在 t=0、0.1、0.2 s 采样，三个值全部为 0。<br><span class="step-why">每隔一个完整周期才读一次，代入的相位恰好是 0、2π、4π，每次都在同一个过零点。</span></li>
+<li>以 40 Hz 在 0、0.025、0.05、0.075、0.1 s 采样，依次为 0、1、0、-1、0，能看到振荡。<br><span class="step-why">一个周期内有四个不同相位，间隔 π/2。第五次读数已是下一周期的起点。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3790,14 +3850,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　1949</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://doi.org/10.1109/JRPROC.1949.232969">Communication in the Presence of Noise ↗</a></p>
 <p><strong>原文看哪里</strong>　读带限信号的采样定理，把信号最高频率与相邻样本之间的时间间隔对应起来。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　传感器每隔 T 秒只读一次，能否恢复读数之间的波形？先假设连续信号不含高于 B 赫兹的成分。</li>
+<li><strong>表示与假设</strong>　采样率为 1/T。等间隔采样会让频谱以这个间隔重复，每份频谱从中心向两侧各延伸 B 赫兹。</li>
+<li><strong>方法如何运作</strong>　令采样率大于 2B，频谱副本便分开了。理想低通滤波可以取回中央那一份。副本若重叠，采样后很难再拆开。</li>
+<li><strong>动手验证</strong>　算例 · 每秒取 10 点，在 t = n/10 代入 4 Hz 和 6 Hz 的零相位余弦。两列数完全相同，这就是混叠。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>对初相位为零的 10 Hz 正弦信号，分别按 10、20、40 Hz 从零时刻开始采样。写出前四个样本，解释为何临界采样也可能全为零。</p></div>
 <p><strong>结论边界</strong>　理想带限与均匀采样是关键条件。真实传感器还有曝光、时间抖动和滤波延迟。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Read the sampling theorem for band-limited signals. Match the highest frequency to the spacing between samples.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　A sensor reports once every T seconds. Can we recover the waveform between samples? Assume the continuous signal has no frequency components above B hertz.</li>
+<li><strong>Representation</strong>　The sampling rate is 1/T. Uniform sampling repeats the spectrum at that spacing, and each copy extends B hertz on either side of its center.</li>
+<li><strong>Method</strong>　Choosing a rate above 2B separates the copies. An ideal low-pass filter can recover the central copy. Overlapping components become ambiguous after sampling.</li>
+<li><strong>Check it</strong>　Example · Sample zero-phase 4 Hz and 6 Hz cosines at t = n/10 seconds. Identical values at every integer n demonstrate aliasing.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Sample a zero-phase 10 Hz sine from time zero at 10, 20 and 40 Hz. List the first four samples and explain why the boundary rate can also yield all zeros.</p>
 <p><strong>Scope</strong>　Band limitation and uniform sampling matter. Real sensors also introduce exposure effects, timing jitter and filtering delay.</p>
 </details>
@@ -3913,6 +3991,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

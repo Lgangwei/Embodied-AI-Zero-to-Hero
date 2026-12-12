@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3961,11 +4019,13 @@
 <li>在训练前建立显式adapter，将原始动作解码成统一语义，再编码到目标控制器。</li>
 </ol>
 <h3 id="_6">手算或追踪一个例子<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：机器人A输出x速度0.2 m/s，周期0.1 s；机器人B接收每周期x位移，单位mm。</li>
-<li>一次周期位移为0.2×0.1=0.02 m=20 mm。</li>
-<li>若直接发送数值0.2，B只移动0.2 mm，动作缩小100倍；正确适配输出20。</li>
+<li>教学例：机器人A输出x速度0.2 m/s，周期0.1 s；机器人B接收每周期x位移，单位mm。<br><span class="step-why">先写清接收端需要的是每周期走多远。源端给的是每秒走多远，还缺执行时长和单位换算。</span></li>
+<li>一次周期位移为0.2×0.1=0.02 m=20 mm。<br><span class="step-why">米每秒乘秒后只剩米，再用 1 米等于 1000 毫米，把 0.02 乘 1000。</span></li>
+<li>若直接发送数值0.2，B只移动0.2 mm，动作缩小100倍；正确适配输出20。<br><span class="step-why">把正确位移与误发位移统一到毫米再相除，20÷0.2＝100。换算还默认两台机器人的正方向一致。</span></li>
 </ol>
+</div>
 <h3 id="_7">用图理解<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="速度到位移的适配；窄屏可在图内横向滚动">
 <picture>
@@ -4007,11 +4067,13 @@
 <li>训练与部署必须使用同一缺失语义，否则模型可能依赖训练时总存在的传感器。</li>
 </ol>
 <h3 id="_12">手算或追踪一个例子<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：两台机器人各有两个距离槽位，A读数[0.4,0.0] m且mask=[1,1]。</li>
-<li>B只有第一个传感器，填充[0.4,0.0] m但mask=[1,0]。</li>
-<li>相同数值数组对应不同信息：A第二路报告零距离，B第二路没有测量。</li>
+<li>教学例：两台机器人各有两个距离槽位，A读数[0.4,0.0] m且mask=[1,1]。<br><span class="step-why">掩码与读数逐个位置对应。第二格即使读数为零，只要掩码为 1，就说明该路确实有数据。</span></li>
+<li>B只有第一个传感器，填充[0.4,0.0] m但mask=[1,0]。<br><span class="step-why">填充值只是为了让两台机器人的数组等长，第二位掩码为 0 提醒模型忽略这项。</span></li>
+<li>相同数值数组对应不同信息：A第二路报告零距离，B第二路没有测量。<br><span class="step-why">若求有效距离均值，A 算 (0.4＋0)÷2＝0.2，B 只算 0.4÷1，直接平均会丢失这个区别。</span></li>
 </ol>
+</div>
 <h3 id="_13">用图理解<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="读数相同，观测有效性不同；窄屏可在图内横向滚动">
 <picture>
@@ -4078,11 +4140,13 @@
 <li>把观测曝光和动作执行时间对齐；复制图像不能产生新的独立观测。</li>
 </ol>
 <h3 id="_18">手算或追踪一个例子<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：A以10 Hz输出4步速度动作，覆盖4×0.1=0.4 s。</li>
-<li>B以20 Hz执行同一恒定速度0.1 m/s，需8步覆盖0.4 s。</li>
-<li>两者总位移都是0.04 m；只复制成4步会让B只走0.02 m。</li>
+<li>教学例：A以10 Hz输出4步速度动作，覆盖4×0.1=0.4 s。<br><span class="step-why">先用频率求单步时长，10 赫兹表示一秒十次，每步占 0.1 秒。要迁移的是总持续时间。</span></li>
+<li>B以20 Hz执行同一恒定速度0.1 m/s，需8步覆盖0.4 s。<br><span class="step-why">目标机器人每步只有 1÷20＝0.05 秒，用原来的 0.4 秒除以它，就得到八步。</span></li>
+<li>两者总位移都是0.04 m；只复制成4步会让B只走0.02 m。<br><span class="step-why">同样的速度乘 0.4 秒得到 0.04 米。若只走四步，持续时间减半，位移也随之减半。</span></li>
 </ol>
+</div>
 <h3 id="_19">用图理解<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="相同步数，不同时长；窄屏可在图内横向滚动">
 <picture>
@@ -4154,11 +4218,13 @@
 <li>跨本体共享策略输出后仍要经过目标机器人的运动学与约束检查。</li>
 </ol>
 <h3 id="_24">手算或追踪一个例子<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：u=0.5；机器人A关节范围[-90°,90°]，B为[0°,120°]。</li>
-<li>A解码为45°，B解码为90°；二者都合法但姿态不是同一个。</li>
-<li>因此必须验证末端目标与碰撞，不能用归一化值相等宣称动作已对齐。</li>
+<li>教学例：u=0.5；机器人A关节范围[-90°,90°]，B为[0°,120°]。<br><span class="step-why">先把区间从 −1 到 1 换成从 0 到 1。计算 (0.5＋1)÷2＝0.75，即经过全行程的四分之三。</span></li>
+<li>A解码为45°，B解码为90°；二者都合法但姿态不是同一个。<br><span class="step-why">A 的起点在 −90°，故算 −90°＋0.75×180°。B 的起点在 0°，故算 0.75×120°。</span></li>
+<li>因此必须验证末端目标与碰撞，不能用归一化值相等宣称动作已对齐。<br><span class="step-why">再用各自的连杆长度和关节角做正运动学，比较手指最终位置，才能检验两只手是否够到同一目标。</span></li>
 </ol>
+</div>
 <h3 id="_25">用图理解<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="同一个u产生不同关节角；窄屏可在图内横向滚动">
 <picture>
@@ -4303,6 +4369,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

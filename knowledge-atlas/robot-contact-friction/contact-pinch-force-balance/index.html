@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Grasp force balance</strong></p>
 <p>两指已经碰到物体，仍可能因为向上的摩擦能力不足而滑落。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2014 ↓</a>　<a href="../../../index_cn/#read-contact-pinch-force-balance">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-contact-pinch-force-balance">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学物体质量 0.2 kg，重量为 0.2×9.81=1.962 N。</li>
-<li>两指均分重量时，每指所需摩擦为 0.981 N，小于 1.5 N。</li>
-<li>理想总力余量为 3-1.962=1.038 N；若质量增至 0.4 kg，重量 3.924 N 则超出上限。</li>
+<li>教学物体质量 0.2 kg，重量为 0.2×9.81=1.962 N。<br><span class="step-why">先把质量换成竖直向下的力。两指施加的水平法向力互相抵消，向上的支撑任务落在摩擦力上。</span></li>
+<li>两指均分重量时，每指所需摩擦为 0.981 N，小于 1.5 N。<br><span class="step-why">把 1.962 除以 2 得到每指承担的重量。每指可用摩擦上限为 0.5×3，所以还剩 0.519 N。</span></li>
+<li>理想总力余量为 3-1.962=1.038 N；若质量增至 0.4 kg，重量 3.924 N 则超出上限。<br><span class="step-why">两指余量相加为 2×0.519。重量翻倍后，摩擦容量若保持不变，竖直方向将短缺 0.924 N。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3745,14 +3805,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2014</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://doi.org/10.1177/0278364913506757">A direct method for trajectory optimization of rigid bodies through contact ↗</a></p>
 <p><strong>原文看哪里</strong>　对照平面接触的互补约束，逐一标出间隙、法向接触力与切向摩擦分量，观察求解器如何选择接触状态。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　规划推物体的轨迹时，何时接触、何时分离往往未知。给定物体几何、初始状态和目标，让优化过程同时选择动作和接触状态。</li>
+<li><strong>表示与假设</strong>　将时间离散，在各步记录状态、控制量及候选接触力。令 g 表示表面间隙，f 表示压缩方向的法向力，两者都不能为负。</li>
+<li><strong>方法如何运作</strong>　用互补关系 gf = 0 排除隔空施力，再把摩擦条件和离散动力学一起交给非线性优化器。两表面贴合时，法向力仍需由运动和受力决定。</li>
+<li><strong>动手验证</strong>　练习　若 g = 2 mm 且 f = 3 N，则违反互补约束。若 g = 0 且 f = 0，两者可以刚好接触却未承力。分别检查间隙、力和乘积。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>给两指各画一个局部摩擦锥。保持总重量不变，把质心从中点右移 20 mm，联立力矩平衡后判断哪根手指先超限。</p></div>
 <p><strong>结论边界</strong>　刚体接触模型有明确假设。软指垫的变形、接触面积和扭转摩擦需要额外建模。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Trace the planar complementarity constraints. Identify gap, normal load and tangential friction components, then follow how the solver selects contact modes.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　A pushing trajectory may have unknown contact and release times. Given geometry, initial state and a goal, allow the optimizer to choose actions and contact states together.</li>
+<li><strong>Representation</strong>　Discretize time and assign states, controls and candidate contact forces at each step. Let g denote surface separation and f compressive normal force. Both must be nonnegative.</li>
+<li><strong>Method</strong>　Enforce complementarity gf = 0 to rule out force across a gap. Include friction conditions and discrete dynamics in the nonlinear optimization. At zero separation, motion and force balance still determine the load.</li>
+<li><strong>Check it</strong>　Exercise. A 2 mm gap with 3 N normal force violates complementarity. Zero gap and zero force allow unloaded touching. Check the gap, force and product separately.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Draw a friction cone at each fingertip. Shift the center of mass 20 mm right at fixed weight and use moment balance to identify the first overloaded finger.</p>
 <p><strong>Scope</strong>　The rigid-contact assumptions leave soft-pad deformation, patch area and torsional friction to separate models.</p>
 </details>
@@ -3868,6 +3946,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

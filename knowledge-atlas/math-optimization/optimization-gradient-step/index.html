@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Gradient descent</strong></p>
 <p>知道哪边下坡还不够：一步跨过山谷，可能比原地更差。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2014 ↓</a>　<a href="../../../index_cn/#read-optimization-gradient-step">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-optimization-gradient-step">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,14 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="optimization-gradient-step">
+<p><img alt="梯度给方向，步长决定走多远 · 分步示意" src="../../../assets/step-scenes/optimization-gradient-step.gif" /></p>
 <ol>
-<li>教学 x0=0，α=0.5，初始梯度 -3。</li>
-<li>第一次更新为 0-0.5×(-3)=1.5，第二次为 2.25。</li>
-<li>第三次为 2.625；误差每次减半，不是每次减少固定距离。</li>
+<li>教学 x0=0，α=0.5，初始梯度 -3。<br><span class="step-why">把 x₀ = 0 代入斜率公式 x−3。负号表示往右增大 x 可使附近的损失下降。</span></li>
+<li>第一次更新为 0-0.5×(-3)=1.5，第二次为 2.25。<br><span class="step-why">更新一次后应重新算斜率，1.5−3 = −1.5。再算 1.5−0.5×(−1.5) = 2.25。</span></li>
+<li>第三次为 2.625；误差每次减半，不是每次减少固定距离。<br><span class="step-why">剩余距离为 3−2.25 = 0.75。这次只补一半，即 0.375，加回 2.25 才得到 2.625。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3760,14 +3821,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2014</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/1412.6980">Adam: A Method for Stochastic Optimization ↗</a></p>
 <p><strong>原文看哪里</strong>　读算法 1，顺着梯度、一阶矩、二阶原始矩、偏差修正到参数更新，找出学习率乘在哪一步。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　小批量梯度会抖动，不同参数的梯度尺度也不同。Adam 为每个参数保存两份历史统计量，以调整这一步的更新幅度。</li>
+<li><strong>表示与假设</strong>　用梯度的指数移动平均 m 记录方向趋势，用梯度平方的指数移动平均 v 记录幅度。衰减系数 β₁、β₂ 分别决定两份历史保留多少。</li>
+<li><strong>方法如何运作</strong>　两者从零开始，第 t 步分别除以 1−β₁ᵗ 和 1−β₂ᵗ 得到修正值 M、V。设学习率为 α，ε 是防止除零的小常数，从参数中减去 αM/(√V+ε)。</li>
+<li><strong>动手验证</strong>　练习　第一步梯度为 2，取 β₁ = 0.9、β₂ = 0.999，则 m = 0.2、v = 0.004，修正后为 2 和 4。忽略很小的稳定项，参数减少约一个学习率。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>令初始参数为 0、梯度为 −3，固定学习率为 0.5。先算普通梯度下降的一步，再按算法 1 从零矩估计出发算 Adam 第一步，比较偏差修正后的步幅。</p></div>
 <p><strong>结论边界</strong>　本课的固定步长梯度下降提供对照。Adam 还会利用历史梯度调节每个坐标的步幅。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Follow Algorithm 1 from gradients through first and second raw moments and bias correction to the parameter update. Locate the learning-rate multiplier.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　Mini-batch gradients fluctuate and differ in scale across parameters. Adam keeps two running statistics per parameter to adapt the size of each update.</li>
+<li><strong>Representation</strong>　The exponential moving average m of gradients tracks direction. The moving average v of squared gradients tracks magnitude. Decays β₁ and β₂ determine how much history each retains.</li>
+<li><strong>Method</strong>　Both start at zero. Divide by 1−β₁ᵗ and 1−β₂ᵗ at step t for corrected values M and V. Subtract αM/(√V+ε) from the parameter, where α is the learning rate and ε guards against division by zero.</li>
+<li><strong>Check it</strong>　Exercise. For first gradient 2 and decays 0.9 and 0.999, m = 0.2 and v = 0.004. Correcting gives 2 and 4. With negligible stabilizer the parameter decreases by approximately one learning rate.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Start at zero with gradient −3 and learning rate 0.5. Compute one plain gradient step, then one bias-corrected Adam step from zero moments using Algorithm 1. Compare update sizes.</p>
 <p><strong>Scope</strong>　Fixed-step gradient descent is the classroom baseline. Adam also uses gradient history to adapt updates per coordinate.</p>
 </details>
@@ -3883,6 +3962,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

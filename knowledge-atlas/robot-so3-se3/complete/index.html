@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4059,11 +4117,13 @@
 <li>SE(3) 则把合法旋转和三维平移合成位姿，旋转与平移仍各有约束和单位。</li>
 </ol>
 <h3 id="_6">手算或追踪一个例子<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学绕 z 正轴按右手定则转 90°，R=[[0,-1,0],[1,0,0],[0,0,1]]。</li>
-<li>R 把 p=(1,2,3) m 变为 (-2,1,3) m。</li>
-<li>前后长度平方都为 14 m²，列互相正交且行列式为 1，符合纯旋转。</li>
+<li>教学绕 z 正轴按右手定则转 90°，R=[[0,-1,0],[1,0,0],[0,0,1]]。<br><span class="step-why">按列读矩阵，第一列说明 x 轴转向正 y，第二列说明 y 轴转向负 x，第三列说明 z 轴不动。</span></li>
+<li>R 把 p=(1,2,3) m 变为 (-2,1,3) m。<br><span class="step-why">第一行点乘得 0×1−1×2+0×3 = −2。第二行只保留原 x，第三行只保留原 z。</span></li>
+<li>前后长度平方都为 14 m²，列互相正交且行列式为 1，符合纯旋转。<br><span class="step-why">原长度平方为 1+4+9，新值为 4+1+9。再验正交及行列式为正，可排除拉伸与镜像。</span></li>
 </ol>
+</div>
 <h3 id="_7">用图理解<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="z 轴 90°旋转矩阵；窄屏可在图内横向滚动">
 <picture>
@@ -4139,11 +4199,13 @@
 <li>欧拉角还存在某些姿态下的万向锁；表示失去局部唯一性，不意味着物体少了物理自由度。</li>
 </ol>
 <h3 id="_12">手算或追踪一个例子<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学测试向量 p=(1,0,0) m，两次旋转都是正 90°。</li>
-<li>先 Rx 后 Rz：p 先不变，再变成 (0,1,0) m。</li>
-<li>先 Rz 后 Rx：p 先到 (0,1,0)，再到 (0,0,1) m，证明顺序改变结果。</li>
+<li>教学测试向量 p=(1,0,0) m，两次旋转都是正 90°。<br><span class="step-why">固定世界坐标轴来描述两次旋转。用正 x 方向作测试，便于辨认每转一次后向量与哪根轴重合。</span></li>
+<li>先 Rx 后 Rz：p 先不变，再变成 (0,1,0) m。<br><span class="step-why">绕自身所在的 x 轴转不改变向量。再按右手定则绕正 z 轴转 90°，正 x 就对准正 y。</span></li>
+<li>先 Rz 后 Rx：p 先到 (0,1,0)，再到 (0,0,1) m，证明顺序改变结果。<br><span class="step-why">先转到正 y 后，向量已垂直于 x 轴。此时再绕正 x 转 90°，正 y 就会被带到正 z。</span></li>
 </ol>
+</div>
 <h3 id="_13">用图理解<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="相同角度，不同次序；窄屏可在图内横向滚动">
 <picture>
@@ -4185,11 +4247,13 @@
 <li>q 与 -q 表示同一旋转；跨库还必须核对是否改用 scalar-last 顺序 (x,y,z,w)。</li>
 </ol>
 <h3 id="_18">手算或追踪一个例子<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学绕 z 转 90°，scalar-first q≈(0.707107,0,0,0.707107)。</li>
-<li>-q≈(-0.707107,0,0,-0.707107) 表示相同姿态。</li>
-<li>直接平均得到四个零，不能归一化为有效旋转；插值前应选择一致符号并使用旋转专用算法。</li>
+<li>教学绕 z 转 90°，scalar-first q≈(0.707107,0,0,0.707107)。<br><span class="step-why">先把 90° 对半得到 45°。首项取 cos45°，后三项是单位 z 轴乘 sin45°，所以只有首尾非零。</span></li>
+<li>-q≈(-0.707107,0,0,-0.707107) 表示相同姿态。<br><span class="step-why">绕同一轴再加 360°，半角就多 180°。正弦、余弦同时变号，物体的最终朝向却回到原处。</span></li>
+<li>直接平均得到四个零，不能归一化为有效旋转；插值前应选择一致符号并使用旋转专用算法。<br><span class="step-why">逐项加和全部抵消，向量长度为零。两者点积为负，先翻转第二个四元数的符号即可避免这次抵消。</span></li>
 </ol>
+</div>
 <h3 id="_19">用图理解<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="符号相反，旋转相同；窄屏可在图内横向滚动">
 <picture>
@@ -4262,11 +4326,13 @@
 <li>一阶矩阵 I+[φ]× 只是局部近似，一般不严格正交；累积后应使用指数映射等合法旋转更新。</li>
 </ol>
 <h3 id="_24">手算或追踪一个例子<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学 φ=(0,0,0.1) rad，旋转 p=(1,0) m。</li>
-<li>精确结果为 (cos0.1,sin0.1)≈(0.995004,0.0998334) m。</li>
-<li>一阶近似为 (1,0.1) m，长度 √1.01≈1.00499 m；它轻微拉长了向量。</li>
+<li>教学 φ=(0,0,0.1) rad，旋转 p=(1,0) m。<br><span class="step-why">旋转向量的长度给出角度，方向给出轴。只有 z 分量非零，故可在 xy 平面观察这一转动。</span></li>
+<li>精确结果为 (cos0.1,sin0.1)≈(0.995004,0.0998334) m。<br><span class="step-why">把旋转矩阵作用在正 x 单位方向上，读出它的第一列。三角函数以弧度为输入，不能当成 0.1 度。</span></li>
+<li>一阶近似为 (1,0.1) m，长度 √1.01≈1.00499 m；它轻微拉长了向量。<br><span class="step-why">用 1 代替余弦、0.1 代替正弦，漏掉了约 0.1²/2 的横向缩短量，因此近似结果略长。</span></li>
 </ol>
+</div>
 <h3 id="_25">用图理解<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="精确旋转与一阶近似；窄屏可在图内横向滚动">
 <picture>
@@ -4308,11 +4374,13 @@
 <li>几何插值只决定姿态路径，不自动满足机器人的速度、加速度和碰撞限制。</li>
 </ol>
 <h3 id="_30">手算或追踪一个例子<a class="headerlink" href="#_30" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学起点绕 z 为 0°、终点为 90°，时间从 0 到 1 s。</li>
-<li>中点 t=0.5 s 的旋转角为 45°，单位长测试向量变为 (0.707107,0.707107) m。</li>
-<li>若对两端矩阵直接平均，同一向量变成 (0.5,0.5) m，长度约 0.707107 m，不是纯旋转。</li>
+<li>教学起点绕 z 为 0°、终点为 90°，时间从 0 到 1 s。<br><span class="step-why">先算已走时间占总时间的比例。用同一根固定转轴和最短弧，才可直接用进度乘这段转角。</span></li>
+<li>中点 t=0.5 s 的旋转角为 45°，单位长测试向量变为 (0.707107,0.707107) m。<br><span class="step-why">已经走完一半时间，故转过 90°×0.5。初始正 x 向量的两个新分量正好是 cos45° 和 sin45°。</span></li>
+<li>若对两端矩阵直接平均，同一向量变成 (0.5,0.5) m，长度约 0.707107 m，不是纯旋转。<br><span class="step-why">把端点 (1,0) 和 (0,1) 逐项取均值得到弦的中点。它在圆内部，离圆心只有 √0.5 m。</span></li>
 </ol>
+</div>
 <h3 id="_31">用图理解<a class="headerlink" href="#_31" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="三时刻的单位长测试向量；窄屏可在图内横向滚动">
 <picture>
@@ -4465,6 +4533,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

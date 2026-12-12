@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3975,11 +4033,13 @@
 <li>成功率之外保留原始连续量，便于解释阈值附近结果及后续审计。</li>
 </ol>
 <h3 id="_7">手算或追踪一个例子<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：放置成功要求位置误差≤2 cm且已释放；三次误差为1、2.5、1.5 cm，释放标志[1,1,0]。</li>
-<li>逐次判定[1,0,0]；第三次虽位置达标但未释放。</li>
-<li>按预设定义成功1/3≈33.3%，不能只按位置宣称2/3。</li>
+<li>教学例：放置成功要求位置误差≤2 cm且已释放；三次误差为1、2.5、1.5 cm，释放标志[1,1,0]。<br><span class="step-why">先把厘米作为统一单位，用 2 cm 比较三次位置误差，得到位置通过标志 1、0、1。</span></li>
+<li>逐次判定[1,0,0]；第三次虽位置达标但未释放。<br><span class="step-why">把位置标志和释放标志按同一回合配对，分别算 1×1、0×1、1×0。</span></li>
+<li>按预设定义成功1/3≈33.3%，不能只按位置宣称2/3。<br><span class="step-why">分母是全部 3 次尝试，分子只计两条件同时满足的回合。少一个条件就改变了成功的定义。</span></li>
 </ol>
+</div>
 <h3 id="_8">用图理解<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="从原始量到成功判定；窄屏可在图内横向滚动">
 <picture>
@@ -4055,11 +4115,13 @@
 <li>报告时明确分类单位与规则，不能把多标签比例强行解释成分解总失败概率。</li>
 </ol>
 <h3 id="_13">手算或追踪一个例子<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：10个失败回合，首次失败分类为感知3、抓取5、搬运2。</li>
-<li>互斥计数3+5+2=10，比例为30%、50%、20%。</li>
-<li>若另记录7次出现超时，那是横跨阶段的附加标签，不能把7加进首次失败分母再归一化。</li>
+<li>教学例：10个失败回合，首次失败分类为感知3、抓取5、搬运2。<br><span class="step-why">每回合仅沿任务顺序找最早失败处。抓取失败后搬运也失败时，仍只给抓取记一次。</span></li>
+<li>互斥计数3+5+2=10，比例为30%、50%、20%。<br><span class="step-why">把每类计数除以失败回合总数。这里得到的是失败构成，无法由此直接推算全部尝试的抓取失败概率。</span></li>
+<li>若另记录7次出现超时，那是横跨阶段的附加标签，不能把7加进首次失败分母再归一化。<br><span class="step-why">同一个回合可能既超时又抓取失败。把超时单独做一列，才能避免同一回合被当成两次尝试。</span></li>
 </ol>
+</div>
 <h3 id="_14">用图理解<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="互斥首次失败的分布；窄屏可在图内横向滚动">
 <picture>
@@ -4127,11 +4189,14 @@
 <li>同时报告成功率与SPL，避免一个复合数字掩盖失败和低效率的区别。</li>
 </ol>
 <h3 id="_19">手算或追踪一个例子<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="metric-success-efficiency">
+<p><img alt="成功率与路径效率要联合解释 · 分步示意" src="../../../assets/step-scenes/metric-success-efficiency.gif" /></p>
 <ol>
-<li>教学两回合：都成功，参考长度均2 m，实际路径分别2 m和4 m。</li>
-<li>贡献分别1×2/2=1、1×2/4=0.5，平均SPL=0.75。</li>
-<li>成功率为100%，但SPL只有0.75，差异来自第二回合绕路。</li>
+<li>教学两回合：都成功，参考长度均2 m，实际路径分别2 m和4 m。<br><span class="step-why">为每个回合同时记下最短可行距离和实际距离，两条路径必须以相同的起点、终点和规则计算。</span></li>
+<li>贡献分别1×2/2=1、1×2/4=0.5，平均SPL=0.75。<br><span class="step-why">先求每回合的效率，再做等权平均，即 (1+0.5)/2。若先合并路程得到 4/6，就改变了回合权重。</span></li>
+<li>成功率为100%，但SPL只有0.75，差异来自第二回合绕路。<br><span class="step-why">将第二回合实际路径也改成 2 m，SPL 会升至 1。成功标志没有变化，隔离出的正好是绕路的代价。</span></li>
 </ol>
+</div>
 <h3 id="_20">用图理解<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="相同成功，不同路径贡献；窄屏可在图内横向滚动">
 <picture>
@@ -4199,11 +4264,13 @@
 <li>同时按任务截止时间统计超期率，把系统及时性与模型推理耗时区分。</li>
 </ol>
 <h3 id="_25">手算或追踪一个例子<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学5次端到端延迟[10,10,10,10,60] ms，截止时间20 ms。</li>
-<li>平均(40+60)/5=20 ms，但有1/5=20%命令超期。</li>
-<li>采用nearest-rank定义的p95取ceil(0.95×5)=5位，即60 ms；只有5个样本不能稳定估计真实尾部。</li>
+<li>教学5次端到端延迟[10,10,10,10,60] ms，截止时间20 ms。<br><span class="step-why">将一次完整命令视为一个样本，按从小到大排序。先标出哪些样本严格超过 20 ms。</span></li>
+<li>平均(40+60)/5=20 ms，但有1/5=20%命令超期。<br><span class="step-why">前四次各比截止时间早 10 ms，最后一次晚 40 ms。提前和延后在平均值中抵消，却不能抵消单次超时。</span></li>
+<li>采用nearest-rank定义的p95取ceil(0.95×5)=5位，即60 ms；只有5个样本不能稳定估计真实尾部。<br><span class="step-why">0.95×5=4.75，向上取整取第 5 个。此时 p95 恰好等于最大值，多测几次就可能显著改变它。</span></li>
 </ol>
+</div>
 <h3 id="_26">用图理解<a class="headerlink" href="#_26" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="四次快，一次慢；窄屏可在图内横向滚动">
 <picture>
@@ -4360,6 +4427,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

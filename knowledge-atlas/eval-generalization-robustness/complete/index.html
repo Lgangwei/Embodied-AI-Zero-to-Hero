@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3961,11 +4019,13 @@
 <li>多因素同时留出更困难，但失败来源也更难归因，应与单因素测试配合。</li>
 </ol>
 <h3 id="_6">手算或追踪一个例子<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学数据含对象A、B、C，每对象在两个房间各10回合。</li>
-<li>把对象C的20回合全部留出，可测试新对象；若只随机留出其中几帧，则C已出现在训练中。</li>
-<li>若测试只包含房间2里的C，则对象和场景因素可能纠缠，不能只称对象泛化。</li>
+<li>教学数据含对象A、B、C，每对象在两个房间各10回合。<br><span class="step-why">画一张三行两列的表，行是对象，列是房间，每格有 10 回合。先选定要考察的泛化轴。</span></li>
+<li>把对象C的20回合全部留出，可测试新对象；若只随机留出其中几帧，则C已出现在训练中。<br><span class="step-why">按对象划分要把 C 所在的整行移到测试集，2×10=20。按帧划分会让同一对象同时出现在两边。</span></li>
+<li>若测试只包含房间2里的C，则对象和场景因素可能纠缠，不能只称对象泛化。<br><span class="step-why">对每个房间都保留可比较的已见对象作为参照，再看 C 的差异。缺少交叉条件时，很难排除房间影响。</span></li>
 </ol>
+</div>
 <h3 id="_7">用图理解<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="对象留出不等于随机帧留出；窄屏可在图内横向滚动">
 <picture>
@@ -4037,11 +4097,13 @@
 <li>高维条件还存在组合空洞，所有单个变量在界内也不保证联合分布内。</li>
 </ol>
 <h3 id="_12">手算或追踪一个例子<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学训练质量范围[0.8,1.2] kg，其他条件固定。</li>
-<li>测试1.0 kg属于该质量范围内；1.5 kg在范围外，超出上界0.3 kg。</li>
-<li>应分别报告两组结果，而不是混成一个平均分后声称全面泛化。</li>
+<li>教学训练质量范围[0.8,1.2] kg，其他条件固定。<br><span class="step-why">先只改变质量，保持外观、控制器和评分规则一致，才能单独讨论质量这一轴的分布变化。</span></li>
+<li>测试1.0 kg属于该质量范围内；1.5 kg在范围外，超出上界0.3 kg。<br><span class="step-why">检查 0.8≤m≤1.2。第二个质量减去最近边界得到 1.5−1.2=0.3 kg，说明偏离训练范围的程度。</span></li>
+<li>应分别报告两组结果，而不是混成一个平均分后声称全面泛化。<br><span class="step-why">给区间内外各列成功次数和样本量。若区间内样本很多，合并均值可能掩盖区间外的失败。</span></li>
 </ol>
+</div>
 <h3 id="_13">用图理解<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="测试点相对训练范围的位置；窄屏可在图内横向滚动">
 <picture>
@@ -4118,11 +4180,13 @@
 <li>多个扰动同时出现可能有交互，单因素稳健不代表组合稳健。</li>
 </ol>
 <h3 id="_18">手算或追踪一个例子<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学每档10回合，延迟0、50、100 ms时成功分别9、8、4次。</li>
-<li>成功率为90%、80%、40%，最大下降出现在50到100 ms之间，下降40个百分点。</li>
-<li>这提示应调查该区间，但每档10回合仍有较大统计不确定性，不能宣称精确临界值。</li>
+<li>教学每档10回合，延迟0、50、100 ms时成功分别9、8、4次。<br><span class="step-why">横轴是人为设置的延迟，纵轴是相同任务定义下的成功率。各档都要把失败保留在分母里。</span></li>
+<li>成功率为90%、80%、40%，最大下降出现在50到100 ms之间，下降40个百分点。<br><span class="step-why">计算相邻点的差，前一段是 90−80=10，后一段是 80−40=40。这里比较的是百分点。</span></li>
+<li>这提示应调查该区间，但每档10回合仍有较大统计不确定性，不能宣称精确临界值。<br><span class="step-why">最陡的一段只把问题定位到一个区间。可在 75 ms 加测并增加独立回合，检查下降是否稳定。</span></li>
 </ol>
+</div>
 <h3 id="_19">用图理解<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="延迟增加时的教学成功率；窄屏可在图内横向滚动">
 <picture>
@@ -4194,11 +4258,13 @@
 <li>归一化统计量与模型选择也只能用训练或验证数据，测试数据应保持最终评估角色。</li>
 </ol>
 <h3 id="_24">手算或追踪一个例子<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学一条轨迹6帧，窗口长度3；窗口[1,2,3]和[2,3,4]共享2帧。</li>
-<li>若前者进训练、后者进测试，测试窗口2/3输入已出现。</li>
-<li>按整条episode分组后两个窗口只能进入同一集合，避免这类重叠泄漏。</li>
+<li>教学一条轨迹6帧，窗口长度3；窗口[1,2,3]和[2,3,4]共享2帧。<br><span class="step-why">把两个窗口写在同一条时间轴上，圈出共同的帧 2 和帧 3。相邻窗口会共享原始观测。</span></li>
+<li>若前者进训练、后者进测试，测试窗口2/3输入已出现。<br><span class="step-why">分母取测试窗口的 3 帧，分子取已在训练出现的 2 帧。即便样本编号不同，原始内容仍重复。</span></li>
+<li>按整条episode分组后两个窗口只能进入同一集合，避免这类重叠泄漏。<br><span class="step-why">先按轨迹分配训练集与测试集，再在各自内部生成滑动窗口。交换这两步的顺序就可能泄漏。</span></li>
 </ol>
+</div>
 <h3 id="_25">用图理解<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="不同窗口共享同一批帧；窄屏可在图内横向滚动">
 <picture>
@@ -4346,6 +4412,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

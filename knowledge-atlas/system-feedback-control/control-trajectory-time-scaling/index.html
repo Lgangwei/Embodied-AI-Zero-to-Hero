@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Trajectory time scaling</strong></p>
 <p>相同起终点可以慢慢经过，也可以突然跳转；控制器需要知道每一时刻应在哪里。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 1985 ↓</a>　<a href="../../../index_cn/#read-control-trajectory-time-scaling">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-control-trajectory-time-scaling">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学输入T=2 s，取t=0、0.5、1、1.5、2 s。</li>
-<li>对应s=0、0.25、0.5、0.75、1，位置为0、0.15625、0.5、0.84375、1 m。</li>
-<li>中点速度0.75 m/s；把T翻倍会把相同路径的各时刻速度减半。</li>
+<li>教学输入T=2 s，取t=0、0.5、1、1.5、2 s。<br><span class="step-why">用经过时间 t 除以总时长 T 就得到进度 s。这里每过半秒，进度增加四分之一。</span></li>
+<li>对应s=0、0.25、0.5、0.75、1，位置为0、0.15625、0.5、0.84375、1 m。<br><span class="step-why">第二个时刻代入 3 × 0.25² − 2 × 0.25³，得到 0.1875 − 0.03125 米。</span></li>
+<li>中点速度为 0.75 m/s。把 T 翻倍，沿相同路径在同一归一化进度处的速度减半。<br><span class="step-why">中点 s = 0.5，速度为 (3 − 1.5) ÷ 2。比较相同进度时，分子固定，时长加倍使速度减半。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3755,14 +3815,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　1985</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://doi.org/10.1177/027836498500400301">Time-Optimal Control of Robotic Manipulators Along Specified Paths ↗</a></p>
 <p><strong>原文看哪里</strong>　固定几何路径，观察执行器力矩上下限如何限制路径上的加减速切换。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　机械臂沿指定曲线行进，起止速度和各关节力矩范围已知。问题是沿曲线每一处该跑多快，才能按约束尽早到达终点。</li>
+<li><strong>表示与假设</strong>　用标量 s 表示沿路径的进度，关节角写成 q(s)。对时间求导后，关节速度等于路径切向量乘进度速度，关节加速度还含路径弯曲带来的项。</li>
+<li><strong>方法如何运作</strong>　在给定进度和速度处，把关节动力学代入力矩限制，求所有关节都允许的进度加速度区间。由起点向前推最大加速曲线，由终点反推可制动曲线，检查交点与速度边界。</li>
+<li><strong>动手验证</strong>　算例 · 用一维简化模型走 1 米，起止静止，加速与减速能力均为 1 m/s²。前半程加速、后半程减速，在 0.5 米处以 1 m/s 切换。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>保持同一归一化路径，把总时长从 2 s 缩到 1 s。在同一进度处比较速度与加速度各放大几倍，再标出要重新核对的执行器约束。</p></div>
 <p><strong>结论边界</strong>　本节时间缩放只比较快慢。证明时间最优还需给出动力学、约束与边界条件。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Fix the geometric path and inspect how actuator torque limits constrain switching between acceleration and deceleration.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　A manipulator must follow a fixed curve with given endpoint speeds and joint torque limits. How fast should it travel at each point to finish as early as the constraints allow?</li>
+<li><strong>Representation</strong>　Write the joint angles as q(s), with scalar s marking path progress. Differentiating gives joint velocity as the path tangent times progress speed. Acceleration includes a curvature term.</li>
+<li><strong>Method</strong>　At each progress and speed, insert the dynamics into the torque bounds and intersect the allowable accelerations. Integrate maximum acceleration forward and braking backward. Check intersections and velocity boundaries.</li>
+<li><strong>Check it</strong>　Example · For a simplified 1 m path, start and finish at rest with acceleration and braking magnitudes of 1 m/s². The two curves meet halfway at 1 m/s.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Keep the normalized path and shorten its duration from 2 s to 1 s. At equal path progress, calculate the speed and acceleration factors and list actuator limits to recheck.</p>
 <p><strong>Scope</strong>　The time-scaling exercise compares durations. A time-optimality claim requires dynamics, constraints and boundary conditions.</p>
 </details>
@@ -3878,6 +3956,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

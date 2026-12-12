@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4045,11 +4103,13 @@
 <li>地图分辨率与传感器遮挡会改变可通行判断，不能把离散地图当连续世界真值。</li>
 </ol>
 <h3 id="_6">手算或追踪一个例子<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学3×3地图用0表示空闲、1表示障碍、−1表示未知，中央格为1，右列未知。</li>
-<li>起点在左下；沿上方到右上会进入未知格，而不是一条已确认无障碍路线。</li>
-<li>若协议不允许未知，则该路线暂不可采用；需重新观测或选择已知区域。</li>
+<li>教学3×3地图用0表示空闲、1表示障碍、−1表示未知，中央格为1，右列未知。<br><span class="step-why">把地图逐格标成已知空闲、已知占据和未知。−1 是状态编码，不能用数值大小推断它最容易通过。</span></li>
+<li>起点在左下；沿上方到右上会进入未知格，而不是一条已确认无障碍路线。<br><span class="step-why">从左下往上，再沿顶行向右。即使绕开中央障碍，终点所在的右列仍没有可通行证据。</span></li>
+<li>若协议不允许未知，则该路线暂不可采用；需重新观测或选择已知区域。<br><span class="step-why">在禁止经过未知格的规则下，搜索只能扩展到值为 0 的格。新增观测把未知更新为空闲后才能重算路径。</span></li>
 </ol>
+</div>
 <h3 id="_7">用图理解<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="三种地图状态不要混合；窄屏可在图内横向滚动">
 <picture>
@@ -4125,11 +4185,13 @@
 <li>控制与规划需处理局部连续坐标和全局修正的关系，不能把坐标重置当物理瞬移。</li>
 </ol>
 <h3 id="_12">手算或追踪一个例子<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：每走1 m，轮式里程计把距离高估1%，真实走10 m。</li>
-<li>累计估计距离为10×1.01=10.1 m，误差0.1 m。</li>
-<li>地图观测修正到10 m意味着估计变化，不是机器人倒退了0.1 m。</li>
+<li>教学例：每走1 m，轮式里程计把距离高估1%，真实走10 m。<br><span class="step-why">每段都有同方向的比例偏差。先把高估 1% 写成测量值等于真值的 101%。</span></li>
+<li>累计估计距离为10×1.01=10.1 m，误差0.1 m。<br><span class="step-why">也可以逐米算，每米多计 0.01 m，十段累积成 0.10 m。系统偏差不会像独立零均值噪声那样抵消。</span></li>
+<li>地图观测修正到10 m意味着估计变化，不是机器人倒退了0.1 m。<br><span class="step-why">把物理位置和估计位置画成两条线。地图更新只把估计线拉回，轮子在该瞬间没有产生对应位移。</span></li>
 </ol>
+</div>
 <h3 id="_13">用图理解<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="平滑曲线也能逐渐偏离；窄屏可在图内横向滚动">
 <picture>
@@ -4216,11 +4278,13 @@
 <li>Nav2膨胀层还提供随距离衰减的代价；代价参数不是自动生成的安全认证。</li>
 </ol>
 <h3 id="_18">手算或追踪一个例子<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学圆车：半径0.3 m，门宽0.8 m，居中时每侧几何间隙(0.8−0.6)/2=0.1 m。</li>
-<li>若题设横向定位误差上界0.12 m，最坏一侧会多占0.12 m。</li>
-<li>0.1&lt;0.12，不能按该误差界保证通过；减速本身不会改变静态尺寸误差。</li>
+<li>教学圆车：半径0.3 m，门宽0.8 m，居中时每侧几何间隙(0.8−0.6)/2=0.1 m。<br><span class="step-why">机器人左右各伸出一个半径，先从门宽减去直径，再把剩余宽度平均分给两侧。</span></li>
+<li>若题设横向定位误差上界0.12 m，最坏一侧会多占0.12 m。<br><span class="step-why">假设整体向右偏到上界，左侧多出 0.12 m，右侧正好少掉同样的宽度。检查较小的那侧。</span></li>
+<li>0.1&lt;0.12，不能按该误差界保证通过；减速本身不会改变静态尺寸误差。<br><span class="step-why">右侧最坏余量为 0.10−0.12=−0.02 m。负号说明存在不通过的允许偏差，并不表示每次都会碰撞。</span></li>
 </ol>
+</div>
 <h3 id="_19">用图理解<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="门缝间隙与误差预算；窄屏可在图内横向滚动">
 <picture>
@@ -4284,11 +4348,13 @@
 <li>高层路线与底层碰撞监控应有明确仲裁，短期命令必须遵守更新鲜的危险信息。</li>
 </ol>
 <h3 id="_24">手算或追踪一个例子<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：全局计划走6 m走廊，行人于t=2 s进入前方0.5 m处。</li>
-<li>局部感知更新后停止命令覆盖原来的前进命令，而全局目标仍保持不变。</li>
-<li>若行人离开则恢复，否则达到等待预算后重规划；停止不是丢失原任务目标。</li>
+<li>教学例：全局计划走6 m走廊，行人于t=2 s进入前方0.5 m处。<br><span class="step-why">6 m 是全程规划长度，0.5 m 是此刻与行人的局部距离。两者描述不同问题，不能直接比大小决定速度。</span></li>
+<li>局部感知更新后停止命令覆盖原来的前进命令，而全局目标仍保持不变。<br><span class="step-why">分开记录全局目标、原计划和此时下发的动作。目标没改，但新观测让局部执行暂时覆盖原命令。</span></li>
+<li>若行人离开则恢复，否则达到等待预算后重规划；停止不是丢失原任务目标。<br><span class="step-why">把等待画成有两个出口的状态。观察到通道清空和等待超时会走向不同分支，都保留原任务意图。</span></li>
 </ol>
+</div>
 <h3 id="_25">用图理解<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="路线建议服从新鲜障碍信息；窄屏可在图内横向滚动">
 <picture>
@@ -4330,11 +4396,13 @@
 <li>真实制动受地面、负载与控制影响；本式是解释预算的简化模型，不是现场安全设定依据。</li>
 </ol>
 <h3 id="_30">手算或追踪一个例子<a class="headerlink" href="#_30" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：v=0.5 m/s，τ=0.2 s，a=1 m/s²。</li>
-<li>反应距离0.1 m，制动距离0.25/2=0.125 m，总计0.225 m。</li>
-<li>若障碍仅剩0.2 m，按这个理想模型也停不住，不能指望规划器更新更漂亮来弥补。</li>
+<li>教学例：v=0.5 m/s，τ=0.2 s，a=1 m/s²。<br><span class="step-why">把停车拆成尚未开始减速和匀减速至静止两段。τ 只属于第一段，a 取第二段减速度的正值。</span></li>
+<li>反应距离0.1 m，制动距离0.25/2=0.125 m，总计0.225 m。<br><span class="step-why">第一段用 vτ=0.5×0.2。第二段由末速平方 0=v²−2as 解出 s=v²/(2a)，再将两段相加。</span></li>
+<li>若障碍仅剩0.2 m，按这个理想模型也停不住，不能指望规划器更新更漂亮来弥补。<br><span class="step-why">可用距离减所需距离得到 −0.025 m。这只是理想算例的缺口，尚未考虑打滑、额外延迟和测距误差。</span></li>
 </ol>
+</div>
 <h3 id="_31">用图理解<a class="headerlink" href="#_31" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="停车距离由两段组成；窄屏可在图内横向滚动">
 <picture>
@@ -4483,6 +4551,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

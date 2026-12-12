@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Kinematic retargeting objective</strong></p>
 <p>人手与机器人手长度、关节数不同，复制角度未必复制抓取关系。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2025 ↓</a>　<a href="../../../index_cn/#read-dex-retarget-objective">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-dex-retarget-objective">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学标量代理：目标关节角1.2 rad，上一角0.4 rad，代价2(q−1.2)²+(q−0.4)²。</li>
-<li>求导令4(q−1.2)+2(q−0.4)=0，得q=5.6/6≈0.933 rad。</li>
-<li>解没有完全追到1.2，因为平滑正则牺牲部分目标精度；真实手需用FK而非该标量代理。</li>
+<li>教学标量代理：目标关节角1.2 rad，上一角0.4 rad，代价2(q−1.2)²+(q−0.4)²。<br><span class="step-why">q 是待求角度。第一项把它拉向人手目标，第二项把它拉向上帧。平方让正负偏差都产生代价。</span></li>
+<li>求导令4(q−1.2)+2(q−0.4)=0，得q=5.6/6≈0.933 rad。<br><span class="step-why">平方项求导时指数 2 乘到前面，展开得到 4q−4.8+2q−0.8=0。合并成 6q=5.6，二阶导数为 6，故为最小值。</span></li>
+<li>解没有完全追到1.2，因为平滑正则牺牲部分目标精度；真实手需用FK而非该标量代理。<br><span class="step-why">把解重写为 (2×1.2+1×0.4)/3，就能看出它更靠近权重大的一侧。真实指尖位置还取决于各关节如何联动。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3741,14 +3801,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2025</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/2505.24853">DexMachina: Functional Retargeting for Bimanual Dexterous Manipulation ↗</a></p>
 <p><strong>原文看哪里</strong>　从双手操作铰接物体的目标状态倒推。训练初期虚拟物体控制器提供帮助，帮助逐渐减弱，策略需要接管物体运动。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　双手打开铰接物体时，不同手型可能用不同指法达到同一开合角。DexMachina 把示范中的物体位姿和关节变化作为机器人要跟踪的任务目标。</li>
+<li><strong>表示与假设</strong>　先用运动学映射得到机器人关节和关键点参考，再按人手与物体表面的距离近似接触时刻与位置。这样策略既有运动线索，也知道哪些部位应当接触。</li>
+<li><strong>方法如何运作</strong>　训练初期由虚拟控制器带动物体靠近目标，强化学习策略练习跟随和接触。学习稳定后逐步降低辅助增益，使双手逐渐承担驱动物体的任务。</li>
+<li><strong>动手验证</strong>　练习 · 在仿真中关闭辅助并运行学到的策略。对照铰链目标角与实际角，若手指轨迹相似但铰链没转，指出任务在哪一步失败。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>为双手开盒列出指尖误差和盒盖角度误差。构造指尖轨迹接近示范、盒盖却没有转动的反例。</p></div>
 <p><strong>结论边界</strong>　功能重定向关注物体状态。评价时需要注明辅助是否仍在，以及实验是在仿真还是真机中进行。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Start with the target articulated-object state. Track the curriculum as virtual object controllers weaken and the policy takes over.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　Different hand shapes can open an articulated object to the same angle using different finger motions. DexMachina treats demonstrated object poses and joint motion as task references.</li>
+<li><strong>Representation</strong>　Kinematic retargeting gives reference robot joints and keypoints. Proximity between human hand links and the object surface approximates contact times and locations, supplying both motion and contact cues.</li>
+<li><strong>Method</strong>　Early in training, virtual controllers help move the object toward its target while a reinforcement learning policy practices following and making contact. As learning stabilizes, reduce assistance so the hands take over.</li>
+<li><strong>Check it</strong>　Exercise. Run the learned policy in simulation without assistance. Compare target and actual hinge angles. If the fingers follow the demonstration but the hinge stays still, identify which part of the task failed.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　For opening a box, list fingertip and lid-angle errors. Construct a case where fingertips follow the demonstration but the lid stays shut.</p>
 <p><strong>Scope</strong>　Functional tracking concerns object states. Report any remaining assistance and distinguish simulation from hardware.</p>
 </details>
@@ -3864,6 +3942,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

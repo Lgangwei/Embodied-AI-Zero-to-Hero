@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Proportional derivative control</strong></p>
 <p>只往目标拉容易冲过头；速度反馈让接近目标时也能产生制动作用。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2001 ↓</a>　<a href="../../../index_cn/#read-control-pd-damping">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-control-pd-damping">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学输入误差0.1 m、速度0.2 m/s，Kp=4 N/m、Kd=4 N·s/m。</li>
-<li>P项0.4 N，D项−0.8 N，合力−0.4 N。</li>
-<li>物体尚未到目标却已获得制动力；该理想模型ζ=1，不代表实际系统必无超调。</li>
+<li>教学输入误差0.1 m、速度0.2 m/s，Kp=4 N/m、Kd=4 N·s/m。<br><span class="step-why">目标静止时，物体向正向运动使正误差变小，因此阻尼项取与速度相反的方向。</span></li>
+<li>P项0.4 N，D项−0.8 N，合力−0.4 N。<br><span class="step-why">位置项是 4 × 0.1，速度项是 −4 × 0.2。后者绝对值更大，相加后合力向负向。</span></li>
+<li>物体尚未到目标却已获得制动力；该理想模型ζ=1，不代表实际系统必无超调。<br><span class="step-why">代入质量 1 千克，阻尼比为 4 ÷ (2 × √4) = 1，临界阻尼来自这组模型假设。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3741,14 +3801,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2001</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://doi.org/10.1016/S0967-0661%2801%2900062-4">The future of PID control ↗</a></p>
 <p><strong>原文看哪里</strong>　借这篇综述区分比例、积分和微分作用。画出参考输入与测量反馈两条通路，标出微分作用在哪个信号上。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　把小车目标位置记为 r，传感器读数记为 y。若只根据当前偏差 e = r − y 纠偏，恒定扰动下可能需要一直留着偏差才能提供补偿。</li>
+<li><strong>表示与假设</strong>　比例项按当前偏差出力，积分项按偏差累积量出力，微分项响应变化速度。先分别画出这三条信号，再看它们相加得到的控制请求。</li>
+<li><strong>方法如何运作</strong>　以微分只作用于测量的结构为例，把测量变化率取负后乘微分增益，再加到前两项。这样目标突然跳变时，微分项不会直接收到目标的尖峰。</li>
+<li><strong>动手验证</strong>　算例 · 令目标从 0 跳到 1，测量暂时保持 0。按相邻采样差计算，误差变化量是 1，测量变化量是 0，比较两种微分输入。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>固定目标与当前位置，将运动速度从 0.2 改为 −0.2 m/s。分别写出比例力和阻尼力，检查哪项随运动方向反转。</p></div>
 <p><strong>结论边界</strong>　本节用一维离散模型演示反馈。振荡与稳定范围还会受被控对象、采样周期和时延影响。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Use this review to separate proportional, integral and derivative action. Draw reference and feedback paths and mark which signal is differentiated.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　Let r be a cart’s target position and y its measured position. With only proportional feedback on e = r − y, a constant disturbance can require a persistent error to counteract it.</li>
+<li><strong>Representation</strong>　Proportional action uses current error, integral action accumulates it, and derivative action responds to a rate of change. Plot the three signals separately before adding them.</li>
+<li><strong>Method</strong>　In a derivative-on-measurement design, multiply the negative rate of y by the derivative gain and add it to the other terms. A setpoint step then produces no direct derivative kick.</li>
+<li><strong>Check it</strong>　Example · Step the target from 0 to 1 while the measurement stays at 0. The sampled error changes by 1 and the measurement changes by 0. Compare the two derivative inputs.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Fix the target and position. Reverse velocity from 0.2 to −0.2 m/s. Compute the proportional and damping forces separately. Which one reverses sign?</p>
 <p><strong>Scope</strong>　The lesson uses a scalar discrete model. The plant, sampling interval and delay affect oscillation and stability limits.</p>
 </details>
@@ -3864,6 +3942,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

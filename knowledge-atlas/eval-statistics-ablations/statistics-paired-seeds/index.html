@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Paired evaluation</strong></p>
 <p>方法A碰到容易场景、B碰到困难场景，直接比较平均值会混入任务难度。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2021 ↓</a>　<a href="../../../index_cn/#read-statistics-paired-seeds">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-statistics-paired-seeds">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学三组匹配任务得分：A=[0.2,0.5,0.8]，B=[0.3,0.6,0.9]。</li>
-<li>逐对B−A=[0.1,0.1,0.1]，平均改进0.1。</li>
-<li>三个点支持这三组的同向差异，但样本太少，不能据此宣布所有任务都提高0.1。</li>
+<li>教学三组匹配任务得分：A=[0.2,0.5,0.8]，B=[0.3,0.6,0.9]。<br><span class="step-why">每一列必须对应相同的任务条件或同一配对种子。先核对配对标识，不能按各自得分排序后凑对。</span></li>
+<li>逐对B−A=[0.1,0.1,0.1]，平均改进0.1。<br><span class="step-why">固定用 B 减 A，正数表示 B 更高。第一对是 0.3−0.2=0.1，三对差值之和 0.3 再除以 3。</span></li>
+<li>三个点支持这三组的同向差异，但样本太少，不能据此宣布所有任务都提高0.1。<br><span class="step-why">相同差值说明已观察的三对很一致。增加新任务和新种子，才能检验这个模式是否延续。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3760,14 +3820,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2021</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/2108.13264">Deep Reinforcement Learning at the Edge of the Statistical Precipice ↗</a></p>
 <p><strong>原文看哪里</strong>　先找每项任务运行了几次，再看分层自助法的区间、性能剖面和四分位均值如何补充单个平均分。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　强化学习的随机种子很少，平均分差多少才可信？保留每个任务每次独立运行的原始分数。</li>
+<li><strong>表示与假设</strong>　先把任务分数转到可比较的尺度。计算四分位均值时，去掉最低与最高各四分之一，再平均中间的一半。</li>
+<li><strong>方法如何运作</strong>　分层自助法在各任务内部有放回地重采样运行，反复重算汇总量，用这一分布估计区间。另画超过不同阈值的比例。</li>
+<li><strong>动手验证</strong>　练习把四个分数 1、2、3、100 的均值 26.5 与四分位均值 2.5 对照。再改变极端值，检查哪种统计量受影响。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>让两种方法共享初始化场景。先按场景计算差值，说明重采样时为什么要保留配对。</p></div>
 <p><strong>结论边界</strong>　跨任务汇总的置信区间与单任务二项成功率区间估计的对象不同。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Count runs per task. Inspect interval estimates from stratified bootstrapping, performance profiles and the interquartile mean alongside point scores.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　With few RL seeds, how reliable is a mean difference? Keep a score for each independent run on each task.</li>
+<li><strong>Representation</strong>　Put tasks on comparable score scales. For the interquartile mean, trim the bottom and top quarters and average the middle half.</li>
+<li><strong>Method</strong>　In a stratified bootstrap, resample runs within each task with replacement, recompute the aggregate and use its distribution for intervals. Also plot fractions exceeding score thresholds.</li>
+<li><strong>Check it</strong>　Exercise. For 1, 2, 3, 100, compare the mean of 26.5 with the interquartile mean of 2.5. Change the outlier and see which statistic moves.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Evaluate two methods on matched initial scenes. Compute within-scene differences and explain why resampling should preserve pairs.</p>
 <p><strong>Scope</strong>　Aggregate uncertainty across tasks and a binomial interval for one task estimate different quantities.</p>
 </details>
@@ -3884,6 +3962,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

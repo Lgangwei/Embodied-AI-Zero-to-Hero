@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3975,11 +4033,13 @@
 <li>先做大数相减再加小数，与先把小数加入大数，可能留下不同舍入误差；代数结合律不再逐位成立。</li>
 </ol>
 <h3 id="_7">手算或追踪一个例子<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学比较 float64 的 (10¹⁶+1)-10¹⁶ 与 (10¹⁶-10¹⁶)+1。</li>
-<li>第一种先把 10¹⁶+1 舍入为 10¹⁶，最后结果为 0。</li>
-<li>第二种先相减得到 0，再加 1 得到 1；实数运算下二者本应相等。</li>
+<li>教学比较 float64 的 (10¹⁶+1)-10¹⁶ 与 (10¹⁶-10¹⁶)+1。<br><span class="step-why">先按实数规则算出两个式子都等于 1，再逐个括号追踪浮点运算在哪一步偏离这个基准。</span></li>
+<li>第一种先把 10¹⁶+1 舍入为 10¹⁶，最后结果为 0。<br><span class="step-why">相邻可表示数是 10¹⁶ 和 10¹⁶+2。加 1 落在正中，默认舍入到尾数最低位为偶数的前者。</span></li>
+<li>第二种先相减得到 0，再加 1 得到 1；实数运算下二者本应相等。<br><span class="step-why">把两个相同的大数先抵消，剩下的 1 可精确存储。改变的是中间数的大小和舍入机会。</span></li>
 </ol>
+</div>
 <h3 id="_8">用图理解<a class="headerlink" href="#_8" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="两种顺序留下不同结果；窄屏可在图内横向滚动">
 <picture>
@@ -4043,11 +4103,13 @@
 <li>减小 h 可降低截断误差，但浮点计算两个相近函数值的相减会放大舍入影响，因此不能无限减小。</li>
 </ol>
 <h3 id="_13">手算或追踪一个例子<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学输入 x=1，真实导数为 2，分别取 h=0.1、0.01、0.001。</li>
-<li>对应差分为 2.1、2.01、2.001。</li>
-<li>误差依次为 0.1、0.01、0.001；这是忽略舍入时的趋势，不保证任意小 h 都更准。</li>
+<li>教学输入 x=1，真实导数为 2，分别取 h=0.1、0.01、0.001。<br><span class="step-why">先用解析导数 2x 在 x = 1 处得到 2，作为参照。再逐次缩小两个采样点间的距离 h。</span></li>
+<li>对应差分为 2.1、2.01、2.001。<br><span class="step-why">展开 (1+h)²−1 = 2h+h²，再除以 h 得 2+h。分别加上三个步长即可复算这些数。</span></li>
+<li>误差依次为 0.1、0.01、0.001；这是忽略舍入时的趋势，不保证任意小 h 都更准。<br><span class="step-why">用近似值减去 2，刚好剩 h。若 h 小到使 1+h 被舍入成 1，差分的分子反而会变为零。</span></li>
 </ol>
+</div>
 <h3 id="_14">用图理解<a class="headerlink" href="#_14" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="有限步长使差分偏离导数；窄屏可在图内横向滚动">
 <picture>
@@ -4129,19 +4191,22 @@
 <li>离散稳定要求 |1-4h|&lt;1，即 0&lt;h&lt;0.5 s；这比连续稳定多了步长限制。</li>
 </ol>
 <h3 id="_19">手算或追踪一个例子<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="" markdown="block">
 <ol>
-<li>教学 x0=1 m；h=0.1 s 时每步乘 0.6，前三步为 0.6、0.36、0.216 m。</li>
-<li>h=0.6 s 时每步乘 -1.4，前三步为 -1.4、1.96、-2.744 m。</li>
-<li>第二组符号交替且绝对值增长，属于离散数值发散，不是连续方程的真实衰减。</li>
+<li>教学 x0=1 m；h=0.1 s 时每步乘 0.6，前三步为 0.6、0.36、0.216 m。<br><span class="step-why">一步更新为旧值加上当前斜率乘步长。代入 h = 0.1，倍率 1−4×0.1 = 0.6，后续反复乘它。</span></li>
+<li>h=0.6 s 时每步乘 -1.4，前三步为 -1.4、1.96、-2.744 m。<br><span class="step-why">换成 0.6 s，倍率变为 1−2.4 = −1.4。第二步负负得正，第三步再乘负数便翻回负值。</span></li>
+<li>第二组符号交替且绝对值增长，属于离散数值发散，不是连续方程的真实衰减。<br><span class="step-why">负号让方向交替，倍率绝对值 1.4 让幅度增大。连续解 exp(−4t) 始终为正并趋近零。</span></li>
 </ol>
+</div>
 <h3 id="_20">用图理解<a class="headerlink" href="#_20" title="Permanent link">&para;</a></h3>
-<p><figure class="atlas-visual" tabindex="0" aria-label="步长改变离散误差传播；窄屏可在图内横向滚动">
+<figure class="atlas-visual" tabindex="0" aria-label="步长改变离散误差传播；窄屏可在图内横向滚动">
 <picture>
 <source media="(max-width: 600px)" srcset="../../../assets/knowledge-atlas/numerical-euler-stability-mobile.svg">
 <img src="../../../assets/knowledge-atlas/numerical-euler-stability.svg" alt="步长改变离散误差传播：教学示意，非实测；连线仅连接更新序号，不代表相同物理时间。" loading="lazy">
-</picture></p>
+</picture>
 <figcaption>教学示意，非实测；连线仅连接更新序号，不代表相同物理时间。</figcaption>
 </figure>
+
 <div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;步长改变离散误差传播&quot;,&quot;caption&quot;:&quot;教学示意，非实测；连线仅连接更新序号，不代表相同物理时间。&quot;,&quot;x_label&quot;:&quot;更新次数 (次)&quot;,&quot;y_label&quot;:&quot;状态 x (m)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;h=0.1 s&quot;,&quot;points&quot;:[[0,1],[1,0.6],[2,0.36],[3,0.216]]},{&quot;label&quot;:&quot;h=0.6 s&quot;,&quot;points&quot;:[[0,1],[1,-1.4],[2,1.96],[3,-2.744]]}]}"></div>
 
 <ul>
@@ -4229,11 +4294,13 @@
 <li>弱方向不再无限放大，但实际末端速度会偏离请求；阻尼不能创造缺失的运动方向。</li>
 </ol>
 <h3 id="_25">手算或追踪一个例子<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学 J=diag(1,0.01) m/rad，请求 v=(0.1,0.1) m/s。</li>
-<li>普通逆解给 q̇=(0.1,10) rad/s；取 λ=0.1 m/rad，阻尼解约为 (0.09901,0.09901) rad/s。</li>
-<li>实际 v≈(0.09901,0.0009901) m/s；第二方向速度被显著牺牲，需报告残差。</li>
+<li>教学 J=diag(1,0.01) m/rad，请求 v=(0.1,0.1) m/s。<br><span class="step-why">对角形式把两个方向分开。第二个关节每转 1 rad 只能贡献 0.01 m，完成同样位移更费关节运动。</span></li>
+<li>普通逆解给 q̇=(0.1,10) rad/s；取 λ=0.1 m/rad，阻尼解约为 (0.09901,0.09901) rad/s。<br><span class="step-why">第二项的 0.1/0.01 加阻尼后改算为 0.1×0.01/(0.01²+0.1²)。</span></li>
+<li>实际 v≈(0.09901,0.0009901) m/s；第二方向速度被显著牺牲，需报告残差。<br><span class="step-why">把关节速度乘回 J，第二项变为 0.01×0.09901。请求减实际，仍差约 0.09901 m/s。</span></li>
 </ol>
+</div>
 <h3 id="_26">用图理解<a class="headerlink" href="#_26" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="弱方向关节速度被限制；窄屏可在图内横向滚动">
 <picture>
@@ -4378,6 +4445,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

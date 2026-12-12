@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3961,11 +4019,13 @@
 <li>复现从回执恢复输入条件，再检查产物，而不是凭记忆挑一个相似设置。</li>
 </ol>
 <h3 id="_6">手算或追踪一个例子<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学运行 A 用数据 D1、配置 dt=0.02 s、模型 M1，记录 8/10 次成功。</li>
-<li>另一运行 B 只把数据改为 D2，得到 9/10；两者需使用不同 run_id。</li>
-<li>差异只能表明两个条件不同的结果，不能单凭 80% 与 90% 宣布算法改进。</li>
+<li>教学运行 A 用数据 D1、配置 dt=0.02 s、模型 M1，记录 8/10 次成功。<br><span class="step-why">把数据版本、时间步长、模型和成功次数放在同一条记录里，才能从结果倒查实验条件。</span></li>
+<li>另一运行 B 只把数据改为 D2，得到 9/10；两者需使用不同 run_id。<br><span class="step-why">新数据可能改变样本难度。给 B 单独的编号，就能保留 A 的原始条件，不会覆盖已有记录。</span></li>
+<li>差异只能表明两个条件不同的结果，不能单凭 80% 与 90% 宣布算法改进。<br><span class="step-why">9−8 只多成功一次，且数据已经改变。要比较算法，应先让两种算法运行在同一组测试任务上。</span></li>
 </ol>
+</div>
 <h3 id="_7">用图理解<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="两个结果对应两套条件；窄屏可在图内横向滚动">
 <picture>
@@ -4007,11 +4067,13 @@
 <li>同时记录生成器类型、库版本和调用方案；多线程、设备算子仍可能带来非确定性。</li>
 </ol>
 <h3 id="_12">手算或追踪一个例子<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学序列假定为 [0.2,0.8,0.4]，不是任何具体 seed 的实测输出。</li>
-<li>程序 A 直接取前两项作目标，得到 [0.2,0.8]；程序 B 先取一项作日志示例。</li>
-<li>B 的目标变成 [0.8,0.4]；相同初始状态不能抵消调用次数变化。</li>
+<li>教学序列假定为 [0.2,0.8,0.4]，不是任何具体 seed 的实测输出。<br><span class="step-why">把随机数想成一串依次领取的号码，先标出读取指针在第一项，便于追踪每次调用。</span></li>
+<li>程序 A 直接取前两项作目标，得到 [0.2,0.8]；程序 B 先取一项作日志示例。<br><span class="step-why">A 把 0.2 留作第一个目标，B 却把它用于日志。两者分歧就发生在第一次领取之后。</span></li>
+<li>B 的目标变成 [0.8,0.4]；相同初始状态不能抵消调用次数变化。<br><span class="step-why">日志已让指针移至第二项，所以 B 从 0.8 开始。把日志与任务分用独立随机流可避免这种干扰。</span></li>
 </ol>
+</div>
 <h3 id="_13">用图理解<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="一次额外调用让序列错位；窄屏可在图内横向滚动">
 <picture>
@@ -4053,11 +4115,13 @@
 <li>读取前核对清单，可发现传输损坏或版本混用；摘要不能验证标签质量或数据授权。</li>
 </ol>
 <h3 id="_18">手算或追踪一个例子<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学文件 A 含字节 abc，文件 B 含 abcd，两者文件名都可叫 data.txt。</li>
-<li>比较长度分别为 3 与 4 字节，随后比较 SHA-256 摘要，会得到不同身份。</li>
-<li>把 A 改名而不改字节，其摘要保持不变；路径变化不等于内容变化。</li>
+<li>教学文件 A 含字节 abc，文件 B 含 abcd，两者文件名都可叫 data.txt。<br><span class="step-why">先把文件名与文件内容分开，在本例里每个英文字母占一个字节，末尾没有换行。</span></li>
+<li>比较长度分别为 3 与 4 字节，随后比较 SHA-256 摘要，会得到不同身份。<br><span class="step-why">B 比 A 多了字节 d，长度已能发现差异。即使两个文件等长，也可继续用摘要检查内容是否改变。</span></li>
+<li>把 A 改名而不改字节，其摘要保持不变；路径变化不等于内容变化。<br><span class="step-why">摘要计算只输入文件字节。改名后重新读取相同字节，算法处理的输入序列没有改变。</span></li>
 </ol>
+</div>
 <h3 id="_19">用图理解<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="名称、字节与身份是三件事；窄屏可在图内横向滚动">
 <picture>
@@ -4099,11 +4163,13 @@
 <li>把容差绑定任务尺度，并检查形状和有限性；数值接近不能代替任务成功判定。</li>
 </ol>
 <h3 id="_24">手算或追踪一个例子<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学参考位置 b=1.000 m，复现 a=1.001 m；设 atol=0.0005 m，rtol=0.001。</li>
-<li>允许误差为 0.0005+0.001×1=0.0015 m，实际误差 0.001 m，故通过。</li>
-<li>若 b=0 m、a=0.001 m，相同设置只允许 0.0005 m，故拒绝。</li>
+<li>教学参考位置 b=1.000 m，复现 a=1.001 m；设 atol=0.0005 m，rtol=0.001。<br><span class="step-why">把绝对容差换成 0.5 mm，便于理解允许的固定误差。相对容差 0.001 表示参考量的千分之一。</span></li>
+<li>允许误差为 0.0005+0.001×1=0.0015 m，实际误差 0.001 m，故通过。<br><span class="step-why">相对项是 1 mm，加上固定的 0.5 mm，共允许 1.5 mm。两位置只差 1 mm，仍在范围内。</span></li>
+<li>若 b=0 m、a=0.001 m，相同设置只允许 0.0005 m，故拒绝。<br><span class="step-why">参考值归零时，相对项也归零。误差仍是 1 mm，却只剩 0.5 mm 的固定额度。</span></li>
 </ol>
+</div>
 <h3 id="_25">用图理解<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="同样误差，不同参考尺度；窄屏可在图内横向滚动">
 <picture>
@@ -4252,6 +4318,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

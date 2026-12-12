@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3948,11 +4006,14 @@
 <li>沿 axis=0 求均值消去时间，留下每个关节的平均角度；沿 axis=1 则混合不同关节，回答另一个问题。</li>
 </ol>
 <h3 id="_4">手算或追踪一个例子<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="numpy-axis-semantics">
+<p><img alt="先给每根轴命名，再看 shape · 分步示意" src="../../../assets/step-scenes/numpy-axis-semantics.gif" /></p>
 <ol>
-<li>教学输入 q=[[0,1],[1,2],[2,3]] rad，行对应 t=0、1、2 s。</li>
-<li>时间均值分别为 (0+1+2)/3=1、(1+2+3)/3=2 rad。</li>
-<li>结果 shape=(2,)，不是 (3,)；若得到 [0.5,1.5,2.5]，说明平均了关节轴。</li>
+<li>教学输入 q=[[0,1],[1,2],[2,3]] rad，行对应 t=0、1、2 s。<br><span class="step-why">先在表左边写三个时刻，在上方写两个关节名，确定每列记录同一个关节。</span></li>
+<li>时间均值分别为 (0+1+2)/3=1、(1+2+3)/3=2 rad。<br><span class="step-why">沿时间轴取均值就是固定关节编号，把该列三个读数相加，再除以时刻数 3。</span></li>
+<li>结果 shape=(2,)，不是 (3,)；若得到 [0.5,1.5,2.5]，说明平均了关节轴。<br><span class="step-why">划掉被平均的时间轴，只剩两个关节。若首项是 0.5，说明算了首行的 (0+1)/2。</span></li>
 </ol>
+</div>
 <h3 id="_5">用图理解<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="行是时间，列是关节；窄屏可在图内横向滚动">
 <picture>
@@ -4024,11 +4085,13 @@
 <li>(2,1) 减 (2,) 会得到 (2,2)，因此计算成功并不证明形状合同正确。</li>
 </ol>
 <h3 id="_10">手算或追踪一个例子<a class="headerlink" href="#_10" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学输入 q=[[1,2],[3,4]] rad，b=[1,1] rad。</li>
-<li>逐行相减得到 [[0,1],[2,3]] rad。</li>
-<li>若把 [1,3] 误写为列向量，再减 [1,1]，则得到 [[0,0],[2,2]]，并非长度为 2 的逐项差。</li>
+<li>教学输入 q=[[1,2],[3,4]] rad，b=[1,1] rad。<br><span class="step-why">把 b 的两个数分别标成关节 1 和关节 2 的偏置。同一关节在每个时刻都减同一项。</span></li>
+<li>逐行相减得到 [[0,1],[2,3]] rad。<br><span class="step-why">广播将 b 对齐到最后一轴。第二行分别算 3−1 和 4−1，所以得到 (2,3)。</span></li>
+<li>若把 [1,3] 误写为列向量，再减 [1,1]，则得到 [[0,0],[2,2]]，并非长度为 2 的逐项差。<br><span class="step-why">一维偏置的形状为 (2,)，广播时按 (1,2) 对齐，与 (2,1) 的列向量一起扩展为 (2,2)。</span></li>
 </ol>
+</div>
 <h3 id="_11">用图理解<a class="headerlink" href="#_11" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="共享零位后的两帧角度；窄屏可在图内横向滚动">
 <picture>
@@ -4095,11 +4158,13 @@
 <li>先转为合适的浮点类型，再乘比例因子，并把无效深度按协议单独标记。</li>
 </ol>
 <h3 id="_16">手算或追踪一个例子<a class="headerlink" href="#_16" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学输入 depth=[500,1000,1500]，dtype=uint16，单位 mm。</li>
-<li>转浮点并乘 0.001，得到 [0.5,1.0,1.5] m。</li>
-<li>只执行 astype(float32) 仍得到 [500,1000,1500]；若误标为 m，距离将放大 1000 倍。</li>
+<li>教学输入 depth=[500,1000,1500]，dtype=uint16，单位 mm。<br><span class="step-why">uint16 只规定用 16 位无符号整数存值。读数代表毫米，还要从传感器说明里确认。</span></li>
+<li>转浮点并乘 0.001，得到 [0.5,1.0,1.5] m。<br><span class="step-why">1 m 等于 1000 mm，每个读数都除以 1000。用浮点保存结果就能保留 500 mm 对应的半米。</span></li>
+<li>只执行 astype(float32) 仍得到 [500,1000,1500]；若误标为 m，距离将放大 1000 倍。<br><span class="step-why">类型转换只改变数的存储形式。拿首项核对，500 m 除以实际的 0.5 m 就是 1000。</span></li>
 </ol>
+</div>
 <h3 id="_17">用图理解<a class="headerlink" href="#_17" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="换算后的有效深度；窄屏可在图内横向滚动">
 <picture>
@@ -4167,11 +4232,13 @@
 <li>需要保留原始观测时显式 copy，并通过内存共享检查或回归测试确认边界。</li>
 </ol>
 <h3 id="_22">手算或追踪一个例子<a class="headerlink" href="#_22" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>先执行 import numpy as np；教学输入 a=np.array([1,2,3])，令 v=a[:2]，另令 c=a[:2].copy()。这里 a 是 ndarray，不是 Python list。</li>
-<li>执行 v[0]=9，会使 a 的元素变为 [9,2,3]；c 仍为 [1,2]。</li>
-<li>再执行 c[1]=8，只改变 c 的元素为 [1,8]，a 保持 [9,2,3]。</li>
+<li>先执行 import numpy as np；教学输入 a=np.array([1,2,3])，令 v=a[:2]，另令 c=a[:2].copy()。这里 a 是 ndarray，不是 Python list。<br><span class="step-why">切片上界 2 不包含在内，所以两次都选下标 0、1。只有加了 copy 的那份另占存储。</span></li>
+<li>执行 v[0]=9，会使 a 的元素变为 [9,2,3]；c 仍为 [1,2]。<br><span class="step-why">把 v 的第一个位置连到 a 的第一个位置。两处指向同一数据，写入一次，两边都看得到。</span></li>
+<li>再执行 c[1]=8，只改变 c 的元素为 [1,8]，a 保持 [9,2,3]。<br><span class="step-why">c 在修改前已复制了两个数。现在修改它的第二个数，沿存储关系找不到通往 a 的写入路径。</span></li>
 </ol>
+</div>
 <h3 id="_23">用图理解<a class="headerlink" href="#_23" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="最后状态不同，源于所有权；窄屏可在图内横向滚动">
 <picture>
@@ -4294,6 +4361,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

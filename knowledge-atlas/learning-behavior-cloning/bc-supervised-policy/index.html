@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Behavior cloning objective</strong></p>
 <p>演示者已经给出在某个观测下做什么，行为克隆学习从观测预测这些动作。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2011 ↓</a>　<a href="../../../index_cn/#read-bc-supervised-policy">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-bc-supervised-policy">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学同一观测附近的三个一维位移动作为0.01、0.02、0.03 m，模型只能输出一个常数。</li>
-<li>MSE最优常数是均值0.02 m。</li>
-<li>残差平方平均为(0.0001+0+0.0001)/3≈0.0000667 m²；这是离线拟合而非抓取成功率。</li>
+<li>教学同一观测附近的三个一维位移动作为0.01、0.02、0.03 m，模型只能输出一个常数。<br><span class="step-why">把这三条样本看成模型无法区分的情形，于是只能用一个数同时接近三个标签。</span></li>
+<li>MSE最优常数是均值0.02 m。<br><span class="step-why">把常数设为 c。平方损失取极小值时，三个有符号偏差之和为零，即 3c＝0.06。</span></li>
+<li>残差平方平均为(0.0001+0+0.0001)/3≈0.0000667 m²；这是离线拟合而非抓取成功率。<br><span class="step-why">用 0.02 依次减三个标签得到 0.01、0、−0.01，先分别平方再平均，才能保留偏差大小。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3745,14 +3805,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2011</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://proceedings.mlr.press/v15/ross11a.html">A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning ↗</a></p>
 <p><strong>原文看哪里</strong>　对照独立示范上的监督学习和 DAgger 的伪代码，标记谁访问状态、谁提供标签、下一轮使用哪些样本。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　只在专家走过的位置学转向，机器人稍微偏离路线就可能遇到没见过的状态。DAgger 要为学习者自己会遇到的状态补上正确动作。</li>
+<li><strong>表示与假设</strong>　每轮先用当前策略采集轨迹，早期可按概率让专家接管。记下访问的状态，逐一询问专家在该处会做什么。</li>
+<li><strong>方法如何运作</strong>　把这些状态与专家给的动作配成样本，合入历轮数据再训练。若当时是学习者向左打错方向，监督标签仍应是专家给出的纠正动作。</li>
+<li><strong>动手验证</strong>　练习 · 在仿真中让车从偏右的位置出发，撤去专家帮助。比较首轮和聚合多轮后的策略需要几步回到中心线，同时记录未能回正的次数。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>用三条示范解出常数策略的平方损失最优值，另列部署时能访问、训练表里却没有的观测。</p></div>
 <p><strong>结论边界</strong>　论文分析依赖专家可查询等条件。采集到偏离轨迹但没有可靠纠正标签时，数据聚合本身无法补齐监督。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Compare supervised learning on fixed demonstrations with DAgger pseudocode. Mark who visits states, who labels them and what trains the next policy.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　A steering policy fitted only on expert paths may encounter unfamiliar states as soon as it drifts. DAgger seeks expert actions for states the learner actually visits.</li>
+<li><strong>Representation</strong>　Collect trajectories with the current policy, optionally mixing in expert control early on. For each visited state, ask the expert which action it would take there.</li>
+<li><strong>Method</strong>　Pair the states with the expert’s actions and retrain on the union of all rounds. If the learner mistakenly steered left, use the expert’s corrective action as the label.</li>
+<li><strong>Check it</strong>　Exercise. Start the simulated vehicle right of center with no expert help. Compare the initial and aggregated policies on steps to recover and how often recovery fails.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Fit a constant policy by squared error on three demonstrations. Name a deployment observation missing from that training table.</p>
 <p><strong>Scope</strong>　The analysis assumes access to expert labels. Merely collecting off-course trajectories cannot supply missing corrections.</p>
 </details>
@@ -3868,6 +3946,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

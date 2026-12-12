@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Joint and self-collision feasibility</strong></p>
 <p>模仿得像但两根机器人手指互相穿过，不是有效控制目标。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2025 ↓</a>　<a href="../../../index_cn/#read-dex-constraint-projection">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-dex-constraint-projection">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：目标角为[1.4,−0.2] rad，两关节范围均[0,1] rad。</li>
-<li>逐项截断得[1,0]，平方角误差为0.4²+0.2²=0.20 rad²。</li>
-<li>即使两角都合法，仍必须运行几何检查；区间内也可能手指相撞。</li>
+<li>教学例：目标角为[1.4,−0.2] rad，两关节范围均[0,1] rad。<br><span class="step-why">在纸上画出第一象限的单位正方形，横纵坐标分别为两关节角。目标点在右下方，超出两条边。</span></li>
+<li>逐项截断得[1,0]，平方角误差为0.4²+0.2²=0.20 rad²。<br><span class="step-why">分别选择最近边界。第一维从 1.4 减少 0.4，第二维从 −0.2 增加 0.2。平方相加就消除了方向符号。</span></li>
+<li>即使两角都合法，仍必须运行几何检查；区间内也可能手指相撞。<br><span class="step-why">方框只表达独立角度限制。若两个关节的组合会使指节相交，可行区域还要从方框里扣掉这些点。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3740,14 +3800,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2025</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/2511.09484">SPIDER: Scalable Physics-Informed Dexterous Retargeting ↗</a></p>
 <p><strong>原文看哪里</strong>　在流程图中分开人类运动给出的任务参考和采样求解器产生的机器人轨迹。找出物理约束在哪一步影响候选。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　人手示范记录了手和物体怎样运动，通常缺少机器人该施加的控制量。SPIDER 保留示范的物体运动目标与接触意图，求出适合目标机器人的控制序列。</li>
+<li><strong>表示与假设</strong>　先用运动学重定向得到初值，再围绕当前控制序列采样多组扰动。在物理仿真里逐条推进，检查候选会让机器人和物体实际走到哪里。</li>
+<li><strong>方法如何运作</strong>　根据仿真轨迹与参考的偏差更新候选，逐步缩小搜索范围。早期可用虚拟约束维持预期的相对接触关系，随求解推进逐渐放松，让真实接触动力学接管。</li>
+<li><strong>动手验证</strong>　练习 · 撤去虚拟引导，在仿真里回放求得的控制序列。逐帧比较物体高度与指尖滑移，找出首次失去支撑的时刻。若要在扰动后主动纠偏，还要另测反馈策略。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>给两条几何误差相近的轨迹增加接触与物体跟踪检查。找出第一帧穿透、滑移或丢失接触的位置。</p></div>
 <p><strong>结论边界</strong>　物理求解生成的轨迹和可根据新观测纠错的部署策略是两类输出。还要单独检查执行偏差。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Separate the task reference from human motion and the robot trajectory produced by sampling. Locate where physics changes the candidates.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　Human demonstrations record hand and object motion but often lack robot commands. SPIDER retains the object motion and intended contacts as references and searches for a control sequence for the target robot.</li>
+<li><strong>Representation</strong>　Start with a kinematic retargeting estimate and sample perturbations around the current control sequence. Roll out each candidate in a physics simulator to see where the robot and object actually move.</li>
+<li><strong>Method</strong>　Use tracking costs from the rollouts to refine the controls and narrow the sampling range. Virtual constraints can initially guide relative contacts. Relax them during optimization so simulated contact dynamics take over.</li>
+<li><strong>Check it</strong>　Exercise. Replay the optimized controls in simulation without virtual guidance. Compare object height and fingertip slip frame by frame to locate the first loss of support. Test a feedback policy separately for recovery from disturbances.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Check contact and object tracking on two trajectories with similar geometric error. Identify the first penetration, slip or lost contact.</p>
 <p><strong>Scope</strong>　A physics-based trajectory and a feedback policy are different outputs. Execution errors need their own evaluation.</p>
 </details>
@@ -3864,6 +3942,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

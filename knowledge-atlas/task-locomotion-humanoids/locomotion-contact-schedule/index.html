@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +553,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -676,10 +734,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -697,8 +755,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3597,7 +3655,7 @@
   <a href="#6" class="md-nav__link">
     <span class="md-ellipsis">
       
-        6 · 带着问题读论文
+        6 · 课后延伸，原理在论文里怎样用
       
     </span>
   </a>
@@ -3654,7 +3712,7 @@
 <p><strong>Hybrid contact phases</strong></p>
 <p>脚在空中和脚踩地时，能施加的力与运动规律不同。</p>
 </div>
-<p><a href="#lesson-paper">范式论文 · 2019 ↓</a>　<a href="../../../index_cn/#read-locomotion-contact-schedule">本节在知识地图中的位置</a></p>
+<p><a href="#lesson-example">跟着算一遍</a>　<a href="#lesson-diagram">看图解</a>　<a href="#lesson-self-check">独立自测</a>　<a href="#lesson-paper">课后论文</a>　<a href="../../../index_cn/#read-locomotion-contact-schedule">地图定位</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3674,11 +3732,13 @@
 <p><a id="lesson-example"></a></p>
 <section class="study-section ">
 <h2 id="2">2 · 跟着例子算一遍<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学周期1 s：左脚0–0.6 s支撑，右脚0.4–1 s支撑。</li>
-<li>0.4–0.6 s两脚都支撑，重叠0.2 s；0–0.4 s只有左脚支撑。</li>
-<li>若右脚实际0.7 s才接触，而左脚仍0.6 s离地，会出现0.1 s无支撑间隙。</li>
+<li>教学周期1 s：左脚0–0.6 s支撑，右脚0.4–1 s支撑。<br><span class="step-why">在同一条秒刻度上画两条色带，涂色表示对应脚处于支撑状态，空白表示摆动。</span></li>
+<li>0.4–0.6 s两脚都支撑，重叠0.2 s；0–0.4 s只有左脚支撑。<br><span class="step-why">重叠从两个起点中较晚的 0.4 开始，到终点中较早的 0.6 结束。相减就是双支撑时长。</span></li>
+<li>若右脚实际0.7 s才接触，而左脚仍0.6 s离地，会出现0.1 s无支撑间隙。<br><span class="step-why">把右脚色带起点后移到 0.7。两条色带间留下 0.7−0.6 秒空白，这段不能继续套用有脚支撑的模型。</span></li>
 </ol>
+</div>
 </section>
 <p><a id="lesson-diagram"></a></p>
 <section class="study-section ">
@@ -3745,14 +3805,32 @@
 <p><a id="lesson-paper"></a></p>
 <section class="field-paper">
 <p class="field-code">PAPER　/　2019</p>
-<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<h2 id="6">6 · 课后延伸，原理在论文里怎样用<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
 <p><a href="https://arxiv.org/abs/1901.08652">Learning agile and dynamic motor skills for legged robots ↗</a></p>
 <p><strong>原文看哪里</strong>　看 ANYmal 的执行器模型如何连接仿真训练与真机执行。对照策略给出的目标和真实关节响应。</p>
+<details class="method-steps">
+<summary>分四步读懂方法</summary>
+<ol>
+<li><strong>问题与输入</strong>　策略在仿真里能跑，换到真机会怎样？先把期望机身速度、关节状态与电机实际输出分开。</li>
+<li><strong>表示与假设</strong>　真实执行器对命令有滞后。用关节误差与速度的历史去拟合力矩响应，让模拟器保留这段动态。</li>
+<li><strong>方法如何运作</strong>　在带执行器模型的仿真中反复试动作，按速度跟踪和代价更新策略。部署时策略给出关节目标，实际驱动器产生力矩。</li>
+<li><strong>动手验证</strong>　练习对同一速度指令画出两条仿真曲线，一条用理想执行器，一条用拟合模型。先比上升时间，再比稳态偏差。</li>
+</ol>
+</details>
 <div class="field-task"><b>迁移练习</b><p>画一个步态周期，为每只足标记接触和摆动区间。删掉摆动足错误承担的支撑力，再检查合力。</p></div>
 <p><strong>结论边界</strong>　四足机器人的验证结果不能直接外推到双足机器人。以下接触分析沿用本课模型。</p>
 <details class="paper-english">
 <summary>English reading guide</summary>
 <p><strong>Read</strong>　Follow the ANYmal actuator model from simulation training to real execution. Compare policy targets with joint responses.</p>
+<details class="method-steps">
+<summary>Trace the method in four steps</summary>
+<ol>
+<li><strong>Question and input</strong>　Can a simulated running policy transfer? Separate commanded body velocity, measured joint state and actual actuator output.</li>
+<li><strong>Representation</strong>　Actuators respond with a lag. Fit torque response from histories of joint errors and velocities to capture that dynamic in simulation.</li>
+<li><strong>Method</strong>　Train the policy in simulation with the actuator model using tracking rewards and costs. At deployment the policy supplies joint targets and the physical actuators produce torque.</li>
+<li><strong>Check it</strong>　Exercise. Plot simulated responses to one command with ideal and learned actuators. Compare rise time first, then steady-state tracking error.</li>
+</ol>
+</details>
 <p><strong>Try</strong>　Mark stance and swing for each foot over a gait cycle. Remove any fictitious support from swing feet and recompute net force.</p>
 <p><strong>Scope</strong>　Quadruped results need separate validation for a biped. The contact exercises use the course model.</p>
 </details>
@@ -3868,6 +3946,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       

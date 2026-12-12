@@ -71,6 +71,8 @@
     
       <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/teaching-steps.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -549,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../step-lab/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    九个方向的动画课
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../step-lab-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Animated lessons
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../paper-guide/" class="md-nav__link">
         
   
@@ -674,10 +732,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_9" >
         
           
-          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_9" id="__nav_1_9_label" tabindex="0">
             
   
   
@@ -695,8 +753,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_7">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3961,11 +4019,13 @@
 <li>允许年龄取决于环境动态和动作风险，不能把一个阈值推广到所有机器人。</li>
 </ol>
 <h3 id="_6">手算或追踪一个例子<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：当前时钟10 s，杯子位置来自7 s图像，题设允许年龄0.5 s。</li>
-<li>信息年龄10−7=3 s，超过阈值2.5 s。</li>
-<li>本轮先重新观察；旧坐标可作为搜索提示，但不能直接充当新动作的可靠目标。</li>
+<li>教学例：当前时钟10 s，杯子位置来自7 s图像，题设允许年龄0.5 s。<br><span class="step-why">先确认时钟与图像时间戳使用同一时间基准。这里关心的是采集至今经过多久，而非图像处理耗时。</span></li>
+<li>信息年龄为 10−7=3 s，比 0.5 s 的上限多 2.5 s。<br><span class="step-why">先做当前时刻减采集时刻得到 3 秒，再减允许的 0.5 秒，才是超出的时长。</span></li>
+<li>本轮先重新观察；旧坐标可作为搜索提示，但不能直接充当新动作的可靠目标。<br><span class="step-why">旧位置可以缩小重新搜索的区域，但在这三秒里杯子可能移动，需要新观测来确认位置。</span></li>
 </ol>
+</div>
 <h3 id="_7">用图理解<a class="headerlink" href="#_7" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="观测年龄与命令时刻；窄屏可在图内横向滚动">
 <picture>
@@ -4037,11 +4097,13 @@
 <li>退出阈值可与进入阈值不同形成hysteresis，避免状态在边界来回切换。</li>
 </ol>
 <h3 id="_12">手算或追踪一个例子<a class="headerlink" href="#_12" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：10 Hz高度采样[0.08,0.11,0.09,0.12,0.13,0.14] m。</li>
-<li>要求高度&gt;0.1 m连续3帧；第2帧单次越界后第3帧复位计数。</li>
-<li>到第6帧才确认连续3帧通过；仍需检查是否真在夹爪中而非被抛起。</li>
+<li>教学例：10 Hz高度采样[0.08,0.11,0.09,0.12,0.13,0.14] m。<br><span class="step-why">把采样频率换成间隔，每两帧相隔 0.1 秒。给六个高度逐一标记是否严格高于 0.1 米。</span></li>
+<li>要求高度&gt;0.1 m连续3帧；第2帧单次越界后第3帧复位计数。<br><span class="step-why">通过就把连续计数加一，否则清零。沿六帧写下 0、1、0、1、2、3，能看出为什么第二帧不能单独确认。</span></li>
+<li>到第6帧才确认连续3帧通过；仍需检查是否真在夹爪中而非被抛起。<br><span class="step-why">从第四帧首次持续越界到第六帧确认相隔两个采样间隔，即 0.2 秒。再用接触或持有信号排除误判。</span></li>
 </ol>
+</div>
 <h3 id="_13">用图理解<a class="headerlink" href="#_13" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="单次越界不等于持续通过；窄屏可在图内横向滚动">
 <picture>
@@ -4138,11 +4200,13 @@
 <li>预算耗尽进入可解释的停止或人工接管状态，不能假装任务成功。</li>
 </ol>
 <h3 id="_18">手算或追踪一个例子<a class="headerlink" href="#_18" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：允许最多2次重新感知，每次预算1 s，总恢复预算3 s。</li>
-<li>两次感知各用0.8 s仍未定位，消耗1.6 s；次数已达2。</li>
-<li>即使还剩1.4 s时间，也应退出自动重试，因为次数门已触发。</li>
+<li>教学例：允许最多2次重新感知，每次预算1 s，总恢复预算3 s。<br><span class="step-why">先列出单次耗时、累计耗时和重试次数三个限制，只有各项都有余量时才允许发起下一轮。</span></li>
+<li>两次感知各用0.8 s仍未定位，消耗1.6 s；次数已达2。<br><span class="step-why">每次 0.8 秒都在单次上限内，两次合计仍小于 3 秒，但已经用完全部尝试次数。</span></li>
+<li>即使还剩1.4 s时间，也应退出自动重试，因为次数门已触发。<br><span class="step-why">时间余额是 3−1.6＝1.4 秒。次数余额却是 2−2＝0，故应转入预定的失败处理分支。</span></li>
 </ol>
+</div>
 <h3 id="_19">用图理解<a class="headerlink" href="#_19" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="恢复预算如何结束循环；窄屏可在图内横向滚动">
 <picture>
@@ -4184,11 +4248,13 @@
 <li>一次日志只能提出原因假设，需用受控重放或单因素干预验证。</li>
 </ol>
 <h3 id="_24">手算或追踪一个例子<a class="headerlink" href="#_24" title="Permanent link">&para;</a></h3>
+<div class="worked-path" data-scene="">
 <ol>
-<li>教学例：五阶段标志为[1,1,0,0,0]，分别表示定位、接近、持有、搬运、放置通过与否。</li>
-<li>首次必要条件失效是持有阶段，后两项失败不能单独归因于搬运或放置控制。</li>
-<li>下一轮应检查抓取接触与持有检测，而不是首先扩大放置目标容差。</li>
+<li>教学例：五阶段标志为[1,1,0,0,0]，分别表示定位、接近、持有、搬运、放置通过与否。<br><span class="step-why">把每一位依次对到任务阶段。数字 1 表示该阶段已通过，0 只表示没有通过，尚不能说明原因。</span></li>
+<li>首次必要条件失效是持有阶段，后两项失败不能单独归因于搬运或放置控制。<br><span class="step-why">先找从 1 变为 0 的位置。若抓取时物体就掉了，后两项缺少必要输入，也可能根本没有机会执行。</span></li>
+<li>下一轮应检查抓取接触与持有检测，而不是首先扩大放置目标容差。<br><span class="step-why">同步查看接触、物体高度和检测输出。若物体确实抬起却报未持有，就要优先检查检测器。</span></li>
 </ol>
+</div>
 <h3 id="_25">用图理解<a class="headerlink" href="#_25" title="Permanent link">&para;</a></h3>
 <figure class="atlas-visual" tabindex="0" aria-label="阶段结果定位首次失效；窄屏可在图内横向滚动">
 <picture>
@@ -4345,6 +4411,10 @@
         <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
+      
+        <script src="../../../javascripts/step-scenes.js"></script>
+      
+        <script src="../../../javascripts/teaching-steps.js"></script>
       
         <script src="../../../javascripts/learning-shell.js"></script>
       
