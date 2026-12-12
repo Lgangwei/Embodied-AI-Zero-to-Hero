@@ -65,6 +65,12 @@
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -543,6 +549,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -612,10 +674,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -633,8 +695,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3927,6 +3989,8 @@
 <figcaption>教学示意，非实测；对应 IEEE 754 float64 示例。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;两种顺序留下不同结果&quot;,&quot;caption&quot;:&quot;教学示意，非实测；对应 IEEE 754 float64 示例。&quot;,&quot;labels&quot;:[&quot;先加小数再相减&quot;,&quot;先相减再加小数&quot;],&quot;values&quot;:[0,1],&quot;axis_label&quot;:&quot;结果 (无量纲)&quot;,&quot;note&quot;:&quot;差异来自舍入；不是不同随机种子的统计波动。&quot;}"></div>
+
 <ul>
 <li>零结果不是证明修正为零，而是它在第一种顺序中被舍入丢失。</li>
 <li>换成不同精度或数值尺度，具体结果可能改变。</li>
@@ -3963,6 +4027,8 @@
 <summary>展开答案与推理</summary>
 <p>不能；问题在数值表示与运算顺序。应改变尺度、算法或精度，而不是变量名称。</p>
 </details>
+<p><strong>范式论文 · 1991</strong>　<a href="https://docs.oracle.com/cd/E19059-01/stud.10/819-0499/ncg_goldberg.html">What Every Computer Scientist Should Know About Floating-Point Arithmetic ↗</a></p>
+<p>按 float64 的精度估计 10¹⁶ 附近相邻可表示数的间隔。在 (10¹⁶ + 1) − 10¹⁶ 中，标出 1 首次丢失的位置，再改变括号验证。 <a href="../numerical-cancellation/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://docs.python.org/3/tutorial/floatingpoint.html">Python floating-point arithmetic</a></p>
 <p><a id="numerical-finite-difference-step"></a></p>
 <h2 id="2">2. 差分步长要平衡截断与舍入<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
@@ -3990,6 +4056,8 @@
 </picture>
 <figcaption>教学示意，非实测；本二次函数的 D_h=2+h 在精确算术中成立。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;有限步长使差分偏离导数&quot;,&quot;caption&quot;:&quot;教学示意，非实测；本二次函数的 D_h=2+h 在精确算术中成立。&quot;,&quot;x_label&quot;:&quot;h (无量纲)&quot;,&quot;y_label&quot;:&quot;前向差分 (无量纲)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;D_h&quot;,&quot;points&quot;:[[0.001,2.001],[0.01,2.01],[0.1,2.1]]},{&quot;label&quot;:&quot;真实导数&quot;,&quot;points&quot;:[[0.001,2],[0.1,2]]}]}"></div>
 
 <ul>
 <li>差分曲线与水平线的竖向距离就是截断误差。</li>
@@ -4045,6 +4113,8 @@
 <summary>展开答案与推理</summary>
 <p>不可以，h=1 表示 1 rad；1° 应先转换为 π/180 rad，导数单位也随输入单位决定。</p>
 </details>
+<p><strong>范式论文 · 1991</strong>　<a href="https://docs.oracle.com/cd/E19059-01/stud.10/819-0499/ncg_goldberg.html">What Every Computer Scientist Should Know About Floating-Point Arithmetic ↗</a></p>
+<p>用前向差分估计 x² 在 1 处的导数。令 h 从 10⁻¹ 逐次缩小到 10⁻¹⁶，绘制绝对误差，解释最小步长为何可能偏离真值 2。 <a href="../numerical-finite-difference-step/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://docs.scipy.org/doc/scipy/reference/differentiate.html">SciPy numerical differentiation</a></p>
 <p><a id="numerical-euler-stability"></a></p>
 <h2 id="3">3. 连续稳定不保证离散更新稳定<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
@@ -4072,6 +4142,8 @@
 </picture></p>
 <figcaption>教学示意，非实测；连线仅连接更新序号，不代表相同物理时间。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;步长改变离散误差传播&quot;,&quot;caption&quot;:&quot;教学示意，非实测；连线仅连接更新序号，不代表相同物理时间。&quot;,&quot;x_label&quot;:&quot;更新次数 (次)&quot;,&quot;y_label&quot;:&quot;状态 x (m)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;h=0.1 s&quot;,&quot;points&quot;:[[0,1],[1,0.6],[2,0.36],[3,0.216]]},{&quot;label&quot;:&quot;h=0.6 s&quot;,&quot;points&quot;:[[0,1],[1,-1.4],[2,1.96],[3,-2.744]]}]}"></div>
+
 <ul>
 <li>第二条曲线每次翻转且幅度增加；负值本身不是乱码，而是离散动态。</li>
 <li>横轴是更新次数，两条曲线走过的真实时长不同，不能比较等时刻精度。</li>
@@ -4141,6 +4213,8 @@
 <summary>展开答案与推理</summary>
 <p>不是；乘数为 -1，状态以相同幅度来回翻转，不趋近零。</p>
 </details>
+<p><strong>范式论文 · 1998</strong>　<a href="https://www.cs.cmu.edu/~baraff/papers/sig98.pdf">Large Steps in Cloth Simulation ↗</a></p>
+<p>对 dx/dt = −4x 和步长 0.6 s，分别算出显式与隐式 Euler 的单步倍率。先预测振荡和衰减，再迭代五步验证。 <a href="../numerical-euler-stability/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://ocw.mit.edu/courses/18-330-introduction-to-numerical-analysis-spring-2012/">MIT: numerical computation</a></p>
 <p><a id="numerical-damped-inverse"></a></p>
 <h2 id="4">4. 阻尼逆解如何压住弱方向的速度<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
@@ -4168,6 +4242,8 @@
 </picture>
 <figcaption>教学示意，非实测；仅比较第二个关节方向。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;弱方向关节速度被限制&quot;,&quot;caption&quot;:&quot;教学示意，非实测；仅比较第二个关节方向。&quot;,&quot;labels&quot;:[&quot;普通逆解&quot;,&quot;λ=0.1 的 DLS&quot;],&quot;values&quot;:[10,0.09901],&quot;axis_label&quot;:&quot;关节速度 (rad/s)&quot;,&quot;note&quot;:&quot;更低关节速度伴随更大的任务残差；图不是安全控制认证。&quot;}"></div>
 
 <ul>
 <li>阻尼把 10 rad/s 降到约 0.099 rad/s，没有保证请求末端速度仍被实现。</li>
@@ -4205,6 +4281,8 @@
 <summary>展开答案与推理</summary>
 <p>λ&gt;0 时为 0；输出被压掉，说明此局部方向无法靠逆解恢复。</p>
 </details>
+<p><strong>范式论文 · 1986</strong>　<a href="https://doi.org/10.1109/TSMC.1986.289285">Manipulator Inverse Kinematic Solutions Based on Vector Formulations and Damped Least-Squares Methods ↗</a></p>
+<p>沿本课雅可比的第二方向，把阻尼从 0 调到 0.1 m/rad。并排列出关节速度和实际末端速度，说明抑制放大付出的跟踪代价。 <a href="../numerical-damped-inverse/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/6-2-numerical-inverse-kinematics-part-1-of-2/">Modern Robotics: numerical inverse kinematics</a></p>
 <h2 id="_29">从理解走向证据<a class="headerlink" href="#_29" title="Permanent link">&para;</a></h2>
 <p>本节点原有验收要求：比较两种步长或阻尼，并解释误差变化。</p>
@@ -4292,6 +4370,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

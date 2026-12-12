@@ -65,6 +65,12 @@
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -543,6 +549,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -612,10 +674,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -633,8 +695,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3913,6 +3975,8 @@
 <figcaption>教学抓取状态更新。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;技能合同的三个门&quot;,&quot;caption&quot;:&quot;教学抓取状态更新。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;前置检查&quot;,&quot;detail&quot;:&quot;手空且可达&quot;},{&quot;label&quot;:&quot;执行技能&quot;,&quot;detail&quot;:&quot;发出抓取命令&quot;},{&quot;label&quot;:&quot;效果检测&quot;,&quot;detail&quot;:&quot;持有结果为0&quot;},{&quot;label&quot;:&quot;状态更新&quot;,&quot;detail&quot;:&quot;不声明holding成功&quot;}]}"></div>
+
 <ul>
 <li>最后一格依赖效果检测，而不是只依赖执行调用结束。</li>
 <li>符号合同不包含完整接触动力学，需要低层验证。</li>
@@ -3927,6 +3991,8 @@
 <summary>展开答案与推理</summary>
 <p>不能；需补几何检查或显式处理未知，否则把不确定性伪装成可执行性。</p>
 </details>
+<p><strong>范式论文 · 2020</strong>　<a href="https://ojs.aaai.org/index.php/ICAPS/article/view/6739">PDDLStream: Integrating Symbolic Planners and Blackbox Samplers via Optimistic Adaptive Planning ↗</a></p>
+<p>写出拿起杯子前必须成立的两个条件和动作后的一个可观察变化，再标出哪项来自几何检查。 <a href="../tamp-precondition-effect/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://arxiv.org/abs/1802.08705">PDDLStream 原论文</a></p>
 <p><a id="tamp-geometric-binding"></a></p>
 <h2 id="2">2. 符号计划必须绑定真实抓取位姿<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
@@ -3954,6 +4020,8 @@
 </picture>
 <figcaption>教学二值可行性筛选。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;同一技能的不同几何候选&quot;,&quot;caption&quot;:&quot;教学二值可行性筛选。&quot;,&quot;values&quot;:[[0,0],[1,0],[1,1]],&quot;row_labels&quot;:[&quot;g1&quot;,&quot;g2&quot;,&quot;g3&quot;],&quot;column_labels&quot;:[&quot;IK通过&quot;,&quot;碰撞通过&quot;],&quot;note&quot;:&quot;1=该项通过，0=未通过；g1的碰撞项未进入后续准入。&quot;}"></div>
 
 <ul>
 <li>先看IK再看碰撞，g2说明IK成功并不充分。</li>
@@ -3999,6 +4067,8 @@
 <summary>展开答案与推理</summary>
 <p>不够；中间轨迹及携带物体后的几何也必须检查。</p>
 </details>
+<p><strong>范式论文 · 2020</strong>　<a href="https://ojs.aaai.org/index.php/ICAPS/article/view/6739">PDDLStream: Integrating Symbolic Planners and Blackbox Samplers via Optimistic Adaptive Planning ↗</a></p>
+<p>将“可抓取”拆成抓取姿态、逆解和无碰路径。为每一项写出采样器要返回的量。 <a href="../tamp-geometric-binding/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://arxiv.org/abs/1802.08705">PDDLStream 原论文</a> · <a href="https://manipulation.mit.edu/trajectories.html">MIT Manipulation：Motion Planning</a></p>
 <p><a id="tamp-affordance-ranking"></a></p>
 <h2 id="3">3. 有用的技能还必须在当前状态可做<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
@@ -4026,6 +4096,8 @@
 </picture>
 <figcaption>教学SayCan式候选评分。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;语言高分被低可执行性抵消&quot;,&quot;caption&quot;:&quot;教学SayCan式候选评分。&quot;,&quot;labels&quot;:[&quot;A语言&quot;,&quot;A组合&quot;,&quot;B语言&quot;,&quot;B组合&quot;],&quot;values&quot;:[0.9,0.09,0.6,0.48],&quot;axis_label&quot;:&quot;题设分数（0–1）&quot;,&quot;note&quot;:&quot;A affordance=0.1，B=0.8；组合分不是已校准任务成功率。&quot;}"></div>
 
 <ul>
 <li>A语言分更高，组合分却更低，排序反转来自当前可执行性。</li>
@@ -4071,6 +4143,8 @@
 <summary>展开答案与推理</summary>
 <p>不能一般这样解释；需要明确概率语义与条件独立等假设，否则只当组合评分。</p>
 </details>
+<p><strong>范式论文 · 2022</strong>　<a href="https://arxiv.org/abs/2204.01691">Do As I Can, Not As I Say: Grounding Language in Robotic Affordances ↗</a></p>
+<p>给两个技能分别打语言分 0.9、0.5 和可行性分 0.2、0.8。相乘后检查首选是否改变。 <a href="../tamp-affordance-ranking/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://say-can.github.io/">SayCan 作者项目</a></p>
 <p><a id="tamp-blocker-reordering"></a></p>
 <h2 id="4">4. 几何阻挡会迫使任务顺序改变<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
@@ -4099,6 +4173,8 @@
 <figcaption>教学任务与几何的双向依赖。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;让阻挡信息返回任务层&quot;,&quot;caption&quot;:&quot;教学任务与几何的双向依赖。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;计划抓A&quot;,&quot;detail&quot;:&quot;目标物体在盒内&quot;},{&quot;label&quot;:&quot;几何检查失败&quot;,&quot;detail&quot;:&quot;B挡住唯一开口&quot;},{&quot;label&quot;:&quot;插入搬B步骤&quot;,&quot;detail&quot;:&quot;选择暂存位C&quot;},{&quot;label&quot;:&quot;重新验证抓A&quot;,&quot;detail&quot;:&quot;检查全部后续动作&quot;}],&quot;edges&quot;:[{&quot;from&quot;:0,&quot;to&quot;:1,&quot;label&quot;:&quot;绑定几何&quot;},{&quot;from&quot;:1,&quot;to&quot;:2,&quot;label&quot;:&quot;返回阻挡原因&quot;},{&quot;from&quot;:2,&quot;to&quot;:3,&quot;label&quot;:&quot;更新场景&quot;}]}"></div>
+
 <ul>
 <li>新增步骤由具体阻挡原因触发，不是无条件多做动作。</li>
 <li>图省略了C的连续参数，必须在真实任务中补足。</li>
@@ -4113,6 +4189,8 @@
 <summary>展开答案与推理</summary>
 <p>不是完整方案；应检查后续步骤，另选不会破坏目标的暂存位。</p>
 </details>
+<p><strong>范式论文 · 2020</strong>　<a href="https://ojs.aaai.org/index.php/ICAPS/article/view/6739">PDDLStream: Integrating Symbolic Planners and Blackbox Samplers via Optimistic Adaptive Planning ↗</a></p>
+<p>设杯子被盒子挡住。对比直接抓杯与先移盒两条计划，标出是哪一次几何检查迫使顺序变化。 <a href="../tamp-blocker-reordering/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://arxiv.org/abs/1802.08705">PDDLStream 原论文</a></p>
 <h2 id="_28">从理解走向证据<a class="headerlink" href="#_28" title="Permanent link">&para;</a></h2>
 <p>本节点原有验收要求：执行一条类型化计划，并保留前置条件与失败事件。</p>
@@ -4200,6 +4278,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>MDP：动作改变状态，再得到奖励 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              MDP：动作改变状态，再得到奖励
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Markov decision process</strong></p>
 <p>强化学习不只拟合动作标签，而是考虑动作怎样改变环境与后续收益。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2013 ↓</a>　<a href="../../../index_cn/#read-rl-mdp-transition">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>两状态教学MDP，不是机器人实测转移。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;固定动作下的状态转移概率&quot;,&quot;caption&quot;:&quot;两状态教学MDP，不是机器人实测转移。&quot;,&quot;values&quot;:[[0.9,0.1],[0.6,0.4]],&quot;row_labels&quot;:[&quot;当前近&quot;,&quot;当前远&quot;],&quot;column_labels&quot;:[&quot;下一步近&quot;,&quot;下一步远&quot;],&quot;note&quot;:&quot;每行概率和为1，表示同一动作“靠近”的随机转移。&quot;}"></div>
 <ul>
 <li>按当前状态选一行，再读取下一状态概率。</li>
 <li>图中没有其他动作和奖励，尚不足以判断最优策略。</li>
@@ -3661,6 +3736,22 @@
 <summary>我已作答，查看推理</summary>
 <p>可能；只用位置作为状态会遗漏影响未来的速度信息。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2013</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://arxiv.org/abs/1312.5602">Playing Atari with Deep Reinforcement Learning ↗</a></p>
+<p><strong>原文看哪里</strong>　从经验回放中的一条转移读到 Q 学习目标，找出即时奖励、下一状态的最大动作价值和终止分支。</p>
+<div class="field-task"><b>迁移练习</b><p>把靠近目标的两种随机后果写成两条回放记录，标出共同的状态动作和各自的奖励、后继状态。</p></div>
+<p><strong>结论边界</strong>　原文估计动作价值 Q。本课用状态价值 V 演示自举时，不再对动作取最大值。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Follow a replay transition into the Q-learning target. Identify immediate reward, the maximum next-state action value and the terminal case.</p>
+<p><strong>Try</strong>　Write two replay records for different outcomes of moving closer. Mark the shared state and action and each resulting reward and next state.</p>
+<p><strong>Scope</strong>　The paper estimates action values Q. The lesson’s state-value example bootstraps V without maximizing over actions.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-learning-reinforcement-learning">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3764,6 +3855,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

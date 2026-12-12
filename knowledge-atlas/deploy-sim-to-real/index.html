@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>系统辨识与 Sim-to-Real - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              系统辨识与 Sim-to-Real
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3541,7 +3603,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        前置知识
+        范式论文
       
     </span>
   </a>
@@ -3550,6 +3612,17 @@
       
         <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        前置知识
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         从理解走向证据
@@ -3626,9 +3699,15 @@
 <p>反复调到某一段日志完全吻合，可能只是记住了那段运动。</p>
 </section>
 </div>
-<h2 id="_2">前置知识<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="_2">范式论文<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://arxiv.org/abs/1804.10332">Sim-to-Real: Learning Agile Locomotion For Quadruped Robots ↗</a> · 2018　把系统辨识、执行器建模和时延模拟放在一边，把随机化、扰动训练放在另一边。分别找出它们试图缩小的误差。</li>
+<li><a href="https://arxiv.org/abs/1710.06537">Sim-to-Real Transfer of Robotic Control with Dynamics Randomization ↗</a> · 2017　跟踪训练时如何改变仿真动力学，再看同一策略在现实任务上的表现。列出策略能够直接观测的变量。</li>
+</ul>
+<p><a href="../../paper-guide/#papers-deploy-sim-to-real">按问题对照阅读</a></p>
+<h2 id="_3">前置知识<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p><a href="../sim-task-randomization/">任务定义、复位、扰动与随机化</a> · <a href="../eval-generalization-robustness/">泛化、鲁棒性与分布偏移</a> · <a href="../system-realtime-safety/">频率、看门狗、状态机与安全</a></p>
-<h2 id="_3">从理解走向证据<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="_4">从理解走向证据<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <p>本节点原有验收要求：生成包含未满足门禁与回滚条件的晋级决策。</p>
 <p>读完后回<a href="../../19-sim-to-real-guide/">原课程</a>动手验证；本章阅读顺序不是验收进度。</p>
 
@@ -3716,6 +3795,12 @@
         <script src="../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../javascripts/figure-player.js"></script>
+      
+        <script src="../../javascripts/paper-map.js"></script>
       
         <script src="../../javascripts/study-map.js"></script>
       

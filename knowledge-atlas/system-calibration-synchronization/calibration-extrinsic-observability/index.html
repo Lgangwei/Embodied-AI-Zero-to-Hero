@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>外参拟合先问数据能约束哪些自由度 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              外参拟合先问数据能约束哪些自由度
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Extrinsic calibration and observability</strong></p>
 <p>只对齐一个点，很多旋转和平移组合都能让这个点重合；低残差不一定表示外参被唯一确定。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2013 ↓</a>　<a href="../../../index_cn/#read-calibration-extrinsic-observability">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学示意，非实测；每行是一对已知对应点。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;逐对点比较得到平移&quot;,&quot;caption&quot;:&quot;教学示意，非实测；每行是一对已知对应点。&quot;,&quot;values&quot;:[[0,0,0.5,0.2],[1,0,1.5,0.2],[0,1,0.5,1.2]],&quot;row_labels&quot;:[&quot;对应点 1&quot;,&quot;对应点 2&quot;,&quot;对应点 3&quot;],&quot;column_labels&quot;:[&quot;C 中 x&quot;,&quot;C 中 y&quot;,&quot;B 中 x&quot;,&quot;B 中 y&quot;],&quot;note&quot;:&quot;所有格子单位 m；第三列减第一列、第四列减第二列得到平移观测。&quot;}"></div>
 <ul>
 <li>每行两组坐标不同，却描述同一个标定点，而非两个不同目标。</li>
 <li>图假定旋转已知为零，不能据此跳过真实手眼标定中的旋转估计。</li>
@@ -3674,6 +3749,22 @@
 <summary>我已作答，查看推理</summary>
 <p>三次 y 差为 0.2、0.2、0.5 m，均值变成 0.3 m，其他点也会被系统性带偏；应先检查对应关系。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2013</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://doi.org/10.1109/IROS.2013.6696514">Unified temporal and spatial calibration for multi-sensor systems ↗</a></p>
+<p><strong>原文看哪里</strong>　对比先估时间差再求外参与联合估计，观察连续时间轨迹怎样把不同时间戳的测量放进同一问题。</p>
+<div class="field-task"><b>迁移练习</b><p>先仅保留二维算例中的一对对应点，尝试两种旋转并调整平移使点重合。加回第二个不同位置的点后，哪一种自由度被约束了？</p></div>
+<p><strong>结论边界</strong>　联合优化仍需足够丰富的运动。静止时，改变时间偏移可能完全不改变预测。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Compare sequential and joint estimation of time offsets and extrinsics. Trace how a continuous-time trajectory connects measurements stamped at different times.</p>
+<p><strong>Try</strong>　Keep one 2D point correspondence and fit a translation for each of two rotations. Add a second distinct correspondence. Which freedom disappears?</p>
+<p><strong>Scope</strong>　Joint estimation still requires informative motion. At rest, changing the time offset may leave predictions identical.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-system-calibration-synchronization">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3777,6 +3868,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

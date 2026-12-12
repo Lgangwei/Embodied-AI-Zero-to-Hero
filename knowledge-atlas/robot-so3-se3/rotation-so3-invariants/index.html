@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>旋转矩阵必须保长度并保持右手性 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              旋转矩阵必须保长度并保持右手性
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>SO(3) invariants</strong></p>
 <p>预测出九个数字并不自动得到旋转；一个略微缩放或镜像的矩阵可能破坏机器人几何。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2017 ↓</a>　<a href="../../../index_cn/#read-rotation-so3-invariants">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学示意，非实测；使用列向量与右手坐标约定。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;z 轴 90°旋转矩阵&quot;,&quot;caption&quot;:&quot;教学示意，非实测；使用列向量与右手坐标约定。&quot;,&quot;values&quot;:[[0,-1,0],[1,0,0],[0,0,1]],&quot;row_labels&quot;:[&quot;输出 x&quot;,&quot;输出 y&quot;,&quot;输出 z&quot;],&quot;column_labels&quot;:[&quot;输入 x&quot;,&quot;输入 y&quot;,&quot;输入 z&quot;],&quot;note&quot;:&quot;系数无量纲；第一列说明 x 轴转向 y 正轴，负格子表示方向翻转而非错误。&quot;}"></div>
 <ul>
 <li>第三列不变表示绕 z 轴旋转时 z 方向保持。</li>
 <li>合法旋转矩阵只说明几何一致性，不保证机械臂可达到该姿态。</li>
@@ -3670,6 +3745,22 @@
 <summary>我已作答，查看推理</summary>
 <p>不是；它保持长度但 det=-1，是沿 x 方向镜像，而不是三维纯旋转。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2017</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://arxiv.org/abs/1711.02508">Quaternion kinematics for the error-state Kalman filter ↗</a></p>
+<p><strong>原文看哪里</strong>　读第 2.3 节的旋转矩阵、第 2.4.6 节的双覆盖和第 2.7 节的球面插值。对照同一姿态的矩阵与四元数表示。</p>
+<div class="field-task"><b>迁移练习</b><p>依照第 2.3 节检查本课的 90° 旋转矩阵。把第一列变号后重新算转置乘原矩阵及行列式，说明只验证保长会错过哪种变换。</p></div>
+<p><strong>结论边界</strong>　先统一分量顺序、旋转方向和乘法约定。姿态插值描述几何路径，实际执行还要检查角速度和力矩。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Read §2.3 on rotation matrices, §2.4.6 on double coverage and §2.7 on spherical interpolation. Compare matrix and quaternion representations of the same orientation.</p>
+<p><strong>Try</strong>　Check the 90° rotation matrix using §2.3. Negate its first column and recompute the orthogonality product and determinant. What transformation escapes a length-only test?</p>
+<p><strong>Scope</strong>　Align component order, rotation direction and multiplication conventions first. Orientation interpolation describes geometry. Execution also requires angular-rate and torque checks.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-robot-so3-se3">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3773,6 +3864,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

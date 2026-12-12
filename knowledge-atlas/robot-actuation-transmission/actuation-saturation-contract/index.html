@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>请求力矩与实际可提供力矩分开记 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              请求力矩与实际可提供力矩分开记
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Actuator saturation</strong></p>
 <p>策略请求 3 N·m，电机只允许 2 N·m；后续轨迹按 3 N·m 预测就会系统性偏离。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2013 ↓</a>　<a href="../../../index_cn/#read-actuation-saturation-contract">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学示意，非实测；折线精确表示本例 clip 函数。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;限幅把两端请求截平&quot;,&quot;caption&quot;:&quot;教学示意，非实测；折线精确表示本例 clip 函数。&quot;,&quot;x_label&quot;:&quot;请求力矩 (N·m)&quot;,&quot;y_label&quot;:&quot;实际力矩 (N·m)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;±2 N·m 限幅&quot;,&quot;points&quot;:[[-3,-2],[-2,-2],[-1,-1],[0,0],[1,1],[2,2],[3,2]]}]}"></div>
 <ul>
 <li>中间斜率为 1，两端斜率为 0，继续增加请求不再增加实际输出。</li>
 <li>这是一张静态输入输出图，不含电机达到该力矩的时间动态。</li>
@@ -3686,6 +3761,22 @@
 <summary>我已作答，查看推理</summary>
 <p>为 4/0.01=400 N·m/s；即使两端幅值合法，也可能违反独立变化率限制。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2013</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://doi.org/10.1177/0278364912468302">Decoupled torque control of tendon-driven fingers with tension management ↗</a></p>
+<p><strong>原文看哪里</strong>　对比 Robonaut 2 的腱空间与关节空间控制，沿张力分配步骤找出各条腱的上下界。</p>
+<div class="field-task"><b>迁移练习</b><p>先把目标关节力矩换成所需张力，再逐条裁剪到张力上限并反算关节力矩。比较裁剪前后的力矩方向。</p></div>
+<p><strong>结论边界</strong>　论文研究多腱系统。单腱练习只能展示耦合关系，不能体现多余驱动带来的分配自由度。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Compare tendon-space and joint-space control on Robonaut 2. Locate each tendon’s limits in the tension allocation step.</p>
+<p><strong>Try</strong>　Map target torques to tendon tensions. Clip each tension to its upper limit and map back to torques. Compare the torque-vector directions before and after clipping.</p>
+<p><strong>Scope</strong>　The paper studies multiple tendons. A single-tendon exercise shows coupling but lacks the allocation freedom of a redundant drive.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-robot-actuation-transmission">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3789,6 +3880,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

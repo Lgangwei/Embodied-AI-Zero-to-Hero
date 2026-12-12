@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>复位：每回合从哪个分布开始 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              复位：每回合从哪个分布开始
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Reset distribution</strong></p>
 <p>只会从一个熟悉初态开始的策略，未必能处理稍有变化的摆放。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2023 ↓</a>　<a href="../../../index_cn/#read-task-reset-distribution">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学均匀采样变换，不是实际初态样本频率。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;从单位随机数映射到初始位置&quot;,&quot;caption&quot;:&quot;教学均匀采样变换，不是实际初态样本频率。&quot;,&quot;x_label&quot;:&quot;u（无量纲）&quot;,&quot;y_label&quot;:&quot;初始x（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;x=0.2+0.2u&quot;,&quot;points&quot;:[[0,0.2],[0.5,0.3],[1,0.4]]}]}"></div>
 <ul>
 <li>映射的斜率决定位置区间宽度。</li>
 <li>这条线没有验证碰撞、可达性或任务公平性。</li>
@@ -3666,6 +3741,22 @@
 <summary>我已作答，查看推理</summary>
 <p>不能；初态难度也变了，需要在相同测试初态上比较。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2023</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://arxiv.org/abs/2302.04659">ManiSkill2: A Unified Benchmark for Generalizable Manipulation Skills ↗</a></p>
+<p><strong>原文看哪里</strong>　并排读 PickCube 和 StackCube 的任务定义。前者给定目标位置，后者要求把一个方块叠到另一个上面。记录两种任务各自需要观察哪些量。</p>
+<div class="field-task"><b>迁移练习</b><p>把方块初始横坐标从均匀分布改成只采区间中点，列出因此消失的边缘抓取情形。</p></div>
+<p><strong>结论边界</strong>　位置误差、速度阈值和持续时间要分开定义。本课的连续步数是练习设定。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Compare the PickCube and StackCube definitions. One gives a target position and the other asks for stacking. List the observations needed to judge each task.</p>
+<p><strong>Try</strong>　Replace uniform cube resets with just the midpoint. Which edge grasps disappear from the evaluation?</p>
+<p><strong>Scope</strong>　Define pose error, speed limits and hold time separately. The consecutive-step rule belongs to the exercise.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-sim-task-randomization">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3769,6 +3860,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

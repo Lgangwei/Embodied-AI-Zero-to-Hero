@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>比较方法时保留同初始条件的配对关系 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              比较方法时保留同初始条件的配对关系
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Paired evaluation</strong></p>
 <p>方法A碰到容易场景、B碰到困难场景，直接比较平均值会混入任务难度。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2021 ↓</a>　<a href="../../../index_cn/#read-statistics-paired-seeds">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学三组得分，连线仅帮助对应同组。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;配对线保留场景难度&quot;,&quot;caption&quot;:&quot;教学三组得分，连线仅帮助对应同组。&quot;,&quot;x_label&quot;:&quot;匹配任务组（组号）&quot;,&quot;y_label&quot;:&quot;任务得分（0–1）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;A&quot;,&quot;points&quot;:[[1,0.2],[2,0.5],[3,0.8]]},{&quot;label&quot;:&quot;B&quot;,&quot;points&quot;:[[1,0.3],[2,0.6],[3,0.9]]}]}"></div>
 <ul>
 <li>两条曲线随难度共同变化，而纵向差保持0.1。</li>
 <li>这不是三个独立训练种子的充分统计分析，训练方差还需另测。</li>
@@ -3681,6 +3756,22 @@
 <summary>我已作答，查看推理</summary>
 <p>会产生选择偏差；除非按预先规定且与结果无关的规则排除，并完整披露。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2021</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://arxiv.org/abs/2108.13264">Deep Reinforcement Learning at the Edge of the Statistical Precipice ↗</a></p>
+<p><strong>原文看哪里</strong>　先找每项任务运行了几次，再看分层自助法的区间、性能剖面和四分位均值如何补充单个平均分。</p>
+<div class="field-task"><b>迁移练习</b><p>让两种方法共享初始化场景。先按场景计算差值，说明重采样时为什么要保留配对。</p></div>
+<p><strong>结论边界</strong>　跨任务汇总的置信区间与单任务二项成功率区间估计的对象不同。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Count runs per task. Inspect interval estimates from stratified bootstrapping, performance profiles and the interquartile mean alongside point scores.</p>
+<p><strong>Try</strong>　Evaluate two methods on matched initial scenes. Compute within-scene differences and explain why resampling should preserve pairs.</p>
+<p><strong>Scope</strong>　Aggregate uncertainty across tasks and a binomial interval for one task estimate different quantities.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-eval-statistics-ablations">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3785,6 +3876,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

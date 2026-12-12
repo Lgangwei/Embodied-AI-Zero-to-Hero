@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>Episode 协议与多模态对齐 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              Episode 协议与多模态对齐
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3541,7 +3603,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        前置知识
+        范式论文
       
     </span>
   </a>
@@ -3552,7 +3614,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        改个参数，再解释一次
+        前置知识
       
     </span>
   </a>
@@ -3561,6 +3623,17 @@
       
         <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        改个参数，再解释一次
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         从理解走向证据
@@ -3637,12 +3710,19 @@
 <p>任务已经结束与只是评估预算耗尽不同，后续是否还有价值会影响学习目标。</p>
 </section>
 </div>
-<h2 id="_2">前置知识<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="_2">范式论文<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://arxiv.org/abs/2111.02767">RLDS: an Ecosystem to Generate, Share and Use Datasets in Reinforcement Learning ↗</a> · 2021　看 Step 的字段说明。沿相邻两条记录找出当前观测、动作、奖励和下一观测，再对照 is_last 与 is_terminal。</li>
+<li><a href="https://arxiv.org/abs/2402.10329">Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots ↗</a> · 2024　对照 PD1.1、PD1.2 与图 5。先看各路传感器如何对齐到共同的观测时刻，再看执行延迟如何影响动作序列的使用。</li>
+<li><a href="https://arxiv.org/abs/1712.00378">Time Limits in Reinforcement Learning ↗</a> · 2017　区分带倒计时的有限时域任务和为便于采样而强制复位的持续任务。追踪两者在最后一条转移上如何计算后续价值。</li>
+</ul>
+<p><a href="../../paper-guide/#papers-data-episode-schema">按问题对照阅读</a></p>
+<h2 id="_3">前置知识<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p><a href="../system-calibration-synchronization/">标定与时间同步</a> · <a href="../computing-software-contracts/">接口、配置与测试</a></p>
-<h2 id="_3">改个参数，再解释一次<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="_4">改个参数，再解释一次<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <p>区分观测采样、数据可用、推理结束与执行时刻，再检查自己的 episode 字段。</p>
 <p><a href="../../learning-lab-cn/#timing">打开对应实验</a>。只在文档站运行，不连接机器人。</p>
-<h2 id="_4">从理解走向证据<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h2 id="_5">从理解走向证据<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <p>本节点原有验收要求：验证一条 episode，并拒绝缺失、错位或不兼容字段。</p>
 <p>读完后回<a href="../../foundations/10-dataset-and-training/">原课程</a>动手验证；本章阅读顺序不是验收进度。</p>
 
@@ -3730,6 +3810,12 @@
         <script src="../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../javascripts/figure-player.js"></script>
+      
+        <script src="../../javascripts/paper-map.js"></script>
       
         <script src="../../javascripts/study-map.js"></script>
       

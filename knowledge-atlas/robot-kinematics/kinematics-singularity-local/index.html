@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>奇异点丢失的是局部速度方向 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              奇异点丢失的是局部速度方向
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Kinematic singularity</strong></p>
 <p>机械臂完全伸直时，末端还能弯回来，但不能在那个瞬间产生任意方向的一阶速度。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 1985 ↓</a>　<a href="../../../index_cn/#read-kinematics-singularity-local">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学示意，非实测；系数与两根连杆长度一致。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;完全伸直时 x 方向整行为零&quot;,&quot;caption&quot;:&quot;教学示意，非实测；系数与两根连杆长度一致。&quot;,&quot;values&quot;:[[0,0],[1.7,0.7]],&quot;row_labels&quot;:[&quot;x 速度&quot;,&quot;y 速度&quot;],&quot;column_labels&quot;:[&quot;q1 速度&quot;,&quot;q2 速度&quot;],&quot;note&quot;:&quot;单位 m/rad；两列共线，秩从一般位形的 2 降为 1。&quot;}"></div>
 <ul>
 <li>x 行全零说明所有有限关节速度都不能在此刻产生一阶 x 速度。</li>
 <li>矩阵不能描述下一段有限角度运动，不能据此判定全部未来位置。</li>
@@ -3661,6 +3736,22 @@
 <summary>我已作答，查看推理</summary>
 <p>不一定；若该机构最大可达秩就是 4，此时可为非奇异，只是不能完成任意六维速度任务。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　1985</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://doi.org/10.1177/027836498500400201">Manipulability of Robotic Mechanisms ↗</a></p>
+<p><strong>原文看哪里</strong>　从关节速度的单位球出发，观察雅可比映射如何把它变成末端速度椭球。最短轴指向最难运动的方向。</p>
+<div class="field-task"><b>迁移练习</b><p>从弯肘改为完全伸直，画出速度椭圆如何退化成线段。标出消失的瞬时速度方向，再解释为什么弯肘后又能沿该方向移动。</p></div>
+<p><strong>结论边界</strong>　可操作度描述当前姿态的局部运动能力。目标位置能否到达还取决于整条运动链及关节限制。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Trace how the Jacobian maps a unit ball of joint velocities into an end-effector velocity ellipsoid. Inspect its shortest axis.</p>
+<p><strong>Try</strong>　Straighten the elbow and sketch the velocity ellipse collapsing to a line. Identify the missing instantaneous direction and explain how bending the elbow restores it.</p>
+<p><strong>Scope</strong>　Manipulability is local to a posture. Global reachability also depends on the chain and joint limits.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-robot-kinematics">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3764,6 +3855,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

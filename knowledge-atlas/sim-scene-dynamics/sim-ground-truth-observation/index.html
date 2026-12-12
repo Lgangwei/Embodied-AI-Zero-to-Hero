@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>真值与观测：策略究竟看见了什么 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              真值与观测：策略究竟看见了什么
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Simulator state versus observations</strong></p>
 <p>仿真器知道物体精确位置，真实相机通常不知道；把真值喂给策略会改变任务难度。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2020 ↓</a>　<a href="../../../index_cn/#read-sim-ground-truth-observation">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>匀速与固定偏差的教学算例。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;状态与测量链路的数值差异&quot;,&quot;caption&quot;:&quot;匀速与固定偏差的教学算例。&quot;,&quot;labels&quot;:[&quot;当前真值&quot;,&quot;延迟状态&quot;,&quot;含偏差观测&quot;],&quot;values&quot;:[1,0.98,0.96],&quot;axis_label&quot;:&quot;位置（m）&quot;,&quot;note&quot;:&quot;图中差异有确定性来源，不代表真实传感器噪声分布。&quot;}"></div>
 <ul>
 <li>先看延迟造成的差，再看测量偏差造成的差。</li>
 <li>不能从这三根柱推断真实相机的精度指标。</li>
@@ -3662,6 +3737,22 @@
 <summary>我已作答，查看推理</summary>
 <p>可以用于诊断；关键是明确哪些字段进入策略，避免评估时偷偷使用部署没有的真值。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2020</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://arxiv.org/abs/2009.12293">robosuite: A Modular Simulation Framework and Benchmark for Robot Learning ↗</a></p>
+<p><strong>原文看哪里</strong>　从仿真环境、控制器与传感器模块追踪一次策略决策，分别列出动作写入和观测返回的时刻。</p>
+<div class="field-task"><b>迁移练习</b><p>在同一时间轴上画出真实位置、带偏差的相机读数与延迟到达的观测。把真值字段从策略输入中删除后，哪些量只能用于评估？</p></div>
+<p><strong>结论边界</strong>　2020 年为预印本首发年。复现实验时需注明所读版本及其观测配置、控制频率与物理步长。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Trace a policy decision through the environment, controller and sensor modules. Mark when the action is written and the observation is returned.</p>
+<p><strong>Try</strong>　Plot true position, biased camera reading and delayed observation on one timeline. After removing ground truth from the policy inputs, which quantities remain evaluation-only?</p>
+<p><strong>Scope</strong>　The preprint first appeared in 2020. Record the revision, observation settings, control rate and physics step for replication.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-sim-scene-dynamics">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3765,6 +3856,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

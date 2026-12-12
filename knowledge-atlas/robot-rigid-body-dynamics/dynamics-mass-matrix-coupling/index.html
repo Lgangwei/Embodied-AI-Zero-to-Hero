@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>质量矩阵说明关节加速为什么互相影响 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              质量矩阵说明关节加速为什么互相影响
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Mass matrix coupling</strong></p>
 <p>只想加速一个关节，另一个电机也可能需要出力，因为连杆的运动是耦合的。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 1983 ↓</a>　<a href="../../../index_cn/#read-dynamics-mass-matrix-coupling">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学示意，非实测；只代表某一固定位形的简化惯量。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;非对角项产生关节耦合&quot;,&quot;caption&quot;:&quot;教学示意，非实测；只代表某一固定位形的简化惯量。&quot;,&quot;values&quot;:[[2,1],[1,2]],&quot;row_labels&quot;:[&quot;τ1 方程&quot;,&quot;τ2 方程&quot;],&quot;column_labels&quot;:[&quot;q1 加速度&quot;,&quot;q2 加速度&quot;],&quot;note&quot;:&quot;系数单位 kg·m²；弧度按 SI 无量纲处理，非对角数值不能理解为概率。&quot;}"></div>
 <ul>
 <li>第一列为 (2,1)，所以只要求 q1 加速也会贡献 τ2。</li>
 <li>真实 M(q) 随姿态变化，这个常矩阵不能替代完整机器人模型。</li>
@@ -3661,6 +3736,22 @@
 <summary>我已作答，查看推理</summary>
 <p>是，特征值为 3 与 1，均为正；对任意非零关节速度，动能 0.5 q̇ᵀMq̇ 为正。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　1983</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://doi.org/10.1177/027836498300200102">The Calculation of Robot Dynamics Using Articulated-Body Inertias ↗</a></p>
+<p><strong>原文看哪里</strong>　跟踪给定驱动力后如何递推求加速度，留意远端连杆的惯性怎样传回近端关节。</p>
+<div class="field-task"><b>迁移练习</b><p>忽略重力和速度项，给两关节施加力矩 (2, 0) N·m。分别用原质量矩阵和去掉非对角项的矩阵求加速度，检查第二关节的符号。</p></div>
+<p><strong>结论边界</strong>　递推求加速度和数值积分是两步。加速度求得准确，仍需检验步长对轨迹的影响。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Trace how actuator forces yield accelerations recursively and how distal inertia enters the calculation at a proximal joint.</p>
+<p><strong>Try</strong>　Ignore gravity and velocity terms. Apply (2, 0) N·m and solve with the full mass matrix and its diagonal approximation. Check the sign at joint two.</p>
+<p><strong>Scope</strong>　Computing accelerations and integrating them are separate tasks. Accurate accelerations still require a step-size check.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-robot-rigid-body-dynamics">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3764,6 +3855,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

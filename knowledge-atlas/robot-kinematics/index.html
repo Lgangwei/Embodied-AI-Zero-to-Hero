@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>正运动学、Jacobian 与 IK - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              正运动学、Jacobian 与 IK
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3541,7 +3603,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        前置知识
+        范式论文
       
     </span>
   </a>
@@ -3552,7 +3614,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        改个参数，再解释一次
+        前置知识
       
     </span>
   </a>
@@ -3561,6 +3623,17 @@
       
         <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        改个参数，再解释一次
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         从理解走向证据
@@ -3637,12 +3710,18 @@
 <p>机械臂完全伸直时，末端还能弯回来，但不能在那个瞬间产生任意方向的一阶速度。</p>
 </section>
 </div>
-<h2 id="_2">前置知识<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="_2">范式论文<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://doi.org/10.1115/1.4011045">A Kinematic Notation for Lower-Pair Mechanisms Based on Matrices ↗</a> · 1955　沿相邻连杆的坐标系逐段跟踪矩阵乘积，找出转动关节的变量在哪一步进入末端位姿。</li>
+<li><a href="https://doi.org/10.1177/027836498500400201">Manipulability of Robotic Mechanisms ↗</a> · 1985　从关节速度的单位球出发，观察雅可比映射如何把它变成末端速度椭球。最短轴指向最难运动的方向。</li>
+</ul>
+<p><a href="../../paper-guide/#papers-robot-kinematics">按问题对照阅读</a></p>
+<h2 id="_3">前置知识<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p><a href="../robot-so3-se3/">SO(3)、SE(3) 与旋转表示</a> · <a href="../math-optimization/">目标、约束与优化</a></p>
-<h2 id="_3">改个参数，再解释一次<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="_4">改个参数，再解释一次<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <p>把两根连杆摆成共线，观察位置可达与局部速度可控为什么不同。</p>
 <p><a href="../../learning-lab-cn/#kinematics">打开对应实验</a>。只在文档站运行，不连接机器人。</p>
-<h2 id="_4">从理解走向证据<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h2 id="_5">从理解走向证据<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <p>本节点原有验收要求：到达目标，同时记录残差、关节限制与奇异处理。</p>
 <p>读完后回<a href="../../foundations/07-fk-jacobian-ik/">原课程</a>动手验证；本章阅读顺序不是验收进度。</p>
 
@@ -3730,6 +3809,12 @@
         <script src="../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../javascripts/figure-player.js"></script>
+      
+        <script src="../../javascripts/paper-map.js"></script>
       
         <script src="../../javascripts/study-map.js"></script>
       

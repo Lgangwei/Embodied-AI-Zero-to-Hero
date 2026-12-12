@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>欧拉角必须同时声明旋转顺序 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              欧拉角必须同时声明旋转顺序
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Euler angles and noncommutativity</strong></p>
 <p>同样两个 90°，先绕 x 再绕 z，与反过来做，最终朝向不同。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2017 ↓</a>　<a href="../../../index_cn/#read-rotation-euler-order">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学示意，非实测；全部绕固定世界轴主动旋转。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;相同角度，不同次序&quot;,&quot;caption&quot;:&quot;教学示意，非实测；全部绕固定世界轴主动旋转。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;先 x 后 z&quot;,&quot;lines&quot;:[&quot;(1,0,0) m&quot;,&quot;Rx90 → (1,0,0)&quot;,&quot;Rz90 → (0,1,0)&quot;]},{&quot;title&quot;:&quot;先 z 后 x&quot;,&quot;lines&quot;:[&quot;(1,0,0) m&quot;,&quot;Rz90 → (0,1,0)&quot;,&quot;Rx90 → (0,0,1)&quot;]}]}"></div>
 <ul>
 <li>最后一行不同，说明三维旋转不满足一般交换律。</li>
 <li>两栏是两种不同操作，不是同一操作的两种等价坐标写法。</li>
@@ -3636,6 +3711,22 @@
 <summary>我已作答，查看推理</summary>
 <p>在列向量约定下先 Rx，再 Rz；若使用行向量约定，必须重新推导顺序，不能机械照抄。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2017</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://arxiv.org/abs/1711.02508">Quaternion kinematics for the error-state Kalman filter ↗</a></p>
+<p><strong>原文看哪里</strong>　读第 2.3 节的旋转矩阵、第 2.4.6 节的双覆盖和第 2.7 节的球面插值。对照同一姿态的矩阵与四元数表示。</p>
+<div class="field-task"><b>迁移练习</b><p>以固定世界轴作主动旋转，先绕 x 后绕 z 各转 90°。写出矩阵乘积，再交换顺序作用在单位 x 向量上，比较两个终点。</p></div>
+<p><strong>结论边界</strong>　先统一分量顺序、旋转方向和乘法约定。姿态插值描述几何路径，实际执行还要检查角速度和力矩。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Read §2.3 on rotation matrices, §2.4.6 on double coverage and §2.7 on spherical interpolation. Compare matrix and quaternion representations of the same orientation.</p>
+<p><strong>Try</strong>　Use active rotations about fixed world axes. Rotate 90° about x and then z. Write the product and apply both orders to the unit x vector. Compare the endpoints.</p>
+<p><strong>Scope</strong>　Align component order, rotation direction and multiplication conventions first. Orientation interpolation describes geometry. Execution also requires angular-rate and torque checks.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-robot-so3-se3">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3739,6 +3830,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

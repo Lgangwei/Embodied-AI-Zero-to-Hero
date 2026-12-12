@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>积分步长：连续动力学如何变成下一帧 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              积分步长：连续动力学如何变成下一帧
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Numerical integration</strong></p>
 <p>仿真不是每帧重新猜位置，而是用当前状态和动力学推进；推进方法会产生数值误差。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2015 ↓</a>　<a href="../../../index_cn/#read-sim-integration-step">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>恒加速度教学算例，不是MuJoCo精度基准。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;同一时刻的积分结果&quot;,&quot;caption&quot;:&quot;恒加速度教学算例，不是MuJoCo精度基准。&quot;,&quot;labels&quot;:[&quot;显式Euler&quot;,&quot;连续解析&quot;,&quot;半隐式Euler&quot;],&quot;values&quot;:[0,0.01,0.02],&quot;axis_label&quot;:&quot;0.1 s位置（m）&quot;,&quot;note&quot;:&quot;单步Δt=0.1 s，初始位置与速度均为零。&quot;}"></div>
 <ul>
 <li>相同动力学与步长，不同更新顺序得到不同位置。</li>
 <li>单个算例不能决定所有接触系统应该使用哪种积分器。</li>
@@ -3662,6 +3737,22 @@
 <summary>我已作答，查看推理</summary>
 <p>先到0.005 m，再到0.015 m，比单步0.02 m更接近解析0.01 m。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2015</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://doi.org/10.1109/ICRA.2015.7139807">Simulation tools for model-based robotics: Comparison of Bullet, Havok, MuJoCo, ODE and PhysX ↗</a></p>
+<p><strong>原文看哪里</strong>　对照不同步长下的速度与一致性曲线，比较自由运动和抓取接触在误差来源上的差异。</p>
+<div class="field-task"><b>迁移练习</b><p>以恒加速度 2 m/s² 从静止出发，在同一 0.1 s 内比较一次大步与两次半步的显式欧拉位置，再对照解析解 0.01 m。</p></div>
+<p><strong>结论边界</strong>　减小步长后轨迹趋于一致，只说明数值收敛情况。与真实物体对齐还需要独立测量。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Compare speed and consistency across time steps. Contrast error sources in free motion with those in grasping contact.</p>
+<p><strong>Try</strong>　Start at rest with constant acceleration 2 m/s². Compare one explicit Euler step and two half steps over 0.1 s against the exact displacement of 0.01 m.</p>
+<p><strong>Scope</strong>　Agreement as the time step shrinks addresses numerical convergence. Physical accuracy needs independent measurements.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-sim-scene-dynamics">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3765,6 +3856,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

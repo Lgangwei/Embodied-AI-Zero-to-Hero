@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>损失：把预测差异变成优化目标 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              损失：把预测差异变成优化目标
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Loss function</strong></p>
 <p>优化器不知道什么叫动作好，必须用任务相关的损失明确告诉它要减少哪种差异。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 1986 ↓</a>　<a href="../../../index_cn/#read-nn-loss-function">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>两个位置回归样本的教学计算。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;每个样本对MSE的贡献&quot;,&quot;caption&quot;:&quot;两个位置回归样本的教学计算。&quot;,&quot;labels&quot;:[&quot;样本1平方误差&quot;,&quot;样本2平方误差&quot;,&quot;均方误差&quot;],&quot;values&quot;:[0.04,0.01,0.025],&quot;axis_label&quot;:&quot;平方误差（m²）&quot;,&quot;note&quot;:&quot;最后一柱是前两柱平均值，不是第三个独立样本。&quot;}"></div>
 <ul>
 <li>更大残差在平方后获得更大权重。</li>
 <li>图没有任何闭环执行，不能换算成成功率。</li>
@@ -3662,6 +3737,22 @@
 <summary>我已作答，查看推理</summary>
 <p>残差20和−10 cm，MSE=(400+100)/2=250 cm²；是单位变化，不是模型退化。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　1986</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://doi.org/10.1038/323533a0">Learning representations by back-propagating errors ↗</a></p>
+<p><strong>原文看哪里</strong>　沿前向加权求和、输出误差、隐层误差信号、权重变化四步读反向传播，区分神经元的输出与参数的梯度。</p>
+<div class="field-task"><b>迁移练习</b><p>把两个位置残差分别平方，比较求和与取均值时的梯度倍率。若位置改用厘米，平方损失如何缩放？</p></div>
+<p><strong>结论边界</strong>　原文用可微激活说明学习过程。本课的 ReLU 与分支损失是迁移练习。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Follow weighted sums, output error, hidden error signals and weight changes. Separate neuron outputs from parameter gradients.</p>
+<p><strong>Try</strong>　Square both position residuals. Compare gradient scales for sum and mean reduction. How does the squared loss scale in centimetres?</p>
+<p><strong>Scope</strong>　The paper uses differentiable activations. ReLU and the branched loss are extensions in this lesson.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-learning-neural-networks">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3765,6 +3856,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

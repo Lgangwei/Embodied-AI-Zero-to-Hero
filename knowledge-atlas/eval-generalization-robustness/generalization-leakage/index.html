@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>相邻帧拆分会把记忆误当泛化 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              相邻帧拆分会把记忆误当泛化
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Episode-level data leakage</strong></p>
 <p>训练看过一段视频前半秒，测试再问下一帧，可能只是考近重复。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2021 ↓</a>　<a href="../../../index_cn/#read-generalization-leakage">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学帧编号区间。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;不同窗口共享同一批帧&quot;,&quot;caption&quot;:&quot;教学帧编号区间。&quot;,&quot;unit&quot;:&quot;帧编号&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;训练候选窗口&quot;,&quot;start&quot;:1,&quot;end&quot;:3},{&quot;label&quot;:&quot;测试候选窗口&quot;,&quot;start&quot;:2,&quot;end&quot;:4}],&quot;note&quot;:&quot;端点按含端点帧号理解；共同包含帧2和3，不把区间长度当帧数。&quot;}"></div>
 <ul>
 <li>重叠部分是共享内容，不是两次独立观测。</li>
 <li>完全不重叠的同一episode片段仍可能高度相关，分组规则需更严格。</li>
@@ -3661,6 +3736,22 @@
 <summary>我已作答，查看推理</summary>
 <p>不能；打乱顺序不改变共享内容。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2021</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://arxiv.org/abs/2108.03298">What Matters in Learning from Offline Human Demonstrations for Robot Manipulation ↗</a></p>
+<p><strong>原文看哪里</strong>　先记下任务、演示来源和质量，再看算法选择怎样影响闭环表现。试着区分任务难度和示范质量。</p>
+<div class="field-task"><b>迁移练习</b><p>检查示范文件中同一回合的相邻帧是否跨集合出现，再按回合编号重分，比较验证误差。</p></div>
+<p><strong>结论边界</strong>　演示内部的帧具有时间相关性。按回合重新划分是本课的复查练习。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Record tasks, demonstrators and data quality before examining closed-loop scores. Separate task difficulty from demonstration quality.</p>
+<p><strong>Try</strong>　Check if neighboring frames from one demonstration cross splits. Split by episode ID and compare validation error.</p>
+<p><strong>Scope</strong>　Frames within a demonstration are correlated. The episode-level split below is a course audit exercise.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-eval-generalization-robustness">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3764,6 +3855,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

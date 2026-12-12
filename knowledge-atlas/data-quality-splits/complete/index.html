@@ -65,6 +65,12 @@
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -543,6 +549,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -612,10 +674,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -633,8 +695,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3913,6 +3975,8 @@
 <figcaption>教学数据分配表。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;按场景隔离而非随机拆帧&quot;,&quot;caption&quot;:&quot;教学数据分配表。&quot;,&quot;values&quot;:[[100,100,0,0],[0,0,100,100]],&quot;row_labels&quot;:[&quot;训练集&quot;,&quot;测试集&quot;],&quot;column_labels&quot;:[&quot;A回合1&quot;,&quot;A回合2&quot;,&quot;B回合1&quot;,&quot;B回合2&quot;],&quot;note&quot;:&quot;单元为帧数；零表示该组未分配给该数据集。&quot;}"></div>
+
 <ul>
 <li>同一场景的回合全部位于同一侧。</li>
 <li>该表没有验证图像重复或标注质量，仍需额外检查。</li>
@@ -3958,6 +4022,8 @@
 <summary>展开答案与推理</summary>
 <p>不能；相同类别甚至同一物体可能同时出现在两侧，需另做类别隔离评估。</p>
 </details>
+<p><strong>范式论文 · 2022</strong>　<a href="https://arxiv.org/abs/2207.07048">Leakage and the Reproducibility Crisis in ML-based Science ↗</a></p>
+<p>给场景 A、B 各分配两个回合编号。分别按帧和按场景切分，数一数有多少回合同时出现在两侧。 <a href="../data-grouped-splits/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.GroupKFold.html">scikit-learn: GroupKFold</a></p>
 <p><a id="data-train-only-normalization"></a></p>
 <h2 id="2">2. 归一化统计：只能从训练集学习<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
@@ -3985,6 +4051,8 @@
 </picture>
 <figcaption>μ=1 m、σ=1 m的教学线性变换。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;固定训练统计量的映射&quot;,&quot;caption&quot;:&quot;μ=1 m、σ=1 m的教学线性变换。&quot;,&quot;x_label&quot;:&quot;原始位置（m）&quot;,&quot;y_label&quot;:&quot;归一化值（无量纲）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;z=x−1&quot;,&quot;points&quot;:[[0,-1],[1,0],[2,1],[4,3]]}]}"></div>
 
 <ul>
 <li>测试位置4 m仍使用相同直线而不是另建一条映射。</li>
@@ -4035,6 +4103,8 @@
 <summary>展开答案与推理</summary>
 <p>x=zσ+μ=1.5 m，必须使用同一套μ和σ。</p>
 </details>
+<p><strong>范式论文 · 2022</strong>　<a href="https://arxiv.org/abs/2207.07048">Leakage and the Reproducibility Crisis in ML-based Science ↗</a></p>
+<p>先用训练值 0、2 m 算均值和标准差，再混入一个极端测试值。比较同一训练样本在两种归一化下的位置。 <a href="../data-train-only-normalization/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://scikit-learn.org/stable/common_pitfalls.html">scikit-learn: Common Pitfalls and Data Leakage</a></p>
 <p><a id="data-coverage-versus-count"></a></p>
 <h2 id="3">3. 覆盖与数量：一千段相似视频缺少什么<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
@@ -4062,6 +4132,8 @@
 </picture>
 <figcaption>教学100回合的分层计数。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;总量背后的场景覆盖&quot;,&quot;caption&quot;:&quot;教学100回合的分层计数。&quot;,&quot;values&quot;:[[90,8],[2,0]],&quot;row_labels&quot;:[&quot;明亮&quot;,&quot;暗光&quot;],&quot;column_labels&quot;:[&quot;正放&quot;,&quot;侧放&quot;],&quot;note&quot;:&quot;单元为独立回合数；颜色只表示数量，零表示此数据集中缺失。&quot;}"></div>
 
 <ul>
 <li>右下角的零不会被左上角的大数量弥补。</li>
@@ -4102,6 +4174,8 @@
 <summary>展开答案与推理</summary>
 <p>不一定；需要结合目标分布、风险和采集预算，但必须明确空白带来的证据边界。</p>
 </details>
+<p><strong>范式论文 · 2024</strong>　<a href="https://arxiv.org/abs/2403.12945">DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset ↗</a></p>
+<p>仿照等量数据对照，固定 100 回合预算。分别列出重复常见光照和补齐暗光侧放两种采样表，检查空单元格。 <a href="../data-coverage-versus-count/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://arxiv.org/abs/1803.09010">Gebru et al.: Datasheets for Datasets</a></p>
 <p><a id="data-quality-validation"></a></p>
 <h2 id="4">4. 质量门槛：异常不应静默混入训练<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
@@ -4130,6 +4204,8 @@
 <figcaption>教学记录纠错，保留原始来源。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;同一数字在不同单位下差1000倍&quot;,&quot;caption&quot;:&quot;教学记录纠错，保留原始来源。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;错误解释&quot;,&quot;lines&quot;:[&quot;原值10&quot;,&quot;误当10 m&quot;,&quot;远离其他动作量级&quot;]},{&quot;title&quot;:&quot;核实后修正&quot;,&quot;lines&quot;:[&quot;来源单位mm&quot;,&quot;10 mm=0.01 m&quot;,&quot;附单位转换记录&quot;]}]}"></div>
+
 <ul>
 <li>先检查单位元数据，再解释异常大小。</li>
 <li>图只解决已确认的单位错误，不能为其他离群点自动指定处理。</li>
@@ -4144,6 +4220,8 @@
 <summary>展开答案与推理</summary>
 <p>不是；任务结果与数据有效性不同，合法失败可用于诊断或适当的学习目标。</p>
 </details>
+<p><strong>范式论文 · 2024</strong>　<a href="https://arxiv.org/abs/2403.12945">DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset ↗</a></p>
+<p>给多场景采集增加一项单位检查。隔离 10 m 的异常位移，回查原始单位与时间戳，再决定修正或剔除。 <a href="../data-quality-validation/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://www.tensorflow.org/tfx/data_validation/get_started">TensorFlow Data Validation: Checking and Analyzing Data</a></p>
 <h2 id="_28">从理解走向证据<a class="headerlink" href="#_28" title="Permanent link">&para;</a></h2>
 <p>本节点原有验收要求：生成数据说明，并从记录标识复现切分。</p>
@@ -4231,6 +4309,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

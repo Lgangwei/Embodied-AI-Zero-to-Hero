@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>世界模型与预测 rollout - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              世界模型与预测 rollout
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3585,7 +3647,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        前置知识
+        范式论文
       
     </span>
   </a>
@@ -3594,6 +3656,17 @@
       
         <li class="md-nav__item">
   <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        前置知识
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
         从理解走向证据
@@ -3690,9 +3763,16 @@
 <p>相似名称不代表相同能力：预测未来的模块未必会输出机器人动作。</p>
 </section>
 </div>
-<h2 id="_2">前置知识<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="_2">范式论文<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://arxiv.org/abs/1811.04551">Learning Latent Dynamics for Planning from Pixels ↗</a> · 2018　沿 PlaNet 的观测更新与隐空间预测两条路径追踪状态。阅读规划伪代码，找出候选动作序列如何评分，以及实际返回哪一步。</li>
+<li><a href="https://arxiv.org/abs/1805.12114">Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models ↗</a> · 2018　在 PETS 中区分单个概率模型输出的分布与多个模型之间的分歧，追踪采样轨迹如何进入规划。</li>
+<li><a href="https://arxiv.org/abs/2312.13139">Unleashing Large-Scale Video Generative Pre-training for Visual Robot Manipulation ↗</a> · 2023　对照 GR-1 的语言、历史图像与机器人状态输入，分别找到未来图像和动作两个预测输出。</li>
+</ul>
+<p><a href="../../paper-guide/#papers-planning-world-models">按问题对照阅读</a></p>
+<h2 id="_3">前置知识<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p><a href="../planning-mdp-pomdp/">MDP、POMDP、奖励与信念</a> · <a href="../learning-neural-networks/">神经网络与优化循环</a> · <a href="../data-quality-splits/">数据质量、覆盖与无泄漏切分</a></p>
-<h2 id="_3">从理解走向证据<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="_4">从理解走向证据<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <p>本节点原有验收要求：按时域报告 rollout 误差与下游规划任务成功。</p>
 <p>读完后回<a href="../../15-world-model-zero-to-one/">原课程</a>动手验证；本章阅读顺序不是验收进度。</p>
 
@@ -3780,6 +3860,12 @@
         <script src="../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../javascripts/figure-player.js"></script>
+      
+        <script src="../../javascripts/paper-map.js"></script>
       
         <script src="../../javascripts/study-map.js"></script>
       

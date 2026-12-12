@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>数值稳定性与离散化 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              数值稳定性与离散化
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3541,7 +3603,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        前置知识
+        范式论文
       
     </span>
   </a>
@@ -3552,7 +3614,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        改个参数，再解释一次
+        前置知识
       
     </span>
   </a>
@@ -3561,6 +3623,17 @@
       
         <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        改个参数，再解释一次
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         从理解走向证据
@@ -3637,12 +3710,19 @@
 <p>末端希望移动一点点，关节却被要求转得很快，往往因为 Jacobian 的某个方向非常弱。</p>
 </section>
 </div>
-<h2 id="_3">前置知识<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="_3">范式论文<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://docs.oracle.com/cd/E19059-01/stud.10/819-0499/ncg_goldberg.html">What Every Computer Scientist Should Know About Floating-Point Arithmetic ↗</a> · 1991　先读舍入误差，再看相消的例子，区分相减之前已丢失的有效位和相减后暴露出来的误差。</li>
+<li><a href="https://www.cs.cmu.edu/~baraff/papers/sig98.pdf">Large Steps in Cloth Simulation ↗</a> · 1998　看布料中的高刚度为什么限制时间步长，再追踪隐式积分如何把下一步状态的求解转为线性系统。</li>
+<li><a href="https://doi.org/10.1109/TSMC.1986.289285">Manipulator Inverse Kinematic Solutions Based on Vector Formulations and Damped Least-Squares Methods ↗</a> · 1986　找出末端跟踪误差与关节解大小之间的权衡。沿一个小奇异值方向考察加入阻尼后的变化。</li>
+</ul>
+<p><a href="../../paper-guide/#papers-math-numerical-stability">按问题对照阅读</a></p>
+<h2 id="_4">前置知识<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <p><a href="../math-linear-algebra/">线性代数与最小二乘</a> · <a href="../math-optimization/">目标、约束与优化</a></p>
-<h2 id="_4">改个参数，再解释一次<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h2 id="_5">改个参数，再解释一次<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <p>比较远离奇异与接近奇异位形的 Jacobian；图不代替数值误差测试。</p>
 <p><a href="../../learning-lab-cn/#kinematics">打开对应实验</a>。只在文档站运行，不连接机器人。</p>
-<h2 id="_5">从理解走向证据<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<h2 id="_6">从理解走向证据<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <p>本节点原有验收要求：比较两种步长或阻尼，并解释误差变化。</p>
 <p>读完后回<a href="../../foundations/07-fk-jacobian-ik/">原课程</a>动手验证；本章阅读顺序不是验收进度。</p>
 
@@ -3730,6 +3810,12 @@
         <script src="../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../javascripts/figure-player.js"></script>
+      
+        <script src="../../javascripts/paper-map.js"></script>
       
         <script src="../../javascripts/study-map.js"></script>
       

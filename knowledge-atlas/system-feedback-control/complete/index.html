@@ -65,6 +65,12 @@
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -543,6 +549,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -612,10 +674,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -633,8 +695,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3926,6 +3988,8 @@
 </picture></p>
 <figcaption>离散教学样本；连线仅用于读数，不表示步间连续运动。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;负反馈逐步减小误差&quot;,&quot;caption&quot;:&quot;离散教学样本；连线仅用于读数，不表示步间连续运动。&quot;,&quot;x_label&quot;:&quot;控制步（步）&quot;,&quot;y_label&quot;:&quot;位置（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;k=0.5&quot;,&quot;points&quot;:[[0,0],[1,0.5],[2,0.75],[3,0.875]]},{&quot;label&quot;:&quot;目标&quot;,&quot;points&quot;:[[0,1],[3,1]]}]}"></div>
+
 <ul>
 <li>每一步离目标更近，但修正步长逐渐减小。</li>
 <li>没有真实执行器或延迟，图不能证明机器人闭环稳定。</li>
@@ -3985,6 +4049,8 @@
 <summary>展开答案与推理</summary>
 <p>变为−1.5 m，幅值反而增大；这只是离散积分器算例，不能拿增益区间直接调真机。</p>
 </details>
+<p><strong>范式论文 · 2001</strong>　<a href="https://doi.org/10.1016/S0967-0661%2801%2900062-4">The future of PID control ↗</a></p>
+<p>用同一初值分别按目标减实测、实测减目标更新两步，逐次算误差绝对值。哪种接线让偏差缩小？ <a href="../control-negative-feedback/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-2-2-2-second-order-error-dynamics/">Modern Robotics: Second-Order Error Dynamics</a></p>
 <p><a id="control-pd-damping"></a></p>
 <h2 id="2-pd">2. P与D：拉回目标和抑制运动<a class="headerlink" href="#2-pd" title="Permanent link">&para;</a></h2>
@@ -4012,6 +4078,8 @@
 </picture>
 <figcaption>只展示一次教学计算，不是控制器调参曲线。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;PD控制力的两项贡献&quot;,&quot;caption&quot;:&quot;只展示一次教学计算，不是控制器调参曲线。&quot;,&quot;labels&quot;:[&quot;位置项P&quot;,&quot;速度项D&quot;,&quot;总力&quot;],&quot;values&quot;:[0.4,-0.8,-0.4],&quot;axis_label&quot;:&quot;控制力（N）&quot;,&quot;note&quot;:&quot;负值表示与定义的正方向相反；不是负的力大小。&quot;}"></div>
 
 <ul>
 <li>两项可以方向相反，总力不一定指向目标。</li>
@@ -4053,6 +4121,8 @@
 <summary>展开答案与推理</summary>
 <p>D项变为+0.8 N，总力1.2 N；它反对离开目标的运动方向。</p>
 </details>
+<p><strong>范式论文 · 2001</strong>　<a href="https://doi.org/10.1016/S0967-0661%2801%2900062-4">The future of PID control ↗</a></p>
+<p>固定目标与当前位置，将运动速度从 0.2 改为 −0.2 m/s。分别写出比例力和阻尼力，检查哪项随运动方向反转。 <a href="../control-pd-damping/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-2-2-2-second-order-error-dynamics/">Modern Robotics: Second-Order Error Dynamics</a></p>
 <p><a id="control-actuator-saturation"></a></p>
 <h2 id="3">3. 饱和：请求的动作不是执行的动作<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
@@ -4080,6 +4150,8 @@
 </picture>
 <figcaption>教学限幅函数，边界值不是任何硬件的允许值。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;力命令的裁剪映射&quot;,&quot;caption&quot;:&quot;教学限幅函数，边界值不是任何硬件的允许值。&quot;,&quot;x_label&quot;:&quot;请求力（N）&quot;,&quot;y_label&quot;:&quot;执行力（N）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;±2 N教学限幅&quot;,&quot;points&quot;:[[-4,-2],[-2,-2],[0,0],[2,2],[4,2]]}]}"></div>
 
 <ul>
 <li>两端平台说明请求继续增加而执行量不再增加。</li>
@@ -4135,6 +4207,8 @@
 <summary>展开答案与推理</summary>
 <p>不能；本例最多执行2 N。还需实际力与时间记录才能积分，不能用请求替代测量。</p>
 </details>
+<p><strong>范式论文 · 1989</strong>　<a href="https://doi.org/10.23919/ACC.1989.4790464">Integrator Windup and How to Avoid It ↗</a></p>
+<p>为五个请求各写一行，记录请求力、限幅后的力及两者之差。若再加入积分器，哪些时刻需要关注持续累积？ <a href="../control-actuator-saturation/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://mujoco.readthedocs.io/en/stable/XMLreference.html#actuator">MuJoCo XML reference: actuator limits</a></p>
 <p><a id="control-trajectory-time-scaling"></a></p>
 <h2 id="4">4. 轨迹不是终点：给路径加上时间<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
@@ -4162,6 +4236,8 @@
 </picture>
 <figcaption>标注点来自教学三次函数；点间连线仅辅助读数。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;同一路径的三次时间标度&quot;,&quot;caption&quot;:&quot;标注点来自教学三次函数；点间连线仅辅助读数。&quot;,&quot;x_label&quot;:&quot;时间（s）&quot;,&quot;y_label&quot;:&quot;目标位置（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;T=2 s&quot;,&quot;points&quot;:[[0,0],[0.5,0.15625],[1,0.5],[1.5,0.84375],[2,1]]}]}"></div>
 
 <ul>
 <li>中段位置变化快于两端，对应不同目标速度。</li>
@@ -4217,6 +4293,8 @@
 <summary>展开答案与推理</summary>
 <p>0.375 m/s；时间放大两倍使速度缩小两倍，加速度缩小四倍。</p>
 </details>
+<p><strong>范式论文 · 1985</strong>　<a href="https://doi.org/10.1177/027836498500400301">Time-Optimal Control of Robotic Manipulators Along Specified Paths ↗</a></p>
+<p>保持同一归一化路径，把总时长从 2 s 缩到 1 s。在同一进度处比较速度与加速度各放大几倍，再标出要重新核对的执行器约束。 <a href="../control-trajectory-time-scaling/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/9-1-and-9-2-point-to-point-trajectories-part-1-of-2/">Modern Robotics: Point-to-Point Trajectories</a></p>
 <h2 id="_29">从理解走向证据<a class="headerlink" href="#_29" title="Permanent link">&para;</a></h2>
 <p>本节点原有验收要求：整定控制器并报告跟踪、超调、饱和与失败。</p>
@@ -4304,6 +4382,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

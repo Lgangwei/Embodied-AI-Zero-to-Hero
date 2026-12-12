@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>Bellman目标：一步经验如何连接长期价值 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              Bellman目标：一步经验如何连接长期价值
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Bellman targets and bootstrapping</strong></p>
 <p>不必等所有未来都发生才学习，可以把当前奖励和下一状态估值组合起来更新。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2013 ↓</a>　<a href="../../../index_cn/#read-rl-bellman-bootstrap">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>单条教学转移的标量更新。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;当前估值向TD目标移动一小步&quot;,&quot;caption&quot;:&quot;单条教学转移的标量更新。&quot;,&quot;labels&quot;:[&quot;当前估值&quot;,&quot;更新后&quot;,&quot;TD目标&quot;],&quot;values&quot;:[3,3.5,5.5],&quot;axis_label&quot;:&quot;价值（教学奖励分）&quot;,&quot;note&quot;:&quot;α=0.2决定修正比例；目标不是真值测量。&quot;}"></div>
 <ul>
 <li>更新后值位于旧值和目标之间。</li>
 <li>一次靠近目标不代表最终策略一定改善。</li>
@@ -3662,6 +3737,22 @@
 <summary>我已作答，查看推理</summary>
 <p>目标为1，TD误差−2；更新后3+0.2×(−2)=2.6分。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2013</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://arxiv.org/abs/1312.5602">Playing Atari with Deep Reinforcement Learning ↗</a></p>
+<p><strong>原文看哪里</strong>　从经验回放中的一条转移读到 Q 学习目标，找出即时奖励、下一状态的最大动作价值和终止分支。</p>
+<div class="field-task"><b>迁移练习</b><p>先用状态价值 5 算一步目标并减去当前估计 3，再写出换成 DQN 时要从下一状态读取的动作价值集合。</p></div>
+<p><strong>结论边界</strong>　原文估计动作价值 Q。本课用状态价值 V 演示自举时，不再对动作取最大值。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Follow a replay transition into the Q-learning target. Identify immediate reward, the maximum next-state action value and the terminal case.</p>
+<p><strong>Try</strong>　Use next-state value 5 to compute a one-step target and subtract 3. Identify the action values DQN would instead read at the next state.</p>
+<p><strong>Scope</strong>　The paper estimates action values Q. The lesson’s state-value example bootstraps V without maximizing over actions.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-learning-reinforcement-learning">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3765,6 +3856,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

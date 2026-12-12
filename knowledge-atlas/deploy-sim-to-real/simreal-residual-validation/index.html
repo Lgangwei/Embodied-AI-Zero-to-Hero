@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>校准改善要用未参与调参的数据验证 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              校准改善要用未参与调参的数据验证
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Held-out sim-to-real residuals</strong></p>
 <p>反复调到某一段日志完全吻合，可能只是记住了那段运动。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2018 ↓</a>　<a href="../../../index_cn/#read-simreal-residual-validation">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学三个留出采样点，连线仅为阅读辅助。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;有符号残差不要只看均值&quot;,&quot;caption&quot;:&quot;教学三个留出采样点，连线仅为阅读辅助。&quot;,&quot;x_label&quot;:&quot;留出样本（序号）&quot;,&quot;y_label&quot;:&quot;位置残差（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;仿真减观测&quot;,&quot;points&quot;:[[1,0.01],[2,-0.01],[3,0.02]]},{&quot;label&quot;:&quot;零误差&quot;,&quot;points&quot;:[[1,0],[3,0]]}]}"></div>
 <ul>
 <li>跨过零线会抵消均值，但误差幅值没有消失。</li>
 <li>三个点不能覆盖所有接触、速度和负载条件。</li>
@@ -3676,6 +3751,22 @@
 <summary>我已作答，查看推理</summary>
 <p>不能；预测拟合与闭环任务性能是不同评估目标。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2018</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://arxiv.org/abs/1804.10332">Sim-to-Real: Learning Agile Locomotion For Quadruped Robots ↗</a></p>
+<p><strong>原文看哪里</strong>　把系统辨识、执行器建模和时延模拟放在一边，把随机化、扰动训练放在另一边。分别找出它们试图缩小的误差。</p>
+<div class="field-task"><b>迁移练习</b><p>在一条轨迹上拟合时延，用未参与拟合的另一条轨迹比较校正前后的相位和幅值残差。</p></div>
+<p><strong>结论边界</strong>　论文评估了特定四足平台和步态。把同样的方法用于其他本体需要重新辨识和评测。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Separate system identification, actuator modeling and latency simulation from randomization and perturbation training. Match each to an error source.</p>
+<p><strong>Try</strong>　Fit latency on one trace. Compare phase and magnitude residuals before and after correction on a separate trace.</p>
+<p><strong>Scope</strong>　The evaluated quadruped and gaits bound the reported results. Other embodiments require new identification and evaluation.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-deploy-sim-to-real">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3780,6 +3871,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

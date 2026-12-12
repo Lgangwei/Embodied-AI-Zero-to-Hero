@@ -69,6 +69,12 @@
     
       <link rel="stylesheet" href="../../stylesheets/study-map.css">
     
+      <link rel="stylesheet" href="../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/paper-map.css">
+    
       <link rel="stylesheet" href="../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +557,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../start-here-cn/" class="md-nav__link">
         
   
@@ -620,10 +682,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -641,8 +703,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3707,6 +3769,7 @@
 
 
 <h1 id="06-act">06 · 生成式策略：ACT、扩散、流匹配与动作时间尺度<a class="headerlink" href="#06-act" title="Permanent link">&para;</a></h1>
+<p><a href="../../paper-guide/#papers-lab-06-generative-policies">论文导读与练习 · Diffusion Policy 的动作生成与滚动执行</a></p>
 <p>上一章：<a href="../05-imitation/">模仿学习</a> · 下一章：<a href="../07-rl-evaluation/">强化学习与评估</a></p>
 <p>先修：<a href="../05-imitation/">行为克隆与多峰动作</a>。这一章要交付一份推理预算，写清预测多长、执行几步，以及一次模型生成需要多少内部计算。ACT、扩散和流匹配的训练推导、抓杯算例与动画集中在<a href="../../33-il-action-generation/">动作生成图解</a>。</p>
 <p><img alt="观测条件进入策略，生成未来 H 个动作，仅执行前 K 个，再重新观察；扩散内部还有独立的 S 次去噪步骤" src="../assets/06-generative-policies.svg" /></p>
@@ -3892,6 +3955,12 @@
         <script src="../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../javascripts/figure-player.js"></script>
+      
+        <script src="../../javascripts/paper-map.js"></script>
       
         <script src="../../javascripts/study-map.js"></script>
       

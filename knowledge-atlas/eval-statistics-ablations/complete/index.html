@@ -65,6 +65,12 @@
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -543,6 +549,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -612,10 +674,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -633,8 +695,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4095,6 +4157,8 @@
 <figcaption>教学数据量与独立回合数比较，不代表有效样本倍增。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;相同数据的不同计数单位&quot;,&quot;caption&quot;:&quot;教学数据量与独立回合数比较，不代表有效样本倍增。&quot;,&quot;labels&quot;:[&quot;独立回合&quot;,&quot;视频帧&quot;,&quot;复制3份后帧数&quot;],&quot;values&quot;:[10,1000,3000],&quot;axis_label&quot;:&quot;记录数量（各标签所示单位）&quot;,&quot;note&quot;:&quot;只有10次任务尝试；不同单位的柱高不能直接比较统计信息量。&quot;}"></div>
+
 <ul>
 <li>大柱子表示存储记录多，并不表示独立证据多。</li>
 <li>真实独立性还取决于场景和重置协议，10回合也可能相关。</li>
@@ -4135,6 +4199,8 @@
 <summary>展开答案与推理</summary>
 <p>不会；没有新增独立任务初始条件或结果。</p>
 </details>
+<p><strong>范式论文 · 1927</strong>　<a href="https://doi.org/10.1080/01621459.1927.10502953">Probable Inference, the Law of Succession, and Statistical Inference ↗</a></p>
+<p>10 次独立抓取各录 100 帧，8 次成功。解释为什么纳入 Wilson 区间的分母是 10。 <a href="../statistics-denominator-unit/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm">NIST：Confidence Intervals for Proportions</a> · <a href="https://github.com/google-research/rliable">rliable：可靠强化学习评测</a></p>
 <p><a id="statistics-wilson-interval"></a></p>
 <h2 id="2">2. 有限成功次数要配不确定性区间<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
@@ -4162,6 +4228,8 @@
 </picture>
 <figcaption>教学Wilson端点，横向线段表示区间而非时间轨迹。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;同一80%的两条区间&quot;,&quot;caption&quot;:&quot;教学Wilson端点，横向线段表示区间而非时间轨迹。&quot;,&quot;x_label&quot;:&quot;成功概率（0–1）&quot;,&quot;y_label&quot;:&quot;示例行（1=8/10，2=80/100）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;8/10区间&quot;,&quot;points&quot;:[[0.49,1],[0.943,1]]},{&quot;label&quot;:&quot;80/100区间&quot;,&quot;points&quot;:[[0.711,2],[0.867,2]]}]}"></div>
 
 <ul>
 <li>第二条线更短，表示本抽样模型下不确定性较小。</li>
@@ -4212,6 +4280,8 @@
 <summary>展开答案与推理</summary>
 <p>不能把相关帧当独立试验；需要按合适独立单元分析。</p>
 </details>
+<p><strong>范式论文 · 1927</strong>　<a href="https://doi.org/10.1080/01621459.1927.10502953">Probable Inference, the Law of Succession, and Statistical Inference ↗</a></p>
+<p>在实验中比较 8/10 和 80/100 的 95% 区间，再把前者改成 10/10，观察下界是否等于 1。 <a href="../statistics-wilson-interval/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm">NIST：Confidence Intervals for Proportions</a></p>
 <p><a id="statistics-paired-seeds"></a></p>
 <h2 id="3">3. 比较方法时保留同初始条件的配对关系<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
@@ -4239,6 +4309,8 @@
 </picture>
 <figcaption>教学三组得分，连线仅帮助对应同组。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;配对线保留场景难度&quot;,&quot;caption&quot;:&quot;教学三组得分，连线仅帮助对应同组。&quot;,&quot;x_label&quot;:&quot;匹配任务组（组号）&quot;,&quot;y_label&quot;:&quot;任务得分（0–1）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;A&quot;,&quot;points&quot;:[[1,0.2],[2,0.5],[3,0.8]]},{&quot;label&quot;:&quot;B&quot;,&quot;points&quot;:[[1,0.3],[2,0.6],[3,0.9]]}]}"></div>
 
 <ul>
 <li>两条曲线随难度共同变化，而纵向差保持0.1。</li>
@@ -4299,6 +4371,8 @@
 <summary>展开答案与推理</summary>
 <p>会产生选择偏差；除非按预先规定且与结果无关的规则排除，并完整披露。</p>
 </details>
+<p><strong>范式论文 · 2021</strong>　<a href="https://arxiv.org/abs/2108.13264">Deep Reinforcement Learning at the Edge of the Statistical Precipice ↗</a></p>
+<p>让两种方法共享初始化场景。先按场景计算差值，说明重采样时为什么要保留配对。 <a href="../statistics-paired-seeds/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://github.com/google-research/rliable">rliable：可靠强化学习评测</a> · <a href="https://arxiv.org/abs/1709.06560">Henderson 等：Deep Reinforcement Learning that Matters</a></p>
 <p><a id="statistics-factorial-ablation"></a></p>
 <h2 id="4">4. 消融要分清单独贡献与交互作用<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
@@ -4326,6 +4400,8 @@
 </picture>
 <figcaption>教学成功率，每格100个独立评估回合，不是真实模型结果。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;两模块的完整实验格&quot;,&quot;caption&quot;:&quot;教学成功率，每格100个独立评估回合，不是真实模型结果。&quot;,&quot;values&quot;:[[50,55],[60,80]],&quot;row_labels&quot;:[&quot;A关&quot;,&quot;A开&quot;],&quot;column_labels&quot;:[&quot;B关&quot;,&quot;B开&quot;],&quot;note&quot;:&quot;每格分母100，单元格单位%；全开80不等于基线50加10加5。&quot;}"></div>
 
 <ul>
 <li>先沿列看A的效果，两列增量分别10和25。</li>
@@ -4366,6 +4442,8 @@
 <summary>展开答案与推理</summary>
 <p>不能；它只是样本点估计，还需要训练与评测变异分析。</p>
 </details>
+<p><strong>范式论文 · 2017</strong>　<a href="https://arxiv.org/abs/1709.06560">Deep Reinforcement Learning that Matters ↗</a></p>
+<p>将数据增强和残差修正各设开关，写出四组实验。比较增强开启与关闭时残差带来的增益。 <a href="../statistics-factorial-ablation/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://arxiv.org/abs/1709.06560">Henderson 等：Deep Reinforcement Learning that Matters</a></p>
 <p><a id="statistics-multiple-testing"></a></p>
 <h2 id="5">5. 试得越多，偶然显著越容易出现<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
@@ -4393,6 +4471,8 @@
 </picture>
 <figcaption>教学全零假设且独立的检验集合。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;单次与20次择优的错误机会&quot;,&quot;caption&quot;:&quot;教学全零假设且独立的检验集合。&quot;,&quot;labels&quot;:[&quot;单次假阳性&quot;,&quot;20次至少一次&quot;],&quot;values&quot;:[5,64.15],&quot;axis_label&quot;:&quot;概率（%）&quot;,&quot;note&quot;:&quot;不是方法失效概率，而是给定零假设与独立性下的错误拒绝概率。&quot;}"></div>
 
 <ul>
 <li>第二柱说明尝试次数改变了错误机会。</li>
@@ -4430,6 +4510,8 @@
 <summary>展开答案与推理</summary>
 <p>不是；1−0.95²⁰用了独立假设，相关情况下要另分析，不能机械套用。</p>
 </details>
+<p><strong>范式论文 · 2017</strong>　<a href="https://arxiv.org/abs/1709.06560">Deep Reinforcement Learning that Matters ↗</a></p>
+<p>假设 10 次独立检验且所有零假设成立，每次误报概率 0.05。用 1 − 0.95¹⁰ 算至少一次误报的概率。 <a href="../statistics-multiple-testing/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://www.itl.nist.gov/div898/handbook/prc/section4/prc473.htm">NIST：Bonferroni's Method</a></p>
 <p><a id="statistics-negative-runs"></a></p>
 <h2 id="6">6. 失败运行和计算预算不能从报告中消失<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
@@ -4457,6 +4539,8 @@
 </picture>
 <figcaption>教学完成标志与合法评测存在性。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;分数与运行状态分别记录&quot;,&quot;caption&quot;:&quot;教学完成标志与合法评测存在性。&quot;,&quot;values&quot;:[[1,1],[1,1],[1,1],[1,1],[0,0]],&quot;row_labels&quot;:[&quot;运行1&quot;,&quot;运行2&quot;,&quot;运行3&quot;,&quot;运行4&quot;,&quot;运行5&quot;],&quot;column_labels&quot;:[&quot;训练完成&quot;,&quot;有合法分数&quot;],&quot;note&quot;:&quot;0表示状态未满足，不是任务分数0；运行5分数保持null。&quot;}"></div>
 
 <ul>
 <li>最后一行揭示条件均分省略的运行状态。</li>
@@ -4512,6 +4596,8 @@
 <summary>展开答案与推理</summary>
 <p>要记录并解释外部原因；是否重跑按预定规则处理，原始失败记录不能消失。</p>
 </details>
+<p><strong>范式论文 · 2017</strong>　<a href="https://arxiv.org/abs/1709.06560">Deep Reinforcement Learning that Matters ↗</a></p>
+<p>列出每次训练的预算、种子、退出原因和得分。比较只报最佳运行与报告所有运行能回答的问题。 <a href="../statistics-negative-runs/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://arxiv.org/abs/1709.06560">Henderson 等：Deep Reinforcement Learning that Matters</a> · <a href="https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/docs/VALIDATION.md">本仓库：Validation and Claim Policy</a></p>
 <h2 id="_41">从理解走向证据<a class="headerlink" href="#_41" title="Permanent link">&para;</a></h2>
 <p>本节点原有验收要求：复现一项比较，并说明协议无法证明什么。</p>
@@ -4599,6 +4685,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

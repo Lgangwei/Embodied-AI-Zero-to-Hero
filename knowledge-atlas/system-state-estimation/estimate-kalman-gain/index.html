@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>卡尔曼增益：该信测量多少 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              卡尔曼增益：该信测量多少
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Scalar Kalman gain</strong></p>
 <p>融合不是永远取平均；不确定性更小的信息应在符合模型假设时获得更大权重。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 1960 ↓</a>　<a href="../../../index_cn/#read-estimate-kalman-gain">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>同一时刻的一维位置融合算例。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;从预测移向测量&quot;,&quot;caption&quot;:&quot;同一时刻的一维位置融合算例。&quot;,&quot;labels&quot;:[&quot;预测&quot;,&quot;融合&quot;,&quot;测量&quot;],&quot;values&quot;:[1,1.24,1.3],&quot;axis_label&quot;:&quot;位置（m）&quot;,&quot;note&quot;:&quot;K=0.8决定在两读数之间移动的比例，不代表80%成功率。&quot;}"></div>
 <ul>
 <li>融合比预测更接近1.3 m测量。</li>
 <li>图不包含真实位置；更接近测量不等于证明更准确。</li>
@@ -3662,6 +3737,22 @@
 <summary>我已作答，查看推理</summary>
 <p>K=0.5，位置变为1.15 m；这次等权平均来自相等且独立的方差假设。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　1960</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://doi.org/10.1115/1.3662552">A New Approach to Linear Filtering and Prediction Problems ↗</a></p>
+<p><strong>原文看哪里</strong>　从状态转移追到误差协方差的递推，再看协方差如何确定滤波器系数，最后代回一维更新。</p>
+<div class="field-task"><b>迁移练习</b><p>交换预测方差 0.04 与测量方差 0.01，保持两个位置读数不变。分别算增益和更新位置，标出结果更靠近哪一端。</p></div>
+<p><strong>结论边界</strong>　最优性依赖线性模型与噪声假设。标定偏差和未建模的相关噪声会影响权重的解释。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Follow state transition into the error-covariance recursion, then trace how covariance sets the filter coefficients in a scalar update.</p>
+<p><strong>Try</strong>　Swap prior variance 0.04 and measurement variance 0.01, keeping the two positions fixed. Recompute the gain and updated position. Which endpoint is closer now?</p>
+<p><strong>Scope</strong>　Optimality relies on the linear model and noise assumptions. Calibration bias and unmodeled correlations affect the interpretation of weights.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-system-state-estimation">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3765,6 +3856,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

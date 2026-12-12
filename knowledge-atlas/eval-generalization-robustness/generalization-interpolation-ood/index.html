@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>范围内插值与范围外外推分开报告 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              范围内插值与范围外外推分开报告
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Interpolation versus extrapolation</strong></p>
 <p>模型在已见变化范围内表现好，并不能推出范围外也可靠。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2024 ↓</a>　<a href="../../../index_cn/#read-generalization-interpolation-ood">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学单因素支持范围，线段只标区间。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;测试点相对训练范围的位置&quot;,&quot;caption&quot;:&quot;教学单因素支持范围，线段只标区间。&quot;,&quot;x_label&quot;:&quot;物体质量（kg）&quot;,&quot;y_label&quot;:&quot;标记层（无单位）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;训练范围&quot;,&quot;points&quot;:[[0.8,1],[1.2,1]]},{&quot;label&quot;:&quot;测试位置&quot;,&quot;points&quot;:[[1,0],[1.5,0]]}]}"></div>
 <ul>
 <li>上方线段是训练区间，下方两个点分别在其内外。</li>
 <li>下方连线不表示存在连续测试结果，图也未展示成功率。</li>
@@ -3671,6 +3746,22 @@
 <summary>我已作答，查看推理</summary>
 <p>不能这样认定；需要检验联合分布以及参数交互效应。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2024</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://arxiv.org/abs/2402.08191">THE COLOSSEUM: A Benchmark for Evaluating Generalization for Robotic Manipulation ↗</a></p>
+<p><strong>原文看哪里</strong>　从环境扰动轴中选一个，跟踪标准场景和扰动场景如何配对，再读不同任务的性能变化。</p>
+<div class="field-task"><b>迁移练习</b><p>将训练位置范围标在一条轴上，分别放置范围内的新位置和范围外的位置，给两组结果分栏。</p></div>
+<p><strong>结论边界</strong>　仿真扰动轴限定了可检验的变化。结论仍取决于所用场景、模型和评测协议。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Choose a variation axis. Trace how standard and perturbed scenes are compared and inspect the differences across tasks.</p>
+<p><strong>Try</strong>　Draw the position range used for training. Place a new point inside and outside that range and report the groups separately.</p>
+<p><strong>Scope</strong>　The simulated variations bound the test. Results depend on the scenes, models and protocol.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-eval-generalization-robustness">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3775,6 +3866,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

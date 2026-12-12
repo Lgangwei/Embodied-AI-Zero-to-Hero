@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>阻尼逆解如何压住弱方向的速度 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              阻尼逆解如何压住弱方向的速度
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Damped least-squares inverse</strong></p>
 <p>末端希望移动一点点，关节却被要求转得很快，往往因为 Jacobian 的某个方向非常弱。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 1986 ↓</a>　<a href="../../../index_cn/#read-numerical-damped-inverse">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学示意，非实测；仅比较第二个关节方向。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;弱方向关节速度被限制&quot;,&quot;caption&quot;:&quot;教学示意，非实测；仅比较第二个关节方向。&quot;,&quot;labels&quot;:[&quot;普通逆解&quot;,&quot;λ=0.1 的 DLS&quot;],&quot;values&quot;:[10,0.09901],&quot;axis_label&quot;:&quot;关节速度 (rad/s)&quot;,&quot;note&quot;:&quot;更低关节速度伴随更大的任务残差；图不是安全控制认证。&quot;}"></div>
 <ul>
 <li>阻尼把 10 rad/s 降到约 0.099 rad/s，没有保证请求末端速度仍被实现。</li>
 <li>完整任务还需碰撞、加速度和力矩检查，不能只盯这一根柱。</li>
@@ -3658,6 +3733,22 @@
 <summary>我已作答，查看推理</summary>
 <p>λ&gt;0 时为 0；输出被压掉，说明此局部方向无法靠逆解恢复。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　1986</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://doi.org/10.1109/TSMC.1986.289285">Manipulator Inverse Kinematic Solutions Based on Vector Formulations and Damped Least-Squares Methods ↗</a></p>
+<p><strong>原文看哪里</strong>　找出末端跟踪误差与关节解大小之间的权衡。沿一个小奇异值方向考察加入阻尼后的变化。</p>
+<div class="field-task"><b>迁移练习</b><p>沿本课雅可比的第二方向，把阻尼从 0 调到 0.1 m/rad。并排列出关节速度和实际末端速度，说明抑制放大付出的跟踪代价。</p></div>
+<p><strong>结论边界</strong>　阻尼可减弱近奇异方向的放大效应。具体的关节限速和碰撞条件仍需单独建模。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Identify the trade-off between tracking error and joint solution magnitude. Follow the effect of damping along a direction with a small singular value.</p>
+<p><strong>Try</strong>　Along the second Jacobian direction, change damping from 0 to 0.1 m/rad. Compare joint speed with achieved tip speed and quantify the tracking cost of reduced amplification.</p>
+<p><strong>Scope</strong>　Damping reduces amplification near a singularity. Joint-rate limits and collision constraints still require explicit modelling.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-math-numerical-stability">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3761,6 +3852,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>变换链的中间 frame 必须接得上 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              变换链的中间 frame 必须接得上
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Transform composition</strong></p>
 <p>手眼标定常把相机、夹爪、机械臂基座串起来；乘法顺序错误会改变平移的方向。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2018 ↓</a>　<a href="../../../index_cn/#read-frames-chain-order">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学示意，非实测；箭头表示换坐标，不表示空间运动。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;同一个点经过两个坐标表达&quot;,&quot;caption&quot;:&quot;教学示意，非实测；箭头表示换坐标，不表示空间运动。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;C 表达&quot;,&quot;detail&quot;:&quot;(1,0) m&quot;},{&quot;label&quot;:&quot;T_BC&quot;,&quot;detail&quot;:&quot;得到 B 中 (1,2) m&quot;},{&quot;label&quot;:&quot;T_AB&quot;,&quot;detail&quot;:&quot;先旋转再平移&quot;},{&quot;label&quot;:&quot;A 表达&quot;,&quot;detail&quot;:&quot;(-1,1) m&quot;}]}"></div>
 <ul>
 <li>从左到右处理点，对应矩阵乘积从右向左作用。</li>
 <li>图未包含时间变化；移动机器人时，还要使用匹配时间戳的变换。</li>
@@ -3636,6 +3711,22 @@
 <summary>我已作答，查看推理</summary>
 <p>为 (-1,0) m，恰好是复合变换的平移列，可用于单独检查链。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2018</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://arxiv.org/abs/1812.01537">A micro Lie theory for state estimation in robotics ↗</a></p>
+<p><strong>原文看哪里</strong>　从附录 D 的 SE(3) 刚体运动入手，依次写出位姿、逆、复合和对点的作用。再把同一过程画成坐标系之间的箭头。</p>
+<div class="field-task"><b>迁移练习</b><p>将相机、腕部和基座分别记为 C、B、A。按附录 D 复合 T_AB 与 T_BC，取相机原点为测试点，标出第二段平移在哪个坐标系里旋转。</p></div>
+<p><strong>结论边界</strong>　本课固定列向量，并把 T_AB 读作从 B 到 A。平面算例保留旋转与平移的顺序，省略三维中其余自由度。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Start with SE(3) in Appendix D. Write a pose, its inverse, a composition and the action on a point, then draw the corresponding arrows between frames.</p>
+<p><strong>Try</strong>　Let C, B and A denote camera, wrist and base. Compose T_AB and T_BC as in Appendix D. Use the camera origin as a test point and identify how the B-frame translation is rotated into A.</p>
+<p><strong>Scope</strong>　This course uses column vectors and reads T_AB as B to A. The planar example preserves the order of rotation and translation with fewer degrees of freedom.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-robot-coordinate-frames">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3739,6 +3830,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

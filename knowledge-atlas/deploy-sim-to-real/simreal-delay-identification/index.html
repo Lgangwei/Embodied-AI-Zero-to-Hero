@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>把延迟当动力学参数纳入模型 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              把延迟当动力学参数纳入模型
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Delay identification</strong></p>
 <p>命令方向是对的，但到达时已经过时，也会使控制失效。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2018 ↓</a>　<a href="../../../index_cn/#read-simreal-delay-identification">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学起始响应检测，不是设备实测。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;两拍延迟换算成时间&quot;,&quot;caption&quot;:&quot;教学起始响应检测，不是设备实测。&quot;,&quot;unit&quot;:&quot;ms&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;命令变化&quot;,&quot;start&quot;:30,&quot;end&quot;:31},{&quot;label&quot;:&quot;等待响应&quot;,&quot;start&quot;:30,&quot;end&quot;:50},{&quot;label&quot;:&quot;观测开始变化&quot;,&quot;start&quot;:50,&quot;end&quot;:51}],&quot;note&quot;:&quot;同一时间基准，10 ms采样；窄事件宽度只用于可视化标记。&quot;}"></div>
 <ul>
 <li>等待区间宽20 ms，来自两个10 ms采样间隔。</li>
 <li>标记不能把采样间隔内的真实响应时刻精确定位。</li>
@@ -3666,6 +3741,22 @@
 <summary>我已作答，查看推理</summary>
 <p>不是，名义值为40 ms；拍数必须乘对应采样周期。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2018</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://arxiv.org/abs/1804.10332">Sim-to-Real: Learning Agile Locomotion For Quadruped Robots ↗</a></p>
+<p><strong>原文看哪里</strong>　把系统辨识、执行器建模和时延模拟放在一边，把随机化、扰动训练放在另一边。分别找出它们试图缩小的误差。</p>
+<div class="field-task"><b>迁移练习</b><p>把指令与实测响应放在同一时间轴。若两者错开 3 个 10 ms 样本，先估计延迟，再检查幅值差。</p></div>
+<p><strong>结论边界</strong>　论文评估了特定四足平台和步态。把同样的方法用于其他本体需要重新辨识和评测。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Separate system identification, actuator modeling and latency simulation from randomization and perturbation training. Match each to an error source.</p>
+<p><strong>Try</strong>　Align command and response. For an offset of three 10 ms samples, estimate delay before comparing amplitudes.</p>
+<p><strong>Scope</strong>　The evaluated quadruped and gaits bound the reported results. Other embodiments require new identification and evaluation.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-deploy-sim-to-real">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3770,6 +3861,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

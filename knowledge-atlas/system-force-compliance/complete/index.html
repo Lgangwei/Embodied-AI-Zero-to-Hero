@@ -65,6 +65,12 @@
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -543,6 +549,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -612,10 +674,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -633,8 +695,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3913,6 +3975,8 @@
 <figcaption>教学静态弹簧关系，不是接触稳定性试验。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;虚拟刚度的力位移关系&quot;,&quot;caption&quot;:&quot;教学静态弹簧关系，不是接触稳定性试验。&quot;,&quot;x_label&quot;:&quot;偏离目标（m）&quot;,&quot;y_label&quot;:&quot;恢复力（N）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;K=100 N/m&quot;,&quot;points&quot;:[[0,0],[0.01,-1],[0.02,-2],[0.03,-3]]},{&quot;label&quot;:&quot;K=50 N/m&quot;,&quot;points&quot;:[[0,0],[0.01,-0.5],[0.02,-1],[0.03,-1.5]]}]}"></div>
+
 <ul>
 <li>斜率绝对值越小，相同偏离产生的恢复力越小。</li>
 <li>图中没有时间轴，不能推断振荡、摩擦或冲击峰值。</li>
@@ -3982,6 +4046,8 @@
 <summary>展开答案与推理</summary>
 <p>不是；阻尼项产生−1 N，目标位置处仍可对速度制动。</p>
 </details>
+<p><strong>范式论文 · 1985</strong>　<a href="https://doi.org/10.1115/1.3140702">Impedance Control: An Approach to Manipulation: Part I—Theory ↗</a></p>
+<p>把刚度从 100 提高到 200 N/m，保持位置偏差 0.02 m 且速度为零。算出两次恢复力的大小，并画箭头说明方向。 <a href="../force-impedance-spring/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://doi.org/10.1115/1.3140702">Hogan: Impedance Control, Part I—Theory</a></p>
 <p><a id="force-admittance-motion"></a></p>
 <h2 id="2">2. 导纳：把外力变成运动参考<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
@@ -4009,6 +4075,8 @@
 </picture>
 <figcaption>解析教学模型的稀疏采样，点间连线是示意。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;恒力下的导纳速度&quot;,&quot;caption&quot;:&quot;解析教学模型的稀疏采样，点间连线是示意。&quot;,&quot;x_label&quot;:&quot;时间（s）&quot;,&quot;y_label&quot;:&quot;参考速度（m/s）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;M=2、B=4、F=2&quot;,&quot;points&quot;:[[0,0],[0.5,0.3161],[1,0.4323],[2,0.4908]]}]}"></div>
 
 <ul>
 <li>速度逐渐接近0.5 m/s而不是立即跳变。</li>
@@ -4059,6 +4127,8 @@
 <summary>展开答案与推理</summary>
 <p>没有；理想质量将持续加速，所以必须重新分析模型与限制。</p>
 </details>
+<p><strong>范式论文 · 1985</strong>　<a href="https://doi.org/10.1115/1.3140702">Impedance Control: An Approach to Manipulation: Part I—Theory ↗</a></p>
+<p>给虚拟质量施加 2 N 恒力，先算静止瞬间的加速度，再算阻尼抵消外力时的稳态速度。只把质量加倍，哪个结果改变？ <a href="../force-admittance-motion/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://doi.org/10.1115/1.3140702">Hogan: Impedance Control, Part I—Theory</a></p>
 <p><a id="force-hybrid-directions"></a></p>
 <h2 id="3">3. 混合力位控制：不同方向做不同事情<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
@@ -4086,6 +4156,8 @@
 </picture>
 <figcaption>二维教学选择矩阵；力任务使用其互补矩阵。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;位置任务的方向选择&quot;,&quot;caption&quot;:&quot;二维教学选择矩阵；力任务使用其互补矩阵。&quot;,&quot;values&quot;:[[1,0],[0,0]],&quot;row_labels&quot;:[&quot;输出x&quot;,&quot;输出z&quot;],&quot;column_labels&quot;:[&quot;输入x&quot;,&quot;输入z&quot;],&quot;note&quot;:&quot;1表示保留该位置分量，0表示不由位置任务指定；单元无量纲。&quot;}"></div>
 
 <ul>
 <li>x通道保留，z通道留给法向力任务。</li>
@@ -4126,6 +4198,8 @@
 <summary>展开答案与推理</summary>
 <p>控制通道会混入切向和法向分量，应重新估计并变换接触方向。</p>
 </details>
+<p><strong>范式论文 · 1981</strong>　<a href="https://doi.org/10.1115/1.3139652">Hybrid Position/Force Control of Manipulators ↗</a></p>
+<p>在斜面上画一条擦拭路径，分别沿切向画速度、沿法向画接触力。若仍按世界坐标的水平和竖直方向控制，哪里会出现串扰？ <a href="../force-hybrid-directions/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-6-hybrid-motion-force-control/">Modern Robotics: Hybrid Motion-Force Control</a></p>
 <p><a id="force-frame-and-bias"></a></p>
 <h2 id="4">4. 读力之前：坐标系、偏置与重力<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
@@ -4153,6 +4227,8 @@
 </picture>
 <figcaption>箭头画在公共示意原点，坐标变换不表示两个物理力同时作用。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;vectors&quot;,&quot;title&quot;:&quot;同一校正力的两种坐标表示&quot;,&quot;caption&quot;:&quot;箭头画在公共示意原点，坐标变换不表示两个物理力同时作用。&quot;,&quot;vectors&quot;:[{&quot;label&quot;:&quot;传感器分量&quot;,&quot;x&quot;:1.5,&quot;y&quot;:0},{&quot;label&quot;:&quot;世界分量&quot;,&quot;x&quot;:0,&quot;y&quot;:1.5}],&quot;unit&quot;:&quot;N&quot;,&quot;note&quot;:&quot;传感器坐标系相对世界旋转90°；这里只变换力，不含原点平移和力矩。&quot;}"></div>
 
 <ul>
 <li>两箭头长度相同，说明旋转保留力大小。</li>
@@ -4193,6 +4269,8 @@
 <summary>展开答案与推理</summary>
 <p>不够；力矩还包含原点平移产生的力臂叉乘项。</p>
 </details>
+<p><strong>范式论文 · 1981</strong>　<a href="https://doi.org/10.1115/1.3139652">Hybrid Position/Force Control of Manipulators ↗</a></p>
+<p>令世界 y 轴沿接触法向。先在传感器系减去 (0.5, 0) N 的偏置，再把净力旋转 90°。若只旋转读数而遗漏偏置的旋转，法向力会差多少？ <a href="../force-frame-and-bias/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-4-wrenches/">Modern Robotics: Wrenches</a></p>
 <h2 id="_28">从理解走向证据<a class="headerlink" href="#_28" title="Permanent link">&para;</a></h2>
 <p>本节点原有验收要求：在接触或力扰动下展示受限交互。</p>
@@ -4280,6 +4358,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

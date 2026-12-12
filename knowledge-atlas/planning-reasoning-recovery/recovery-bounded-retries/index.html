@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>恢复要有预算和退出状态 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              恢复要有预算和退出状态
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Bounded recovery</strong></p>
 <p>不停重试可能只是重复失败，也可能让风险持续累积。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2022 ↓</a>　<a href="../../../index_cn/#read-recovery-bounded-retries">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学计数与停止逻辑。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;恢复预算如何结束循环&quot;,&quot;caption&quot;:&quot;教学计数与停止逻辑。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;定位失败&quot;,&quot;detail&quot;:&quot;原因：未看到目标&quot;},{&quot;label&quot;:&quot;重感知1&quot;,&quot;detail&quot;:&quot;0.8 s，仍失败&quot;},{&quot;label&quot;:&quot;重感知2&quot;,&quot;detail&quot;:&quot;累计1.6 s&quot;},{&quot;label&quot;:&quot;预算退出&quot;,&quot;detail&quot;:&quot;次数2/2，报告失败&quot;}]}"></div>
 <ul>
 <li>退出由次数上限触发，而不是等待总时间全部耗完。</li>
 <li>预算设置只是软件合同，不等价于硬件风险分析。</li>
@@ -3636,6 +3711,22 @@
 <summary>我已作答，查看推理</summary>
 <p>只有新任务或明确复位流程定义允许时才行；不要无条件清除未处理的故障状态。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2022</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://arxiv.org/abs/2207.05608">Inner Monologue: Embodied Reasoning through Planning with Language Models ↗</a></p>
+<p><strong>原文看哪里</strong>　顺着一次失败案例，区分任务指令、场景描述和成功反馈。检查环境反馈如何改变下一次规划。</p>
+<div class="field-task"><b>迁移练习</b><p>在失败分支加入两次重试预算。画出观测无变化时转向重新定位或结束的条件。</p></div>
+<p><strong>结论边界</strong>　反馈可以改变规划，但成功检测本身也会出错。下面的时间窗和重试预算是课程设计练习。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Follow a failure example. Separate the instruction, scene description and success feedback, then see how feedback changes the next plan.</p>
+<p><strong>Try</strong>　Give the failure branch two retries. Draw the point where unchanged observations lead to relocalization or termination.</p>
+<p><strong>Scope</strong>　Feedback may change a plan even when a detector is wrong. The timing and retry rules below are design exercises.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-planning-reasoning-recovery">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3740,6 +3831,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

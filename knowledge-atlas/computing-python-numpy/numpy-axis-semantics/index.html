@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>先给每根轴命名，再看 shape - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              先给每根轴命名，再看 shape
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Tensor axis semantics</strong></p>
 <p>形状只说明有多少格，不说明格里是时间、关节还是机器人。轴含义弄反，程序可能照常运行，却控制错对象。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2020 ↓</a>　<a href="../../../index_cn/#read-numpy-axis-semantics">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3615,6 +3689,7 @@
 </picture>
 <figcaption>教学示意，非实测；数值对应算例 q。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;行是时间，列是关节&quot;,&quot;caption&quot;:&quot;教学示意，非实测；数值对应算例 q。&quot;,&quot;values&quot;:[[0,1],[1,2],[2,3]],&quot;row_labels&quot;:[&quot;0 s&quot;,&quot;1 s&quot;,&quot;2 s&quot;],&quot;column_labels&quot;:[&quot;关节 1&quot;,&quot;关节 2&quot;],&quot;note&quot;:&quot;每格单位 rad；颜色编码角度大小，不表示误差或置信度。&quot;}"></div>
 <ul>
 <li>沿一列向下读是单关节随时间变化，沿一行读是同一时刻的状态。</li>
 <li>矩阵没有给出速度或插值方式，不能直接当作可执行轨迹。</li>
@@ -3665,6 +3740,22 @@
 <summary>我已作答，查看推理</summary>
 <p>前者是第三时刻第一关节的 2 rad；后者是该关节的整条轨迹 [0,1,2] rad。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2020</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://arxiv.org/abs/2006.10256">Array Programming with NumPy ↗</a></p>
+<p><strong>原文看哪里</strong>　沿图 1a、1b、1e、1f 看同一块内存如何被解释、切片、广播和按轴汇总。</p>
+<div class="field-task"><b>迁移练习</b><p>对照图 1f，在三行两列的关节表上先圈出要消去的轴。沿时间取均值后，应留下几个量，各代表哪个关节？</p></div>
+<p><strong>结论边界</strong>　论文解释数组运算。关节顺序、时间轴和深度单位由具体数据接口规定。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Follow Fig. 1a, b, e and f from array metadata through slicing, broadcasting and reduction.</p>
+<p><strong>Try</strong>　Using Fig. 1f, circle the axis to reduce in the 3 × 2 joint table. How many means remain after averaging over time, and which joint does each describe?</p>
+<p><strong>Scope</strong>　The paper explains array operations. Joint order, time axes and depth units come from the dataset interface.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-computing-python-numpy">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3768,6 +3859,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

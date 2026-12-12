@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>归一化动作仍需检查本体可行域 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              归一化动作仍需检查本体可行域
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Normalization and embodiment limits</strong></p>
 <p>网络输出都在[-1,1]，并不表示两个机器人能做同样的事。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2024 ↓</a>　<a href="../../../index_cn/#read-cross-normalize-feasibility">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学线性解码结果，不代表性能比较。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;同一个u产生不同关节角&quot;,&quot;caption&quot;:&quot;教学线性解码结果，不代表性能比较。&quot;,&quot;labels&quot;:[&quot;A：u=0.5&quot;,&quot;B：u=0.5&quot;],&quot;values&quot;:[45,90],&quot;axis_label&quot;:&quot;解码角度（°）&quot;,&quot;note&quot;:&quot;A范围[-90,90]°，B范围[0,120]°。&quot;}"></div>
 <ul>
 <li>两根柱子的差异来自解码范围，不是预测错误。</li>
 <li>即使角度相同，不同几何机器人也不一定到达同一末端位置。</li>
@@ -3658,6 +3733,22 @@
 <summary>我已作答，查看推理</summary>
 <p>不应；先标记超域。是否截断或拒绝必须由已定义的准入策略决定，不能静默掩盖策略异常。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2024</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://arxiv.org/abs/2405.12213">Octo: An Open-Source Generalist Robot Policy ↗</a></p>
+<p><strong>原文看哪里</strong>　在架构图中找到观测分词器、共享 Transformer 和动作读出。看换相机或换控制接口时哪些组件需要适配。</p>
+<div class="field-task"><b>迁移练习</b><p>从动作读出向后画出反归一化、单位转换和关节范围检查。标出需要从目标机器人取得的参数。</p></div>
+<p><strong>结论边界</strong>　可适配多种输入输出不保证任意缺失模态都能在部署时被正确处理。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Locate observation tokenizers, the shared Transformer and action readouts. Track which components need adaptation for a different camera or controller.</p>
+<p><strong>Try</strong>　Follow a readout through inverse normalization, unit conversion and range checks. Mark parameters that depend on the target robot.</p>
+<p><strong>Scope</strong>　Flexible inputs and outputs do not establish tolerance to arbitrary missing sensors at deployment.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-learning-cross-embodiment">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3762,6 +3853,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

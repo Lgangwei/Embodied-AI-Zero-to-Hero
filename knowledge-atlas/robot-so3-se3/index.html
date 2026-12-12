@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>SO(3)、SE(3) 与旋转表示 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              SO(3)、SE(3) 与旋转表示
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3552,7 +3614,7 @@
   <a href="#_2" class="md-nav__link">
     <span class="md-ellipsis">
       
-        前置知识
+        范式论文
       
     </span>
   </a>
@@ -3563,7 +3625,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        改个参数，再解释一次
+        前置知识
       
     </span>
   </a>
@@ -3572,6 +3634,17 @@
       
         <li class="md-nav__item">
   <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        改个参数，再解释一次
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
     <span class="md-ellipsis">
       
         从理解走向证据
@@ -3653,12 +3726,17 @@
 <p>两端都是合法姿态，把矩阵每格取平均，途中也可能把物体压小，而不是旋转。</p>
 </section>
 </div>
-<h2 id="_2">前置知识<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h2 id="_2">范式论文<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://arxiv.org/abs/1711.02508">Quaternion kinematics for the error-state Kalman filter ↗</a> · 2017　读第 2.3 节的旋转矩阵、第 2.4.6 节的双覆盖和第 2.7 节的球面插值。对照同一姿态的矩阵与四元数表示。</li>
+</ul>
+<p><a href="../../paper-guide/#papers-robot-so3-se3">按问题对照阅读</a></p>
+<h2 id="_3">前置知识<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
 <p><a href="../robot-coordinate-frames/">坐标系与变换链</a></p>
-<h2 id="_3">改个参数，再解释一次<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="_4">改个参数，再解释一次<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <p>先用二维旋转核对正向与逆向变换；平面演示不能覆盖完整三维旋转。</p>
 <p><a href="../../learning-lab-cn/#frames">打开对应实验</a>。只在文档站运行，不连接机器人。</p>
-<h2 id="_4">从理解走向证据<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h2 id="_5">从理解走向证据<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <p>本节点原有验收要求：让位姿经过两种表示往返，并报告数值误差。</p>
 <p>读完后回<a href="../../foundations/06-se3-and-rotation/">原课程</a>动手验证；本章阅读顺序不是验收进度。</p>
 
@@ -3746,6 +3824,12 @@
         <script src="../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../javascripts/figure-player.js"></script>
+      
+        <script src="../../javascripts/paper-map.js"></script>
       
         <script src="../../javascripts/study-map.js"></script>
       

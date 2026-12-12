@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>状态机：什么时候允许动作 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              状态机：什么时候允许动作
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Safety-oriented state machine</strong></p>
 <p>连接设备、模型加载完成和允许机器人运动不是同一个状态，需要显式区分。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2014 ↓</a>　<a href="../../../index_cn/#read-realtime-state-machine">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学软件逻辑示例，不是认证安全控制器。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;动作资格的显式状态转换&quot;,&quot;caption&quot;:&quot;教学软件逻辑示例，不是认证安全控制器。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;DISABLED&quot;,&quot;detail&quot;:&quot;不允许动作&quot;},{&quot;label&quot;:&quot;READY&quot;,&quot;detail&quot;:&quot;检查通过待启动&quot;},{&quot;label&quot;:&quot;RUNNING&quot;,&quot;detail&quot;:&quot;持续检查条件&quot;},{&quot;label&quot;:&quot;FAULT&quot;,&quot;detail&quot;:&quot;撤销资格待复位&quot;}],&quot;edges&quot;:[{&quot;from&quot;:0,&quot;to&quot;:1,&quot;label&quot;:&quot;校验通过&quot;},{&quot;from&quot;:1,&quot;to&quot;:2,&quot;label&quot;:&quot;明确启动&quot;},{&quot;from&quot;:2,&quot;to&quot;:3,&quot;label&quot;:&quot;故障或过期&quot;}]}"></div>
 <ul>
 <li>READY不是RUNNING，中间保留明确的启动门槛。</li>
 <li>图未给出完整安全设计，不能替代风险评估和独立保护。</li>
@@ -3636,6 +3711,22 @@
 <summary>我已作答，查看推理</summary>
 <p>不可以；未知保护条件不能视为通过，软件状态机也不能替代硬件急停。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2014</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://doi.org/10.1109/RTSS.2014.21">Real-Time Reachability for Verified Simplex Design ↗</a></p>
+<p><strong>原文看哪里</strong>　画出高性能控制器、监督逻辑与后备控制器，追踪可达性分析如何参与切换决策。</p>
+<div class="field-task"><b>迁移练习</b><p>把配置加载、校验、启动和观测过期画成事件序列。只在仿真中插入一次校验失败，标明哪些状态迁移必须被拒绝。</p></div>
+<p><strong>结论边界</strong>　超时检测只检查信息新鲜度。课堂状态图未进行论文中的可达性验证。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Draw the high-performance controller, supervisor and fallback controller. Trace how reachability analysis informs switching.</p>
+<p><strong>Try</strong>　Map configuration, validation, start and stale observations to events. Inject one failed validation in simulation and mark which transitions must be denied.</p>
+<p><strong>Scope</strong>　A timeout checks freshness. The classroom state diagram has no reachability verification of the kind used in this paper.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-system-realtime-safety">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3739,6 +3830,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>广播是对齐轴，不是猜测意图 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              广播是对齐轴，不是猜测意图
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Broadcasting</strong></p>
 <p>给一批关节状态减去同一个零位很方便，但少写一个轴也可能把两组向量扩成一张表。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2020 ↓</a>　<a href="../../../index_cn/#read-numpy-broadcast-alignment">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3615,6 +3689,7 @@
 </picture>
 <figcaption>教学示意，非实测；显示 q-b 的结果。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;共享零位后的两帧角度&quot;,&quot;caption&quot;:&quot;教学示意，非实测；显示 q-b 的结果。&quot;,&quot;values&quot;:[[0,1],[2,3]],&quot;row_labels&quot;:[&quot;时刻 1&quot;,&quot;时刻 2&quot;],&quot;column_labels&quot;:[&quot;关节 1&quot;,&quot;关节 2&quot;],&quot;note&quot;:&quot;每列减去 1 rad，格子和颜色表示结果角度 rad。&quot;}"></div>
 <ul>
 <li>两行复用同一零位，不是把第一行与第二行互减。</li>
 <li>图中结果正确依赖零位按关节排序；广播本身不能检查关节名称。</li>
@@ -3660,6 +3735,22 @@
 <summary>我已作答，查看推理</summary>
 <p>不能，末轴 3 与 4 不相等且都不是 1；若想每行减一个数，需要把后者写成 (4,1)。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2020</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://arxiv.org/abs/2006.10256">Array Programming with NumPy ↗</a></p>
+<p><strong>原文看哪里</strong>　沿图 1a、1b、1e、1f 看同一块内存如何被解释、切片、广播和按轴汇总。</p>
+<div class="field-task"><b>迁移练习</b><p>把图 1e 的广播改成加偏置。将本课偏置改为 (1, 2)，分别排成一行和一列，比较第二行第一列的读数，辨认偏置是按关节还是按时刻生效。</p></div>
+<p><strong>结论边界</strong>　论文解释数组运算。关节顺序、时间轴和深度单位由具体数据接口规定。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Follow Fig. 1a, b, e and f from array metadata through slicing, broadcasting and reduction.</p>
+<p><strong>Try</strong>　Adapt Fig. 1e to addition. Use (1, 2) first as a row and then as a column. Compare row 2, column 1 to identify a per-joint versus a per-time offset.</p>
+<p><strong>Scope</strong>　The paper explains array operations. Joint order, time axes and depth units come from the dataset interface.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-computing-python-numpy">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3763,6 +3854,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

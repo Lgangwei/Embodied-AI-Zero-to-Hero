@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>终止与截断：回合结束为什么不同 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              终止与截断：回合结束为什么不同
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Termination versus truncation</strong></p>
 <p>任务已经结束与只是评估预算耗尽不同，后续是否还有价值会影响学习目标。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2017 ↓</a>　<a href="../../../index_cn/#read-episode-termination-truncation">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>固定r、γ与下一状态估值的教学比较。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;两类结束产生不同学习目标&quot;,&quot;caption&quot;:&quot;固定r、γ与下一状态估值的教学比较。&quot;,&quot;labels&quot;:[&quot;真正终止&quot;,&quot;外部截断&quot;],&quot;values&quot;:[1,5.5],&quot;axis_label&quot;:&quot;价值目标（教学奖励分）&quot;,&quot;note&quot;:&quot;外部截断假定原任务仍可继续；不是所有时间限制的统一规则。&quot;}"></div>
 <ul>
 <li>差值来自是否保留下一状态的估计价值。</li>
 <li>图不代表截断回合实际获得了额外奖励。</li>
@@ -3658,6 +3733,22 @@
 <summary>我已作答，查看推理</summary>
 <p>按有限时域任务建模，包含剩余时间；不能把它无条件当作外部截断继续bootstrap。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2017</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://arxiv.org/abs/1712.00378">Time Limits in Reinforcement Learning ↗</a></p>
+<p><strong>原文看哪里</strong>　区分带倒计时的有限时域任务和为便于采样而强制复位的持续任务。追踪两者在最后一条转移上如何计算后续价值。</p>
+<div class="field-task"><b>迁移练习</b><p>对奖励 1、折扣 0.9、后继价值 5 的记录，分别填入自然终止和采样截断的目标值，解释差出的 4.5 分。</p></div>
+<p><strong>结论边界</strong>　是否保留后续价值取决于任务语义与可用的末状态。复位后的新观测属于下一回合。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Compare a finite-horizon task with a continuing task reset for sampling. Trace the continuation value on each final transition.</p>
+<p><strong>Try</strong>　For reward 1, discount 0.9 and next value 5, compute both the terminal and cutoff targets. Account for the 4.5-point difference.</p>
+<p><strong>Scope</strong>　Continuation depends on task semantics and a valid final state. The observation after reset belongs to the next episode.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-data-episode-schema">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3761,6 +3852,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

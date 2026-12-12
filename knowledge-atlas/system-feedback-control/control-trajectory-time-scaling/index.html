@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>轨迹不是终点：给路径加上时间 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              轨迹不是终点：给路径加上时间
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Trajectory time scaling</strong></p>
 <p>相同起终点可以慢慢经过，也可以突然跳转；控制器需要知道每一时刻应在哪里。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 1985 ↓</a>　<a href="../../../index_cn/#read-control-trajectory-time-scaling">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>标注点来自教学三次函数；点间连线仅辅助读数。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;同一路径的三次时间标度&quot;,&quot;caption&quot;:&quot;标注点来自教学三次函数；点间连线仅辅助读数。&quot;,&quot;x_label&quot;:&quot;时间（s）&quot;,&quot;y_label&quot;:&quot;目标位置（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;T=2 s&quot;,&quot;points&quot;:[[0,0],[0.5,0.15625],[1,0.5],[1.5,0.84375],[2,1]]}]}"></div>
 <ul>
 <li>中段位置变化快于两端，对应不同目标速度。</li>
 <li>稀疏位置点不能替代连续时间导数与限制检查。</li>
@@ -3676,6 +3751,22 @@
 <summary>我已作答，查看推理</summary>
 <p>0.375 m/s；时间放大两倍使速度缩小两倍，加速度缩小四倍。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　1985</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://doi.org/10.1177/027836498500400301">Time-Optimal Control of Robotic Manipulators Along Specified Paths ↗</a></p>
+<p><strong>原文看哪里</strong>　固定几何路径，观察执行器力矩上下限如何限制路径上的加减速切换。</p>
+<div class="field-task"><b>迁移练习</b><p>保持同一归一化路径，把总时长从 2 s 缩到 1 s。在同一进度处比较速度与加速度各放大几倍，再标出要重新核对的执行器约束。</p></div>
+<p><strong>结论边界</strong>　本节时间缩放只比较快慢。证明时间最优还需给出动力学、约束与边界条件。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Fix the geometric path and inspect how actuator torque limits constrain switching between acceleration and deceleration.</p>
+<p><strong>Try</strong>　Keep the normalized path and shorten its duration from 2 s to 1 s. At equal path progress, calculate the speed and acceleration factors and list actuator limits to recheck.</p>
+<p><strong>Scope</strong>　The time-scaling exercise compares durations. A time-optimality claim requires dynamics, constraints and boundary conditions.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-system-feedback-control">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3779,6 +3870,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

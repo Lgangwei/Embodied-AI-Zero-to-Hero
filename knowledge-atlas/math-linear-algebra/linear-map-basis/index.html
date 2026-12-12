@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>矩阵的列告诉你基向量去了哪里 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              矩阵的列告诉你基向量去了哪里
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Linear maps and basis vectors</strong></p>
 <p>看懂矩阵不必背每个格子：先看它如何变换 x、y 两根单位轴。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 1987 ↓</a>　<a href="../../../index_cn/#read-linear-map-basis">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学示意，非实测；同一坐标系比较输入和输出。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;vectors&quot;,&quot;title&quot;:&quot;只拉伸 x 分量&quot;,&quot;caption&quot;:&quot;教学示意，非实测；同一坐标系比较输入和输出。&quot;,&quot;vectors&quot;:[{&quot;label&quot;:&quot;v&quot;,&quot;x&quot;:1,&quot;y&quot;:1},{&quot;label&quot;:&quot;Av&quot;,&quot;x&quot;:2,&quot;y&quot;:1}],&quot;unit&quot;:&quot;m&quot;,&quot;note&quot;:&quot;A 的缩放因子无量纲，输出仍是长度；变换不是物体轨迹。&quot;}"></div>
 <ul>
 <li>两个箭头末端 y 相同而 x 不同，说明只拉伸了第一轴。</li>
 <li>图并未把坐标平移；仿射平移不能仅靠这个 2×2 线性矩阵表达。</li>
@@ -3661,6 +3736,22 @@
 <summary>我已作答，查看推理</summary>
 <p>为 (0,3)，因为这个输入只有第二基方向分量；不能把整个向量都乘 2。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　1987</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://khatib.stanford.edu/publications/pdfs/Khatib_1987_RA.pdf">A Unified Approach for Motion and Force Control of Robot Manipulators: The Operational Space Formulation ↗</a></p>
+<p><strong>原文看哪里</strong>　找出关节速度到末端速度、末端力到关节力矩的两条映射。用瞬时功率相等解释为什么第二条映射出现转置。</p>
+<div class="field-task"><b>迁移练习</b><p>固定机械臂姿态，依次只让一个关节以单位角速度转动。把每次末端速度并排写下，解释为何这正好给出雅可比的各列。</p></div>
+<p><strong>结论边界</strong>　本课的二维向量只隔离一种几何关系。完整的操作空间控制还涉及惯性和约束。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Find the velocity map from joints to end effector and the force map back to the joints. Explain the transpose by equating instantaneous power.</p>
+<p><strong>Try</strong>　Hold the arm configuration fixed and give one joint at a time unit angular speed. Place the tip velocities side by side and explain why they form the Jacobian columns.</p>
+<p><strong>Scope</strong>　The planar exercises isolate individual geometric relations. Full operational-space control also accounts for inertia and constraints.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-math-linear-algebra">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3764,6 +3855,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>可实现性要先于外观相似 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              可实现性要先于外观相似
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Joint and self-collision feasibility</strong></p>
 <p>模仿得像但两根机器人手指互相穿过，不是有效控制目标。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2025 ↓</a>　<a href="../../../index_cn/#read-dex-constraint-projection">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学候选准入检查。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;单关节合法与整体合法分开&quot;,&quot;caption&quot;:&quot;教学候选准入检查。&quot;,&quot;values&quot;:[[0,0],[1,1]],&quot;row_labels&quot;:[&quot;原目标&quot;,&quot;逐项clip后&quot;],&quot;column_labels&quot;:[&quot;关节1在界内&quot;,&quot;关节2在界内&quot;],&quot;note&quot;:&quot;矩阵只显示限位；自碰撞没有被这两列证明。&quot;}"></div>
 <ul>
 <li>第二行全为1仅表示限位通过。</li>
 <li>图刻意没有自碰撞列，提醒读者证据缺失不能当通过。</li>
@@ -3661,6 +3736,22 @@
 <summary>我已作答，查看推理</summary>
 <p>不宜；需要记录修正与残差，否则模型可能学习被破坏的动作语义。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2025</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://arxiv.org/abs/2511.09484">SPIDER: Scalable Physics-Informed Dexterous Retargeting ↗</a></p>
+<p><strong>原文看哪里</strong>　在流程图中分开人类运动给出的任务参考和采样求解器产生的机器人轨迹。找出物理约束在哪一步影响候选。</p>
+<div class="field-task"><b>迁移练习</b><p>给两条几何误差相近的轨迹增加接触与物体跟踪检查。找出第一帧穿透、滑移或丢失接触的位置。</p></div>
+<p><strong>结论边界</strong>　物理求解生成的轨迹和可根据新观测纠错的部署策略是两类输出。还要单独检查执行偏差。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Separate the task reference from human motion and the robot trajectory produced by sampling. Locate where physics changes the candidates.</p>
+<p><strong>Try</strong>　Check contact and object tracking on two trajectories with similar geometric error. Identify the first penetration, slip or lost contact.</p>
+<p><strong>Scope</strong>　A physics-based trajectory and a feedback policy are different outputs. Execution errors need their own evaluation.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-task-dexterity-teleoperation">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3765,6 +3856,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

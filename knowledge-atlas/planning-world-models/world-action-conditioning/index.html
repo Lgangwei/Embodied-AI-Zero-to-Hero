@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>没有动作条件，就不能可靠比较行动后果 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              没有动作条件，就不能可靠比较行动后果
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Action-conditioned prediction</strong></p>
 <p>只会续播常见视频的模型，未必能回答“如果我改成向左推会怎样”。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2018 ↓</a>　<a href="../../../index_cn/#read-world-action-conditioning">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学理想滑块，直线来自x下一步=x+a。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;固定状态，改变动作&quot;,&quot;caption&quot;:&quot;教学理想滑块，直线来自x下一步=x+a。&quot;,&quot;x_label&quot;:&quot;候选动作a（m）&quot;,&quot;y_label&quot;:&quot;下一位置（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;正确条件响应&quot;,&quot;points&quot;:[[-0.1,-0.1],[0,0],[0.1,0.1]]},{&quot;label&quot;:&quot;忽略动作的例子&quot;,&quot;points&quot;:[[-0.1,0.1],[0,0.1],[0.1,0.1]]}]}"></div>
 <ul>
 <li>倾斜线表示动作改变会改变预测，水平线在此测试中不响应动作。</li>
 <li>线形只对题设转移成立，接触任务可能分段或不连续。</li>
@@ -3681,6 +3756,22 @@
 <summary>我已作答，查看推理</summary>
 <p>不一定；卡死或动作幅度过小也可能后果相同，要先选已知可区分后果的测试状态。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2018</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://arxiv.org/abs/1811.04551">Learning Latent Dynamics for Planning from Pixels ↗</a></p>
+<p><strong>原文看哪里</strong>　沿 PlaNet 的观测更新与隐空间预测两条路径追踪状态。阅读规划伪代码，找出候选动作序列如何评分，以及实际返回哪一步。</p>
+<div class="field-task"><b>迁移练习</b><p>固定滑块的初始隐状态，分别输入相反位移。若预测完全相同，列出检查动作输入是否接入的对照实验。</p></div>
+<p><strong>结论边界</strong>　规划器在模型里比较未来。真实执行误差还取决于新观测如何修正状态。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Trace observation updates and latent predictions in PlaNet. Find how the planner scores candidate sequences and which action it returns.</p>
+<p><strong>Try</strong>　Fix the slider’s initial latent state and supply opposite displacements. If predictions coincide, design a control to test the action input.</p>
+<p><strong>Scope</strong>　The planner compares imagined futures. Real execution also depends on correcting the state with fresh observations.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-planning-world-models">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3784,6 +3875,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

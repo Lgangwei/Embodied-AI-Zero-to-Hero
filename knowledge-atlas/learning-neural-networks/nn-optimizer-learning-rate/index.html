@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>优化器：沿梯度走多大一步 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              优化器：沿梯度走多大一步
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Optimizer and learning rate</strong></p>
 <p>梯度告诉局部上升方向，优化器还需决定怎样、以多大步子修改参数。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2014 ↓</a>　<a href="../../../index_cn/#read-nn-optimizer-learning-rate">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>解析二次函数上的教学梯度下降；点间连线仅标记迭代顺序。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;同一损失的迭代下降&quot;,&quot;caption&quot;:&quot;解析二次函数上的教学梯度下降；点间连线仅标记迭代顺序。&quot;,&quot;x_label&quot;:&quot;优化步（步）&quot;,&quot;y_label&quot;:&quot;损失（无量纲）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;η=0.25&quot;,&quot;points&quot;:[[0,2],[1,1.125],[2,0.6328125],[3,0.35595703125]]}]}"></div>
 <ul>
 <li>每个点来自更新参数后的重新计算。</li>
 <li>这条简单曲线不能保证深度策略训练同样单调。</li>
@@ -3671,6 +3746,22 @@
 <summary>我已作答，查看推理</summary>
 <p>w1=−4，损失8，比初始2更大；更新方向正确也可能因步长过大失败。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2014</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://arxiv.org/abs/1412.6980">Adam: A Method for Stochastic Optimization ↗</a></p>
+<p><strong>原文看哪里</strong>　对照算法 1 追踪梯度的一阶矩和二阶原点矩，再看偏差校正如何影响第一步更新。</p>
+<div class="field-task"><b>迁移练习</b><p>令初始梯度为 2，在同一学习率下手算普通梯度下降与 Adam 第一步，说明偏差校正后分母有何作用。</p></div>
+<p><strong>结论边界</strong>　Adam 的二阶原点矩来自梯度平方。它与损失函数的 Hessian 含义不同。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Follow the first and second raw gradient moments in Algorithm 1. Check how bias correction changes the first update.</p>
+<p><strong>Try</strong>　With initial gradient 2 and equal learning rates, compare the first gradient-descent and Adam updates. Explain the corrected denominator.</p>
+<p><strong>Scope</strong>　Adam uses squared gradients for its second raw moment. This quantity differs from the loss Hessian.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-learning-neural-networks">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3774,6 +3865,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

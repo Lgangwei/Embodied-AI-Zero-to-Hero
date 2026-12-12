@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>动作Token：离散编号如何还原连续量 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              动作Token：离散编号如何还原连续量
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Action quantization and tokenization</strong></p>
 <p>语言模型可输出离散token，但机器人要连续动作；需要清楚的编码与反解码规则。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2024 ↓</a>　<a href="../../../index_cn/#read-action-quantization">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>自定义均匀量化教学示例，不是OpenVLA实际词表配置。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;四个动作Token的解码中心&quot;,&quot;caption&quot;:&quot;自定义均匀量化教学示例，不是OpenVLA实际词表配置。&quot;,&quot;labels&quot;:[&quot;ID0&quot;,&quot;ID1&quot;,&quot;ID2&quot;,&quot;ID3&quot;],&quot;values&quot;:[-0.075,-0.025,0.025,0.075],&quot;axis_label&quot;:&quot;解码位移（m）&quot;,&quot;note&quot;:&quot;柱值是动作中心，不是概率；每个bin宽0.05 m。&quot;}"></div>
 <ul>
 <li>相邻索引对应0.05 m间隔，需通过表解码。</li>
 <li>图未显示分类误差，也不证明更细量化能提高闭环成功率。</li>
@@ -3666,6 +3741,22 @@
 <summary>我已作答，查看推理</summary>
 <p>bin宽0.025 m，最大误差0.0125 m；只减少量化误差，不保证策略更准。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2024</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://arxiv.org/abs/2406.09246">OpenVLA: An Open-Source Vision-Language-Action Model ↗</a></p>
+<p><strong>原文看哪里</strong>　找到动作离散化段落。每个动作维度使用训练数据第 1 至第 99 百分位的区间，均匀划成 256 档，再映射到词元。</p>
+<div class="field-task"><b>迁移练习</b><p>用四档中心编码再解码一个 0.04 m 位移。保持区间不变改成 256 档，比较两种档宽与最大区间内舍入误差。</p></div>
+<p><strong>结论边界</strong>　不同维度有各自的范围。相同档号在平移和旋转维度上代表不同物理量。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Find action discretization. Each action dimension uses 256 uniform bins across the first to 99th training percentiles, mapped to tokens.</p>
+<p><strong>Try</strong>　Encode and decode 0.04 m with four bin centres. Switch to 256 bins at fixed range and compare bin width and worst in-range rounding error.</p>
+<p><strong>Scope</strong>　Ranges differ across dimensions. The same bin index can represent different physical quantities for translation and rotation.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-learning-action-representations">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3769,6 +3860,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

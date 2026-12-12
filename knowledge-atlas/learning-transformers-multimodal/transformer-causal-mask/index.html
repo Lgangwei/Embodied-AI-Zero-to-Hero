@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>Mask：哪些信息此刻不允许看 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              Mask：哪些信息此刻不允许看
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Causal and padding masks</strong></p>
 <p>训练时整个序列都在内存里，mask负责禁止使用生成时不可获得的未来token。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2017 ↓</a>　<a href="../../../index_cn/#read-transformer-causal-mask">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>逻辑可见性图，不是点积分数。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;三token的因果可见矩阵&quot;,&quot;caption&quot;:&quot;逻辑可见性图，不是点积分数。&quot;,&quot;values&quot;:[[1,0,0],[1,1,0],[1,1,1]],&quot;row_labels&quot;:[&quot;query1&quot;,&quot;query2&quot;,&quot;query3&quot;],&quot;column_labels&quot;:[&quot;key1&quot;,&quot;key2&quot;,&quot;key3&quot;],&quot;note&quot;:&quot;1表示允许查看，0表示禁止；实际代码的布尔约定必须另行核对。&quot;}"></div>
 <ul>
 <li>右上角为零，未来信息不能流入较早query。</li>
 <li>该图不处理相机时间戳泄漏，输入序列的因果构造仍需验证。</li>
@@ -3670,6 +3745,22 @@
 <summary>我已作答，查看推理</summary>
 <p>在此自回归因果约定下不能；非因果视觉编码器可能采用不同规则，需看具体结构。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2017</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need ↗</a></p>
+<p><strong>原文看哪里</strong>　结合图 2 和公式 1 跟踪查询与键如何生成权重，再看权重在哪个轴上混合值向量。回到图 1 区分三类注意力。</p>
+<div class="field-task"><b>迁移练习</b><p>画出三词元的下三角可见矩阵。只改第三个值，验证第二个位置在掩码前后的输出是否受影响。</p></div>
+<p><strong>结论边界</strong>　原文的主要任务是机器翻译。机器人使用的视觉序列与掩码要依据可见信息重新设计。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Trace how queries and keys produce weights in Figure 2 and Equation 1. Identify the axis mixing values and locate the three attention roles in Figure 1.</p>
+<p><strong>Try</strong>　Draw a three-token causal mask. Change only the third value and test its effect on position two with and without masking.</p>
+<p><strong>Scope</strong>　The main experiments concern translation. Robot vision sequences and masks depend on what observations are available.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-learning-transformers-multimodal">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3773,6 +3864,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

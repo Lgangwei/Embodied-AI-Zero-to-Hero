@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>重定向不是复制人手关节角 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              重定向不是复制人手关节角
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Kinematic retargeting objective</strong></p>
 <p>人手与机器人手长度、关节数不同，复制角度未必复制抓取关系。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2025 ↓</a>　<a href="../../../index_cn/#read-dex-retarget-objective">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学标量二次目标，不是实测手部结果。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;目标与平滑项共同决定解&quot;,&quot;caption&quot;:&quot;教学标量二次目标，不是实测手部结果。&quot;,&quot;labels&quot;:[&quot;上一角&quot;,&quot;优化角&quot;,&quot;目标角&quot;],&quot;values&quot;:[0.4,0.9333,1.2],&quot;axis_label&quot;:&quot;关节角（rad）&quot;,&quot;note&quot;:&quot;目标权重2，平滑权重1；未加入实际手部几何。&quot;}"></div>
 <ul>
 <li>中间柱位于两目标之间，位置由权重而不是简单等分决定。</li>
 <li>图不证明指尖几何匹配；必须回到机器人FK验证。</li>
@@ -3662,6 +3737,22 @@
 <summary>我已作答，查看推理</summary>
 <p>1.2 rad，前提是仍满足关节约束；真实多关节问题可能存在多个解。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2025</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://arxiv.org/abs/2505.24853">DexMachina: Functional Retargeting for Bimanual Dexterous Manipulation ↗</a></p>
+<p><strong>原文看哪里</strong>　从双手操作铰接物体的目标状态倒推。训练初期虚拟物体控制器提供帮助，帮助逐渐减弱，策略需要接管物体运动。</p>
+<div class="field-task"><b>迁移练习</b><p>为双手开盒列出指尖误差和盒盖角度误差。构造指尖轨迹接近示范、盒盖却没有转动的反例。</p></div>
+<p><strong>结论边界</strong>　功能重定向关注物体状态。评价时需要注明辅助是否仍在，以及实验是在仿真还是真机中进行。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Start with the target articulated-object state. Track the curriculum as virtual object controllers weaken and the policy takes over.</p>
+<p><strong>Try</strong>　For opening a box, list fingertip and lid-angle errors. Construct a case where fingertips follow the demonstration but the lid stays shut.</p>
+<p><strong>Scope</strong>　Functional tracking concerns object states. Report any remaining assistance and distinguish simulation from hardware.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-task-dexterity-teleoperation">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3765,6 +3856,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

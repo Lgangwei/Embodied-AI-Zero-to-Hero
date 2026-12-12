@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>有限成功次数要配不确定性区间 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              有限成功次数要配不确定性区间
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Binomial uncertainty and Wilson interval</strong></p>
 <p>8/10和80/100都是80%，但能排除的真实成功概率范围不同。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 1927 ↓</a>　<a href="../../../index_cn/#read-statistics-wilson-interval">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学Wilson端点，横向线段表示区间而非时间轨迹。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;同一80%的两条区间&quot;,&quot;caption&quot;:&quot;教学Wilson端点，横向线段表示区间而非时间轨迹。&quot;,&quot;x_label&quot;:&quot;成功概率（0–1）&quot;,&quot;y_label&quot;:&quot;示例行（1=8/10，2=80/100）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;8/10区间&quot;,&quot;points&quot;:[[0.49,1],[0.943,1]]},{&quot;label&quot;:&quot;80/100区间&quot;,&quot;points&quot;:[[0.711,2],[0.867,2]]}]}"></div>
 <ul>
 <li>第二条线更短，表示本抽样模型下不确定性较小。</li>
 <li>两条区间没有覆盖数据泄漏、分布变化或硬件风险。</li>
@@ -3671,6 +3746,22 @@
 <summary>我已作答，查看推理</summary>
 <p>不能把相关帧当独立试验；需要按合适独立单元分析。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　1927</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://doi.org/10.1080/01621459.1927.10502953">Probable Inference, the Law of Succession, and Statistical Inference ↗</a></p>
+<p><strong>原文看哪里</strong>　从二项成功次数和独立试验数出发，比较样本比例和反演得分检验得到的区间，尤其注意接近全胜的样本。</p>
+<div class="field-task"><b>迁移练习</b><p>在实验中比较 8/10 和 80/100 的 95% 区间，再把前者改成 10/10，观察下界是否等于 1。</p></div>
+<p><strong>结论边界</strong>　独立同分布的二项试验是这里的建模假设。同一回合的连续视频帧并非独立重复。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Start from successes and independent trials. Compare the sample proportion with the inverted score interval, especially near perfect success.</p>
+<p><strong>Try</strong>　Compare 95% intervals for 8/10 and 80/100. Change the first to 10/10 and inspect whether its lower bound reaches one.</p>
+<p><strong>Scope</strong>　The binomial model assumes independent trials with a common probability. Consecutive video frames share an episode.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-eval-statistics-ablations">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3774,6 +3865,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

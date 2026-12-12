@@ -65,6 +65,12 @@
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -543,6 +549,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -612,10 +674,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -633,8 +695,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3913,6 +3975,8 @@
 <figcaption>教学过期状态例子。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;观测年龄与命令时刻&quot;,&quot;caption&quot;:&quot;教学过期状态例子。&quot;,&quot;unit&quot;:&quot;s&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;杯子观测&quot;,&quot;start&quot;:7,&quot;end&quot;:7.05},{&quot;label&quot;:&quot;允许使用窗口&quot;,&quot;start&quot;:7,&quot;end&quot;:7.5},{&quot;label&quot;:&quot;当前决策&quot;,&quot;start&quot;:10,&quot;end&quot;:10.05}],&quot;note&quot;:&quot;统一时钟；0.5 s只是本例配置，不是安全标准。&quot;}"></div>
+
 <ul>
 <li>当前决策位于有效窗口之外，应先获取新证据。</li>
 <li>时间戳新鲜不保证测量准确，校准和遮挡仍需检查。</li>
@@ -3957,6 +4021,8 @@
 <summary>展开答案与推理</summary>
 <p>不一定；阈值需根据事实稳定性与任务风险设计，本例阈值只针对会被移动的杯子。</p>
 </details>
+<p><strong>范式论文 · 2022</strong>　<a href="https://arxiv.org/abs/2207.05608">Inner Monologue: Embodied Reasoning through Planning with Language Models ↗</a></p>
+<p>用同一张旧图和一张抓取后的新图各写一句反馈，标出哪条证据足以支持“杯子已拿起”。 <a href="../recovery-state-grounding/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://say-can.github.io/">SayCan 作者项目</a> · <a href="https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/collision_monitor/configuring_collision_monitor_node/">Nav2：Collision Monitor Node</a></p>
 <p><a id="recovery-monitor-hysteresis"></a></p>
 <h2 id="2">2. 成功监控需要持续条件，避免瞬间抖动<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
@@ -3984,6 +4050,8 @@
 </picture>
 <figcaption>教学离散采样，连线仅辅助阅读。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;单次越界不等于持续通过&quot;,&quot;caption&quot;:&quot;教学离散采样，连线仅辅助阅读。&quot;,&quot;x_label&quot;:&quot;采样序号（帧）&quot;,&quot;y_label&quot;:&quot;物体高度（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;高度&quot;,&quot;points&quot;:[[1,0.08],[2,0.11],[3,0.09],[4,0.12],[5,0.13],[6,0.14]]},{&quot;label&quot;:&quot;阈值&quot;,&quot;points&quot;:[[1,0.1],[6,0.1]]}]}"></div>
 
 <ul>
 <li>第2帧超过阈值但随后跌回，不能满足持续条件。</li>
@@ -4054,6 +4122,8 @@
 <summary>展开答案与推理</summary>
 <p>首帧到第三帧相隔0.2 s；若要求持续0.3 s，应按时间戳而不是含糊的帧数定义。</p>
 </details>
+<p><strong>范式论文 · 2022</strong>　<a href="https://arxiv.org/abs/2207.05608">Inner Monologue: Embodied Reasoning through Planning with Language Models ↗</a></p>
+<p>把成功信号设为 0、1、0、1、1、1，比较单帧判定与连续三帧判定分别在哪一步触发。 <a href="../recovery-monitor-hysteresis/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://manipulation.mit.edu/clutter.html">MIT Manipulation：Bin Picking</a></p>
 <p><a id="recovery-bounded-retries"></a></p>
 <h2 id="3">3. 恢复要有预算和退出状态<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
@@ -4082,6 +4152,8 @@
 <figcaption>教学计数与停止逻辑。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;恢复预算如何结束循环&quot;,&quot;caption&quot;:&quot;教学计数与停止逻辑。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;定位失败&quot;,&quot;detail&quot;:&quot;原因：未看到目标&quot;},{&quot;label&quot;:&quot;重感知1&quot;,&quot;detail&quot;:&quot;0.8 s，仍失败&quot;},{&quot;label&quot;:&quot;重感知2&quot;,&quot;detail&quot;:&quot;累计1.6 s&quot;},{&quot;label&quot;:&quot;预算退出&quot;,&quot;detail&quot;:&quot;次数2/2，报告失败&quot;}]}"></div>
+
 <ul>
 <li>退出由次数上限触发，而不是等待总时间全部耗完。</li>
 <li>预算设置只是软件合同，不等价于硬件风险分析。</li>
@@ -4096,6 +4168,8 @@
 <summary>展开答案与推理</summary>
 <p>只有新任务或明确复位流程定义允许时才行；不要无条件清除未处理的故障状态。</p>
 </details>
+<p><strong>范式论文 · 2022</strong>　<a href="https://arxiv.org/abs/2207.05608">Inner Monologue: Embodied Reasoning through Planning with Language Models ↗</a></p>
+<p>在失败分支加入两次重试预算。画出观测无变化时转向重新定位或结束的条件。 <a href="../recovery-bounded-retries/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/collision_monitor/configuring_collision_monitor_node/">Nav2：Collision Monitor Node</a> · <a href="https://say-can.github.io/">SayCan 作者项目</a></p>
 <p><a id="recovery-causal-diagnosis"></a></p>
 <h2 id="4">4. 先找到首次失效环节，再选择恢复<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
@@ -4123,6 +4197,8 @@
 </picture>
 <figcaption>教学二值阶段证据。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;阶段结果定位首次失效&quot;,&quot;caption&quot;:&quot;教学二值阶段证据。&quot;,&quot;labels&quot;:[&quot;定位&quot;,&quot;接近&quot;,&quot;持有&quot;,&quot;搬运&quot;,&quot;放置&quot;],&quot;values&quot;:[1,1,0,0,0],&quot;axis_label&quot;:&quot;阶段通过（1/0）&quot;,&quot;note&quot;:&quot;后续0可能是未满足上游前提，不一定是独立新故障。&quot;}"></div>
 
 <ul>
 <li>第三柱首次从1变0，是优先调查位置。</li>
@@ -4172,6 +4248,8 @@
 <summary>展开答案与推理</summary>
 <p>不能；要用视频、夹爪状态或独立传感器交叉核验检测器。</p>
 </details>
+<p><strong>范式论文 · 2022</strong>　<a href="https://arxiv.org/abs/2207.05608">Inner Monologue: Embodied Reasoning through Planning with Language Models ↗</a></p>
+<p>让场景识别、技能选择、抓取执行各错一次。写出最早能区分三种故障的反馈信号。 <a href="../recovery-causal-diagnosis/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://manipulation.mit.edu/clutter.html">MIT Manipulation：Bin Picking</a> · <a href="https://arxiv.org/abs/1802.08705">PDDLStream 原论文</a></p>
 <h2 id="_28">从理解走向证据<a class="headerlink" href="#_28" title="Permanent link">&para;</a></h2>
 <p>本节点原有验收要求：注入执行失败，并测量检测、重规划与恢复。</p>
@@ -4259,6 +4337,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

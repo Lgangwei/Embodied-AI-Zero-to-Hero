@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>图像缩放后，像素内参也必须缩放 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              图像缩放后，像素内参也必须缩放
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Intrinsic calibration and image resizing</strong></p>
 <p>把 640×480 图像缩成一半，却沿用原内参，投影点会落到错误像素。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2000 ↓</a>　<a href="../../../index_cn/#read-calibration-intrinsics-resize">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学示意，非实测；使用正文定义的理想坐标缩放规则。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;缩放一半后的内参&quot;,&quot;caption&quot;:&quot;教学示意，非实测；使用正文定义的理想坐标缩放规则。&quot;,&quot;values&quot;:[[250,0,160],[0,250,120],[0,0,1]],&quot;row_labels&quot;:[&quot;u 齐次项&quot;,&quot;v 齐次项&quot;,&quot;齐次尺度&quot;],&quot;column_labels&quot;:[&quot;X/Z&quot;,&quot;Y/Z&quot;,&quot;常数 1&quot;],&quot;note&quot;:&quot;前两行非零项按像素标度解释，底行是无量纲齐次规则；颜色不代表标定置信度。&quot;}"></div>
 <ul>
 <li>焦距项和主点项一起缩半，底部的 1 不缩放。</li>
 <li>真实重采样库可能采用不同像素中心规则，应通过实际坐标映射验证而非机械套数值。</li>
@@ -3670,6 +3745,22 @@
 <summary>我已作答，查看推理</summary>
 <p>从 160 变成 140 px；裁剪平移原点，不应把 fx 再减 20。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2000</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://doi.org/10.1109/34.888718">A Flexible New Technique for Camera Calibration ↗</a></p>
+<p><strong>原文看哪里</strong>　沿平面标定板的多视角单应矩阵追踪内参初值，再看非线性优化用哪些图像残差修正参数。</p>
+<div class="field-task"><b>迁移练习</b><p>按像素坐标直接乘 0.5 的约定缩图，分别缩放焦距与主点。用同一空间点核对新投影是否等于原像素坐标的一半。</p></div>
+<p><strong>结论边界</strong>　重投影误差依赖标定板几何与采样视角。验证米制尺度时仍需独立已知长度。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Trace how homographies of a planar target initialize intrinsics, then identify the image residuals used in nonlinear refinement.</p>
+<p><strong>Try</strong>　Use a direct 0.5 pixel-coordinate scaling convention. Scale focal lengths and the principal point, then verify that one 3D point projects to half its original coordinates.</p>
+<p><strong>Scope</strong>　Reprojection error depends on target geometry and sampled views. Check metric scale against a separate known length.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-system-calibration-synchronization">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3773,6 +3864,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

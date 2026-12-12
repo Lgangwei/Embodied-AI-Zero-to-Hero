@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>边界测试要证明错误被挡住 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              边界测试要证明错误被挡住
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Boundary and negative tests</strong></p>
 <p>测试一个正常角度能通过，不能说明越界、NaN 或错误单位会被拒绝。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2024 ↓</a>　<a href="../../../index_cn/#read-contract-boundary-tests">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学示意，非实测；1=通过、0=拒绝。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;五个输入的期望判定&quot;,&quot;caption&quot;:&quot;教学示意，非实测；1=通过、0=拒绝。&quot;,&quot;labels&quot;:[&quot;-1&quot;,&quot;0&quot;,&quot;1&quot;,&quot;1.01&quot;,&quot;NaN&quot;],&quot;values&quot;:[1,1,1,0,0],&quot;axis_label&quot;:&quot;期望通过标记 (无量纲)&quot;,&quot;note&quot;:&quot;横轴输入单位 rad；标记不是成功率。&quot;}"></div>
 <ul>
 <li>端点通过体现闭区间，1.01 被拒绝体现越界检查。</li>
 <li>这些例子只能证明指定输入行为，不能覆盖所有物理风险。</li>
@@ -3670,6 +3745,22 @@
 <summary>我已作答，查看推理</summary>
 <p>不能；与 NaN 的普通大小比较通常为假，所以还必须显式检查有限性。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2024</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://arxiv.org/abs/2407.17032">Gymnasium: A Standard Interface for Reinforcement Learning Environments ↗</a></p>
+<p><strong>原文看哪里</strong>　从环境接口示例追踪 reset、step、观测空间和动作空间。先标出每个调用的输入，再标出返回结果。</p>
+<div class="field-task"><b>迁移练习</b><p>把动作空间定义为闭区间 [−1, 1] rad。用端点、1.01 和 NaN 做接口测试，逐一写出哪项应在 step 调用前被拒绝及理由。</p></div>
+<p><strong>结论边界</strong>　空间能描述可接受的数据范围。物理单位、采样周期和执行含义还要查具体环境。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Trace reset, step, observation space and action space in the environment API example. Mark what goes in and what comes back.</p>
+<p><strong>Try</strong>　Define the action interval as [−1, 1] rad. Test both endpoints, 1.01 and NaN. Which inputs should a validator reject before step, and why?</p>
+<p><strong>Scope</strong>　Spaces describe admissible data. Units, sampling period and actuator semantics depend on the environment.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-computing-software-contracts">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3773,6 +3864,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

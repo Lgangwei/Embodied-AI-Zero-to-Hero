@@ -65,6 +65,12 @@
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -543,6 +549,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -612,10 +674,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -633,8 +695,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3913,6 +3975,8 @@
 <figcaption>教学恒速段，起停瞬间尚未建模。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;相同终点的两种时间安排&quot;,&quot;caption&quot;:&quot;教学恒速段，起停瞬间尚未建模。&quot;,&quot;x_label&quot;:&quot;时间（s）&quot;,&quot;y_label&quot;:&quot;关节角（rad）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;1 s路径&quot;,&quot;points&quot;:[[0,0],[1,1]]},{&quot;label&quot;:&quot;0.25 s路径&quot;,&quot;points&quot;:[[0,0],[0.25,1]]}]}"></div>
+
 <ul>
 <li>斜率表示速度，陡线触犯题设速度上限。</li>
 <li>两条直线都省略起停加速度，不能当可执行硬件轨迹。</li>
@@ -3962,6 +4026,8 @@
 <summary>展开答案与推理</summary>
 <p>没有；瞬间从静止切到恒速会产生理想无限加速度，必须加入有限起停段。</p>
 </details>
+<p><strong>范式论文 · 2017</strong>　<a href="https://arxiv.org/abs/1707.07239">A New Approach to Time-Optimal Path Parameterization based on Reachability Analysis ↗</a></p>
+<p>把同一条 1 rad 路径的执行时长减半，计算恒速段速度如何变化，再列出补上起停段后需要检查的约束。 <a href="../planning-path-timing/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://manipulation.mit.edu/trajectories.html">MIT Manipulation：Motion Planning</a></p>
 <p><a id="planning-configuration-obstacles"></a></p>
 <h2 id="2">2. 机器人有体积，障碍要在构型空间检查<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
@@ -3989,6 +4055,8 @@
 </picture>
 <figcaption>教学圆形几何距离。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;为什么中心没碰也算碰撞&quot;,&quot;caption&quot;:&quot;教学圆形几何距离。&quot;,&quot;labels&quot;:[&quot;实际距离&quot;,&quot;半径之和&quot;,&quot;再加余量&quot;],&quot;values&quot;:[0.45,0.5,0.6],&quot;axis_label&quot;:&quot;中心距离（m）&quot;,&quot;note&quot;:&quot;机器人0.3 m、障碍0.2 m，额外余量0.1 m。&quot;}"></div>
 
 <ul>
 <li>实际距离柱低于半径和，表示两个圆发生重叠。</li>
@@ -4030,6 +4098,8 @@
 <summary>展开答案与推理</summary>
 <p>0.6 m；这只是题设静态几何余量，没有覆盖定位误差或制动距离。</p>
 </details>
+<p><strong>范式论文 · 2014</strong>　<a href="https://doi.org/10.1177/0278364914528132">Motion planning with sequential convex optimization and convex collision checking ↗</a></p>
+<p>用两圆半径之和构造禁入区。中心距为 0.45 m 时计算有符号间距，再解释只检查机器人中心会漏掉什么。 <a href="../planning-configuration-obstacles/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://manipulation.mit.edu/trajectories.html">MIT Manipulation：Motion Planning</a> · <a href="https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/costmap_2d/costmap_plugins/inflation/">Nav2：Inflation Layer Parameters</a></p>
 <p><a id="planning-cost-constraints"></a></p>
 <h2 id="3">3. 软代价不能代替硬约束<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
@@ -4057,6 +4127,8 @@
 </picture>
 <figcaption>教学候选表。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;候选分数与可行性分开看&quot;,&quot;caption&quot;:&quot;教学候选表。&quot;,&quot;values&quot;:[[1,0.02,0],[1.4,0,1]],&quot;row_labels&quot;:[&quot;候选A&quot;,&quot;候选B&quot;],&quot;column_labels&quot;:[&quot;长度m&quot;,&quot;穿透m&quot;,&quot;可行1/0&quot;],&quot;note&quot;:&quot;列有不同单位，颜色只辅助读数，不可跨列比较强弱。&quot;}"></div>
 
 <ul>
 <li>A长度较小却可行性为0；不能只按第一列排序。</li>
@@ -4100,6 +4172,8 @@
 <summary>展开答案与推理</summary>
 <p>不能；状态通常表示优化器停止条件，需核查残差、离散间隙和执行容差。</p>
 </details>
+<p><strong>范式论文 · 2014</strong>　<a href="https://doi.org/10.1177/0278364914528132">Motion planning with sequential convex optimization and convex collision checking ↗</a></p>
+<p>给两条候选路径加入与穿透深度成正比的罚项，求何时较长的无碰撞路径胜出。再单独检查最小间距。 <a href="../planning-cost-constraints/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://manipulation.mit.edu/trajectories.html">MIT Manipulation：Motion Planning</a></p>
 <p><a id="planning-local-minima"></a></p>
 <h2 id="4">4. 局部优化与全局搜索解决不同困难<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
@@ -4127,6 +4201,8 @@
 </picture>
 <figcaption>教学代价变化，代价单位由题设定义。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;两种初值落入不同解&quot;,&quot;caption&quot;:&quot;教学代价变化，代价单位由题设定义。&quot;,&quot;labels&quot;:[&quot;上绕初值&quot;,&quot;上绕终值&quot;,&quot;下绕初值&quot;,&quot;下绕终值&quot;],&quot;values&quot;:[6,5.5,4,3.8],&quot;axis_label&quot;:&quot;路径代价（示意单位）&quot;,&quot;note&quot;:&quot;数值为构造案例，不是规划器跑分。&quot;}"></div>
 
 <ul>
 <li>每条通道都改善了，但不同终值说明初值影响结果。</li>
@@ -4172,6 +4248,8 @@
 <summary>展开答案与推理</summary>
 <p>一般不能；它增加搜索覆盖，但没有穷尽或下界证明。</p>
 </details>
+<p><strong>范式论文 · 2014</strong>　<a href="https://doi.org/10.1177/0278364914528132">Motion planning with sequential convex optimization and convex collision checking ↗</a></p>
+<p>分别以上绕和下绕路径初始化同一局部求解器，比较最终代价与最小间距。哪种差异需要更换初值来解释？ <a href="../planning-local-minima/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://manipulation.mit.edu/trajectories.html">MIT Manipulation：Motion Planning</a> · <a href="https://www.lavalle.pl/planning/">LaValle：Planning Algorithms</a></p>
 <h2 id="_28">从理解走向证据<a class="headerlink" href="#_28" title="Permanent link">&para;</a></h2>
 <p>本节点原有验收要求：生成可行候选，并用独立约束验证。</p>
@@ -4259,6 +4337,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

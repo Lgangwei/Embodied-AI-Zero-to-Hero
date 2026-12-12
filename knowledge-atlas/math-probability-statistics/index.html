@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>概率、估计与不确定性 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              概率、估计与不确定性
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3541,7 +3603,7 @@
   <a href="#_3" class="md-nav__link">
     <span class="md-ellipsis">
       
-        前置知识
+        范式论文
       
     </span>
   </a>
@@ -3552,7 +3614,7 @@
   <a href="#_4" class="md-nav__link">
     <span class="md-ellipsis">
       
-        改个参数，再解释一次
+        前置知识
       
     </span>
   </a>
@@ -3561,6 +3623,17 @@
       
         <li class="md-nav__item">
   <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        改个参数，再解释一次
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
     <span class="md-ellipsis">
       
         从理解走向证据
@@ -3637,12 +3710,19 @@
 <p>8/10 和 80/100 都写成 80%，却提供不同强度的抽样证据。</p>
 </section>
 </div>
-<h2 id="_3">前置知识<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<h2 id="_3">范式论文<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h2>
+<ul>
+<li><a href="https://doi.org/10.1115/1.3662552">A New Approach to Linear Filtering and Prediction Problems ↗</a> · 1960　关注估计误差协方差的递推，以及它怎样参与决定滤波系数。区分状态估计值与对误差大小的描述。</li>
+<li><a href="https://doi.org/10.1109/2.30720">Using Occupancy Grids for Mobile Robot Perception and Navigation ↗</a> · 1989　跟踪一格地图的占用概率如何随测距证据更新，区分观测的似然与更新后的占用概率。</li>
+<li><a href="https://doi.org/10.1080/01621459.1927.10502953">Probable Inference, the Law of Succession, and Statistical Inference ↗</a> · 1927　阅读对二项比例不确定性的处理，考察哪些候选成功概率与观测次数相容，再看区间的上下限。</li>
+</ul>
+<p><a href="../../paper-guide/#papers-math-probability-statistics">按问题对照阅读</a></p>
+<h2 id="_4">前置知识<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
 <p><a href="../math-linear-algebra/">线性代数与最小二乘</a></p>
-<h2 id="_4">改个参数，再解释一次<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h2>
+<h2 id="_5">改个参数，再解释一次<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
 <p>保持观察成功率不变、增大回合数，先预测区间宽度。</p>
 <p><a href="../../learning-lab-cn/#evaluation">打开对应实验</a>。只在文档站运行，不连接机器人。</p>
-<h2 id="_5">从理解走向证据<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h2>
+<h2 id="_6">从理解走向证据<a class="headerlink" href="#_6" title="Permanent link">&para;</a></h2>
 <p>本节点原有验收要求：计算一个估计量，并检验其不确定性是否校准。</p>
 <p>读完后回<a href="../../foundations/11-probability-and-optimization/">原课程</a>动手验证；本章阅读顺序不是验收进度。</p>
 
@@ -3730,6 +3810,12 @@
         <script src="../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../javascripts/figure-player.js"></script>
+      
+        <script src="../../javascripts/paper-map.js"></script>
       
         <script src="../../javascripts/study-map.js"></script>
       

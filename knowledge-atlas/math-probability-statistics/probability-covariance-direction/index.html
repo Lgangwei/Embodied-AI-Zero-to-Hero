@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>协方差告诉你两个误差是否一起变化 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              协方差告诉你两个误差是否一起变化
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Covariance and correlated errors</strong></p>
 <p>相机定位误差可能沿一条斜线一起漂移，只看 x、y 各自标准差会漏掉这种结构。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 1960 ↓</a>　<a href="../../../index_cn/#read-probability-covariance-direction">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学示意，非实测；使用完整已知分布而非样本估计。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;正相关误差的协方差&quot;,&quot;caption&quot;:&quot;教学示意，非实测；使用完整已知分布而非样本估计。&quot;,&quot;values&quot;:[[1,1],[1,1]],&quot;row_labels&quot;:[&quot;x 误差&quot;,&quot;y 误差&quot;],&quot;column_labels&quot;:[&quot;x 误差&quot;,&quot;y 误差&quot;],&quot;note&quot;:&quot;所有格子单位 m²；颜色反映协方差数值，非对角项不能被当作概率。&quot;}"></div>
 <ul>
 <li>非对角项与方差同样大，对应此例完全同向的误差变化。</li>
 <li>矩阵描述二阶统计量，不能单独确定任意分布的全部形状。</li>
@@ -3661,6 +3736,22 @@
 <summary>我已作答，查看推理</summary>
 <p>两条对角线仍是 1，两个非对角项变为 -1；此时 x+y 恒为 0。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　1960</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://doi.org/10.1115/1.3662552">A New Approach to Linear Filtering and Prediction Problems ↗</a></p>
+<p><strong>原文看哪里</strong>　关注估计误差协方差的递推，以及它怎样参与决定滤波系数。区分状态估计值与对误差大小的描述。</p>
+<div class="field-task"><b>迁移练习</b><p>给误差样本 (−1, −1) 与 (1, 1) 的第二个坐标同时变号。重算协方差矩阵，指出哪些项保持不变、哪条高不确定性方向发生翻转。</p></div>
+<p><strong>结论边界</strong>　滤波推导依赖系统与噪声模型。只有样本均值和方差还不足以选择实际传感器。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Follow the recursion for estimation-error covariance and its role in determining filter coefficients. Separate the state estimate from the uncertainty attached to it.</p>
+<p><strong>Try</strong>　Flip the second coordinate in both error samples (−1, −1) and (1, 1). Recompute the covariance matrix. Which entries stay fixed, and how does the direction of greatest uncertainty change?</p>
+<p><strong>Scope</strong>　The filtering derivation relies on system and noise models. Sample mean and variance alone cannot qualify a physical sensor.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-math-probability-statistics">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3764,6 +3855,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

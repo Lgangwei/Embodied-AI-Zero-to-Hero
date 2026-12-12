@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>视觉网格与碰撞几何：两个不同接口 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              视觉网格与碰撞几何：两个不同接口
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Visual and collision geometry</strong></p>
 <p>渲染图像由视觉形状决定，接触求解由碰撞形状决定；二者不一致会出现看不见的墙或穿透。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2017 ↓</a>　<a href="../../../index_cn/#read-model-visual-collision">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学接口比较，不是某仿真器的性能结果。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;同一杯子的两种模型职责&quot;,&quot;caption&quot;:&quot;教学接口比较，不是某仿真器的性能结果。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;视觉模型&quot;,&quot;lines&quot;:[&quot;杯口内径0.08 m&quot;,&quot;纹理与外观细节&quot;,&quot;决定相机像素&quot;]},{&quot;title&quot;:&quot;错误碰撞模型&quot;,&quot;lines&quot;:[&quot;实心圆柱封住杯口&quot;,&quot;小球被顶部阻挡&quot;,&quot;决定接触与约束&quot;]}]}"></div>
 <ul>
 <li>比较杯口是否在碰撞模型中真正存在。</li>
 <li>表中没有复杂度测量，不能推断简化模型一定更快或足够准确。</li>
@@ -3636,6 +3711,22 @@
 <summary>我已作答，查看推理</summary>
 <p>若碰撞几何独立定义，它不会自动变小，可能产生可见物体之外的接触。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2017</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://doi.org/10.1177/0278364917700714">Yale-CMU-Berkeley dataset for robotic manipulation research ↗</a></p>
+<p><strong>原文看哪里</strong>　选择一个 YCB 物体，沿实物、图像、三维模型和 URDF 生成工具追踪每一步保留的几何信息。</p>
+<div class="field-task"><b>迁移练习</b><p>把杯子的渲染轮廓与实心圆柱碰撞代理叠在一起。画出一根从杯口伸入的探针，在两种几何上分别标注首次接触点。</p></div>
+<p><strong>结论边界</strong>　外观模型能辅助识别。用于接触仿真时，还需核对碰撞几何、单位与惯性参数。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Choose a YCB object. Trace the geometry retained from physical object through images, 3D model and URDF generation tools.</p>
+<p><strong>Try</strong>　Overlay a cup’s rendered outline and a solid cylindrical collision proxy. Draw a probe entering through the rim and mark first contact for each geometry.</p>
+<p><strong>Scope</strong>　An appearance model supports recognition. Contact simulation also needs checks on collision geometry, units and inertia.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-sim-model-formats">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3739,6 +3830,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>消息同时到达，不代表同时采集 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              消息同时到达，不代表同时采集
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Acquisition time and synchronization</strong></p>
 <p>相机传输慢、编码器传输快，把最新消息直接拼在一起，可能拼出从未存在过的机器人状态。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2013 ↓</a>　<a href="../../../index_cn/#read-calibration-timestamp-alignment">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学示意，非实测；区间表示传输与等待，不表示曝光持续时间。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;采集到到达的延迟不同&quot;,&quot;caption&quot;:&quot;教学示意，非实测；区间表示传输与等待，不表示曝光持续时间。&quot;,&quot;unit&quot;:&quot;ms&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;相机：采集→到达&quot;,&quot;start&quot;:100,&quot;end&quot;:160},{&quot;label&quot;:&quot;编码器：采集→到达&quot;,&quot;start&quot;:120,&quot;end&quot;:130}],&quot;note&quot;:&quot;原点为共同单调时钟 t=0；本例假定时钟已同步，只比较采集差和延迟。&quot;}"></div>
 <ul>
 <li>相机条带开始更早却结束更晚，说明到达次序可与采集次序相反。</li>
 <li>条带不能证明真实时钟已校准；实际系统还要测时钟偏移与漂移。</li>
@@ -3661,6 +3736,22 @@
 <summary>我已作答，查看推理</summary>
 <p>为 2×0.02=0.04 m；同一时间容差在更快运动下产生更大空间误差。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2013</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://doi.org/10.1109/IROS.2013.6696514">Unified temporal and spatial calibration for multi-sensor systems ↗</a></p>
+<p><strong>原文看哪里</strong>　对比先估时间差再求外参与联合估计，观察连续时间轨迹怎样把不同时间戳的测量放进同一问题。</p>
+<div class="field-task"><b>迁移练习</b><p>按到达时刻与采集时刻分别排列相机和编码器数据，写出两种排序下的时间差与符号。哪一组时间应进入轨迹插值？</p></div>
+<p><strong>结论边界</strong>　联合优化仍需足够丰富的运动。静止时，改变时间偏移可能完全不改变预测。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Compare sequential and joint estimation of time offsets and extrinsics. Trace how a continuous-time trajectory connects measurements stamped at different times.</p>
+<p><strong>Try</strong>　Order camera and encoder readings by arrival and then capture time. Compute both signed offsets. Which timestamps belong in trajectory interpolation?</p>
+<p><strong>Scope</strong>　Joint estimation still requires informative motion. At rest, changing the time offset may leave predictions identical.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-system-calibration-synchronization">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3764,6 +3855,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>预测命令必须经过独立准入检查 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              预测命令必须经过独立准入检查
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Command admission</strong></p>
 <p>策略输出只是候选命令，不应直接等同允许硬件执行的命令。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2021 ↓</a>　<a href="../../../index_cn/#read-hardware-command-admission">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学离线接口测试，不连接机器人。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;三条候选命令的初步检查&quot;,&quot;caption&quot;:&quot;教学离线接口测试，不连接机器人。&quot;,&quot;values&quot;:[[1,1],[1,0],[0,0]],&quot;row_labels&quot;:[&quot;A：0.6&quot;,&quot;B：1.2&quot;,&quot;C：NaN&quot;],&quot;column_labels&quot;:[&quot;有限数值&quot;,&quot;范围通过&quot;],&quot;note&quot;:&quot;1=通过，0=未通过；C范围项不进入后续准入。&quot;}"></div>
 <ul>
 <li>检查顺序让非法数值在更早阶段停止。</li>
 <li>矩阵仅覆盖两个项目，全为1也不表示硬件已获运行授权。</li>
@@ -3666,6 +3741,22 @@
 <summary>我已作答，查看推理</summary>
 <p>不是；clip可能破坏动作语义，应根据设备专用合同选择拒绝、限幅或受控降级并记录。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2021</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://arxiv.org/abs/2109.06325">safe-control-gym: a Unified Benchmark Suite for Safe Learning-based Control and Reinforcement Learning in Robotics ↗</a></p>
+<p><strong>原文看哪里</strong>　把任务目标、显式约束和扰动分列。跟踪控制器得到高回报时仍可能在哪一项约束上出现违例。</p>
+<div class="field-task"><b>迁移练习</b><p>在离线日志中找一条回报较高但越过约束的动作。分别记录策略输出、约束检查结果和实际采用值。</p></div>
+<p><strong>结论边界</strong>　仿真基准可比较约束行为。真实硬件的运行许可需要单独的工程验证。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　List objectives, constraints and disturbances separately. Check how a high-return controller might still violate a constraint.</p>
+<p><strong>Try</strong>　Find a high-return action violating a constraint in an offline log. Record policy output, constraint result and applied value separately.</p>
+<p><strong>Scope</strong>　Simulated benchmarks compare constraint behavior. They cannot authorize hardware operation.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-deploy-hardware-gates">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3769,6 +3860,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

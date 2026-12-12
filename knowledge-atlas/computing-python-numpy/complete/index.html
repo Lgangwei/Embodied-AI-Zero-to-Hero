@@ -65,6 +65,12 @@
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -543,6 +549,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -612,10 +674,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -633,8 +695,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3900,6 +3962,8 @@
 <figcaption>教学示意，非实测；数值对应算例 q。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;行是时间，列是关节&quot;,&quot;caption&quot;:&quot;教学示意，非实测；数值对应算例 q。&quot;,&quot;values&quot;:[[0,1],[1,2],[2,3]],&quot;row_labels&quot;:[&quot;0 s&quot;,&quot;1 s&quot;,&quot;2 s&quot;],&quot;column_labels&quot;:[&quot;关节 1&quot;,&quot;关节 2&quot;],&quot;note&quot;:&quot;每格单位 rad；颜色编码角度大小，不表示误差或置信度。&quot;}"></div>
+
 <ul>
 <li>沿一列向下读是单关节随时间变化，沿一行读是同一时刻的状态。</li>
 <li>矩阵没有给出速度或插值方式，不能直接当作可执行轨迹。</li>
@@ -3944,6 +4008,8 @@
 <summary>展开答案与推理</summary>
 <p>前者是第三时刻第一关节的 2 rad；后者是该关节的整条轨迹 [0,1,2] rad。</p>
 </details>
+<p><strong>范式论文 · 2020</strong>　<a href="https://arxiv.org/abs/2006.10256">Array Programming with NumPy ↗</a></p>
+<p>对照图 1f，在三行两列的关节表上先圈出要消去的轴。沿时间取均值后，应留下几个量，各代表哪个关节？ <a href="../numpy-axis-semantics/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://numpy.org/doc/stable/user/basics.html">NumPy fundamentals</a></p>
 <p><a id="numpy-broadcast-alignment"></a></p>
 <h2 id="2">2. 广播是对齐轴，不是猜测意图<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
@@ -3971,6 +4037,8 @@
 </picture>
 <figcaption>教学示意，非实测；显示 q-b 的结果。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;共享零位后的两帧角度&quot;,&quot;caption&quot;:&quot;教学示意，非实测；显示 q-b 的结果。&quot;,&quot;values&quot;:[[0,1],[2,3]],&quot;row_labels&quot;:[&quot;时刻 1&quot;,&quot;时刻 2&quot;],&quot;column_labels&quot;:[&quot;关节 1&quot;,&quot;关节 2&quot;],&quot;note&quot;:&quot;每列减去 1 rad，格子和颜色表示结果角度 rad。&quot;}"></div>
 
 <ul>
 <li>两行复用同一零位，不是把第一行与第二行互减。</li>
@@ -4011,6 +4079,8 @@
 <summary>展开答案与推理</summary>
 <p>不能，末轴 3 与 4 不相等且都不是 1；若想每行减一个数，需要把后者写成 (4,1)。</p>
 </details>
+<p><strong>范式论文 · 2020</strong>　<a href="https://arxiv.org/abs/2006.10256">Array Programming with NumPy ↗</a></p>
+<p>把图 1e 的广播改成加偏置。将本课偏置改为 (1, 2)，分别排成一行和一列，比较第二行第一列的读数，辨认偏置是按关节还是按时刻生效。 <a href="../numpy-broadcast-alignment/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://numpy.org/doc/stable/user/basics.broadcasting.html">NumPy broadcasting</a></p>
 <p><a id="numpy-dtype-physical-unit"></a></p>
 <h2 id="3-dtype">3. dtype 和物理单位是两份合同<a class="headerlink" href="#3-dtype" title="Permanent link">&para;</a></h2>
@@ -4038,6 +4108,8 @@
 </picture>
 <figcaption>教学示意，非实测；毫米已转换为米。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;换算后的有效深度&quot;,&quot;caption&quot;:&quot;教学示意，非实测；毫米已转换为米。&quot;,&quot;labels&quot;:[&quot;500 mm&quot;,&quot;1000 mm&quot;,&quot;1500 mm&quot;],&quot;values&quot;:[0.5,1,1.5],&quot;axis_label&quot;:&quot;深度 (m)&quot;,&quot;note&quot;:&quot;三根柱只表示量纲换算，不表示传感器精度。&quot;}"></div>
 
 <ul>
 <li>输入数字减少 1000 倍，但描述的物理距离没有改变。</li>
@@ -4079,6 +4151,8 @@
 <summary>展开答案与推理</summary>
 <p>不可以；0 乘比例仍为 0，但缺失语义必须由有效性掩码保留，不能创造相机原点上的障碍物。</p>
 </details>
+<p><strong>范式论文 · 2020</strong>　<a href="https://arxiv.org/abs/2006.10256">Array Programming with NumPy ↗</a></p>
+<p>找出图 1a 中的 dtype。把 500 mm 先转成浮点数，再除以 1000。哪一步改变了数值类型，哪一步才把读数换成米？ <a href="../numpy-dtype-physical-unit/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://numpy.org/doc/stable/reference/arrays.dtypes.html">NumPy dtype objects</a></p>
 <p><a id="numpy-copy-aliasing"></a></p>
 <h2 id="4">4. 切片可能仍共享原始观测<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
@@ -4107,6 +4181,8 @@
 <figcaption>教学示意，非实测；展示两次赋值后的数组。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;最后状态不同，源于所有权&quot;,&quot;caption&quot;:&quot;教学示意，非实测；展示两次赋值后的数组。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;共享缓冲区&quot;,&quot;lines&quot;:[&quot;a = [9,2,3]&quot;,&quot;v = [9,2]&quot;,&quot;v[0] 写回 a[0]&quot;]},{&quot;title&quot;:&quot;独立副本&quot;,&quot;lines&quot;:[&quot;c = [1,8]&quot;,&quot;c[1] 不改变 a[1]&quot;,&quot;复制发生在 a 被改动之前&quot;]}]}"></div>
+
 <ul>
 <li>v 与 a 的首项一起变成 9，说明共享不是逐帧同步算法。</li>
 <li>副本图不代表复制没有成本；大图像仍需评估内存和吞吐。</li>
@@ -4121,6 +4197,8 @@
 <summary>展开答案与推理</summary>
 <p>后续覆盖缓冲区可能令多帧都变成最后一帧；采集时复制或使用不可变快照才能保留历史。</p>
 </details>
+<p><strong>范式论文 · 2020</strong>　<a href="https://arxiv.org/abs/2006.10256">Array Programming with NumPy ↗</a></p>
+<p>按图 1b 与 1c 分别用切片和整数数组取前两个元素。把结果的首元素改成 9，检查原始观测和副本中各自发生了什么。 <a href="../numpy-copy-aliasing/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://numpy.org/doc/stable/user/basics.copies.html">NumPy copies and views</a></p>
 <h2 id="_26">从理解走向证据<a class="headerlink" href="#_26" title="Permanent link">&para;</a></h2>
 <p>本节点原有验收要求：运行课程示例，并解释每个输入输出的形状。</p>
@@ -4208,6 +4286,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

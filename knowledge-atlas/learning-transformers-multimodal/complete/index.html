@@ -65,6 +65,12 @@
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -543,6 +549,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -612,10 +674,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -633,8 +695,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4165,6 +4227,8 @@
 <figcaption>人为指定Embedding，不是训练出的中文语义表示。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;两个教学token的向量查表&quot;,&quot;caption&quot;:&quot;人为指定Embedding，不是训练出的中文语义表示。&quot;,&quot;values&quot;:[[1,0],[0,1]],&quot;row_labels&quot;:[&quot;拿：ID4&quot;,&quot;杯：ID9&quot;],&quot;column_labels&quot;:[&quot;特征1&quot;,&quot;特征2&quot;],&quot;note&quot;:&quot;单元为无量纲特征值；行号ID与特征坐标是不同概念。&quot;}"></div>
+
 <ul>
 <li>每一行是一条token表示，不是一个句子概率。</li>
 <li>正交向量只为算例方便，不能据此解释真实词义关系。</li>
@@ -4204,6 +4268,8 @@
 <summary>展开答案与推理</summary>
 <p>不能假定兼容；相同ID可能指向不同token，必须保持词表与模型匹配。</p>
 </details>
+<p><strong>范式论文 · 2017</strong>　<a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need ↗</a></p>
+<p>交换“拿”和“杯”的词表编号，同时交换嵌入矩阵对应行。逐词检查送入注意力的向量是否变化。 <a href="../transformer-token-embedding/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://arxiv.org/html/1706.03762v7">Attention Is All You Need: Embeddings</a></p>
 <p><a id="transformer-tensor-shapes"></a></p>
 <h2 id="2">2. 形状追踪：注意力在哪个维度混合<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
@@ -4231,6 +4297,8 @@
 </picture>
 <figcaption>教学X样本；另一个batch具有同样形状但独立数据。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;一个batch中的token特征矩阵&quot;,&quot;caption&quot;:&quot;教学X样本；另一个batch具有同样形状但独立数据。&quot;,&quot;values&quot;:[[1,2,0,0],[0,1,3,0],[2,0,0,1]],&quot;row_labels&quot;:[&quot;token1&quot;,&quot;token2&quot;,&quot;token3&quot;],&quot;column_labels&quot;:[&quot;特征1&quot;,&quot;特征2&quot;,&quot;特征3&quot;,&quot;特征4&quot;],&quot;note&quot;:&quot;行是token，列是特征；数值仅为无量纲教学输入。&quot;}"></div>
 
 <ul>
 <li>沿行读一个token的四维表示，而不是沿列拼出token。</li>
@@ -4284,6 +4352,8 @@
 <summary>展开答案与推理</summary>
 <p>从2×3²=18变成2×6²=72，变为四倍。</p>
 </details>
+<p><strong>范式论文 · 2017</strong>　<a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need ↗</a></p>
+<p>将两个批次各 3 个词元、4 个通道的输入拆成两头。分别写出每头的特征形状和注意力分数形状。 <a href="../transformer-tensor-shapes/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html">PyTorch: Scaled Dot Product Attention</a></p>
 <p><a id="transformer-query-key-value"></a></p>
 <h2 id="3-qkv">3. Q、K、V：怎样匹配与取回信息<a class="headerlink" href="#3-qkv" title="Permanent link">&para;</a></h2>
@@ -4311,6 +4381,8 @@
 </picture>
 <figcaption>一个query对两个key的原始点积，不是归一化概率。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;匹配分数与取回内容分开&quot;,&quot;caption&quot;:&quot;一个query对两个key的原始点积，不是归一化概率。&quot;,&quot;values&quot;:[[1,0]],&quot;row_labels&quot;:[&quot;query=(1,0)&quot;],&quot;column_labels&quot;:[&quot;key1=(1,0)&quot;,&quot;key2=(0,1)&quot;],&quot;note&quot;:&quot;单元是无量纲点积分数；value另为(10,0)和(0,20)。&quot;}"></div>
 
 <ul>
 <li>第一列分数高，表示本query与key1更匹配。</li>
@@ -4346,6 +4418,8 @@
 <summary>展开答案与推理</summary>
 <p>在此标准注意力计算中不会，但加权输出会改变，因为取回的内容不同。</p>
 </details>
+<p><strong>范式论文 · 2017</strong>　<a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need ↗</a></p>
+<p>保持查询和键不变，只交换两个值向量。比较交换前后的注意力权重和最终读出的内容。 <a href="../transformer-query-key-value/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://arxiv.org/html/1706.03762v7">Attention Is All You Need: Attention</a></p>
 <p><a id="transformer-scaled-softmax"></a></p>
 <h2 id="4">4. 缩放点积：从分数到加权输出<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
@@ -4373,6 +4447,8 @@
 </picture>
 <figcaption>两key教学注意力计算。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;分数1与0经softmax变成权重&quot;,&quot;caption&quot;:&quot;两key教学注意力计算。&quot;,&quot;labels&quot;:[&quot;key1权重&quot;,&quot;key2权重&quot;],&quot;values&quot;:[0.7310585786,0.2689414214],&quot;axis_label&quot;:&quot;注意力权重（无量纲）&quot;,&quot;note&quot;:&quot;两柱之和为1；它们加权的是value，不是任务类别标签。&quot;}"></div>
 
 <ul>
 <li>较低分数仍获得非零权重，输出不是硬选择。</li>
@@ -4410,6 +4486,8 @@
 <summary>展开答案与推理</summary>
 <p>不改变，公共因子会约去；稳定实现常减去最大分数以避免指数溢出。</p>
 </details>
+<p><strong>范式论文 · 2017</strong>　<a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need ↗</a></p>
+<p>对分数 2 和 0 分别计算缩放前后的 softmax，记录第一项的权重如何随键维度变化。 <a href="../transformer-scaled-softmax/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://arxiv.org/html/1706.03762v7">Attention Is All You Need: Scaled Dot-Product Attention</a></p>
 <p><a id="transformer-causal-mask"></a></p>
 <h2 id="5-mask">5. Mask：哪些信息此刻不允许看<a class="headerlink" href="#5-mask" title="Permanent link">&para;</a></h2>
@@ -4437,6 +4515,8 @@
 </picture>
 <figcaption>逻辑可见性图，不是点积分数。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;三token的因果可见矩阵&quot;,&quot;caption&quot;:&quot;逻辑可见性图，不是点积分数。&quot;,&quot;values&quot;:[[1,0,0],[1,1,0],[1,1,1]],&quot;row_labels&quot;:[&quot;query1&quot;,&quot;query2&quot;,&quot;query3&quot;],&quot;column_labels&quot;:[&quot;key1&quot;,&quot;key2&quot;,&quot;key3&quot;],&quot;note&quot;:&quot;1表示允许查看，0表示禁止；实际代码的布尔约定必须另行核对。&quot;}"></div>
 
 <ul>
 <li>右上角为零，未来信息不能流入较早query。</li>
@@ -4486,6 +4566,8 @@
 <summary>展开答案与推理</summary>
 <p>在此自回归因果约定下不能；非因果视觉编码器可能采用不同规则，需看具体结构。</p>
 </details>
+<p><strong>范式论文 · 2017</strong>　<a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need ↗</a></p>
+<p>画出三词元的下三角可见矩阵。只改第三个值，验证第二个位置在掩码前后的输出是否受影响。 <a href="../transformer-causal-mask/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html">PyTorch: Scaled Dot Product Attention Masks</a></p>
 <p><a id="transformer-position-information"></a></p>
 <h2 id="6">6. 位置信息：交换顺序为什么不该无所谓<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
@@ -4513,6 +4595,8 @@
 </picture>
 <figcaption>二维教学位置编码，不是某模型的完整位置实现。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;同一内容加上不同位置向量&quot;,&quot;caption&quot;:&quot;二维教学位置编码，不是某模型的完整位置实现。&quot;,&quot;values&quot;:[[1,1],[1.8414709848,0.5403023059]],&quot;row_labels&quot;:[&quot;位置0&quot;,&quot;位置1&quot;],&quot;column_labels&quot;:[&quot;特征1&quot;,&quot;特征2&quot;],&quot;note&quot;:&quot;单元为内容向量加位置向量后的无量纲数值；颜色不表示时间距离。&quot;}"></div>
 
 <ul>
 <li>内容相同但两行不同，差异由位置信息产生。</li>
@@ -4553,6 +4637,8 @@
 <summary>展开答案与推理</summary>
 <p>不是，它是token位置索引；时间序列若需要真实采样间隔，必须另外编码或定义。</p>
 </details>
+<p><strong>范式论文 · 2017</strong>　<a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need ↗</a></p>
+<p>把同一内容向量放在第 0 和第 1 位，分别加上对应正弦位置编码。圈出由位置引入的差值。 <a href="../transformer-position-information/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://arxiv.org/html/1706.03762v7">Attention Is All You Need: Positional Encoding</a></p>
 <p><a id="transformer-multimodal-projection"></a></p>
 <h2 id="7">7. 多模态：维度对齐之后还要语义对齐<a class="headerlink" href="#7" title="Permanent link">&para;</a></h2>
@@ -4581,6 +4667,8 @@
 <figcaption>教学融合结构；并非所有VLA都按此方式拼接。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;投影后拼接的形状账本&quot;,&quot;caption&quot;:&quot;教学融合结构；并非所有VLA都按此方式拼接。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;视觉2×3&quot;,&quot;detail&quot;:&quot;投影3×4→2×4&quot;},{&quot;label&quot;:&quot;文本3×4&quot;,&quot;detail&quot;:&quot;保留共同隐藏维4&quot;},{&quot;label&quot;:&quot;序列5×4&quot;,&quot;detail&quot;:&quot;沿token轴拼接&quot;}],&quot;edges&quot;:[{&quot;from&quot;:0,&quot;to&quot;:2,&quot;label&quot;:&quot;2个视觉token&quot;},{&quot;from&quot;:1,&quot;to&quot;:2,&quot;label&quot;:&quot;3个文本token&quot;}]}"></div>
+
 <ul>
 <li>两路输入汇入同一隐藏维，token数量相加。</li>
 <li>箭头只表达计算接口，不证明视觉对象与指令已正确关联。</li>
@@ -4595,6 +4683,8 @@
 <summary>展开答案与推理</summary>
 <p>不一定；常见设计增加视觉token数量N_v，隐藏维可以不变，具体看编码与融合接口。</p>
 </details>
+<p><strong>范式论文 · 2023</strong>　<a href="https://arxiv.org/abs/2303.03378">PaLM-E: An Embodied Multimodal Language Model ↗</a></p>
+<p>将两个视觉词元投到四维，与三个文本词元拼接。打乱图文配对后再查形状，解释为何语义可能已错位。 <a href="../transformer-multimodal-projection/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://arxiv.org/abs/2406.09246">OpenVLA: An Open-Source Vision-Language-Action Model</a></p>
 <h2 id="_45">从理解走向证据<a class="headerlink" href="#_45" title="Permanent link">&para;</a></h2>
 <p>本节点原有验收要求：无歧义地追踪一批多模态数据经过注意力模块。</p>
@@ -4682,6 +4772,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

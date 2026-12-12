@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>世界模型与WAM先看输入输出合同 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              世界模型与WAM先看输入输出合同
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>World model versus world-action model</strong></p>
 <p>相似名称不代表相同能力：预测未来的模块未必会输出机器人动作。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2023 ↓</a>　<a href="../../../index_cn/#read-world-wam-contract">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学接口，不表示所有WAM都采用同一架构。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;两种不同的模块合同&quot;,&quot;caption&quot;:&quot;教学接口，不表示所有WAM都采用同一架构。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;条件世界模型&quot;,&quot;lines&quot;:[&quot;输入：状态+候选动作&quot;,&quot;输出：未来状态分布&quot;,&quot;动作由其他模块选择&quot;]},{&quot;title&quot;:&quot;DreamZero式WAM&quot;,&quot;lines&quot;:[&quot;输入：观测+指令&quot;,&quot;输出：对齐视觉未来+动作&quot;,&quot;动作仍需本体解码&quot;]}]}"></div>
 <ul>
 <li>先读动作在哪一侧：作为输入还是作为生成输出。</li>
 <li>图不能推导性能排名；联合生成也不自动保证物理一致性。</li>
@@ -3636,6 +3711,22 @@
 <summary>我已作答，查看推理</summary>
 <p>不能；还缺少把视觉目标映射为可执行动作的求解与验证层。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2023</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://arxiv.org/abs/2312.13139">Unleashing Large-Scale Video Generative Pre-training for Visual Robot Manipulation ↗</a></p>
+<p><strong>原文看哪里</strong>　对照 GR-1 的语言、历史图像与机器人状态输入，分别找到未来图像和动作两个预测输出。</p>
+<div class="field-task"><b>迁移练习</b><p>为 GR-1 和接收候选动作的预测模型各画一张输入输出图，标出动作在哪一端出现，谁能直接给出下一条命令。</p></div>
+<p><strong>结论边界</strong>　联合预测动作与图像并不自动提供一个能给任意候选动作打分的规划器。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Match the language, image history and robot-state inputs of GR-1 to its future-image and action predictions.</p>
+<p><strong>Try</strong>　Diagram GR-1 and a predictor conditioned on candidate actions. Mark whether actions enter or leave each model and which can issue the next command.</p>
+<p><strong>Scope</strong>　Joint action and image prediction does not automatically provide a planner that scores arbitrary candidate actions.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-planning-world-models">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3740,6 +3831,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

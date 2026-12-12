@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>饱和：请求的动作不是执行的动作 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              饱和：请求的动作不是执行的动作
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Actuator saturation</strong></p>
 <p>控制器能算出任意大的力，电机和驱动器却有有限能力；忽略这一步会错误解释失败。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 1989 ↓</a>　<a href="../../../index_cn/#read-control-actuator-saturation">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学限幅函数，边界值不是任何硬件的允许值。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;力命令的裁剪映射&quot;,&quot;caption&quot;:&quot;教学限幅函数，边界值不是任何硬件的允许值。&quot;,&quot;x_label&quot;:&quot;请求力（N）&quot;,&quot;y_label&quot;:&quot;执行力（N）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;±2 N教学限幅&quot;,&quot;points&quot;:[[-4,-2],[-2,-2],[0,0],[2,2],[4,2]]}]}"></div>
 <ul>
 <li>两端平台说明请求继续增加而执行量不再增加。</li>
 <li>这条静态曲线没有表达电机热限制或响应延迟。</li>
@@ -3676,6 +3751,22 @@
 <summary>我已作答，查看推理</summary>
 <p>不能；本例最多执行2 N。还需实际力与时间记录才能积分，不能用请求替代测量。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　1989</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://doi.org/10.23919/ACC.1989.4790464">Integrator Windup and How to Avoid It ↗</a></p>
+<p><strong>原文看哪里</strong>　将控制输出和积分项的时间曲线对齐，找出执行器已经饱和但内部积分仍在增长的时段。</p>
+<div class="field-task"><b>迁移练习</b><p>为五个请求各写一行，记录请求力、限幅后的力及两者之差。若再加入积分器，哪些时刻需要关注持续累积？</p></div>
+<p><strong>结论边界</strong>　没有积分项的 PD 控制也会饱和，但不会发生积分累积导致的恢复滞后。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Align controller output and integral-state traces. Identify periods when the actuator saturates while the integral state continues growing.</p>
+<p><strong>Try</strong>　Tabulate requested and clipped force and their difference for all five commands. With an integrator added, when would continued accumulation deserve scrutiny?</p>
+<p><strong>Scope</strong>　A PD controller can saturate without the delayed recovery caused by integral accumulation.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-system-feedback-control">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3779,6 +3870,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

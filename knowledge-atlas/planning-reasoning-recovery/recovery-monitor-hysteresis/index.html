@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>成功监控需要持续条件，避免瞬间抖动 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              成功监控需要持续条件，避免瞬间抖动
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Persistence and hysteresis</strong></p>
 <p>一个传感器瞬间过阈值，不应该立刻把任务判成成功。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2022 ↓</a>　<a href="../../../index_cn/#read-recovery-monitor-hysteresis">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学离散采样，连线仅辅助阅读。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;单次越界不等于持续通过&quot;,&quot;caption&quot;:&quot;教学离散采样，连线仅辅助阅读。&quot;,&quot;x_label&quot;:&quot;采样序号（帧）&quot;,&quot;y_label&quot;:&quot;物体高度（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;高度&quot;,&quot;points&quot;:[[1,0.08],[2,0.11],[3,0.09],[4,0.12],[5,0.13],[6,0.14]]},{&quot;label&quot;:&quot;阈值&quot;,&quot;points&quot;:[[1,0.1],[6,0.1]]}]}"></div>
 <ul>
 <li>第2帧超过阈值但随后跌回，不能满足持续条件。</li>
 <li>连线不能证明帧间始终高于阈值，严格要求需更高频观测。</li>
@@ -3691,6 +3766,22 @@
 <summary>我已作答，查看推理</summary>
 <p>首帧到第三帧相隔0.2 s；若要求持续0.3 s，应按时间戳而不是含糊的帧数定义。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2022</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://arxiv.org/abs/2207.05608">Inner Monologue: Embodied Reasoning through Planning with Language Models ↗</a></p>
+<p><strong>原文看哪里</strong>　顺着一次失败案例，区分任务指令、场景描述和成功反馈。检查环境反馈如何改变下一次规划。</p>
+<div class="field-task"><b>迁移练习</b><p>把成功信号设为 0、1、0、1、1、1，比较单帧判定与连续三帧判定分别在哪一步触发。</p></div>
+<p><strong>结论边界</strong>　反馈可以改变规划，但成功检测本身也会出错。下面的时间窗和重试预算是课程设计练习。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Follow a failure example. Separate the instruction, scene description and success feedback, then see how feedback changes the next plan.</p>
+<p><strong>Try</strong>　Given 0, 1, 0, 1, 1, 1, compare the first trigger for one-frame success and three consecutive positives.</p>
+<p><strong>Scope</strong>　Feedback may change a plan even when a detector is wrong. The timing and retry rules below are design exercises.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-planning-reasoning-recovery">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3794,6 +3885,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

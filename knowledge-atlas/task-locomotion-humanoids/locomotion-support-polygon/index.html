@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>静态支撑多边形只回答静态问题 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              静态支撑多边形只回答静态问题
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Static support polygon</strong></p>
 <p>站着不倒与运动中能恢复平衡，是不同条件。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2006 ↓</a>　<a href="../../../index_cn/#read-locomotion-support-polygon">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学静态几何余量。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;投影到两侧边界的距离&quot;,&quot;caption&quot;:&quot;教学静态几何余量。&quot;,&quot;labels&quot;:[&quot;到左边界&quot;,&quot;到右边界&quot;],&quot;values&quot;:[0.16,0.04],&quot;axis_label&quot;:&quot;距离（m）&quot;,&quot;note&quot;:&quot;区间[-0.1,0.1] m，投影x=0.06 m。&quot;}"></div>
 <ul>
 <li>较短柱为当前最小几何余量，不是平衡概率。</li>
 <li>图没有速度或角动量，因此不提供动态恢复保证。</li>
@@ -3658,6 +3733,22 @@
 <summary>我已作答，查看推理</summary>
 <p>不能；速度可能让系统越过可恢复区域，应检查动态模型和落脚能力。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2006</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://doi.org/10.1109/ICHR.2006.321385">Capture Point: A Step toward Humanoid Push Recovery ↗</a></p>
+<p><strong>原文看哪里</strong>　比较质心位置相同、速度不同的两种状态。从简化倒立摆出发，追踪为什么恢复平衡可能需要跨出一步。</p>
+<div class="field-task"><b>迁移练习</b><p>保持质心投影落在支撑区域，逐次增加水平速度。比较静态投影判据与捕获点给出的判断。</p></div>
+<p><strong>结论边界</strong>　捕获点取决于动力学假设，真实落脚还受到步长、地面接触和关节限制。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Compare states with equal center-of-mass positions but different velocities. Trace why the simplified pendulum may need a recovery step.</p>
+<p><strong>Try</strong>　Keep the center projection inside support and increase horizontal speed. Compare static support with the capture point.</p>
+<p><strong>Scope</strong>　Capture depends on model assumptions. Foot placement also depends on reach, contact and joint limits.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-task-locomotion-humanoids">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3761,6 +3852,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

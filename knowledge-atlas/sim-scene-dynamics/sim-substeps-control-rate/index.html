@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>物理步与策略步：一条动作保持多久 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              物理步与策略步：一条动作保持多久
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Physics steps and control decimation</strong></p>
 <p>仿真器可能每毫秒推进，策略却每几十毫秒才输出动作；两种频率不能混为一谈。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2020 ↓</a>　<a href="../../../index_cn/#read-sim-substeps-control-rate">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学50 Hz策略与500 Hz物理推进。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;一条动作覆盖多个物理步&quot;,&quot;caption&quot;:&quot;教学50 Hz策略与500 Hz物理推进。&quot;,&quot;unit&quot;:&quot;ms&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;动作a0保持&quot;,&quot;start&quot;:0,&quot;end&quot;:20},{&quot;label&quot;:&quot;动作a1保持&quot;,&quot;start&quot;:20,&quot;end&quot;:40},{&quot;label&quot;:&quot;物理步0&quot;,&quot;start&quot;:0,&quot;end&quot;:2},{&quot;label&quot;:&quot;物理步1&quot;,&quot;start&quot;:2,&quot;end&quot;:4}],&quot;note&quot;:&quot;0为仿真时钟起点；仅展示前两个物理步，不表示其余步骤不存在。&quot;}"></div>
 <ul>
 <li>一个20 ms动作窗口容纳十个2 ms物理步。</li>
 <li>仿真时间轴不等于计算机实际耗费的墙钟时间。</li>
@@ -3671,6 +3746,22 @@
 <summary>我已作答，查看推理</summary>
 <p>25 Hz；动作保持更久，需要重新检查反馈和任务定义。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2020</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://arxiv.org/abs/2009.12293">robosuite: A Modular Simulation Framework and Benchmark for Robot Learning ↗</a></p>
+<p><strong>原文看哪里</strong>　从仿真环境、控制器与传感器模块追踪一次策略决策，分别列出动作写入和观测返回的时刻。</p>
+<div class="field-task"><b>迁移练习</b><p>原设置每 2 ms 积分一次，每条动作保持 10 步。把物理步长改成 1 ms，算出保持策略频率不变需要多少个子步。</p></div>
+<p><strong>结论边界</strong>　2020 年为预印本首发年。复现实验时需注明所读版本及其观测配置、控制频率与物理步长。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Trace a policy decision through the environment, controller and sensor modules. Mark when the action is written and the observation is returned.</p>
+<p><strong>Try</strong>　The original simulator integrates every 2 ms and holds each action for 10 steps. With a 1 ms step, how many substeps preserve the policy rate?</p>
+<p><strong>Scope</strong>　The preprint first appeared in 2020. Record the revision, observation settings, control rate and physics step for replication.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-sim-scene-dynamics">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3774,6 +3865,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

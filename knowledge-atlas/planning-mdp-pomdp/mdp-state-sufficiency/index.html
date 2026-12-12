@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>状态必须保留预测下一步需要的信息 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              状态必须保留预测下一步需要的信息
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Markov state</strong></p>
 <p>一张位置照片无法区分正在向左还是向右运动的物体。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 1998 ↓</a>　<a href="../../../index_cn/#read-mdp-state-sufficiency">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学匀速轨迹；连线由本例匀速假设给出。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;同位置、不同未来&quot;,&quot;caption&quot;:&quot;教学匀速轨迹；连线由本例匀速假设给出。&quot;,&quot;x_label&quot;:&quot;时间（s）&quot;,&quot;y_label&quot;:&quot;位置x（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;v=+0.5&quot;,&quot;points&quot;:[[0,1],[1,1.5],[2,2]]},{&quot;label&quot;:&quot;v=−0.5&quot;,&quot;points&quot;:[[0,1],[1,0.5],[2,0]]}]}"></div>
 <ul>
 <li>两条线在t=0重合，说明位置观测无法区分状态。</li>
 <li>匀速模型不含加速度；实际状态设计需根据动力学重新判断。</li>
@@ -3681,6 +3756,22 @@
 <summary>我已作答，查看推理</summary>
 <p>可通过位移除以时间估计速度，但噪声、遮挡和非匀速仍会留下不确定性。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　1998</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://doi.org/10.1016/S0004-3702%2898%2900023-X">Planning and acting in partially observable stochastic domains ↗</a></p>
+<p><strong>原文看哪里</strong>　找出状态转移、观测模型与信念更新。先根据动作预测隐状态分布，再用新观测的似然修正并归一化。</p>
+<div class="field-task"><b>迁移练习</b><p>给同位置、反向速度的两个物体施加相同动作。若一步后的预测不同，说明状态里还缺哪个变量。</p></div>
+<p><strong>结论边界</strong>　精确信念更新依赖给定模型。真实传感器的似然需要校准。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Locate the transition, observation and belief-update models. Predict hidden states after an action, then weight by observation likelihood and normalize.</p>
+<p><strong>Try</strong>　Apply an identical action to objects at the same position with opposite velocities. Which missing state variable explains different predictions?</p>
+<p><strong>Scope</strong>　Exact belief updates rely on specified models. Real sensor likelihoods require calibration.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-planning-mdp-pomdp">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3784,6 +3875,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

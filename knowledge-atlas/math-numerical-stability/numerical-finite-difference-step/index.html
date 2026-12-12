@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>差分步长要平衡截断与舍入 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              差分步长要平衡截断与舍入
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Finite differences</strong></p>
 <p>用两个邻近位置估计 Jacobian 很方便，但点太远不够局部，太近又会相减丢精度。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 1991 ↓</a>　<a href="../../../index_cn/#read-numerical-finite-difference-step">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学示意，非实测；本二次函数的 D_h=2+h 在精确算术中成立。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;有限步长使差分偏离导数&quot;,&quot;caption&quot;:&quot;教学示意，非实测；本二次函数的 D_h=2+h 在精确算术中成立。&quot;,&quot;x_label&quot;:&quot;h (无量纲)&quot;,&quot;y_label&quot;:&quot;前向差分 (无量纲)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;D_h&quot;,&quot;points&quot;:[[0.001,2.001],[0.01,2.01],[0.1,2.1]]},{&quot;label&quot;:&quot;真实导数&quot;,&quot;points&quot;:[[0.001,2],[0.1,2]]}]}"></div>
 <ul>
 <li>差分曲线与水平线的竖向距离就是截断误差。</li>
 <li>图没有画极小步长区间，不能据此否认舍入误差。</li>
@@ -3676,6 +3751,22 @@
 <summary>我已作答，查看推理</summary>
 <p>不可以，h=1 表示 1 rad；1° 应先转换为 π/180 rad，导数单位也随输入单位决定。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　1991</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://docs.oracle.com/cd/E19059-01/stud.10/819-0499/ncg_goldberg.html">What Every Computer Scientist Should Know About Floating-Point Arithmetic ↗</a></p>
+<p><strong>原文看哪里</strong>　先读舍入误差，再看相消的例子，区分相减之前已丢失的有效位和相减后暴露出来的误差。</p>
+<div class="field-task"><b>迁移练习</b><p>用前向差分估计 x² 在 1 处的导数。令 h 从 10⁻¹ 逐次缩小到 10⁻¹⁶，绘制绝对误差，解释最小步长为何可能偏离真值 2。</p></div>
+<p><strong>结论边界</strong>　此链接为经授权编辑的论文重印本。具体舍入结果还取决于精度、舍入模式和求值顺序。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Read the discussion of rounding, then the cancellation examples. Separate information lost before a subtraction from error exposed by that subtraction.</p>
+<p><strong>Try</strong>　Estimate the derivative of x² at 1 by forward differences. Sweep h from 10⁻¹ to 10⁻¹⁶ and plot absolute error. Why can the smallest step miss the true value 2?</p>
+<p><strong>Scope</strong>　This is an authorized edited reprint. Actual rounding depends on precision, rounding mode and evaluation order.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-math-numerical-stability">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3779,6 +3870,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

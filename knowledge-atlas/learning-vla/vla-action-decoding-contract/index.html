@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>动作解码：模型输出到机器人接口之间 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              动作解码：模型输出到机器人接口之间
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Action decoding and embodiment contracts</strong></p>
 <p>VLA输出不是可以无条件直连电机的命令；它必须经过训练数据对应的动作解释。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2024 ↓</a>　<a href="../../../index_cn/#read-vla-action-decoding-contract">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学接口链，不授权硬件运动。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;从模型输出到有资格的控制请求&quot;,&quot;caption&quot;:&quot;教学接口链，不授权硬件运动。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;模型输出&quot;,&quot;detail&quot;:&quot;示例z=0.5&quot;},{&quot;label&quot;:&quot;解码与反归一化&quot;,&quot;detail&quot;:&quot;还原为0.025 m&quot;},{&quot;label&quot;:&quot;本体接口检查&quot;,&quot;detail&quot;:&quot;坐标、模式、夹爪&quot;},{&quot;label&quot;:&quot;安全门与控制器&quot;,&quot;detail&quot;:&quot;拒绝无资格请求&quot;}]}"></div>
 <ul>
 <li>反归一化位于模型与物理接口之间，不能省略。</li>
 <li>最后一个节点表示检查职责，不表示认证安全已经成立。</li>
@@ -3636,6 +3711,22 @@
 <summary>我已作答，查看推理</summary>
 <p>不能；归一化范围合法并不保证反变换后的单位与尺度适合目标机器人。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2024</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://arxiv.org/abs/2406.09246">OpenVLA: An Open-Source Vision-Language-Action Model ↗</a></p>
+<p><strong>原文看哪里</strong>　先看训练数据如何决定动作量化范围，再读微调对照，记录改变了哪些参数、训练数据与评测条件。</p>
+<div class="field-task"><b>迁移练习</b><p>写出动作词元到档号、档中心、物理单位的逆变换。把同一归一化值放进两套位移范围，对比目标位置。</p></div>
+<p><strong>结论边界</strong>　预训练、适配和实机部署产生不同证据。一次任务的成功率不能移植到另一套相机与控制器。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Trace how training data determines action bins. Then compare fine-tuning settings, trainable parameters, data and evaluation conditions.</p>
+<p><strong>Try</strong>　Trace token to bin index, bin centre and physical unit. Decode one normalized value under two displacement ranges and compare targets.</p>
+<p><strong>Scope</strong>　Pretraining, adaptation and deployment provide different evidence. Success rates do not transfer automatically to another camera and controller.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-learning-vla">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3739,6 +3830,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

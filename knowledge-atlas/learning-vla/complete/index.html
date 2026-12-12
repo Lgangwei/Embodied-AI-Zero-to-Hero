@@ -65,6 +65,12 @@
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -543,6 +549,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -612,10 +674,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -633,8 +695,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3927,6 +3989,8 @@
 <figcaption>教学测试设计，不是OpenVLA已测性能。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;固定视觉场景，只改变语言条件&quot;,&quot;caption&quot;:&quot;教学测试设计，不是OpenVLA已测性能。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;指令A&quot;,&quot;lines&quot;:[&quot;拿红杯&quot;,&quot;相同视觉：红左蓝右&quot;,&quot;预期目标：左侧红杯&quot;]},{&quot;title&quot;:&quot;指令B&quot;,&quot;lines&quot;:[&quot;拿蓝杯&quot;,&quot;相同视觉：红左蓝右&quot;,&quot;预期目标：右侧蓝杯&quot;]}]}"></div>
+
 <ul>
 <li>两个面板只让指令变化，便于归因目标选择差异。</li>
 <li>预期目标是任务标签，不是模型已经产生的真实结果。</li>
@@ -3941,6 +4005,8 @@
 <summary>展开答案与推理</summary>
 <p>不能；多个因素混在一起，应固定其他因素再检验语言干预。</p>
 </details>
+<p><strong>范式论文 · 2023</strong>　<a href="https://arxiv.org/abs/2307.15818">RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control ↗</a></p>
+<p>固定红杯和蓝杯图像，只交换指令中的颜色。分别记录选中对象与最终抓取结果，区分指令理解和操作失败。 <a href="../vla-language-conditioning/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://openvla.github.io/">OpenVLA: Vision-Language-Action Model</a></p>
 <p><a id="vla-action-decoding-contract"></a></p>
 <h2 id="2">2. 动作解码：模型输出到机器人接口之间<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
@@ -3969,6 +4035,8 @@
 <figcaption>教学接口链，不授权硬件运动。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;从模型输出到有资格的控制请求&quot;,&quot;caption&quot;:&quot;教学接口链，不授权硬件运动。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;模型输出&quot;,&quot;detail&quot;:&quot;示例z=0.5&quot;},{&quot;label&quot;:&quot;解码与反归一化&quot;,&quot;detail&quot;:&quot;还原为0.025 m&quot;},{&quot;label&quot;:&quot;本体接口检查&quot;,&quot;detail&quot;:&quot;坐标、模式、夹爪&quot;},{&quot;label&quot;:&quot;安全门与控制器&quot;,&quot;detail&quot;:&quot;拒绝无资格请求&quot;}]}"></div>
+
 <ul>
 <li>反归一化位于模型与物理接口之间，不能省略。</li>
 <li>最后一个节点表示检查职责，不表示认证安全已经成立。</li>
@@ -3983,6 +4051,8 @@
 <summary>展开答案与推理</summary>
 <p>不能；归一化范围合法并不保证反变换后的单位与尺度适合目标机器人。</p>
 </details>
+<p><strong>范式论文 · 2024</strong>　<a href="https://arxiv.org/abs/2406.09246">OpenVLA: An Open-Source Vision-Language-Action Model ↗</a></p>
+<p>写出动作词元到档号、档中心、物理单位的逆变换。把同一归一化值放进两套位移范围，对比目标位置。 <a href="../vla-action-decoding-contract/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://github.com/openvla/openvla">OpenVLA Repository: Action Unnormalization</a></p>
 <p><a id="vla-hierarchical-closed-loop"></a></p>
 <h2 id="3-vla">3. 闭环层级：VLA不是全部控制系统<a class="headerlink" href="#3-vla" title="Permanent link">&para;</a></h2>
@@ -4010,6 +4080,8 @@
 </picture>
 <figcaption>教学时序，不是OpenVLA基准延迟。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;慢策略与快执行回路并存&quot;,&quot;caption&quot;:&quot;教学时序，不是OpenVLA基准延迟。&quot;,&quot;unit&quot;:&quot;ms&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;策略参考保持&quot;,&quot;start&quot;:0,&quot;end&quot;:100},{&quot;label&quot;:&quot;低层第1周期&quot;,&quot;start&quot;:0,&quot;end&quot;:2},{&quot;label&quot;:&quot;低层第2周期&quot;,&quot;start&quot;:2,&quot;end&quot;:4},{&quot;label&quot;:&quot;下次策略更新&quot;,&quot;start&quot;:100,&quot;end&quot;:101}],&quot;note&quot;:&quot;仅画前两个低层周期；其余48次省略，策略更新时间只作示例。&quot;}"></div>
 
 <ul>
 <li>快回路可以重复跟踪旧参考，不代表视觉信息同样新鲜。</li>
@@ -4060,6 +4132,8 @@
 <summary>展开答案与推理</summary>
 <p>不能假定；失联行为必须由明确控制协议与风险评估定义。</p>
 </details>
+<p><strong>范式论文 · 2023</strong>　<a href="https://arxiv.org/abs/2307.15818">RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control ↗</a></p>
+<p>把 RT-2 解码出的动作接到课堂低层回路。100 ms 内有多少个 2 ms 控制周期？标出哪些周期能获得新图像决策。 <a href="../vla-hierarchical-closed-loop/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://github.com/openvla/openvla">OpenVLA: Inference and Robot Deployment</a></p>
 <p><a id="vla-adaptation-evaluation"></a></p>
 <h2 id="4">4. 适配与评估：预训练能力不能直接当成本机证据<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
@@ -4087,6 +4161,8 @@
 </picture>
 <figcaption>人为构造的教学成功计数，不属于任何真实VLA实验。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;适配结果按条件拆开报告&quot;,&quot;caption&quot;:&quot;人为构造的教学成功计数，不属于任何真实VLA实验。&quot;,&quot;values&quot;:[[6,2],[8,3]],&quot;row_labels&quot;:[&quot;适配前&quot;,&quot;适配后&quot;],&quot;column_labels&quot;:[&quot;已见条件&quot;,&quot;未见条件&quot;],&quot;note&quot;:&quot;每格分母均为10回合；颜色是成功数，不包含置信区间或显著性结论。&quot;}"></div>
 
 <ul>
 <li>按列比较相同条件，避免把场景难度变化当作模型提升。</li>
@@ -4127,6 +4203,8 @@
 <summary>展开答案与推理</summary>
 <p>不能；必须明确未见场景划分并独立评估，且报告失败与样本量。</p>
 </details>
+<p><strong>范式论文 · 2024</strong>　<a href="https://arxiv.org/abs/2406.09246">OpenVLA: An Open-Source Vision-Language-Action Model ↗</a></p>
+<p>按原文适配对照设计同任务、同初态的两组评测，分别报告常见和稀有条件的成功数与分母。 <a href="../vla-adaptation-evaluation/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://arxiv.org/abs/2406.09246">OpenVLA Paper: Fine-tuning and Evaluation</a></p>
 <h2 id="_28">从理解走向证据<a class="headerlink" href="#_28" title="Permanent link">&para;</a></h2>
 <p>本节点原有验收要求：执行语言与视觉消融，并单独报告闭环成功率。</p>
@@ -4214,6 +4292,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

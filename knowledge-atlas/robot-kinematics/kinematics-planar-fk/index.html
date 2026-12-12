@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>正运动学要累加连杆的全局方向 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              正运动学要累加连杆的全局方向
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Forward kinematics of a planar arm</strong></p>
 <p>第二个关节角通常相对第一根连杆，不能把两根连杆都当成相对世界轴旋转。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 1955 ↓</a>　<a href="../../../index_cn/#read-kinematics-planar-fk">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学示意，非实测；第二连杆位移平移到公共原点以便相加。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;vectors&quot;,&quot;title&quot;:&quot;两段位移相加得到末端&quot;,&quot;caption&quot;:&quot;教学示意，非实测；第二连杆位移平移到公共原点以便相加。&quot;,&quot;vectors&quot;:[{&quot;label&quot;:&quot;连杆 1 位移&quot;,&quot;x&quot;:1,&quot;y&quot;:0},{&quot;label&quot;:&quot;连杆 2 位移&quot;,&quot;x&quot;:0,&quot;y&quot;:0.7},{&quot;label&quot;:&quot;末端位置向量&quot;,&quot;x&quot;:1,&quot;y&quot;:0.7}],&quot;unit&quot;:&quot;m&quot;,&quot;note&quot;:&quot;真实第二连杆从 (1,0) 出发；这里画的是自由位移，不是三根实体连杆。&quot;}"></div>
 <ul>
 <li>末端向量等于两个连杆位移之和，可逐分量核对。</li>
 <li>该模型忽略关节限位、碰撞和连杆变形，只描述几何位置。</li>
@@ -3666,6 +3741,22 @@
 <summary>我已作答，查看推理</summary>
 <p>两根连杆都沿 x 正向，末端为 (1.7,0) m；这是检查零位配置的基准。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　1955</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://doi.org/10.1115/1.4011045">A Kinematic Notation for Lower-Pair Mechanisms Based on Matrices ↗</a></p>
+<p><strong>原文看哪里</strong>　沿相邻连杆的坐标系逐段跟踪矩阵乘积，找出转动关节的变量在哪一步进入末端位姿。</p>
+<div class="field-task"><b>迁移练习</b><p>把两段连杆各转 45°，逐段相乘。若把第二段的全局方向误写成 45°，末端横坐标会多出多少？</p></div>
+<p><strong>结论边界</strong>　连杆坐标系的选取会改变参数表。比较两张表前，先统一基座与工具坐标系。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Follow the product of adjacent frame transforms. Locate where a revolute joint variable enters the end pose.</p>
+<p><strong>Try</strong>　Set both joints to 45° and compose the transforms. How much extra horizontal reach would you predict by using 45° as the second link’s global angle?</p>
+<p><strong>Scope</strong>　Different frame assignments give different parameter tables. Align base and tool frames before comparing them.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-robot-kinematics">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3769,6 +3860,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>正则化用偏差换取受控的解 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              正则化用偏差换取受控的解
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Regularization</strong></p>
 <p>弱观测方向要求很大的输入才能精确拟合，正则项会主动放弃部分拟合，避免过大解。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 1970 ↓</a>　<a href="../../../index_cn/#read-optimization-regularization-tradeoff">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学示意，非实测；三值由同一闭式解计算。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;正则权重改变解幅度&quot;,&quot;caption&quot;:&quot;教学示意，非实测；三值由同一闭式解计算。&quot;,&quot;labels&quot;:[&quot;λ=0&quot;,&quot;λ=0.01&quot;,&quot;λ=0.09&quot;],&quot;values&quot;:[10,5,1],&quot;axis_label&quot;:&quot;最优 x (无量纲)&quot;,&quot;note&quot;:&quot;较低柱只代表较小输入，不代表较低预测误差。&quot;}"></div>
 <ul>
 <li>第一到第三根柱递减，对应对大解的惩罚增强。</li>
 <li>判断效果还需读取正文中的输出 1、0.5、0.1，不能只看柱高。</li>
@@ -3662,6 +3737,22 @@
 <summary>我已作答，查看推理</summary>
 <p>不能默认沿用；数据项和惩罚项的相对尺度改变了，需要重新无量纲化或调整权重。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　1970</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://www.stat.cmu.edu/technometrics/70-79/VOL-12-01/v1201055.pdf">Ridge Regression: Biased Estimation for Nonorthogonal Problems ↗</a></p>
+<p><strong>原文看哪里</strong>　看正规方程的对角线如何加入正数，再沿岭迹图跟踪回归系数对这一参数的敏感度。</p>
+<div class="field-task"><b>迁移练习</b><p>对损失 (0.1x − 1)² + λx²，分别取 λ 为 0、0.01、0.1。列出最优 x 和数据残差，画出一条单参数岭迹。</p></div>
+<p><strong>结论边界</strong>　参数收缩会引入偏差。一个标量例子只能展示权衡，不能确定新数据集的最佳惩罚强度。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Inspect the positive diagonal shift in the normal equations and follow the ridge trace to see how sensitive the coefficients are to that shift.</p>
+<p><strong>Try</strong>　Minimize (0.1x − 1)² + λx² for λ equal to 0, 0.01 and 0.1. Tabulate each optimum and data residual, then draw a one-parameter ridge trace.</p>
+<p><strong>Scope</strong>　Shrinkage introduces bias. A scalar example illustrates the trade-off but cannot choose the best penalty for a new dataset.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-math-optimization">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3765,6 +3856,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

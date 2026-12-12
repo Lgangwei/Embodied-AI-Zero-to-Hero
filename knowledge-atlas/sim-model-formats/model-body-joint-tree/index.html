@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>连杆与关节：模型首先是一张结构图 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              连杆与关节：模型首先是一张结构图
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Bodies, links and joints</strong></p>
 <p>看起来像机械臂的网格不一定能正确运动；运动关系来自刚体和关节，而不是外观。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2012 ↓</a>　<a href="../../../index_cn/#read-model-body-joint-tree">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学开链结构；箭头表示父子连接而非控制数据。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;两转动关节与一个固定连接&quot;,&quot;caption&quot;:&quot;教学开链结构；箭头表示父子连接而非控制数据。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;底座&quot;,&quot;detail&quot;:&quot;世界中固定&quot;},{&quot;label&quot;:&quot;上臂&quot;,&quot;detail&quot;:&quot;关节q1转动&quot;},{&quot;label&quot;:&quot;前臂&quot;,&quot;detail&quot;:&quot;关节q2转动&quot;},{&quot;label&quot;:&quot;工具&quot;,&quot;detail&quot;:&quot;相对前臂固定&quot;}],&quot;edges&quot;:[{&quot;from&quot;:0,&quot;to&quot;:1,&quot;label&quot;:&quot;转动&quot;},{&quot;from&quot;:1,&quot;to&quot;:2,&quot;label&quot;:&quot;转动&quot;},{&quot;from&quot;:2,&quot;to&quot;:3,&quot;label&quot;:&quot;固定&quot;}]}"></div>
 <ul>
 <li>可动关节有两个，刚体节点有四个。</li>
 <li>图不包含闭链、mimic或柔性约束，不能用于任意机构直接计数。</li>
@@ -3636,6 +3711,22 @@
 <summary>我已作答，查看推理</summary>
 <p>在没有额外约束时变成3，其中新增变量是以m表示的平移，而非角度。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2012</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://doi.org/10.1109/IROS.2012.6386109">MuJoCo: A physics engine for model-based control ↗</a></p>
+<p><strong>原文看哪里</strong>　沿模型编译与多关节递推的描述，把刚体层级、广义坐标和动力学参数分别标到一张结构图上。</p>
+<div class="field-task"><b>迁移练习</b><p>画出底座、上臂、前臂和工具的父子关系。将工具固定在前臂上，分别数刚体、连接和独立关节变量。三个数相等吗？</p></div>
+<p><strong>结论边界</strong>　论文描述引擎设计。具体 URDF、MJCF 字段和默认值取决于使用的工具版本。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Trace model compilation and recursive multijoint dynamics. Label the body hierarchy, generalized coordinates and dynamic parameters on one diagram.</p>
+<p><strong>Try</strong>　Draw the parent relationships among base, upper arm, forearm and tool. Fix the tool to the forearm, then count bodies, connections and independent joint variables.</p>
+<p><strong>Scope</strong>　The paper describes the engine design. URDF and MJCF fields and defaults depend on the software version.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-sim-model-formats">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3739,6 +3830,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

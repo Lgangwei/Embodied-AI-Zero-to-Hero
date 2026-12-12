@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>连续稳定不保证离散更新稳定 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              连续稳定不保证离散更新稳定
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Explicit Euler stability</strong></p>
 <p>现实模型会平稳回到零，仿真却越摆越大，可能是时间步不适合，而不是物理模型必然失稳。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 1998 ↓</a>　<a href="../../../index_cn/#read-numerical-euler-stability">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学示意，非实测；连线仅连接更新序号，不代表相同物理时间。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;步长改变离散误差传播&quot;,&quot;caption&quot;:&quot;教学示意，非实测；连线仅连接更新序号，不代表相同物理时间。&quot;,&quot;x_label&quot;:&quot;更新次数 (次)&quot;,&quot;y_label&quot;:&quot;状态 x (m)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;h=0.1 s&quot;,&quot;points&quot;:[[0,1],[1,0.6],[2,0.36],[3,0.216]]},{&quot;label&quot;:&quot;h=0.6 s&quot;,&quot;points&quot;:[[0,1],[1,-1.4],[2,1.96],[3,-2.744]]}]}"></div>
 <ul>
 <li>第二条曲线每次翻转且幅度增加；负值本身不是乱码，而是离散动态。</li>
 <li>横轴是更新次数，两条曲线走过的真实时长不同，不能比较等时刻精度。</li>
@@ -3691,6 +3766,22 @@
 <summary>我已作答，查看推理</summary>
 <p>不是；乘数为 -1，状态以相同幅度来回翻转，不趋近零。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　1998</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://www.cs.cmu.edu/~baraff/papers/sig98.pdf">Large Steps in Cloth Simulation ↗</a></p>
+<p><strong>原文看哪里</strong>　看布料中的高刚度为什么限制时间步长，再追踪隐式积分如何把下一步状态的求解转为线性系统。</p>
+<div class="field-task"><b>迁移练习</b><p>对 dx/dt = −4x 和步长 0.6 s，分别算出显式与隐式 Euler 的单步倍率。先预测振荡和衰减，再迭代五步验证。</p></div>
+<p><strong>结论边界</strong>　论文求解布料动力学。本课用一阶衰减模型比较积分方法，步长边界仅针对给定方程和方法。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Study how stiffness limits time steps in cloth simulation, then trace how implicit integration leads to a linear system for the next state.</p>
+<p><strong>Try</strong>　For dx/dt = −4x and a 0.6 s step, derive the amplification factors for explicit and implicit Euler. Predict oscillation and decay, then test five steps.</p>
+<p><strong>Scope</strong>　The paper simulates cloth. This lesson uses scalar decay to compare integrators, with bounds specific to the chosen equation and scheme.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-math-numerical-stability">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3795,6 +3886,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

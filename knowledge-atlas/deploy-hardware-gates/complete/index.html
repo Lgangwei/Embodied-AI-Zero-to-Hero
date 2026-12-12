@@ -65,6 +65,12 @@
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -543,6 +549,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -612,10 +674,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -633,8 +695,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3913,6 +3975,8 @@
 <figcaption>教学报告边界。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;两条不同证据，不能偷换&quot;,&quot;caption&quot;:&quot;教学报告边界。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;A：仿真benchmark&quot;,&quot;lines&quot;:[&quot;固定协议100回合&quot;,&quot;80次成功&quot;,&quot;只支持该仿真协议&quot;]},{&quot;title&quot;:&quot;B：实机接口导入&quot;,&quot;lines&quot;:[&quot;模块导入与通信可用&quot;,&quot;未运行任务回合&quot;,&quot;任务成功率未评测&quot;]}]}"></div>
+
 <ul>
 <li>A有任务分母，B没有；硬件一词无法补出缺失分母。</li>
 <li>两者都不能自动获得真实运行安全认证。</li>
@@ -3927,6 +3991,8 @@
 <summary>展开答案与推理</summary>
 <p>不能；应标明仿真环境和场景，真实执行需要单独硬件报告与回合证据。</p>
 </details>
+<p><strong>范式论文 · 2024</strong>　<a href="https://arxiv.org/abs/2405.05941">Evaluating Real-World Robot Manipulation Policies in Simulation ↗</a></p>
+<p>给一份仿真回放和一份真机执行记录分别标注环境、控制方式和成功条件。哪几列决定两行能否直接比较？ <a href="../hardware-evidence-axes/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/docs/VALIDATION.md">本仓库：Validation and Claim Policy</a></p>
 <p><a id="hardware-command-admission"></a></p>
 <h2 id="2">2. 预测命令必须经过独立准入检查<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
@@ -3954,6 +4020,8 @@
 </picture>
 <figcaption>教学离线接口测试，不连接机器人。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;三条候选命令的初步检查&quot;,&quot;caption&quot;:&quot;教学离线接口测试，不连接机器人。&quot;,&quot;values&quot;:[[1,1],[1,0],[0,0]],&quot;row_labels&quot;:[&quot;A：0.6&quot;,&quot;B：1.2&quot;,&quot;C：NaN&quot;],&quot;column_labels&quot;:[&quot;有限数值&quot;,&quot;范围通过&quot;],&quot;note&quot;:&quot;1=通过，0=未通过；C范围项不进入后续准入。&quot;}"></div>
 
 <ul>
 <li>检查顺序让非法数值在更早阶段停止。</li>
@@ -3999,6 +4067,8 @@
 <summary>展开答案与推理</summary>
 <p>不是；clip可能破坏动作语义，应根据设备专用合同选择拒绝、限幅或受控降级并记录。</p>
 </details>
+<p><strong>范式论文 · 2021</strong>　<a href="https://arxiv.org/abs/2109.06325">safe-control-gym: a Unified Benchmark Suite for Safe Learning-based Control and Reinforcement Learning in Robotics ↗</a></p>
+<p>在离线日志中找一条回报较高但越过约束的动作。分别记录策略输出、约束检查结果和实际采用值。 <a href="../hardware-command-admission/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/docs/VALIDATION.md">本仓库：Validation and Claim Policy</a></p>
 <p><a id="hardware-watchdog"></a></p>
 <h2 id="3">3. 看门狗处理的是控制链失联，而不是任务失败<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
@@ -4026,6 +4096,8 @@
 </picture>
 <figcaption>教学离线超时测试。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;合法心跳过期后的状态变化&quot;,&quot;caption&quot;:&quot;教学离线超时测试。&quot;,&quot;unit&quot;:&quot;s&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;最后合法心跳&quot;,&quot;start&quot;:1,&quot;end&quot;:1.01},{&quot;label&quot;:&quot;测试有效窗口&quot;,&quot;start&quot;:1,&quot;end&quot;:1.1},{&quot;label&quot;:&quot;检查发现超时&quot;,&quot;start&quot;:1.15,&quot;end&quot;:1.16}],&quot;note&quot;:&quot;时长仅用于状态机单元测试；不作为真实设备超时设置。&quot;}"></div>
 
 <ul>
 <li>检查时刻已经超过有效窗口，说明控制权限状态应改变。</li>
@@ -4071,6 +4143,8 @@
 <summary>展开答案与推理</summary>
 <p>不应默认如此；需要设备定义的复位、状态核查和必要人工授权。</p>
 </details>
+<p><strong>范式论文 · 2019</strong>　<a href="https://arxiv.org/abs/1904.12901">Challenges of Real-World Reinforcement Learning ↗</a></p>
+<p>对照两段模拟日志，一段物体未被抓住，另一段观测或命令已过期。写出区分任务失败和通信失效需要的时间戳。 <a href="../hardware-watchdog/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/docs/VALIDATION.md">本仓库：Validation and Claim Policy</a> · <a href="https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/collision_monitor/configuring_collision_monitor_node/">Nav2：Collision Monitor Node</a></p>
 <p><a id="hardware-change-provenance"></a></p>
 <h2 id="4">4. 模型或标定改变后，旧证据不能自动沿用<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
@@ -4099,6 +4173,8 @@
 <figcaption>教学两次配置记录。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;权重不变，证据条件也可能变化&quot;,&quot;caption&quot;:&quot;教学两次配置记录。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;已验证记录R&quot;,&quot;lines&quot;:[&quot;模型a1&quot;,&quot;标定c1&quot;,&quot;对应检查结果保留&quot;]},{&quot;title&quot;:&quot;当前待验证配置&quot;,&quot;lines&quot;:[&quot;模型a1&quot;,&quot;标定c2&quot;,&quot;重新检查受影响映射&quot;]}]}"></div>
+
 <ul>
 <li>相同模型哈希不能掩盖第二行标定差异。</li>
 <li>图仅示例两个字段，真实配置指纹还需包含设备、软件和限值等。</li>
@@ -4113,6 +4189,8 @@
 <summary>展开答案与推理</summary>
 <p>通常不需要；应做变更影响分析，避免无关修改触发不必要运动，但不能因此忽略控制相关变更。</p>
 </details>
+<p><strong>范式论文 · 2024</strong>　<a href="https://arxiv.org/abs/2405.05941">Evaluating Real-World Robot Manipulation Policies in Simulation ↗</a></p>
+<p>在一组配对评测中替换相机标定。标出依赖旧投影关系的记录，列出恢复可比性所需的复测。 <a href="../hardware-change-provenance/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://github.com/Lgangwei/Embodied-AI-Zero-to-Hero/blob/master/docs/VALIDATION.md">本仓库：Validation and Claim Policy</a> · <a href="https://arxiv.org/abs/1709.06560">Henderson 等：Deep Reinforcement Learning that Matters</a></p>
 <h2 id="_28">从理解走向证据<a class="headerlink" href="#_28" title="Permanent link">&para;</a></h2>
 <p>本节点原有验收要求：要求授权监督、受限命令、停止路径、日志与任务证据。</p>
@@ -4200,6 +4278,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

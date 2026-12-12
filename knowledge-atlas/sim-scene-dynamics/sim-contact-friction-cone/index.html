@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>接触与摩擦：不是任意方向都能施力 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              接触与摩擦：不是任意方向都能施力
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Contact and friction constraints</strong></p>
 <p>物体不滑动依赖接触法向支撑和摩擦能力，不能把表面接触当成胶水。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2015 ↓</a>　<a href="../../../index_cn/#read-sim-contact-friction-cone">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>库仑摩擦教学近似；两边界之间才是可行切向力。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;二维静摩擦可行边界&quot;,&quot;caption&quot;:&quot;库仑摩擦教学近似；两边界之间才是可行切向力。&quot;,&quot;x_label&quot;:&quot;法向力（N）&quot;,&quot;y_label&quot;:&quot;切向力（N）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;+μFn&quot;,&quot;points&quot;:[[0,0],[4,2],[10,5]]},{&quot;label&quot;:&quot;−μFn&quot;,&quot;points&quot;:[[0,0],[4,-2],[10,-5]]}]}"></div>
 <ul>
 <li>法向力增大时，可用切向力区间张开。</li>
 <li>处于界内只满足一个简化约束，不证明抓取整体稳定。</li>
@@ -3681,6 +3756,22 @@
 <summary>我已作答，查看推理</summary>
 <p>不能；摩擦界限为零，模型不包括黏附或吸附机制。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2015</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://doi.org/10.1109/ICRA.2015.7139807">Simulation tools for model-based robotics: Comparison of Bullet, Havok, MuJoCo, ODE and PhysX ↗</a></p>
+<p><strong>原文看哪里</strong>　对照不同步长下的速度与一致性曲线，比较自由运动和抓取接触在误差来源上的差异。</p>
+<div class="field-task"><b>迁移练习</b><p>保持 10 N 法向力和 0.5 摩擦系数不变，在仿真中分别施加 4 N 与 6 N 切向载荷。减半步长，比较滑移判断是否改变。</p></div>
+<p><strong>结论边界</strong>　减小步长后轨迹趋于一致，只说明数值收敛情况。与真实物体对齐还需要独立测量。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Compare speed and consistency across time steps. Contrast error sources in free motion with those in grasping contact.</p>
+<p><strong>Try</strong>　Keep a 10 N normal force and friction coefficient 0.5. Simulate tangential loads of 4 and 6 N. Halve the time step and compare slip predictions.</p>
+<p><strong>Scope</strong>　Agreement as the time step shrinks addresses numerical convergence. Physical accuracy needs independent measurements.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-sim-scene-dynamics">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3784,6 +3875,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

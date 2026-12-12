@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>报警之后的概率取决于基础发生率 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              报警之后的概率取决于基础发生率
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Conditional probability and Bayes rule</strong></p>
 <p>传感器对故障很敏感，不代表每次报警都真的有故障；正常情况也可能贡献大量误报。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 1989 ↓</a>　<a href="../../../index_cn/#read-probability-bayes-base-rate">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学示意，非实测；1000 个假想案例的期望计数。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;报警群体里正常案例更多&quot;,&quot;caption&quot;:&quot;教学示意，非实测；1000 个假想案例的期望计数。&quot;,&quot;labels&quot;:[&quot;真报警&quot;,&quot;误报警&quot;],&quot;values&quot;:[80,180],&quot;axis_label&quot;:&quot;期望案例数 (个)&quot;,&quot;note&quot;:&quot;只画报警子集，共 260 个；未报警的 740 个不在图中。&quot;}"></div>
 <ul>
 <li>后验的分母是两根柱之和，不是所有 1000 个案例。</li>
 <li>结论依赖假设的先验与误报率，换分布后需重新估计。</li>
@@ -3658,6 +3733,22 @@
 <summary>我已作答，查看推理</summary>
 <p>反而下降：0.008/(0.008+0.198)≈3.9%；稀少故障更容易被正常案例的误报淹没。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　1989</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://doi.org/10.1109/2.30720">Using Occupancy Grids for Mobile Robot Perception and Navigation ↗</a></p>
+<p><strong>原文看哪里</strong>　跟踪一格地图的占用概率如何随测距证据更新，区分观测的似然与更新后的占用概率。</p>
+<div class="field-task"><b>迁移练习</b><p>把报警类比成栅格被判为占用。固定检出率 90% 和误报率 10%，将占用先验从 10% 降到 1%，分别算出一次阳性观测后的占用概率。</p></div>
+<p><strong>结论边界</strong>　本课的故障报警是二元贝叶斯推断练习，没有沿用原论文的传感器参数。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Track how range evidence updates one cell’s occupancy probability. Separate measurement likelihood from posterior occupancy.</p>
+<p><strong>Try</strong>　Treat an alarm as a positive occupancy reading. Keep detection at 90% and false positives at 10%. Compute posterior occupancy for priors of 10% and 1%.</p>
+<p><strong>Scope</strong>　The fault-alarm example is a binary Bayesian exercise with its own sensor parameters.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-math-probability-statistics">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3761,6 +3852,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

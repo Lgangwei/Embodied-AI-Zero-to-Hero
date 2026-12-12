@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>技能先检查前置条件，再验证实际效果 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              技能先检查前置条件，再验证实际效果
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Preconditions and effects</strong></p>
 <p>“抓取成功”不是执行了抓取函数，而是物体状态真的发生了所需变化。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2020 ↓</a>　<a href="../../../index_cn/#read-tamp-precondition-effect">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学抓取状态更新。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;技能合同的三个门&quot;,&quot;caption&quot;:&quot;教学抓取状态更新。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;前置检查&quot;,&quot;detail&quot;:&quot;手空且可达&quot;},{&quot;label&quot;:&quot;执行技能&quot;,&quot;detail&quot;:&quot;发出抓取命令&quot;},{&quot;label&quot;:&quot;效果检测&quot;,&quot;detail&quot;:&quot;持有结果为0&quot;},{&quot;label&quot;:&quot;状态更新&quot;,&quot;detail&quot;:&quot;不声明holding成功&quot;}]}"></div>
 <ul>
 <li>最后一格依赖效果检测，而不是只依赖执行调用结束。</li>
 <li>符号合同不包含完整接触动力学，需要低层验证。</li>
@@ -3636,6 +3711,22 @@
 <summary>我已作答，查看推理</summary>
 <p>不能；需补几何检查或显式处理未知，否则把不确定性伪装成可执行性。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2020</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://ojs.aaai.org/index.php/ICAPS/article/view/6739">PDDLStream: Integrating Symbolic Planners and Blackbox Samplers via Optimistic Adaptive Planning ↗</a></p>
+<p><strong>原文看哪里</strong>　从抓取任务找一条符号动作，再找到为它提供具体姿态或轨迹的采样器。看规划器怎样利用采样得到的事实。</p>
+<div class="field-task"><b>迁移练习</b><p>写出拿起杯子前必须成立的两个条件和动作后的一个可观察变化，再标出哪项来自几何检查。</p></div>
+<p><strong>结论边界</strong>　规划中的可行性依赖采样器与模型。有限次采样失败不能证明不存在可行解。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Pair a symbolic pick action with a sampler that supplies a pose or trajectory. Trace how the planner uses a certified fact.</p>
+<p><strong>Try</strong>　Write two preconditions for picking up a cup and one observable effect. Identify the fact that requires a geometric check.</p>
+<p><strong>Scope</strong>　Feasibility depends on the sampler and model. A finite sequence of failed samples cannot rule out a solution.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-planning-task-and-motion">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3739,6 +3830,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

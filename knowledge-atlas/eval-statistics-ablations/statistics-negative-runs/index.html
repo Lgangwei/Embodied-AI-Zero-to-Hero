@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>失败运行和计算预算不能从报告中消失 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              失败运行和计算预算不能从报告中消失
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Negative results and survivor bias</strong></p>
 <p>只展示跑完的训练，会隐藏方法经常崩溃或预算超限的事实。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2017 ↓</a>　<a href="../../../index_cn/#read-statistics-negative-runs">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学完成标志与合法评测存在性。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;分数与运行状态分别记录&quot;,&quot;caption&quot;:&quot;教学完成标志与合法评测存在性。&quot;,&quot;values&quot;:[[1,1],[1,1],[1,1],[1,1],[0,0]],&quot;row_labels&quot;:[&quot;运行1&quot;,&quot;运行2&quot;,&quot;运行3&quot;,&quot;运行4&quot;,&quot;运行5&quot;],&quot;column_labels&quot;:[&quot;训练完成&quot;,&quot;有合法分数&quot;],&quot;note&quot;:&quot;0表示状态未满足，不是任务分数0；运行5分数保持null。&quot;}"></div>
 <ul>
 <li>最后一行揭示条件均分省略的运行状态。</li>
 <li>该矩阵不显示崩溃原因，原因与预算需要日志佐证。</li>
@@ -3676,6 +3751,22 @@
 <summary>我已作答，查看推理</summary>
 <p>要记录并解释外部原因；是否重跑按预定规则处理，原始失败记录不能消失。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2017</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://arxiv.org/abs/1709.06560">Deep Reinforcement Learning that Matters ↗</a></p>
+<p><strong>原文看哪里</strong>　对照种子、超参数和实现差异引起的性能变化。先记下比较预算，再判断分数差距能否归因于算法。</p>
+<div class="field-task"><b>迁移练习</b><p>列出每次训练的预算、种子、退出原因和得分。比较只报最佳运行与报告所有运行能回答的问题。</p></div>
+<p><strong>结论边界</strong>　下面的双因素试验与多重选择练习是研究设计示例，具体数字来自课程。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Inspect variation due to seeds, hyperparameters and implementations. Compare budgets before attributing score gaps to algorithms.</p>
+<p><strong>Try</strong>　Record budget, seed, exit reason and score per run. Contrast what the best run and the full set allow you to conclude.</p>
+<p><strong>Scope</strong>　The two-factor and repeated-selection exercises below use course examples.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-eval-statistics-ablations">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3780,6 +3871,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

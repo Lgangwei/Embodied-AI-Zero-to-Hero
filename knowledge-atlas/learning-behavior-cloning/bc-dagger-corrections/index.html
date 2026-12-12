@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>DAgger：在学习者会到达的状态补标注 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              DAgger：在学习者会到达的状态补标注
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Dataset Aggregation</strong></p>
 <p>只重复最初演示不一定教会恢复；应询问专家在学习者偏离后的状态会如何处理。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2011 ↓</a>　<a href="../../../index_cn/#read-bc-dagger-corrections">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学DAgger循环；不授权真实机器人试错。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;状态分布随策略迭代补齐&quot;,&quot;caption&quot;:&quot;教学DAgger循环；不授权真实机器人试错。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;当前策略&quot;,&quot;detail&quot;:&quot;受控访问20新状态&quot;},{&quot;label&quot;:&quot;专家补标&quot;,&quot;detail&quot;:&quot;为新状态给纠正动作&quot;},{&quot;label&quot;:&quot;聚合120对&quot;,&quot;detail&quot;:&quot;保留100旧对与20新对&quot;},{&quot;label&quot;:&quot;再训练评估&quot;,&quot;detail&quot;:&quot;独立初态检验恢复&quot;}],&quot;edges&quot;:[{&quot;from&quot;:0,&quot;to&quot;:1,&quot;label&quot;:&quot;状态&quot;},{&quot;from&quot;:1,&quot;to&quot;:2,&quot;label&quot;:&quot;专家标签&quot;},{&quot;from&quot;:2,&quot;to&quot;:3,&quot;label&quot;:&quot;数据&quot;},{&quot;from&quot;:3,&quot;to&quot;:0,&quot;label&quot;:&quot;更新策略&quot;}]}"></div>
 <ul>
 <li>关键新增信息是新状态上的专家动作，而不只是更多帧。</li>
 <li>闭环箭头表示算法迭代，不证明具体任务已经成功。</li>
@@ -3636,6 +3711,22 @@
 <summary>我已作答，查看推理</summary>
 <p>不应；采集受安全边界约束，可先在仿真、离线复核或受控专家介入流程中进行。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2011</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://proceedings.mlr.press/v15/ross11a.html">A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning ↗</a></p>
+<p><strong>原文看哪里</strong>　对照独立示范上的监督学习和 DAgger 的伪代码，标记谁访问状态、谁提供标签、下一轮使用哪些样本。</p>
+<div class="field-task"><b>迁移练习</b><p>将 20 个偏移状态交给专家补标，与原有 100 对样本合并。说明下一轮还要重新运行学习者的原因。</p></div>
+<p><strong>结论边界</strong>　论文分析依赖专家可查询等条件。采集到偏离轨迹但没有可靠纠正标签时，数据聚合本身无法补齐监督。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Compare supervised learning on fixed demonstrations with DAgger pseudocode. Mark who visits states, who labels them and what trains the next policy.</p>
+<p><strong>Try</strong>　Label 20 drifted states with expert actions and merge them with 100 original pairs. Why must the learner roll out again?</p>
+<p><strong>Scope</strong>　The analysis assumes access to expert labels. Merely collecting off-course trajectories cannot supply missing corrections.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-learning-behavior-cloning">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3739,6 +3830,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

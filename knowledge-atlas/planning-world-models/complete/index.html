@@ -65,6 +65,12 @@
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -543,6 +549,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -612,10 +674,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -633,8 +695,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4249,6 +4311,8 @@
 <figcaption>教学信息丢失比较。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;位置编码与动力状态编码&quot;,&quot;caption&quot;:&quot;教学信息丢失比较。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;只编码位置&quot;,&quot;lines&quot;:[&quot;两例z都等于0&quot;,&quot;下一位置可能±1 m&quot;,&quot;平均值不是实际分支&quot;]},{&quot;title&quot;:&quot;编码位置与速度&quot;,&quot;lines&quot;:[&quot;z分别为[0,+1]、[0,−1]&quot;,&quot;按分支预测±1 m&quot;,&quot;仍依赖匀速假设&quot;]}]}"></div>
+
 <ul>
 <li>差别在于状态是否区分分支，而不是向量越长越好。</li>
 <li>这个例子不证明某个神经编码器实际学到了速度。</li>
@@ -4263,6 +4327,8 @@
 <summary>展开答案与推理</summary>
 <p>不能；输入历史和训练目标也必须提供速度相关的信息与学习压力。</p>
 </details>
+<p><strong>范式论文 · 2018</strong>　<a href="https://arxiv.org/abs/1811.04551">Learning Latent Dynamics for Planning from Pixels ↗</a></p>
+<p>给两段历史的最后一帧都放上同位置的小球。只看末帧和加入历史后，分别预测下一时刻的运动方向。 <a href="../world-state-representation/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://worldmodels.github.io/">Ha 与 Schmidhuber：World Models</a> · <a href="https://danijar.com/project/dreamerv3/">DreamerV3 作者项目</a></p>
 <p><a id="world-action-conditioning"></a></p>
 <h2 id="2">2. 没有动作条件，就不能可靠比较行动后果<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
@@ -4290,6 +4356,8 @@
 </picture>
 <figcaption>教学理想滑块，直线来自x下一步=x+a。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;固定状态，改变动作&quot;,&quot;caption&quot;:&quot;教学理想滑块，直线来自x下一步=x+a。&quot;,&quot;x_label&quot;:&quot;候选动作a（m）&quot;,&quot;y_label&quot;:&quot;下一位置（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;正确条件响应&quot;,&quot;points&quot;:[[-0.1,-0.1],[0,0],[0.1,0.1]]},{&quot;label&quot;:&quot;忽略动作的例子&quot;,&quot;points&quot;:[[-0.1,0.1],[0,0.1],[0.1,0.1]]}]}"></div>
 
 <ul>
 <li>倾斜线表示动作改变会改变预测，水平线在此测试中不响应动作。</li>
@@ -4350,6 +4418,8 @@
 <summary>展开答案与推理</summary>
 <p>不一定；卡死或动作幅度过小也可能后果相同，要先选已知可区分后果的测试状态。</p>
 </details>
+<p><strong>范式论文 · 2018</strong>　<a href="https://arxiv.org/abs/1811.04551">Learning Latent Dynamics for Planning from Pixels ↗</a></p>
+<p>固定滑块的初始隐状态，分别输入相反位移。若预测完全相同，列出检查动作输入是否接入的对照实验。 <a href="../world-action-conditioning/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://worldmodels.github.io/">Ha 与 Schmidhuber：World Models</a></p>
 <p><a id="world-one-step-rollout"></a></p>
 <h2 id="3">3. 一步误差很小，也可能多步漂移<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
@@ -4377,6 +4447,8 @@
 </picture>
 <figcaption>教学恒定偏差递推，不是模型实测。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;误差随rollout长度增长&quot;,&quot;caption&quot;:&quot;教学恒定偏差递推，不是模型实测。&quot;,&quot;x_label&quot;:&quot;预测步数（步）&quot;,&quot;y_label&quot;:&quot;位置误差（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;开放rollout误差&quot;,&quot;points&quot;:[[0,0],[1,0.1],[2,0.2],[3,0.3]]},{&quot;label&quot;:&quot;逐步真实输入误差&quot;,&quot;points&quot;:[[1,0.1],[2,0.1],[3,0.1]]}]}"></div>
 
 <ul>
 <li>开放预测的误差曲线增长，逐步真实输入把历史误差重置。</li>
@@ -4442,6 +4514,8 @@
 <summary>展开答案与推理</summary>
 <p>不是；转移动力学可能放大或压缩误差，接触切换还可能产生突变。</p>
 </details>
+<p><strong>范式论文 · 2018</strong>　<a href="https://arxiv.org/abs/1811.04551">Learning Latent Dynamics for Planning from Pixels ↗</a></p>
+<p>用每步多走 0.1 m 的模型分别预测 1、5、10 步，比较每步补入真实状态和连续使用模型输出的误差。 <a href="../world-one-step-rollout/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://worldmodels.github.io/">Ha 与 Schmidhuber：World Models</a> · <a href="https://danijar.com/project/dreamerv3/">DreamerV3 作者项目</a></p>
 <p><a id="world-open-closed-evaluation"></a></p>
 <h2 id="4">4. 开放预测与真实闭环评测回答不同问题<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
@@ -4469,6 +4543,8 @@
 </picture>
 <figcaption>教学顺序，时长仅为流程示意。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;真正改变动作的新观测&quot;,&quot;caption&quot;:&quot;教学顺序，时长仅为流程示意。&quot;,&quot;unit&quot;:&quot;s&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;第一次动作&quot;,&quot;start&quot;:0,&quot;end&quot;:1},{&quot;label&quot;:&quot;实测位置0.8&quot;,&quot;start&quot;:1,&quot;end&quot;:1.1},{&quot;label&quot;:&quot;修正动作0.2&quot;,&quot;start&quot;:1.1,&quot;end&quot;:2.1}],&quot;note&quot;:&quot;t=0为首个命令开始；图中时长不代表硬件延迟。&quot;}"></div>
 
 <ul>
 <li>中间必须有来自环境的新信息，才能把执行偏差纳入下一动作。</li>
@@ -4514,6 +4590,8 @@
 <summary>展开答案与推理</summary>
 <p>不算；只是模型内部闭环或想象rollout，尚未检验真实执行偏差。</p>
 </details>
+<p><strong>范式论文 · 2018</strong>　<a href="https://arxiv.org/abs/1811.04551">Learning Latent Dynamics for Planning from Pixels ↗</a></p>
+<p>执行器只完成命令的 80%。比较发一次命令和每步重测后补偿剩余误差，两次动作后的目标距离各是多少？ <a href="../world-open-closed-evaluation/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://danijar.com/project/dreamerv3/">DreamerV3 作者项目</a> · <a href="https://worldmodels.github.io/">Ha 与 Schmidhuber：World Models</a></p>
 <p><a id="world-uncertainty-types"></a></p>
 <h2 id="5">5. 区分环境随机性与模型不知道<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
@@ -4541,6 +4619,8 @@
 </picture>
 <figcaption>教学集成输出，不是置信区间。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;三个预测器的分歧&quot;,&quot;caption&quot;:&quot;教学集成输出，不是置信区间。&quot;,&quot;labels&quot;:[&quot;预测器1&quot;,&quot;预测器2&quot;,&quot;预测器3&quot;],&quot;values&quot;:[0.9,1,1.1],&quot;axis_label&quot;:&quot;下一位置（m）&quot;,&quot;note&quot;:&quot;均值1 m；总体标准差约0.0816 m。&quot;}"></div>
 
 <ul>
 <li>柱间距离显示模型之间的差异，而非环境重复试验的随机波动。</li>
@@ -4582,6 +4662,8 @@
 <summary>展开答案与推理</summary>
 <p>通常不能；复制没有提供新的状态、动作或独立结果信息。</p>
 </details>
+<p><strong>范式论文 · 2018</strong>　<a href="https://arxiv.org/abs/1805.12114">Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models ↗</a></p>
+<p>由三个模型均值估计模型间分歧，再给每个模型补上输出方差。指出哪一部分信息从均值列表中无法恢复。 <a href="../world-uncertainty-types/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://worldmodels.github.io/">Ha 与 Schmidhuber：World Models</a> · <a href="https://arxiv.org/abs/1703.04977">Kendall 与 Gal：What Uncertainties Do We Need in Bayesian Deep Learning for Computer Vision?</a> · <a href="https://arxiv.org/abs/1612.01474">Lakshminarayanan 等：Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles</a></p>
 <p><a id="world-model-exploitation"></a></p>
 <h2 id="6">6. 优化器会利用模型的错误<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
@@ -4609,6 +4691,8 @@
 </picture>
 <figcaption>教学回报错配表。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;预测最优不等于环境最优&quot;,&quot;caption&quot;:&quot;教学回报错配表。&quot;,&quot;values&quot;:[[8,7],[12,-3]],&quot;row_labels&quot;:[&quot;动作A&quot;,&quot;动作B&quot;],&quot;column_labels&quot;:[&quot;模型分&quot;,&quot;环境分&quot;],&quot;note&quot;:&quot;同一题设回报单位；负值代表本例失败代价。&quot;}"></div>
 
 <ul>
 <li>B在模型列最高，却在环境列最低，列间反转是关键信号。</li>
@@ -4649,6 +4733,8 @@
 <summary>展开答案与推理</summary>
 <p>不一定；错误模型下更充分搜索可能更稳定地找到虚假高分动作。</p>
 </details>
+<p><strong>范式论文 · 2018</strong>　<a href="https://arxiv.org/abs/1805.12114">Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models ↗</a></p>
+<p>把候选 A、B 按模型分数和环境分数分别排序。若 B 被高估，设计一个留出试验检查模型集成能否发现它。 <a href="../world-model-exploitation/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://worldmodels.github.io/">Ha 与 Schmidhuber：World Models</a></p>
 <p><a id="world-mpc"></a></p>
 <h2 id="7-mpc">7. MPC只执行当前一步，再用新状态重算<a class="headerlink" href="#7-mpc" title="Permanent link">&para;</a></h2>
@@ -4677,6 +4763,8 @@
 <figcaption>教学两步MPC的信息顺序。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;预测窗口随观测前移&quot;,&quot;caption&quot;:&quot;教学两步MPC的信息顺序。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;当前状态&quot;,&quot;detail&quot;:&quot;x=0&quot;},{&quot;label&quot;:&quot;比较两序列&quot;,&quot;detail&quot;:&quot;A代价0.2，B代价1.05&quot;},{&quot;label&quot;:&quot;仅执行首步&quot;,&quot;detail&quot;:&quot;命令a=1&quot;},{&quot;label&quot;:&quot;实测并重算&quot;,&quot;detail&quot;:&quot;从x=0.8开始新窗口&quot;}]}"></div>
+
 <ul>
 <li>“仅执行首步”与“预测两步”是两个独立长度。</li>
 <li>图没有保证候选集完备、优化实时或约束在真实环境成立。</li>
@@ -4691,6 +4779,8 @@
 <summary>展开答案与推理</summary>
 <p>前者重观测更稀疏、后段依据更旧状态；后者算力开销更频繁，但更早利用反馈。</p>
 </details>
+<p><strong>范式论文 · 2018</strong>　<a href="https://arxiv.org/abs/1811.04551">Learning Latent Dynamics for Planning from Pixels ↗</a></p>
+<p>选出两步最优序列，只执行首步。把实测位置替换为 0.8 m，重算到 2 m 目标还需移动多少。 <a href="../world-mpc/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://manipulation.mit.edu/trajectories.html">MIT Manipulation：Motion Planning</a> · <a href="https://underactuated.mit.edu/lqr.html">MIT Underactuated：Linear Quadratic Regulators</a></p>
 <p><a id="world-wam-contract"></a></p>
 <h2 id="8-wam">8. 世界模型与WAM先看输入输出合同<a class="headerlink" href="#8-wam" title="Permanent link">&para;</a></h2>
@@ -4719,6 +4809,8 @@
 <figcaption>教学接口，不表示所有WAM都采用同一架构。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;两种不同的模块合同&quot;,&quot;caption&quot;:&quot;教学接口，不表示所有WAM都采用同一架构。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;条件世界模型&quot;,&quot;lines&quot;:[&quot;输入：状态+候选动作&quot;,&quot;输出：未来状态分布&quot;,&quot;动作由其他模块选择&quot;]},{&quot;title&quot;:&quot;DreamZero式WAM&quot;,&quot;lines&quot;:[&quot;输入：观测+指令&quot;,&quot;输出：对齐视觉未来+动作&quot;,&quot;动作仍需本体解码&quot;]}]}"></div>
+
 <ul>
 <li>先读动作在哪一侧：作为输入还是作为生成输出。</li>
 <li>图不能推导性能排名；联合生成也不自动保证物理一致性。</li>
@@ -4733,6 +4825,8 @@
 <summary>展开答案与推理</summary>
 <p>不能；还缺少把视觉目标映射为可执行动作的求解与验证层。</p>
 </details>
+<p><strong>范式论文 · 2023</strong>　<a href="https://arxiv.org/abs/2312.13139">Unleashing Large-Scale Video Generative Pre-training for Visual Robot Manipulation ↗</a></p>
+<p>为 GR-1 和接收候选动作的预测模型各画一张输入输出图，标出动作在哪一端出现，谁能直接给出下一条命令。 <a href="../world-wam-contract/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://worldmodels.github.io/">Ha 与 Schmidhuber：World Models</a> · <a href="https://arxiv.org/abs/2602.15922">DreamZero：World Action Models are Zero-shot Policies</a></p>
 <h2 id="_51">从理解走向证据<a class="headerlink" href="#_51" title="Permanent link">&para;</a></h2>
 <p>本节点原有验收要求：按时域报告 rollout 误差与下游规划任务成功。</p>
@@ -4820,6 +4914,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

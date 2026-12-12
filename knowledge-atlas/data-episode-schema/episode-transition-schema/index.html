@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>转移记录：动作作用在哪两个状态之间 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              转移记录：动作作用在哪两个状态之间
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Transition schema</strong></p>
 <p>一行数组若没说明时间关系，很容易把上一条动作当成下一条动作的标签。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2021 ↓</a>　<a href="../../../index_cn/#read-episode-transition-schema">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>理想位移模型的教学转移。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;动作把当前观测连接到下一观测&quot;,&quot;caption&quot;:&quot;理想位移模型的教学转移。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;观测t&quot;,&quot;detail&quot;:&quot;x=0.20 m&quot;},{&quot;label&quot;:&quot;动作t&quot;,&quot;detail&quot;:&quot;位移+0.03 m&quot;},{&quot;label&quot;:&quot;观测t+1&quot;,&quot;detail&quot;:&quot;x=0.23 m&quot;}]}"></div>
 <ul>
 <li>中间动作对应的是左右这对状态，而非任意相邻行。</li>
 <li>真实执行误差存在时，下一状态不必等于动作的简单相加。</li>
@@ -3636,6 +3711,22 @@
 <summary>我已作答，查看推理</summary>
 <p>需要11个连续状态端点；若采用逐行存前后观测，会有重复存储，但时间关系不变。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2021</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://arxiv.org/abs/2111.02767">RLDS: an Ecosystem to Generate, Share and Use Datasets in Reinforcement Learning ↗</a></p>
+<p><strong>原文看哪里</strong>　看 Step 的字段说明。沿相邻两条记录找出当前观测、动作、奖励和下一观测，再对照 is_last 与 is_terminal。</p>
+<div class="field-task"><b>迁移练习</b><p>画出位置从 0.20 m 到 0.23 m 的两条记录，把位移标签放到正确的行，再遮住最后一行不存在的动作。</p></div>
+<p><strong>结论边界</strong>　末条观测可以有效，而该处的动作可能未定义。导出器的奖励对齐方式也要单独核对。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Read the Step schema. Trace the observation, action, reward and next observation across adjacent records, then compare is_last and is_terminal.</p>
+<p><strong>Try</strong>　Draw the records for 0.20 m and 0.23 m, place the displacement on the correct row and mask the undefined final action.</p>
+<p><strong>Scope</strong>　A final observation can be valid while its action is undefined. Check the exporter’s reward alignment separately.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-data-episode-schema">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3739,6 +3830,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

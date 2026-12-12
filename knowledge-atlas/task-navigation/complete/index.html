@@ -65,6 +65,12 @@
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -543,6 +549,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -612,10 +674,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -633,8 +695,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3997,6 +4059,8 @@
 <figcaption>教学栅格图，非真实导航地图。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;三种地图状态不要混合&quot;,&quot;caption&quot;:&quot;教学栅格图，非真实导航地图。&quot;,&quot;values&quot;:[[0,0,-1],[0,1,-1],[0,0,-1]],&quot;row_labels&quot;:[&quot;上&quot;,&quot;中&quot;,&quot;下&quot;],&quot;column_labels&quot;:[&quot;左&quot;,&quot;中&quot;,&quot;右&quot;],&quot;note&quot;:&quot;0=已知空闲，1=占据，−1=未知；数值不是统一概率刻度。&quot;}"></div>
+
 <ul>
 <li>右列负值只表示未知，不表示更安全或更低碰撞概率。</li>
 <li>一个格子的状态不能表达窄障碍细节，分辨率仍是限制。</li>
@@ -4045,6 +4109,8 @@
 <summary>展开答案与推理</summary>
 <p>会把未观测伪装成已确认空闲，之后无法辨别规划依赖了哪些假设。</p>
 </details>
+<p><strong>范式论文 · 2019</strong>　<a href="https://arxiv.org/abs/1902.11061">Efficient Dense Frontier Detection for 2D Graph SLAM Based on Occupancy Grid Submaps ↗</a></p>
+<p>画一张三色小栅格。只标出与未知区相邻的已知空闲格，再解释把未知格填为空闲格后边界为何消失。 <a href="../navigation-occupancy-unknown/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/costmap_2d/costmap_plugins/inflation/">Nav2：Inflation Layer Parameters</a></p>
 <p><a id="navigation-odometry-drift"></a></p>
 <h2 id="2">2. 里程计连续不等于全局位置准确<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
@@ -4072,6 +4138,8 @@
 </picture>
 <figcaption>教学固定比例里程计误差。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;平滑曲线也能逐渐偏离&quot;,&quot;caption&quot;:&quot;教学固定比例里程计误差。&quot;,&quot;x_label&quot;:&quot;真实距离（m）&quot;,&quot;y_label&quot;:&quot;里程计距离（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;理想&quot;,&quot;points&quot;:[[0,0],[5,5],[10,10]]},{&quot;label&quot;:&quot;高估1%&quot;,&quot;points&quot;:[[0,0],[5,5.05],[10,10.1]]}]}"></div>
 
 <ul>
 <li>两条线都平滑，终点差才揭示累计偏差。</li>
@@ -4132,6 +4200,8 @@
 <summary>展开答案与推理</summary>
 <p>不能直接消除；需要标定、建模或独立观测修正。</p>
 </details>
+<p><strong>范式论文 · 2019</strong>　<a href="https://arxiv.org/abs/1902.11061">Efficient Dense Frontier Detection for 2D Graph SLAM Based on Occupancy Grid Submaps ↗</a></p>
+<p>模拟一次回到原点但里程计仍有偏差的回环。区分需要更新的子图位姿和子图内部的测量。 <a href="../navigation-odometry-drift/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://github.com/ros-infrastructure/rep/blob/master/rep-0103.rst">ROS REP-103：单位与坐标约定</a> · <a href="https://arxiv.org/abs/1804.10332">Sim-to-Real：Learning Agile Locomotion 原论文</a></p>
 <p><a id="navigation-footprint-inflation"></a></p>
 <h2 id="3">3. 膨胀半径要反映车体和定位误差<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
@@ -4159,6 +4229,8 @@
 </picture>
 <figcaption>教学圆形机器人居中通过门。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;门缝间隙与误差预算&quot;,&quot;caption&quot;:&quot;教学圆形机器人居中通过门。&quot;,&quot;labels&quot;:[&quot;每侧间隙&quot;,&quot;定位误差界&quot;],&quot;values&quot;:[0.1,0.12],&quot;axis_label&quot;:&quot;横向距离（m）&quot;,&quot;note&quot;:&quot;车直径0.6 m，门宽0.8 m；误差界为题设。&quot;}"></div>
 
 <ul>
 <li>误差柱超过间隙柱，意味着该模型无法保证无碰撞。</li>
@@ -4196,6 +4268,8 @@
 <summary>展开答案与推理</summary>
 <p>居中间隙0.15 m，扣0.12 m误差剩0.03 m；仍未包含其他未建模误差。</p>
 </details>
+<p><strong>范式论文 · 1997</strong>　<a href="https://publications.ri.cmu.edu/the-dynamic-window-approach-to-collision-avoidance">The Dynamic Window Approach to Collision Avoidance ↗</a></p>
+<p>用同一条中心线比较两个不同半径的圆形底盘。标出轮廓变化使哪条速度候选失效。 <a href="../navigation-footprint-inflation/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://docs.nav2.org/jazzy/configuration_and_development/configuration_guide/core_servers/costmap_2d/costmap_plugins/inflation/">Nav2：Inflation Layer Parameters</a></p>
 <p><a id="navigation-global-local"></a></p>
 <h2 id="4">4. 全局路线与局部避障分别处理不同尺度<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
@@ -4224,6 +4298,8 @@
 <figcaption>教学分层导航仲裁。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;路线建议服从新鲜障碍信息&quot;,&quot;caption&quot;:&quot;教学分层导航仲裁。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;全局路线&quot;,&quot;detail&quot;:&quot;前往目标，剩6 m&quot;},{&quot;label&quot;:&quot;局部新观测&quot;,&quot;detail&quot;:&quot;行人在前方0.5 m&quot;},{&quot;label&quot;:&quot;命令仲裁&quot;,&quot;detail&quot;:&quot;停止优先于前进&quot;},{&quot;label&quot;:&quot;恢复或重规划&quot;,&quot;detail&quot;:&quot;依照进度与预算&quot;}]}"></div>
+
 <ul>
 <li>路线目标没有消失，但当前执行命令会改变。</li>
 <li>图没有提供停止距离保证，需另查延迟和制动能力。</li>
@@ -4238,6 +4314,8 @@
 <summary>展开答案与推理</summary>
 <p>不应；达到进度或等待门限后，应把阻塞信息反馈给全局层。</p>
 </details>
+<p><strong>范式论文 · 1997</strong>　<a href="https://publications.ri.cmu.edu/the-dynamic-window-approach-to-collision-avoidance">The Dynamic Window Approach to Collision Avoidance ↗</a></p>
+<p>画一个 U 形障碍，分别标出全局绕行方向和当前周期可选的速度，解释二者为何可能冲突。 <a href="../navigation-global-local/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/collision_monitor/configuring_collision_monitor_node/">Nav2：Collision Monitor Node</a> · <a href="https://www.lavalle.pl/planning/">LaValle：Planning Algorithms</a></p>
 <p><a id="navigation-stopping-distance"></a></p>
 <h2 id="5">5. 反应延迟会直接增加停车距离<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
@@ -4265,6 +4343,8 @@
 </picture>
 <figcaption>教学理想模型，不替代硬件制动测试。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;停车距离由两段组成&quot;,&quot;caption&quot;:&quot;教学理想模型，不替代硬件制动测试。&quot;,&quot;labels&quot;:[&quot;反应段&quot;,&quot;制动段&quot;,&quot;总距离&quot;],&quot;values&quot;:[0.1,0.125,0.225],&quot;axis_label&quot;:&quot;距离（m）&quot;,&quot;note&quot;:&quot;v=0.5 m/s，τ=0.2 s，a=1 m/s²。&quot;}"></div>
 
 <ul>
 <li>总距离必须包括前两柱，不能只报告制动段。</li>
@@ -4306,6 +4386,8 @@
 <summary>展开答案与推理</summary>
 <p>0.25×0.2+0.25²/2=0.08125 m；反应项线性下降，制动项按速度平方下降。</p>
 </details>
+<p><strong>范式论文 · 1997</strong>　<a href="https://publications.ri.cmu.edu/the-dynamic-window-approach-to-collision-avoidance">The Dynamic Window Approach to Collision Avoidance ↗</a></p>
+<p>在课程算例中给理想制动距离加上 0.1 秒感知延迟对应的行程。比较两次筛选保留的候选。 <a href="../navigation-stopping-distance/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://docs.nav2.org/rolling/configuration_and_development/configuration_guide/core_servers/collision_monitor/configuring_collision_monitor_node/">Nav2：Collision Monitor Node</a></p>
 <h2 id="_34">从理解走向证据<a class="headerlink" href="#_34" title="Permanent link">&para;</a></h2>
 <p>本节点原有验收要求：同时报告到达、碰撞、定位、重规划与恢复指标。</p>
@@ -4393,6 +4475,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

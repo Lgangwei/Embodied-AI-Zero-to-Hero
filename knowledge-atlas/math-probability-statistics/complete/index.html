@@ -65,6 +65,12 @@
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -543,6 +549,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -612,10 +674,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -633,8 +695,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3927,6 +3989,8 @@
 <figcaption>教学示意，非实测；两个分布由题目明确指定。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;均值相同，方差不同&quot;,&quot;caption&quot;:&quot;教学示意，非实测；两个分布由题目明确指定。&quot;,&quot;labels&quot;:[&quot;A: 0 或 2 m&quot;,&quot;B: 恒为 1 m&quot;],&quot;values&quot;:[1,0],&quot;axis_label&quot;:&quot;方差 (m²)&quot;,&quot;note&quot;:&quot;柱高描述分布散布，不描述偏差或传感器真实质量。&quot;}"></div>
+
 <ul>
 <li>B 的零方差只意味着本模型输出不变，不保证校准正确。</li>
 <li>A 的标准差是 1 m，不是 1 m²；图刻度显示的是方差。</li>
@@ -3963,6 +4027,8 @@
 <summary>展开答案与推理</summary>
 <p>方差乘 100²，变成 10000 cm²；标准差则从 1 m 变为 100 cm。</p>
 </details>
+<p><strong>范式论文 · 1960</strong>　<a href="https://doi.org/10.1115/1.3662552">A New Approach to Linear Filtering and Prediction Problems ↗</a></p>
+<p>假设真实距离为 1 m。传感器 A 等概率报 0 或 2 m，B 总报 1 m。分别计算误差均值和方差，再判断只传均值会丢掉什么。 <a href="../probability-mean-variance/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://www.itl.nist.gov/div898/handbook/eda/section3/eda356.htm">NIST: measures of scale</a></p>
 <p><a id="probability-bayes-base-rate"></a></p>
 <h2 id="2">2. 报警之后的概率取决于基础发生率<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
@@ -3990,6 +4056,8 @@
 </picture>
 <figcaption>教学示意，非实测；1000 个假想案例的期望计数。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;报警群体里正常案例更多&quot;,&quot;caption&quot;:&quot;教学示意，非实测；1000 个假想案例的期望计数。&quot;,&quot;labels&quot;:[&quot;真报警&quot;,&quot;误报警&quot;],&quot;values&quot;:[80,180],&quot;axis_label&quot;:&quot;期望案例数 (个)&quot;,&quot;note&quot;:&quot;只画报警子集，共 260 个；未报警的 740 个不在图中。&quot;}"></div>
 
 <ul>
 <li>后验的分母是两根柱之和，不是所有 1000 个案例。</li>
@@ -4027,6 +4095,8 @@
 <summary>展开答案与推理</summary>
 <p>反而下降：0.008/(0.008+0.198)≈3.9%；稀少故障更容易被正常案例的误报淹没。</p>
 </details>
+<p><strong>范式论文 · 1989</strong>　<a href="https://doi.org/10.1109/2.30720">Using Occupancy Grids for Mobile Robot Perception and Navigation ↗</a></p>
+<p>把报警类比成栅格被判为占用。固定检出率 90% 和误报率 10%，将占用先验从 10% 降到 1%，分别算出一次阳性观测后的占用概率。 <a href="../probability-bayes-base-rate/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/">MIT: Introduction to Probability</a></p>
 <p><a id="probability-covariance-direction"></a></p>
 <h2 id="3">3. 协方差告诉你两个误差是否一起变化<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
@@ -4054,6 +4124,8 @@
 </picture>
 <figcaption>教学示意，非实测；使用完整已知分布而非样本估计。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;正相关误差的协方差&quot;,&quot;caption&quot;:&quot;教学示意，非实测；使用完整已知分布而非样本估计。&quot;,&quot;values&quot;:[[1,1],[1,1]],&quot;row_labels&quot;:[&quot;x 误差&quot;,&quot;y 误差&quot;],&quot;column_labels&quot;:[&quot;x 误差&quot;,&quot;y 误差&quot;],&quot;note&quot;:&quot;所有格子单位 m²；颜色反映协方差数值，非对角项不能被当作概率。&quot;}"></div>
 
 <ul>
 <li>非对角项与方差同样大，对应此例完全同向的误差变化。</li>
@@ -4094,6 +4166,8 @@
 <summary>展开答案与推理</summary>
 <p>两条对角线仍是 1，两个非对角项变为 -1；此时 x+y 恒为 0。</p>
 </details>
+<p><strong>范式论文 · 1960</strong>　<a href="https://doi.org/10.1115/1.3662552">A New Approach to Linear Filtering and Prediction Problems ↗</a></p>
+<p>给误差样本 (−1, −1) 与 (1, 1) 的第二个坐标同时变号。重算协方差矩阵，指出哪些项保持不变、哪条高不确定性方向发生翻转。 <a href="../probability-covariance-direction/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://numpy.org/doc/stable/reference/generated/numpy.cov.html">NumPy covariance</a></p>
 <p><a id="probability-confidence-denominator"></a></p>
 <h2 id="4">4. 成功率区间为什么必须看分母<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
@@ -4121,6 +4195,8 @@
 </picture>
 <figcaption>教学示意，非实测；柱值为给定计数推导的比例。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;同为 80%，区间端点不同&quot;,&quot;caption&quot;:&quot;教学示意，非实测；柱值为给定计数推导的比例。&quot;,&quot;labels&quot;:[&quot;8/10 下界&quot;,&quot;8/10 估计&quot;,&quot;8/10 上界&quot;,&quot;80/100 下界&quot;,&quot;80/100 估计&quot;,&quot;80/100 上界&quot;],&quot;values&quot;:[0.49,0.8,0.943,0.711,0.8,0.867],&quot;axis_label&quot;:&quot;成功概率 / 比例 (无量纲)&quot;,&quot;note&quot;:&quot;端点为约 95% Wilson 区间；各根柱不是不同算法。&quot;}"></div>
 
 <ul>
 <li>两个点估计柱一样高，但第二组上下界更靠近估计。</li>
@@ -4174,6 +4250,8 @@
 <summary>展开答案与推理</summary>
 <p>不能；同样的 Wilson 区间下界约为 0.722，上界为 1，小样本仍与较低成功概率相容。</p>
 </details>
+<p><strong>范式论文 · 1927</strong>　<a href="https://doi.org/10.1080/01621459.1927.10502953">Probable Inference, the Law of Succession, and Statistical Inference ↗</a></p>
+<p>画出 8/10 和 80/100 两组结果的 95% Wilson 区间，把共同点估计标在图上。若十次抓取都来自同一物体，还缺哪方面的泛化证据？ <a href="../probability-confidence-denominator/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm">NIST: confidence intervals for proportions</a></p>
 <h2 id="_29">从理解走向证据<a class="headerlink" href="#_29" title="Permanent link">&para;</a></h2>
 <p>本节点原有验收要求：计算一个估计量，并检验其不确定性是否校准。</p>
@@ -4261,6 +4339,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

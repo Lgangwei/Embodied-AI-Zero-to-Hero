@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>IK 先问可达，再问选择哪一个解 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              IK 先问可达，再问选择哪一个解
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Inverse kinematics and reachability</strong></p>
 <p>一个目标可能有两个肘部构型，也可能在机械臂内侧空洞中，任何迭代都碰不到。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 1955 ↓</a>　<a href="../../../index_cn/#read-kinematics-ik-reachability">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学示意，非实测；第二支角度为近似值。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;两个关节解对应同一末端&quot;,&quot;caption&quot;:&quot;教学示意，非实测；第二支角度为近似值。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;肘部支路 1&quot;,&quot;lines&quot;:[&quot;q1=0°&quot;,&quot;q2=90°&quot;,&quot;末端 (1,0.7) m&quot;]},{&quot;title&quot;:&quot;肘部支路 2&quot;,&quot;lines&quot;:[&quot;q1≈69.984°&quot;,&quot;q2=-90°&quot;,&quot;末端 (1,0.7) m&quot;]}]}"></div>
 <ul>
 <li>末端位置相同不能说明关节状态相同，解的分支需要明确选择。</li>
 <li>图只针对位置任务，若额外指定末端朝向，解集可能缩小或消失。</li>
@@ -3636,6 +3711,22 @@
 <summary>我已作答，查看推理</summary>
 <p>r=0.2 m 小于最短可达半径 |1-0.7|=0.3 m，落在内侧空洞；增加迭代次数无济于事。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　1955</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://doi.org/10.1115/1.4011045">A Kinematic Notation for Lower-Pair Mechanisms Based on Matrices ↗</a></p>
+<p><strong>原文看哪里</strong>　沿相邻连杆的坐标系逐段跟踪矩阵乘积，找出转动关节的变量在哪一步进入末端位姿。</p>
+<div class="field-task"><b>迁移练习</b><p>把肘上和肘下两组解分别代回正运动学，核对末端位置，再比较末端朝向。只给位置时能选定唯一解吗？</p></div>
+<p><strong>结论边界</strong>　连杆坐标系的选取会改变参数表。比较两张表前，先统一基座与工具坐标系。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Follow the product of adjacent frame transforms. Locate where a revolute joint variable enters the end pose.</p>
+<p><strong>Try</strong>　Substitute the elbow-up and elbow-down solutions into forward kinematics. Compare tip positions and orientations. Does position alone select one solution?</p>
+<p><strong>Scope</strong>　Different frame assignments give different parameter tables. Align base and tool frames before comparing them.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-robot-kinematics">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3739,6 +3830,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

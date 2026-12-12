@@ -65,6 +65,12 @@
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -543,6 +549,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -612,10 +674,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -633,8 +695,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3913,6 +3975,8 @@
 <figcaption>教学示意，非实测；省略落地冲击过程。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;分离与静止支撑是不同状态&quot;,&quot;caption&quot;:&quot;教学示意，非实测；省略落地冲击过程。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;尚未接触&quot;,&quot;lines&quot;:[&quot;g=0.01 m&quot;,&quot;Fn=0 N&quot;,&quot;只有重力时向下加速&quot;]},{&quot;title&quot;:&quot;静止支撑&quot;,&quot;lines&quot;:[&quot;g=0 m&quot;,&quot;Fn=1.962 N&quot;,&quot;支撑平衡重力&quot;]}]}"></div>
+
 <ul>
 <li>有间隙时没有支撑力，零间隙时才可能出现正支撑。</li>
 <li>图省略冲击与变形，不能预测落地瞬间的力峰值。</li>
@@ -3927,6 +3991,8 @@
 <summary>展开答案与推理</summary>
 <p>不能；两者乘积非零，意味着地面跨越间隙提供支撑，违反无黏附刚性接触模型。</p>
 </details>
+<p><strong>范式论文 · 2014</strong>　<a href="https://doi.org/10.1177/0278364913506757">A direct method for trajectory optimization of rigid bodies through contact ↗</a></p>
+<p>画出物体悬空、刚好接触但未受压、压在桌上三种状态。为每种状态填入间隙和法向力，检查哪两种都允许零间隙。 <a href="../contact-unilateral-constraint/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-1-1-first-order-analysis-of-a-single-contact/">Modern Robotics: single-contact analysis</a></p>
 <p><a id="contact-friction-cone"></a></p>
 <h2 id="2">2. 静摩擦上限不是每时每刻的摩擦力<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
@@ -3954,6 +4020,8 @@
 </picture>
 <figcaption>教学示意，非实测；直线来自固定 μs=0.5 的理想模型。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;二维摩擦锥截面&quot;,&quot;caption&quot;:&quot;教学示意，非实测；直线来自固定 μs=0.5 的理想模型。&quot;,&quot;x_label&quot;:&quot;法向力 Fn (N)&quot;,&quot;y_label&quot;:&quot;允许切向力 Ft (N)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;正边界&quot;,&quot;points&quot;:[[0,0],[5,2.5],[10,5],[15,7.5]]},{&quot;label&quot;:&quot;负边界&quot;,&quot;points&quot;:[[0,0],[5,-2.5],[10,-5],[15,-7.5]]}]}"></div>
 
 <ul>
 <li>Fn=10 N 处允许 Ft 位于 -5 到 5 N 之间，而非必须在边界线上。</li>
@@ -4024,6 +4092,8 @@
 <summary>展开答案与推理</summary>
 <p>不能；上限只有 0.5×4=2 N，低于所需 3 N。</p>
 </details>
+<p><strong>范式论文 · 2014</strong>　<a href="https://doi.org/10.1177/0278364913506757">A direct method for trajectory optimization of rigid bodies through contact ↗</a></p>
+<p>将法向力固定为 10 N、摩擦系数设为 0.5，依次标出 2、5、6 N 的切向需求。哪些落在锥内、边界和锥外？ <a href="../contact-friction-cone/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-1-friction/">Modern Robotics: friction</a></p>
 <p><a id="contact-pinch-force-balance"></a></p>
 <h2 id="3">3. 夹住与能托住重量是两项条件<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
@@ -4051,6 +4121,8 @@
 </picture>
 <figcaption>教学示意，非实测；能力值是模型上限，不是实测接触力。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;理想摩擦能力与重量&quot;,&quot;caption&quot;:&quot;教学示意，非实测；能力值是模型上限，不是实测接触力。&quot;,&quot;labels&quot;:[&quot;单指摩擦上限&quot;,&quot;双指总上限&quot;,&quot;0.2 kg 重量&quot;,&quot;0.4 kg 重量&quot;],&quot;values&quot;:[1.5,3,1.962,3.924],&quot;axis_label&quot;:&quot;竖直力的大小 (N)&quot;,&quot;note&quot;:&quot;图只比较竖直力平衡，没有检查物体转动或接触破坏。&quot;}"></div>
 
 <ul>
 <li>0.2 kg 重量低于总上限，而 0.4 kg 高于上限，说明模型下后者无法静止支撑。</li>
@@ -4096,6 +4168,8 @@
 <summary>展开答案与推理</summary>
 <p>可以；向上支撑来自两接触点的切向摩擦，水平法向力抵消不意味着所有接触力为零。</p>
 </details>
+<p><strong>范式论文 · 2014</strong>　<a href="https://doi.org/10.1177/0278364913506757">A direct method for trajectory optimization of rigid bodies through contact ↗</a></p>
+<p>给两指各画一个局部摩擦锥。保持总重量不变，把质心从中点右移 20 mm，联立力矩平衡后判断哪根手指先超限。 <a href="../contact-pinch-force-balance/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-3-force-closure/">Modern Robotics: force closure</a></p>
 <p><a id="contact-retention-evidence"></a></p>
 <h2 id="4">4. 接触、抬升、保持必须分别记录<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
@@ -4123,6 +4197,8 @@
 </picture>
 <figcaption>教学示意，非实测；稀疏点间连线只示意变化。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;达到高度后仍可能滑落&quot;,&quot;caption&quot;:&quot;教学示意，非实测；稀疏点间连线只示意变化。&quot;,&quot;x_label&quot;:&quot;时间 (s)&quot;,&quot;y_label&quot;:&quot;物体高度 (m)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;假想物体高度&quot;,&quot;points&quot;:[[0,0],[0.5,0.1],[1,0.08],[1.5,0.04]]},{&quot;label&quot;:&quot;保持下限&quot;,&quot;points&quot;:[[0.5,0.09],[1.5,0.09]]}]}"></div>
 
 <ul>
 <li>0.5 s 时已经抬升，但 1.0 s 的采样明确违反保持下限。</li>
@@ -4183,6 +4259,8 @@
 <summary>展开答案与推理</summary>
 <p>不能；中间状态未被验证，应报告缺测或按明确缺测规则处理，而不是补成成功。</p>
 </details>
+<p><strong>范式论文 · 2017</strong>　<a href="https://arxiv.org/abs/1703.09312">Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics ↗</a></p>
+<p>把一条抬高后滑落的轨迹分别按接触、抬升、搬运后保持评分。只看最高点会把哪类失败计为成功？ <a href="../contact-retention-evidence/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://mujoco.readthedocs.io/en/stable/computation/index.html#contact">MuJoCo computation: contacts and constraints</a></p>
 <h2 id="_28">从理解走向证据<a class="headerlink" href="#_28" title="Permanent link">&para;</a></h2>
 <p>本节点原有验收要求：分别报告接触、滑移、保持与抬升证据。</p>
@@ -4270,6 +4348,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>实时性：看截止时间，不只看平均速度 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              实时性：看截止时间，不只看平均速度
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Deadlines and jitter</strong></p>
 <p>平均计算很快也可能偶尔错过控制窗口；延迟尾部会影响闭环使用的观测年龄。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2019 ↓</a>　<a href="../../../index_cn/#read-realtime-deadline-jitter">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>三次教学执行时间；周期为10 ms。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;平均达标但单次超时&quot;,&quot;caption&quot;:&quot;三次教学执行时间；周期为10 ms。&quot;,&quot;labels&quot;:[&quot;第1次&quot;,&quot;第2次&quot;,&quot;第3次&quot;],&quot;values&quot;:[4,4,14],&quot;axis_label&quot;:&quot;执行时长（ms）&quot;,&quot;note&quot;:&quot;第三次超过10 ms截止预算；没有表示完整真机链路。&quot;}"></div>
 <ul>
 <li>比较最高柱与10 ms预算，而不只比较柱高平均值。</li>
 <li>三个样本不足以估计可靠的尾延迟分布。</li>
@@ -3662,6 +3737,22 @@
 <summary>我已作答，查看推理</summary>
 <p>不能；若三段串行则为14 ms，还未包括执行生效延迟。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2019</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://doi.org/10.4230/LIPIcs.ECRTS.2019.6">Response-Time Analysis of ROS 2 Processing Chains Under Reservation-Based Scheduling ↗</a></p>
+<p><strong>原文看哪里</strong>　从传感器回调追到控制回调，标记各段执行、等待与调度预算，再区分单个回调耗时和整条链的响应时间。</p>
+<div class="field-task"><b>迁移练习</b><p>把 4、4、14 ms 三次运行画在 10 ms 周期线上。标出超期次数与最大超期量，再解释为什么均值会漏掉这次事件。</p></div>
+<p><strong>结论边界</strong>　文中分析对应特定 ROS 2 版本与调度模型。换用其他执行器或调度策略需要重建假设。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Trace a sensor-to-control callback chain. Mark execution, waiting and scheduling budgets to separate a single callback’s runtime from chain response time.</p>
+<p><strong>Try</strong>　Place runs of 4, 4 and 14 ms on a 10 ms timeline. Count missed deadlines and the largest overrun. Why does the mean hide the event?</p>
+<p><strong>Scope</strong>　The analysis assumes a particular ROS 2 release and scheduling model. Other executors and schedulers require fresh assumptions.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-system-realtime-safety">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3765,6 +3856,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>看门狗：不把旧命令当成新命令 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              看门狗：不把旧命令当成新命令
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Watchdog and command freshness</strong></p>
 <p>进程没崩溃不代表策略还在更新；看门狗需要判断最近有效信息是否已经过期。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2014 ↓</a>　<a href="../../../index_cn/#read-realtime-watchdog-freshness">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>单时钟教学时序，不是硬件超时配置建议。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;从最后有效命令计算年龄&quot;,&quot;caption&quot;:&quot;单时钟教学时序，不是硬件超时配置建议。&quot;,&quot;unit&quot;:&quot;ms&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;有效命令0&quot;,&quot;start&quot;:0,&quot;end&quot;:1},{&quot;label&quot;:&quot;有效命令1&quot;,&quot;start&quot;:20,&quot;end&quot;:21},{&quot;label&quot;:&quot;距末命令30 ms&quot;,&quot;start&quot;:20,&quot;end&quot;:50},{&quot;label&quot;:&quot;检查已过期&quot;,&quot;start&quot;:55,&quot;end&quot;:56}],&quot;note&quot;:&quot;0为接收器时钟起点；事件1 ms宽仅为可视标记，不代表传输耗时。&quot;}"></div>
 <ul>
 <li>从20 ms而不是进程启动时刻计算当前命令年龄。</li>
 <li>时间轴只有检测事件，没有证明机械停止。</li>
@@ -3671,6 +3746,22 @@
 <summary>我已作答，查看推理</summary>
 <p>不应仅因到包刷新；需按协议确认新鲜性，重复旧包不能冒充新决策。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2014</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://doi.org/10.1109/RTSS.2014.21">Real-Time Reachability for Verified Simplex Design ↗</a></p>
+<p><strong>原文看哪里</strong>　画出高性能控制器、监督逻辑与后备控制器，追踪可达性分析如何参与切换决策。</p>
+<div class="field-task"><b>迁移练习</b><p>最后一次有效命令在 20 ms 到达。用 30 ms 的教学预算分别标出 49、50、51 ms 的命令年龄，写明边界时刻采用的判断规则。</p></div>
+<p><strong>结论边界</strong>　超时检测只检查信息新鲜度。课堂状态图未进行论文中的可达性验证。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Draw the high-performance controller, supervisor and fallback controller. Trace how reachability analysis informs switching.</p>
+<p><strong>Try</strong>　The last valid command arrived at 20 ms. With the example 30 ms budget, tabulate its age at 49, 50 and 51 ms. State your rule at the exact boundary.</p>
+<p><strong>Scope</strong>　A timeout checks freshness. The classroom state diagram has no reachability verification of the kind used in this paper.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-system-realtime-safety">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3774,6 +3865,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

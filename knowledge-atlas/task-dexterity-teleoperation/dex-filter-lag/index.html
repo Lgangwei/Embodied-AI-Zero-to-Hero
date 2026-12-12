@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>滤波降低抖动，同时引入跟随滞后 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              滤波降低抖动，同时引入跟随滞后
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Smoothing versus lag</strong></p>
 <p>画面更平滑不一定更及时，遥操作要同时看噪声与延迟。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2023 ↓</a>　<a href="../../../index_cn/#read-dex-filter-lag">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学一阶递推，连线仅辅助读离散样本。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;平滑阶跃的跟随代价&quot;,&quot;caption&quot;:&quot;教学一阶递推，连线仅辅助读离散样本。&quot;,&quot;x_label&quot;:&quot;更新次数（步）&quot;,&quot;y_label&quot;:&quot;角度（rad）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;原始目标&quot;,&quot;points&quot;:[[0,0],[1,1],[2,1],[3,1],[4,1]]},{&quot;label&quot;:&quot;α=0.2输出&quot;,&quot;points&quot;:[[0,0],[1,0.2],[2,0.36],[3,0.488],[4,0.5904]]}]}"></div>
 <ul>
 <li>输出逐步靠近目标，不能只比较曲线是否光滑。</li>
 <li>横轴是更新次数；换成真实时间还需要采样周期。</li>
@@ -3701,6 +3776,22 @@
 <summary>我已作答，查看推理</summary>
 <p>输出直接等于当前输入，无该滤波造成的平滑和递推滞后，也不消除其他链路延迟。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2023</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://arxiv.org/abs/2307.04577">AnyTeleop: A General Vision-Based Dexterous Robot Arm-Hand Teleoperation System ↗</a></p>
+<p><strong>原文看哪里</strong>　从相机输入沿手部估计、机械手重定向和机械臂运动追到执行。圈出换手型后必须改变的映射和仍可共享的输入。</p>
+<div class="field-task"><b>迁移练习</b><p>对同一段捏合信号改变平滑系数，记录静止抖动和指尖首次闭合的时刻。两项指标会同时改善吗？</p></div>
+<p><strong>结论边界</strong>　整套遥操作系统的表现同时受跟踪、通信和执行影响，不能单独归因于关节求解器。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Trace camera input through hand estimation, retargeting and arm motion to execution. Identify what can be shared when the hand changes.</p>
+<p><strong>Try</strong>　Smooth the same pinch with two coefficients. Measure stationary jitter and first closure time. Do both improve?</p>
+<p><strong>Scope</strong>　Tracking, communication and execution also affect teleoperation. System performance does not isolate a joint solver.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-task-dexterity-teleoperation">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3804,6 +3895,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

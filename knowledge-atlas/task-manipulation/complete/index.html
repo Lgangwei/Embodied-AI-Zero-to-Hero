@@ -65,6 +65,12 @@
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -543,6 +549,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -612,10 +674,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -633,8 +695,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3913,6 +3975,8 @@
 <figcaption>教学一维接近路径，障碍中心线用第二条线标出。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;端点可行，中间仍穿障碍&quot;,&quot;caption&quot;:&quot;教学一维接近路径，障碍中心线用第二条线标出。&quot;,&quot;x_label&quot;:&quot;接近进度（0–1）&quot;,&quot;y_label&quot;:&quot;x位置（m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;手部中心路径&quot;,&quot;points&quot;:[[0,0.3],[0.5,0.4],[1,0.5]]},{&quot;label&quot;:&quot;障碍中心线&quot;,&quot;points&quot;:[[0,0.4],[1,0.4]]}]}"></div>
+
 <ul>
 <li>两线相交指出路径经过障碍中心；实际障碍还有0.02 m厚度。</li>
 <li>图只用点状手部演示，完整手指体积可能让碰撞更早发生。</li>
@@ -3967,6 +4031,8 @@
 <summary>展开答案与推理</summary>
 <p>不能；速度改变时间，不改变这条路径穿过障碍的几何事实。</p>
 </details>
+<p><strong>范式论文 · 2017</strong>　<a href="https://arxiv.org/abs/1703.09312">Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics ↗</a></p>
+<p>画出两个相同的终点抓姿，一条接近路径被桌沿挡住。说明候选打分后还缺哪项可行性检查。 <a href="../manipulation-pregrasp/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://manipulation.mit.edu/clutter.html">MIT Manipulation：Bin Picking</a> · <a href="https://manipulation.mit.edu/trajectories.html">MIT Manipulation：Motion Planning</a></p>
 <p><a id="manipulation-friction-grasp"></a></p>
 <h2 id="2">2. 夹持是否防滑取决于摩擦与负载<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
@@ -3994,6 +4060,8 @@
 </picture>
 <figcaption>教学静力平衡，不是夹爪推荐力。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;摩擦支持与重量比较&quot;,&quot;caption&quot;:&quot;教学静力平衡，不是夹爪推荐力。&quot;,&quot;labels&quot;:[&quot;重量&quot;,&quot;N=4时摩擦上界&quot;,&quot;N=4.905时上界&quot;],&quot;values&quot;:[4.905,4,4.905],&quot;axis_label&quot;:&quot;竖直力（N）&quot;,&quot;note&quot;:&quot;两指对称，μ=0.5；未建模力矩或材料损伤。&quot;}"></div>
 
 <ul>
 <li>第二柱低于重量，说明这个理想模型无法静止悬持。</li>
@@ -4035,6 +4103,8 @@
 <summary>展开答案与推理</summary>
 <p>每指9.81 N；摩擦减半需法向力翻倍，但这可能超出物体或执行器限制。</p>
 </details>
+<p><strong>范式论文 · 2017</strong>　<a href="https://arxiv.org/abs/1703.09312">Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics ↗</a></p>
+<p>固定夹力，把教学模型的摩擦系数从 0.5 降到 0.3，比较可支撑的最大切向载荷与抓取外观。 <a href="../manipulation-friction-grasp/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://manipulation.mit.edu/clutter.html">MIT Manipulation：Bin Picking</a> · <a href="https://underactuated.mit.edu/contact.html">MIT Underactuated：Planning and Control through Contact</a></p>
 <p><a id="manipulation-compliance"></a></p>
 <h2 id="3">3. 接触时位置误差会通过刚度变成力<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
@@ -4062,6 +4132,8 @@
 </picture>
 <figcaption>教学线性弹簧关系。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;毫米误差对应多少接触力&quot;,&quot;caption&quot;:&quot;教学线性弹簧关系。&quot;,&quot;x_label&quot;:&quot;压缩量（mm）&quot;,&quot;y_label&quot;:&quot;接触力（N）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;k=1000 N/m&quot;,&quot;points&quot;:[[0,0],[1,1],[2,2],[3,3]]},{&quot;label&quot;:&quot;k=5000 N/m&quot;,&quot;points&quot;:[[0,0],[1,5],[2,10],[3,15]]}]}"></div>
 
 <ul>
 <li>直线斜率表示刚度；横轴mm换成m后才可代入F=kδ。</li>
@@ -4132,6 +4204,8 @@
 <summary>展开答案与推理</summary>
 <p>不能；也可能导致支撑不足、振荡或掉落，需要完整接触与控制验证。</p>
 </details>
+<p><strong>范式论文 · 2024</strong>　<a href="https://arxiv.org/abs/2404.19585">Integrating and Evaluating Visuo-tactile Sensing with Haptic Feedback for Teleoperated Robot Manipulation ↗</a></p>
+<p>保持同一压入位移，将线性接触刚度加倍。预测法向力如何变化，再说明还需要什么观测才能识别滑移。 <a href="../manipulation-compliance/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://underactuated.mit.edu/contact.html">MIT Underactuated：Planning and Control through Contact</a></p>
 <p><a id="manipulation-release-verification"></a></p>
 <h2 id="4">4. 放到目标附近与完成放置不同<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
@@ -4159,6 +4233,8 @@
 </picture>
 <figcaption>教学两个观测时刻。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;把放置结果拆成必要条件&quot;,&quot;caption&quot;:&quot;教学两个观测时刻。&quot;,&quot;values&quot;:[[1,0,0],[1,1,1]],&quot;row_labels&quot;:[&quot;仍持有&quot;,&quot;释放后1 s&quot;],&quot;column_labels&quot;:[&quot;在目标内&quot;,&quot;已释放&quot;,&quot;保持稳定&quot;],&quot;note&quot;:&quot;1=该条件确认，0=未确认；本例成功要求全部为1。&quot;}"></div>
 
 <ul>
 <li>第一行不能被第一列的1掩盖，释放也是独立门。</li>
@@ -4202,6 +4278,8 @@
 <summary>展开答案与推理</summary>
 <p>取决于事先定义的姿态条件；不能看结果后临时放宽任务定义。</p>
 </details>
+<p><strong>范式论文 · 2021</strong>　<a href="https://arxiv.org/abs/2108.03298">What Matters in Learning from Offline Human Demonstrations for Robot Manipulation ↗</a></p>
+<p>将任务拆成到达、释放、物体静止。构造末端已到位但物体滚走的轨迹，给出该回合的判定。 <a href="../manipulation-release-verification/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://manipulation.mit.edu/clutter.html">MIT Manipulation：Bin Picking</a></p>
 <h2 id="_28">从理解走向证据<a class="headerlink" href="#_28" title="Permanent link">&para;</a></h2>
 <p>本节点原有验收要求：报告任务成功率与按阶段拆解的失败分类。</p>
@@ -4289,6 +4367,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

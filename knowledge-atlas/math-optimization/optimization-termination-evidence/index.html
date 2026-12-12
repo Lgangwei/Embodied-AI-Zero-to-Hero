@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>求解器停止不等于任务成功 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              求解器停止不等于任务成功
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Stationarity and termination criteria</strong></p>
 <p>梯度很小可能因为在谷底，也可能站在山顶；返回 success 必须结合问题定义阅读。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2020 ↓</a>　<a href="../../../index_cn/#read-optimization-termination-evidence">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学示意，非实测；稀疏点连线只是函数形状示意。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;零梯度也可能位于峰顶&quot;,&quot;caption&quot;:&quot;教学示意，非实测；稀疏点连线只是函数形状示意。&quot;,&quot;x_label&quot;:&quot;x (无量纲)&quot;,&quot;y_label&quot;:&quot;损失 (无量纲)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;(x²-1)²&quot;,&quot;points&quot;:[[-1.5,1.5625],[-1,0],[-0.5,0.5625],[0,1],[0.5,0.5625],[1,0],[1.5,1.5625]]}]}"></div>
 <ul>
 <li>中心 x=0 两侧都有更小值，虽然该点梯度恰好为零。</li>
 <li>图仅覆盖一维函数，不能代替高维优化的系统诊断。</li>
@@ -3686,6 +3761,22 @@
 <summary>我已作答，查看推理</summary>
 <p>不一定；约束最优可以位于边界，需检查可行方向和约束最优性，而非套无约束梯度等零条件。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2020</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://web.stanford.edu/~boyd/papers/osqp.html">OSQP: An Operator Splitting Solver for Quadratic Programs ↗</a></p>
+<p><strong>原文看哪里</strong>　从凸二次目标和线性约束读起，找到原始与对偶残差的停止判据，以及判别不可行的条件。</p>
+<div class="field-task"><b>迁移练习</b><p>给一个关节同时设置至少 2 rad 和至多 1 rad 两条约束。找出论文如何报告不可行，再将它与达到迭代上限、抓取失败分成三类记录。</p></div>
+<p><strong>结论边界</strong>　求解状态针对写进模型的目标与约束。接触稳定性等未建模的要求仍要另行检查。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Start with the convex quadratic objective and linear constraints. Find the primal and dual stopping tests and the infeasibility checks.</p>
+<p><strong>Try</strong>　Constrain one joint to be at least 2 rad and at most 1 rad. Find how the paper detects infeasibility, then log it separately from an iteration limit and a failed grasp.</p>
+<p><strong>Scope</strong>　Solver status concerns the stated objective and constraints. Unmodelled requirements such as contact stability require separate checks.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-math-optimization">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3789,6 +3880,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

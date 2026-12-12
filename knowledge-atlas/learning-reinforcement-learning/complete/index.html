@@ -65,6 +65,12 @@
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -543,6 +549,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -612,10 +674,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -633,8 +695,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -4081,6 +4143,8 @@
 <figcaption>两状态教学MDP，不是机器人实测转移。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;固定动作下的状态转移概率&quot;,&quot;caption&quot;:&quot;两状态教学MDP，不是机器人实测转移。&quot;,&quot;values&quot;:[[0.9,0.1],[0.6,0.4]],&quot;row_labels&quot;:[&quot;当前近&quot;,&quot;当前远&quot;],&quot;column_labels&quot;:[&quot;下一步近&quot;,&quot;下一步远&quot;],&quot;note&quot;:&quot;每行概率和为1，表示同一动作“靠近”的随机转移。&quot;}"></div>
+
 <ul>
 <li>按当前状态选一行，再读取下一状态概率。</li>
 <li>图中没有其他动作和奖励，尚不足以判断最优策略。</li>
@@ -4120,6 +4184,8 @@
 <summary>展开答案与推理</summary>
 <p>可能；只用位置作为状态会遗漏影响未来的速度信息。</p>
 </details>
+<p><strong>范式论文 · 2013</strong>　<a href="https://arxiv.org/abs/1312.5602">Playing Atari with Deep Reinforcement Learning ↗</a></p>
+<p>把靠近目标的两种随机后果写成两条回放记录，标出共同的状态动作和各自的奖励、后继状态。 <a href="../rl-mdp-transition/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://www.incompleteideas.net/book/RLbook2020.pdf">Sutton and Barto: Reinforcement Learning, Second Edition</a></p>
 <p><a id="rl-discounted-return"></a></p>
 <h2 id="2">2. 回报与折扣：不只看眼前奖励<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
@@ -4147,6 +4213,8 @@
 </picture>
 <figcaption>γ=0.9时的教学权重，不是奖励发生概率。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;未来奖励的折扣权重&quot;,&quot;caption&quot;:&quot;γ=0.9时的教学权重，不是奖励发生概率。&quot;,&quot;labels&quot;:[&quot;下一步&quot;,&quot;两步后&quot;,&quot;三步后&quot;,&quot;四步后&quot;],&quot;values&quot;:[1,0.9,0.81,0.729],&quot;axis_label&quot;:&quot;折扣权重（无量纲）&quot;,&quot;note&quot;:&quot;每个权重要与对应时刻的奖励相乘后才形成回报贡献。&quot;}"></div>
 
 <ul>
 <li>第一根柱为1，对应紧接当前动作的奖励。</li>
@@ -4192,6 +4260,8 @@
 <summary>展开答案与推理</summary>
 <p>1+0.5+0.25=1.75分；不要把第一步奖励也额外乘一次γ。</p>
 </details>
+<p><strong>范式论文 · 2013</strong>　<a href="https://arxiv.org/abs/1312.5602">Playing Atari with Deep Reinforcement Learning ↗</a></p>
+<p>将末步奖励 10 沿三步序列向前折算，比较折扣 0.9 与 1 时起点的回报。 <a href="../rl-discounted-return/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://www.incompleteideas.net/book/RLbook2020.pdf">Sutton and Barto: Returns and Discounting</a></p>
 <p><a id="rl-bellman-bootstrap"></a></p>
 <h2 id="3-bellman">3. Bellman目标：一步经验如何连接长期价值<a class="headerlink" href="#3-bellman" title="Permanent link">&para;</a></h2>
@@ -4219,6 +4289,8 @@
 </picture>
 <figcaption>单条教学转移的标量更新。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;当前估值向TD目标移动一小步&quot;,&quot;caption&quot;:&quot;单条教学转移的标量更新。&quot;,&quot;labels&quot;:[&quot;当前估值&quot;,&quot;更新后&quot;,&quot;TD目标&quot;],&quot;values&quot;:[3,3.5,5.5],&quot;axis_label&quot;:&quot;价值（教学奖励分）&quot;,&quot;note&quot;:&quot;α=0.2决定修正比例；目标不是真值测量。&quot;}"></div>
 
 <ul>
 <li>更新后值位于旧值和目标之间。</li>
@@ -4260,6 +4332,8 @@
 <summary>展开答案与推理</summary>
 <p>目标为1，TD误差−2；更新后3+0.2×(−2)=2.6分。</p>
 </details>
+<p><strong>范式论文 · 2013</strong>　<a href="https://arxiv.org/abs/1312.5602">Playing Atari with Deep Reinforcement Learning ↗</a></p>
+<p>先用状态价值 5 算一步目标并减去当前估计 3，再写出换成 DQN 时要从下一状态读取的动作价值集合。 <a href="../rl-bellman-bootstrap/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://www.incompleteideas.net/book/RLbook2020.pdf">Sutton and Barto: Temporal-Difference Learning</a></p>
 <p><a id="rl-on-policy-off-policy"></a></p>
 <h2 id="4">4. 同策略与异策略：数据是谁采来的<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
@@ -4287,6 +4361,8 @@
 </picture>
 <figcaption>两动作教学概率表。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;采集策略与目标策略的动作分布&quot;,&quot;caption&quot;:&quot;两动作教学概率表。&quot;,&quot;values&quot;:[[0.8,0.2],[0.5,0.5]],&quot;row_labels&quot;:[&quot;行为策略μ&quot;,&quot;目标策略π&quot;],&quot;column_labels&quot;:[&quot;左&quot;,&quot;右&quot;],&quot;note&quot;:&quot;每行和为1；两行不同意味着样本不能直接视为同一分布。&quot;}"></div>
 
 <ul>
 <li>右列从0.2变成0.5，说明目标更重视采集中较少出现的动作。</li>
@@ -4327,6 +4403,8 @@
 <summary>展开答案与推理</summary>
 <p>不能；分母为零且没有对应样本，缺少分布支持，不能从无数据处凭空估计。</p>
 </details>
+<p><strong>范式论文 · 2013</strong>　<a href="https://arxiv.org/abs/1312.5602">Playing Atari with Deep Reinforcement Learning ↗</a></p>
+<p>给一条旧回放样本标记行为策略和当前目标策略，分别计算左右动作的目标概率与行为概率之比。 <a href="../rl-on-policy-off-policy/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://www.incompleteideas.net/book/RLbook2020.pdf">Sutton and Barto: Off-policy Prediction</a></p>
 <p><a id="rl-policy-gradient-advantage"></a></p>
 <h2 id="5">5. 策略梯度：提高比预期更好的动作概率<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
@@ -4354,6 +4432,8 @@
 </picture>
 <figcaption>二动作logit教学算例，不是训练性能曲线。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;一次正优势样本的小幅概率更新&quot;,&quot;caption&quot;:&quot;二动作logit教学算例，不是训练性能曲线。&quot;,&quot;labels&quot;:[&quot;更新前左概率&quot;,&quot;更新后左概率&quot;],&quot;values&quot;:[0.5,0.5249791875],&quot;axis_label&quot;:&quot;动作概率（无量纲）&quot;,&quot;note&quot;:&quot;G=3、基线1、梯度上升步长0.1；右动作概率为各自的补数。&quot;}"></div>
 
 <ul>
 <li>策略概率仅小幅变化，并非直接设成100%。</li>
@@ -4391,6 +4471,8 @@
 <summary>展开答案与推理</summary>
 <p>A=−2，θ减少0.1，左动作概率下降；正奖励并不保证正优势。</p>
 </details>
+<p><strong>范式论文 · 2017</strong>　<a href="https://arxiv.org/abs/1707.06347">Proximal Policy Optimization Algorithms ↗</a></p>
+<p>选定向左的样本，把优势从正数改成负数，保持旧策略不变。比较概率比为 1 时的梯度方向。 <a href="../rl-policy-gradient-advantage/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://proceedings.neurips.cc/paper/1999/hash/464d828b85b0bed98e80ade0a5c43b0f-Abstract.html">Sutton et al.: Policy Gradient Methods for Reinforcement Learning</a></p>
 <p><a id="rl-ppo-clipping"></a></p>
 <h2 id="6-ppo">6. PPO裁剪：限制目标的更新激励<a class="headerlink" href="#6-ppo" title="Permanent link">&para;</a></h2>
@@ -4418,6 +4500,8 @@
 </picture>
 <figcaption>A=2、ε=0.2的教学目标函数。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;正优势下PPO代理收益的平台&quot;,&quot;caption&quot;:&quot;A=2、ε=0.2的教学目标函数。&quot;,&quot;x_label&quot;:&quot;新旧动作概率比ρ（无量纲）&quot;,&quot;y_label&quot;:&quot;代理目标项（教学奖励分）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;min(ρA,clip(ρ)A)&quot;,&quot;points&quot;:[[0.5,1],[0.8,1.6],[1,2],[1.2,2.4],[1.4,2.4],[1.6,2.4]]}]}"></div>
 
 <ul>
 <li>ρ大于1.2后正优势代理项出现平台。</li>
@@ -4478,6 +4562,8 @@
 <summary>展开答案与推理</summary>
 <p>未裁剪项−2.8，裁剪项−2.4，取较小者−2.8；不能无论优势符号都直接用裁剪值。</p>
 </details>
+<p><strong>范式论文 · 2017</strong>　<a href="https://arxiv.org/abs/1707.06347">Proximal Policy Optimization Algorithms ↗</a></p>
+<p>用概率比 1.4、裁剪半宽 0.2，分别代入优势 2 和 −2，逐项计算取小值后哪一侧仍有梯度。 <a href="../rl-ppo-clipping/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://arxiv.org/abs/1707.06347">Schulman et al.: Proximal Policy Optimization Algorithms</a></p>
 <h2 id="_40">从理解走向证据<a class="headerlink" href="#_40" title="Permanent link">&para;</a></h2>
 <p>本节点原有验收要求：复现带种子的运行，并区分奖励、任务成功与安全。</p>
@@ -4565,6 +4651,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>关节跟踪与电机可实现性是两道门 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              关节跟踪与电机可实现性是两道门
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Actuator saturation and tracking</strong></p>
 <p>仿真动作曲线跟得漂亮，可能只是因为用了真实电机做不到的扭矩。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2019 ↓</a>　<a href="../../../index_cn/#read-locomotion-actuator-limits">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学等时长离散样本，连线仅示意。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;请求扭矩与限幅后扭矩&quot;,&quot;caption&quot;:&quot;教学等时长离散样本，连线仅示意。&quot;,&quot;x_label&quot;:&quot;样本序号（次）&quot;,&quot;y_label&quot;:&quot;扭矩（N·m）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;请求&quot;,&quot;points&quot;:[[1,10],[2,30],[3,40],[4,15]]},{&quot;label&quot;:&quot;实际限幅输出&quot;,&quot;points&quot;:[[1,10],[2,25],[3,25],[4,15]]}]}"></div>
 <ul>
 <li>两条线分离的样本说明控制器假设输入与实际输入不同。</li>
 <li>这不是电机实测；真实速度相关扭矩包络需查具体设备。</li>
@@ -3691,6 +3766,22 @@
 <summary>我已作答，查看推理</summary>
 <p>只有采样或积分区间等时长时才相等；不等时需按持续时间加权。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2019</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://arxiv.org/abs/1901.08652">Learning agile and dynamic motor skills for legged robots ↗</a></p>
+<p><strong>原文看哪里</strong>　看 ANYmal 的执行器模型如何连接仿真训练与真机执行。对照策略给出的目标和真实关节响应。</p>
+<div class="field-task"><b>迁移练习</b><p>把同一关节的目标轨迹与实测轨迹对齐。区分响应滞后和力矩饱和各需要哪一列额外日志。</p></div>
+<p><strong>结论边界</strong>　四足机器人的验证结果不能直接外推到双足机器人。以下接触分析沿用本课模型。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Follow the ANYmal actuator model from simulation training to real execution. Compare policy targets with joint responses.</p>
+<p><strong>Try</strong>　Align target and measured joint traces. What additional log would distinguish lag from torque saturation?</p>
+<p><strong>Scope</strong>　Quadruped results need separate validation for a biped. The contact exercises use the course model.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-task-locomotion-humanoids">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3795,6 +3886,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

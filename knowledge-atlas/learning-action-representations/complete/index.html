@@ -65,6 +65,12 @@
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -543,6 +549,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -612,10 +674,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -633,8 +695,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3927,6 +3989,8 @@
 <figcaption>一维教学动作接口对比。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;同一0.1 m输出的两种目标&quot;,&quot;caption&quot;:&quot;一维教学动作接口对比。&quot;,&quot;labels&quot;:[&quot;当前位置&quot;,&quot;绝对目标解释&quot;,&quot;增量目标解释&quot;],&quot;values&quot;:[0.4,0.1,0.5],&quot;axis_label&quot;:&quot;世界位置（m）&quot;,&quot;note&quot;:&quot;示例仅改变动作语义，不代表控制器已执行到目标。&quot;}"></div>
+
 <ul>
 <li>数值相同不意味着物理目标相同。</li>
 <li>图中没有速度、轨迹或安全约束，不能直接发送给硬件。</li>
@@ -3967,6 +4031,8 @@
 <summary>展开答案与推理</summary>
 <p>不是；必须先按当前姿态旋转到世界坐标，不能仅复制数值。</p>
 </details>
+<p><strong>范式论文 · 2023</strong>　<a href="https://arxiv.org/abs/2304.13705">Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware ↗</a></p>
+<p>阅读 ACT 关节位置目标的定义。把本课的 0.1 m 分别写成绝对目标与相对位移指令，再说明为何不能直接填入关节角字段。 <a href="../action-absolute-delta-frame/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://github.com/openvla/openvla">OpenVLA: Action Spaces and Unnormalization</a></p>
 <p><a id="action-chunk-horizon"></a></p>
 <h2 id="2">2. 动作分块：预测长度与执行长度分开<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
@@ -3994,6 +4060,8 @@
 </picture>
 <figcaption>同步串行教学时序，不是ACT或Diffusion Policy实测延迟。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;预测八步，只执行前两步&quot;,&quot;caption&quot;:&quot;同步串行教学时序，不是ACT或Diffusion Policy实测延迟。&quot;,&quot;unit&quot;:&quot;ms&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;观测后推理&quot;,&quot;start&quot;:0,&quot;end&quot;:100},{&quot;label&quot;:&quot;执行a0&quot;,&quot;start&quot;:100,&quot;end&quot;:150},{&quot;label&quot;:&quot;执行a1&quot;,&quot;start&quot;:150,&quot;end&quot;:200},{&quot;label&quot;:&quot;下一次观测&quot;,&quot;start&quot;:200,&quot;end&quot;:201}],&quot;note&quot;:&quot;0为当前观测时刻；末条仅标记事件。预测但未执行的六步不占执行时间。&quot;}"></div>
 
 <ul>
 <li>两个实际动作窗口与推理窗口共同决定周期。</li>
@@ -4044,6 +4112,8 @@
 <summary>展开答案与推理</summary>
 <p>周期300 ms；最后动作开始于100+3×50=250 ms，所以观测年龄250 ms。</p>
 </details>
+<p><strong>范式论文 · 2023</strong>　<a href="https://arxiv.org/abs/2304.13705">Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware ↗</a></p>
+<p>对长度 8、每 2 步重算的课堂例子，画出两块重叠区。圈出同一时刻的两条预测并与 ACT 图 5 对照。 <a href="../action-chunk-horizon/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://diffusion-policy.cs.columbia.edu/">Diffusion Policy: Receding Horizon Control</a></p>
 <p><a id="action-quantization"></a></p>
 <h2 id="3-token">3. 动作Token：离散编号如何还原连续量<a class="headerlink" href="#3-token" title="Permanent link">&para;</a></h2>
@@ -4071,6 +4141,8 @@
 </picture>
 <figcaption>自定义均匀量化教学示例，不是OpenVLA实际词表配置。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;四个动作Token的解码中心&quot;,&quot;caption&quot;:&quot;自定义均匀量化教学示例，不是OpenVLA实际词表配置。&quot;,&quot;labels&quot;:[&quot;ID0&quot;,&quot;ID1&quot;,&quot;ID2&quot;,&quot;ID3&quot;],&quot;values&quot;:[-0.075,-0.025,0.025,0.075],&quot;axis_label&quot;:&quot;解码位移（m）&quot;,&quot;note&quot;:&quot;柱值是动作中心，不是概率；每个bin宽0.05 m。&quot;}"></div>
 
 <ul>
 <li>相邻索引对应0.05 m间隔，需通过表解码。</li>
@@ -4116,6 +4188,8 @@
 <summary>展开答案与推理</summary>
 <p>bin宽0.025 m，最大误差0.0125 m；只减少量化误差，不保证策略更准。</p>
 </details>
+<p><strong>范式论文 · 2024</strong>　<a href="https://arxiv.org/abs/2406.09246">OpenVLA: An Open-Source Vision-Language-Action Model ↗</a></p>
+<p>用四档中心编码再解码一个 0.04 m 位移。保持区间不变改成 256 档，比较两种档宽与最大区间内舍入误差。 <a href="../action-quantization/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://arxiv.org/abs/2406.09246">OpenVLA Paper: Action Tokenization</a></p>
 <p><a id="action-diffusion-denoising"></a></p>
 <h2 id="4">4. 扩散动作：逐步去噪得到一个动作序列<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
@@ -4143,6 +4217,8 @@
 </picture>
 <figcaption>教学算术，不是完整扩散采样器或实际动作轨迹。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;一次示意去噪的数值账本&quot;,&quot;caption&quot;:&quot;教学算术，不是完整扩散采样器或实际动作轨迹。&quot;,&quot;values&quot;:[[0.8,-0.2],[0.6,-0.1],[0.5,-0.15]],&quot;row_labels&quot;:[&quot;当前向量&quot;,&quot;预测噪声&quot;,&quot;示意更新后&quot;],&quot;column_labels&quot;:[&quot;分量1&quot;,&quot;分量2&quot;],&quot;note&quot;:&quot;全部数值无量纲；第三行=第一行−0.5×第二行，仅解释更新方向。&quot;}"></div>
 
 <ul>
 <li>逐列核对减去半个预测噪声后的数值。</li>
@@ -4188,6 +4264,8 @@
 <summary>展开答案与推理</summary>
 <p>不保证；需要相应采样器并验证质量与延迟，不能仅删除循环次数。</p>
 </details>
+<p><strong>范式论文 · 2023</strong>　<a href="https://arxiv.org/abs/2303.04137">Diffusion Policy: Visuomotor Policy Learning via Action Diffusion ↗</a></p>
+<p>在两步去噪草图旁单独画一条执行时间线。标出网络何时读入图像、何时更新整段动作、何时才发出首条命令。 <a href="../action-diffusion-denoising/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://diffusion-policy.cs.columbia.edu/">Diffusion Policy: Visuomotor Policy Learning via Action Diffusion</a></p>
 <h2 id="_28">从理解走向证据<a class="headerlink" href="#_28" title="Permanent link">&para;</a></h2>
 <p>本节点原有验收要求：把一次策略输出解码为可执行命令，并检查单位与边界。</p>
@@ -4275,6 +4353,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>采样太慢会把真实振荡看成静止 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              采样太慢会把真实振荡看成静止
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3572,15 +3645,16 @@
 <nav aria-label="学习位置" class="study-breadcrumb">
 <p><a href="../../">知识目录</a> / <a href="../">传感器模型与观测语义</a></p>
 </nav>
-<p class="study-eyebrow">L2 · 本章第 4 / 4 节</p>
+<p class="study-eyebrow">L2 · 本章第 6 / 6 节</p>
 
 <h1 id="_1">采样太慢会把真实振荡看成静止<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<div class="study-lesson" data-study-id="sensor-sampling-aliasing" data-study-title="采样太慢会把真实振荡看成静止" data-study-chapter="system-sensor-models" data-study-position="4" data-study-total="4"></div>
+<div class="study-lesson" data-study-id="sensor-sampling-aliasing" data-study-title="采样太慢会把真实振荡看成静止" data-study-chapter="system-sensor-models" data-study-position="6" data-study-total="6"></div>
 
 <div class="study-lead">
 <p><strong>Sampling and aliasing</strong></p>
 <p>视频里轮子似乎倒转，或传感器看不到振动，可能是采样造成的假象。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 1949 ↓</a>　<a href="../../../index_cn/#read-sensor-sampling-aliasing">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学示意，非实测；连线连接离散样本，不是原正弦的精确曲线。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;同一信号的两种采样结果&quot;,&quot;caption&quot;:&quot;教学示意，非实测；连线连接离散样本，不是原正弦的精确曲线。&quot;,&quot;x_label&quot;:&quot;时间 (s)&quot;,&quot;y_label&quot;:&quot;信号值 (无量纲)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;40 Hz 采样&quot;,&quot;points&quot;:[[0,0],[0.025,1],[0.05,0],[0.075,-1],[0.1,0],[0.125,1],[0.15,0],[0.175,-1],[0.2,0]]},{&quot;label&quot;:&quot;10 Hz 采样&quot;,&quot;points&quot;:[[0,0],[0.1,0],[0.2,0]]}]}"></div>
 <ul>
 <li>慢采样线是平的，但快采样已经揭示其中的正负峰值。</li>
 <li>这只展示一个无噪声正弦，真实多频信号需要频谱和滤波设计。</li>
@@ -3711,6 +3786,22 @@
 <summary>我已作答，查看推理</summary>
 <p>不一定，本例仍会采在每半周期的零点；采样恰好等于两倍频率并不能对任意相位稳健重建。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　1949</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://doi.org/10.1109/JRPROC.1949.232969">Communication in the Presence of Noise ↗</a></p>
+<p><strong>原文看哪里</strong>　读带限信号的采样定理，把信号最高频率与相邻样本之间的时间间隔对应起来。</p>
+<div class="field-task"><b>迁移练习</b><p>对初相位为零的 10 Hz 正弦信号，分别按 10、20、40 Hz 从零时刻开始采样。写出前四个样本，解释为何临界采样也可能全为零。</p></div>
+<p><strong>结论边界</strong>　理想带限与均匀采样是关键条件。真实传感器还有曝光、时间抖动和滤波延迟。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Read the sampling theorem for band-limited signals. Match the highest frequency to the spacing between samples.</p>
+<p><strong>Try</strong>　Sample a zero-phase 10 Hz sine from time zero at 10, 20 and 40 Hz. List the first four samples and explain why the boundary rate can also yield all zeros.</p>
+<p><strong>Scope</strong>　Band limitation and uniform sampling matter. Real sensors also introduce exposure effects, timing jitter and filtering delay.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-system-sensor-models">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3814,6 +3905,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

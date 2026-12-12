@@ -65,6 +65,12 @@
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -543,6 +549,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -612,10 +674,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -633,8 +695,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3913,6 +3975,8 @@
 <figcaption>教学开链结构；箭头表示父子连接而非控制数据。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;两转动关节与一个固定连接&quot;,&quot;caption&quot;:&quot;教学开链结构；箭头表示父子连接而非控制数据。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;底座&quot;,&quot;detail&quot;:&quot;世界中固定&quot;},{&quot;label&quot;:&quot;上臂&quot;,&quot;detail&quot;:&quot;关节q1转动&quot;},{&quot;label&quot;:&quot;前臂&quot;,&quot;detail&quot;:&quot;关节q2转动&quot;},{&quot;label&quot;:&quot;工具&quot;,&quot;detail&quot;:&quot;相对前臂固定&quot;}],&quot;edges&quot;:[{&quot;from&quot;:0,&quot;to&quot;:1,&quot;label&quot;:&quot;转动&quot;},{&quot;from&quot;:1,&quot;to&quot;:2,&quot;label&quot;:&quot;转动&quot;},{&quot;from&quot;:2,&quot;to&quot;:3,&quot;label&quot;:&quot;固定&quot;}]}"></div>
+
 <ul>
 <li>可动关节有两个，刚体节点有四个。</li>
 <li>图不包含闭链、mimic或柔性约束，不能用于任意机构直接计数。</li>
@@ -3927,6 +3991,8 @@
 <summary>展开答案与推理</summary>
 <p>在没有额外约束时变成3，其中新增变量是以m表示的平移，而非角度。</p>
 </details>
+<p><strong>范式论文 · 2012</strong>　<a href="https://doi.org/10.1109/IROS.2012.6386109">MuJoCo: A physics engine for model-based control ↗</a></p>
+<p>画出底座、上臂、前臂和工具的父子关系。将工具固定在前臂上，分别数刚体、连接和独立关节变量。三个数相等吗？ <a href="../model-body-joint-tree/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://mujoco.readthedocs.io/en/stable/modeling.html">MuJoCo Modeling: Kinematic Tree</a></p>
 <p><a id="model-inertial-properties"></a></p>
 <h2 id="2">2. 质量与惯量：外观相同不代表动力学相同<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
@@ -3954,6 +4020,8 @@
 </picture>
 <figcaption>匀质细杆教学计算。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;长度和转轴都会改变惯量&quot;,&quot;caption&quot;:&quot;匀质细杆教学计算。&quot;,&quot;labels&quot;:[&quot;0.6 m中心轴&quot;,&quot;1.2 m中心轴&quot;,&quot;0.6 m端点轴&quot;],&quot;values&quot;:[0.06,0.24,0.24],&quot;axis_label&quot;:&quot;转动惯量（kg·m²）&quot;,&quot;note&quot;:&quot;三种情况质量均为2 kg，转轴均垂直于杆。&quot;}"></div>
 
 <ul>
 <li>第一、二柱比较长度平方的影响。</li>
@@ -3995,6 +4063,8 @@
 <summary>展开答案与推理</summary>
 <p>不是；平行轴定理给0.06+2×0.3²=0.24 kg·m²。</p>
 </details>
+<p><strong>范式论文 · 2012</strong>　<a href="https://doi.org/10.1109/IROS.2012.6386109">MuJoCo: A physics engine for model-based control ↗</a></p>
+<p>对 2 kg、0.6 m 的均匀细杆，分别取穿过中心和端点且垂直杆身的转轴。用平行轴定理解释两次惯量的差。 <a href="../model-inertial-properties/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://mujoco.readthedocs.io/en/stable/XMLreference.html#body-inertial">MuJoCo XML Reference: Inertial Elements</a></p>
 <p><a id="model-visual-collision"></a></p>
 <h2 id="3">3. 视觉网格与碰撞几何：两个不同接口<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
@@ -4023,6 +4093,8 @@
 <figcaption>教学接口比较，不是某仿真器的性能结果。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;compare&quot;,&quot;title&quot;:&quot;同一杯子的两种模型职责&quot;,&quot;caption&quot;:&quot;教学接口比较，不是某仿真器的性能结果。&quot;,&quot;panels&quot;:[{&quot;title&quot;:&quot;视觉模型&quot;,&quot;lines&quot;:[&quot;杯口内径0.08 m&quot;,&quot;纹理与外观细节&quot;,&quot;决定相机像素&quot;]},{&quot;title&quot;:&quot;错误碰撞模型&quot;,&quot;lines&quot;:[&quot;实心圆柱封住杯口&quot;,&quot;小球被顶部阻挡&quot;,&quot;决定接触与约束&quot;]}]}"></div>
+
 <ul>
 <li>比较杯口是否在碰撞模型中真正存在。</li>
 <li>表中没有复杂度测量，不能推断简化模型一定更快或足够准确。</li>
@@ -4037,6 +4109,8 @@
 <summary>展开答案与推理</summary>
 <p>若碰撞几何独立定义，它不会自动变小，可能产生可见物体之外的接触。</p>
 </details>
+<p><strong>范式论文 · 2017</strong>　<a href="https://doi.org/10.1177/0278364917700714">Yale-CMU-Berkeley dataset for robotic manipulation research ↗</a></p>
+<p>把杯子的渲染轮廓与实心圆柱碰撞代理叠在一起。画出一根从杯口伸入的探针，在两种几何上分别标注首次接触点。 <a href="../model-visual-collision/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://mujoco.readthedocs.io/en/stable/modeling.html">MuJoCo Modeling: Geometric Elements</a></p>
 <p><a id="model-assets-provenance"></a></p>
 <h2 id="4">4. 资源溯源：场景文件不等于完整模型<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
@@ -4065,6 +4139,8 @@
 <figcaption>教学模型交付链，不涉及运行硬件。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;从源资产到可复现模型&quot;,&quot;caption&quot;:&quot;教学模型交付链，不涉及运行硬件。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;源资产&quot;,&quot;detail&quot;:&quot;提交、许可证、哈希&quot;},{&quot;label&quot;:&quot;转换配置&quot;,&quot;detail&quot;:&quot;mm到m：乘0.001&quot;},{&quot;label&quot;:&quot;结构检查&quot;,&quot;detail&quot;:&quot;关节、零位姿、质量&quot;},{&quot;label&quot;:&quot;响应核对&quot;,&quot;detail&quot;:&quot;记录误差和限制&quot;}]}"></div>
+
 <ul>
 <li>单位换算是显式转换步骤，不应隐藏在脚本默认值里。</li>
 <li>链条通过仍不证明仿真与真实机器人完全一致。</li>
@@ -4079,6 +4155,8 @@
 <summary>展开答案与推理</summary>
 <p>链接指向的资源可能更新，后续运行未必获得同一模型；需要版本或哈希与许可证记录。</p>
 </details>
+<p><strong>范式论文 · 2017</strong>　<a href="https://doi.org/10.1177/0278364917700714">Yale-CMU-Berkeley dataset for robotic manipulation research ↗</a></p>
+<p>为同一个物体记录模型版本、网格散列、长度单位与缩放。若 100 mm 被直接当成 100 m，包围盒边长和体积各错多少倍？ <a href="../model-assets-provenance/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://mujoco.readthedocs.io/en/stable/modeling.html">MuJoCo Modeling: Model Compilation</a></p>
 <h2 id="_27">从理解走向证据<a class="headerlink" href="#_27" title="Permanent link">&para;</a></h2>
 <p>本节点原有验收要求：加载、检查、步进并导出模型，不依赖隐式默认值。</p>
@@ -4166,6 +4244,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

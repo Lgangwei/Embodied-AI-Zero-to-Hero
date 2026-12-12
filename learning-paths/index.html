@@ -69,6 +69,12 @@
     
       <link rel="stylesheet" href="../stylesheets/study-map.css">
     
+      <link rel="stylesheet" href="../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../stylesheets/paper-map.css">
+    
       <link rel="stylesheet" href="../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -551,6 +557,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../start-here-cn/" class="md-nav__link">
         
   
@@ -620,10 +682,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -641,8 +703,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3836,6 +3898,7 @@ python scripts/run_learning_path.py --validate
 </code></pre>
 <p><a id="foundation-models-vla"></a></p>
 <h2 id="1-foundation-models-and-vla">1. Foundation Models and VLA<a class="headerlink" href="#1-foundation-models-and-vla" title="Permanent link">&para;</a></h2>
+<p><a href="../paper-guide-en/#papers-lab-foundation-models-vla">Paper guide and exercise · From vision to the action expert in π₀</a></p>
 <p><strong>Research question.</strong> How can language, vision, and robot state produce useful closed-loop actions?</p>
 <ul>
 <li><a id="learn-foundation-models-vla-courses" data-tree-en="Prerequisite lessons" data-tree-zh="基础课程"></a> <strong>Prerequisites:</strong> <a href="../foundations/03-deep-learning-basics/">deep learning</a>, <a href="../foundations/04-transformer-basics/">Transformers</a>, <a href="../foundations/10-dataset-and-training/">datasets and training</a>, <a href="../foundations/14-evaluation-and-reproducibility/">evaluation</a></li>
@@ -3847,6 +3910,7 @@ python scripts/run_learning_path.py --validate
 </ul>
 <p><a id="manipulation-imitation"></a></p>
 <h2 id="2-manipulation-and-imitation-learning">2. Manipulation and Imitation Learning<a class="headerlink" href="#2-manipulation-and-imitation-learning" title="Permanent link">&para;</a></h2>
+<p><a href="../paper-guide-en/#papers-lab-manipulation-imitation">Paper guide and exercise · Demonstrator proficiency in robomimic</a></p>
 <p><strong>Research question.</strong> How can demonstrations become a robust manipulation policy?</p>
 <ul>
 <li><a id="learn-manipulation-imitation-courses" data-tree-en="Prerequisite lessons" data-tree-zh="基础课程"></a> <strong>Prerequisites:</strong> <a href="../foundations/07-fk-jacobian-ik/">kinematics and IK</a>, <a href="../foundations/08-control-basics/">control</a>, <a href="../foundations/10-dataset-and-training/">datasets and training</a>, <a href="../foundations/14-evaluation-and-reproducibility/">evaluation</a></li>
@@ -3858,6 +3922,7 @@ python scripts/run_learning_path.py --validate
 </ul>
 <p><a id="dexterity-teleoperation"></a></p>
 <h2 id="3-dexterity-retargeting-and-teleoperation">3. Dexterity, Retargeting, and Teleoperation<a class="headerlink" href="#3-dexterity-retargeting-and-teleoperation" title="Permanent link">&para;</a></h2>
+<p><a href="../paper-guide-en/#papers-lab-dexterity-teleoperation">Paper guide and exercise · Virtual contact guidance in SPIDER</a></p>
 <p><strong>Research question.</strong> How can human motion be transferred to a robot hand without confusing geometry, contact, and task evidence?</p>
 <ul>
 <li><a id="learn-dexterity-teleoperation-courses" data-tree-en="Prerequisite lessons" data-tree-zh="基础课程"></a> <strong>Prerequisites:</strong> <a href="../foundations/06-se3-and-rotation/">SE(3)</a>, <a href="../foundations/07-fk-jacobian-ik/">kinematics and IK</a>, <a href="../foundations/11-probability-and-optimization/">optimization</a>, <a href="../foundations/12-perception-and-sensors/">perception and sensors</a></li>
@@ -3869,6 +3934,7 @@ python scripts/run_learning_path.py --validate
 </ul>
 <p><a id="navigation-embodied-agents"></a></p>
 <h2 id="4-navigation-and-embodied-agents">4. Navigation and Embodied Agents<a class="headerlink" href="#4-navigation-and-embodied-agents" title="Permanent link">&para;</a></h2>
+<p><a href="../paper-guide-en/#papers-lab-navigation-embodied-agents">Paper guide and exercise · Global goals and local policies in Active Neural SLAM</a></p>
 <p><strong>Research question.</strong> How should an agent estimate state, plan, act, recover, and replan over long horizons?</p>
 <ul>
 <li><a id="learn-navigation-embodied-agents-courses" data-tree-en="Prerequisite lessons" data-tree-zh="基础课程"></a> <strong>Prerequisites:</strong> <a href="../foundations/05-coordinate-transform/">frames</a>, <a href="../foundations/08-control-basics/">control</a>, <a href="../foundations/12-perception-and-sensors/">sensing</a>, <a href="../foundations/13-robot-systems-and-safety/">systems and safety</a>, <a href="../foundations/14-evaluation-and-reproducibility/">evaluation</a></li>
@@ -3880,6 +3946,7 @@ python scripts/run_learning_path.py --validate
 </ul>
 <p><a id="humanoids-locomotion"></a></p>
 <h2 id="5-humanoids-and-locomotion">5. Humanoids and Locomotion<a class="headerlink" href="#5-humanoids-and-locomotion" title="Permanent link">&para;</a></h2>
+<p><a href="../paper-guide-en/#papers-lab-humanoids-locomotion">Paper guide and exercise · Velocity tracking and fall recovery in ANYmal</a></p>
 <p><strong>Research question.</strong> How can motion policies track commands, recover, and remain inside safety envelopes?</p>
 <ul>
 <li><a id="learn-humanoids-locomotion-courses" data-tree-en="Prerequisite lessons" data-tree-zh="基础课程"></a> <strong>Prerequisites:</strong> <a href="../foundations/06-se3-and-rotation/">SE(3)</a>, <a href="../foundations/07-fk-jacobian-ik/">kinematics</a>, <a href="../foundations/08-control-basics/">control</a>, <a href="../foundations/09-mujoco-basics/">MuJoCo</a>, <a href="../foundations/13-robot-systems-and-safety/">systems and safety</a>, <a href="../foundations/14-evaluation-and-reproducibility/">evaluation</a></li>
@@ -3891,6 +3958,7 @@ python scripts/run_learning_path.py --validate
 </ul>
 <p><a id="perception-world-models"></a></p>
 <h2 id="6-perception-and-world-models">6. Perception and World Models<a class="headerlink" href="#6-perception-and-world-models" title="Permanent link">&para;</a></h2>
+<p><a href="../paper-guide-en/#papers-lab-perception-world-models">Paper guide and exercise · Two sources of predictive uncertainty in PETS</a></p>
 <p><strong>Research question.</strong> How can uncertain observations become state estimates and useful predictive rollouts?</p>
 <ul>
 <li><a id="learn-perception-world-models-courses" data-tree-en="Prerequisite lessons" data-tree-zh="基础课程"></a> <strong>Prerequisites:</strong> <a href="../foundations/05-coordinate-transform/">frames</a>, <a href="../foundations/11-probability-and-optimization/">probability</a>, <a href="../foundations/12-perception-and-sensors/">perception and sensors</a>, <a href="../foundations/14-evaluation-and-reproducibility/">evaluation</a></li>
@@ -3902,6 +3970,7 @@ python scripts/run_learning_path.py --validate
 </ul>
 <p><a id="simulation-data-evaluation"></a></p>
 <h2 id="7-simulation-data-and-evaluation">7. Simulation, Data, and Evaluation<a class="headerlink" href="#7-simulation-data-and-evaluation" title="Permanent link">&para;</a></h2>
+<p><a href="../paper-guide-en/#papers-lab-simulation-data-evaluation">Paper guide and exercise · Policy rankings in simulation and on real robots with SIMPLER</a></p>
 <p><strong>Research question.</strong> How can experiments produce traceable data and evidence that survives comparison?</p>
 <ul>
 <li><a id="learn-simulation-data-evaluation-courses" data-tree-en="Prerequisite lessons" data-tree-zh="基础课程"></a> <strong>Prerequisites:</strong> <a href="../foundations/09-mujoco-basics/">MuJoCo</a>, <a href="../foundations/10-dataset-and-training/">datasets and training</a>, <a href="../foundations/13-robot-systems-and-safety/">systems and safety</a>, <a href="../foundations/14-evaluation-and-reproducibility/">evaluation</a></li>
@@ -4032,6 +4101,12 @@ python scripts/run_learning_path.py --validate
         <script src="../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../javascripts/off-center-contact.js"></script>
+      
+        <script src="../javascripts/geometry-lab.js"></script>
+      
+        <script src="../javascripts/figure-player.js"></script>
+      
+        <script src="../javascripts/paper-map.js"></script>
       
         <script src="../javascripts/study-map.js"></script>
       

@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>秩是保留下来的方向，零空间是看不见的变化 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              秩是保留下来的方向，零空间是看不见的变化
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Rank and null space</strong></p>
 <p>多个关节可以相互抵消，使末端不动；零空间就是这类输入变化的集合。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 1970 ↓</a>　<a href="../../../index_cn/#read-linear-rank-nullspace">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学示意，非实测；显示 A 的全部系数。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;两列重复，只保留一个输出方向&quot;,&quot;caption&quot;:&quot;教学示意，非实测；显示 A 的全部系数。&quot;,&quot;values&quot;:[[1,1],[2,2]],&quot;row_labels&quot;:[&quot;输出 1&quot;,&quot;输出 2&quot;],&quot;column_labels&quot;:[&quot;输入 1&quot;,&quot;输入 2&quot;],&quot;note&quot;:&quot;系数无量纲；两列颜色完全相同意味着输入方向作用相同，不代表两个独立方向。&quot;}"></div>
 <ul>
 <li>第二行始终是第一行的两倍，输出被限制在 y2=2y1。</li>
 <li>秩的结论针对给定矩阵，非线性机器人在不同位形可能有不同秩。</li>
@@ -3661,6 +3736,22 @@
 <summary>我已作答，查看推理</summary>
 <p>不会，仍为 (3,6)；因为此模型只观察 x1+x2，无法区分总和相同的输入。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　1970</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://people.duke.edu/~hpgavin/SystemID/References/Golub%2BReinsch-NM-1970.pdf">Singular Value Decomposition and Least Squares Solutions ↗</a></p>
+<p><strong>原文看哪里</strong>　先看奇异值分解，再读最小二乘解的构造。跟踪观测在各个奇异方向上的分量如何进入解。</p>
+<div class="field-task"><b>迁移练习</b><p>将本课秩为 1 的矩阵作用于 (1, −1)，再把该向量加到任意解上。观测有变化吗？在分解中找出对应的零奇异值。</p></div>
+<p><strong>结论边界</strong>　线性残差与机器人任务误差之间需要明确的模型。数值秩还取决于尺度和容差。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Start with the SVD and follow the construction of the least-squares solution. Trace how each singular direction contributes to the answer.</p>
+<p><strong>Try</strong>　Apply the lesson’s rank-one matrix to (1, −1), then add that vector to a solution. Does the observation change? Identify the corresponding zero singular value.</p>
+<p><strong>Scope</strong>　Connecting linear residuals to task error requires a model. Numerical rank depends on scaling and tolerance.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-math-linear-algebra">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3764,6 +3855,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

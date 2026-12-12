@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>净力决定加速度，不直接决定位置 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              净力决定加速度，不直接决定位置
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3581,6 +3654,7 @@
 <p><strong>Force, acceleration and state</strong></p>
 <p>给物体同样的力，重物加速更慢；已经有速度的物体，即使净力为零也不会自动停下。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 1983 ↓</a>　<a href="../../../index_cn/#read-dynamics-force-acceleration">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学示意，非实测；这里的直线是恒加速度模型的精确关系。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;恒定净力使速度线性增长&quot;,&quot;caption&quot;:&quot;教学示意，非实测；这里的直线是恒加速度模型的精确关系。&quot;,&quot;x_label&quot;:&quot;时间 (s)&quot;,&quot;y_label&quot;:&quot;速度 (m/s)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;m=2 kg，净力 4 N&quot;,&quot;points&quot;:[[0,0],[0.1,0.2],[0.2,0.4],[0.3,0.6]]}]}"></div>
 <ul>
 <li>斜率 2 m/s² 是加速度，不是位置。</li>
 <li>图中反向力被假定恒定，不应读成真实空气阻力或库仑摩擦测量。</li>
@@ -3671,6 +3746,22 @@
 <summary>我已作答，查看推理</summary>
 <p>加速度降为 1 m/s²，若仍从静止开始，速度为 0.1 m/s。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　1983</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://doi.org/10.1177/027836498300200102">The Calculation of Robot Dynamics Using Articulated-Body Inertias ↗</a></p>
+<p><strong>原文看哪里</strong>　跟踪给定驱动力后如何递推求加速度，留意远端连杆的惯性怎样传回近端关节。</p>
+<div class="field-task"><b>迁移练习</b><p>把单轴滑块当作最小运动链。先从 6 N 和反向 2 N 算净力，再将 2 kg 改为 4 kg，检查哪一个输出减半。</p></div>
+<p><strong>结论边界</strong>　递推求加速度和数值积分是两步。加速度求得准确，仍需检验步长对轨迹的影响。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Trace how actuator forces yield accelerations recursively and how distal inertia enters the calculation at a proximal joint.</p>
+<p><strong>Try</strong>　Treat a slider as a one-joint chain. Combine opposing forces of 6 N and 2 N, then change the mass from 2 to 4 kg. Which output halves?</p>
+<p><strong>Scope</strong>　Computing accelerations and integrating them are separate tasks. Accurate accelerations still require a step-size check.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-robot-rigid-body-dynamics">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3774,6 +3865,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

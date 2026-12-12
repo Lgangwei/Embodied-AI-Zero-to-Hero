@@ -23,7 +23,7 @@
     
     
       
-        <title>Index - Embodied AI · Zero to Hero</title>
+        <title>像素位置来自横向距离除以深度 - Embodied AI · Zero to Hero</title>
       
     
     
@@ -64,6 +64,12 @@
       <link rel="stylesheet" href="../../../stylesheets/project-tree.css">
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
     
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
@@ -126,7 +132,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Index
+              像素位置来自横向距离除以深度
             
           </span>
         </div>
@@ -545,6 +551,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -614,10 +676,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -635,8 +697,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3531,6 +3593,17 @@
   
 </li>
       
+        <li class="md-nav__item">
+  <a href="#6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6 · 带着问题读论文
+      
+    </span>
+  </a>
+  
+</li>
+      
     </ul>
   
 </nav>
@@ -3572,15 +3645,16 @@
 <nav aria-label="学习位置" class="study-breadcrumb">
 <p><a href="../../">知识目录</a> / <a href="../">传感器模型与观测语义</a></p>
 </nav>
-<p class="study-eyebrow">L2 · 本章第 1 / 4 节</p>
+<p class="study-eyebrow">L2 · 本章第 1 / 6 节</p>
 
 <h1 id="_1">像素位置来自横向距离除以深度<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
-<div class="study-lesson" data-study-id="sensor-pinhole-projection" data-study-title="像素位置来自横向距离除以深度" data-study-chapter="system-sensor-models" data-study-position="1" data-study-total="4"></div>
+<div class="study-lesson" data-study-id="sensor-pinhole-projection" data-study-title="像素位置来自横向距离除以深度" data-study-chapter="system-sensor-models" data-study-position="1" data-study-total="6"></div>
 
 <div class="study-lead">
 <p><strong>Pinhole camera projection</strong></p>
 <p>同样向右偏 0.2 m，近处物体在图像中偏得更多，远处物体偏得更少。</p>
 </div>
+<p><a href="#lesson-paper">范式论文 · 2012 ↓</a>　<a href="../../../index_cn/#read-sensor-pinhole-projection">本节在知识地图中的位置</a></p>
 <p><a id="lesson-prerequisites"></a></p>
 <details class="study-prerequisites">
 <summary>先确认：这些前置知识我懂了吗？</summary>
@@ -3616,6 +3690,7 @@
 </picture>
 <figcaption>教学示意，非实测；稀疏点间连线仅辅助阅读，真实关系为反比例曲线。</figcaption>
 </figure>
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;深度增加，像素偏移减小&quot;,&quot;caption&quot;:&quot;教学示意，非实测；稀疏点间连线仅辅助阅读，真实关系为反比例曲线。&quot;,&quot;x_label&quot;:&quot;轴向深度 Z (m)&quot;,&quot;y_label&quot;:&quot;相对主点偏移 (px)&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;u-cx&quot;,&quot;points&quot;:[[1,100],[2,50],[4,25]]},{&quot;label&quot;:&quot;v-cy&quot;,&quot;points&quot;:[[1,50],[2,25],[4,12.5]]}]}"></div>
 <ul>
 <li>Z 翻倍时偏移减半，但这要求 X、Y 固定而不是整个三维点同比缩放。</li>
 <li>图不包含畸变、遮挡和深度噪声，不能直接评价相机精度。</li>
@@ -3681,6 +3756,22 @@
 <summary>我已作答，查看推理</summary>
 <p>不会，X/Z 与 Y/Z 都不变，所以仍为 (370,265) px；这体现单目射线的深度歧义。</p>
 </details>
+</section>
+<p><a id="lesson-paper"></a></p>
+<section class="field-paper">
+<p class="field-code">PAPER　/　2012</p>
+<h2 id="6">6 · 带着问题读论文<a class="headerlink" href="#6" title="Permanent link">&para;</a></h2>
+<p><a href="https://doi.org/10.3390/s120201437">Accuracy and Resolution of Kinect Depth Data for Indoor Mapping Applications ↗</a></p>
+<p><strong>原文看哪里</strong>　先读视差到深度的几何模型，再对照图 10 的平面拟合残差、理论随机误差和深度分辨率。</p>
+<div class="field-task"><b>迁移练习</b><p>固定焦距和主点，保持 X、Y 不变并把 Z 从 2 m 改成 4 m。检查减半的是像素坐标还是到主点的偏移。</p></div>
+<p><strong>结论边界</strong>　原文测量的是特定 Kinect 传感器。换用其他深度相机后，需重新测量误差随距离变化的规律。</p>
+<details class="paper-english">
+<summary>English reading guide</summary>
+<p><strong>Read</strong>　Read the disparity-to-depth geometry, then compare plane-fit residuals, predicted random error and depth resolution in Figure 10.</p>
+<p><strong>Try</strong>　Keep the intrinsics, X and Y fixed. Double Z from 2 to 4 m. Does the pixel coordinate halve, or its offset from the principal point?</p>
+<p><strong>Scope</strong>　The measurements concern a particular Kinect. Recheck the error-versus-distance curve for a different depth camera.</p>
+</details>
+<p><a href="../../../paper-guide/#papers-system-sensor-models">比较本章论文</a></p>
 </section>
 <p><a id="lesson-sources"></a></p>
 <details class="study-sources">
@@ -3784,6 +3875,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

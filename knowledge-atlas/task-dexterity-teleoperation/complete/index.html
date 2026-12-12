@@ -65,6 +65,12 @@
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -543,6 +549,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -612,10 +674,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -633,8 +695,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3913,6 +3975,8 @@
 <figcaption>教学标量二次目标，不是实测手部结果。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;目标与平滑项共同决定解&quot;,&quot;caption&quot;:&quot;教学标量二次目标，不是实测手部结果。&quot;,&quot;labels&quot;:[&quot;上一角&quot;,&quot;优化角&quot;,&quot;目标角&quot;],&quot;values&quot;:[0.4,0.9333,1.2],&quot;axis_label&quot;:&quot;关节角（rad）&quot;,&quot;note&quot;:&quot;目标权重2，平滑权重1；未加入实际手部几何。&quot;}"></div>
+
 <ul>
 <li>中间柱位于两目标之间，位置由权重而不是简单等分决定。</li>
 <li>图不证明指尖几何匹配；必须回到机器人FK验证。</li>
@@ -3953,6 +4017,8 @@
 <summary>展开答案与推理</summary>
 <p>1.2 rad，前提是仍满足关节约束；真实多关节问题可能存在多个解。</p>
 </details>
+<p><strong>范式论文 · 2025</strong>　<a href="https://arxiv.org/abs/2505.24853">DexMachina: Functional Retargeting for Bimanual Dexterous Manipulation ↗</a></p>
+<p>为双手开盒列出指尖误差和盒盖角度误差。构造指尖轨迹接近示范、盒盖却没有转动的反例。 <a href="../dex-retarget-objective/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://github.com/dexsuite/dex-retargeting">Dex Retargeting 作者代码</a></p>
 <p><a id="dex-constraint-projection"></a></p>
 <h2 id="2">2. 可实现性要先于外观相似<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
@@ -3980,6 +4046,8 @@
 </picture>
 <figcaption>教学候选准入检查。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;matrix&quot;,&quot;title&quot;:&quot;单关节合法与整体合法分开&quot;,&quot;caption&quot;:&quot;教学候选准入检查。&quot;,&quot;values&quot;:[[0,0],[1,1]],&quot;row_labels&quot;:[&quot;原目标&quot;,&quot;逐项clip后&quot;],&quot;column_labels&quot;:[&quot;关节1在界内&quot;,&quot;关节2在界内&quot;],&quot;note&quot;:&quot;矩阵只显示限位；自碰撞没有被这两列证明。&quot;}"></div>
 
 <ul>
 <li>第二行全为1仅表示限位通过。</li>
@@ -4020,6 +4088,8 @@
 <summary>展开答案与推理</summary>
 <p>不宜；需要记录修正与残差，否则模型可能学习被破坏的动作语义。</p>
 </details>
+<p><strong>范式论文 · 2025</strong>　<a href="https://arxiv.org/abs/2511.09484">SPIDER: Scalable Physics-Informed Dexterous Retargeting ↗</a></p>
+<p>给两条几何误差相近的轨迹增加接触与物体跟踪检查。找出第一帧穿透、滑移或丢失接触的位置。 <a href="../dex-constraint-projection/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://github.com/dexsuite/dex-retargeting">Dex Retargeting 作者代码</a> · <a href="https://manipulation.mit.edu/trajectories.html">MIT Manipulation：Motion Planning</a></p>
 <p><a id="dex-filter-lag"></a></p>
 <h2 id="3">3. 滤波降低抖动，同时引入跟随滞后<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
@@ -4047,6 +4117,8 @@
 </picture>
 <figcaption>教学一阶递推，连线仅辅助读离散样本。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;平滑阶跃的跟随代价&quot;,&quot;caption&quot;:&quot;教学一阶递推，连线仅辅助读离散样本。&quot;,&quot;x_label&quot;:&quot;更新次数（步）&quot;,&quot;y_label&quot;:&quot;角度（rad）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;原始目标&quot;,&quot;points&quot;:[[0,0],[1,1],[2,1],[3,1],[4,1]]},{&quot;label&quot;:&quot;α=0.2输出&quot;,&quot;points&quot;:[[0,0],[1,0.2],[2,0.36],[3,0.488],[4,0.5904]]}]}"></div>
 
 <ul>
 <li>输出逐步靠近目标，不能只比较曲线是否光滑。</li>
@@ -4127,6 +4199,8 @@
 <summary>展开答案与推理</summary>
 <p>输出直接等于当前输入，无该滤波造成的平滑和递推滞后，也不消除其他链路延迟。</p>
 </details>
+<p><strong>范式论文 · 2023</strong>　<a href="https://arxiv.org/abs/2307.04577">AnyTeleop: A General Vision-Based Dexterous Robot Arm-Hand Teleoperation System ↗</a></p>
+<p>对同一段捏合信号改变平滑系数，记录静止抖动和指尖首次闭合的时刻。两项指标会同时改善吗？ <a href="../dex-filter-lag/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://github.com/dexsuite/dex-retargeting">Dex Retargeting 作者代码</a></p>
 <p><a id="dex-end-to-end-latency"></a></p>
 <h2 id="4">4. 求解器耗时不是端到端延迟<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
@@ -4154,6 +4228,8 @@
 </picture>
 <figcaption>教学串行预算，不是硬件测量。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;30 ms由哪些阶段组成&quot;,&quot;caption&quot;:&quot;教学串行预算，不是硬件测量。&quot;,&quot;unit&quot;:&quot;ms&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;采集&quot;,&quot;start&quot;:0,&quot;end&quot;:8},{&quot;label&quot;:&quot;重定向&quot;,&quot;start&quot;:8,&quot;end&quot;:12},{&quot;label&quot;:&quot;传输&quot;,&quot;start&quot;:12,&quot;end&quot;:18},{&quot;label&quot;:&quot;执行响应&quot;,&quot;start&quot;:18,&quot;end&quot;:30}],&quot;note&quot;:&quot;零点为曝光开始；本例假设无阶段重叠、无额外排队。&quot;}"></div>
 
 <ul>
 <li>最短的求解段不能代表整条时间线。</li>
@@ -4204,6 +4280,8 @@
 <summary>展开答案与推理</summary>
 <p>28 ms，只减少2 ms；其余瓶颈没有改变。</p>
 </details>
+<p><strong>范式论文 · 2023</strong>　<a href="https://arxiv.org/abs/2307.04577">AnyTeleop: A General Vision-Based Dexterous Robot Arm-Hand Teleoperation System ↗</a></p>
+<p>在曝光、姿态估计完成、重定向完成、执行器响应四处打时间戳。算出只报告求解时间漏掉了多少。 <a href="../dex-end-to-end-latency/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://github.com/ros-infrastructure/rep/blob/master/rep-0103.rst">ROS REP-103：单位与坐标约定</a></p>
 <h2 id="_28">从理解走向证据<a class="headerlink" href="#_28" title="Permanent link">&para;</a></h2>
 <p>本节点原有验收要求：独立验证几何、时序质量、安全准入与任务结果。</p>
@@ -4291,6 +4369,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       

@@ -65,6 +65,12 @@
     
       <link rel="stylesheet" href="../../../stylesheets/study-map.css">
     
+      <link rel="stylesheet" href="../../../stylesheets/geometry-lab.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/figure-player.css">
+    
+      <link rel="stylesheet" href="../../../stylesheets/paper-map.css">
+    
       <link rel="stylesheet" href="../../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -543,6 +549,62 @@
   
   
     <li class="md-nav__item">
+      <a href="../../../paper-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    范式论文导读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../paper-guide-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Papers by concept
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../../../start-here-cn/" class="md-nav__link">
         
   
@@ -612,10 +674,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_7" >
         
           
-          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_1_7" id="__nav_1_7_label" tabindex="0">
             
   
   
@@ -633,8 +695,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_1_5">
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_7">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -3927,6 +3989,8 @@
 <figcaption>理想位移模型的教学转移。</figcaption>
 </figure>
 
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;flow&quot;,&quot;title&quot;:&quot;动作把当前观测连接到下一观测&quot;,&quot;caption&quot;:&quot;理想位移模型的教学转移。&quot;,&quot;nodes&quot;:[{&quot;label&quot;:&quot;观测t&quot;,&quot;detail&quot;:&quot;x=0.20 m&quot;},{&quot;label&quot;:&quot;动作t&quot;,&quot;detail&quot;:&quot;位移+0.03 m&quot;},{&quot;label&quot;:&quot;观测t+1&quot;,&quot;detail&quot;:&quot;x=0.23 m&quot;}]}"></div>
+
 <ul>
 <li>中间动作对应的是左右这对状态，而非任意相邻行。</li>
 <li>真实执行误差存在时，下一状态不必等于动作的简单相加。</li>
@@ -3941,6 +4005,8 @@
 <summary>展开答案与推理</summary>
 <p>需要11个连续状态端点；若采用逐行存前后观测，会有重复存储，但时间关系不变。</p>
 </details>
+<p><strong>范式论文 · 2021</strong>　<a href="https://arxiv.org/abs/2111.02767">RLDS: an Ecosystem to Generate, Share and Use Datasets in Reinforcement Learning ↗</a></p>
+<p>画出位置从 0.20 m 到 0.23 m 的两条记录，把位移标签放到正确的行，再遮住最后一行不存在的动作。 <a href="../episode-transition-schema/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://gymnasium.farama.org/api/env/#gymnasium.Env.step">Gymnasium Env: step return values</a></p>
 <p><a id="episode-timestamp-alignment"></a></p>
 <h2 id="2">2. 多模态对齐：对的是采样时刻而非文件序号<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
@@ -3968,6 +4034,8 @@
 </picture>
 <figcaption>教学线性变化假设，不适用于任意冲击信号。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;plot&quot;,&quot;title&quot;:&quot;把关节状态插值到图像时刻&quot;,&quot;caption&quot;:&quot;教学线性变化假设，不适用于任意冲击信号。&quot;,&quot;x_label&quot;:&quot;采集时间（ms）&quot;,&quot;y_label&quot;:&quot;关节角（rad）&quot;,&quot;series&quot;:[{&quot;label&quot;:&quot;已知关节样本&quot;,&quot;points&quot;:[[0,0],[10,0.1]]},{&quot;label&quot;:&quot;6 ms插值点&quot;,&quot;points&quot;:[[6,0.06],[6,0.06]]}]}"></div>
 
 <ul>
 <li>插值点位于两个已知采样之间，与6 ms图像对应。</li>
@@ -4018,6 +4086,8 @@
 <summary>展开答案与推理</summary>
 <p>不能；应先处理时钟偏差，否则插值目标本身就错了。</p>
 </details>
+<p><strong>范式论文 · 2024</strong>　<a href="https://arxiv.org/abs/2402.10329">Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots ↗</a></p>
+<p>按图 5 的时间轴标记 6 ms 图像及 0、10 ms 关节读数，用线性插值计算曝光时的关节角。 <a href="../episode-timestamp-alignment/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://docs.ros.org/en/rolling/p/message_filters/doc/Tutorials/Approximate-Synchronizer-Python.html">ROS 2 message_filters: Approximate Time Synchronizer</a></p>
 <p><a id="episode-causal-alignment"></a></p>
 <h2 id="3">3. 因果对齐：训练时也不能偷看未来<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
@@ -4045,6 +4115,8 @@
 </picture>
 <figcaption>教学消息延迟时间轴。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;timeline&quot;,&quot;title&quot;:&quot;采集更晚的帧不一定来得及用&quot;,&quot;caption&quot;:&quot;教学消息延迟时间轴。&quot;,&quot;unit&quot;:&quot;ms&quot;,&quot;events&quot;:[{&quot;label&quot;:&quot;帧B采集到可用&quot;,&quot;start&quot;:80,&quot;end&quot;:95},{&quot;label&quot;:&quot;帧A采集到可用&quot;,&quot;start&quot;:90,&quot;end&quot;:105},{&quot;label&quot;:&quot;决策起点&quot;,&quot;start&quot;:100,&quot;end&quot;:101}],&quot;note&quot;:&quot;所有设备已映射至同一时钟；1 ms决策条仅为起点标记。&quot;}"></div>
 
 <ul>
 <li>比较每条观测的结束时刻与100 ms决策起点。</li>
@@ -4090,6 +4162,8 @@
 <summary>展开答案与推理</summary>
 <p>不是；预测未来动作是合法监督目标。问题在于输入包含部署时不可获得的未来信息。</p>
 </details>
+<p><strong>范式论文 · 2024</strong>　<a href="https://arxiv.org/abs/2402.10329">Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots ↗</a></p>
+<p>把 100 ms 画成决策截止线。对每帧同时标注采集与到达时间，圈出采集更早却来不及使用的帧。 <a href="../episode-causal-alignment/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://design.ros2.org/articles/realtime_background.html">ROS 2 Design: Real-time Programming</a></p>
 <p><a id="episode-termination-truncation"></a></p>
 <h2 id="4">4. 终止与截断：回合结束为什么不同<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
@@ -4117,6 +4191,8 @@
 </picture>
 <figcaption>固定r、γ与下一状态估值的教学比较。</figcaption>
 </figure>
+
+<div class="figure-player" data-visual="{&quot;kind&quot;:&quot;bars&quot;,&quot;title&quot;:&quot;两类结束产生不同学习目标&quot;,&quot;caption&quot;:&quot;固定r、γ与下一状态估值的教学比较。&quot;,&quot;labels&quot;:[&quot;真正终止&quot;,&quot;外部截断&quot;],&quot;values&quot;:[1,5.5],&quot;axis_label&quot;:&quot;价值目标（教学奖励分）&quot;,&quot;note&quot;:&quot;外部截断假定原任务仍可继续；不是所有时间限制的统一规则。&quot;}"></div>
 
 <ul>
 <li>差值来自是否保留下一状态的估计价值。</li>
@@ -4154,6 +4230,8 @@
 <summary>展开答案与推理</summary>
 <p>按有限时域任务建模，包含剩余时间；不能把它无条件当作外部截断继续bootstrap。</p>
 </details>
+<p><strong>范式论文 · 2017</strong>　<a href="https://arxiv.org/abs/1712.00378">Time Limits in Reinforcement Learning ↗</a></p>
+<p>对奖励 1、折扣 0.9、后继价值 5 的记录，分别填入自然终止和采样截断的目标值，解释差出的 4.5 分。 <a href="../episode-termination-truncation/#lesson-paper">查看导读与适用范围</a></p>
 <p><strong>原始资料：</strong><a href="https://gymnasium.farama.org/tutorials/gymnasium_basics/handling_time_limits/">Gymnasium: Handling Time Limits</a></p>
 <h2 id="_28">从理解走向证据<a class="headerlink" href="#_28" title="Permanent link">&para;</a></h2>
 <p>本节点原有验收要求：验证一条 episode，并拒绝缺失、错位或不兼容字段。</p>
@@ -4241,6 +4319,12 @@
         <script src="../../../javascripts/chunk-handoff-lab.js"></script>
       
         <script src="../../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../../javascripts/geometry-lab.js"></script>
+      
+        <script src="../../../javascripts/figure-player.js"></script>
+      
+        <script src="../../../javascripts/paper-map.js"></script>
       
         <script src="../../../javascripts/study-map.js"></script>
       
