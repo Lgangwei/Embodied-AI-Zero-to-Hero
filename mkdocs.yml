@@ -58,6 +58,7 @@ extra_css:
   - stylesheets/paper-map.css
   - stylesheets/teaching-steps.css
   - stylesheets/training-action.css
+  - stylesheets/pretraining.css
   - stylesheets/learning-shell.css
 
 extra_javascript:
@@ -76,6 +77,7 @@ extra_javascript:
   - javascripts/step-scenes.js
   - javascripts/teaching-steps.js
   - javascripts/training-action.js
+  - javascripts/pretraining.js
   - javascripts/learning-shell.js
 
 hooks:
@@ -145,6 +147,12 @@ nav:
           - "Token 与 Attention 数值图解": "32-vla-attention-lab.md"
           - "预训练、中训练、后训练与机器人动作": "35-vla-training-action.md"
           - "From training to robot actions": "35-vla-training-action-en.md"
+          - "拆开 VLA 预训练 · 4D 网络实验": "36-vla-pretraining.md"
+          - "VLA pre-training · 4D network lab": "36-vla-pretraining-en.md"
+          - "预训练算法精读": "36-pretraining-methods.md"
+          - "Pre-training objectives": "36-pretraining-methods-en.md"
+          - "预训练实验手册": "36-pretraining-diagnostics.md"
+          - "Pre-training diagnostics": "36-pretraining-diagnostics-en.md"
           - "ACT、DP 与 Flow 动作生成": "33-il-action-generation.md"
           - "VLA 动作块交接": "34-vla-chunk-handoff.md"
           - "VLA chunk handoff": "34-vla-chunk-handoff-en.md"

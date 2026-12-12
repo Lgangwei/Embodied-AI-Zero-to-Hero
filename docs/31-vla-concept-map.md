@@ -375,7 +375,7 @@ OmniVGGT 可以接收可用的几何模态，但它作为某篇 VLA 的训练教
 
 **分清三种变化。** 离线训练时，示范动作提供监督，优化器更新参数。常规推理时固定参数，用最新图像、指令和机器人状态生成动作。执行时再把动作按约定解码为物理量，控制器跟踪目标。方块移动后，下一次观察能改变动作预测，模型权重可以保持不变。
 
-[进入 4D 实验，逐步看参数更新、动作生成与夹爪运动 →](35-vla-training-action.md)
+[进入 4D 实验，逐步看参数更新、动作生成与夹爪运动 →](35-vla-training-action.md) · [预训练拆解，检查每层的梯度和更新](36-vla-pretraining.md)
 
 <a id="learn-learning-signal" data-tree-en="Learning signals and trainable parameters"></a>
 

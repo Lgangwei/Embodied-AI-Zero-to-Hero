@@ -8,7 +8,7 @@ hide:
 
 <div class="train-intro" markdown="block">
 
-**Pick up the teal block.** Watch the policy select a target and learn a displacement. When the block moves, will the next command change? [简体中文](35-vla-training-action.md) · [4D lessons](step-lab-en.md)
+**Pick up the teal block.** Watch the policy select a target and learn a displacement. When the block moves, will the next command change? [简体中文](35-vla-training-action.md) · [4D lessons](step-lab-en.md) · [Pre-training lab](36-vla-pretraining-en.md)
 
 </div>
 
@@ -49,6 +49,8 @@ Weights persist when the observation changes. Features encode a particular input
 Authors divide these stages differently. Continued pre-training describes learning further from an existing checkpoint. Fine-tuning describes adapting existing weights. LoRA describes a parameter-efficient way to do so. Post-training can include supervised imitation or reinforcement learning.
 
 ### Pre-training · select a candidate
+
+[Trace ten operations, then update 1,859 parameters →](36-vla-pretraining-en.md)
 
 The toy task supplies two object candidates. For the instruction “teal block”, assign logit φ to teal and 0 to orange. With φ = 0, both have probability 0.5.
 

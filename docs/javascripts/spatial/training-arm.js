@@ -183,18 +183,19 @@ export function trainingArm(id, kit) {
   const planTag = label("",[0,0,0],c.amber,base);
   const travel = group(base);
   const segment=rod([0,0,0],[1,0,0],.85,c.blue,travel);
-  ball(1.8,[-70,115,0],c.blue,travel);
+  const trailStart=ball(1.8,[-70,115,0],c.blue,travel);
   const descent=rod([0,0,0],[0,1,0],.85,c.blue,travel);
   const mm=n=>Number(n.toFixed(1))+" mm";
 
   return {
     radius:176, floor:base.position.y+plinth, yaw:-.30, pitch:.29,
-    update({x,y,gap,blockX,blockY,highlight,planX,held}) {
+    update({x,y,gap,blockX,blockY,highlight,planX,held,origin=-70,orangeX=null,goal=blockX}) {
       const [q1,q2,q3]=trainingIK(x,y);
       shoulder.rotation.z=q1;
       elbow.rotation.z=q2;
       wrist.rotation.z=q3;
       block.position.set(blockX,blockY,0);
+      if(orangeX!==null) distractor.position.set(orangeX,0,0);
       cast.position.x=blockX;
       cast.material.opacity=.79-.5*(blockY-25)/90;
       projection.position.x=x;
@@ -204,8 +205,8 @@ export function trainingArm(id, kit) {
       }
       cross.visible=!held;
       target.visible=targetTag.visible=highlight;
-      target.position.x=blockX;
-      targetTag.position.set(blockX+60,blockY,14);
+      target.position.x=goal;
+      targetTag.position.set(goal+(orangeX!==null && goal<0?-56:60),blockY,14);
       targetTag.text=held?t("已夹持","Grasped"):t("目标","Target");
 
       const planned=Number.isFinite(planX);
@@ -214,9 +215,10 @@ export function trainingArm(id, kit) {
       guide.position.x=planned?planX:0;
       planTag.position.set(guide.position.x+85,90,16);
       planTag.text=planned?t("计划 ","Plan ")+mm(planX):"";
-      segment.visible=x>-70;
-      segment.position.set((x-70)/2,115,0);
-      segment.scale.y=Math.max(.001,x+70);
+      trailStart.position.x=origin;
+      segment.visible=x!==origin;
+      segment.position.set((x+origin)/2,115,0);
+      segment.scale.y=Math.max(.001,Math.abs(x-origin));
       descent.visible=y<115;
       descent.position.set(x,(115+y)/2,0);
       descent.scale.y=Math.max(.001,115-y);

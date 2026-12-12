@@ -12,7 +12,7 @@ hide:
 
 拖动模型换视角，拖动时间轴看变化。进度条表示讲解进度，采样时刻和物理量在图中单独标出。
 
-[训练与动作 · 4D 机械臂](35-vla-training-action.md)　[抓取](#scan-grasp)　[机械臂](#kinematics-planar-fk)　[灵巧手](#dex-filter-lag)　[VLA](#vla-action-decoding-contract)　[全部方向 ↓](#domains)
+[训练与动作 · 4D 机械臂](35-vla-training-action.md)　[预训练拆解](36-vla-pretraining.md)　[抓取](#scan-grasp)　[机械臂](#kinematics-planar-fk)　[灵巧手](#dex-filter-lag)　[VLA](#vla-action-decoding-contract)　[全部方向 ↓](#domains)
 
 <section id="scan-grasp" class="scene-lesson featured" markdown="block">
 

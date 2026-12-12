@@ -21,6 +21,8 @@
 
 [预训练 → 中训练 → 后训练 → 动作](docs/35-vla-training-action.md) · [4D 机械臂对照实验](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/35-vla-training-action/)
 
+[拆开预训练 · 网络与参数](docs/36-vla-pretraining.md) · [训练一个小型 VLA · 4D](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/36-vla-pretraining/)
+
 [![把时间轴拖到 75%，观察夹爪与方块接触。拖动模型，可从任意角度查看。](docs/assets/grasp-preview.gif)](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/step-lab/)
 
 把时间轴拖到 75%，观察夹爪与方块接触。拖动模型，可从任意角度查看。

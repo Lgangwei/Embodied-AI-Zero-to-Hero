@@ -21,6 +21,8 @@ A curriculum for learning, building, and evaluating robot systems, from mathemat
 
 [Pre-training → mid-training → post-training → action](docs/35-vla-training-action-en.md) · [4D arm experiment](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/35-vla-training-action-en/)
 
+[Inside pre-training · layers and weights](docs/36-vla-pretraining-en.md) · [Train a tiny VLA · 4D](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/36-vla-pretraining-en/)
+
 [![Scrub to 75% to inspect contact between the jaws and cube. Drag the scene to orbit.](docs/assets/grasp-preview.gif)](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/step-lab-en/)
 
 Scrub to 75% to inspect contact between the jaws and cube. Drag the scene to orbit.

@@ -119,6 +119,8 @@ $$
 | 因果 mask | 可见性设计 | 动作物理语义或评测规则 |
 | 本地 JavaScript | 教学实现工具 | 一种新神经网络架构 |
 
+[用小型 VLA 逐层检查注意力、梯度与参数更新 →](36-vla-pretraining.md)
+
 继续理解“参数更新”：假设一个 8×8 线性权重 W 被冻结，LoRA 用 A[8,2] 和 B[2,8] 表示低秩增量。原矩阵仍有 64 个固定参数，新增 32 个可训练数值；不能说整个模型只剩 32 个参数，也不能据此断言训练显存等比例缩小。这里采用行向量右乘约定，增量为 AB；原论文常用的列向量记法写作 BA。[LoRA 原论文](https://arxiv.org/abs/2106.09685)。
 
 <a id="learn-self-check" data-tree-en="Self-check and practical acceptance"></a>

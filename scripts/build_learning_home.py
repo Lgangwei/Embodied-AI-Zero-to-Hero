@@ -98,6 +98,7 @@ def home(graph: dict, zh: bool) -> str:
     dataset = reader.map_data(branches, zh, _atoms())
     classroom = "[4D 动画课](step-lab.md)" if zh else "[4D lessons](step-lab-en.md)"
     training = "[训练与动作](35-vla-training-action.md)" if zh else "[Training to action](35-vla-training-action-en.md)"
+    pretrain = "[预训练拆解](36-vla-pretraining.md)" if zh else "[Pre-training lab](36-vla-pretraining-en.md)"
     paper_link = "[范式论文](paper-guide.md)" if zh else "[Paper guide](paper-guide-en.md)"
     counts = (len(graph["stages"]), len(graph["nodes"]), sum(len(c["links"]) for c in reader.readings().values()), reader.paper_count())
     labels = ("个阶段", "章", "个知识点", "篇范式论文") if zh else ("stages", "chapters", "concepts", "papers")
@@ -133,7 +134,7 @@ def home(graph: dict, zh: bool) -> str:
             "</div>",
             f'<div class="study-first" markdown="1">\n\n'
             f"[{start}]({first}){{ .md-button .md-button--primary }} "
-            f"{classroom} {training} {demo} {lab} [{diagnose}]({path}) {paper_link} {language}\n\n</div>",
+            f"{classroom} {training} {pretrain} {demo} {lab} [{diagnose}]({path}) {paper_link} {language}\n\n</div>",
             "</section>",
             f'<aside class="study-resume" hidden data-atlas-base="{base}" data-search-exclude>\n'
             f'<p>{resume} <a data-study-resume></a></p>\n'
@@ -228,6 +229,10 @@ def readme_tree(graph: dict, zh: bool) -> str:
     rows.insert(-1, _github_link("预训练 → 中训练 → 后训练 → 动作" if zh else "Pre-training → mid-training → post-training → action",
                                  f"docs/{training}.md") + " · " +
                 _github_link("4D 机械臂对照实验" if zh else "4D arm experiment", f"{PAGES_URL}{training}/"))
+    pretrain = "36-vla-pretraining" if zh else "36-vla-pretraining-en"
+    rows.insert(-1, _github_link("拆开预训练 · 网络与参数" if zh else "Inside pre-training · layers and weights",
+                                 f"docs/{pretrain}.md") + " · " +
+                _github_link("训练一个小型 VLA · 4D" if zh else "Train a tiny VLA · 4D", f"{PAGES_URL}{pretrain}/"))
     base = "docs/knowledge-atlas/system-sensor-models/"
     caption = ("把时间轴拖到 75%，观察夹爪与方块接触。拖动模型，可从任意角度查看。"
                if zh else "Scrub to 75% to inspect contact between the jaws and cube. Drag the scene to orbit.")
