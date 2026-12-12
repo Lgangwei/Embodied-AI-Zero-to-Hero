@@ -5,6 +5,7 @@ let renderer;
 const clamp=(x,lo,hi)=>Math.min(hi,Math.max(lo,x));
 
 async function factory(id) {
+  if (id==="pretrain-network") return (await import("./pretrain-scene.js")).pretrainScene;
   if (id==="training-action") return (await import("./training-arm.js")).trainingArm;
   if (id==="scan-grasp") return (await import("./grasp.js")).grasp;
   if (["kinematics-planar-fk","dex-filter-lag","locomotion-capture-point"].includes(id))
@@ -104,7 +105,7 @@ export async function createView(canvas,hud,id,t) {
   illuminate(stage,T,model);
   const camera=new T.OrthographicCamera(-1,1,1,-1,.001,model.radius*80);
   const ctx=canvas.getContext("2d");
-  let yaw=model.yaw,pitch=model.pitch,zoom=1,p=0,queued=0,dirty=true,dead=false;
+  let yaw=model.yaw,pitch=model.pitch,zoom=1,p,queued=0,dirty=true,dead=false;
   const fields=Array.from({length:3},()=>{
     const slot=document.createElement("span");
     const name=document.createElement("small"),value=document.createElement("b");
@@ -114,7 +115,9 @@ export async function createView(canvas,hud,id,t) {
   function draw() {
     queued=0;
     const w=canvas.clientWidth,h=canvas.clientHeight;
-    if(dead || !w || !h || !canvas.isConnected) return;
+    // ResizeObserver can fire while a second scene is still loading. The
+    // first update supplies either a scalar progress value or a full frame.
+    if(dead || p===undefined || !w || !h || !canvas.isConnected) return;
     const scale=Math.min(2,Math.max(1,window.devicePixelRatio||1),1800/w);
     const W=Math.round(w*scale),H=Math.round(h*scale);
     if(canvas.width!==W||canvas.height!==H) {canvas.width=W;canvas.height=H;}

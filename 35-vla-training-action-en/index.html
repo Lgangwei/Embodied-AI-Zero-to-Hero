@@ -16,7 +16,7 @@
         <link rel="prev" href="../35-vla-training-action/">
       
       
-        <link rel="next" href="../33-il-action-generation/">
+        <link rel="next" href="../36-vla-pretraining/">
       
       
         
@@ -78,6 +78,8 @@
       <link rel="stylesheet" href="../stylesheets/teaching-steps.css">
     
       <link rel="stylesheet" href="../stylesheets/training-action.css">
+    
+      <link rel="stylesheet" href="../stylesheets/pretraining.css">
     
       <link rel="stylesheet" href="../stylesheets/learning-shell.css">
     
@@ -1789,6 +1791,174 @@
   
 </nav>
       
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../36-vla-pretraining/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    拆开 VLA 预训练 · 4D 网络实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../36-vla-pretraining-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VLA pre-training · 4D network lab
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../36-pretraining-methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    预训练算法精读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../36-pretraining-methods-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pre-training objectives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../36-pretraining-diagnostics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    预训练实验手册
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../36-pretraining-diagnostics-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pre-training diagnostics
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -3965,7 +4135,7 @@
 
 <h1 id="from-training-to-robot-actions">From training to robot actions<a class="headerlink" href="#from-training-to-robot-actions" title="Permanent link">&para;</a></h1>
 <div class="train-intro">
-<p><strong>Pick up the teal block.</strong> Watch the policy select a target and learn a displacement. When the block moves, will the next command change? <a href="../35-vla-training-action/">简体中文</a> · <a href="../step-lab-en/">4D lessons</a></p>
+<p><strong>Pick up the teal block.</strong> Watch the policy select a target and learn a displacement. When the block moves, will the next command change? <a href="../35-vla-training-action/">简体中文</a> · <a href="../step-lab-en/">4D lessons</a> · <a href="../36-vla-pretraining-en/">Pre-training lab</a></p>
 </div>
 <div class="train-lab" data-training-action lang="en"></div>
 
@@ -4037,6 +4207,7 @@
 </table>
 <p>Authors divide these stages differently. Continued pre-training describes learning further from an existing checkpoint. Fine-tuning describes adapting existing weights. LoRA describes a parameter-efficient way to do so. Post-training can include supervised imitation or reinforcement learning.</p>
 <h3 id="pre-training-select-a-candidate">Pre-training · select a candidate<a class="headerlink" href="#pre-training-select-a-candidate" title="Permanent link">&para;</a></h3>
+<p><a href="../36-vla-pretraining-en/">Trace ten operations, then update 1,859 parameters →</a></p>
 <p>The toy task supplies two object candidates. For the instruction “teal block”, assign logit φ to teal and 0 to orange. With φ = 0, both have probability 0.5.</p>
 <ol>
 <li>Compute <code>P = 1 / (1 + exp(−φ))</code>. Teal is the labelled match.</li>
@@ -4223,13 +4394,13 @@
         
         
           
-          <a href="../33-il-action-generation/" class="md-footer__link md-footer__link--next" aria-label="下一页: ACT、DP 与 Flow 动作生成">
+          <a href="../36-vla-pretraining/" class="md-footer__link md-footer__link--next" aria-label="下一页: 拆开 VLA 预训练 · 4D 网络实验">
             <div class="md-footer__title">
               <span class="md-footer__direction">
                 下一页
               </span>
               <div class="md-ellipsis">
-                ACT、DP 与 Flow 动作生成
+                拆开 VLA 预训练 · 4D 网络实验
               </div>
             </div>
             <div class="md-footer__button md-icon">
@@ -4302,6 +4473,8 @@
         <script src="../javascripts/teaching-steps.js"></script>
       
         <script src="../javascripts/training-action.js"></script>
+      
+        <script src="../javascripts/pretraining.js"></script>
       
         <script src="../javascripts/learning-shell.js"></script>
       

@@ -79,6 +79,8 @@
     
       <link rel="stylesheet" href="../stylesheets/training-action.css">
     
+      <link rel="stylesheet" href="../stylesheets/pretraining.css">
+    
       <link rel="stylesheet" href="../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -1781,6 +1783,174 @@
     
   
     From training to robot actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../36-vla-pretraining/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    拆开 VLA 预训练 · 4D 网络实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../36-vla-pretraining-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VLA pre-training · 4D network lab
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../36-pretraining-methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    预训练算法精读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../36-pretraining-methods-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pre-training objectives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../36-pretraining-diagnostics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    预训练实验手册
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../36-pretraining-diagnostics-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pre-training diagnostics
   
 
     
@@ -3965,7 +4135,7 @@
 
 <h1 id="_1">从预训练到机器人动作<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h1>
 <div class="train-intro">
-<p><strong>任务 · 拿起青色方块。</strong> 点播放，看模型先学会选目标，再学移动距离。等方块突然移开，看看下一条动作会不会变。 <a href="../35-vla-training-action-en/">English</a> · <a href="../31-vla-concept-map/#axis-training">知识框架</a></p>
+<p><strong>任务 · 拿起青色方块。</strong> 点播放，看模型先学会选目标，再学移动距离。等方块突然移开，看看下一条动作会不会变。 <a href="../35-vla-training-action-en/">English</a> · <a href="../31-vla-concept-map/#axis-training">知识框架</a> · <a href="../36-vla-pretraining/">预训练拆解</a></p>
 </div>
 <div class="train-lab" data-training-action lang="zh-CN"></div>
 
@@ -4041,6 +4211,7 @@
 </table>
 <p>这是一种读论文的方法。<strong>中训练可选</strong>，有的作者把同样的工作归入预训练或后训练。持续预训练说明沿用已有权重继续学习；微调说明如何在已有权重上调整；LoRA 说明哪些新增参数参与更新。它们回答的问题不同。后训练既可用监督微调，也可用强化学习或人工纠错。</p>
 <h3 id="_3">预训练 · 为什么模型会选青色方块？<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<p><a href="../36-vla-pretraining/">跟着 10 步动画拆开网络，亲手更新 1,859 个参数 →</a></p>
 <p>把图文匹配缩成一次二选一。给定“青色方块”这条指令，青色候选的分数为 φ，橙色为 0。初始 φ = 0，两者概率各为 0.5。训练样本告诉我们青色是正确候选。</p>
 <ol>
 <li>用 sigmoid 把分数差变成概率，<code>P = 1 / (1 + exp(−φ))</code>。</li>
@@ -4338,6 +4509,8 @@
         <script src="../javascripts/teaching-steps.js"></script>
       
         <script src="../javascripts/training-action.js"></script>
+      
+        <script src="../javascripts/pretraining.js"></script>
       
         <script src="../javascripts/learning-shell.js"></script>
       

@@ -79,6 +79,8 @@
     
       <link rel="stylesheet" href="../stylesheets/training-action.css">
     
+      <link rel="stylesheet" href="../stylesheets/pretraining.css">
+    
       <link rel="stylesheet" href="../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -1621,6 +1623,174 @@
     
   
     From training to robot actions
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../36-vla-pretraining/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    拆开 VLA 预训练 · 4D 网络实验
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../36-vla-pretraining-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    VLA pre-training · 4D network lab
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../36-pretraining-methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    预训练算法精读
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../36-pretraining-methods-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pre-training objectives
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../36-pretraining-diagnostics/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    预训练实验手册
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../36-pretraining-diagnostics-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pre-training diagnostics
   
 
     
@@ -5360,7 +5530,7 @@
 <p><strong>对照两篇论文。</strong> <a href="https://arxiv.org/html/2611.08577v1#S3.SS2">MR0 §3.2</a> 的预训练已经学习离散动作。中训练保留主干并新建连续动作头，后续用成功示范微调，再比较不同纠错与策略改进方法。<a href="https://arxiv.org/html/2504.16054v1#S4">π₀.₅ 图 3 与 §IV</a> 只划分两个阶段，预训练学习离散动作，后训练加入连续动作专家。可见，同样是学习连续动作，阶段名称也可能不同。</p>
 <p><strong>“持续预训练”和“微调”怎样归类？</strong> 持续预训练（Continued pre-training）从已有权重出发，延续预训练目标，例如增加机器人领域的图文数据。微调（Fine-tuning）用新任务或新领域的数据调整已有模型，例如用本机抓取示范更新动作头。这些做法可以出现在不同阶段。只看到 LoRA，只能知道部分参数如何更新。后训练可以采用监督学习、纠正数据或强化学习。</p>
 <p><strong>分清三种变化。</strong> 离线训练时，示范动作提供监督，优化器更新参数。常规推理时固定参数，用最新图像、指令和机器人状态生成动作。执行时再把动作按约定解码为物理量，控制器跟踪目标。方块移动后，下一次观察能改变动作预测，模型权重可以保持不变。</p>
-<p><a href="../35-vla-training-action/">进入 4D 实验，逐步看参数更新、动作生成与夹爪运动 →</a></p>
+<p><a href="../35-vla-training-action/">进入 4D 实验，逐步看参数更新、动作生成与夹爪运动 →</a> · <a href="../36-vla-pretraining/">预训练拆解，检查每层的梯度和更新</a></p>
 <p><a id="learn-learning-signal" data-tree-en="Learning signals and trainable parameters"></a></p>
 <h3 id="82">8.2 学习信号不等于参数更新策略<a class="headerlink" href="#82" title="Permanent link">&para;</a></h3>
 <table>
@@ -5844,6 +6014,8 @@
         <script src="../javascripts/teaching-steps.js"></script>
       
         <script src="../javascripts/training-action.js"></script>
+      
+        <script src="../javascripts/pretraining.js"></script>
       
         <script src="../javascripts/learning-shell.js"></script>
       
