@@ -17,13 +17,13 @@
 
 **[打开在线横向学习树 →](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/index_cn/)**
 
-[九个方向的分步动画课](docs/step-lab.md) · [在线逐步播放](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/step-lab/) · [范式论文导读 · 108 篇](docs/paper-guide.md)
+[九个方向的分步动画课](docs/step-lab.md) · [打开 4D 动画课 · 旋转与时间轴](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/step-lab/) · [范式论文导读 · 108 篇](docs/paper-guide.md)
 
-![同一个方块，先看深度采样，再看全表面点云，最后移除一个三角面。](docs/assets/point-cloud-mesh.gif)
+[![把时间轴拖到 75%，观察夹爪与方块接触。拖动模型，可从任意角度查看。](docs/assets/grasp-preview.gif)](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/step-lab/)
 
-同一个方块，先看深度采样，再看全表面点云，最后移除一个三角面。
+把时间轴拖到 75%，观察夹爪与方块接触。拖动模型，可从任意角度查看。
 
-[点云](docs/knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md) · [三角网格](docs/knowledge-atlas/system-sensor-models/sensor-triangle-mesh/index.md) · [旋转方块做实验](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/knowledge-atlas/system-sensor-models/sensor-point-cloud/#geometry-cloud) · [运行算例](examples/point_cloud_mesh.py)
+[灵巧手](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/step-lab/#dex-filter-lag) · [机械臂](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/step-lab/#kinematics-planar-fk) · [点云](docs/knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md) · [三角网格](docs/knowledge-atlas/system-sensor-models/sensor-triangle-mesh/index.md) · [旋转方块做实验](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/knowledge-atlas/system-sensor-models/sensor-point-cloud/#geometry-cloud) · [运行算例](examples/point_cloud_mesh.py)
 
 运行 `python examples/point_cloud_mesh.py --samples 5 --hole`，观察 98 个表面采样点、8 个顶点和 11 个三角面。
 

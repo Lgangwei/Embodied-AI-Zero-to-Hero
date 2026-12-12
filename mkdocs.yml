@@ -111,8 +111,8 @@ nav:
   - "学习中心":
       - "学习首页": "index_cn.md"
       - "English home": "index.md"
-      - "九个方向的动画课": "step-lab.md"
-      - "Animated lessons": "step-lab-en.md"
+      - "4D 动画课": "step-lab.md"
+      - "4D lessons": "step-lab-en.md"
       - "范式论文导读": "paper-guide.md"
       - "Papers by concept": "paper-guide-en.md"
       - "从这里开始": "start-here-cn.md"

@@ -1,6 +1,6 @@
 /* A light reading surface with a consistent diagram scale across chapters. */
 .md-typeset :is(.worked-path,.motion-preview,.method-steps) [hidden] { display:none !important; }
-.worked-path,.motion-preview,.method-steps {
+.worked-path,.motion-preview,.method-steps,.spatial-hero {
   --rail-edge:#d5e1f2;
   --rail-bg:#f3f7fd;
   --rail-blue:#184fa8;
@@ -96,3 +96,119 @@
 .dock-modes button[aria-pressed=true] { background:var(--map-paper); border-radius:.27rem; color:var(--map-accent); box-shadow:0 .06rem .2rem #12284620; }
 .dock-diagram { display:block; margin:.62rem auto; width:100%; max-height:15.2rem; object-fit:contain; }
 .md-typeset .dock-start { display:block; margin:.58rem auto 0; text-align:center; color:var(--map-accent); }
+
+/* Spatial lessons share a single camera-independent playback timeline. */
+.md-typeset :is(.steps-panel,.spatial-hero) [hidden] { display:none !important; }
+.orbit {
+  color:#e6f2ff;
+  background:radial-gradient(ellipse at 50% 42%,#193753,#0a2038 62%,#061628);
+  font-variant-numeric:tabular-nums;
+}
+.orbit-toolbar,.orbit-views,.orbit-rail,.orbit-readings {display:flex; align-items:center;}
+.orbit-toolbar {
+  padding:.38rem .55rem; gap:.35rem; flex-wrap:wrap; background:#091d33cb;
+  border-bottom:1px solid #b1d5ff21;
+}
+.orbit-views {gap:.12rem;flex-wrap:wrap;}
+.orbit-badge {font:750 .72rem ui-monospace,monospace;letter-spacing:.06em;color:#59e8d7;}
+.orbit-toolbar button {
+  border:1px solid transparent; font-size:.64rem; letter-spacing:.01em; font-weight:550;
+  background:#c2e5ff0c; color:#c6dbf4; min-height:1.54rem; min-width:1.51rem;
+  cursor:pointer; line-height:1; border-radius:.33rem; padding:.2rem .4rem;
+}
+.orbit-toolbar :is(.orbit-in,.orbit-out) {font:500 .95rem/1 monospace;}
+.orbit-toolbar .orbit-mode {margin-left:auto;color:#61e4d8;background:#053936; border-color:#28756a;}
+.orbit-toolbar button:hover,.orbit-toolbar button:focus-visible {background:#264b6c;color:white;}
+.orbit-surface {
+  display:block; width:100%; aspect-ratio:1.63; height:auto;
+  touch-action:none; cursor:grab; outline-offset:-3px;
+}
+.orbit-surface:active {cursor:grabbing;}
+.orbit-surface:focus-visible {outline:2px solid #6fe8df;}
+.orbit-readings {
+  align-items:stretch; padding:.53rem .14rem; background:#07192e; border-top:1px solid #39516a77;
+}
+.orbit-readings span {
+  flex:1; min-width:0; display:flex; flex-direction:column;
+  padding:0 .3rem; text-align:center; line-height:1.4; justify-content:center;
+}
+.orbit-readings span+span {border-left:1px solid #304460;}
+.orbit-readings small {font-size:.64rem; color:#abc3de;}
+.orbit-readings b {font:600 .82rem/1.5 ui-monospace,monospace;}
+.orbit-note {display:block; color:var(--rail-note);font-size:.65rem; padding:.3rem .6rem 0;}
+.orbit-rail {gap:.58rem; padding:.42rem .62rem .04rem;}
+.orbit-stamp {font:650 .7rem/1 ui-monospace,monospace;min-width:3.9ch;color:var(--rail-blue);}
+.orbit-rate {
+  appearance:auto; min-height:1.5rem; background:var(--md-default-bg-color); color:var(--rail-blue);
+  border:1px solid var(--rail-edge); border-radius:.3rem; font:600 .66rem/1.4 system-ui; cursor:pointer;
+  padding:.12rem;
+}
+.orbit-time {
+  appearance:none; flex:1; min-width:0; cursor:pointer; height:1.46rem; margin:0;
+  background:linear-gradient(to right,#0a9b91 var(--played),var(--rail-edge) var(--played)) center / 100% .24rem no-repeat;
+}
+.orbit-time::-webkit-slider-thumb {
+  appearance:none; background:#08786f; width:.82rem; height:.82rem; border-radius:50%; border:2px solid #edfaff;
+  box-shadow:0 0 0 1px #0a8e83;
+}
+.orbit-time::-moz-range-thumb {background:#08786f;width:.76rem;height:.76rem;border-radius:50%;border:2px solid #edfaff;}
+.md-typeset .scene-lesson .spatial-hero {margin:0;}
+@media(min-width:54em) {
+  .md-typeset .scene-lesson .spatial-hero {grid-row:1/5;grid-column:2;}
+  .md-typeset section.scene-lesson.featured {grid-template-columns:minmax(0,1fr) minmax(0,1.95fr);}
+}
+@container(max-width:22rem) {
+  .orbit-toolbar {gap:.2rem;padding:.3rem;}
+  .orbit-toolbar button {padding:.18rem .25rem; min-width:1.22rem; font-size:.57rem;}
+  .orbit-readings b {font-size:.7rem;}
+  .orbit-readings small {font-size:.59rem;}
+  .orbit-surface {aspect-ratio:1.24;}
+}
+@container(max-width:17rem) {
+  .orbit-toolbar button {padding:.15rem .16rem;min-width:1.08rem;}
+  .orbit-toolbar .orbit-badge {display:none;}
+  .orbit-readings b {font-size:.63rem;}
+}
+@media print {
+  .orbit-toolbar,.orbit-rail,.orbit-note {display:none;}
+  .md-typeset .scene-caption li[hidden] {display:list-item!important;}
+}
+
+/* Reserve the WebGL frame before it enters view. This keeps deep links stable. */
+.orbit-loading {position:relative;pointer-events:none;}
+.orbit-loading .orbit-readings {min-height:3.15rem;}
+.orbit-loading + .steps-art + .orbit-note {
+  position:absolute; text-align:center; left:0; right:0; top:34%;color:#a7d9ff;
+}
+.orbit-keys {display:grid; gap:.2rem; margin-top:.67rem;}
+.orbit-key {
+  display:flex; gap:.5rem; align-items:center; text-align:left; cursor:pointer;
+  border-radius:.36rem; padding:.32rem .52rem; color:var(--study-muted);
+  font-size:.74rem; font-weight:550;
+}
+.orbit-key span {width:4.5ch;font:600 .68rem ui-monospace,monospace; color:var(--study-accent);}
+.orbit-key[aria-current=step],.orbit-key:hover {background:var(--study-panel);color:var(--study-accent);}
+.md-content__inner:has(.lesson-domains) > h1 {margin:0 .58rem .24rem 0;display:inline-block;font-size:1.52rem;}
+.md-content__inner:has(.lesson-domains) > h1 + p {display:inline-block;font-size:.77rem;}
+.md-content__inner:has(.lesson-domains) > h1 ~ p:nth-of-type(-n+3) {margin:.22rem 0; font-size:.8rem;}
+.md-content__inner:has(.lesson-domains) .study-toolbar-label {display:none;}
+.md-content__inner:has(.lesson-domains) .study-toolbar {padding:0; margin:.1rem 0; border:0;}
+.md-content__inner:has(.lesson-domains) .study-toolbar :is(button,select) {min-height:1.7rem;}
+.md-typeset section.scene-lesson.featured {margin-top:.62rem;}
+.md-typeset .scene-caption ol {margin-left:0;}
+@media(min-width:54em) {
+  .md-content__inner:has(.lesson-domains) .study-toolbar {float:right;}
+  .spatial-hero .orbit-surface {aspect-ratio:1.88;}
+  .md-typeset .scene-lesson.featured .scene-caption {align-self:start;}
+}
+@media(max-width:53.99em) {
+  .orbit-keys {display:flex; overflow-x:auto; margin:.3rem 0 .5rem;}
+  .orbit-key {flex:1; min-width:max-content; flex-direction:column;gap:.1rem; font-size:.65rem; padding:.28rem;}
+  .orbit-key span {text-align:center;}
+}
+@media(max-width:30em) {
+  .md-typeset .scene-lesson.featured .scene-caption {display:contents;}
+  .md-typeset section.scene-lesson.featured {display:flex;flex-direction:column;}
+  .md-typeset .scene-lesson.featured .scene-caption ol {order:1;}
+  .md-typeset .scene-lesson.featured > p:last-child {order:2;}
+}

@@ -22,7 +22,7 @@ hide:
 
 <div class="study-first" markdown="1">
 
-[开始第一课](knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md){ .md-button .md-button--primary } [动画课](step-lab.md) [点云与网格](knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md#geometry-cloud) [交互实验](learning-lab-cn.md) [选择学习起点](start-here-cn.md) [范式论文](paper-guide.md) [English](index.md)
+[开始第一课](knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md){ .md-button .md-button--primary } [4D 动画课](step-lab.md) [点云与网格](knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md#geometry-cloud) [交互实验](learning-lab-cn.md) [选择学习起点](start-here-cn.md) [范式论文](paper-guide.md) [English](index.md)
 
 </div>
 

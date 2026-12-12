@@ -664,6 +664,7 @@ def picture(atom: dict, page: Path) -> str:
     image = relative_link(page, ROOT / "docs/assets/point-cloud-mesh.gif")
     return "\n\n".join([
         '<a id="geometry-' + mode + '"></a>',
+        "[进入 4D 动画课，观察点云如何变成方块网格，再看夹爪闭合和抬升 →](../../../step-lab.md#scan-grasp)",
         f'<div class="geometry-lab" data-mode="{mode}"></div>',
         '<details class="cube-preview" open markdown="block">\n<summary>三种表示并排看 · 动图</summary>',
         f'![近面采样、全表面点云和可移除三角面的方块]({image})',
@@ -941,7 +942,7 @@ def outputs(graph, atoms, counts) -> dict[Path, str]:
         "---\nhide:\n  - toc\n---",
         "# 选择现在要学的知识点",
         f"<!-- {GENERATED_MARKER} -->",
-        "[原知识体系](../knowledge-system/README_CN.md) · [基础课程](../foundations/00-roadmap.md) · [交互实验室](../learning-lab-cn.md) · [九个方向的动画课](../step-lab.md) · [课后论文导读](../paper-guide.md)",
+        "[原知识体系](../knowledge-system/README_CN.md) · [基础课程](../foundations/00-roadmap.md) · [交互实验室](../learning-lab-cn.md) · [4D 动画课](../step-lab.md) · [课后论文导读](../paper-guide.md)",
         f"{len(nodes)} 章 · {len(atoms)} 个独立小节。每次只学一个概念：原理 → 算例 → 图 → 自测 → 读论文。也可以打开章节的完整讲义连续阅读。",
         "[第一次学？从 Python 开始](computing-python-numpy/index.md){ .md-button .md-button--primary } [先确定学习路线](../start-here-cn.md){ .md-button }",
         '<div class="study-filter" hidden><label for="study-find">搜索章节或关键词</label><input id="study-find" type="search" placeholder="例如：坐标、Transformer、摩擦" autocomplete="off"><p class="study-filter-status" role="status" aria-live="polite"></p></div>',

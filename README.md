@@ -17,13 +17,13 @@ A curriculum for learning, building, and evaluating robot systems, from mathemat
 
 **[Open the interactive learning map →](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/)**
 
-[Animated lessons in nine domains](docs/step-lab-en.md) · [Play step by step](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/step-lab-en/) · [Reading guide · 108 papers](docs/paper-guide-en.md)
+[Animated lessons in nine domains](docs/step-lab-en.md) · [Open 4D lessons · orbit and scrub](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/step-lab-en/) · [Reading guide · 108 papers](docs/paper-guide-en.md)
 
-![One cube, from depth samples to a surface point cloud and a mesh with a missing face.](docs/assets/point-cloud-mesh.gif)
+[![Scrub to 75% to inspect contact between the jaws and cube. Drag the scene to orbit.](docs/assets/grasp-preview.gif)](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/step-lab-en/)
 
-One cube, from depth samples to a surface point cloud and a mesh with a missing face.
+Scrub to 75% to inspect contact between the jaws and cube. Drag the scene to orbit.
 
-[Point cloud](docs/knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md) · [Triangle mesh](docs/knowledge-atlas/system-sensor-models/sensor-triangle-mesh/index.md) · [Rotate the cube](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/knowledge-atlas/system-sensor-models/sensor-point-cloud/#geometry-cloud) · [Run the example](examples/point_cloud_mesh.py)
+[Hand tracking](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/step-lab-en/#dex-filter-lag) · [Arm kinematics](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/step-lab-en/#kinematics-planar-fk) · [Point cloud](docs/knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md) · [Triangle mesh](docs/knowledge-atlas/system-sensor-models/sensor-triangle-mesh/index.md) · [Rotate the cube](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/knowledge-atlas/system-sensor-models/sensor-point-cloud/#geometry-cloud) · [Run the example](examples/point_cloud_mesh.py)
 
 Run `python examples/point_cloud_mesh.py --samples 5 --hole` to get 98 surface samples, 8 vertices and 11 triangles.
 

@@ -20,8 +20,8 @@
     ["绿色位置是 1+0.24=1.24 m。更新后的方差为 (1−0.8)×0.04=0.008 m²。", "The estimate moves to 1.24 m. The new variance is (1−0.8)×0.04=0.008 m²."]
   ],
   "episode-causal-alignment": [
-    ["圆点是采集，方框是到达。A 拍得晚，却也传得更慢。", "Dots indicate capture and squares indicate arrival. A is newer but slower to arrive."],
-    ["在 100 ms 的竖线处暂停。B 已在 95 ms 到达，A 要到 105 ms 才能使用。", "Pause at 100 ms. B arrived at 95 ms, but A is unavailable until 105 ms."],
+    ["圆点表示采集，方块表示到达。两帧传输都要 15 ms，A 晚拍了 10 ms，也晚到 10 ms。", "Dots mark capture and squares mark arrival. Both frames travel for 15 ms. A is captured and delivered 10 ms later than B."],
+    ["在 100 ms 的决策时刻暂停。B 已在 95 ms 到达，A 要到 105 ms 才能使用。", "Pause at the 100 ms deadline. B arrived at 95 ms, but A is unavailable until 105 ms."],
     ["这次决策只能用 B。离线训练如果选 A，模型就会依赖部署时还没有的信息。", "Choose B. Using A during training leaks information unavailable at decision time."]
   ],
   "nn-chain-rule": [
@@ -42,7 +42,7 @@
   "action-chunk-horizon": [
     ["模型一次预测 8 步，执行器只取前 2 步。先把预测长度和执行长度分开。", "The model predicts eight steps and the controller takes two. Keep these horizons separate."],
     ["同步执行时，先等待 100 ms，再走两个 50 ms 的控制周期，共 200 ms。", "Synchronous execution waits 100 ms and takes two 50 ms actions, totalling 200 ms."],
-    ["第二步开始时，观测已经过去 150 ms。只增加预测长度，保持计算耗时和执行步数不变，不会缩短周期。", "The observation is 150 ms old at the second action. More predictions alone do not shorten this cycle."]
+    ["第二步开始时，观测已经过去 150 ms。把预测长度从 8 加到 16，计算耗时和执行步数保持不变，周期仍为 200 ms。", "The observation is 150 ms old at the second action. Doubling the horizon from 8 to 16 with unchanged compute and execution times keeps the cycle at 200 ms."]
   ],
   "vla-action-decoding-contract": [
     ["0.5 是归一化输出。先找到训练时这个动作维度对应的物理尺度。", "The normalized value is 0.5. Retrieve the physical scale for this action channel."],

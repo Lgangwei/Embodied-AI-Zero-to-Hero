@@ -96,7 +96,7 @@ def map_controls(zh: bool) -> str:
 def home(graph: dict, zh: bool) -> str:
     branches = project_branches(graph, zh=zh)
     dataset = reader.map_data(branches, zh, _atoms())
-    classroom = "[动画课](step-lab.md)" if zh else "[Animations](step-lab-en.md)"
+    classroom = "[4D 动画课](step-lab.md)" if zh else "[4D lessons](step-lab-en.md)"
     paper_link = "[范式论文](paper-guide.md)" if zh else "[Paper guide](paper-guide-en.md)"
     counts = (len(graph["stages"]), len(graph["nodes"]), sum(len(c["links"]) for c in reader.readings().values()), reader.paper_count())
     labels = ("个阶段", "章", "个知识点", "篇范式论文") if zh else ("stages", "chapters", "concepts", "papers")
@@ -221,12 +221,15 @@ def readme_tree(graph: dict, zh: bool) -> str:
     classroom = "step-lab" if zh else "step-lab-en"
     rows.insert(-1, _github_link("九个方向的分步动画课" if zh else "Animated lessons in nine domains",
                                  f"docs/{classroom}.md") + " · " +
-                _github_link("在线逐步播放" if zh else "Play step by step", f"{PAGES_URL}{classroom}/") +
+                _github_link("打开 4D 动画课 · 旋转与时间轴" if zh else "Open 4D lessons · orbit and scrub", f"{PAGES_URL}{classroom}/") +
                 " · " + _github_link(label, paper_guide))
     base = "docs/knowledge-atlas/system-sensor-models/"
-    caption = ("同一个方块，先看深度采样，再看全表面点云，最后移除一个三角面。"
-               if zh else "One cube, from depth samples to a surface point cloud and a mesh with a missing face.")
+    caption = ("把时间轴拖到 75%，观察夹爪与方块接触。拖动模型，可从任意角度查看。"
+               if zh else "Scrub to 75% to inspect contact between the jaws and cube. Drag the scene to orbit.")
+    demo = f"{PAGES_URL}{classroom}/"
     links = [
+        _github_link("灵巧手" if zh else "Hand tracking", demo + "#dex-filter-lag"),
+        _github_link("机械臂" if zh else "Arm kinematics", demo + "#kinematics-planar-fk"),
         _github_link("点云" if zh else "Point cloud", base + "sensor-point-cloud/index.md"),
         _github_link("三角网格" if zh else "Triangle mesh", base + "sensor-triangle-mesh/index.md"),
         _github_link("旋转方块做实验" if zh else "Rotate the cube", PAGES_URL + base[5:] + "sensor-point-cloud/#geometry-cloud"),
@@ -234,7 +237,7 @@ def readme_tree(graph: dict, zh: bool) -> str:
     ]
     command = ("运行 `python examples/point_cloud_mesh.py --samples 5 --hole`，观察 98 个表面采样点、8 个顶点和 11 个三角面。"
                if zh else "Run `python examples/point_cloud_mesh.py --samples 5 --hole` to get 98 surface samples, 8 vertices and 11 triangles.")
-    rows.insert(-1, f"![{caption}](docs/assets/point-cloud-mesh.gif)\n\n{caption}\n\n" + " · ".join(links) + "\n\n" + command)
+    rows.insert(-1, f"[![{caption}](docs/assets/grasp-preview.gif)]({demo})\n\n{caption}\n\n" + " · ".join(links) + "\n\n" + command)
     stages = {r["id"]: r for r in learning_routes(zh)}
     for branch in project_branches(graph, zh=zh):
         guide = _guide_path(branch, zh).as_posix()

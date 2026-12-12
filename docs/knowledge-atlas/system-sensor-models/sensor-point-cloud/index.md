@@ -75,6 +75,8 @@ hide:
 
 <a id="geometry-cloud"></a>
 
+[进入 4D 动画课，观察点云如何变成方块网格，再看夹爪闭合和抬升 →](../../../step-lab.md#scan-grasp)
+
 <div class="geometry-lab" data-mode="cloud"></div>
 
 <details class="cube-preview" open markdown="block">
