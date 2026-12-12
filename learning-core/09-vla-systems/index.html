@@ -77,6 +77,8 @@
     
       <link rel="stylesheet" href="../../stylesheets/teaching-steps.css">
     
+      <link rel="stylesheet" href="../../stylesheets/training-action.css">
+    
       <link rel="stylesheet" href="../../stylesheets/learning-shell.css">
     
     <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
@@ -1742,6 +1744,62 @@
     
   
     Token 与 Attention 数值图解
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../35-vla-training-action/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    预训练、中训练、后训练与机器人动作
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../35-vla-training-action-en/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    From training to robot actions
   
 
     
@@ -3941,7 +3999,8 @@
 <p><strong>名词太多时先看：</strong> <a href="../../31-vla-concept-map/">VLA 十维概念地图</a>，再用<a href="../../32-vla-attention-lab/">Token 与 Attention 数值实验</a>区分参数、特征和注意力权重。</p>
 <p>上一章：<a href="../08-contact-retargeting/">接触、重定向与残差修正</a> · 返回：<a href="../">桥梁课目录</a> · <a href="../../01-what-is-vla/">VLA 学习入口</a></p>
 <p>先修：张量与 Transformer、模仿学习、生成式策略、坐标系和反馈控制。学完应能画出 VLA 的输入输出、手算动作反归一化与时间预算，并设计能揭示语言捷径的闭环实验。</p>
-<p><strong>更新于 2026-11-15。</strong> 本课用明确假设的教学机器人解释系统；具体模型的结构与公开状态见<a href="../../30-vla-research-guide/">一手来源研究导读</a>。教学数值不是某款机器人或论文的实测结果。</p>
+<p><a href="../../35-vla-training-action/">分步实验 · 预训练、中训练和后训练怎样影响机器人动作</a></p>
+<p><strong>更新于 2026-12-13。</strong> 本课用明确假设的教学机器人解释系统；具体模型的结构与公开状态见<a href="../../30-vla-research-guide/">一手来源研究导读</a>。教学数值不是某款机器人或论文的实测结果。</p>
 <p><img alt="VLA 的观测、条件编码、动作生成、执行与重新观测，以及训练和部署的信息边界" src="../assets/09-vla-systems.svg" /></p>
 <p><a id="learn-cup-task" data-tree-en="Red-cup task"></a></p>
 <h2 id="1">1. 先做一个任务：把红杯放到左侧托盘<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
@@ -4587,6 +4646,8 @@
         <script src="../../javascripts/step-scenes.js"></script>
       
         <script src="../../javascripts/teaching-steps.js"></script>
+      
+        <script src="../../javascripts/training-action.js"></script>
       
         <script src="../../javascripts/learning-shell.js"></script>
       
