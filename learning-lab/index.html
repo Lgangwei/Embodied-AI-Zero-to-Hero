@@ -63,7 +63,11 @@
     
       <link rel="stylesheet" href="../stylesheets/chunk-handoff-lab.css">
     
+      <link rel="stylesheet" href="../stylesheets/off-center-contact.css">
+    
       <link rel="stylesheet" href="../stylesheets/project-tree.css">
+    
+      <link rel="stylesheet" href="../stylesheets/study-map.css">
     
       <link rel="stylesheet" href="../stylesheets/learning-shell.css">
     
@@ -3823,7 +3827,7 @@
 <td>06 · Contact</td>
 <td>How much force can execute after adding a correction?</td>
 <td><a href="../learning-core/08-contact-retargeting/">Contact and retargeting lesson (Chinese)</a></td>
-<td>A friction-margin calculation and an actuator-limit comparison</td>
+<td>Compare actuator limits, then <a href="#learn-contact-off-center">check each finger with an off-center load</a></td>
 </tr>
 <tr>
 <td>07 · VLA</td>
@@ -4901,6 +4905,14 @@
 <p>At μ = 0 with positive mass, friction capacity is zero and this model has no finite required normal force. The exported requiredNormal field is null, with an explanation in the interface.</p>
 <p>The learner sets ΔN manually here. A learning experiment also needs observations, a base policy, a residual interface, an objective and held-out evaluation. Compare matching initial states and budgets, and retain failures. The <a href="../learning-core/08-contact-retargeting/">new lesson (Chinese)</a> develops that workflow.</p>
 </details>
+<p><a id="learn-contact-off-center" data-tree-en="Compare finger loads in an off-center grasp" data-tree-zh="偏心抓持的逐指摩擦余量"></a></p>
+<h3>Find the limiting finger in an off-center grasp</h3>
+
+<p><strong>Predict first.</strong> A weight slides to the right inside a box. The total weight stays the same. How much more must the right finger support? Keep the normal force at 2.30 N per finger. Compare the two upward arrows at the center and at 20 mm to either side.</p>
+<div data-off-center-contact data-lang="en"></div>
+
+<p><strong>Check by hand.</strong> The two point contacts are at the same height with equal opposing normal forces. The half-spacing is 40 mm. A 20 mm rightward shift gives <code>d/a = 20/40 = 0.5</code>. The 0.2 kg object weighs 1.962 N. Balancing moments about the left contact gives the right finger a share of <code>(1 + 0.5)/2 = 75%</code>, or 1.4715 N. The left needs 0.4905 N. With a static friction coefficient of 0.5, each limit is 1.15 N. The right margin is <strong>−0.3215 N</strong>, ruling out static balance even with a total margin of +0.338 N. At the center each finger needs only 0.981 N.</p>
+<p><strong>Try again.</strong> Keep the 20 mm rightward offset. Change the normal force from 2.94 to 2.95 N per finger and watch the right margin change sign. The theoretical minimum is <code>1.4715/0.5 = 2.943 N</code>. In this planar static model, squeezing harder increases the friction limit while the load split stays fixed. See the <a href="../learning-core/08-contact-retargeting/#learn-contact-off-center">derivation and self-check (Chinese)</a>.</p>
 <p><a id="vla-guide"></a></p>
 <h2 id="07-vla-explain-the-action-value-and-its-timing-together">07 · VLA: explain the action value and its timing together<a class="headerlink" href="#07-vla-explain-the-action-value-and-its-timing-together" title="Permanent link">&para;</a></h2>
 <p><strong>Model and units.</strong> This teaching contract maps a normalized scalar u in [-1,1] to an end-effector displacement in the robot base-frame +x direction. The training bounds l and h are in millimeters. They are normalization statistics for this example, not hardware limits. This scalar is neither a joint angle nor an absolute position.</p>
@@ -5199,6 +5211,10 @@
         <script src="../javascripts/il-action-lab.js"></script>
       
         <script src="../javascripts/chunk-handoff-lab.js"></script>
+      
+        <script src="../javascripts/off-center-contact.js"></script>
+      
+        <script src="../javascripts/study-map.js"></script>
       
         <script src="../javascripts/learning-shell.js"></script>
       

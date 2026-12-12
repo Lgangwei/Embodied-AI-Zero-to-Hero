@@ -248,6 +248,62 @@
     };
   }
 
+  const offCenterContactDefaults = Object.freeze({
+    massKg: .2,
+    frictionCoefficient: .5,
+    normalPerFingerN: 2.3,
+    halfSpacingM: .04,
+    centerOffsetM: .02,
+  });
+
+  /** Static planar pinch with contacts at x = ±halfSpacingM, at equal height.
+   * A positive centerOffsetM shifts the center of mass toward the right finger.
+   * Equal opposing normal forces cancel and exert no moment about the midpoint.
+   * The two upward friction forces must balance both weight and its moment.
+   * Each margin is available Coulomb friction minus the required force, in N.
+   */
+  function offCenterContact(params) {
+    const {
+      massKg, frictionCoefficient, normalPerFingerN, halfSpacingM, centerOffsetM,
+    } = options(params);
+    number("massKg", massKg, Number.MIN_VALUE, Number.MAX_VALUE);
+    number("frictionCoefficient", frictionCoefficient, 0, Number.MAX_VALUE);
+    number("normalPerFingerN", normalPerFingerN, 0, Number.MAX_VALUE);
+    number("halfSpacingM", halfSpacingM, Number.MIN_VALUE, Number.MAX_VALUE);
+    number("centerOffsetM", centerOffsetM, -halfSpacingM, halfSpacingM);
+
+    const weightN = massKg * 9.81;
+    const capacityPerFingerN = frictionCoefficient * normalPerFingerN;
+    const totalCapacityN = 2 * capacityPerFingerN;
+    if (!Number.isFinite(weightN) || !Number.isFinite(totalCapacityN)) {
+      throw new RangeError("Weight and total friction capacity must be finite.");
+    }
+
+    const offsetRatio = centerOffsetM / halfSpacingM;
+    const leftRequiredN = weightN * ((1 - offsetRatio) / 2);
+    const rightRequiredN = weightN * ((1 + offsetRatio) / 2);
+    const minimumNormalN = frictionCoefficient === 0
+      ? null : Math.max(leftRequiredN, rightRequiredN) / frictionCoefficient;
+    if (minimumNormalN !== null && !Number.isFinite(minimumNormalN)) {
+      throw new RangeError("Minimum normal force must be finite for positive friction.");
+    }
+    const totalMarginN = totalCapacityN - weightN;
+    const leftMarginN = capacityPerFingerN - leftRequiredN;
+    const rightMarginN = capacityPerFingerN - rightRequiredN;
+    const equilibrates = (supply, demand) => {
+      const tolerance = 64 * Number.EPSILON * Math.max(supply, demand);
+      return supply - demand >= -tolerance;
+    };
+
+    return {
+      weightN, capacityPerFingerN, leftRequiredN, rightRequiredN, totalMarginN,
+      leftMarginN, rightMarginN, minimumNormalN,
+      hasForceBalance: equilibrates(totalCapacityN, weightN),
+      hasStaticBalance: equilibrates(capacityPerFingerN, leftRequiredN)
+        && equilibrates(capacityPerFingerN, rightRequiredN),
+    };
+  }
+
   /** Two independent VLA teaching contracts, not a robot or latency benchmark.
    * The schedule is synchronous with fresh observations at each cycle start,
    * no sensing/transport overhead, overlap or inference-time compensation.
@@ -280,5 +336,8 @@
     };
   }
 
-  return Object.freeze({ formatNumber, frameTransform, armState, inverseArm, simulatePD, actionSchedule, wilsonInterval, contactBalance, vlaActionContract });
+  return Object.freeze({
+    formatNumber, frameTransform, armState, inverseArm, simulatePD, actionSchedule,
+    wilsonInterval, contactBalance, offCenterContact, offCenterContactDefaults, vlaActionContract,
+  });
 });

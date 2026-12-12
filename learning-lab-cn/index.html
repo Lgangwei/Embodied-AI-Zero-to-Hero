@@ -63,7 +63,11 @@
     
       <link rel="stylesheet" href="../stylesheets/chunk-handoff-lab.css">
     
+      <link rel="stylesheet" href="../stylesheets/off-center-contact.css">
+    
       <link rel="stylesheet" href="../stylesheets/project-tree.css">
+    
+      <link rel="stylesheet" href="../stylesheets/study-map.css">
     
       <link rel="stylesheet" href="../stylesheets/learning-shell.css">
     
@@ -3823,7 +3827,7 @@
 <td>06 · 接触</td>
 <td>增加修正量，执行器最终能提供多少力？</td>
 <td><a href="../learning-core/08-contact-retargeting/">接触、重定向与残差</a></td>
-<td>手算摩擦余量，并导出限幅对照</td>
+<td>导出限幅对照，再检查<a href="#learn-contact-off-center">偏心抓持的逐指余量</a></td>
 </tr>
 <tr>
 <td>07 · VLA</td>
@@ -4901,6 +4905,14 @@
 <p>μ = 0 且质量为正时，双指向上摩擦能力为零，本模型没有有限的所需法向力。导出字段 requiredNormal 为空值，界面显示无有限解，避免把除零结果作为有效读数。</p>
 <p>ΔN 在这里由学习者设定。学习实验还需定义观测、基础策略、残差接口、训练目标和留出评估，比较相同初始化与预算下的执行结果。完整学习任务见 <a href="../learning-core/08-contact-retargeting/">第 08 课</a>。</p>
 </details>
+<p><a id="learn-contact-off-center" data-tree-en="Compare finger loads in an off-center grasp" data-tree-zh="偏心抓持的逐指摩擦余量"></a></p>
+<h3>偏心抓持中哪一指先到摩擦边界</h3>
+
+<p><strong>先预测。</strong> 把盒内的砝码从中间移到右边，盒子总重不变。右手要多承担多少重量？把两指夹紧力固定为每指 2.30 N，在居中、右移 20 mm、左移 20 mm 三种位置间切换，观察两支向上的箭头。</p>
+<div data-off-center-contact data-lang="zh"></div>
+
+<p><strong>手算核对。</strong> 两个点接触等高，水平夹紧力相等。接触半间距为 40 mm，质心向右偏 20 mm 时，偏移比例为 <code>d/a = 20/40 = 0.5</code>。质量 0.2 kg 对应重量 1.962 N。右指需承担 <code>(1 + 0.5)/2 = 75%</code> 的重量，即 1.4715 N，左指需要 0.4905 N。取静摩擦系数 0.5，每指上限为 1.15 N。右指余量为 <strong>−0.3215 N</strong>，即便总余量仍为 +0.338 N，也无法静止平衡。质心居中时每指只需 0.981 N。</p>
+<p><strong>再试一次。</strong> 保持右移 20 mm，把每指夹紧力从 2.94 N 调到 2.95 N，观察右指余量如何变号。理论下限为 <code>1.4715/0.5 = 2.943 N</code>。在这个平面静力模型里，夹紧力改变的是摩擦上限，支撑重量的分配仍由质心位置决定。<a href="../learning-core/08-contact-retargeting/#learn-contact-off-center">查看推导和自测</a>。</p>
 <p><a id="vla-guide"></a></p>
 <h2 id="07-vla">07 · VLA：动作数字与时间预算必须一起解释<a class="headerlink" href="#07-vla" title="Permanent link">&para;</a></h2>
 <p><strong>模型与单位。</strong> 本实验展示一个教学末端增量通道：归一化 u 在 [-1,1]，训练物理范围为 l 到 h 毫米，动作沿机器人基座 +x。它不是关节角、绝对位置或真实 checkpoint 的通用输出。图中的“训练范围”是本例归一化统计，不能替代硬件限位。</p>
@@ -5199,6 +5211,10 @@
         <script src="../javascripts/il-action-lab.js"></script>
       
         <script src="../javascripts/chunk-handoff-lab.js"></script>
+      
+        <script src="../javascripts/off-center-contact.js"></script>
+      
+        <script src="../javascripts/study-map.js"></script>
       
         <script src="../javascripts/learning-shell.js"></script>
       

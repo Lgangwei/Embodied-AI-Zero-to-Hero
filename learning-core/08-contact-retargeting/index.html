@@ -63,7 +63,11 @@
     
       <link rel="stylesheet" href="../../stylesheets/chunk-handoff-lab.css">
     
+      <link rel="stylesheet" href="../../stylesheets/off-center-contact.css">
+    
       <link rel="stylesheet" href="../../stylesheets/project-tree.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/study-map.css">
     
       <link rel="stylesheet" href="../../stylesheets/learning-shell.css">
     
@@ -1153,6 +1157,62 @@
       
     </span>
   </a>
+  
+    <nav class="md-nav" aria-label="3. 手算双指静态持物">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 质心偏移时，两指如何分担重量
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1 质心偏移时，两指如何分担重量">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        联立竖直力与力矩平衡
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        手算一组总余量为正的偏载
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        改变质心并预测先到边界的手指
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -3633,6 +3693,62 @@
     </span>
   </a>
   
+    <nav class="md-nav" aria-label="3. 手算双指静态持物">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 质心偏移时，两指如何分担重量
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3.1 质心偏移时，两指如何分担重量">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        联立竖直力与力矩平衡
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        手算一组总余量为正的偏载
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        改变质心并预测先到边界的手指
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
 </li>
       
         <li class="md-nav__item">
@@ -3704,8 +3820,8 @@
 
 <h1 id="08">08 · 接触、重定向与残差修正<a class="headerlink" href="#08" title="Permanent link">&para;</a></h1>
 <p>上一章：<a href="../07-rl-evaluation/">强化学习与评估</a> · 返回：<a href="../">课程入口</a></p>
-<p>先修：坐标系、力与力矩、反馈控制、模仿学习。学完应能画出人手示范到机器人执行的链路，手算一个双指持物条件，并说明修正信号加在哪个变量上。</p>
-<p>本课与前沿阅读更新于 <strong>2026-11-14</strong>。论文映射依据公开摘要、作者页面及已注明的原始资料；教学模型使用下文明确给出的假设。</p>
+<p>先修：坐标系、力与力矩、反馈控制、模仿学习。学完应能画出人手示范到机器人执行的链路，手算居中和偏心两种双指持物条件，并说明修正信号加在哪个变量上。</p>
+<p>本课于 <strong>2026-12-12</strong> 补充偏心抓持实验，前沿阅读更新于 <strong>2026-11-14</strong>。论文映射依据公开摘要、作者页面及已注明的原始资料；教学模型使用下文明确给出的假设。</p>
 <p><img alt="双指接触的力平衡与基础命令、残差、限幅的计算顺序" src="../assets/08-contact-retargeting.svg" /></p>
 <p><a id="learn-demonstration-layers" data-tree-en="Four layers of a hand demonstration"></a></p>
 <h2 id="1">1. 把一条人手示范拆成四层<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
@@ -3881,6 +3997,53 @@
 
 </details>
 
+<p><a id="learn-contact-off-center" data-tree-en="Off-center grasp and per-finger feasibility"></a></p>
+<h3 id="31">3.1 质心偏移时，两指如何分担重量<a class="headerlink" href="#31" title="Permanent link">&para;</a></h3>
+<p>想象双手抬起一个盒子，盒内的砝码向右移动。盒子的重量不变，右手需要承担更大的竖直支撑力。双指夹持也会出现这种偏载。沿用上一节的刚体和平面静态假设，把左右接触放在同一高度，横坐标分别为 <code>−a</code> 和 <code>+a</code>，其中 <code>a &gt; 0</code> 是接触点半间距。质心水平坐标 <code>d</code> 位于两指之间，向右为正。两指仍提供大小相等、方向相反的水平法向力 <code>N</code>。</p>
+<p><a id="learn-contact-off-center-balance" data-tree-en="Derive load sharing from force and moment balance"></a></p>
+<h4 id="_1">联立竖直力与力矩平衡<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h4>
+<ol>
+<li><strong>竖直力。</strong> 左、右接触对物体的向上静摩擦分别为 <code>f_L</code> 和 <code>f_R</code>，所以 <code>f_L + f_R = W</code>，其中 <code>W = mg</code>。</li>
+<li><strong>力矩。</strong> 以左接触点为参考，两个水平法向力的作用线通过参考点，左侧摩擦力的力臂也为零。右侧摩擦力和重力的力臂分别为 <code>2a</code> 和 <code>a + d</code>，因此 <code>2a f_R = (a + d)W</code>。</li>
+<li><strong>逐指检查。</strong> 代入得 <code>f_R = W(1 + d/a)/2</code>，<code>f_L = W(1 − d/a)/2</code>。分别检查 <code>f_L ≤ μN</code> 和 <code>f_R ≤ μN</code>。即使 <code>2μN ≥ W</code>，偏载较重的那一指仍可能超过它的局部上限。</li>
+</ol>
+<p><code>d/a</code> 无量纲，力矩计算中的长度统一用米，力矩单位为 N·m。法向力固定时，每指余量为 <code>μN − f_i</code>。较小的那一项决定本模型离摩擦边界有多远。余量为零时恰好达到该接触的静摩擦极限。接触力与力矩的通用关系见 <a href="https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-1-friction/">Modern Robotics §12.2.1</a>。</p>
+<p><a id="learn-contact-off-center-example" data-tree-en="Worked example with one overloaded finger"></a></p>
+<h4 id="_2">手算一组总余量为正的偏载<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h4>
+<p>设 <code>a = 0.04 m</code>、<code>m = 0.2 kg</code>、<code>μ = 0.5</code>、每指 <code>N = 2.3 N</code>。重量为 1.962 N，每指静摩擦上限为 1.150 N，双指总上限减去重量为 +0.338 N。</p>
+<table>
+<thead>
+<tr>
+<th>质心位置</th>
+<th style="text-align: right;">左指所需向上摩擦</th>
+<th style="text-align: right;">右指所需向上摩擦</th>
+<th style="text-align: right;">较小的逐指余量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>居中，<code>d = 0</code></td>
+<td style="text-align: right;">0.9810 N</td>
+<td style="text-align: right;">0.9810 N</td>
+<td style="text-align: right;">+0.1690 N</td>
+</tr>
+<tr>
+<td>向右偏 2 cm，<code>d/a = 0.5</code></td>
+<td style="text-align: right;">0.4905 N</td>
+<td style="text-align: right;">1.4715 N</td>
+<td style="text-align: right;">−0.3215 N，右指超限</td>
+</tr>
+</tbody>
+</table>
+<p>也可以用实验图里的中点验算。以逆时针为正，重力产生的力矩为 <code>−0.02 × 1.962 = −0.03924 N·m</code>，两侧所需摩擦力对应的合力矩为 <code>0.04 × (1.4715 − 0.4905) = +0.03924 N·m</code>。两项正好抵消。</p>
+<p>右偏时，右指承担 <code>(1 + 0.5)/2 = 0.75</code> 倍重量。左右需求合计仍为 1.962 N，但右指单独无法提供 1.4715 N。若保持这组接触位置和相同的双指法向力，所需单指法向力至少为 <code>1.4715/0.5 = 2.943 N</code>。这个下界对应给定重力和接触的平面静态可行性。实际执行仍涉及接触能否建立、物体形变与扰动。</p>
+<p><a id="learn-contact-off-center-self-test" data-tree-en="Experiment and self-check for center-of-mass offset"></a></p>
+<h4 id="_3">改变质心并预测先到边界的手指<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h4>
+<p>在<a href="../../learning-lab-cn/#learn-contact-off-center">偏心抓持实验</a>依次选择 <code>d/a = 0</code>、<code>+0.5</code>、<code>−0.5</code>，同时记录总余量和两指各自的摩擦余量。每次调整前先预测哪一指的余量最小。</p>
+<details>
+<summary>质心从向右偏 2 cm 改成向左偏 2 cm，其余条件相同。哪一指会超过上限？</summary>
+<p>左、右摩擦需求交换。左指现在需要 1.4715 N，超过 1.150 N 上限。总余量仍是 +0.338 N，最小逐指余量仍是 −0.3215 N。记录重定向结果时，除了指尖与目标点的误差，也可以记录接触点相对质心的位置，再检查每个接触是否满足受力条件。</p>
+</details>
 <p><a id="learn-residual-correction" data-tree-en="Residual correction and action units"></a></p>
 <h2 id="4">4. 残差的作用对象与单位<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
 <p>残差修正需要一个基础输出和一个定义明确的修正量。若基础动作采用关节位置，修正量应采用相容的关节位置单位。若基础输出为关节力矩，修正量应采用相同力矩单位。本课的修正对象是<strong>单指法向力命令</strong>。</p>
@@ -4177,6 +4340,10 @@
         <script src="../../javascripts/il-action-lab.js"></script>
       
         <script src="../../javascripts/chunk-handoff-lab.js"></script>
+      
+        <script src="../../javascripts/off-center-contact.js"></script>
+      
+        <script src="../../javascripts/study-map.js"></script>
       
         <script src="../../javascripts/learning-shell.js"></script>
       
