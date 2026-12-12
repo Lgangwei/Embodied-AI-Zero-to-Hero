@@ -4,6 +4,16 @@
 
 [Back to repository home](../../README.md) · [Interactive learning map](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/#stage-5)
 
+**How much evidence is behind an 80% success rate?**
+
+Prerequisite · Define one independent trial and its success criterion.
+
+Quantify sampling uncertainty and check whether the trials cover deployment conditions.
+
+[Compare two trial sets](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/learning-lab/#evaluation)
+
+**Self-check**　Compare the 95% Wilson interval widths for 8/10 and 80/100. Name one more scenario to test.
+
 <a id="section-eval-task-metrics"></a>
 
 ## Task metrics and failure taxonomies

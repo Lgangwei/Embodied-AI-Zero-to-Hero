@@ -178,7 +178,25 @@
 
 - [Normal and tangential contact forces](../learning-core/08-contact-retargeting.md#learn-contact-force)
 
-- [Two-finger holding calculation](../learning-core/08-contact-retargeting.md#learn-two-finger-balance)
+<details>
+<summary>Two-finger holding calculation</summary>
+
+- [Read the full text](../learning-core/08-contact-retargeting.md#learn-two-finger-balance)
+
+<details>
+<summary>Off-center grasp and per-finger feasibility</summary>
+
+- [Read the full text](../learning-core/08-contact-retargeting.md#learn-contact-off-center)
+
+- [Derive load sharing from force and moment balance](../learning-core/08-contact-retargeting.md#learn-contact-off-center-balance)
+
+- [Worked example with one overloaded finger](../learning-core/08-contact-retargeting.md#learn-contact-off-center-example)
+
+- [Experiment and self-check for center-of-mass offset](../learning-core/08-contact-retargeting.md#learn-contact-off-center-self-test)
+
+</details>
+
+</details>
 
 - [Residual correction and action units](../learning-core/08-contact-retargeting.md#learn-residual-correction)
 
@@ -310,6 +328,8 @@
 - [Predict, operate, explain, transfer](../learning-lab.md#learn-contact-practice)
 
 - [Self-check and explanation](../learning-lab.md#learn-contact-self-check)
+
+- [Compare finger loads in an off-center grasp](../learning-lab.md#learn-contact-off-center)
 
 </details>
 

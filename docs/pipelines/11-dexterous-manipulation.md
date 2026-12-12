@@ -108,6 +108,8 @@ $$
 
 **读图约定：** 图为二维截面，所有箭头表示“手指对物体的力”，法向从接触点指向物体内侧，切向与法向垂直。绿色和紫色箭头是分量；受摩擦锥约束的是二者的合力，不是要求切向分量自身在锥内。图未画出重力，也不凭两个接触证明三维力闭合。参见 [Modern Robotics：摩擦锥](https://modernrobotics.northwestern.edu/nu-gm-book-resource/12-2-1-friction/)。
 
+[质心偏移交互实验](../learning-lab-cn.md#learn-contact-off-center)把这个检查具体化。保持接触位置和摩擦能力不变，移动负载质心，再比较哪一指先达到摩擦上限。[English lab](../learning-lab.md#learn-contact-off-center)。
+
 - **Form closure：** 仅依靠几何约束即可阻止物体任意微小运动。
 - **Force closure：** 允许接触力在摩擦锥内变化，并能抵抗任意方向的小扰动 wrench。
 - **Grasp quality：** 常见解析指标包括最小奇异值、wrench-space 余量与 Ferrari–Canny $\epsilon$；它们是代理指标，不能替代动态抬升与扰动测试。

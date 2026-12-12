@@ -35,7 +35,7 @@ Before the interactive script loads, open a worked example:
 | 03 · Control | Why is a larger gain not always better? | [Control foundations](foundations/08-control-basics.md) | Separate gain, delay, and saturation experiments |
 | 04 · Timing | Why predict 16 actions but execute only 4? | [VLA Zero to One](specializations/vla-zero-to-one.md) | A timestamped observation–inference–action timeline |
 | 05 · Evaluation | Are two 80% success rates equally convincing? | [Evaluation and reproducibility](foundations/14-evaluation-and-reproducibility.md) | A denominator, interval, and sampling assumptions |
-| 06 · Contact | How much force can execute after adding a correction? | [Contact and retargeting lesson (Chinese)](learning-core/08-contact-retargeting.md) | A friction-margin calculation and an actuator-limit comparison |
+| 06 · Contact | How much force can execute after adding a correction? | [Contact and retargeting lesson (Chinese)](learning-core/08-contact-retargeting.md) | Compare actuator limits, then [check each finger with an off-center load](#learn-contact-off-center) |
 | 07 · VLA | What physical action does 0.5 mean, and how old is its observation? | [VLA systems (Chinese)](learning-core/09-vla-systems.md) | An action contract, a timing calculation and a parameter export |
 
 Clicks and checkpoint answers are not proficiency certificates. Transfer tasks require calculations, code, configurations, and explanations under the repository's [evidence-based assessment](assessment.md).
@@ -266,6 +266,18 @@ At μ = 0 with positive mass, friction capacity is zero and this model has no fi
 The learner sets ΔN manually here. A learning experiment also needs observations, a base policy, a residual interface, an objective and held-out evaluation. Compare matching initial states and budgets, and retain failures. The [new lesson (Chinese)](learning-core/08-contact-retargeting.md) develops that workflow.
 
 </details>
+
+<a id="learn-contact-off-center" data-tree-en="Compare finger loads in an off-center grasp" data-tree-zh="偏心抓持的逐指摩擦余量"></a>
+
+<h3>Find the limiting finger in an off-center grasp</h3>
+
+**Predict first.** A weight slides to the right inside a box. The total weight stays the same. How much more must the right finger support? Keep the normal force at 2.30 N per finger. Compare the two upward arrows at the center and at 20 mm to either side.
+
+<div data-off-center-contact data-lang="en"></div>
+
+**Check by hand.** The two point contacts are at the same height with equal opposing normal forces. The half-spacing is 40 mm. A 20 mm rightward shift gives `d/a = 20/40 = 0.5`. The 0.2 kg object weighs 1.962 N. Balancing moments about the left contact gives the right finger a share of `(1 + 0.5)/2 = 75%`, or 1.4715 N. The left needs 0.4905 N. With a static friction coefficient of 0.5, each limit is 1.15 N. The right margin is **−0.3215 N**, ruling out static balance even with a total margin of +0.338 N. At the center each finger needs only 0.981 N.
+
+**Try again.** Keep the 20 mm rightward offset. Change the normal force from 2.94 to 2.95 N per finger and watch the right margin change sign. The theoretical minimum is `1.4715/0.5 = 2.943 N`. In this planar static model, squeezing harder increases the friction limit while the load split stays fixed. See the [derivation and self-check (Chinese)](learning-core/08-contact-retargeting.md#learn-contact-off-center).
 
 <a id="vla-guide"></a>
 

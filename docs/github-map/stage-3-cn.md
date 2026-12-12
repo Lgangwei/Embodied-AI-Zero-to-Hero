@@ -4,6 +4,16 @@
 
 [返回项目首页](../../README_CN.md) · [在线横向学习树](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/index_cn/#stage-3)
 
+**生成一段抓杯动作，机器人就动了吗？**
+
+先修 · 能从一条示范中分辨观测和动作。
+
+区分 ACT 的分块预测、扩散策略的去噪和流匹配的向量场积分。
+
+[ACT、DP 与流匹配](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/33-il-action-generation/#learn-action-practice-animation)
+
+**自测**　用三种方法各生成一次，记录按下执行前的已执行步数，再标出第一个执行动作。
+
 <a id="section-sim-task-randomization"></a>
 
 ## 任务定义、复位、扰动与随机化

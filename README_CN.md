@@ -32,6 +32,12 @@
 <details>
 <summary>L0 入门与工具</summary>
 
+**三行两列的关节记录，哪一维是时间？**
+
+[张量的轴与形状](docs/knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md) → [从表格取出关节轨迹](docs/knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md#lesson-self-check)
+
+**自测**　写出第一个关节的 3 个读数，再核对两个关节的均值是否为 1 和 2 rad。
+
 - [本分支完整目录](docs/github-map/stage-0-cn.md)
 - [Python、NumPy 与张量形状](docs/github-map/stage-0-cn.md#section-computing-python-numpy)
 - [接口、配置与测试](docs/github-map/stage-0-cn.md#section-computing-software-contracts)
@@ -41,6 +47,12 @@
 
 <details>
 <summary>L1 数学模型</summary>
+
+**相机看到的点，在世界坐标系里在哪儿？**
+
+[坐标变换的方向](docs/knowledge-atlas/robot-coordinate-frames/frames-direction-contract/index.md) → [旋转与平移](docs/learning-lab-cn.md#frames)
+
+**自测**　用默认的 90° 旋转和平移算出世界坐标，再还原局部点 (1, 0) m。
 
 - [本分支完整目录](docs/github-map/stage-1-cn.md)
 - [线性代数与最小二乘](docs/github-map/stage-1-cn.md#section-math-linear-algebra)
@@ -54,6 +66,12 @@
 
 <details>
 <summary>L2 机器人闭环</summary>
+
+**控制器请求 16 N，为什么只施加了 10 N？**
+
+[执行器饱和](docs/knowledge-atlas/system-feedback-control/control-actuator-saturation/index.md) → [调整增益与延迟](docs/learning-lab-cn.md#control)
+
+**自测**　在实验默认值下算出初始请求力和实际力，只将延迟改为 100 ms，再比较超调量。
 
 - [本分支完整目录](docs/github-map/stage-2-cn.md)
 - [正运动学、Jacobian 与 IK](docs/github-map/stage-2-cn.md#section-robot-kinematics)
@@ -74,6 +92,12 @@
 <details>
 <summary>L3 数据与学习</summary>
 
+**生成一段抓杯动作，机器人就动了吗？**
+
+[动作分块与执行长度](docs/knowledge-atlas/learning-action-representations/action-chunk-horizon/index.md) → [ACT、DP 与流匹配](docs/33-il-action-generation.md#learn-action-practice-animation)
+
+**自测**　用三种方法各生成一次，记录按下执行前的已执行步数，再标出第一个执行动作。
+
 - [本分支完整目录](docs/github-map/stage-3-cn.md)
 - [任务定义、复位、扰动与随机化](docs/github-map/stage-3-cn.md#section-sim-task-randomization)
 - [Episode 协议与多模态对齐](docs/github-map/stage-3-cn.md#section-data-episode-schema)
@@ -93,6 +117,12 @@
 <details>
 <summary>L4 任务智能</summary>
 
+**灵巧手指尖对齐了，杯子为什么还会滑？**
+
+[灵巧手重定向目标](docs/knowledge-atlas/task-dexterity-teleoperation/dex-retarget-objective/index.md) → [偏心抓持实验](docs/learning-lab-cn.md#learn-contact-off-center)
+
+**自测**　保持默认夹力，将质心偏移设为 0、+20、−20 mm，记录两指的余量，指出哪一指超限。
+
 - [本分支完整目录](docs/github-map/stage-4-cn.md)
 - [跨本体适配与机器人基础模型](docs/github-map/stage-4-cn.md#section-learning-cross-embodiment)
 - [任务与运动组合](docs/github-map/stage-4-cn.md#section-planning-task-and-motion)
@@ -106,6 +136,12 @@
 
 <details>
 <summary>L5 证据与部署</summary>
+
+**同样是 80% 成功率，证据有多强？**
+
+[成功率与 Wilson 区间](docs/knowledge-atlas/eval-statistics-ablations/statistics-wilson-interval/index.md) → [比较两组试验](docs/learning-lab-cn.md#evaluation)
+
+**自测**　比较 8/10 和 80/100 的 95% Wilson 区间宽度，举出一个还需实测的场景。
 
 - [本分支完整目录](docs/github-map/stage-5-cn.md)
 - [任务指标与失败分类](docs/github-map/stage-5-cn.md#section-eval-task-metrics)

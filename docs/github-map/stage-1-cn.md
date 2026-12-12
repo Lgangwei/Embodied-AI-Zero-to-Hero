@@ -4,6 +4,16 @@
 
 [返回项目首页](../../README_CN.md) · [在线横向学习树](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/index_cn/#stage-1)
 
+**相机看到的点，在世界坐标系里在哪儿？**
+
+先修 · 会做二维向量加法。
+
+把传感器坐标变到世界坐标，再用逆变换检验方向。
+
+[旋转与平移](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/learning-lab-cn/#frames)
+
+**自测**　用默认的 90° 旋转和平移算出世界坐标，再还原局部点 (1, 0) m。
+
 <a id="section-math-linear-algebra"></a>
 
 ## 线性代数与最小二乘

@@ -178,7 +178,25 @@
 
 - [接触力先从法向与切向分量学起](../learning-core/08-contact-retargeting.md#learn-contact-force)
 
-- [手算双指静态持物](../learning-core/08-contact-retargeting.md#learn-two-finger-balance)
+<details>
+<summary>手算双指静态持物</summary>
+
+- [阅读全文](../learning-core/08-contact-retargeting.md#learn-two-finger-balance)
+
+<details>
+<summary>质心偏移时，两指如何分担重量</summary>
+
+- [阅读全文](../learning-core/08-contact-retargeting.md#learn-contact-off-center)
+
+- [联立竖直力与力矩平衡](../learning-core/08-contact-retargeting.md#learn-contact-off-center-balance)
+
+- [手算一组总余量为正的偏载](../learning-core/08-contact-retargeting.md#learn-contact-off-center-example)
+
+- [改变质心并预测先到边界的手指](../learning-core/08-contact-retargeting.md#learn-contact-off-center-self-test)
+
+</details>
+
+</details>
 
 - [残差的作用对象与单位](../learning-core/08-contact-retargeting.md#learn-residual-correction)
 
@@ -310,6 +328,8 @@
 - [预测、操作、解释、迁移](../learning-lab-cn.md#learn-contact-practice)
 
 - [自测及解析](../learning-lab-cn.md#learn-contact-self-check)
+
+- [偏心抓持的逐指摩擦余量](../learning-lab-cn.md#learn-contact-off-center)
 
 </details>
 

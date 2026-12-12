@@ -32,6 +32,12 @@ Expand a branch here to jump to its chapters or experiments on GitHub.
 <details>
 <summary>L0 Orientation and tools</summary>
 
+**Which axis in a 3 × 2 joint log represents time?**
+
+[Tensor axes and shape (Chinese)](docs/knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md) → [Extract a joint trajectory (Chinese)](docs/knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md#lesson-self-check)
+
+**Check yourself**　List the three readings of joint 1. Check that the joint means are 1 and 2 rad.
+
 - [Full branch outline](docs/github-map/stage-0.md)
 - [Python, NumPy, and tensor shapes](docs/github-map/stage-0.md#section-computing-python-numpy)
 - [Interfaces, configuration, and tests](docs/github-map/stage-0.md#section-computing-software-contracts)
@@ -41,6 +47,12 @@ Expand a branch here to jump to its chapters or experiments on GitHub.
 
 <details>
 <summary>L1 Mathematical models</summary>
+
+**Where is a camera point in the world frame?**
+
+[Transform direction (Chinese)](docs/knowledge-atlas/robot-coordinate-frames/frames-direction-contract/index.md) → [Rotate and translate](docs/learning-lab.md#frames)
+
+**Check yourself**　Use the default 90° rotation and translation. Compute the world point, then recover (1, 0) m.
 
 - [Full branch outline](docs/github-map/stage-1.md)
 - [Linear algebra and least squares](docs/github-map/stage-1.md#section-math-linear-algebra)
@@ -54,6 +66,12 @@ Expand a branch here to jump to its chapters or experiments on GitHub.
 
 <details>
 <summary>L2 Robot closed loop</summary>
+
+**Why does a 16 N command deliver only 10 N?**
+
+[Actuator saturation (Chinese)](docs/knowledge-atlas/system-feedback-control/control-actuator-saturation/index.md) → [Adjust gain and delay](docs/learning-lab.md#control)
+
+**Check yourself**　Calculate both initial forces at the lab defaults. Change only the delay to 100 ms and compare overshoot.
 
 - [Full branch outline](docs/github-map/stage-2.md)
 - [Forward kinematics, Jacobians, and IK](docs/github-map/stage-2.md#section-robot-kinematics)
@@ -74,6 +92,12 @@ Expand a branch here to jump to its chapters or experiments on GitHub.
 <details>
 <summary>L3 Data and learning</summary>
 
+**Does the robot move while a grasp is being generated?**
+
+[Action chunks and execution (Chinese)](docs/knowledge-atlas/learning-action-representations/action-chunk-horizon/index.md) → [ACT, DP and flow matching (Chinese)](docs/33-il-action-generation.md#learn-action-practice-animation)
+
+**Check yourself**　Run each generator once. Record how many steps ran during generation, then identify the first executed action.
+
 - [Full branch outline](docs/github-map/stage-3.md)
 - [Task definition, reset, perturbation, and randomization](docs/github-map/stage-3.md#section-sim-task-randomization)
 - [Episode schema and multimodal alignment](docs/github-map/stage-3.md#section-data-episode-schema)
@@ -93,6 +117,12 @@ Expand a branch here to jump to its chapters or experiments on GitHub.
 <details>
 <summary>L4 Task intelligence</summary>
 
+**Why can a cup slip even when the fingertips line up?**
+
+[Hand retargeting objectives (Chinese)](docs/knowledge-atlas/task-dexterity-teleoperation/dex-retarget-objective/index.md) → [Test an off-center grasp](docs/learning-lab.md#learn-contact-off-center)
+
+**Check yourself**　Keep the default grip force. Record both margins at offsets of 0, +20 and −20 mm and flag any overload.
+
 - [Full branch outline](docs/github-map/stage-4.md)
 - [Cross-embodiment adaptation and robot foundation models](docs/github-map/stage-4.md#section-learning-cross-embodiment)
 - [Task and motion composition](docs/github-map/stage-4.md#section-planning-task-and-motion)
@@ -106,6 +136,12 @@ Expand a branch here to jump to its chapters or experiments on GitHub.
 
 <details>
 <summary>L5 Evidence and deployment</summary>
+
+**How much evidence is behind an 80% success rate?**
+
+[Wilson intervals (Chinese)](docs/knowledge-atlas/eval-statistics-ablations/statistics-wilson-interval/index.md) → [Compare two trial sets](docs/learning-lab.md#evaluation)
+
+**Check yourself**　Compare the 95% Wilson interval widths for 8/10 and 80/100. Name one more scenario to test.
 
 - [Full branch outline](docs/github-map/stage-5.md)
 - [Task metrics and failure taxonomies](docs/github-map/stage-5.md#section-eval-task-metrics)

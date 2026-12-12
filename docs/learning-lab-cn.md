@@ -35,7 +35,7 @@
 | 03 · 反馈控制 | 更大的增益为什么不一定更好？ | [控制基础](foundations/08-control-basics.md) | 对比增益、延迟与饱和的独立影响 |
 | 04 · 动作时序 | 预测了 16 步，为什么只执行 4 步？ | [VLA 从零到一](specializations/vla-zero-to-one-cn.md) | 画出观测、推理、执行的真实时间线 |
 | 05 · 评估 | 同为 80% 成功率，证据强度相同吗？ | [评估与可复现性](foundations/14-evaluation-and-reproducibility.md) | 报告分母、区间和采样假设 |
-| 06 · 接触 | 增加修正量，执行器最终能提供多少力？ | [接触、重定向与残差](learning-core/08-contact-retargeting.md) | 手算摩擦余量，并导出限幅对照 |
+| 06 · 接触 | 增加修正量，执行器最终能提供多少力？ | [接触、重定向与残差](learning-core/08-contact-retargeting.md) | 导出限幅对照，再检查[偏心抓持的逐指余量](#learn-contact-off-center) |
 | 07 · VLA | 同一个 0.5 代表多少毫米？推理等待如何影响观测年龄？ | [VLA 系统](learning-core/09-vla-systems.md) | 动作合同、手算时间预算与参数导出 |
 
 点击或完成自测不等于掌握课程。迁移任务需要留下计算、代码、实验配置与解释，沿用仓库的[证据评估规则](assessment-cn.md)。
@@ -266,6 +266,18 @@ $$
 ΔN 在这里由学习者设定。学习实验还需定义观测、基础策略、残差接口、训练目标和留出评估，比较相同初始化与预算下的执行结果。完整学习任务见 [第 08 课](learning-core/08-contact-retargeting.md)。
 
 </details>
+
+<a id="learn-contact-off-center" data-tree-en="Compare finger loads in an off-center grasp" data-tree-zh="偏心抓持的逐指摩擦余量"></a>
+
+<h3>偏心抓持中哪一指先到摩擦边界</h3>
+
+**先预测。** 把盒内的砝码从中间移到右边，盒子总重不变。右手要多承担多少重量？把两指夹紧力固定为每指 2.30 N，在居中、右移 20 mm、左移 20 mm 三种位置间切换，观察两支向上的箭头。
+
+<div data-off-center-contact data-lang="zh"></div>
+
+**手算核对。** 两个点接触等高，水平夹紧力相等。接触半间距为 40 mm，质心向右偏 20 mm 时，偏移比例为 `d/a = 20/40 = 0.5`。质量 0.2 kg 对应重量 1.962 N。右指需承担 `(1 + 0.5)/2 = 75%` 的重量，即 1.4715 N，左指需要 0.4905 N。取静摩擦系数 0.5，每指上限为 1.15 N。右指余量为 **−0.3215 N**，即便总余量仍为 +0.338 N，也无法静止平衡。质心居中时每指只需 0.981 N。
+
+**再试一次。** 保持右移 20 mm，把每指夹紧力从 2.94 N 调到 2.95 N，观察右指余量如何变号。理论下限为 `1.4715/0.5 = 2.943 N`。在这个平面静力模型里，夹紧力改变的是摩擦上限，支撑重量的分配仍由质心位置决定。[查看推导和自测](learning-core/08-contact-retargeting.md#learn-contact-off-center)。
 
 <a id="vla-guide"></a>
 

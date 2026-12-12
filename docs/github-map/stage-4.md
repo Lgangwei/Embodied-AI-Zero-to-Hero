@@ -4,6 +4,16 @@
 
 [Back to repository home](../../README.md) · [Interactive learning map](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/#stage-4)
 
+**Why can a cup slip even when the fingertips line up?**
+
+Prerequisite · Relate joint angles to fingertip positions and recall the static friction limit.
+
+Check the retargeting error and each finger’s friction margin separately.
+
+[Test an off-center grasp](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/learning-lab/#learn-contact-off-center)
+
+**Self-check**　Keep the default grip force. Record both margins at offsets of 0, +20 and −20 mm and flag any overload.
+
 <a id="section-learning-cross-embodiment"></a>
 
 ## Cross-embodiment adaptation and robot foundation models

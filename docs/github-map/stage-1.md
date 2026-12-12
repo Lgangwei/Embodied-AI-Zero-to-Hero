@@ -4,6 +4,16 @@
 
 [Back to repository home](../../README.md) · [Interactive learning map](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/#stage-1)
 
+**Where is a camera point in the world frame?**
+
+Prerequisite · Add two planar vectors.
+
+Map sensor coordinates into the world frame and verify the inverse.
+
+[Rotate and translate](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/learning-lab/#frames)
+
+**Self-check**　Use the default 90° rotation and translation. Compute the world point, then recover (1, 0) m.
+
 <a id="section-math-linear-algebra"></a>
 
 ## Linear algebra and least squares

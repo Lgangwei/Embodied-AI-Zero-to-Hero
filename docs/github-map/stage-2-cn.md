@@ -4,6 +4,16 @@
 
 [返回项目首页](../../README_CN.md) · [在线横向学习树](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/index_cn/#stage-2)
 
+**控制器请求 16 N，为什么只施加了 10 N？**
+
+先修 · 理解目标位置与实测位置之差。
+
+从位置误差算出请求力，区分执行器限幅和反馈延迟的影响。
+
+[调整增益与延迟](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/learning-lab-cn/#control)
+
+**自测**　在实验默认值下算出初始请求力和实际力，只将延迟改为 100 ms，再比较超调量。
+
 <a id="section-robot-kinematics"></a>
 
 ## 正运动学、Jacobian 与 IK

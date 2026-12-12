@@ -4,6 +4,16 @@
 
 [Back to repository home](../../README.md) · [Interactive learning map](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/#stage-2)
 
+**Why does a 16 N command deliver only 10 N?**
+
+Prerequisite · Find the difference between target and measured position.
+
+Compute the force request from position error. Separate clipping from feedback delay.
+
+[Adjust gain and delay](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/learning-lab/#control)
+
+**Self-check**　Calculate both initial forces at the lab defaults. Change only the delay to 100 ms and compare overshoot.
+
 <a id="section-robot-kinematics"></a>
 
 ## Forward kinematics, Jacobians, and IK

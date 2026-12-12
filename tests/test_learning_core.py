@@ -104,7 +104,9 @@ def test_nine_lessons_have_accessible_diagrams_and_self_checks():
     for lesson in lessons:
         content = lesson.read_text()
         assert "先修：" in content
-        assert content.count("<details>") == content.count("</details>") == 2
+        expected = 3 if lesson.stem == "08-contact-retargeting" else 2
+        assert content.count("<details") == content.count("</details>") == expected
+        assert content.count("<summary>") == expected
         assert "实践验收" in content or "结业实践" in content
         assert f"assets/{lesson.stem}.svg" in content
         assert "\ufffd" not in content

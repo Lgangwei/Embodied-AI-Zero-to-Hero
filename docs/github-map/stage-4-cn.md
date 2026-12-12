@@ -4,6 +4,16 @@
 
 [返回项目首页](../../README_CN.md) · [在线横向学习树](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/index_cn/#stage-4)
 
+**灵巧手指尖对齐了，杯子为什么还会滑？**
+
+先修 · 知道关节角怎样影响指尖位置，理解静摩擦上限。
+
+把重定向的几何误差与抓持时每根手指的摩擦余量分开检查。
+
+[偏心抓持实验](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/learning-lab-cn/#learn-contact-off-center)
+
+**自测**　保持默认夹力，将质心偏移设为 0、+20、−20 mm，记录两指的余量，指出哪一指超限。
+
 <a id="section-learning-cross-embodiment"></a>
 
 ## 跨本体适配与机器人基础模型

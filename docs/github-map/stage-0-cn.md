@@ -4,6 +4,16 @@
 
 [返回项目首页](../../README_CN.md) · [在线横向学习树](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/index_cn/#stage-0)
 
+**三行两列的关节记录，哪一维是时间？**
+
+先修 · 会按行和列读表格。
+
+先标出时间轴、关节轴和单位，再求每个关节的平均角度。
+
+[从表格取出关节轨迹](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/knowledge-atlas/computing-python-numpy/numpy-axis-semantics/#lesson-self-check)
+
+**自测**　写出第一个关节的 3 个读数，再核对两个关节的均值是否为 1 和 2 rad。
+
 <a id="section-computing-python-numpy"></a>
 
 ## Python、NumPy 与张量形状

@@ -4,6 +4,16 @@
 
 [Back to repository home](../../README.md) · [Interactive learning map](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/#stage-0)
 
+**Which axis in a 3 × 2 joint log represents time?**
+
+Prerequisite · Read a table by row and column.
+
+Label the time and joint axes and units, then average each joint over time.
+
+[Extract a joint trajectory (Chinese)](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/knowledge-atlas/computing-python-numpy/numpy-axis-semantics/#lesson-self-check)
+
+**Self-check**　List the three readings of joint 1. Check that the joint means are 1 and 2 rad.
+
 <a id="section-computing-python-numpy"></a>
 
 ## Python, NumPy, and tensor shapes

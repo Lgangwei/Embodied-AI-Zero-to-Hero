@@ -4,6 +4,16 @@
 
 [Back to repository home](../../README.md) · [Interactive learning map](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/#stage-3)
 
+**Does the robot move while a grasp is being generated?**
+
+Prerequisite · Identify observations and actions in a demonstration.
+
+Compare ACT chunk prediction, diffusion denoising and integration of a learned flow field.
+
+[ACT, DP and flow matching (Chinese)](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/33-il-action-generation/#learn-action-practice-animation)
+
+**Self-check**　Run each generator once. Record how many steps ran during generation, then identify the first executed action.
+
 <a id="section-sim-task-randomization"></a>
 
 ## Task definition, reset, perturbation, and randomization

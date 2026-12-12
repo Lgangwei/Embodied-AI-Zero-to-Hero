@@ -50,7 +50,9 @@ extra_css:
   - stylesheets/vla-attention.css
   - stylesheets/il-action-lab.css
   - stylesheets/chunk-handoff-lab.css
+  - stylesheets/off-center-contact.css
   - stylesheets/project-tree.css
+  - stylesheets/study-map.css
   - stylesheets/learning-shell.css
 
 extra_javascript:
@@ -61,6 +63,8 @@ extra_javascript:
   - javascripts/vla-attention.js
   - javascripts/il-action-lab.js
   - javascripts/chunk-handoff-lab.js
+  - javascripts/off-center-contact.js
+  - javascripts/study-map.js
   - javascripts/learning-shell.js
 
 hooks:

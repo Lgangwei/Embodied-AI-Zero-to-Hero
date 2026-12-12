@@ -9,9 +9,13 @@ from html import escape
 from pathlib import Path
 
 if __package__:
+    from .learning_routes import learning_routes
+    from .route_figures import route_figure
     from .project_tree_data import project_branches
     from .render_project_tree import render_site_tree
 else:
+    from learning_routes import learning_routes
+    from route_figures import route_figure
     from project_tree_data import project_branches
     from render_project_tree import render_site_tree
 
@@ -28,15 +32,73 @@ def pages_url(zh: bool) -> str:
     return PAGES_URL + ("index_cn/" if zh else "")
 
 
+def study_routes(zh: bool) -> str:
+    def t(cn: str, en: str) -> str:
+        return cn if zh else en
+
+    routes = learning_routes(zh)
+    rows = [
+        '<aside class="stage-guide" id="study-guide" markdown="block">',
+        '<div class="stage-controls" hidden>',
+        f'<span>{t("阶段练习", "Stage practice")}</span>',
+        f'<button type="button" data-move="-1" aria-label="{t("上一阶段", "Previous stage")}">←</button>',
+        f'<button type="button" data-move="1" aria-label="{t("下一阶段", "Next stage")}">→</button></div>',
+    ]
+    for i, r in enumerate(routes):
+        rows.extend([
+            f'<section class="stage-card" data-stage="{r["id"]}" markdown="block">',
+            f'<p class="stage-name">{escape(r["title"])}</p>',
+            f'<h3 id="exercise-{i}">{escape(r["question"])}</h3>',
+            '<div class="route-art">' + route_figure(i, zh) + '</div>',
+            f'<p class="stage-prereq"><b>{t("先修", "Before you start")}</b> {escape(r["prerequisite"])}</p>',
+            f'<p>{escape(r["goal"])}</p>',
+            '<div class="stage-links" markdown="block">',
+            f'[01  {t("学原理", "Learn")} · {r["lesson_title"]} ↗]({r["lesson_path"]})',
+            f'[02  {t("动手做", "Try")} · {r["practice_title"]} ↗]({r["practice_path"]})',
+            '</div>',
+            f'<div class="stage-check"><b>03  {t("自测", "Check yourself")}</b><p>{escape(r["check"])}</p></div>',
+            f'<label class="stage-complete" hidden><input type="checkbox" value="{r["id"]}">'
+            f'{t("我已完成这项练习", "I finished this exercise")}</label>',
+            '</section>',
+        ])
+    rows.extend([
+        '<p class="stage-progress" role="status" hidden></p>',
+        '</aside>',
+    ])
+    return "\n\n".join(rows)
+
+
+def map_controls(zh: bool) -> str:
+    def t(cn: str, en: str) -> str:
+        return cn if zh else en
+
+    return "\n".join([
+        '<div class="map-tools" hidden>',
+        '<div class="map-find">',
+        '<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" '
+        'stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>',
+        f'<input type="search" aria-label="{t("搜索地图", "Search map")}" autocomplete="off" '
+        f'placeholder="{t("定位知识点，如重定向、ACT、VLA", "Find a concept, e.g. retargeting or ACT")}">',
+        '<div class="map-results" hidden></div></div>',
+        f'<button type="button" data-map-list aria-pressed="false">{t("列表", "Outline")}</button>',
+        f'<button type="button" data-map-reset>{t("收起全部", "Collapse all")}</button>',
+        f'<a href="#study-guide">{t("阶段练习 ↓", "Practice ↓")}</a>',
+        '</div>',
+    ])
+
+
 def home(graph: dict, zh: bool) -> str:
     branches = project_branches(graph, zh=zh)
     root = "具身智能" if zh else "Embodied AI"
     title = "具身智能学习地图" if zh else "Embodied AI Learning Map"
     description = (
-        "沿六个阶段系统学习，或直接展开你要做的实验、项目和科研路线。"
+        "选择 L0–L5 中的一个阶段，从问题进入原理、实验和自测。"
         if zh
-        else "Work through six stages or open the experiment, project, or research route you need."
+        else "Pick a stage from L0 to L5 to explore a question, try an experiment and check your understanding."
     )
+    lab = "[交互实验](learning-lab-cn.md)" if zh else "[Experiments](learning-lab.md)"
+    papers = "https://github.com/Lgangwei/Embodied-AI-Paper-Analysis"
+    library = f"[论文库 ↗]({papers}/blob/main/README.zh-CN.md)" if zh else f"[Papers ↗]({papers})"
     language = "[English](index.md)" if zh else "[简体中文](index_cn.md)"
     path = "start-here-cn.md" if zh else "start-here.md"
     start = "开始第一课" if zh else "Start your first lesson"
@@ -50,19 +112,27 @@ def home(graph: dict, zh: bool) -> str:
         [
             "---\nhide:\n  - navigation\n  - toc\n---",
             f"<!-- {MARKER} -->",
-            '<div class="study-home" markdown="1">',
+            f'<div class="study-home" data-language="{"zh" if zh else "en"}" markdown="1">',
             '<section class="dof-intro study-welcome" markdown="1">',
+            '<div class="study-heading" markdown="block">',
             f"# {title}",
             description,
+            "</div>",
             f'<div class="study-first" markdown="1">\n\n'
-            f"[{start}]({first}){{ .md-button .md-button--primary }} · "
-            f"[{diagnose}]({path}) · {language}\n\n</div>",
+            f"[{start}]({first}){{ .md-button .md-button--primary }} "
+            f"[{diagnose}]({path}) {lab} {library} {language}\n\n</div>",
             "</section>",
             f'<aside class="study-resume" hidden data-atlas-base="{base}" data-search-exclude>\n'
             f'<p>{resume} <a data-study-resume></a></p>\n'
             f'<p class="study-home-small">{bookmark}</p>\n'
             f'<button type="button">{clear}</button><span role="status"></span>\n</aside>',
+            '<div class="map-layout" markdown="block">',
+            '<div class="map-workspace" markdown="block">',
+            map_controls(zh),
             render_site_tree(root, branches, zh=zh),
+            "</div>",
+            study_routes(zh),
+            "</div>",
             "</div>",
         ]
     ) + "\n"
@@ -111,6 +181,7 @@ def readme_tree(graph: dict, zh: bool) -> str:
         else "Expand a branch here to jump to its chapters or experiments on GitHub."
     )
     rows = [README_START, f"<!-- {MARKER} -->", f"**[{title} →]({pages_url(zh)})**", instructions]
+    stages = {r["id"]: r for r in learning_routes(zh)}
     for branch in project_branches(graph, zh=zh):
         guide = _guide_path(branch, zh).as_posix()
         overview = "本分支完整目录" if zh else "Full branch outline"
@@ -121,12 +192,20 @@ def readme_tree(graph: dict, zh: bool) -> str:
         for section in branch.get("children", []):
             destination = f"{guide}#{_guide_section_id(section)}"
             links.append(f"- {_github_link(section['title'], destination)}")
-        rows.append(_disclosure(branch["title"], ["\n".join(links)]))
+        route = stages.get(branch["id"])
+        lead = []
+        if route:
+            lesson = _github_link(route["lesson_title"], "docs/" + route["lesson_path"])
+            practice = _github_link(route["practice_title"], "docs/" + route["practice_path"])
+            check = "自测" if zh else "Check yourself"
+            lead = [f'**{route["question"]}**', f'{lesson} → {practice}', f'**{check}**　{route["check"]}']
+        rows.append(_disclosure(branch["title"], [*lead, "\n".join(links)]))
     return "\n\n".join([*rows, README_END])
 
 
 def github_guides(graph: dict, zh: bool) -> dict[Path, str]:
     guides = {}
+    stages = {r["id"]: r for r in learning_routes(zh)}
     readme = "README_CN.md" if zh else "README.md"
     back = "返回项目首页" if zh else "Back to repository home"
     online = "在线横向学习树" if zh else "Interactive learning map"
@@ -137,6 +216,17 @@ def github_guides(graph: dict, zh: bool) -> dict[Path, str]:
             f"# {branch['title']}",
             f"[{back}](../../{readme}) · [{online}]({pages_url(zh)}#{branch['id']})",
         ]
+        route = stages.get(branch["id"])
+        if route:
+            rows.extend([
+                f'**{route["question"]}**',
+                f'{"先修" if zh else "Prerequisite"} · {route["prerequisite"]}',
+                route["goal"],
+                _github_link(route["practice_title"], PAGES_URL + route["practice_path"].replace(
+                    "/index.md", "/"
+                ).replace(".md", "/")),
+                f'**{"自测" if zh else "Self-check"}**　{route["check"]}',
+            ])
         if branch.get("path"):
             rows.append(_github_link(overview, f"../{branch['path']}"))
         for section in branch.get("children", []):

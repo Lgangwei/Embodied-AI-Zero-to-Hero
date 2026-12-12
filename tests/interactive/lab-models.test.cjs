@@ -7,6 +7,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 const models = require("../../docs/javascripts/lab-models.js");
 const { frameTransform, armState, inverseArm, simulatePD, actionSchedule, wilsonInterval } = models;
+const { offCenterContact, offCenterContactDefaults } = models;
 const contactDefaults = Object.freeze({
   mass: .2, mu: .5, baseNormal: 1.5, residualNormal: .8, alpha: 1, maxNormal: 3,
 });
@@ -145,6 +146,73 @@ test("contact calculations reject nonphysical, nonfinite and overflowing paramet
     { mass: Number.MAX_VALUE },
   ]) assert.throws(() => models.contactBalance({ ...contactDefaults, ...patch }), RangeError);
   for (const value of [null, undefined, [], 1]) assert.throws(() => models.contactBalance(value), RangeError);
+});
+
+test("an offset pinch can balance vertical force in total and still exceed one friction limit", () => {
+  const result = offCenterContact(offCenterContactDefaults);
+  near(result.weightN, 1.962);
+  near(result.capacityPerFingerN, 1.15);
+  near(result.leftRequiredN, .4905);
+  near(result.rightRequiredN, 1.4715);
+  near(result.totalMarginN, .338);
+  near(result.leftMarginN, .6595);
+  near(result.rightMarginN, -.3215);
+  near(result.minimumNormalN, 2.943);
+  assert.equal(result.hasForceBalance, true);
+  assert.equal(result.hasStaticBalance, false);
+});
+
+test("pinch loads satisfy force and moment balance and mirror with the center of mass", () => {
+  const { halfSpacingM } = offCenterContactDefaults;
+  for (const centerOffsetM of [0, .01, .02, .04]) {
+    const result = offCenterContact({ ...offCenterContactDefaults, centerOffsetM });
+    const mirrored = offCenterContact({ ...offCenterContactDefaults, centerOffsetM: -centerOffsetM });
+    near(result.leftRequiredN + result.rightRequiredN, result.weightN);
+    near(halfSpacingM * (result.rightRequiredN - result.leftRequiredN),
+      centerOffsetM * result.weightN);
+    near(result.leftRequiredN, mirrored.rightRequiredN);
+    near(result.rightRequiredN, mirrored.leftRequiredN);
+    assert.equal(result.hasStaticBalance, mirrored.hasStaticBalance);
+  }
+  const centered = offCenterContact({ ...offCenterContactDefaults, centerOffsetM: 0 });
+  assert.equal(centered.hasStaticBalance, true);
+  const edge = offCenterContact({ ...offCenterContactDefaults, centerOffsetM: halfSpacingM });
+  assert.equal(edge.leftRequiredN, 0);
+  assert.equal(edge.rightRequiredN, edge.weightN);
+});
+
+test("off-center pinch accepts the per-finger boundary and rejects zero friction capacity", () => {
+  const boundaryNormalN = 1.4715 / offCenterContactDefaults.frictionCoefficient;
+  const boundary = offCenterContact({ ...offCenterContactDefaults, normalPerFingerN: boundaryNormalN });
+  near(boundary.rightMarginN, 0);
+  assert.equal(boundary.hasStaticBalance, true);
+  const noFriction = offCenterContact({ ...offCenterContactDefaults, frictionCoefficient: 0 });
+  assert.equal(noFriction.minimumNormalN, null);
+  assert.equal(noFriction.hasForceBalance, false);
+  assert.equal(noFriction.hasStaticBalance, false);
+});
+
+test("the minimum pinch force is sufficient and tight at every slider offset", () => {
+  for (let mm = -40; mm <= 40; mm++) {
+    const params = { ...offCenterContactDefaults, centerOffsetM: mm / 1000 };
+    const { minimumNormalN } = offCenterContact(params);
+    const at = normalPerFingerN => offCenterContact({ ...params, normalPerFingerN });
+    assert.equal(at(minimumNormalN).hasStaticBalance, true);
+    assert.equal(at(minimumNormalN - 1e-6).hasStaticBalance, false);
+    near(minimumNormalN, 1.962 * (1 + Math.abs(mm / 40)));
+  }
+});
+
+test("off-center pinch rejects nonphysical or overflowing inputs", () => {
+  for (const patch of [
+    { massKg: 0 }, { massKg: Number.MAX_VALUE }, { frictionCoefficient: -1 },
+    { frictionCoefficient: Infinity }, { frictionCoefficient: Number.MIN_VALUE },
+    { normalPerFingerN: -1 },
+    { normalPerFingerN: Number.MAX_VALUE, frictionCoefficient: 2 },
+    { halfSpacingM: 0 }, { centerOffsetM: .041 }, { centerOffsetM: -.041 },
+    { centerOffsetM: NaN }, { centerOffsetM: ".02" },
+  ]) assert.throws(() => offCenterContact({ ...offCenterContactDefaults, ...patch }), RangeError);
+  assert.throws(() => offCenterContact({}), RangeError);
 });
 
 test("models export in both a browser global and CommonJS without dependencies", () => {

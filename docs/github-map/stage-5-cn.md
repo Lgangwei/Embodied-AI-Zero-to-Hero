@@ -4,6 +4,16 @@
 
 [返回项目首页](../../README_CN.md) · [在线横向学习树](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/index_cn/#stage-5)
 
+**同样是 80% 成功率，证据有多强？**
+
+先修 · 能定义一次独立试验及其成功条件。
+
+用置信区间表达抽样误差，另查测试场景能否代表部署环境。
+
+[比较两组试验](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/learning-lab-cn/#evaluation)
+
+**自测**　比较 8/10 和 80/100 的 95% Wilson 区间宽度，举出一个还需实测的场景。
+
 <a id="section-eval-task-metrics"></a>
 
 ## 任务指标与失败分类

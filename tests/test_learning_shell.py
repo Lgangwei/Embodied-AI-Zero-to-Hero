@@ -45,6 +45,15 @@ def test_generated_trees_cover_all_course_chapters_and_lessons():
         for stage in graph["stages"]:
             assert f'id="stage-{stage["id"]}"' in source
         site_tree = source.split('class="project-tree"', maxsplit=1)[1]
+        # Stage exercises link back to a small set of lessons outside the actual tree.
+        site_tree, end, guide_panel = site_tree.partition("</section>")
+        assert end and 'class="stage-guide"' in guide_panel
+        assert guide_panel.count('class="stage-card"') == len(graph["stages"])
+        for route in build_learning_home.learning_routes(zh):
+            assert f'data-stage="{route["id"]}"' in guide_panel
+            assert f']({route["lesson_path"]})' in guide_panel
+            assert f']({route["practice_path"]})' in guide_panel
+            assert route["question"] in github_tree and route["check"] in github_tree
         github_parts = "\n".join(github_guides.values())
         for path in chapter_paths + lesson_paths + lesson_sections:
             assert site_tree.count(f"]({path})") == 1
