@@ -19,6 +19,8 @@ A curriculum for learning, building, and evaluating robot systems, from mathemat
 
 [Animated lessons in nine domains](docs/step-lab-en.md) · [Open 4D lessons · orbit and scrub](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/step-lab-en/) · [Reading guide · 108 papers](docs/paper-guide-en.md)
 
+[Pre-training → mid-training → post-training → action](docs/35-vla-training-action-en.md) · [4D arm experiment](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/35-vla-training-action-en/)
+
 [![Scrub to 75% to inspect contact between the jaws and cube. Drag the scene to orbit.](docs/assets/grasp-preview.gif)](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/step-lab-en/)
 
 Scrub to 75% to inspect contact between the jaws and cube. Drag the scene to orbit.

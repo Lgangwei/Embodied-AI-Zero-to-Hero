@@ -57,6 +57,7 @@ extra_css:
   - stylesheets/figure-player.css
   - stylesheets/paper-map.css
   - stylesheets/teaching-steps.css
+  - stylesheets/training-action.css
   - stylesheets/learning-shell.css
 
 extra_javascript:
@@ -74,6 +75,7 @@ extra_javascript:
   - javascripts/study-map.js
   - javascripts/step-scenes.js
   - javascripts/teaching-steps.js
+  - javascripts/training-action.js
   - javascripts/learning-shell.js
 
 hooks:
@@ -141,6 +143,8 @@ nav:
       - "Interactive experiments": "learning-lab.md"
       - "VLA 动作与时序":
           - "Token 与 Attention 数值图解": "32-vla-attention-lab.md"
+          - "预训练、中训练、后训练与机器人动作": "35-vla-training-action.md"
+          - "From training to robot actions": "35-vla-training-action-en.md"
           - "ACT、DP 与 Flow 动作生成": "33-il-action-generation.md"
           - "VLA 动作块交接": "34-vla-chunk-handoff.md"
           - "VLA chunk handoff": "34-vla-chunk-handoff-en.md"

@@ -12,7 +12,7 @@ hide:
 
 Drag the model to orbit. Scrub the timeline to explore a change. The percentage tracks lesson progress. Physical quantities and sampling times are labelled separately.
 
-[Grasp](#scan-grasp)　[Arm](#kinematics-planar-fk)　[Hand](#dex-filter-lag)　[VLA](#vla-action-decoding-contract)　[All domains ↓](#domains)
+[Training to action · 4D arm](35-vla-training-action-en.md)　[Grasp](#scan-grasp)　[Arm](#kinematics-planar-fk)　[Hand](#dex-filter-lag)　[VLA](#vla-action-decoding-contract)　[All domains ↓](#domains)
 
 <section id="scan-grasp" class="scene-lesson featured" markdown="block">
 

@@ -27,6 +27,20 @@ test("term lookup accepts Chinese, full-width names and pi notation", () => {
   assert.equal(api.searchTerms("").length, api.terms.length);
 });
 
+test("training stages and adaptation methods have distinct searchable entries", () => {
+  const terms = {
+    pretraining: ["预训练", "pre-training"],
+    midtraining: ["中训练", "midtraining", "mid-training", "mid training"],
+    posttraining: ["后训练", "post-training"],
+    "continued-pretraining": ["持续预训练", "continual pre-training", "continued pretraining"],
+    finetuning: ["微调", "fine-tuning", "SFT"],
+  };
+  for (const [id, queries] of Object.entries(terms)) {
+    for (const query of queries) assert.equal(api.searchTerms(query, "training")[0].id, id, query);
+  }
+  assert.match(api.searchTerms("中训练")[0].meaning, /可选/);
+});
+
 test("search uses all query words and preserves the selected classification view", () => {
   const found = api.searchTerms("SigLIP ViT", "module").map(t => t.id);
   assert.ok(found.includes("siglip"));

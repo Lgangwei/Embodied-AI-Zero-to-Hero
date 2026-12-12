@@ -68,7 +68,11 @@
     term("diffusion", "Diffusion", "扩散 去噪 Diffusion Policy", "action training", "学习噪声条件下的目标，再按匹配采样器生成动作样本。", "动作生成器可以用 Transformer 或其他网络实现。", "不是简单反复减噪声；更新式由训练参数化和采样器决定。", "从噪声动作块开始，多步得到条件动作样本。"),
     term("flow", "Flow Matching", "流匹配 向量场 ODE 噪声", "action training", "在指定概率路径上学习速度场，再通过积分生成动作。", "π₀.₅ 的低层连续动作专家等位置。", "生成时间不是机器人秒数；不同实现的时间方向和符号必须一致。", "教学路径从噪声到动作，向量目标可为动作减噪声。"),
     term("normalization", "动作归一化", "反归一化 训练统计 normalization unnorm", "action data", "利用训练统计或边界改变数值尺度，并按同一规则逆变换。", "数据预处理与动作解码。", "它不是网络 LayerNorm；格式或模型名不决定动作单位。", "训练界 ±20mm：归一化 0.5 还原成 +10mm。"),
-    term("pretraining", "训练阶段", "预训练 持续预训练 后训练 微调 pre-training post-training", "training", "描述从初始化到基础能力学习、继续训练和用途适配的阶段。", "模型权重的整个学习过程。", "阶段名称不规定监督方式或必须更换结构；微调也不等于 LoRA。", "SLA 从已有权重继续训练，而不是从随机网络重新开始。"),
+    term("pretraining", "预训练 · Pre-training", "预训练 pretraining 训练阶段", "training", "用广泛数据学习可迁移到不同任务的基础能力。", "先说明是在讨论图文骨干还是整套机器人策略。", "预训练可以从已有权重开始，也可以已经包含机器人动作。", "π₀.₅ 从视觉语言模型出发，在预训练中学习离散动作。"),
+    term("midtraining", "中训练 · Mid-training", "中期训练 中间训练 midtraining 训练阶段", "training", "在预训练和最终适配之间，专门训练一项下游能力的可选阶段。", "查明从哪份权重开始，加入了哪些数据、模块和新目标。", "有些模型只分预训练和后训练。不能仅按训练步数的中点划分阶段。", "MR0 在中训练时保留主干，新建连续动作头，用多种机器人的轨迹学习动作。"),
+    term("posttraining", "后训练 · Post-training", "后期训练 posttraining 训练阶段", "training", "让已有模型适合目标任务、环境或行为要求。", "在基础能力之上进一步优化策略。", "后训练可以用成功示范、纠正数据或强化学习，具体看训练目标。", "π₀.₅ 在后训练加入连续动作专家，同时保留下一词元预测目标。"),
+    term("continued-pretraining", "持续预训练", "continued pre-training continual pre-training continued pretraining continual pretraining 继续预训练 续训", "training", "从已有检查点继续按预训练目标学习。", "常用于引入新领域的数据。", "这种做法可能用于中训练，但中训练也可以引入全新动作目标。", "从图文模型继续训练，用机器人场景的图文对补充领域词汇。"),
+    term("finetuning", "微调 · Fine-tuning", "finetuning fine tuning SFT 监督微调", "training", "从已有参数出发，用目标任务或领域的数据调整模型。", "后训练常用微调，阶段和具体更新方法要分别记录。", "可全量更新，也可冻结部分参数或只训练 LoRA 等新增参数。", "把目标夹爪的图像、指令和示范动作配对，微调动作头。"),
     term("bc", "Behavior Cloning", "BC 行为克隆 模仿学习 imitation learning", "training", "根据示范观测与任务条件学习示范动作的训练方法。", "一种模仿学习路线。", "训练动作 loss 低不自动等于闭环成功或语言理解。", "用同场景交换指令测试策略是否依赖任务语言。"),
     term("rl", "Reinforcement Learning", "RL 强化学习 奖励 回报", "training", "利用交互反馈和奖励优化行为的学习路线。", "可用于策略改进或后训练。", "奖励、环境交互预算和停止规则需要明确，不能只用成功视频代表。", "在同预算下对比初始策略与更新策略的完整任务结果。"),
     term("lora", "LoRA / PEFT", "低秩适配 参数高效微调 冻结 Freeze", "training", "LoRA 冻结原有矩阵并训练低秩更新，是 PEFT 的一种。", "指定网络权重的更新规则。", "冻结视觉塔不等于 LoRA；减少可训练参数也不等于所有显存同比减少。", "记录 LoRA 插入位置、rank、冻结项与实际训练参数。"),
@@ -78,7 +82,7 @@
     term("framework", "PyTorch / JAX", "框架 自动微分 NumPy", "execution", "PyTorch/JAX 支持自动微分与模型训练；NumPy 主要提供数组数值计算。", "代码实现层。", "PyTorch 不是一种 Transformer，NumPy 练习也不代表加载预训练模型。", "同一个算法可以有 PyTorch 和 JAX 的不同实现。"),
     term("openpi", "openpi / LeRobot", "OpenPI 软件项目 代码库 checkpoint config", "execution", "机器人模型与训练/推理工具项目；具体支持随版本变化。", "安装、配置、权重加载和执行工具链中。", "openpi 是代码项目，不是与 π₀.₅ 并列的单一模型名称。", "固定代码 commit、权重 revision、processor 和数据统计。"),
     term("checkpoint", "Checkpoint / Config", "检查点 配置 超参数 权重", "execution training", "检查点保存权重及可能的训练状态；配置说明模块与运行设置。", "训练保存、重载与复现。", "目录存在不证明可完整重载，也不证明任务成功。", "用新进程重载并对固定输入比较输出和队列 reset。"),
-    term("ik", "FK / IK / SDK", "正运动学 逆运动学 接口 坐标 标定 API", "execution", "FK 由关节求末端；IK 由末端目标求构型；SDK 提供程序调用接口。", "动作转换与机器人执行层。", "改变 action_type 标签不会把末端动作转换成关节角。", "基座系末端目标经经过验证的 IK 与控制器执行。"),
+    term("ik", "FK / IK / SDK", "正运动学 逆运动学 接口 坐标 标定 API", "execution", "FK 由关节求末端；IK 由末端目标求构型；SDK 提供程序调用接口。", "动作转换与机器人执行层。", "改变 action_type 标签不会把末端动作转换成关节角。", "先用逆运动学求关节参考，再让控制器跟踪。"),
     term("closed-loop", "闭环 / 延迟", "Closed Loop Latency 推理频率 控制频率 观测年龄", "execution", "执行后获取反馈再决策；延迟和观测年龄影响能否及时修正。", "观测、推理、调度与执行循环。", "推理吞吐、动作发送和低层伺服频率不是同一个数。", "增大执行前缀能减少等待占比，也使后续动作依据更旧的图像。"),
     term("benchmark", "Benchmark", "基准 Dataset 数据集 Simulator 仿真器", "evaluation", "规定任务、初始化、执行与评分的一整套评测协议。", "模型比较与结果解释。", "数据集、仿真器和 benchmark 不可互相替代。", "同一个 MuJoCo 仿真器可以承载多个不同评分协议。"),
     term("success", "Success / Progress", "成功率 进度 score 分母 置信区间", "evaluation", "成功率统计满足完整成功判据的回合；进度描述部分完成程度。", "逐 episode 结果聚合。", "抓起、放置和完整释放不是相同成功事件。", "40 次中24次完整任务成功，应报告24/40而非36次抓起。"),
@@ -94,8 +98,12 @@
     return terms.filter(t => (view === "all" || t.views.includes(view)) && words.every(word =>
       normalize([t.name, t.aliases, t.meaning, t.location, t.contrast, t.example, ...t.views.map(v => D[v].title)].join(" ")).includes(word)))
       .sort((a, b) => {
-        const direct = t => words.every(word => normalize([t.id, t.name, t.aliases].join(" ")).includes(word));
-        return Number(direct(b)) - Number(direct(a));
+        const score = t => {
+          const title = normalize(t.name);
+          if (words.length && words.every(word => title.includes(word))) return 2;
+          return Number(words.every(word => normalize([t.id, t.name, t.aliases].join(" ")).includes(word)));
+        };
+        return score(b) - score(a);
       });
   }
   const nodes = {
@@ -111,10 +119,10 @@
     continuous: {label: "连续动作块", detail: "不是文本或电机电流", terms: ["chunk", "action-repr", "normalization", "flow"]},
     control: {label: "检查 / 控制 / 反馈", detail: "控制器与接口仍必需", terms: ["controller", "ik", "closed-loop", "action-repr", "policy"]},
     demo: {label: "示范 / 训练目标", detail: "未来动作只作标签", terms: ["episode", "teleop", "mask", "bc", "loss", "batch", "pretraining", "teacher"]},
-    hybrid: {label: "离散与连续目标", detail: "原论文混合训练概览", terms: ["autoregressive", "flow", "loss", "pretraining", "pi05"]},
-    update: {label: "梯度 / 参数更新", detail: "更新允许训练的权重", terms: ["parameter", "loss", "batch", "pretraining", "checkpoint"]},
+    hybrid: {label: "离散与连续目标", detail: "后训练同时优化两类目标", terms: ["autoregressive", "flow", "loss", "posttraining", "pi05"]},
+    update: {label: "梯度 / 参数更新", detail: "更新允许训练的权重", terms: ["parameter", "loss", "batch", "pretraining", "finetuning", "posttraining", "checkpoint"]},
     spatialinput: {label: "RGB + 可用几何信息", detail: "深度/标定可部分可用", terms: ["rgb", "teacher"]},
-    teacher: {label: "冻结 OmniVGGT 教师", detail: "空间特征不是测量真值", terms: ["teacher", "feature", "pretraining", "sla"]},
+    teacher: {label: "冻结 OmniVGGT 教师", detail: "空间特征不是测量真值", terms: ["teacher", "feature", "continued-pretraining", "sla"]},
     align: {label: "空间对齐损失", detail: "对比教师目标与 VLA 层经投影/门控的特征", terms: ["projector", "feature", "loss", "teacher", "sla"]}
   };
   const cases = {
@@ -159,6 +167,10 @@
     function renderDetail() {
       const t = byId[selected];
       detail.innerHTML = `<p class="vc-kicker">${t.views.map(v => D[v].title).join(" · ")}</p><h3>${escape(t.name)}</h3><p class="vc-meaning">${escape(t.meaning)}</p><dl><dt>在系统哪里？</dt><dd>${escape(t.location)}</dd><dt>与什么不同？</dt><dd>${escape(t.contrast)}</dd><dt>用一个例子记住</dt><dd>${escape(t.example)}</dd></dl>`;
+      if (["pretraining","midtraining","posttraining","continued-pretraining","finetuning"].includes(selected)) {
+        const lesson=doc.querySelector('article a[href*="35-vla-training-action"]');
+        if (lesson) detail.append(lesson.cloneNode(true));
+      }
     }
     function renderTrace() {
       const c = cases[caseId], data = traceFor(caseId, stage);

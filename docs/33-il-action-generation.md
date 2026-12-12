@@ -2,7 +2,9 @@
 
 [论文导读与练习 · ACT 如何融合重叠的动作预测](paper-guide.md#papers-lab-33-il-action-generation)
 
-**2026-11-16 · 从概念到动态算例。** 先修：[模仿学习与行为克隆](learning-core/05-imitation.md)、[动作表示与合同](24-action-representation-and-tokenization.md)。读完本页，应能说清三件事：训练时网络学什么、部署时动作从哪里来、模型内部的生成步骤怎样连接机器人执行。
+[用 4D 机械臂对照三种生成过程，追踪动作数组怎样变成关节运动 →](35-vla-training-action.md)
+
+**从概念到动态算例。** 先修：[模仿学习与行为克隆](learning-core/05-imitation.md)、[动作表示与合同](24-action-representation-and-tokenization.md)。读完本页，应能说清三件事：训练时网络学什么、部署时动作从哪里来、模型内部的生成步骤怎样连接机器人执行。
 
 <a id="learn-action-setup-hierarchy" data-tree-en="Imitation learning and action-generator taxonomy"></a>
 

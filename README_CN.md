@@ -19,6 +19,8 @@
 
 [九个方向的分步动画课](docs/step-lab.md) · [打开 4D 动画课 · 旋转与时间轴](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/step-lab/) · [范式论文导读 · 108 篇](docs/paper-guide.md)
 
+[预训练 → 中训练 → 后训练 → 动作](docs/35-vla-training-action.md) · [4D 机械臂对照实验](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/35-vla-training-action/)
+
 [![把时间轴拖到 75%，观察夹爪与方块接触。拖动模型，可从任意角度查看。](docs/assets/grasp-preview.gif)](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/step-lab/)
 
 把时间轴拖到 75%，观察夹爪与方块接触。拖动模型，可从任意角度查看。

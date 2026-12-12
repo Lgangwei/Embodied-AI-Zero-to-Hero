@@ -14,7 +14,7 @@ hide:
 
 [![VLA 知识框架图：中心主题连接十条知识主干及其二级分组](assets/vla-knowledge-framework.svg)](assets/vla-knowledge-framework.svg)
 
-[打开完整框架 SVG](assets/vla-knowledge-framework-full.svg) · [查看下方详细讲解](#axis-role) · [注意力计算示例](32-vla-attention-lab.md)
+[打开完整框架 SVG](assets/vla-knowledge-framework-full.svg) · [查看下方详细讲解](#axis-role) · [注意力计算示例](32-vla-attention-lab.md) · [训练到动作的 4D 实验](35-vla-training-action.md)
 
 图中可缩放、拖动、聚焦分支和全屏阅读；下载的完整 SVG 包含展开的知识点。手机先显示可阅读的单个分支，可用上方菜单切换，点“总图”看全貌。GitHub 或禁用脚本时，点击静态图可以直接查看矢量原图。
 
@@ -40,7 +40,7 @@ hide:
 | [⑤ 具体组件](#axis-components) | 这篇论文选了哪一个现成模型？ | DINOv2、SigLIP、Gemma、PaliGemma |
 | [⑥ 输入与数据](#axis-data) | 哪些信息可见，答案从哪里来？ | RGB、state、trajectory、episode、demonstration |
 | [⑦ 动作与生成](#axis-actions) | 数字意味着什么，又怎样生成？ | joint、delta、chunk、autoregression、flow |
-| [⑧ 训练与监督](#axis-training) | 在什么阶段、用什么信号、更新谁？ | pretraining、BC、LoRA、teacher、loss、gradient |
+| [⑧ 训练与监督](#axis-training) | 在什么阶段、用什么信号、更新谁？ | 预训练、中训练、后训练、BC、LoRA、梯度 |
 | [⑨ 软件与执行](#axis-execution) | 哪段代码怎样把参考变成运动？ | PyTorch、JAX、openpi、SDK、IK、controller |
 | [⑩ 评测与泛化](#axis-evaluation) | 改进在哪些条件下成立？ | benchmark、success、OOD、ablation、Sim2Real |
 
@@ -352,7 +352,7 @@ OmniVGGT 可以接收可用的几何模态，但它作为某篇 VLA 的训练教
 
 | 轴 | 问题 | 例子 |
 |---|---|---|
-| 阶段 | 从哪份权重出发，为哪个用途继续学习？ | 预训练、持续预训练、后训练、任务适配 |
+| 阶段 | 从哪份权重出发，为哪个用途继续学习？ | 预训练、中训练（可选）、后训练 |
 | 学习信号 | 什么信息告诉模型应该怎样改？ | 行为克隆、自监督、RL、教师输出/特征 |
 | 参数范围 | 哪些参数会更新？ | 全量、冻结某些模块、仅动作头、LoRA |
 | 优化过程 | 怎样形成损失、算梯度、更新？ | batch、mask、loss、反传、AdamW、学习率 |
@@ -361,9 +361,21 @@ OmniVGGT 可以接收可用的几何模态，但它作为某篇 VLA 的训练教
 
 ### 8.1 阶段不限定学习方法
 
-预训练建立较广泛能力；持续预训练从已有权重继续利用新数据；后训练进一步适配目标用途。Fine-tuning 是从已有权重继续训练的常见方式，可以发生在不同适配阶段。不同论文命名边界并不完全相同，应抄下其数据、目标与初始化定义。
+从“抓起青绿色方块”出发，先问模型在哪一步见过机器人动作，再问它在哪一步学会控制这一台夹爪。
 
-网络结构可以保持不变而权重改变。后训练可以使用监督、纠正数据或 RL；“后训练”不是“强化学习”的同义词。
+| 阶段 | 主要目的 | 在抓取任务里查什么 |
+|---|---|---|
+| 预训练（Pre-training） | 从广泛数据建立可迁移能力 | 只用图文学习物体和指令，还是已经用过带动作标签的轨迹？ |
+| 中训练（Mid-training，可选） | 在基础能力和最终适配之间，集中学习下游需要的能力 | 是否用多种机器人的示范学习连续动作？保留了哪些参数，新增了哪个模块？ |
+| 后训练（Post-training） | 让策略更适合目标用途 | 是否用目标机械臂的成功示范或偏离目标后的纠正数据调整策略？如何验证新场景下的表现？ |
+
+**对照两篇论文。** [MR0 §3.2](https://arxiv.org/html/2611.08577v1#S3.SS2) 的预训练已经学习离散动作。中训练保留主干并新建连续动作头，后续用成功示范微调，再比较不同纠错与策略改进方法。[π₀.₅ 图 3 与 §IV](https://arxiv.org/html/2504.16054v1#S4) 只划分两个阶段，预训练学习离散动作，后训练加入连续动作专家。可见，同样是学习连续动作，阶段名称也可能不同。
+
+**“持续预训练”和“微调”怎样归类？** 持续预训练（Continued pre-training）从已有权重出发，延续预训练目标，例如增加机器人领域的图文数据。微调（Fine-tuning）用新任务或新领域的数据调整已有模型，例如用本机抓取示范更新动作头。这些做法可以出现在不同阶段。只看到 LoRA，只能知道部分参数如何更新。后训练可以采用监督学习、纠正数据或强化学习。
+
+**分清三种变化。** 离线训练时，示范动作提供监督，优化器更新参数。常规推理时固定参数，用最新图像、指令和机器人状态生成动作。执行时再把动作按约定解码为物理量，控制器跟踪目标。方块移动后，下一次观察能改变动作预测，模型权重可以保持不变。
+
+[进入 4D 实验，逐步看参数更新、动作生成与夹爪运动 →](35-vla-training-action.md)
 
 <a id="learn-learning-signal" data-tree-en="Learning signals and trainable parameters"></a>
 

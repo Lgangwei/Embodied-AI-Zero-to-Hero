@@ -22,7 +22,7 @@ Start with a question. Work through the steps, test your intuition and explore a
 
 <div class="study-first" markdown="1">
 
-[Start your first lesson](knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md){ .md-button .md-button--primary } [4D lessons](step-lab-en.md) [3D lab](knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md#geometry-cloud) [Experiments](learning-lab.md) [Find your starting point](start-here.md) [Paper guide](paper-guide-en.md) [简体中文](index_cn.md)
+[Start your first lesson](knowledge-atlas/computing-python-numpy/numpy-axis-semantics/index.md){ .md-button .md-button--primary } [4D lessons](step-lab-en.md) [Training to action](35-vla-training-action-en.md) [3D lab](knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md#geometry-cloud) [Experiments](learning-lab.md) [Find your starting point](start-here.md) [Paper guide](paper-guide-en.md) [简体中文](index_cn.md)
 
 </div>
 

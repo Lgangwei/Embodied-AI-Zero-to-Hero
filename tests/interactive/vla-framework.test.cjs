@@ -34,10 +34,10 @@ test('all views have unique nodes, valid edges, and bounded finite positions', (
   assert.throws(() => layout('not-a-branch'), RangeError);
 });
 
-test('full export retains 128 concrete term nodes and local composition semantics', () => {
+test('full export retains 130 concrete term nodes and local composition semantics', () => {
   const full = layout('full');
-  assert.equal(full.nodes.filter(node => node.kind === 'leaf').length, 128);
-  assert.equal(full.nodes.length, 183);
+  assert.equal(full.nodes.filter(node => node.kind === 'leaf').length, 130);
+  assert.equal(full.nodes.length, 185);
   const pali = full.nodes.find(node => node.id === 'g-components-pali');
   assert.equal(pali.sub, '内含');
   assert.deepEqual(full.edges.filter(edge => edge.from === pali.id).map(edge => edge.relation), ['内含', '内含']);
@@ -105,9 +105,12 @@ test('SVG is standalone, accessible, local-only, and preserves concrete leaf nod
   assert.match(svg, /aria-labelledby="vf-title vf-desc"/);
   assert.match(svg, /<desc id="vf-desc">/);
   assert.match(svg, /data-vf-mode="full"/);
-  assert.equal((svg.match(/data-vf-kind="leaf"/g) || []).length, 128);
+  assert.equal((svg.match(/data-vf-kind="leaf"/g) || []).length, 130);
   assert.match(svg, /SigLIP 图像编码器/);
   assert.match(svg, /LoRA/);
+  assert.match(svg, /中训练（可选）· Mid-training/);
+  assert.match(svg, /持续预训练 · Continued pre-training/);
+  assert.match(svg, /微调 · Fine-tuning/);
   assert.match(svg, /Full \/ Freeze \/ Head-only/);
   assert.doesNotMatch(svg, /<script|<foreignObject|<image|href=|url\(/i);
   assert.ok(!svg.includes('undefined'));

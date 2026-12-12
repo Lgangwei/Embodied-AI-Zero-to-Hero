@@ -5,6 +5,7 @@ let renderer;
 const clamp=(x,lo,hi)=>Math.min(hi,Math.max(lo,x));
 
 async function factory(id) {
+  if (id==="training-action") return (await import("./training-arm.js")).trainingArm;
   if (id==="scan-grasp") return (await import("./grasp.js")).grasp;
   if (["kinematics-planar-fk","dex-filter-lag","locomotion-capture-point"].includes(id))
     return (await import("./mechanisms.js")).mechanisms;
