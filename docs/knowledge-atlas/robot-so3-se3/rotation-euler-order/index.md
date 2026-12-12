@@ -22,7 +22,7 @@ hide:
 同样两个 90°，先绕 x 再绕 z，与反过来做，最终朝向不同。
 </div>
 
-[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-rotation-euler-order)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-rotation-euler-order)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学测试向量 p=(1,0,0) m，两次旋转都是正 90°。
-2. 先 Rx 后 Rz：p 先不变，再变成 (0,1,0) m。
-3. 先 Rz 后 Rx：p 先到 (0,1,0)，再到 (0,0,1) m，证明顺序改变结果。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学测试向量 p=(1,0,0) m，两次旋转都是正 90°。<br><span class="step-why">固定世界坐标轴来描述两次旋转。用正 x 方向作测试，便于辨认每转一次后向量与哪根轴重合。</span>
+2. 先 Rx 后 Rz：p 先不变，再变成 (0,1,0) m。<br><span class="step-why">绕自身所在的 x 轴转不改变向量。再按右手定则绕正 z 轴转 90°，正 x 就对准正 y。</span>
+3. 先 Rz 后 Rx：p 先到 (0,1,0)，再到 (0,0,1) m，证明顺序改变结果。<br><span class="step-why">先转到正 y 后，向量已垂直于 x 轴。此时再绕正 x 转 90°，正 y 就会被带到正 z。</span>
+
+</div>
 
 </section>
 
@@ -121,11 +125,21 @@ hide:
 
 <p class="field-code">PAPER　/　2017</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Quaternion kinematics for the error-state Kalman filter ↗](https://arxiv.org/abs/1711.02508)
 
 **原文看哪里**　读第 2.3 节的旋转矩阵、第 2.4.6 节的双覆盖和第 2.7 节的球面插值。对照同一姿态的矩阵与四元数表示。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　连续两帧姿态由单位四元数给出。即使物体没有转动，四个分量也可能同时变号，直接计算分量差会制造虚假的大跳变。
+2. **表示与假设**　采用标量在前的约定，绕单位轴 u 转 θ 时写作 (cos(θ/2), u sin(θ/2))。把角度再加一整圈会让四个分量一起反号，空间姿态却相同。
+3. **方法如何运作**　若想沿最短弧插值，先算两四元数的点积。点积为负就把第二个取反，随后沿单位球面插值。若对齐后两者相同，直接保持姿态。
+4. **动手验证**　练习　从 (1,0,0,0) 到 (−1,0,0,0)，点积为 −1。对齐后两端相同，而直接取分量均值会得到不能表示旋转的零向量。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>以固定世界轴作主动旋转，先绕 x 后绕 z 各转 90°。写出矩阵乘积，再交换顺序作用在单位 x 向量上，比较两个终点。</p></div>
 
@@ -135,6 +149,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Read §2.3 on rotation matrices, §2.4.6 on double coverage and §2.7 on spherical interpolation. Compare matrix and quaternion representations of the same orientation.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Two successive orientations are unit quaternions. Even with no motion all four components can change sign, producing a spurious jump in component differences.
+2. **Representation**　Using scalar-first notation, a rotation θ about unit axis u is (cos(θ/2), u sin(θ/2)). Adding a full turn flips all components while leaving the spatial orientation unchanged.
+3. **Method**　For shortest-arc interpolation, compute the quaternion dot product. Negate the second quaternion if the dot product is negative, then interpolate on the unit sphere. Keep the pose fixed if aligned endpoints coincide.
+4. **Check it**　Exercise. Endpoints (1,0,0,0) and (−1,0,0,0) have dot product −1. Sign alignment makes them identical. Their unadjusted component average is zero and cannot represent a rotation.
+
+</details>
 
 **Try**　Use active rotations about fixed world axes. Rotate 90° about x and then z. Write the product and apply both orders to the unit x vector. Compare the endpoints.
 

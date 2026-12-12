@@ -22,7 +22,7 @@ hide:
 遇到障碍可以从左绕也可以从右绕，左右动作的平均值可能恰好指向障碍。
 </div>
 
-[范式论文 · 2023 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-bc-multimodal-actions)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-bc-multimodal-actions)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学横向绕行动作标签为−0.1和+0.1 m，各出现一半；中间方向被障碍占据。
-2. 输出0时MSE为0.01 m²；输出−0.1时MSE为0.02 m²。
-3. MSE偏好0，却可能对应不可行方向，说明损失与多解结构需要一起考虑。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学横向绕行动作标签为−0.1和+0.1 m，各出现一半；中间方向被障碍占据。<br><span class="step-why">先在纸上把左右两条可行路线标出来，中点恰好落在障碍上，因此动作均值可能违反几何约束。</span>
+2. 输出0时MSE为0.01 m²；输出−0.1时MSE为0.02 m²。<br><span class="step-why">选左路时两次偏差分别为 0 和 −0.2，平方后取平均得 0.02。居中时两次偏差的大小都为 0.1。</span>
+3. MSE偏好0，却可能对应不可行方向，说明损失与多解结构需要一起考虑。<br><span class="step-why">要检验策略能否绕开障碍，可分别画出采样得到的路径，并检查每条路径的碰撞情况。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　2023</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Diffusion Policy: Visuomotor Policy Learning via Action Diffusion ↗](https://arxiv.org/abs/2303.04137)
 
 **原文看哪里**　看第 4.1 节对多峰动作分布的分析，区分给定观测下的一组可行动作与这些动作的平均值。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　机械臂可以从杯子左边或右边绕过，平均两条轨迹却可能撞杯。Diffusion Policy 要根据最近的观测生成一整段协调的动作。
+2. **表示与假设**　训练时取一段干净的示范动作，随机抽一个扩散步，按该步的系数混入已知高斯噪声。网络看到带噪动作、步号和观测，学习预测混入的噪声。
+3. **方法如何运作**　执行时从新噪声开始，采样器反复用网络的预测更新动作序列。去噪结束后执行其中靠前的一段，再获取新观测重新生成，去噪中间值只留在计算机里。
+4. **动手验证**　练习 · 固定同一幅绕杯画面，换五个随机种子，把最终轨迹分别画出来。逐条检查是否绕开杯子，再看平均轨迹是否也可行。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>把左右两条绕行标签画成直方图，标出均值和两个峰。分别沿三条路线检查哪一条穿过障碍。</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Read Section 4.1 on multimodal actions. Distinguish plausible alternatives for one observation from their average.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　An arm can pass either side of a cup, while the average path may hit it. Diffusion Policy conditions a coherent action sequence on recent observations.
+2. **Representation**　During training, draw a diffusion step and mix known Gaussian noise into a demonstrated action sequence using that step’s coefficients. Learn to predict the noise from the noisy sequence, step index and observations.
+3. **Method**　At inference, start from fresh noise. A sampler repeatedly uses network predictions to refine the sequence. Execute a prefix of the finished plan, observe again and replan. Intermediate noisy values stay inside the computer.
+4. **Check it**　Exercise. Hold the cup scene fixed and use five noise seeds. Plot the final paths, check each for clearance, then check whether their average path is feasible too.
+
+</details>
 
 **Try**　Plot the two detour labels, mark both peaks and their mean, then check each resulting path against the obstacle.
 

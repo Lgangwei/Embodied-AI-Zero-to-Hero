@@ -22,7 +22,7 @@ hide:
 相同seed有助于重用相同初态，但不同库、线程和环境版本仍可能改变运行。
 </div>
 
-[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-task-seed-reproducibility)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-task-seed-reproducibility)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学实验A和B都保存初态列表[0.2,0.3,0.4] m，策略不同。
-2. 逐项在相同三个初态评估，避免某个策略碰巧分到更容易的起点。
-3. 若实验C仅保存seed却更换采样顺序，应核对实际初态，不能假定列表相同。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学实验A和B都保存初态列表[0.2,0.3,0.4] m，策略不同。<br><span class="step-why">保存实际抽到的三项位置，就能让不同策略面对同一组起点，便于逐回合追查表现差异。</span>
+2. 逐项在相同三个初态评估，避免某个策略碰巧分到更容易的起点。<br><span class="step-why">以初态为行、策略为列记录成败。先比较同一行的两个结果，再汇总，避免起点难度混入比较。</span>
+3. 若实验C仅保存seed却更换采样顺序，应核对实际初态，不能假定列表相同。<br><span class="step-why">同一个随机序列中，若先抽颜色再抽位置，分配给位置的数就会改变。要逐项比较已生成的状态。</span>
+
+</div>
 
 </section>
 
@@ -131,11 +135,21 @@ hide:
 
 <p class="field-code">PAPER　/　2017</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Deep Reinforcement Learning that Matters ↗](https://arxiv.org/abs/1709.06560)
 
 **原文看哪里**　读 Random Seeds and Trials，观察相同超参数下，两组不同种子的学习曲线能相差多大。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　两条强化学习曲线一高一低，差距可能来自算法、初始化或调参。比较前先固定环境版本、交互预算和回报定义。
+2. **表示与假设**　把一次独立训练视为一个样本，记录它的随机种子和超参数。一次训练产生的相邻检查点彼此相关，不能代替多次独立训练。
+3. **方法如何运作**　对每种配置重复训练，按相同交互步数对齐评估。先看同一算法各次运行的分散程度，再把这种波动与算法间差距比较。
+4. **动手验证**　练习　两组回报分别为 (10,10,10) 与 (1,1,28)。两组均值都是 10，若只展示最好的一次，结论会怎样改变？
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>让两个策略共享初态清单，但分别记录训练种子。将同一策略跨种子的波动与两个策略之间的差距并排画出。</p></div>
 
@@ -145,6 +159,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Read Random Seeds and Trials. Compare learning curves from different seed groups with identical hyperparameters.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Two reinforcement learning curves differ. The cause might be the algorithm, initialization or tuning. Fix the environment version, interaction budget and return definition first.
+2. **Representation**　Treat each independent training run as one sample and record its seed and hyperparameters. Adjacent checkpoints of one run are correlated and cannot replace independent runs.
+3. **Method**　Repeat training per configuration and align evaluations by environment steps. Inspect within-algorithm spread before comparing it with the difference between algorithms.
+4. **Check it**　Exercise. Returns (10,10,10) and (1,1,28) both average 10. How would a comparison based solely on the best run change the conclusion?
+
+</details>
 
 **Try**　Give both policies the same reset list and log training seeds separately. Plot within-policy spread next to the gap between policies.
 

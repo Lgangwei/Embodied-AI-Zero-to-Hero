@@ -22,7 +22,7 @@ hide:
 物体不滑动依赖接触法向支撑和摩擦能力，不能把表面接触当成胶水。
 </div>
 
-[范式论文 · 2015 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-sim-contact-friction-cone)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-sim-contact-friction-cone)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学输入μ=0.5、Fn=10 N。
-2. 最大静摩擦幅值为5 N；请求Ft=3 N在范围内，Ft=6 N超出。
-3. 若Fn降到4 N，可行幅值变为2 N，原来的3 N也不再可行。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学输入μ=0.5、Fn=10 N。<br><span class="step-why">先画垂直接触面的法向力和沿接触面的切向力。摩擦系数把压紧程度与可承受的切向力上限联系起来。</span>
+2. 最大静摩擦幅值为5 N；请求Ft=3 N在范围内，Ft=6 N超出。<br><span class="step-why">用 μ 乘法向力得 0.5 × 10。切向需求为 3 时还剩 2 牛顿余量，为 6 时则超出 1 牛顿。</span>
+3. 若Fn降到4 N，可行幅值变为2 N，原来的3 N也不再可行。<br><span class="step-why">压紧力减小后摩擦上限随之下降。原来的 3 牛顿需求现在高于上限 1 牛顿，静止接触无法维持。</span>
+
+</div>
 
 </section>
 
@@ -135,11 +139,21 @@ Fn=0时，还能在此模型里维持3 N切向力吗？
 
 <p class="field-code">PAPER　/　2015</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Simulation tools for model-based robotics: Comparison of Bullet, Havok, MuJoCo, ODE and PhysX ↗](https://doi.org/10.1109/ICRA.2015.7139807)
 
 **原文看哪里**　对照不同步长下的速度与一致性曲线，比较自由运动和抓取接触在误差来源上的差异。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　比较多个物理引擎时，步长不同会同时改变计算开销和误差。先固定任务、模型和初态，再把每个引擎的步长作为可调变量。
+2. **表示与假设**　每个引擎先以很小步长产生自己的参考轨迹。从这条轨迹上选多个起点，用相同状态启动更大步长的短时仿真。
+3. **方法如何运作**　对齐同一物理时刻，计算短段末状态对参考值的偏差并汇总。短段重启减少早期误差不断放大的影响，再把一致性误差和运行速度画在一起。
+4. **动手验证**　练习 · 固定相同的误差预算，分别在自由运动和抓取曲线上读出可达到的速度。判断排名是否改变，并说明为何还需要实测轨迹验证真实性。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>保持 10 N 法向力和 0.5 摩擦系数不变，在仿真中分别施加 4 N 与 6 N 切向载荷。减半步长，比较滑移判断是否改变。</p></div>
 
@@ -149,6 +163,16 @@ Fn=0时，还能在此模型里维持3 N切向力吗？
 <summary>English reading guide</summary>
 
 **Read**　Compare speed and consistency across time steps. Contrast error sources in free motion with those in grasping contact.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Changing a physics engine’s time step affects both cost and error. Fix a task, model and initial state, then vary the step size for each engine.
+2. **Representation**　Each engine first produces its own fine-step reference trajectory. Select several states along it and launch short, coarser simulations from those same states.
+3. **Method**　Compare each short segment’s final state with the reference at the same physical time and average the discrepancies. Restarts limit error propagation. Plot consistency error against speed.
+4. **Check it**　Exercise · At a fixed error budget, read off speeds on the free-motion and grasping curves. Check whether rankings change and explain why physical fidelity still needs measurements.
+
+</details>
 
 **Try**　Keep a 10 N normal force and friction coefficient 0.5. Simulate tangential loads of 4 and 6 N. Halve the time step and compare slip predictions.
 

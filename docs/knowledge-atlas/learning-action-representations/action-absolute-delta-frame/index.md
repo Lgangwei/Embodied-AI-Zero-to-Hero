@@ -22,7 +22,7 @@ hide:
 数值0.1可能表示去到0.1 m，也可能表示再前进0.1 m；接口歧义会造成完全不同的运动。
 </div>
 
-[范式论文 · 2023 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-action-absolute-delta-frame)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-action-absolute-delta-frame)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学当前位置x=0.4 m，动作数值为0.1 m。
-2. 若协议为世界绝对位置，目标是0.1 m；若为世界平移增量，目标是0.5 m。
-3. 两个解释相差0.4 m，模型输出长度和dtype却完全一样。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学当前位置x=0.4 m，动作数值为0.1 m。<br><span class="step-why">同样写成米的数值，可能表示目的地的坐标，也可能表示从现在起还要移动多远。</span>
+2. 若协议为世界绝对位置，目标是0.1 m；若为世界平移增量，目标是0.5 m。<br><span class="step-why">绝对目标直接读取动作值，增量目标要把当前坐标作基准，再加上动作值。</span>
+3. 两个解释相差0.4 m，模型输出长度和dtype却完全一样。<br><span class="step-why">用 0.5 减 0.1 得到终点间距。检查接口时要写明绝对或增量约定，光看数组无法区分。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　2023</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware ↗](https://arxiv.org/abs/2304.13705)
 
 **原文看哪里**　把 ACT 的图 4 和图 5 连起来读。区分训练时编码示范动作的 CVAE 编码器与预测动作块的策略，再找同一执行时刻的多次预测如何融合。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　双臂配合插入零件时，相邻动作必须衔接。ACT 以相机图像和关节位置为条件，一次预测连续多步的关节目标，这一段叫动作块。
+2. **表示与假设**　训练时，条件变分自编码器的编码端用当前关节位置和示范动作块推断风格变量 z 的分布。策略接收抽到的 z 与当前观测，重建这段动作。
+3. **方法如何运作**　重建误差衡量动作是否接近示范，KL 项约束推断分布靠近先验。测试时移除编码端，原版取先验均值 z＝0。连续预测时，把指向同一执行时刻的不同预测加权融合。
+4. **动手验证**　练习 · 第 0 步预测第 0、1、2 步，第 1 步预测第 1、2、3 步。要执行第 1 步，就取前一块的第二项和后一块的第一项，再按权重合并。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>阅读 ACT 关节位置目标的定义。把本课的 0.1 m 分别写成绝对目标与相对位移指令，再说明为何不能直接填入关节角字段。</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Read ACT Figures 4 and 5 together. Separate the training-only CVAE encoder from the chunk policy, then trace how predictions for one execution instant are blended.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　In bimanual insertion, neighboring motions must fit together. ACT takes images and joint positions and predicts several successive joint targets at once. They form an action chunk.
+2. **Representation**　During training, a conditional variational encoder uses joint positions and the demonstrated chunk to infer a distribution over a style variable z. The policy reconstructs the chunk from a sample of z and the observations.
+3. **Method**　The reconstruction loss measures action error. A KL term keeps the inferred distribution close to its prior. At test time ACT drops the encoder and sets z to the prior mean, zero. Temporal ensembling blends predictions for the same execution time.
+4. **Check it**　Exercise. At step 0 predict steps 0, 1, 2. At step 1 predict steps 1, 2, 3. For execution at step 1, blend the second entry of the first chunk with the first entry of the second chunk.
+
+</details>
 
 **Try**　Read ACT’s joint-position target definition. Decode 0.1 m as an absolute target and as a displacement. Why can neither be sent directly as a joint angle?
 

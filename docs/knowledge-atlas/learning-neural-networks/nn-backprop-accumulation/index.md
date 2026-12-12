@@ -22,7 +22,7 @@ hide:
 共享参数能通过多条路径影响损失，遗漏一条就会得到错误更新方向或大小。
 </div>
 
-[范式论文 · 1986 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-nn-backprop-accumulation)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-nn-backprop-accumulation)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学输入w=1，两项损失分别为4和9，总损失13。
-2. 两分支梯度分别为8和18，合计26。
-3. 若不更新参数且未清零，对同样数据重新前向再反向，累计梯度可变成52；这不是模型自动学得更快，也不等于可对已释放的同一计算图直接反向两次。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学输入w=1，两项损失分别为4和9，总损失13。<br><span class="step-why">把同一个 w 分别代入两条分支，先得到 2 和 3，各自平方后再相加。</span>
+2. 两分支梯度分别为8和18，合计26。<br><span class="step-why">第一支求导得 2×2×2，第二支得 2×3×3。总损失是两项之和，梯度也相加。</span>
+3. 若不更新参数且未清零，对同样数据重新前向再反向，累计梯度可变成52；这不是模型自动学得更快，也不等于可对已释放的同一计算图直接反向两次。<br><span class="step-why">第二次计算仍贡献 26。若存梯度的缓冲区还留着上一次的 26，读数就会翻倍。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　1986</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Learning representations by back-propagating errors ↗](https://doi.org/10.1038/323533a0)
 
 **原文看哪里**　沿前向加权求和、输出误差、隐层误差信号、权重变化四步读反向传播，区分神经元的输出与参数的梯度。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　网络只知道最终预测和目标相差多少，怎样决定隐藏层的每条连接该怎么改？先为一个训练样本保存各层的输入与输出。
+2. **表示与假设**　前向计算时，把上一层各输出乘各自的连接权重并求和，再经激活函数得到当前输出。用预测与目标之差计算平方误差损失。
+3. **方法如何运作**　从输出层往回，把下游误差信号按连接权重加总，再乘本层激活函数的局部导数。所得信号乘该连接的输入，就是损失对这条权重的梯度。
+4. **动手验证**　算例 · 若连接输入为 2，加权和处的损失导数为 0.3，则权重梯度为 0.6。用学习率 0.1 做一次普通梯度下降，权重从 1 变为 0.94。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>沿两条损失分支各走一次反向传播，把到达共享权重的贡献相加。与直接对总损失求导核对。</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Follow weighted sums, output error, hidden error signals and weight changes. Separate neuron outputs from parameter gradients.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Given only the final prediction error, how should each hidden connection change? Save the inputs and outputs of every layer for one training example.
+2. **Representation**　Multiply each incoming activation by its connection weight, sum the products and apply the activation function. Compute a squared-error loss from prediction and target.
+3. **Method**　Work backward by summing downstream error signals weighted by their connections, then multiplying by the local activation derivative. Multiply this signal by the connection input to obtain the loss gradient for that weight.
+4. **Check it**　Example · With input 2 and a loss derivative of 0.3 at the weighted sum, the weight gradient is 0.6. Plain gradient descent with learning rate 0.1 moves a weight from 1 to 0.94.
+
+</details>
 
 **Try**　Backpropagate down each loss branch and sum contributions at the shared weight. Check against differentiating the total loss.
 

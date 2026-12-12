@@ -22,7 +22,7 @@ hide:
 同样向右偏 0.2 m，近处物体在图像中偏得更多，远处物体偏得更少。
 </div>
 
-[范式论文 · 2012 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-sensor-pinhole-projection)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-sensor-pinhole-projection)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学 fx=fy=500 px，主点 (320,240) px，点 (X,Y,Z)=(0.2,0.1,2) m。
-2. u=500×0.2/2+320=370 px；v=500×0.1/2+240=265 px。
-3. 保持 X、Y 不变，Z=1、2、4 m 时横向像素偏移分别为 100、50、25 px，纵向为 50、25、12.5 px。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学 fx=fy=500 px，主点 (320,240) px，点 (X,Y,Z)=(0.2,0.1,2) m。<br><span class="step-why">把相机光心当作原点，X 和 Y 描述偏到哪一侧，Z 给出沿光轴的距离。</span>
+2. u=500×0.2/2+320=370 px；v=500×0.1/2+240=265 px。<br><span class="step-why">横向先算 X/Z = 0.1，乘焦距得 50 像素的偏移，再加主点横坐标得到像素列。</span>
+3. 保持 X、Y 不变，Z=1、2、4 m 时横向像素偏移分别为 100、50、25 px，纵向为 50、25、12.5 px。<br><span class="step-why">偏移的分子固定，分母 Z 翻倍就让偏移减半，投影点因而向主点靠近。</span>
+
+</div>
 
 </section>
 
@@ -135,11 +139,21 @@ hide:
 
 <p class="field-code">PAPER　/　2012</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Accuracy and Resolution of Kinect Depth Data for Indoor Mapping Applications ↗](https://doi.org/10.3390/s120201437)
 
 **原文看哪里**　先读视差到深度的几何模型，再对照图 10 的平面拟合残差、理论随机误差和深度分辨率。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　同一面平墙，离初代 Kinect 越远，点云为什么越厚？相机拍下投影器打出的红外斑点，先测斑点相对参考图案的位移。
+2. **表示与假设**　把位移记为视差 d，把沿相机光轴的深度记为 Z。经标定后，深度的倒数满足 1/Z = a·d + b，其中 a 和 b 由设备几何与标定决定。
+3. **方法如何运作**　对上式求导，深度对视差的敏感度大小为 |a|Z²。因此同样小的视差波动，在远处会转成更大的深度波动。
+4. **动手验证**　算例 · 若距离翻倍且视差噪声不变，预计深度标准差约为原来的 4 倍。对照图 10，分别找平面残差的散布和相邻深度档位的间距。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>固定焦距和主点，保持 X、Y 不变并把 Z 从 2 m 改成 4 m。检查减半的是像素坐标还是到主点的偏移。</p></div>
 
@@ -149,6 +163,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Read the disparity-to-depth geometry, then compare plane-fit residuals, predicted random error and depth resolution in Figure 10.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Why does a flat wall look thicker in a distant point cloud? The original Kinect measures how far projected infrared speckles shift from a reference pattern.
+2. **Representation**　Call the shift disparity d and the axial depth Z. Calibration supplies the constants a and b in the relation 1/Z = a·d + b.
+3. **Method**　Differentiating gives a sensitivity magnitude of |a|Z². The same small disparity fluctuation creates a larger depth fluctuation farther away.
+4. **Check it**　Example · Doubling depth at fixed disparity noise predicts roughly four times the depth standard deviation. In Fig. 10 distinguish the spread of plane residuals from the spacing of depth levels.
+
+</details>
 
 **Try**　Keep the intrinsics, X and Y fixed. Double Z from 2 to 4 m. Does the pixel coordinate halve, or its offset from the principal point?
 

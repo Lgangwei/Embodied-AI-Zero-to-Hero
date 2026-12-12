@@ -22,7 +22,7 @@ hide:
 仿真中的物体太轻，策略在仿真里学会的用力方式就可能迁移失败。
 </div>
 
-[范式论文 · 2018 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-simreal-identification)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-simreal-identification)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学离线数据：忽略摩擦与其他力，水平恒力F=5 N，测得加速度a=2 m/s²。
-2. 由F=ma估计m=5/2=2.5 kg；另一段F=2 N时模型预测a=0.8 m/s²。
-3. 若留出段实际0.6 m/s²，残差−0.2 m/s²提示模型或参数不完整，不能只宣布质量已准确辨识。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学离线数据：忽略摩擦与其他力，水平恒力F=5 N，测得加速度a=2 m/s²。<br><span class="step-why">要从运动反推质量，先说清楚测得的力是否等于合力。这里忽略摩擦才能直接代入牛顿第二定律。</span>
+2. 由F=ma估计m=5/2=2.5 kg；另一段F=2 N时模型预测a=0.8 m/s²。<br><span class="step-why">第一段把质量当未知量，m=F/a。第二段固定刚估出的质量，改用 a=F/m，这一步才是独立预测。</span>
+3. 若留出段实际0.6 m/s²，残差−0.2 m/s²提示模型或参数不完整，不能只宣布质量已准确辨识。<br><span class="step-why">按实测减预测定义残差，0.6−0.8=−0.2。负号表示模型高估了加速度，摩擦和测量偏差都可能造成它。</span>
+
+</div>
 
 </section>
 
@@ -131,11 +135,21 @@ hide:
 
 <p class="field-code">PAPER　/　2018</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Sim-to-Real: Learning Agile Locomotion For Quadruped Robots ↗](https://arxiv.org/abs/1804.10332)
 
 **原文看哪里**　把系统辨识、执行器建模和时延模拟放在一边，把随机化、扰动训练放在另一边。分别找出它们试图缩小的误差。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　仿真学会的步态为何上机失效？把同一命令在仿真和真实记录中的关节响应按时间对齐。
+2. **表示与假设**　先辨识可测的物理参数，在模拟器中表示执行器响应和通信延迟，使标称模型接近记录。
+3. **方法如何运作**　对仍不确定的物理条件做随机化，并在扰动下训练策略。这样策略会遇到多个响应模型，减少对单一参数的依赖。
+4. **动手验证**　练习在未参与辨识的记录上比较两种模拟器的相位差。另用留出扰动评估策略，分别回答建模和控制是否改善。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>保持同一输入序列，对照仿真与真实响应的上升沿和稳态值，分别列出可能需要辨识的参数。</p></div>
 
@@ -145,6 +159,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Separate system identification, actuator modeling and latency simulation from randomization and perturbation training. Match each to an error source.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Why might a gait fail in transfer? Align simulated and recorded joint responses to the same command in time.
+2. **Representation**　Identify measurable physical parameters and model actuator response and communication latency to better match recorded behaviour.
+3. **Method**　Randomize uncertain physical conditions and train under disturbances so that the policy experiences multiple response models.
+4. **Check it**　Exercise. Compare phase lag on held-out logs for two simulators. Evaluate policies under unseen disturbances separately to distinguish model fit from control performance.
+
+</details>
 
 **Try**　Replay one input sequence. Compare rising edges and steady values across simulation and hardware and list parameters to identify.
 

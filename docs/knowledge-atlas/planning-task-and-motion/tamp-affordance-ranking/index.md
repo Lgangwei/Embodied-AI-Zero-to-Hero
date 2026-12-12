@@ -22,7 +22,7 @@ hide:
 最符合语言的动作，可能恰好是当前机器人做不到的动作。
 </div>
 
-[范式论文 · 2022 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-tamp-affordance-ranking)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-tamp-affordance-ranking)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学例：技能A语言分0.9、可执行性0.1，B分别为0.6、0.8。
-2. 组合分A=0.09，B=0.48，因此在该打分规则下选B。
-3. 这只是排序示例，0.48不能未经校准就称为整条任务成功概率。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学例：技能A语言分0.9、可执行性0.1，B分别为0.6、0.8。<br><span class="step-why">第一项表示技能是否有助于完成指令，第二项表示当前状态下能否做成。两个分数应在同一技能内配对。</span>
+2. 组合分A=0.09，B=0.48，因此在该打分规则下选B。<br><span class="step-why">分别计算 0.9×0.1 和 0.6×0.8。A 虽然语言上更匹配，却被较低的执行分数拉低了排序。</span>
+3. 这只是排序示例，0.48不能未经校准就称为整条任务成功概率。<br><span class="step-why">要估计整条任务的成功率，还须把后续步骤与失败恢复都纳入完整回合，记录成功数和总次数。</span>
+
+</div>
 
 </section>
 
@@ -133,11 +137,21 @@ hide:
 
 <p class="field-code">PAPER　/　2022</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Do As I Can, Not As I Say: Grounding Language in Robotic Affordances ↗](https://arxiv.org/abs/2204.01691)
 
 **原文看哪里**　看 SayCan 怎样把语言给出的任务相关性和技能价值函数估计的可执行性合并，再选择下一步技能。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　面对“给我拿水”，语言上合理的下一步未必在当前场景可行。SayCan 给定任务指令、已完成步骤、当前观测和一组机器人已会的技能。
+2. **表示与假设**　给每个候选技能算两个分数。语言模型根据指令和历史判断这一步有多合适，技能价值函数根据当前状态估计它能否成功。
+3. **方法如何运作**　将同一技能的两项分数相乘并排序，选择高分技能交给低层策略执行。再把所选步骤加入历史，根据新状态选下一步，直到选择结束。
+4. **动手验证**　练习 · 直接抓瓶子的两项分数为 0.9 和 0.1，先靠近为 0.6 和 0.8。乘积为 0.09 和 0.48，因此先靠近。移动后重新估计抓取可行性。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>给两个技能分别打语言分 0.9、0.5 和可行性分 0.2、0.8。相乘后检查首选是否改变。</p></div>
 
@@ -147,6 +161,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Follow how SayCan combines language relevance with a value estimate of skill feasibility to select the next skill.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　For “bring me water,” a plausible next step may be infeasible in the current scene. SayCan starts with the instruction, previous steps, current observations and a repertoire of learned skills.
+2. **Representation**　Assign two scores to each candidate skill. The language model evaluates relevance given the instruction and history. A skill value function estimates the chance of success from the current state.
+3. **Method**　Multiply the two scores for each skill and rank the candidates. Execute the selected skill with its low-level policy. Append the step to the history and choose again from the updated state until termination is selected.
+4. **Check it**　Exercise. Grasping scores 0.9 and 0.1. Approaching scores 0.6 and 0.8. The products are 0.09 and 0.48, so approach first. Reassess grasp feasibility after moving.
+
+</details>
 
 **Try**　Assign relevance scores of 0.9 and 0.5 and feasibility scores of 0.2 and 0.8. Multiply each pair and inspect the ranking.
 

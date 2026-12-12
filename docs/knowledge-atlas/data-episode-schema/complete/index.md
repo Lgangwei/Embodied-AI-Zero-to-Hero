@@ -50,9 +50,13 @@ Episode schema and multimodal alignment · 本页拆成 **4 个小知识点**。
 
 ### 手算或追踪一个例子
 
-1. 教学一维记录位置x_t=0.2 m，动作是位移+0.03 m。
-2. 执行后理想位置x_t+1=0.23 m；将这两个位置与同一action_t组成转移。
-3. 如果把下一时刻另一个+0.01 m动作写入本行，监督标签与状态转移就不一致。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学一维记录位置x_t=0.2 m，动作是位移+0.03 m。<br><span class="step-why">先看动作字段的语义。这里记录从当前位置再走多远，所以正号表示沿坐标轴正向增加。</span>
+2. 执行后理想位置x_t+1=0.23 m；将这两个位置与同一action_t组成转移。<br><span class="step-why">用起点加本次位移预测终点，再把起点、动作和终点作为同一条记录，保留动作发生的先后关系。</span>
+3. 如果把下一时刻另一个+0.01 m动作写入本行，监督标签与状态转移就不一致。<br><span class="step-why">从终点减起点可反推本次位移是 0.03 米，与误填的 0.01 米差 0.02 米，提示标签错位。</span>
+
+</div>
 
 ### 用图理解
 
@@ -116,9 +120,13 @@ Episode schema and multimodal alignment · 本页拆成 **4 个小知识点**。
 
 ### 手算或追踪一个例子
 
-1. 教学关节样本在0 ms为0 rad、10 ms为0.1 rad；图像采集于6 ms。
-2. 线性插值权重为6/10=0.6，得到对应角度0.06 rad。
-3. 若图像20 ms才到达，仍应保留6 ms采集时刻，不能拿20 ms状态冒充同时观测。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学关节样本在0 ms为0 rad、10 ms为0.1 rad；图像采集于6 ms。<br><span class="step-why">先找采集时刻左右各一条关节读数。6 毫秒落在这两条之间，因此可以在局部匀速假设下插值。</span>
+2. 线性插值权重为6/10=0.6，得到对应角度0.06 rad。<br><span class="step-why">权重是已经过的时间除以总间隔，再用起始角度加权重乘角度增量，即 0 + 0.6 × 0.1。</span>
+3. 若图像20 ms才到达，仍应保留6 ms采集时刻，不能拿20 ms状态冒充同时观测。<br><span class="step-why">到达与采集之间隔了 14 毫秒。保留两种时间才能分别判断画面对应哪个状态、策略何时可用。</span>
+
+</div>
 
 ### 用图理解
 
@@ -194,9 +202,15 @@ Episode schema and multimodal alignment · 本页拆成 **4 个小知识点**。
 
 ### 手算或追踪一个例子
 
-1. 教学决策在100 ms开始；帧A采集90 ms、到达105 ms，帧B采集80 ms、到达95 ms。
-2. 100 ms时A尚不可用，B已经可用。
-3. 选择B作为当时输入；用A会获得部署时不存在的额外信息。
+<div class="worked-path" data-scene="episode-causal-alignment" markdown="block">
+
+![因果对齐：训练时也不能偷看未来 · 分步示意](../../../assets/step-scenes/episode-causal-alignment.gif)
+
+1. 教学决策在100 ms开始；帧A采集90 ms、到达105 ms，帧B采集80 ms、到达95 ms。<br><span class="step-why">在时间轴上画出 100 毫秒的决策界线，给每帧分别标出相机曝光和数据可供策略读取的时间。</span>
+2. 100 ms时A尚不可用，B已经可用。<br><span class="step-why">先按到达时刻筛选。A 比决策开始时刻晚 5 毫秒，B 则在决策前 5 毫秒已经到达。</span>
+3. 选择B作为当时输入；用A会获得部署时不存在的额外信息。<br><span class="step-why">在可用数据里再选采集时间最近的一帧。若离线只看曝光时间，训练就会利用当时尚未收到的画面。</span>
+
+</div>
 
 ### 用图理解
 
@@ -271,9 +285,13 @@ Episode schema and multimodal alignment · 本页拆成 **4 个小知识点**。
 
 ### 手算或追踪一个例子
 
-1. 教学r=1、折扣γ=0.9、下一状态估值V=5，奖励按无量纲教学分数。
-2. 非终止或外部时间截断目标为1+0.9×5=5.5。
-3. 真正终止的目标为1；把两个结束标记合并会错误地丢失4.5的bootstrap项。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学r=1、折扣γ=0.9、下一状态估值V=5，奖励按无量纲教学分数。<br><span class="step-why">把当前一步已经得到的分数 r 和之后可能得到的估值 V 分开。折扣只作用在未来部分。</span>
+2. 非终止或外部时间截断目标为1+0.9×5=5.5。<br><span class="step-why">采样被打断时，原任务仍可继续。用重置前最后状态的估值乘折扣，得到 4.5，再加当前奖励。</span>
+3. 真正终止的目标为1；把两个结束标记合并会错误地丢失4.5的bootstrap项。<br><span class="step-why">任务真正结束后未来部分为零。若把采样截止也当成终止，目标就会从 5.5 错降到 1。</span>
+
+</div>
 
 ### 用图理解
 

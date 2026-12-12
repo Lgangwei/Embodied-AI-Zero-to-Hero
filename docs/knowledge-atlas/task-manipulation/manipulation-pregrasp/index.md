@@ -22,7 +22,7 @@ hide:
 手指在最终位置放得下，不代表能从当前位置安全伸进去。
 </div>
 
-[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-manipulation-pregrasp)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-manipulation-pregrasp)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学例：沿x接近，预抓取x=0.3 m，抓取x=0.5 m；障碍占据x区间[0.39,0.41] m。
-2. 两端点均不在障碍区间，但连续直线路径必然经过0.4 m。
-3. 因此该接近路径碰撞；需要改接近方向或改变场景，而不是只调整最终手指位置。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学例：沿x接近，预抓取x=0.3 m，抓取x=0.5 m；障碍占据x区间[0.39,0.41] m。<br><span class="step-why">先将手的位置简化成一维点，把障碍画成一段实心区间。此时问题等价于两区间是否重叠。</span>
+2. 两端点均不在障碍区间，但连续直线路径必然经过0.4 m。<br><span class="step-why">令进度 s 从 0 变到 1，x=0.3+0.2s。代入 s=0.5 正好得到 0.4，落在障碍内部。</span>
+3. 因此该接近路径碰撞；需要改接近方向或改变场景，而不是只调整最终手指位置。<br><span class="step-why">若起点、终点和这条直线不变，改手指闭合时刻仍会经过碰撞点。回到路径规划这一步修改。</span>
+
+</div>
 
 </section>
 
@@ -134,11 +138,21 @@ hide:
 
 <p class="field-code">PAPER　/　2017</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics ↗](https://arxiv.org/abs/1703.09312)
 
 **原文看哪里**　追踪合成深度观测、候选平行夹爪抓取和解析质量标签，区分训练时如何生成标签与推理时如何给候选打分。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　从一幅深度图中挑出适合平行夹爪的抓取姿态。真实抓取试错成本高，先用已知三维物体模型合成训练样本。
+2. **表示与假设**　对物体姿态、相机和抓取候选进行采样，渲染带噪声的深度图。利用接触几何与不确定性下的解析抓取指标，为候选生成训练标签。
+3. **方法如何运作**　按候选中心和角度对齐局部深度图，连同抓取深度送进抓取质量网络。训练时按标签修正预测，部署时用实测深度为多个候选打分并选择可行抓取。
+4. **动手验证**　练习　固定物体，改变一个候选的角度，记录图像裁剪、预测分数及仿真抓取结果。分别统计高分失败和低分成功，判断标签与执行之间的差异。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>画出两个相同的终点抓姿，一条接近路径被桌沿挡住。说明候选打分后还缺哪项可行性检查。</p></div>
 
@@ -148,6 +162,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Trace synthetic depth observations, parallel-jaw grasps and analytic labels. Distinguish label generation from candidate scoring at inference.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Choose a parallel-jaw grasp from a depth image. Physical trial collection is expensive, so generate training examples from known 3D object models.
+2. **Representation**　Sample object poses, camera views and candidate grasps, then render noisy depth images. Analytic grasp metrics based on contact geometry under uncertainty provide training labels.
+3. **Method**　Align a local depth crop with each candidate’s center and orientation. Feed it and grasp depth to a grasp-quality network. Train against the labels, then score feasible candidates using measured depth at deployment.
+4. **Check it**　Exercise. Fix the object and rotate a candidate. Record the aligned crop, score and simulated outcome. Count high-score failures and low-score successes separately to probe the gap between labels and execution.
+
+</details>
 
 **Try**　Draw identical final grasps with one approach blocked by a table edge. What feasibility test is missing after scoring?
 

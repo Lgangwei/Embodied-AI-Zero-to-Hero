@@ -22,7 +22,7 @@ hide:
 发出停止请求时物体不会瞬间静止；等待和减速都会继续消耗空间。
 </div>
 
-[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-realtime-stop-distance)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-realtime-stop-distance)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学输入v=0.5 m/s、τ=0.1 s、a=1 m/s²。
-2. 延迟距离0.05 m；制动距离0.25/2=0.125 m。
-3. 总模型距离0.175 m；把速度翻倍至1 m/s时总距离变为0.1+0.5=0.6 m。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学输入v=0.5 m/s、τ=0.1 s、a=1 m/s²。<br><span class="step-why">先把运动分成延迟内的匀速段和开始减速后的制动段。这里的 a 表示减速度的正数大小。</span>
+2. 延迟距离0.05 m；制动距离0.25/2=0.125 m。<br><span class="step-why">第一段用速度乘延迟。第二段制动用时 0.5 秒，平均速度 0.25 米每秒，两者相乘得 0.125 米。</span>
+3. 总模型距离0.175 m；把速度翻倍至1 m/s时总距离变为0.1+0.5=0.6 m。<br><span class="step-why">延迟段随初速翻倍，制动段随初速平方变成四倍。本例忽略负载等因素，不能作为现场安全距离。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　2017</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Implementing speed and separation monitoring in collaborative robot workcells ↗](https://doi.org/10.1016/j.rcim.2016.08.001)
 
 **原文看哪里**　拆开防护间距中的响应过程和制动过程，再找出人员运动与测量不确定性对应的项。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　人在靠近运动中的机器人时，从感知到完全停下会经过一段时间。论文把这个期间双方可能缩短的距离拆开计算。
+2. **表示与假设**　在时间轴上标出检测、开始制动和停止三个时刻。人员可能在整个时段移动，机器人在制动前与制动中具有不同的速度变化。
+3. **方法如何运作**　分别累计人员接近距离、机器人响应阶段行程和制动距离，再考虑侵入余量与双方定位的不确定性。速度和负载变化时，实际制动数据也会改变。
+4. **动手验证**　练习 · 只在离线记录中把制动起点向后平移，标出哪些距离项随之增加。此图用于理解组成，不能用它设定现场防护间距。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>仅在纸上把响应时间从 0.1 s 改成 0.2 s，保持初速和减速度不变。分别计算响应位移与制动位移，列出遗漏的防护间距项。</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Separate reaction and braking contributions to protective separation. Identify the terms for human motion and measurement uncertainty.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　When a person approaches a moving robot, time elapses between sensing and a complete stop. The paper separates the contributions to closing distance during that interval.
+2. **Representation**　Mark detection, braking onset and standstill on a timeline. The person may move throughout, while the robot follows different speed profiles before and during braking.
+3. **Method**　Accumulate human approach, robot travel during response and robot braking distance. Include intrusion allowance and both position uncertainties. Stopping behavior can vary with speed and payload.
+4. **Check it**　Exercise · Move braking onset later on an offline trace and mark which distance terms grow. This illustration cannot establish a protective distance for a real workcell.
+
+</details>
 
 **Try**　On paper, increase response time from 0.1 to 0.2 s at fixed initial speed and deceleration. Calculate reaction and braking distances separately and list missing separation terms.
 

@@ -22,7 +22,7 @@ hide:
 把平移直接取负并不总是逆变换，因为这个负向量还要换到另一个坐标系。
 </div>
 
-[范式论文 · 2018 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-frames-inverse-translation)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-frames-inverse-translation)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学沿用 R=90°，t=(0.5,0.5) m，已知 p_W=(0.5,1.5) m。
-2. 先相减得到 (0,1) m，再顺时针旋转 90°得到 (1,0) m。
-3. 若先旋转 p_W 再减原 t，会得到 (1,-1) m，正是混用平移 frame 的错误。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学沿用 R=90°，t=(0.5,0.5) m，已知 p_W=(0.5,1.5) m。<br><span class="step-why">这次已知的是点在 W 中的位置，要倒推 S 中的数值。正向最后做的平移应当最先撤销。</span>
+2. 先相减得到 (0,1) m，再顺时针旋转 90°得到 (1,0) m。<br><span class="step-why">相减得 (0.5−0.5,1.5−0.5)，这是相对 S 原点的偏移。顺时针旋转将正 y 转回正 x。</span>
+3. 若先旋转 p_W 再减原 t，会得到 (1,-1) m，正是混用平移 frame 的错误。<br><span class="step-why">先转后得到 (1.5,−0.5)。若坚持先转，就应减旋转后的平移 (0.5,−0.5)，而非原平移。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ Rᵀt=(0.5,-0.5) m，因此逆平移为 (-0.5,0.5) m。
 
 <p class="field-code">PAPER　/　2018</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [A micro Lie theory for state estimation in robotics ↗](https://arxiv.org/abs/1812.01537)
 
 **原文看哪里**　从附录 D 的 SE(3) 刚体运动入手，依次写出位姿、逆、复合和对点的作用。再把同一过程画成坐标系之间的箭头。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　相机看到一个抓取点，控制器需要它在机器人基座中的坐标。已知相机相对手腕、手腕相对基座的位姿，先写清每段的方向。
+2. **表示与假设**　把刚体位姿记为 T = (R,t)。R 把坐标轴方向对齐，t 是源坐标系原点在目标系中的位置，点 p 的新坐标为 Rp+t。
+3. **方法如何运作**　先用相机到手腕的变换，再用手腕到基座的变换。展开两次代入后，内层的平移也要被外层旋转，这就是位姿复合时不能直接加两段平移的原因。
+4. **动手验证**　练习　点在手腕系为 (1,0,0) m，手腕到基座绕 z 轴正转 90° 后平移 (2,0,0) m，得 (2,1,0) m。减去平移再反向旋转，核对能否恢复原来的点。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>从世界坐标 (0.5, 1.5) m 回推传感器点。把先减平移再逆旋转与先逆旋转再减原平移分别算一次，找出能完成往返的顺序。</p></div>
 
@@ -146,6 +160,16 @@ Rᵀt=(0.5,-0.5) m，因此逆平移为 (-0.5,0.5) m。
 <summary>English reading guide</summary>
 
 **Read**　Start with SE(3) in Appendix D. Write a pose, its inverse, a composition and the action on a point, then draw the corresponding arrows between frames.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A camera sees a grasp point, but the controller needs base coordinates. Given camera-to-wrist and wrist-to-base poses, first record the direction of each transform.
+2. **Representation**　Write a rigid pose as T = (R,t). Rotation R aligns axes and translation t locates the source origin in the destination frame. Point p becomes Rp+t.
+3. **Method**　Apply camera-to-wrist first and wrist-to-base second. Expanding the nested expressions shows that the outer rotation acts on the inner translation too. Translations generally cannot simply be added.
+4. **Check it**　Exercise. Rotate wrist point (1,0,0) m by +90° about z and translate by (2,0,0) m to obtain (2,1,0) m. Subtract the translation and undo the rotation to recover the original point.
+
+</details>
 
 **Try**　Recover the sensor point from (0.5, 1.5) m in world coordinates. Compare subtracting the translation before inverse rotation with subtracting the original translation afterwards. Which order closes the loop?
 

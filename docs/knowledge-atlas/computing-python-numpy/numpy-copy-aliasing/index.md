@@ -22,7 +22,7 @@ hide:
 为了画图修改一个切片，却把训练数据改坏，是共享内存而不是随机故障。
 </div>
 
-[范式论文 · 2020 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-numpy-copy-aliasing)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-numpy-copy-aliasing)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 先执行 import numpy as np；教学输入 a=np.array([1,2,3])，令 v=a[:2]，另令 c=a[:2].copy()。这里 a 是 ndarray，不是 Python list。
-2. 执行 v[0]=9，会使 a 的元素变为 [9,2,3]；c 仍为 [1,2]。
-3. 再执行 c[1]=8，只改变 c 的元素为 [1,8]，a 保持 [9,2,3]。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 先执行 import numpy as np；教学输入 a=np.array([1,2,3])，令 v=a[:2]，另令 c=a[:2].copy()。这里 a 是 ndarray，不是 Python list。<br><span class="step-why">切片上界 2 不包含在内，所以两次都选下标 0、1。只有加了 copy 的那份另占存储。</span>
+2. 执行 v[0]=9，会使 a 的元素变为 [9,2,3]；c 仍为 [1,2]。<br><span class="step-why">把 v 的第一个位置连到 a 的第一个位置。两处指向同一数据，写入一次，两边都看得到。</span>
+3. 再执行 c[1]=8，只改变 c 的元素为 [1,8]，a 保持 [9,2,3]。<br><span class="step-why">c 在修改前已复制了两个数。现在修改它的第二个数，沿存储关系找不到通往 a 的写入路径。</span>
+
+</div>
 
 </section>
 
@@ -121,11 +125,21 @@ hide:
 
 <p class="field-code">PAPER　/　2020</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Array Programming with NumPy ↗](https://arxiv.org/abs/2006.10256)
 
 **原文看哪里**　沿图 1a、1b、1e、1f 看同一块内存如何被解释、切片、广播和按轴汇总。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　关节日志一行对应一个时刻、一列对应一个关节。怎样一次修正每个关节的零偏，并保留时间顺序？
+2. **表示与假设**　数组用形状记录各轴长度，用步长记录沿某轴移动一格要跳过多少字节。普通切片可以只改这些描述，共用原数据。
+3. **方法如何运作**　把长度等于列数的偏置向量对齐到最后一轴，广播让各行减去同一个向量。再沿第 0 轴求平均，就把多个时刻压成每个关节一个数。
+4. **动手验证**　练习　两行读数为 (2,5)、(4,9)，偏置为 (1,2)。修正后两行为 (1,3)、(3,7)，逐列均值为 (2,5)。换成逐行求均值，会得到什么？
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>按图 1b 与 1c 分别用切片和整数数组取前两个元素。把结果的首元素改成 9，检查原始观测和副本中各自发生了什么。</p></div>
 
@@ -135,6 +149,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Follow Fig. 1a, b, e and f from array metadata through slicing, broadcasting and reduction.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A joint log has one row per instant and one column per joint. How can we remove each joint’s offset without losing time order?
+2. **Representation**　Shape records the length of each axis. Strides give the byte jump per index step, so a basic slice can reuse the data with different metadata.
+3. **Method**　Align the offset vector with the last axis. Broadcasting subtracts it from each row. Averaging over axis 0 then collapses time to one number per joint.
+4. **Check it**　Exercise. Subtract (1,2) from rows (2,5) and (4,9). The corrected rows are (1,3) and (3,7) and their column means are (2,5). What changes if you average each row instead?
+
+</details>
 
 **Try**　Compare Fig. 1b with 1c. Select the first two elements by slicing and by integer-array indexing, set the first result element to 9, and inspect the original observation in each trial.
 

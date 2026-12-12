@@ -22,7 +22,7 @@ hide:
 物体短暂经过目标上方和稳定放入容器不同，视频印象不适合充当唯一成功标准。
 </div>
 
-[范式论文 · 2023 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-task-success-predicate)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-task-success-predicate)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学控制周期0.1 s，某回合连续4步满足条件，第5步速度超限。
-2. 前4步累计0.4 s，尚未成功；第5步保持计时清零。
-3. 之后连续5个完整采样间隔满足才达到0.5 s，需同时注明采样计时约定。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学控制周期0.1 s，某回合连续4步满足条件，第5步速度超限。<br><span class="step-why">先约定每个满足条件的完整时间段记 0.1 秒。位置和速度条件需要同时成立才能计入。</span>
+2. 前4步累计0.4 s，尚未成功；第5步保持计时清零。<br><span class="step-why">前四段离要求还差一段。第五段打断了连续性，因此之前的时间不能留给下一段继续累加。</span>
+3. 之后连续5个完整采样间隔满足才达到0.5 s，需同时注明采样计时约定。<br><span class="step-why">若只记录瞬时采样点，五个点之间只有四段时间。按完整区间计时才能明确何时达到要求。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　2023</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [ManiSkill2: A Unified Benchmark for Generalizable Manipulation Skills ↗](https://arxiv.org/abs/2302.04659)
 
 **原文看哪里**　并排读 PickCube 和 StackCube 的任务定义。前者给定目标位置，后者要求把一个方块叠到另一个上面。记录两种任务各自需要观察哪些量。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　PickCube 和 StackCube 都需要抓起方块。前者直接给定三维目标位置，后者要求从另一个方块的位置推断放置目标。
+2. **表示与假设**　先把被抓方块与目标放进同一坐标系。对于竖直摆放的等大方块，要让上方块中心比下方块中心高一个边长，水平方向对齐。
+3. **方法如何运作**　按接近、抓取、搬运、释放拆解动作。搬运时追踪方块到目标的相对位置，释放后再检查堆叠关系，避免把夹爪托住的瞬间当成稳定堆叠。
+4. **动手验证**　算例 · 底块中心高 2 cm，两个方块边长均为 4 cm，算出上块目标中心高 6 cm。将底块横移 3 cm，比较两项任务中目标是否跟着变。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>为叠方块分别写出位置到位和稳定保持的判据，用第 5 步速度超限的记录检查两者何时分歧。</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Compare the PickCube and StackCube definitions. One gives a target position and the other asks for stacking. List the observations needed to judge each task.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Both PickCube and StackCube require picking up a cube. PickCube supplies a 3D goal. StackCube requires inferring the placement goal from another cube.
+2. **Representation**　Express the moving cube and target in one frame. For two equal axis-aligned cubes stacked upright, align their horizontal centers and offset their vertical centers by one side length.
+3. **Method**　Decompose the task into approach, grasp, transport and release. Track the object relative to the goal and check support after release to distinguish a stable stack from a gripper-held pose.
+4. **Check it**　Example · With a base center at 2 cm and two 4 cm cubes, the upper center belongs at 6 cm. Shift the base sideways by 3 cm and compare which task’s goal moves.
+
+</details>
 
 **Try**　Write separate tests for correct placement and stable stacking. Run both on the trace whose speed exceeds the limit on step five.
 

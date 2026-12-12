@@ -59,7 +59,7 @@
         renderProgress();
       });
     }
-    const papers = scope.coursePapers?.(home, t, id => reveal({node: id}));
+    const papers = scope.coursePapers?.(home, t, (node, learn) => reveal({node, learn}));
     function select(id) {
       papers?.clear();
       if (!ids.includes(id)) return;
@@ -87,7 +87,7 @@
     }
     function followHash() {
       const id = location.hash.slice(1);
-      if (id.startsWith("read-") && papers?.open(id.slice(5))) {
+      if (/^(read|learn)-/.test(id) && papers?.open(id.split("-").slice(1).join("-"), id.startsWith("learn-"))) {
         requestAnimationFrame(() => {
           if (home.isConnected && location.hash === "#" + id) {
             get(".map-layout").scrollIntoView({block: "start", behavior: "instant"});
@@ -143,7 +143,7 @@
       select(branch.id);
       const node = summary.closest("[data-reading]");
       const paper = summary.parentElement.open ? node?.parentElement.closest("[data-reading]") : node;
-      if (!papers?.show(paper?.dataset.reading)) hash(branch.id);
+      if (!papers?.show(paper?.dataset.reading, true)) hash(branch.id);
       // Keep the clicked fork and its next column in view without moving the page.
       requestAnimationFrame(() => {
         if (!summary.parentElement.open || root.classList.contains("is-outline")) return;
@@ -180,7 +180,7 @@
       const id = item.node.closest(".project-tree__branches > li").id;
       select(id);
       const reading = item.node.closest("[data-reading]");
-      if (!papers?.show(reading?.dataset.reading)) hash(id);
+      if (!papers?.show(reading?.dataset.reading, item.learn ?? !item.paper?.toLowerCase().includes(input.value.toLowerCase()))) hash(id);
       item.node.focus({preventScroll: true});
       item.node.scrollIntoView({block: "nearest", inline: "center", behavior: "instant"});
       const box = item.node.getBoundingClientRect();

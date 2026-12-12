@@ -22,7 +22,7 @@ hide:
 同样获得5分，在困难状态可能很好，在容易状态可能很差；优势量比较结果与基线。
 </div>
 
-[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-rl-policy-gradient-advantage)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-rl-policy-gradient-advantage)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学二动作策略用logit θ控制左动作概率p=sigmoid(θ)，θ=0时p=0.5。
-2. 采到左动作，G=3分、基线1分，所以A=2；对数概率梯度为1−p=0.5。
-3. 梯度上升步长0.1给θ新=0+0.1×2×0.5=0.1，新左概率约0.525。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学二动作策略用logit θ控制左动作概率p=sigmoid(θ)，θ=0时p=0.5。<br><span class="step-why">用 p＝1÷(1＋exp(−θ)) 计算，θ 为零时分母为 2，左右动作最初等可能。</span>
+2. 采到左动作，G=3分、基线1分，所以A=2；对数概率梯度为1−p=0.5。<br><span class="step-why">真实回报减基线得优势。对数求导先除以 p，再乘 sigmoid 的导数 p(1−p)，约去 p 得 1−p。</span>
+3. 梯度上升步长0.1给θ新=0+0.1×2×0.5=0.1，新左概率约0.525。<br><span class="step-why">左动作表现高于基线，故沿梯度上升。先更新 θ，再用 sigmoid 转回概率，不能直接给 p 加 0.1。</span>
+
+</div>
 
 </section>
 
@@ -131,11 +135,21 @@ A=−2，θ减少0.1，左动作概率下降；正奖励并不保证正优势。
 
 <p class="field-code">PAPER　/　2017</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Proximal Policy Optimization Algorithms ↗](https://arxiv.org/abs/1707.06347)
 
 **原文看哪里**　在裁剪替代目标中先固定优势符号，分别画出新旧策略概率比与两项取小值后的目标。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　用一批旧策略采到的数据多次更新，策略可能变化过快。PPO 的裁剪版本先记录采样动作的旧概率，再估计优势 A，表示该动作相对基准好多少。
+2. **表示与假设**　用新策略对同一状态和动作重新打分，新概率除以旧概率得到比值 r。连续动作使用概率密度。r 大于 1，表示新策略更倾向于这个动作。
+3. **方法如何运作**　分别计算 r×A 和裁剪后比值乘 A，取较小者再对样本求平均并最大化。正优势限制继续抬高概率的收益，负优势限制继续压低概率的收益。
+4. **动手验证**　练习 · 设裁剪区间为 0.8 到 1.2，r＝1.5。A＝2 时取 3 和 2.4 中的 2.4。A＝−2 时取 −3 和 −2.4 中的 −3，所以裁剪没有硬性锁住 r。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>选定向左的样本，把优势从正数改成负数，保持旧策略不变。比较概率比为 1 时的梯度方向。</p></div>
 
@@ -145,6 +159,16 @@ A=−2，θ减少0.1，左动作概率下降；正奖励并不保证正优势。
 <summary>English reading guide</summary>
 
 **Read**　Fix the sign of the advantage and plot the clipped surrogate against the new-to-old policy probability ratio.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Repeatedly updating on one batch can change a policy too quickly. Clipped PPO records the old probability of the sampled action and estimates its advantage A relative to a baseline.
+2. **Representation**　Score the same action in the same state under the new policy. The ratio r is the new probability divided by the old one, using densities for continuous actions. A ratio above 1 means increased preference.
+3. **Method**　Compare r×A with the clipped ratio times A. Maximize the batch average of the smaller term. Positive advantages limit the incentive to raise probability further. Negative advantages limit the incentive to lower it further.
+4. **Check it**　Exercise. With a clip range of 0.8 to 1.2 and r = 1.5, A = 2 gives the smaller of 3 and 2.4, or 2.4. With A = −2 the smaller value is −3. Clipping does not impose a hard bound on r.
+
+</details>
 
 **Try**　For a sampled left action, flip the advantage sign while keeping the old policy fixed. Compare gradient directions at ratio one.
 

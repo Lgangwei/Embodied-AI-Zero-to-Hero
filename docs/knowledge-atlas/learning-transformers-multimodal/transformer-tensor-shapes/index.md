@@ -22,7 +22,7 @@ hide:
 注意力错误常来自把batch、token和feature维混淆；先画形状可以在运行前发现问题。
 </div>
 
-[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-transformer-tensor-shapes)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-transformer-tensor-shapes)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学输入B=2、N=3、D=4，一共24个特征标量；下图只展示一个batch的3×4矩阵。
-2. 设单头d=2，则Q和K各有2×3×2个标量，分数有2×3×3=18个。
-3. 若V特征维也是2，输出形状2×3×2，保留3个query位置。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学输入B=2、N=3、D=4，一共24个特征标量；下图只展示一个batch的3×4矩阵。<br><span class="step-why">先看一个样本，它有 3 个位置，每个位置 4 个特征。再乘批量大小 2 得到整批的数据量。</span>
+2. 设单头d=2，则Q和K各有2×3×2个标量，分数有2×3×3=18个。<br><span class="step-why">每条查询都要与同一样本内的三个键分别点乘，得到九个分数。批中两个样本各算各的。</span>
+3. 若V特征维也是2，输出形状2×3×2，保留3个query位置。<br><span class="step-why">每行的三个权重作用于三个二维值向量，得到一个二维结果，因此最后一维取决于值向量。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　2017</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Attention Is All You Need ↗](https://arxiv.org/abs/1706.03762)
 
 **原文看哪里**　结合图 2 和公式 1 跟踪查询与键如何生成权重，再看权重在哪个轴上混合值向量。回到图 1 区分三类注意力。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　一句话里，当前词需要哪些上下文？给每个词元一个向量，加上表示位置的信号，使顺序能影响结果。
+2. **表示与假设**　同一组输入分别乘三组可学习的矩阵，得到查询 Q、键 K 和值 V。查询表示要找什么，键用来对照，值携带要传递的内容。
+3. **方法如何运作**　把一条查询和每个键做点积，再除以键维度的平方根，减轻高维点积过大带来的影响。沿键所在的轴做 softmax 让权重和为 1，按权重相加各个值。
+4. **动手验证**　练习 · 两个标量值为 2、10，权重为 0.75、0.25，输出为 0.75×2＋0.25×10＝4。若第二个位置被因果掩码遮住，剩余权重归一化为 1，输出变成 2。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>将两个批次各 3 个词元、4 个通道的输入拆成两头。分别写出每头的特征形状和注意力分数形状。</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Trace how queries and keys produce weights in Figure 2 and Equation 1. Identify the axis mixing values and locate the three attention roles in Figure 1.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Which context matters for a token? Give each token an embedding and add a position signal so word order can affect the result.
+2. **Representation**　In self-attention, project inputs through three learned matrices. A query Q specifies what to look for, a key K is matched against it, and a value V carries the information to pass on.
+3. **Method**　Dot one query with each key. Divide by the square root of the key dimension to limit the scale of large dot products. Softmax across keys makes the weights sum to one. Use them to average the values.
+4. **Check it**　Exercise. With values 2 and 10 and weights 0.75 and 0.25, the result is 0.75×2 + 0.25×10 = 4. If a causal mask hides the second position, the first gets weight 1 and the result becomes 2.
+
+</details>
 
 **Try**　Split two batches of three tokens and four channels into two heads. Give the per-head feature and attention-score shapes.
 

@@ -22,7 +22,7 @@ hide:
 相同形状可以很轻或很重，转动难度还取决于质量离转轴多远。
 </div>
 
-[范式论文 · 2012 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-model-inertial-properties)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-model-inertial-properties)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学细杆m=2 kg、L=0.6 m。
-2. 绕中心的惯量为2×0.6²/12=0.06 kg·m²。
-3. 若长度翻倍而质量仍为2 kg，惯量变为0.24 kg·m²，是原来的四倍。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学细杆m=2 kg、L=0.6 m。<br><span class="step-why">先确认细杆均匀，转轴穿过中心且与杆垂直。换到端点转轴时，即使质量相同，惯量也会改变。</span>
+2. 绕中心的惯量为2×0.6²/12=0.06 kg·m²。<br><span class="step-why">先把长度平方得 0.36 平方米，再乘质量 2，最后除以均匀细杆中心转轴公式中的 12。</span>
+3. 若长度翻倍而质量仍为2 kg，惯量变为0.24 kg·m²，是原来的四倍。<br><span class="step-why">质量固定时，杆上对应各小段距转轴的距离都翻倍。惯量按距离平方加权，因此整体乘 4。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　2012</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [MuJoCo: A physics engine for model-based control ↗](https://doi.org/10.1109/IROS.2012.6386109)
 
 **原文看哪里**　沿模型编译与多关节递推的描述，把刚体层级、广义坐标和动力学参数分别标到一张结构图上。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　给定机械臂各关节的位置、速度和执行器输入，怎样算下一瞬间机械臂会在哪里？先写明哪根连杆连接哪根连杆，以及关节允许的运动。
+2. **表示与假设**　模型编译器把刚体树、关节、惯性参数和几何体整理为计算所需的数组。广义坐标用关节等独立运动变量来描述构型。
+3. **方法如何运作**　从根向末端递推各连杆位姿，结合惯性与外力求解动力学，接触时还要考虑约束作用。积分器据此更新速度和构型。
+4. **动手验证**　练习 · 建立两节连杆，先固定第二个关节角，只改变第一个。检查末端坐标是否跟着变化，再区分固定的模型参数和随时间变化的状态。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>对 2 kg、0.6 m 的均匀细杆，分别取穿过中心和端点且垂直杆身的转轴。用平行轴定理解释两次惯量的差。</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Trace model compilation and recursive multijoint dynamics. Label the body hierarchy, generalized coordinates and dynamic parameters on one diagram.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Given joint positions, velocities and actuator inputs, where will the arm be next? Start with the link hierarchy and the motion allowed at each joint.
+2. **Representation**　The compiler turns bodies, joints, inertia parameters and geometry into arrays. Generalized coordinates encode the configuration through motion variables such as joint angles.
+3. **Method**　Propagate link poses from the root to the tip. Solve the dynamics using inertia and applied forces, accounting for constraints during contact. Integrate to update velocity and configuration.
+4. **Check it**　Exercise · Hold the second angle of a two-link arm fixed and vary the first. Check the tip coordinates, then separate fixed model parameters from changing state variables.
+
+</details>
 
 **Try**　For a uniform 2 kg, 0.6 m rod, compare perpendicular axes through its center and end. Use the parallel-axis theorem to explain the inertia difference.
 

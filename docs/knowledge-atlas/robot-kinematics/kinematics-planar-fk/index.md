@@ -22,7 +22,7 @@ hide:
 第二个关节角通常相对第一根连杆，不能把两根连杆都当成相对世界轴旋转。
 </div>
 
-[范式论文 · 1955 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-kinematics-planar-fk)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-kinematics-planar-fk)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,15 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学 q1=0°、q2=90°。
-2. 第一连杆位移为 (1,0) m，第二为 (0,0.7) m。
-3. 末端位置为 (1,0.7) m；若把 q1 改为 90°且 q2 保持 90°，末端变为 (-0.7,1) m。
+<div class="worked-path" data-scene="kinematics-planar-fk" markdown="block">
+
+![正运动学要累加连杆的全局方向 · 分步示意](../../../assets/step-scenes/kinematics-planar-fk.gif)
+
+1. 教学 q1=0°、q2=90°。<br><span class="step-why">肘角以第一段的朝向为基准。因此第二段相对世界的角度为 q₁+q₂，包含肩角和肘角。</span>
+2. 第一连杆位移为 (1,0) m，第二为 (0,0.7) m。<br><span class="step-why">首段沿 x 走 1 m，次段朝 90°。水平走 0.7cos90°，竖直走 0.7sin90°。</span>
+3. 末端位置为 (1,0.7) m；若把 q1 改为 90°且 q2 保持 90°，末端变为 (-0.7,1) m。<br><span class="step-why">改动肩角后两段朝向分别为 90°、180°。首段贡献 (0,1)，次段贡献 (−0.7,0)，相加即得。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +138,21 @@ q1=0°、q2=0°时末端在哪里？
 
 <p class="field-code">PAPER　/　1955</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [A Kinematic Notation for Lower-Pair Mechanisms Based on Matrices ↗](https://doi.org/10.1115/1.4011045)
 
 **原文看哪里**　沿相邻连杆的坐标系逐段跟踪矩阵乘积，找出转动关节的变量在哪一步进入末端位姿。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　一串关节角怎样决定机械臂末端的位置和朝向？先给每段连杆固定一个局部坐标系，明确基座与末端各是哪一端。
+2. **表示与假设**　按经典 DH 约定，把相邻坐标系的关系拆成关节角 θ、沿关节轴的偏移 d、两轴间的公法线距离 a 和扭转角 α。转动关节改变 θ，移动关节改变 d。
+3. **方法如何运作**　每段按绕 z 转、沿 z 移、沿 x 移、绕 x 转写成一个齐次矩阵。按从基座到末端的顺序列出矩阵乘积，作用在末端坐标列向量时从最右段开始。
+4. **动手验证**　练习　两段平面杆各长 1 m，关节角依次为 90° 和 −90°。第一段朝上，第二段的全局角度为 0°，末端落在 (1,1) m。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>把两段连杆各转 45°，逐段相乘。若把第二段的全局方向误写成 45°，末端横坐标会多出多少？</p></div>
 
@@ -146,6 +162,16 @@ q1=0°、q2=0°时末端在哪里？
 <summary>English reading guide</summary>
 
 **Read**　Follow the product of adjacent frame transforms. Locate where a revolute joint variable enters the end pose.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　How do joint angles determine tool position and orientation? Attach a local frame to each link and identify the base and tool ends of the chain.
+2. **Representation**　Under the classic DH convention, describe adjacent frames using joint angle θ, axial offset d, common-normal distance a and twist α. Revolute joints vary θ and prismatic joints vary d.
+3. **Method**　For each link, combine rotation about z, translation along z, translation along x and rotation about x in a homogeneous matrix. List matrices from base to tool. The rightmost acts first on a tool-frame column vector.
+4. **Check it**　Exercise. For two 1 m planar links with joint angles 90° and −90°, the first points up and the second has global angle 0°. The tip reaches (1,1) m.
+
+</details>
 
 **Try**　Set both joints to 45° and compose the transforms. How much extra horizontal reach would you predict by using 45° as the second link’s global angle?
 

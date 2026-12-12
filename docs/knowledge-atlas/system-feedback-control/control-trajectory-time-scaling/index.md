@@ -22,7 +22,7 @@ hide:
 相同起终点可以慢慢经过，也可以突然跳转；控制器需要知道每一时刻应在哪里。
 </div>
 
-[范式论文 · 1985 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-control-trajectory-time-scaling)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-control-trajectory-time-scaling)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学输入T=2 s，取t=0、0.5、1、1.5、2 s。
-2. 对应s=0、0.25、0.5、0.75、1，位置为0、0.15625、0.5、0.84375、1 m。
-3. 中点速度0.75 m/s；把T翻倍会把相同路径的各时刻速度减半。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学输入T=2 s，取t=0、0.5、1、1.5、2 s。<br><span class="step-why">用经过时间 t 除以总时长 T 就得到进度 s。这里每过半秒，进度增加四分之一。</span>
+2. 对应s=0、0.25、0.5、0.75、1，位置为0、0.15625、0.5、0.84375、1 m。<br><span class="step-why">第二个时刻代入 3 × 0.25² − 2 × 0.25³，得到 0.1875 − 0.03125 米。</span>
+3. 中点速度为 0.75 m/s。把 T 翻倍，沿相同路径在同一归一化进度处的速度减半。<br><span class="step-why">中点 s = 0.5，速度为 (3 − 1.5) ÷ 2。比较相同进度时，分子固定，时长加倍使速度减半。</span>
+
+</div>
 
 </section>
 
@@ -134,11 +138,21 @@ hide:
 
 <p class="field-code">PAPER　/　1985</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Time-Optimal Control of Robotic Manipulators Along Specified Paths ↗](https://doi.org/10.1177/027836498500400301)
 
 **原文看哪里**　固定几何路径，观察执行器力矩上下限如何限制路径上的加减速切换。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　机械臂沿指定曲线行进，起止速度和各关节力矩范围已知。问题是沿曲线每一处该跑多快，才能按约束尽早到达终点。
+2. **表示与假设**　用标量 s 表示沿路径的进度，关节角写成 q(s)。对时间求导后，关节速度等于路径切向量乘进度速度，关节加速度还含路径弯曲带来的项。
+3. **方法如何运作**　在给定进度和速度处，把关节动力学代入力矩限制，求所有关节都允许的进度加速度区间。由起点向前推最大加速曲线，由终点反推可制动曲线，检查交点与速度边界。
+4. **动手验证**　算例 · 用一维简化模型走 1 米，起止静止，加速与减速能力均为 1 m/s²。前半程加速、后半程减速，在 0.5 米处以 1 m/s 切换。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>保持同一归一化路径，把总时长从 2 s 缩到 1 s。在同一进度处比较速度与加速度各放大几倍，再标出要重新核对的执行器约束。</p></div>
 
@@ -148,6 +162,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Fix the geometric path and inspect how actuator torque limits constrain switching between acceleration and deceleration.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A manipulator must follow a fixed curve with given endpoint speeds and joint torque limits. How fast should it travel at each point to finish as early as the constraints allow?
+2. **Representation**　Write the joint angles as q(s), with scalar s marking path progress. Differentiating gives joint velocity as the path tangent times progress speed. Acceleration includes a curvature term.
+3. **Method**　At each progress and speed, insert the dynamics into the torque bounds and intersect the allowable accelerations. Integrate maximum acceleration forward and braking backward. Check intersections and velocity boundaries.
+4. **Check it**　Example · For a simplified 1 m path, start and finish at rest with acceleration and braking magnitudes of 1 m/s². The two curves meet halfway at 1 m/s.
+
+</details>
 
 **Try**　Keep the normalized path and shorten its duration from 2 s to 1 s. At equal path progress, calculate the speed and acceleration factors and list actuator limits to recheck.
 

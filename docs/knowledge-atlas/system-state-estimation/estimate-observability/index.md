@@ -22,7 +22,7 @@ hide:
 单次位置测量看不到速度，但连续两次位置与运动模型一起可能揭示速度。
 </div>
 
-[范式论文 · 1964 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-estimate-observability)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-estimate-observability)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学观测为t=0时位置2 m、t=1 s时位置2.5 m。
-2. 由第一行得x=2 m；第二行给出2+v×1=2.5。
-3. 得到v=0.5 m/s；若两次测量都在t=0，重复行不能提供速度信息。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学观测为t=0时位置2 m、t=1 s时位置2.5 m。<br><span class="step-why">把初始位置与恒定速度当成两个未知量，两个不同时刻的观测可以各提供一个方程。</span>
+2. 由第一行得x=2 m；第二行给出2+v×1=2.5。<br><span class="step-why">按匀速模型写出位置 = 初始位置 + 速度 × 时间。第一行的时间为零，速度项消失，便能先求初始位置。</span>
+3. 得到v=0.5 m/s；若两次测量都在t=0，重复行不能提供速度信息。<br><span class="step-why">用两次位置之差除以时间差即可求速度。若时刻相同，分母为零，速度也就无法确定。</span>
+
+</div>
 
 </section>
 
@@ -131,11 +135,21 @@ hide:
 
 <p class="field-code">PAPER　/　1964</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Observing the State of a Linear System ↗](https://doi.org/10.1109/TME.1964.4323124)
 
 **原文看哪里**　关注观测器如何结合已知输入和测得输出重建其余状态，区分直接测量量与推断量。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　电机输入已知，编码器只测角度，怎样估计转速？先确定角度随时间的变化是否足以区分不同初始转速。
+2. **表示与假设**　把角度和转速合成状态 x。用矩阵 A 描述状态自身的变化，用 B 表示输入 u 的作用，C 从状态里选出可测输出 y。
+3. **方法如何运作**　以全阶观测器为例，先按模型预测，再把实测角度与预测角度之差乘增益 L，加入状态变化率。选 L 使误差系统 A − LC 稳定，初始估错的影响就会衰减。
+4. **动手验证**　练习 · 在同一段无噪声角度记录上分别从零速和非零速启动观测器。画出两条转速估计之差，检查它是否逐渐趋近零。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>给匀速模型两次位置读数，先令时间间隔为 1 s，再把它改为零。写出两行观测方程，检查何时能唯一求出速度。</p></div>
 
@@ -145,6 +159,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Follow how the observer combines known inputs with measured outputs to reconstruct remaining states. Separate measured from inferred variables.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A motor receives a known input, but the encoder measures only angle. Can the angle history distinguish two different starting speeds?
+2. **Representation**　Collect angle and speed into a state x. Matrix A describes its evolution, B maps input u into that evolution, and C selects the measured output y.
+3. **Method**　In a full-order illustration, predict with the model and add L times the measured-minus-predicted angle to the state derivative. Choose L so that A − LC is stable and initial errors decay.
+4. **Check it**　Exercise · Run the observer on one noiseless angle trace from zero and nonzero initial speeds. Plot the gap between the two speed estimates and check whether it decays.
+
+</details>
 
 **Try**　Use two position observations in a constant-velocity model, first one second apart and then simultaneous. Write the two observation equations. When is velocity uniquely determined?
 

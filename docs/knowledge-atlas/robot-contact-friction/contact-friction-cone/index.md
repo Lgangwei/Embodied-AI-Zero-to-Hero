@@ -22,7 +22,7 @@ hide:
 轻推桌上的物体时它不动，并不是摩擦力永远取最大值，而是它在能力范围内抵消推力。
 </div>
 
-[范式论文 · 2014 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-contact-friction-cone)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-contact-friction-cone)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学 Fn=10 N、μs=0.5，最大静摩擦大小为 5 N。
-2. 外部向右推 3 N 时，静止条件下摩擦向左 3 N，而不是 5 N。
-3. 若向右推 6 N，需求超过 5 N，理想静止平衡不再可行。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学 Fn=10 N、μs=0.5，最大静摩擦大小为 5 N。<br><span class="step-why">摩擦系数乘法向力得到静摩擦的可用上限。先把 5 N 标在数轴两侧，形成允许区间 [−5,5] N。</span>
+2. 外部向右推 3 N 时，静止条件下摩擦向左 3 N，而不是 5 N。<br><span class="step-why">水平合力为零要求摩擦力为 −3 N。它落在允许区间内，距离左端点尚有 2 N 余量。</span>
+3. 若向右推 6 N，需求超过 5 N，理想静止平衡不再可行。<br><span class="step-why">平衡需要 −6 N，已越过左端点 1 N。此后若要计算滑动加速度，还需知道动摩擦条件。</span>
+
+</div>
 
 </section>
 
@@ -137,11 +141,21 @@ Fn 减少到 4 N，3 N 切向需求还能靠静摩擦保持吗？
 
 <p class="field-code">PAPER　/　2014</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [A direct method for trajectory optimization of rigid bodies through contact ↗](https://doi.org/10.1177/0278364913506757)
 
 **原文看哪里**　对照平面接触的互补约束，逐一标出间隙、法向接触力与切向摩擦分量，观察求解器如何选择接触状态。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　规划推物体的轨迹时，何时接触、何时分离往往未知。给定物体几何、初始状态和目标，让优化过程同时选择动作和接触状态。
+2. **表示与假设**　将时间离散，在各步记录状态、控制量及候选接触力。令 g 表示表面间隙，f 表示压缩方向的法向力，两者都不能为负。
+3. **方法如何运作**　用互补关系 gf = 0 排除隔空施力，再把摩擦条件和离散动力学一起交给非线性优化器。两表面贴合时，法向力仍需由运动和受力决定。
+4. **动手验证**　练习　若 g = 2 mm 且 f = 3 N，则违反互补约束。若 g = 0 且 f = 0，两者可以刚好接触却未承力。分别检查间隙、力和乘积。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>将法向力固定为 10 N、摩擦系数设为 0.5，依次标出 2、5、6 N 的切向需求。哪些落在锥内、边界和锥外？</p></div>
 
@@ -151,6 +165,16 @@ Fn 减少到 4 N，3 N 切向需求还能靠静摩擦保持吗？
 <summary>English reading guide</summary>
 
 **Read**　Trace the planar complementarity constraints. Identify gap, normal load and tangential friction components, then follow how the solver selects contact modes.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A pushing trajectory may have unknown contact and release times. Given geometry, initial state and a goal, allow the optimizer to choose actions and contact states together.
+2. **Representation**　Discretize time and assign states, controls and candidate contact forces at each step. Let g denote surface separation and f compressive normal force. Both must be nonnegative.
+3. **Method**　Enforce complementarity gf = 0 to rule out force across a gap. Include friction conditions and discrete dynamics in the nonlinear optimization. At zero separation, motion and force balance still determine the load.
+4. **Check it**　Exercise. A 2 mm gap with 3 N normal force violates complementarity. Zero gap and zero force allow unloaded touching. Check the gap, force and product separately.
+
+</details>
 
 **Try**　Use a 10 N normal force and friction coefficient 0.5. Plot tangential demands of 2, 5 and 6 N. Which sit inside, on and outside the cone?
 

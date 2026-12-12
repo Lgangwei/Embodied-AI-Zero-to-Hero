@@ -22,7 +22,7 @@ hide:
 “看起来完成”难以复查，评测需要别人拿同样日志也能算出同样结果。
 </div>
 
-[范式论文 · 2018 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-metric-success-definition)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-metric-success-definition)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学例：放置成功要求位置误差≤2 cm且已释放；三次误差为1、2.5、1.5 cm，释放标志[1,1,0]。
-2. 逐次判定[1,0,0]；第三次虽位置达标但未释放。
-3. 按预设定义成功1/3≈33.3%，不能只按位置宣称2/3。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学例：放置成功要求位置误差≤2 cm且已释放；三次误差为1、2.5、1.5 cm，释放标志[1,1,0]。<br><span class="step-why">先把厘米作为统一单位，用 2 cm 比较三次位置误差，得到位置通过标志 1、0、1。</span>
+2. 逐次判定[1,0,0]；第三次虽位置达标但未释放。<br><span class="step-why">把位置标志和释放标志按同一回合配对，分别算 1×1、0×1、1×0。</span>
+3. 按预设定义成功1/3≈33.3%，不能只按位置宣称2/3。<br><span class="step-why">分母是全部 3 次尝试，分子只计两条件同时满足的回合。少一个条件就改变了成功的定义。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　2018</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [On Evaluation of Embodied Navigation Agents ↗](https://arxiv.org/abs/1807.06757)
 
 **原文看哪里**　找到 SPL 的成功指示量、最短路径长度与实际路径长度。先判断是否成功，再检查成功路径的效率。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　两台机器人都到达终点，绕路更多的那台应怎样计分？先统一每回合的起点、终点、停止和成功判据。
+2. **表示与假设**　记成功指示为 S，最短可行路径长度为 L，实际路程为 P。L 与 P 用相同单位，且 L 为正。
+3. **方法如何运作**　逐回合算 S × L/max(L,P)，再对全部回合平均得到 SPL。失败计零，分母取较大值把单次得分限制在 1 以内。
+4. **动手验证**　练习中第一回合成功，最短 4 m、实际 5 m，得 0.8。第二回合失败，得 0。两回合 SPL 是 0.4，成功率是 0.5。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>给定目标距离阈值，分别考虑停在阈值内和仅路过阈值内。写出是否要求主动停止，再计算成功率。</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Identify the success indicator, shortest path and actual path in SPL. Score success first and then the efficiency of successful paths.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Both agents arrive, but one takes a detour. Fix start, goal, stopping rule and success definition for each episode.
+2. **Representation**　Record binary success S, shortest feasible distance L and travelled length P in the same units. Use positive L.
+3. **Method**　Compute S × L/max(L,P) per episode and average over all episodes to get SPL. Failure contributes zero and the denominator caps each score at one.
+4. **Check it**　Exercise. A successful 5 m route with a 4 m optimum scores 0.8. A failed second run scores 0. SPL is 0.4 while success rate is 0.5.
+
+</details>
 
 **Try**　Compare stopping inside the goal radius with merely passing through. Specify whether a stop is required before counting successes.
 

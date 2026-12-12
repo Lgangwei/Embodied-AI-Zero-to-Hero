@@ -22,7 +22,7 @@ hide:
 一个整数 1000 可能表示毫米，也可能表示像素。改成浮点数不会自动把毫米换成米。
 </div>
 
-[范式论文 · 2020 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-numpy-dtype-physical-unit)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-numpy-dtype-physical-unit)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学输入 depth=[500,1000,1500]，dtype=uint16，单位 mm。
-2. 转浮点并乘 0.001，得到 [0.5,1.0,1.5] m。
-3. 只执行 astype(float32) 仍得到 [500,1000,1500]；若误标为 m，距离将放大 1000 倍。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学输入 depth=[500,1000,1500]，dtype=uint16，单位 mm。<br><span class="step-why">uint16 只规定用 16 位无符号整数存值。读数代表毫米，还要从传感器说明里确认。</span>
+2. 转浮点并乘 0.001，得到 [0.5,1.0,1.5] m。<br><span class="step-why">1 m 等于 1000 mm，每个读数都除以 1000。用浮点保存结果就能保留 500 mm 对应的半米。</span>
+3. 只执行 astype(float32) 仍得到 [500,1000,1500]；若误标为 m，距离将放大 1000 倍。<br><span class="step-why">类型转换只改变数的存储形式。拿首项核对，500 m 除以实际的 0.5 m 就是 1000。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　2020</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Array Programming with NumPy ↗](https://arxiv.org/abs/2006.10256)
 
 **原文看哪里**　沿图 1a、1b、1e、1f 看同一块内存如何被解释、切片、广播和按轴汇总。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　关节日志一行对应一个时刻、一列对应一个关节。怎样一次修正每个关节的零偏，并保留时间顺序？
+2. **表示与假设**　数组用形状记录各轴长度，用步长记录沿某轴移动一格要跳过多少字节。普通切片可以只改这些描述，共用原数据。
+3. **方法如何运作**　把长度等于列数的偏置向量对齐到最后一轴，广播让各行减去同一个向量。再沿第 0 轴求平均，就把多个时刻压成每个关节一个数。
+4. **动手验证**　练习　两行读数为 (2,5)、(4,9)，偏置为 (1,2)。修正后两行为 (1,3)、(3,7)，逐列均值为 (2,5)。换成逐行求均值，会得到什么？
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>找出图 1a 中的 dtype。把 500 mm 先转成浮点数，再除以 1000。哪一步改变了数值类型，哪一步才把读数换成米？</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Follow Fig. 1a, b, e and f from array metadata through slicing, broadcasting and reduction.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A joint log has one row per instant and one column per joint. How can we remove each joint’s offset without losing time order?
+2. **Representation**　Shape records the length of each axis. Strides give the byte jump per index step, so a basic slice can reuse the data with different metadata.
+3. **Method**　Align the offset vector with the last axis. Broadcasting subtracts it from each row. Averaging over axis 0 then collapses time to one number per joint.
+4. **Check it**　Exercise. Subtract (1,2) from rows (2,5) and (4,9). The corrected rows are (1,3) and (3,7) and their column means are (2,5). What changes if you average each row instead?
+
+</details>
 
 **Try**　Locate dtype in Fig. 1a. Cast a 500 mm reading to float, then divide by 1000. Which operation changes the type and which converts the reading to metres?
 

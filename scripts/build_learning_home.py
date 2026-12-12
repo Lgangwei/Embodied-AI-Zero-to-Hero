@@ -10,7 +10,7 @@ from functools import lru_cache
 from pathlib import Path
 
 if __package__:
-    from . import reading_guide as reader
+    from . import reading_guide as reader, teaching_steps
     from .build_knowledge_atlas import load_atoms
     from .learning_routes import learning_routes
     from .route_figures import route_figure
@@ -18,6 +18,7 @@ if __package__:
     from .render_project_tree import render_site_tree
 else:
     import reading_guide as reader
+    import teaching_steps
     from build_knowledge_atlas import load_atoms
     from learning_routes import learning_routes
     from route_figures import route_figure
@@ -94,7 +95,8 @@ def map_controls(zh: bool) -> str:
 
 def home(graph: dict, zh: bool) -> str:
     branches = project_branches(graph, zh=zh)
-    dataset = reader.map_data(branches, zh)
+    dataset = reader.map_data(branches, zh, _atoms())
+    classroom = "[动画课](step-lab.md)" if zh else "[Animations](step-lab-en.md)"
     paper_link = "[范式论文](paper-guide.md)" if zh else "[Paper guide](paper-guide-en.md)"
     counts = (len(graph["stages"]), len(graph["nodes"]), sum(len(c["links"]) for c in reader.readings().values()), reader.paper_count())
     labels = ("个阶段", "章", "个知识点", "篇范式论文") if zh else ("stages", "chapters", "concepts", "papers")
@@ -102,14 +104,12 @@ def home(graph: dict, zh: bool) -> str:
     root = "具身智能" if zh else "Embodied AI"
     title = "具身智能学习地图" if zh else "Embodied AI Learning Map"
     description = (
-        "选阶段做实验，展开知识点读论文。每篇都有阅读重点、迁移练习和适用范围。"
+        "先看问题，再跟着例子逐步算。用动画检查直觉，做完自测后再读对应论文。"
         if zh
-        else "Pick a stage for an experiment. Expand a concept to explore its paper, evidence and exercises."
+        else "Start with a question. Work through the steps, test your intuition and explore a related paper."
     )
     demo = "[点云与网格](knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md#geometry-cloud)" if zh else "[3D lab](knowledge-atlas/system-sensor-models/sensor-point-cloud/index.md#geometry-cloud)"
     lab = "[交互实验](learning-lab-cn.md)" if zh else "[Experiments](learning-lab.md)"
-    papers = "https://github.com/Lgangwei/Embodied-AI-Paper-Analysis"
-    library = f"[论文库 ↗]({papers}/blob/main/README.zh-CN.md)" if zh else f"[Papers ↗]({papers})"
     language = "[English](index.md)" if zh else "[简体中文](index_cn.md)"
     path = "start-here-cn.md" if zh else "start-here.md"
     start = "开始第一课" if zh else "Start your first lesson"
@@ -132,7 +132,7 @@ def home(graph: dict, zh: bool) -> str:
             "</div>",
             f'<div class="study-first" markdown="1">\n\n'
             f"[{start}]({first}){{ .md-button .md-button--primary }} "
-            f"{paper_link} {demo} {lab} [{diagnose}]({path}) {library} {language}\n\n</div>",
+            f"{classroom} {demo} {lab} [{diagnose}]({path}) {paper_link} {language}\n\n</div>",
             "</section>",
             f'<aside class="study-resume" hidden data-atlas-base="{base}" data-search-exclude>\n'
             f'<p>{resume} <a data-study-resume></a></p>\n'
@@ -182,9 +182,8 @@ def _github_contents(node: dict, *, zh: bool) -> list[str]:
             paper, task = reader.reference(atom)
             rows.extend([
                 f'![{atom["english"]}](../assets/knowledge-atlas/{atom["id"]}.svg)',
-                ("**跟着算一遍**\n\n" + "\n".join(
-                    f"{i}. {step}" for i, step in enumerate(atom["worked_example"], 1)
-                ) if zh else "**Try it**　" + task[1]),
+                ("**跟着算一遍**\n\n" + teaching_steps.example(atom, assets="../assets", interactive=False)
+                 if zh else "**Try it**　" + task[1]),
                 ("**论文练习**　" + task[0] + "　" if zh else "**Paper**　") + reader.primary(paper),
             ])
         if anchor:
@@ -219,7 +218,11 @@ def readme_tree(graph: dict, zh: bool) -> str:
     rows = [README_START, f"<!-- {MARKER} -->", f"**[{title} →]({pages_url(zh)})**", instructions]
     paper_guide = "docs/paper-guide.md" if zh else "docs/paper-guide-en.md"
     label = f"范式论文导读 · {reader.paper_count()} 篇" if zh else f"Reading guide · {reader.paper_count()} papers"
-    rows.insert(-1, _github_link(label, paper_guide))
+    classroom = "step-lab" if zh else "step-lab-en"
+    rows.insert(-1, _github_link("九个方向的分步动画课" if zh else "Animated lessons in nine domains",
+                                 f"docs/{classroom}.md") + " · " +
+                _github_link("在线逐步播放" if zh else "Play step by step", f"{PAGES_URL}{classroom}/") +
+                " · " + _github_link(label, paper_guide))
     base = "docs/knowledge-atlas/system-sensor-models/"
     caption = ("同一个方块，先看深度采样，再看全表面点云，最后移除一个三角面。"
                if zh else "One cube, from depth samples to a surface point cloud and a mesh with a missing face.")
@@ -302,6 +305,8 @@ def run(check: bool = False) -> None:
             raise ValueError(f"Missing project tree markers in {readme.name}")
         outputs = [
             (ROOT / "docs" / f"index{suffix}.md", home(graph, zh)),
+            (ROOT / "docs" / ("step-lab.md" if zh else "step-lab-en.md"),
+             teaching_steps.classroom(graph, list(_atoms().values()), zh)),
             (ROOT / "docs" / ("paper-guide.md" if zh else "paper-guide-en.md"),
              reader.guide(project_branches(graph, zh=zh), zh)),
             (readme, before + readme_tree(graph, zh) + after),

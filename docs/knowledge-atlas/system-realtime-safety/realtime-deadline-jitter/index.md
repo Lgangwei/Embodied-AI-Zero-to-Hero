@@ -22,7 +22,7 @@ hide:
 平均计算很快也可能偶尔错过控制窗口；延迟尾部会影响闭环使用的观测年龄。
 </div>
 
-[范式论文 · 2019 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-realtime-deadline-jitter)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-realtime-deadline-jitter)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学周期10 ms，三次执行时间为4、4、14 ms，先忽略排队。
-2. 平均时长约7.33 ms，小于周期。
-3. 第三次仍超时4 ms；只看平均值会遗漏一次deadline miss。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学周期10 ms，三次执行时间为4、4、14 ms，先忽略排队。<br><span class="step-why">按每个周期开始时释放任务、下个周期开始前完成的约定，三次任务各有 10 毫秒预算。</span>
+2. 平均时长约7.33 ms，小于周期。<br><span class="step-why">把三次耗时相加得到 22 毫秒，再除以 3。这个数描述平均需求，不能约束单次最长耗时。</span>
+3. 第三次仍超时4 ms；只看平均值会遗漏一次deadline miss。<br><span class="step-why">逐次用预算减耗时，余量为 6、6、−4 毫秒。前两次节省的时间无法补回第三次已错过的期限。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ GPU推理4 ms、相机等待8 ms、传输2 ms，可直接称4 ms闭环吗？
 
 <p class="field-code">PAPER　/　2019</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Response-Time Analysis of ROS 2 Processing Chains Under Reservation-Based Scheduling ↗](https://doi.org/10.4230/LIPIcs.ECRTS.2019.6)
 
 **原文看哪里**　从传感器回调追到控制回调，标记各段执行、等待与调度预算，再区分单个回调耗时和整条链的响应时间。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　传感器消息依次触发感知、规划和控制回调。即使每个回调只运行几毫秒，整条链也会因排队和等待处理器时间而延迟。
+2. **表示与假设**　列出每个回调的执行需求、到达规律和所属处理器预留。预留规定一定周期内可获得的计算预算，耗完后就可能要等。
+3. **方法如何运作**　把同一预留下的连续回调组成子链，结合调度干扰和可用预算求响应时间上界。上一段的完成时间会改变下一段的到达抖动，因此要迭代更新再合并。
+4. **动手验证**　算例 · 一条记录在 0 ms 触发，第一段在 2 ms 完成，第二段在 7 ms 启动、10 ms 结束。两段共运行 5 ms，整链耗时 10 ms，这只是一次观测。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>把 4、4、14 ms 三次运行画在 10 ms 周期线上。标出超期次数与最大超期量，再解释为什么均值会漏掉这次事件。</p></div>
 
@@ -146,6 +160,16 @@ GPU推理4 ms、相机等待8 ms、传输2 ms，可直接称4 ms闭环吗？
 <summary>English reading guide</summary>
 
 **Read**　Trace a sensor-to-control callback chain. Mark execution, waiting and scheduling budgets to separate a single callback’s runtime from chain response time.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A sensor message triggers perception, planning and control callbacks. Even short callbacks can produce a slow chain when they queue or wait for processor time.
+2. **Representation**　List each callback’s execution demand, arrival pattern and processor reservation. A reservation provides a computation budget per period, and exhausting it can introduce waiting.
+3. **Method**　Group consecutive callbacks sharing a reservation into subchains. Bound responses using available service and scheduling interference. Iterate because upstream completion affects downstream arrival jitter, then combine the bounds.
+4. **Check it**　Example · Trigger at 0 ms, finish the first stage at 2 ms, then run the second from 7 to 10 ms. The two stages use 5 ms of execution in 10 ms elapsed. This is one observation.
+
+</details>
 
 **Try**　Place runs of 4, 4 and 14 ms on a 10 ms timeline. Count missed deadlines and the largest overrun. Why does the mean hide the event?
 

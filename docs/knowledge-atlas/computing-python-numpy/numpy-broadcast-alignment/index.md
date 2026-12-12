@@ -22,7 +22,7 @@ hide:
 给一批关节状态减去同一个零位很方便，但少写一个轴也可能把两组向量扩成一张表。
 </div>
 
-[范式论文 · 2020 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-numpy-broadcast-alignment)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-numpy-broadcast-alignment)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学输入 q=[[1,2],[3,4]] rad，b=[1,1] rad。
-2. 逐行相减得到 [[0,1],[2,3]] rad。
-3. 若把 [1,3] 误写为列向量，再减 [1,1]，则得到 [[0,0],[2,2]]，并非长度为 2 的逐项差。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学输入 q=[[1,2],[3,4]] rad，b=[1,1] rad。<br><span class="step-why">把 b 的两个数分别标成关节 1 和关节 2 的偏置。同一关节在每个时刻都减同一项。</span>
+2. 逐行相减得到 [[0,1],[2,3]] rad。<br><span class="step-why">广播将 b 对齐到最后一轴。第二行分别算 3−1 和 4−1，所以得到 (2,3)。</span>
+3. 若把 [1,3] 误写为列向量，再减 [1,1]，则得到 [[0,0],[2,2]]，并非长度为 2 的逐项差。<br><span class="step-why">一维偏置的形状为 (2,)，广播时按 (1,2) 对齐，与 (2,1) 的列向量一起扩展为 (2,2)。</span>
+
+</div>
 
 </section>
 
@@ -131,11 +135,21 @@ hide:
 
 <p class="field-code">PAPER　/　2020</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Array Programming with NumPy ↗](https://arxiv.org/abs/2006.10256)
 
 **原文看哪里**　沿图 1a、1b、1e、1f 看同一块内存如何被解释、切片、广播和按轴汇总。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　关节日志一行对应一个时刻、一列对应一个关节。怎样一次修正每个关节的零偏，并保留时间顺序？
+2. **表示与假设**　数组用形状记录各轴长度，用步长记录沿某轴移动一格要跳过多少字节。普通切片可以只改这些描述，共用原数据。
+3. **方法如何运作**　把长度等于列数的偏置向量对齐到最后一轴，广播让各行减去同一个向量。再沿第 0 轴求平均，就把多个时刻压成每个关节一个数。
+4. **动手验证**　练习　两行读数为 (2,5)、(4,9)，偏置为 (1,2)。修正后两行为 (1,3)、(3,7)，逐列均值为 (2,5)。换成逐行求均值，会得到什么？
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>把图 1e 的广播改成加偏置。将本课偏置改为 (1, 2)，分别排成一行和一列，比较第二行第一列的读数，辨认偏置是按关节还是按时刻生效。</p></div>
 
@@ -145,6 +159,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Follow Fig. 1a, b, e and f from array metadata through slicing, broadcasting and reduction.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A joint log has one row per instant and one column per joint. How can we remove each joint’s offset without losing time order?
+2. **Representation**　Shape records the length of each axis. Strides give the byte jump per index step, so a basic slice can reuse the data with different metadata.
+3. **Method**　Align the offset vector with the last axis. Broadcasting subtracts it from each row. Averaging over axis 0 then collapses time to one number per joint.
+4. **Check it**　Exercise. Subtract (1,2) from rows (2,5) and (4,9). The corrected rows are (1,3) and (3,7) and their column means are (2,5). What changes if you average each row instead?
+
+</details>
 
 **Try**　Adapt Fig. 1e to addition. Use (1, 2) first as a row and then as a column. Compare row 2, column 1 to identify a per-joint versus a per-time offset.
 

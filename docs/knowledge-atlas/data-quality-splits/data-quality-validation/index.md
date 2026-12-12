@@ -22,7 +22,7 @@ hide:
 一个单位错误或错位标签就能制造极大训练梯度，先验证数据比盲目调模型更有效。
 </div>
 
-[范式论文 · 2024 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-data-quality-validation)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-data-quality-validation)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学动作单位规定m，四条位移为0.01、0.02、10、0.015。
-2. 第三条比其他量级大，回查发现它实际是10 mm，正确换算为0.01 m。
-3. 记录单位修正与来源；若无法确认，隔离该样本而非猜测裁剪。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学动作单位规定m，四条位移为0.01、0.02、10、0.015。<br><span class="step-why">先把每项都按声明的米换成厘米，得到 1、2、1000、1.5，第三项值得回查原始单位。</span>
+2. 第三条比其他量级大，回查发现它实际是10 mm，正确换算为0.01 m。<br><span class="step-why">用原始设备日志确认单位后再将 10 除以 1000，所得 0.01 米与第一条位移相同。</span>
+3. 记录单位修正与来源；若无法确认，隔离该样本而非猜测裁剪。<br><span class="step-why">保留原值、原单位和换算规则，便于复查。直接截到常见范围会丢掉判断真实动作大小的依据。</span>
+
+</div>
 
 </section>
 
@@ -121,11 +125,21 @@ hide:
 
 <p class="field-code">PAPER　/　2024</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset ↗](https://arxiv.org/abs/2403.12945)
 
-**原文看哪里**　先读表 I 对场景的定义，再找固定 7,000 条轨迹、改变场景多样性的对照。比较采集量与覆盖面的作用。
+**原文看哪里**　先读表 I 对场景的定义，再找固定 7,362 条轨迹、改变场景多样性的对照。比较采集量与覆盖面的作用。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　额外示范如果提高了策略在陌生场景的表现，原因是数量增加，还是见过的场景更多？先固定附加轨迹总数，再改变采样方式。
+2. **表示与假设**　一组取示范最多的 20 个场景，共 7,362 条轨迹。另一组从更广的成功示范池中均匀随机抽取 7,362 条，得到更多场景。
+3. **方法如何运作**　两组都把各自的 DROID 子集与具体任务数据按一比一混合训练，在相同的分布外测试条件下评估。这样数据量与混合比例都保持一致。
+4. **动手验证**　对照图 10，场景更丰富的组平均表现更好。练习 · 检查物体种类和视角是否也随场景改变，解释为什么仍难把差异全部归因于场景数量。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>给多场景采集增加一项单位检查。隔离 10 m 的异常位移，回查原始单位与时间戳，再决定修正或剔除。</p></div>
 
@@ -134,7 +148,17 @@ hide:
 <details class="paper-english" markdown="block">
 <summary>English reading guide</summary>
 
-**Read**　Read the definition of a scene in Table I, then find the comparison that holds trajectory count at 7,000 while varying scene diversity.
+**Read**　Read the definition of a scene in Table I, then find the comparison that holds trajectory count at 7,362 while varying scene diversity.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　If extra demonstrations help in unfamiliar scenes, does the gain come from data volume or scene coverage? Hold the number of extra trajectories fixed and vary sampling.
+2. **Representation**　One subset contains 7,362 trajectories from the 20 most demonstrated scenes. The other uniformly samples 7,362 successful demonstrations from a broader pool, covering more scenes.
+3. **Method**　Co-train each DROID subset with task-specific data in a 50/50 mixture and evaluate under the same out-of-distribution conditions. Both dataset size and mixing ratio stay fixed.
+4. **Check it**　Fig. 10 reports better average performance with wider scene coverage. Exercise · Check whether objects and viewpoints also vary with scene selection and discuss the remaining confounds.
+
+</details>
 
 **Try**　Add a unit check to a multi-scene collection. Quarantine the 10 m displacement and inspect raw units and timestamps before correcting or discarding it.
 

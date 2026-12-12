@@ -22,7 +22,7 @@ hide:
 反复试参数直到找到p<0.05，会把调参运气包装成方法进步。
 </div>
 
-[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-statistics-multiple-testing)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-statistics-multiple-testing)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学例：20个真实无差异且相互独立的检验，每项假阳性概率0.05。
-2. 至少一次假阳性的概率1−0.95²⁰≈0.6415，即64.15%。
-3. Bonferroni总体α=0.05时每项阈值0.05/20=0.0025；其上界控制不要求检验独立。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学例：20个真实无差异且相互独立的检验，每项假阳性概率0.05。<br><span class="step-why">先把单项误报概率转成不误报的概率，1−0.05=0.95。至少一次误报的反面是全部不误报。</span>
+2. 至少一次假阳性的概率1−0.95²⁰≈0.6415，即64.15%。<br><span class="step-why">独立条件下连乘 20 个 0.95 得约 0.3585。再用 1 减去它，得到至少一次误报的概率。</span>
+3. Bonferroni总体α=0.05时每项阈值0.05/20=0.0025；其上界控制不要求检验独立。<br><span class="step-why">把总的误报预算均分给 20 项，各项上界相加不超过 0.05。这一步依赖并集上界，无需再假设独立。</span>
+
+</div>
 
 </section>
 
@@ -131,11 +135,21 @@ hide:
 
 <p class="field-code">PAPER　/　2017</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Deep Reinforcement Learning that Matters ↗](https://arxiv.org/abs/1709.06560)
 
 **原文看哪里**　对照种子、超参数和实现差异引起的性能变化。先记下比较预算，再判断分数差距能否归因于算法。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　两条强化学习曲线一高一低，差距可能来自算法、初始化或调参。比较前先固定环境版本、交互预算和回报定义。
+2. **表示与假设**　把一次独立训练视为一个样本，记录它的随机种子和超参数。一次训练产生的相邻检查点彼此相关，不能代替多次独立训练。
+3. **方法如何运作**　对每种配置重复训练，按相同交互步数对齐评估。先看同一算法各次运行的分散程度，再把这种波动与算法间差距比较。
+4. **动手验证**　练习　两组回报分别为 (10,10,10) 与 (1,1,28)。两组均值都是 10，若只展示最好的一次，结论会怎样改变？
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>假设 10 次独立检验且所有零假设成立，每次误报概率 0.05。用 1 − 0.95¹⁰ 算至少一次误报的概率。</p></div>
 
@@ -145,6 +159,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Inspect variation due to seeds, hyperparameters and implementations. Compare budgets before attributing score gaps to algorithms.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Two reinforcement learning curves differ. The cause might be the algorithm, initialization or tuning. Fix the environment version, interaction budget and return definition first.
+2. **Representation**　Treat each independent training run as one sample and record its seed and hyperparameters. Adjacent checkpoints of one run are correlated and cannot replace independent runs.
+3. **Method**　Repeat training per configuration and align evaluations by environment steps. Inspect within-algorithm spread before comparing it with the difference between algorithms.
+4. **Check it**　Exercise. Returns (10,10,10) and (1,1,28) both average 10. How would a comparison based solely on the best run change the conclusion?
+
+</details>
 
 **Try**　Assume ten independent tests with true nulls and a 0.05 false positive rate. Evaluate 1 − 0.95¹⁰ for at least one false positive.
 

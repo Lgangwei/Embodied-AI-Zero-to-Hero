@@ -50,9 +50,13 @@ Rigid-body dynamics and integration · 本页拆成 **4 个小知识点**。
 
 ### 手算或追踪一个例子
 
-1. 教学质量 m=2 kg，沿 x 正向力 6 N、反向恒力 2 N，初始 x=v=0。
-2. 净力 4 N，所以 a=2 m/s²。
-3. 0.1 s 后 v=0.2 m/s、x=0.01 m；0.3 s 后 v=0.6 m/s、x=0.09 m。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学质量 m=2 kg，沿 x 正向力 6 N、反向恒力 2 N，初始 x=v=0。<br><span class="step-why">先选正 x 为正方向，把两股力分别记作 +6 N 与 −2 N。初始位置和初速度都为零，便于后续积分。</span>
+2. 净力 4 N，所以 a=2 m/s²。<br><span class="step-why">按方向相加得 6+(−2) = 4 N。由合力等于质量乘加速度，两边除以 2 kg 后得 2 m/s²。</span>
+3. 0.1 s 后 v=0.2 m/s、x=0.01 m；0.3 s 后 v=0.6 m/s、x=0.09 m。<br><span class="step-why">匀加速下 v = 2t，x = ½×2t²。从 0.1 s 到 0.3 s，时间变三倍，位移变九倍。</span>
+
+</div>
 
 ### 用图理解
 
@@ -128,9 +132,13 @@ Rigid-body dynamics and integration · 本页拆成 **4 个小知识点**。
 
 ### 手算或追踪一个例子
 
-1. 教学 M=[[2,1],[1,2]] kg·m²，希望 q̈=(1,0) rad/s²。
-2. 矩阵相乘得到 τ=(2,1) N·m，第二关节虽不加速也需要力矩。
-3. 若只给 τ=(2,0) N·m，解出 q̈=(4/3,-2/3) rad/s²，第二关节反而会加速。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学 M=[[2,1],[1,2]] kg·m²，希望 q̈=(1,0) rad/s²。<br><span class="step-why">先把目标拆成第一关节加速度为 1、第二关节为 0。质量矩阵的非对角项表明两者互相影响。</span>
+2. 矩阵相乘得到 τ=(2,1) N·m，第二关节虽不加速也需要力矩。<br><span class="step-why">第一行给 2×1+1×0，第二行给 1×1+2×0。第二个力矩用于维持该关节的零加速度。</span>
+3. 若只给 τ=(2,0) N·m，解出 q̈=(4/3,-2/3) rad/s²，第二关节反而会加速。<br><span class="step-why">记两加速度为 a、b。第二行给 a+2b = 0，代入第一行 2a+b = 2，得 −3b = 2。</span>
+
+</div>
 
 ### 用图理解
 
@@ -204,9 +212,13 @@ Rigid-body dynamics and integration · 本页拆成 **4 个小知识点**。
 
 ### 手算或追踪一个例子
 
-1. 教学 x0=1 m、v0=0、h=0.1 s，初始能量 0.5 J。
-2. 显式 Euler 得 x1=1、v1=-0.1，能量 0.505 J。
-3. 半隐式得 v1=-0.1、x1=0.99，能量 0.49505 J；两者都不在该步精确守恒。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学 x0=1 m、v0=0、h=0.1 s，初始能量 0.5 J。<br><span class="step-why">单位质量和单位刚度下，动能与势能之和为 (v²+x²)/2。初始速度为零，能量全部来自弹簧。</span>
+2. 显式 Euler 得 x1=1、v1=-0.1，能量 0.505 J。<br><span class="step-why">显式法用旧速度 0 推进位置，位置不变。用旧加速度 −1 更新速度，额外的动能为 0.1²/2。</span>
+3. 半隐式得 v1=-0.1、x1=0.99，能量 0.49505 J；两者都不在该步精确守恒。<br><span class="step-why">半隐式法改用新速度推进位置，1+0.1×(−0.1) = 0.99。代入 (0.99²+0.1²)/2 复核。</span>
+
+</div>
 
 ### 用图理解
 
@@ -281,9 +293,13 @@ Rigid-body dynamics and integration · 本页拆成 **4 个小知识点**。
 
 ### 手算或追踪一个例子
 
-1. 教学 m=2 kg、g=9.81 m/s²，希望向上加速度 1 m/s²。
-2. 重力为 19.62 N，额外加速净力为 2 N。
-3. 需要向上执行力 21.62 N；若只提供 19.62 N，加速度为 0，但已有速度不一定为 0。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学 m=2 kg、g=9.81 m/s²，希望向上加速度 1 m/s²。<br><span class="step-why">把向上规定为正，写出执行力减重力等于质量乘加速度。这样可以明确重力项移到哪一侧。</span>
+2. 重力为 19.62 N，额外加速净力为 2 N。<br><span class="step-why">先算 2×9.81，这是抵消下拉所需的力。再算 2×1，这是实现指定加速度还要多出的力。</span>
+3. 需要向上执行力 21.62 N；若只提供 19.62 N，加速度为 0，但已有速度不一定为 0。<br><span class="step-why">向上提供 19.62+2 才有目标净力。若两力正好抵消，速度保持原值，物体仍可能在运动。</span>
+
+</div>
 
 ### 用图理解
 

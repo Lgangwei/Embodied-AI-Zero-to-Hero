@@ -22,7 +22,7 @@ hide:
 没有摩擦的弹簧在仿真中越弹越高，可能是积分器在注入数值能量。
 </div>
 
-[范式论文 · 2003 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-dynamics-integration-energy)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-dynamics-integration-energy)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学 x0=1 m、v0=0、h=0.1 s，初始能量 0.5 J。
-2. 显式 Euler 得 x1=1、v1=-0.1，能量 0.505 J。
-3. 半隐式得 v1=-0.1、x1=0.99，能量 0.49505 J；两者都不在该步精确守恒。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学 x0=1 m、v0=0、h=0.1 s，初始能量 0.5 J。<br><span class="step-why">单位质量和单位刚度下，动能与势能之和为 (v²+x²)/2。初始速度为零，能量全部来自弹簧。</span>
+2. 显式 Euler 得 x1=1、v1=-0.1，能量 0.505 J。<br><span class="step-why">显式法用旧速度 0 推进位置，位置不变。用旧加速度 −1 更新速度，额外的动能为 0.1²/2。</span>
+3. 半隐式得 v1=-0.1、x1=0.99，能量 0.49505 J；两者都不在该步精确守恒。<br><span class="step-why">半隐式法改用新速度推进位置，1+0.1×(−0.1) = 0.99。代入 (0.99²+0.1²)/2 复核。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　2003</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Geometric numerical integration illustrated by the Störmer–Verlet method ↗](https://doi.org/10.1017/S0962492902000144)
 
 **原文看哪里**　对照时间可逆性与辛结构两段，追踪长期能量误差为何可能保持有界。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　模拟无阻尼弹簧时，关心很多周期后轨迹是否持续漂移。先用单位质量、单位刚度的模型，让位置 q 产生回复力 −q，动量记为 p。
+2. **表示与假设**　把一个时长 h 的步子拆成三段。先在旧位置用半步力更新动量，得到 pₕ = p − hq/2。此时位置还没有变。
+3. **方法如何运作**　用中间动量走完整步得到 q′ = q + hpₕ，再用新位置的力补另一半动量，p′ = pₕ − hq′/2。对称顺序使反向步能按相反次序撤销更新。
+4. **动手验证**　练习　取 q = 1、p = 0、h = 0.1，依次得 −0.05、0.995、−0.09975。用 −0.1 回退，再画多个周期的能量 (q²+p²)/2，检查波动与漂移。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>在同一无阻尼振子上比较显式欧拉与 Verlet。固定总时长、将步长减半，分别画出能量误差，分辨持续漂移和有界振荡。</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Read the discussions of reversibility and symplectic structure. Trace why energy error can remain bounded over long runs.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　For an undamped spring, ask whether the trajectory drifts over many periods. Start with unit mass and stiffness. Position q produces restoring force −q, and p denotes momentum.
+2. **Representation**　Split one step of length h into three substeps. Apply the force at the old position for half a step to obtain intermediate momentum pₕ = p − hq/2. Position is unchanged.
+3. **Method**　Drift for the full step to q′ = q + hpₕ. Apply the new force for the remaining half step, p′ = pₕ − hq′/2. The symmetric order allows a reversed step to undo the updates.
+4. **Check it**　Exercise. Start at q = 1, p = 0 with h = 0.1. The three results are −0.05, 0.995 and −0.09975. Step back with −0.1, then plot energy (q²+p²)/2 over many periods to distinguish oscillation from drift.
+
+</details>
 
 **Try**　Compare explicit Euler and Verlet on the same undamped oscillator. Halve the step at fixed duration and plot energy error to distinguish drift from bounded oscillation.
 

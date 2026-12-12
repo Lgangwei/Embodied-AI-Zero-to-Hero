@@ -22,7 +22,7 @@ hide:
 用三个小数描述姿态修正很方便，但把大角度一直直接相加，会忽略旋转的非线性。
 </div>
 
-[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-rotation-axis-angle-local)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-rotation-axis-angle-local)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学 φ=(0,0,0.1) rad，旋转 p=(1,0) m。
-2. 精确结果为 (cos0.1,sin0.1)≈(0.995004,0.0998334) m。
-3. 一阶近似为 (1,0.1) m，长度 √1.01≈1.00499 m；它轻微拉长了向量。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学 φ=(0,0,0.1) rad，旋转 p=(1,0) m。<br><span class="step-why">旋转向量的长度给出角度，方向给出轴。只有 z 分量非零，故可在 xy 平面观察这一转动。</span>
+2. 精确结果为 (cos0.1,sin0.1)≈(0.995004,0.0998334) m。<br><span class="step-why">把旋转矩阵作用在正 x 单位方向上，读出它的第一列。三角函数以弧度为输入，不能当成 0.1 度。</span>
+3. 一阶近似为 (1,0.1) m，长度 √1.01≈1.00499 m；它轻微拉长了向量。<br><span class="step-why">用 1 代替余弦、0.1 代替正弦，漏掉了约 0.1²/2 的横向缩短量，因此近似结果略长。</span>
+
+</div>
 
 </section>
 
@@ -121,11 +125,21 @@ hide:
 
 <p class="field-code">PAPER　/　2017</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Quaternion kinematics for the error-state Kalman filter ↗](https://arxiv.org/abs/1711.02508)
 
 **原文看哪里**　读第 2.3 节的旋转矩阵、第 2.4.6 节的双覆盖和第 2.7 节的球面插值。对照同一姿态的矩阵与四元数表示。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　连续两帧姿态由单位四元数给出。即使物体没有转动，四个分量也可能同时变号，直接计算分量差会制造虚假的大跳变。
+2. **表示与假设**　采用标量在前的约定，绕单位轴 u 转 θ 时写作 (cos(θ/2), u sin(θ/2))。把角度再加一整圈会让四个分量一起反号，空间姿态却相同。
+3. **方法如何运作**　若想沿最短弧插值，先算两四元数的点积。点积为负就把第二个取反，随后沿单位球面插值。若对齐后两者相同，直接保持姿态。
+4. **动手验证**　练习　从 (1,0,0,0) 到 (−1,0,0,0)，点积为 −1。对齐后两端相同，而直接取分量均值会得到不能表示旋转的零向量。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>对绕 z 轴的 0.1 rad 和 1 rad 旋转，分别用 Rodrigues 公式和一阶近似变换单位 x 向量。比较两种结果的长度及方向误差。</p></div>
 
@@ -135,6 +149,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Read §2.3 on rotation matrices, §2.4.6 on double coverage and §2.7 on spherical interpolation. Compare matrix and quaternion representations of the same orientation.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Two successive orientations are unit quaternions. Even with no motion all four components can change sign, producing a spurious jump in component differences.
+2. **Representation**　Using scalar-first notation, a rotation θ about unit axis u is (cos(θ/2), u sin(θ/2)). Adding a full turn flips all components while leaving the spatial orientation unchanged.
+3. **Method**　For shortest-arc interpolation, compute the quaternion dot product. Negate the second quaternion if the dot product is negative, then interpolate on the unit sphere. Keep the pose fixed if aligned endpoints coincide.
+4. **Check it**　Exercise. Endpoints (1,0,0,0) and (−1,0,0,0) have dot product −1. Sign alignment makes them identical. Their unadjusted component average is zero and cannot represent a rotation.
+
+</details>
 
 **Try**　For rotations of 0.1 and 1 rad about z, transform the unit x vector using Rodrigues’ formula and its first-order approximation. Compare length and direction errors.
 

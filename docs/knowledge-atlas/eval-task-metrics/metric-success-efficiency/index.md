@@ -22,7 +22,7 @@ hide:
 总能到达但绕很远，与走得很短却经常失败，是不同能力。
 </div>
 
-[范式论文 · 2018 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-metric-success-efficiency)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-metric-success-efficiency)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,15 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学两回合：都成功，参考长度均2 m，实际路径分别2 m和4 m。
-2. 贡献分别1×2/2=1、1×2/4=0.5，平均SPL=0.75。
-3. 成功率为100%，但SPL只有0.75，差异来自第二回合绕路。
+<div class="worked-path" data-scene="metric-success-efficiency" markdown="block">
+
+![成功率与路径效率要联合解释 · 分步示意](../../../assets/step-scenes/metric-success-efficiency.gif)
+
+1. 教学两回合：都成功，参考长度均2 m，实际路径分别2 m和4 m。<br><span class="step-why">为每个回合同时记下最短可行距离和实际距离，两条路径必须以相同的起点、终点和规则计算。</span>
+2. 贡献分别1×2/2=1、1×2/4=0.5，平均SPL=0.75。<br><span class="step-why">先求每回合的效率，再做等权平均，即 (1+0.5)/2。若先合并路程得到 4/6，就改变了回合权重。</span>
+3. 成功率为100%，但SPL只有0.75，差异来自第二回合绕路。<br><span class="step-why">将第二回合实际路径也改成 2 m，SPL 会升至 1。成功标志没有变化，隔离出的正好是绕路的代价。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +138,21 @@ hide:
 
 <p class="field-code">PAPER　/　2018</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [On Evaluation of Embodied Navigation Agents ↗](https://arxiv.org/abs/1807.06757)
 
 **原文看哪里**　找到 SPL 的成功指示量、最短路径长度与实际路径长度。先判断是否成功，再检查成功路径的效率。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　两台机器人都到达终点，绕路更多的那台应怎样计分？先统一每回合的起点、终点、停止和成功判据。
+2. **表示与假设**　记成功指示为 S，最短可行路径长度为 L，实际路程为 P。L 与 P 用相同单位，且 L 为正。
+3. **方法如何运作**　逐回合算 S × L/max(L,P)，再对全部回合平均得到 SPL。失败计零，分母取较大值把单次得分限制在 1 以内。
+4. **动手验证**　练习中第一回合成功，最短 4 m、实际 5 m，得 0.8。第二回合失败，得 0。两回合 SPL 是 0.4，成功率是 0.5。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>两次都成功，最短路均为 4 m，实际分别走 4 m 和 8 m。算出单次得分和平均 SPL。</p></div>
 
@@ -146,6 +162,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Identify the success indicator, shortest path and actual path in SPL. Score success first and then the efficiency of successful paths.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Both agents arrive, but one takes a detour. Fix start, goal, stopping rule and success definition for each episode.
+2. **Representation**　Record binary success S, shortest feasible distance L and travelled length P in the same units. Use positive L.
+3. **Method**　Compute S × L/max(L,P) per episode and average over all episodes to get SPL. Failure contributes zero and the denominator caps each score at one.
+4. **Check it**　Exercise. A successful 5 m route with a 4 m optimum scores 0.8. A failed second run scores 0. SPL is 0.4 while success rate is 0.5.
+
+</details>
 
 **Try**　Both trials succeed. The shortest path is 4 m and the actual paths are 4 and 8 m. Calculate each contribution and mean SPL.
 

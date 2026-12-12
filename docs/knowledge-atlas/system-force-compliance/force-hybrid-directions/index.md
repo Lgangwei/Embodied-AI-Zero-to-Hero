@@ -22,7 +22,7 @@ hide:
 沿桌面擦拭既要沿表面移动，又要维持法向接触，两个方向的目标不同。
 </div>
 
-[范式论文 · 1981 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-force-hybrid-directions)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-force-hybrid-directions)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学目标是沿x移动0.1 m，同时保持z方向力5 N；数字仅用于接口说明。
-2. 把位置目标投影到x通道，把力目标投影到z通道。
-3. 产生一个位移约束与一个力约束，而不是把0.1 m与5 N直接相加。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学目标是沿x移动0.1 m，同时保持z方向力5 N；数字仅用于接口说明。<br><span class="step-why">先把坐标系对准接触面，沿面移动用长度描述，垂直压紧用力描述，分别指定目标。</span>
+2. 把位置目标投影到x通道，把力目标投影到z通道。<br><span class="step-why">位置通道只保留沿面的分量，力通道只保留法向分量，避免对同一方向提出相互冲突的要求。</span>
+3. 产生一个位移约束与一个力约束，而不是把0.1 m与5 N直接相加。<br><span class="step-why">检查结果时分别量出移动距离和实际接触力，只有各自与同单位的目标比较才有意义。</span>
+
+</div>
 
 </section>
 
@@ -131,11 +135,21 @@ hide:
 
 <p class="field-code">PAPER　/　1981</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Hybrid Position/Force Control of Manipulators ↗](https://doi.org/10.1115/1.3139652)
 
 **原文看哪里**　沿约束坐标系划分受力方向与自由运动方向，比较腕部力反馈与关节位置反馈各走哪条路径。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　用笔沿平面划线，沿平面要跟踪轨迹，垂直平面要维持压力。若要求笔尖严格穿过刚性表面，就会产生冲突。
+2. **表示与假设**　把坐标轴对准接触面，用选择矩阵标记哪些轴跟踪位置。互补的选择矩阵留下需要跟踪接触力的方向。
+3. **方法如何运作**　由关节读数算笔尖位置，由腕部传感器得到接触力。两路反馈先统一到任务坐标系，再分别选取位置误差与力误差，经各自的控制器合成关节命令。
+4. **动手验证**　练习 · 只看平移，令 X、Y 沿桌面，Z 沿法向。把桌面倾斜后，画出新的法向并指出为什么沿世界 Z 轴施力会带来切向分量。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>在斜面上画一条擦拭路径，分别沿切向画速度、沿法向画接触力。若仍按世界坐标的水平和竖直方向控制，哪里会出现串扰？</p></div>
 
@@ -145,6 +159,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Use the constraint frame to separate constrained and free directions. Trace wrist-force feedback and joint-position feedback through their respective loops.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A pen should follow a line along a plane while maintaining normal contact force. A rigid position target beneath the surface would conflict with contact.
+2. **Representation**　Align the task frame with the contact surface. A selection matrix marks position-controlled axes, and its complement selects force-controlled directions.
+3. **Method**　Compute tip position from joint readings and contact force from the wrist sensor. Express both in the task frame, select the relevant errors and combine the two controllers’ contributions into joint commands.
+4. **Check it**　Exercise · Take X and Y tangent to a table and Z normal to it. Tilt the table, draw the new normal and explain the tangential component of a force along world Z.
+
+</details>
 
 **Try**　Sketch a wiping path on a slope with tangential velocity and normal contact force. Where does coupling appear if the controller keeps horizontal and vertical world axes?
 

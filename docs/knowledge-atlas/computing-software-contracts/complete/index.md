@@ -44,9 +44,13 @@ Interfaces, configuration, and tests · 本页拆成 **4 个小知识点**。
 
 ### 手算或追踪一个例子
 
-1. 教学合同要求 position 有 2 个有限数，frame='world'，timestamp 是秒。
-2. 输入 position=[0.2,0.3]、frame='world' 却缺 timestamp，解析成功但合同失败。
-3. 补入 timestamp=1.25 后通过结构检查；是否太旧仍需与接收时钟比较。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学合同要求 position 有 2 个有限数，frame='world'，timestamp 是秒。<br><span class="step-why">先逐项写出接收端判断位置所需的信息，数值说明多远，坐标系说明相对谁，时间说明何时。</span>
+2. 输入 position=[0.2,0.3]、frame='world' 却缺 timestamp，解析成功但合同失败。<br><span class="step-why">解析器能读出已有字段，但接收端无法从位置反推采样时刻。缺字段这一项必须单独检查。</span>
+3. 补入 timestamp=1.25 后通过结构检查；是否太旧仍需与接收时钟比较。<br><span class="step-why">时间字段齐全后，用同一时钟下的接收时间减 1.25 s，再与任务允许的数据年龄比较。</span>
+
+</div>
 
 ### 用图理解
 
@@ -110,9 +114,13 @@ position 长度正确但含 NaN，能否只检查 shape？
 
 ### 手算或追踪一个例子
 
-1. 教学输入起点 x=0，速度 0.1 m/s，执行 5 步，每步 0.02 s。
-2. 总时长 0.1 s；正确位置为 0.1×0.1=0.01 m。
-3. 若每步把 0.1 当作位置增量，5 步会得到 0.5 m，偏大 50 倍。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学输入起点 x=0，速度 0.1 m/s，执行 5 步，每步 0.02 s。<br><span class="step-why">速度表示一秒走多远。先把每一步的持续时间写在速度旁边，防止把每秒的量直接当成每步的量。</span>
+2. 总时长 0.1 s；正确位置为 0.1×0.1=0.01 m。<br><span class="step-why">每步位移是 0.1 m/s × 0.02 s = 0.002 m。五步相加与用总时长相乘应当一致。</span>
+3. 若每步把 0.1 当作位置增量，5 步会得到 0.5 m，偏大 50 倍。<br><span class="step-why">错误结果与正确结果的比值为 0.5/0.01。每秒有 50 步，正好解释了这次放大的倍数。</span>
+
+</div>
 
 ### 用图理解
 
@@ -192,9 +200,13 @@ position 长度正确但含 NaN，能否只检查 shape？
 
 ### 手算或追踪一个例子
 
-1. 教学默认 rate=10 Hz，文件设 rate=20 Hz，命令行设 rate=50 Hz。
-2. 依次合并后最终 rate=50 Hz，对应周期 0.02 s。
-3. 回执应保存 50 Hz 及覆盖来源；仅抄文件的 20 Hz 会把周期错记为 0.05 s。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学默认 rate=10 Hz，文件设 rate=20 Hz，命令行设 rate=50 Hz。<br><span class="step-why">把同名设置按本例规定的优先级从低到高排好，才能确定哪一个值真的进入运行。</span>
+2. 依次合并后最终 rate=50 Hz，对应周期 0.02 s。<br><span class="step-why">先用文件里的 20 覆盖 10，再用命令行的 50 覆盖 20。每秒 50 次意味着每次间隔 1/50 秒。</span>
+3. 回执应保存 50 Hz 及覆盖来源；仅抄文件的 20 Hz 会把周期错记为 0.05 s。<br><span class="step-why">记录最终值时同时写出来源，复跑者才知道为什么只加载配置文件会得到 1/20 秒的周期。</span>
+
+</div>
 
 ### 用图理解
 
@@ -258,9 +270,13 @@ position 长度正确但含 NaN，能否只检查 shape？
 
 ### 手算或追踪一个例子
 
-1. 教学输入分别为 -1、0、1、1.01 rad 及 NaN。
-2. 有限性和上下界检查使前三个通过，后两个拒绝。
-3. 预期结果为 [1,1,1,0,0]；若 1 被拒绝，则实现误用了开区间。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学输入分别为 -1、0、1、1.01 rad 及 NaN。<br><span class="step-why">用两端点、一个内部值、一个刚超界的值和一个非数值，分别检查不同的判定分支。</span>
+2. 有限性和上下界检查使前三个通过，后两个拒绝。<br><span class="step-why">先排除 NaN，再检查 −1 ≤ 输入 ≤ 1。端点满足等号，1.01 比上界多 0.01。</span>
+3. 预期结果为 [1,1,1,0,0]；若 1 被拒绝，则实现误用了开区间。<br><span class="step-why">按输入顺序把通过记为 1、拒绝记为 0。第三位专门检验上界处的等号是否保留。</span>
+
+</div>
 
 ### 用图理解
 

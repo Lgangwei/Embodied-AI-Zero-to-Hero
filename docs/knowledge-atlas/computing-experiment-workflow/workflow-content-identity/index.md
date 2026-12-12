@@ -22,7 +22,7 @@ hide:
 两个目录都叫 dataset_v1，内容却可能不同；摘要用于核对内容身份，而不是证明内容科学正确。
 </div>
 
-[范式论文 · 2020 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-workflow-content-identity)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-workflow-content-identity)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学文件 A 含字节 abc，文件 B 含 abcd，两者文件名都可叫 data.txt。
-2. 比较长度分别为 3 与 4 字节，随后比较 SHA-256 摘要，会得到不同身份。
-3. 把 A 改名而不改字节，其摘要保持不变；路径变化不等于内容变化。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学文件 A 含字节 abc，文件 B 含 abcd，两者文件名都可叫 data.txt。<br><span class="step-why">先把文件名与文件内容分开，在本例里每个英文字母占一个字节，末尾没有换行。</span>
+2. 比较长度分别为 3 与 4 字节，随后比较 SHA-256 摘要，会得到不同身份。<br><span class="step-why">B 比 A 多了字节 d，长度已能发现差异。即使两个文件等长，也可继续用摘要检查内容是否改变。</span>
+3. 把 A 改名而不改字节，其摘要保持不变；路径变化不等于内容变化。<br><span class="step-why">摘要计算只输入文件字节。改名后重新读取相同字节，算法处理的输入序列没有改变。</span>
+
+</div>
 
 </section>
 
@@ -121,11 +125,21 @@ hide:
 
 <p class="field-code">PAPER　/　2020</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Improving Reproducibility in Machine Learning Research (A Report from the NeurIPS 2019 Reproducibility Program) ↗](https://arxiv.org/abs/2003.12206)
 
 **原文看哪里**　查找论文中的可复现性清单，分别标出复用代码、确认数据和解释实验结果所需的信息。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　读到一张模型排名表，另一个团队能否按相同条件得到可比较的结果？先明确要核查的是哪一行、哪个指标。
+2. **表示与假设**　从该指标往回追，列出数据来源和划分、预处理、模型配置、训练预算及评估方式。每项都应能定位到论文、代码或运行记录。
+3. **方法如何运作**　这项计划把论文清单、代码提交政策和独立复现挑战结合起来。清单提示缺失信息，代码展示实现，独立复跑暴露文字与实现之间的差异。
+4. **动手验证**　练习　让同伴只看你给的记录复算验证集准确率。如果两人分母不同，先核查过滤规则和样本清单，再比较训练方法。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>将论文的数据可追溯要求落到两份同名文件上。比较字节内容与摘要值，再说明为何还要记录预处理脚本版本。</p></div>
 
@@ -135,6 +149,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Read the reproducibility checklist and separate the information needed to rerun code, identify data and interpret results.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Could a second team reproduce a comparable result from a model ranking? First identify the row and metric supporting the claim.
+2. **Representation**　Trace the metric back to the dataset and split, preprocessing, configuration, training budget and evaluation protocol. Link each choice to the paper, code or logs.
+3. **Method**　The program combined a reproducibility checklist, a code submission policy and an independent replication challenge. The checklist flags omissions, code exposes implementation choices, and reruns reveal mismatches.
+4. **Check it**　Exercise. Give a peer only the records needed to recompute validation accuracy. If denominators differ, inspect filtering and sample IDs before comparing training methods.
+
+</details>
 
 **Try**　Apply dataset traceability to two identically named files. Compare their bytes and hashes, then explain why the preprocessing code version still matters.
 

@@ -22,7 +22,7 @@ hide:
 只发送目标不能知道是否到达；反馈用实际误差决定下一次修正方向。
 </div>
 
-[范式论文 · 2001 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-control-negative-feedback)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-control-negative-feedback)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学输入x0=0 m，k=0.5，r=1 m。
-2. 第一步u=0.5 m，x1=0.5；第二步u=0.25 m，x2=0.75。
-3. 第三步x3=0.875 m；误差逐步减半，不是一步瞬移到目标。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学输入x0=0 m，k=0.5，r=1 m。<br><span class="step-why">先算目标 r 减当前位置 x，正号表示需要向正向移动。增益 k 决定每次消除多少比例的偏差。</span>
+2. 第一步u=0.5 m，x1=0.5；第二步u=0.25 m，x2=0.75。<br><span class="step-why">每一步都重新测算剩余差距。第二步从 0.5 出发，剩余 0.5 米的一半才是这次移动量。</span>
+3. 第三步x3=0.875 m；误差逐步减半，不是一步瞬移到目标。<br><span class="step-why">第三步剩余 0.25 米，移动 0.125 米。一般地，新误差等于旧误差乘以 1 − k。</span>
+
+</div>
 
 </section>
 
@@ -135,11 +139,21 @@ hide:
 
 <p class="field-code">PAPER　/　2001</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [The future of PID control ↗](https://doi.org/10.1016/S0967-0661%2801%2900062-4)
 
 **原文看哪里**　借这篇综述区分比例、积分和微分作用。画出参考输入与测量反馈两条通路，标出微分作用在哪个信号上。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　把小车目标位置记为 r，传感器读数记为 y。若只根据当前偏差 e = r − y 纠偏，恒定扰动下可能需要一直留着偏差才能提供补偿。
+2. **表示与假设**　比例项按当前偏差出力，积分项按偏差累积量出力，微分项响应变化速度。先分别画出这三条信号，再看它们相加得到的控制请求。
+3. **方法如何运作**　以微分只作用于测量的结构为例，把测量变化率取负后乘微分增益，再加到前两项。这样目标突然跳变时，微分项不会直接收到目标的尖峰。
+4. **动手验证**　算例 · 令目标从 0 跳到 1，测量暂时保持 0。按相邻采样差计算，误差变化量是 1，测量变化量是 0，比较两种微分输入。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>用同一初值分别按目标减实测、实测减目标更新两步，逐次算误差绝对值。哪种接线让偏差缩小？</p></div>
 
@@ -149,6 +163,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Use this review to separate proportional, integral and derivative action. Draw reference and feedback paths and mark which signal is differentiated.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Let r be a cart’s target position and y its measured position. With only proportional feedback on e = r − y, a constant disturbance can require a persistent error to counteract it.
+2. **Representation**　Proportional action uses current error, integral action accumulates it, and derivative action responds to a rate of change. Plot the three signals separately before adding them.
+3. **Method**　In a derivative-on-measurement design, multiply the negative rate of y by the derivative gain and add it to the other terms. A setpoint step then produces no direct derivative kick.
+4. **Check it**　Example · Step the target from 0 to 1 while the measurement stays at 0. The sampled error changes by 1 and the measurement changes by 0. Compare the two derivative inputs.
+
+</details>
 
 **Try**　Starting from the same value, simulate two steps with reference minus measurement and then the opposite sign. Which wiring reduces absolute error?
 

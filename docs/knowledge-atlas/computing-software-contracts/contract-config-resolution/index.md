@@ -22,7 +22,7 @@ hide:
 文件中写 20 Hz，实际运行却是 50 Hz，常常因为命令行覆盖了配置而日志没记录。
 </div>
 
-[范式论文 · 2022 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-contract-config-resolution)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-contract-config-resolution)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学默认 rate=10 Hz，文件设 rate=20 Hz，命令行设 rate=50 Hz。
-2. 依次合并后最终 rate=50 Hz，对应周期 0.02 s。
-3. 回执应保存 50 Hz 及覆盖来源；仅抄文件的 20 Hz 会把周期错记为 0.05 s。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学默认 rate=10 Hz，文件设 rate=20 Hz，命令行设 rate=50 Hz。<br><span class="step-why">把同名设置按本例规定的优先级从低到高排好，才能确定哪一个值真的进入运行。</span>
+2. 依次合并后最终 rate=50 Hz，对应周期 0.02 s。<br><span class="step-why">先用文件里的 20 覆盖 10，再用命令行的 50 覆盖 20。每秒 50 次意味着每次间隔 1/50 秒。</span>
+3. 回执应保存 50 Hz 及覆盖来源；仅抄文件的 20 Hz 会把周期错记为 0.05 s。<br><span class="step-why">记录最终值时同时写出来源，复跑者才知道为什么只加载配置文件会得到 1/20 秒的周期。</span>
+
+</div>
 
 </section>
 
@@ -121,11 +125,21 @@ hide:
 
 <p class="field-code">PAPER　/　2022</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Robot Operating System 2: Design, Architecture, and Uses In The Wild ↗](https://arxiv.org/abs/2211.07752)
 
 **原文看哪里**　从 ROS 2 的模块化架构中选一条感知到决策的消息链，找出生产观测和消费观测的两个组件。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　相机不断采图，识别器和记录器都需要这些图。怎样让它们独立运行，又能识别彼此发送的数据？
+2. **表示与假设**　把组件拆成节点，约定话题名称和消息类型。相机在话题上发布图像，两个消费者分别订阅，因此相机不用逐个调用它们。
+3. **方法如何运作**　常用的 DDS 中间件会发现通信端点并检查服务质量配置是否相容。匹配后，订阅端通过回调处理到达的图像，回调执行还要等调度。
+4. **动手验证**　练习　在仿真图像中加入序号，放慢记录器，分别记录两个订阅者收到的序号和处理时间。序号缺口与处理积压是两种不同现象。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>假设发布节点最终采用命令行的 50 Hz，订阅节点仍按文件里的 20 Hz 积分。计算各自假定的时间间隔，并在运行记录里补上两端的实际配置。</p></div>
 
@@ -135,6 +149,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Trace a perception-to-decision message through the modular ROS 2 architecture and identify its producer and consumer.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A camera streams images to both a detector and a recorder. How can the components run independently and still interpret the same data?
+2. **Representation**　Represent components as nodes. Agree on a topic name and message type. The camera publishes images on the topic and each consumer subscribes, so the camera need not call them individually.
+3. **Method**　The commonly used DDS middleware discovers endpoints and checks quality-of-service compatibility. Once matched, received images trigger subscriber work whose callbacks still require scheduling.
+4. **Check it**　Exercise. Number simulated images and slow the recorder. Log the sequence and processing time at both subscribers. Gaps in received IDs and a growing processing backlog reveal different problems.
+
+</details>
 
 **Try**　Suppose the publisher runs at the command-line rate of 50 Hz while the subscriber integrates using 20 Hz from a file. Compute both assumed periods and record each node’s effective settings.
 

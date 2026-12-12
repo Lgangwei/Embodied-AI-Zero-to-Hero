@@ -22,7 +22,7 @@ hide:
 末端希望移动一点点，关节却被要求转得很快，往往因为 Jacobian 的某个方向非常弱。
 </div>
 
-[范式论文 · 1986 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-numerical-damped-inverse)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-numerical-damped-inverse)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ SVD 与病态、正则化
 
 ## 2 · 跟着例子算一遍
 
-1. 教学 J=diag(1,0.01) m/rad，请求 v=(0.1,0.1) m/s。
-2. 普通逆解给 q̇=(0.1,10) rad/s；取 λ=0.1 m/rad，阻尼解约为 (0.09901,0.09901) rad/s。
-3. 实际 v≈(0.09901,0.0009901) m/s；第二方向速度被显著牺牲，需报告残差。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学 J=diag(1,0.01) m/rad，请求 v=(0.1,0.1) m/s。<br><span class="step-why">对角形式把两个方向分开。第二个关节每转 1 rad 只能贡献 0.01 m，完成同样位移更费关节运动。</span>
+2. 普通逆解给 q̇=(0.1,10) rad/s；取 λ=0.1 m/rad，阻尼解约为 (0.09901,0.09901) rad/s。<br><span class="step-why">第二项的 0.1/0.01 加阻尼后改算为 0.1×0.01/(0.01²+0.1²)。</span>
+3. 实际 v≈(0.09901,0.0009901) m/s；第二方向速度被显著牺牲，需报告残差。<br><span class="step-why">把关节速度乘回 J，第二项变为 0.01×0.09901。请求减实际，仍差约 0.09901 m/s。</span>
+
+</div>
 
 </section>
 
@@ -131,11 +135,21 @@ SVD 与病态、正则化
 
 <p class="field-code">PAPER　/　1986</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Manipulator Inverse Kinematic Solutions Based on Vector Formulations and Damped Least-Squares Methods ↗](https://doi.org/10.1109/TSMC.1986.289285)
 
 **原文看哪里**　找出末端跟踪误差与关节解大小之间的权衡。沿一个小奇异值方向考察加入阻尼后的变化。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　机械臂接近伸直时，一个很小的末端修正也可能要求很大的关节变化。给定末端误差 e，先研究当前位置附近的一小步。
+2. **表示与假设**　雅可比矩阵 J 把关节改变量 Δq 近似映成末端改变量。用 JΔq 与 e 的差衡量尚未补上的误差，再单独计算 Δq 的大小。
+3. **方法如何运作**　同时压低误差平方和与 λ² 倍的关节改变量平方和。对增益为 σ 的奇异方向，求解系数从 1/σ 改为 σ/(σ²+λ²)，小增益引起的放大因此受限。
+4. **动手验证**　练习　令 σ = 0.01、λ = 0.1，该方向误差为 0.02。直接求逆给出 2，阻尼解约 0.0198。代回 J 检查这一步还剩多少误差。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>沿本课雅可比的第二方向，把阻尼从 0 调到 0.1 m/rad。并排列出关节速度和实际末端速度，说明抑制放大付出的跟踪代价。</p></div>
 
@@ -145,6 +159,16 @@ SVD 与病态、正则化
 <summary>English reading guide</summary>
 
 **Read**　Identify the trade-off between tracking error and joint solution magnitude. Follow the effect of damping along a direction with a small singular value.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Near full extension, a tiny tool correction can demand large joint changes. Given tool error e, first consider one small step around the current posture.
+2. **Representation**　Jacobian J locally maps a joint increment Δq to tool displacement. The difference between JΔq and e measures remaining error. Measure the size of Δq separately.
+3. **Method**　Minimize squared error plus λ² times the squared joint increment. On a singular direction of gain σ, the inverse factor becomes σ/(σ²+λ²) instead of 1/σ, limiting amplification.
+4. **Check it**　Exercise. With σ = 0.01, λ = 0.1 and directional error 0.02, inversion gives 2 while damping gives about 0.0198. Substitute into J to inspect the residual.
+
+</details>
 
 **Try**　Along the second Jacobian direction, change damping from 0 to 0.1 m/rad. Compare joint speed with achieved tip speed and quantify the tracking cost of reduced amplification.
 

@@ -1,0 +1,98 @@
+/* A light reading surface with a consistent diagram scale across chapters. */
+.md-typeset :is(.worked-path,.motion-preview,.method-steps) [hidden] { display:none !important; }
+.worked-path,.motion-preview,.method-steps {
+  --rail-edge:#d5e1f2;
+  --rail-bg:#f3f7fd;
+  --rail-blue:#184fa8;
+  --rail-teal:#006d65;
+  --rail-note:#344c6f;
+  min-width:0; overflow-wrap:anywhere; container-type:inline-size;
+}
+[data-md-color-scheme="slate"] :is(.worked-path,.motion-preview,.method-steps) {
+  --rail-edge:#3c506c; --rail-bg:#1b2a40; --rail-blue:#a5c8ff; --rail-teal:#75e6da; --rail-note:#c0d4ec;
+}
+.md-typeset .worked-path, .md-typeset .motion-preview { margin:.75rem 0; }
+.steps-panel { border:1px solid var(--rail-edge); border-radius:.58rem; background:var(--rail-bg); overflow:hidden; }
+.steps-art svg { display:block; width:100%; height:auto; }
+.steps-controls { display:flex; align-items:center; flex-wrap:wrap; gap:.3rem; padding:.52rem .62rem .12rem; }
+.steps-controls button {
+  font-size:.72rem; font-weight:600; line-height:1.45; color:var(--rail-blue); cursor:pointer;
+  background:var(--md-default-bg-color); border:1px solid var(--rail-edge); border-radius:.32rem;
+  padding:.38rem .58rem; min-height:1.72rem;
+}
+.steps-controls .steps-play { background:#1554b0; color:#fff; border-color:#1554b0; }
+.steps-controls button:disabled { opacity:.48; cursor:default; }
+.steps-controls button:enabled:hover,.steps-controls button:focus-visible { border-color:var(--rail-blue); }
+.steps-pos { margin-right:auto; font:650 .73rem/1.5 ui-monospace,monospace; color:var(--rail-teal); }
+.steps-track { display:flex; gap:.24rem; align-items:center; padding:0 .6rem .18rem; }
+.step-tick { flex:1; position:relative; height:1.12rem; cursor:pointer; }
+.step-tick::after { content:""; display:block; background:var(--rail-edge); border-radius:.15rem; height:.18rem; }
+.step-tick.past::after { background:#0baf9f; }
+.step-tick[aria-current="step"]::after { background:var(--rail-blue); height:.27rem; }
+.md-typeset :is(.worked-path,.method-steps) > ol {
+  margin:.6rem 0 0; padding-left:0; counter-reset:explanation; list-style:none;
+}
+.md-typeset :is(.worked-path,.method-steps) > ol > li {
+  margin:0; padding:.46rem .18rem .63rem 2.05rem; line-height:1.8; position:relative;
+  border-bottom:1px solid var(--rail-edge); counter-increment:explanation;
+}
+.md-typeset :is(.worked-path,.method-steps) > ol > li:last-child { border:none; }
+.md-typeset :is(.worked-path,.method-steps) > ol > li::before {
+  content:counter(explanation,decimal-leading-zero); color:var(--rail-blue); position:absolute;
+  left:.02rem; font:650 .69rem/1 ui-monospace,monospace; background:var(--rail-bg);
+  border-radius:.3rem; padding:.35rem;
+}
+.md-typeset :is(.worked-path,.method-steps):not(.steps-all)[data-steps-ready] > ol > li::before {
+  content:attr(data-index);
+}
+.md-typeset .worked-path .step-why {
+  display:block; font-size:.94em; line-height:1.74; color:var(--rail-note); margin-top:.45rem;
+  padding:.4rem .65rem; background:var(--rail-bg); border-left:.14rem solid #1bb5ab; border-radius:0 .32rem .32rem 0;
+}
+.md-typeset .method-steps { margin:.72rem 0; font-size:.96em; }
+.md-typeset .method-steps[open] .steps-panel { margin-top:.7rem; }
+.md-typeset .method-steps.steps-all .step-tick::after { background:var(--rail-teal); }
+.md-content__inner:has(.lesson-domains) { max-width:56rem; }
+.md-typeset .lesson-domains p { display:flex; gap:.3rem; flex-wrap:wrap; font-size:.71rem; }
+.md-typeset .lesson-domains a { border:1px solid var(--study-line); padding:.25rem .5rem; border-radius:.3rem; }
+.md-typeset .lesson-domains a:hover { background:var(--study-panel); }
+.md-typeset .lesson-domains ~ h2 {
+  color:#ecf7ff; background:linear-gradient(110deg,#0b1b35,#113972);
+  border-left:.22rem solid #26cfb9; border-radius:.45rem; padding:.55rem .85rem;
+  font-weight:650; font-size:1rem; margin:1.3rem 0 .85rem;
+}
+.md-typeset section.scene-lesson {
+  padding:1rem; border:1px solid var(--study-line); border-radius:.65rem; margin-bottom:.85rem;
+}
+.md-typeset .scene-lesson h3 { font-size:1.04rem; line-height:1.54; margin:0 0 .4rem; font-weight:680; }
+.md-typeset .scene-lesson > p { font-size:.87em; margin:.5rem 0; }
+.md-typeset .scene-lesson > p:last-child { margin-bottom:0; font-weight:600; }
+@media(min-width:54em) {
+  .md-typeset section.scene-lesson { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.55fr); gap:.22rem 1.3rem; grid-template-rows:auto auto 1fr auto; }
+  .md-typeset .scene-lesson .motion-preview { grid-row:1/5; grid-column:2; margin:0; }
+}
+@container(max-width:21rem) {
+  .steps-controls { padding:.42rem .35rem .13rem; gap:.19rem; }
+  .steps-controls button { padding:.28rem .32rem; font-size:.65rem; min-height:1.8rem; }
+  .steps-pos { font-size:.63rem; }
+}
+@container(max-width:16rem) {
+  .steps-pos { flex-basis:100%; }
+}
+@media(max-width:38em) {
+  .md-typeset section.scene-lesson { padding:.65rem; }
+  .md-typeset .scene-lesson h3 { font-size:.93rem; }
+}
+@media print {
+  .steps-controls, .steps-track { display:none; }
+  .md-typeset :is(.worked-path,.method-steps) > ol > li[hidden] { display:list-item !important; }
+}
+
+.md-typeset .scene-caption ol { margin:.35rem 0; list-style:none; }
+.md-typeset .scene-caption li { margin:0; padding:.5rem .7rem; border-left:.14rem solid #1bb5ab; background:var(--study-panel); font-size:.87em; line-height:1.7; }
+.md-typeset .scene-caption li[hidden] { display:none !important; }
+.dock-modes { display:flex; gap:.28rem; margin:.4rem 0 .6rem; padding:.18rem; background:var(--map-bg); border-radius:.4rem; }
+.dock-modes button { flex:1; color:var(--map-dim); padding:.34rem; font-size:.73rem; font-weight:600; cursor:pointer; }
+.dock-modes button[aria-pressed=true] { background:var(--map-paper); border-radius:.27rem; color:var(--map-accent); box-shadow:0 .06rem .2rem #12284620; }
+.dock-diagram { display:block; margin:.62rem auto; width:100%; max-height:15.2rem; object-fit:contain; }
+.md-typeset .dock-start { display:block; margin:.58rem auto 0; text-align:center; color:var(--map-accent); }

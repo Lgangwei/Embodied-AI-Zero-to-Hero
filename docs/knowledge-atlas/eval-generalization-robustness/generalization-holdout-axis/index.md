@@ -22,7 +22,7 @@ hide:
 新图片不一定是新场景，新场景也不一定包含新任务。
 </div>
 
-[范式论文 · 2024 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-generalization-holdout-axis)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-generalization-holdout-axis)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学数据含对象A、B、C，每对象在两个房间各10回合。
-2. 把对象C的20回合全部留出，可测试新对象；若只随机留出其中几帧，则C已出现在训练中。
-3. 若测试只包含房间2里的C，则对象和场景因素可能纠缠，不能只称对象泛化。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学数据含对象A、B、C，每对象在两个房间各10回合。<br><span class="step-why">画一张三行两列的表，行是对象，列是房间，每格有 10 回合。先选定要考察的泛化轴。</span>
+2. 把对象C的20回合全部留出，可测试新对象；若只随机留出其中几帧，则C已出现在训练中。<br><span class="step-why">按对象划分要把 C 所在的整行移到测试集，2×10=20。按帧划分会让同一对象同时出现在两边。</span>
+3. 若测试只包含房间2里的C，则对象和场景因素可能纠缠，不能只称对象泛化。<br><span class="step-why">对每个房间都保留可比较的已见对象作为参照，再看 C 的差异。缺少交叉条件时，很难排除房间影响。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　2024</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [THE COLOSSEUM: A Benchmark for Evaluating Generalization for Robotic Manipulation ↗](https://arxiv.org/abs/2402.08191)
 
 **原文看哪里**　从环境扰动轴中选一个，跟踪标准场景和扰动场景如何配对，再读不同任务的性能变化。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　抓取策略换了背景就失败，问题出在物体、照明还是相机？先固定任务定义与成功判据。
+2. **表示与假设**　把环境变化拆成可控扰动轴，保留基准场景。单轴测试一次只改变一个因素，便于定位敏感条件。
+3. **方法如何运作**　在基准、单项扰动和组合变化下评估同一策略。按任务保留成功次数与总尝试数，再比较性能降幅。
+4. **动手验证**　练习中基准 18/20、换光照 12/20，下降 30 个百分点。加上颜色变化再测，检查单因素结果能否解释组合失败。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>分别设计新颜色、同色新物体两个测试集，每个测试只改一个因素。说明各自能支持哪一种泛化结论。</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Choose a variation axis. Trace how standard and perturbed scenes are compared and inspect the differences across tasks.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　If grasping fails after a scene change, is the object, light or camera responsible? Fix the task and success rule.
+2. **Representation**　Define a reference scene and controllable perturbation axes. Change one axis at a time to isolate sensitivity.
+3. **Method**　Run the same policy under reference, single and combined variations. Keep successes and trial counts per task before comparing drops.
+4. **Check it**　Exercise. A drop from 18/20 to 12/20 under new lighting is 30 percentage points. Add a colour shift to test whether individual effects explain combined failures.
+
+</details>
 
 **Try**　Make separate tests for a new color and a new object of the same color. State the generalization claim each supports.
 

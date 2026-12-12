@@ -22,7 +22,7 @@ hide:
 缺少时间戳的观测看起来仍有图像，但控制器无法判断它是刚拍的还是缓存的。
 </div>
 
-[范式论文 · 2022 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-contract-required-fields)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-contract-required-fields)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学合同要求 position 有 2 个有限数，frame='world'，timestamp 是秒。
-2. 输入 position=[0.2,0.3]、frame='world' 却缺 timestamp，解析成功但合同失败。
-3. 补入 timestamp=1.25 后通过结构检查；是否太旧仍需与接收时钟比较。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学合同要求 position 有 2 个有限数，frame='world'，timestamp 是秒。<br><span class="step-why">先逐项写出接收端判断位置所需的信息，数值说明多远，坐标系说明相对谁，时间说明何时。</span>
+2. 输入 position=[0.2,0.3]、frame='world' 却缺 timestamp，解析成功但合同失败。<br><span class="step-why">解析器能读出已有字段，但接收端无法从位置反推采样时刻。缺字段这一项必须单独检查。</span>
+3. 补入 timestamp=1.25 后通过结构检查；是否太旧仍需与接收时钟比较。<br><span class="step-why">时间字段齐全后，用同一时钟下的接收时间减 1.25 s，再与任务允许的数据年龄比较。</span>
+
+</div>
 
 </section>
 
@@ -121,11 +125,21 @@ position 长度正确但含 NaN，能否只检查 shape？
 
 <p class="field-code">PAPER　/　2022</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Robot Operating System 2: Design, Architecture, and Uses In The Wild ↗](https://arxiv.org/abs/2211.07752)
 
 **原文看哪里**　从 ROS 2 的模块化架构中选一条感知到决策的消息链，找出生产观测和消费观测的两个组件。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　相机不断采图，识别器和记录器都需要这些图。怎样让它们独立运行，又能识别彼此发送的数据？
+2. **表示与假设**　把组件拆成节点，约定话题名称和消息类型。相机在话题上发布图像，两个消费者分别订阅，因此相机不用逐个调用它们。
+3. **方法如何运作**　常用的 DDS 中间件会发现通信端点并检查服务质量配置是否相容。匹配后，订阅端通过回调处理到达的图像，回调执行还要等调度。
+4. **动手验证**　练习　在仿真图像中加入序号，放慢记录器，分别记录两个订阅者收到的序号和处理时间。序号缺口与处理积压是两种不同现象。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>给定位节点和规划节点画一条消息边，写上位置、坐标系与采样时间。遮住坐标系后，接收端还能把同一对数字唯一地放到地图上吗？</p></div>
 
@@ -135,6 +149,16 @@ position 长度正确但含 NaN，能否只检查 shape？
 <summary>English reading guide</summary>
 
 **Read**　Trace a perception-to-decision message through the modular ROS 2 architecture and identify its producer and consumer.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A camera streams images to both a detector and a recorder. How can the components run independently and still interpret the same data?
+2. **Representation**　Represent components as nodes. Agree on a topic name and message type. The camera publishes images on the topic and each consumer subscribes, so the camera need not call them individually.
+3. **Method**　The commonly used DDS middleware discovers endpoints and checks quality-of-service compatibility. Once matched, received images trigger subscriber work whose callbacks still require scheduling.
+4. **Check it**　Exercise. Number simulated images and slow the recorder. Log the sequence and processing time at both subscribers. Gaps in received IDs and a growing processing backlog reveal different problems.
+
+</details>
 
 **Try**　Draw a message from a localization node to a planner. Include position, frame and measurement time. Hide the frame and ask whether the receiver can still place that pair of numbers uniquely on the map.
 

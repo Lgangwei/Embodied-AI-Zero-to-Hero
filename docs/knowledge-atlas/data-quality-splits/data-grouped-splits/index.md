@@ -22,7 +22,7 @@ hide:
 同一段演示相邻帧几乎相同，随机按帧切分会让测试集包含训练画面的近似副本。
 </div>
 
-[范式论文 · 2022 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-data-grouped-splits)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-data-grouped-splits)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ episode、泛化
 
 ## 2 · 跟着例子算一遍
 
-1. 教学数据有场景A两回合、场景B两回合，每回合100帧。
-2. 若目标是跨场景，训练使用A的200帧，测试使用B的200帧。
-3. 按帧随机各取200帧虽然数量相同，却不再测量未见场景泛化。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学数据有场景A两回合、场景B两回合，每回合100帧。<br><span class="step-why">先理清层级，一个场景包含两回合，一个回合再分成一百帧。相邻帧往往共享背景和动作。</span>
+2. 若目标是跨场景，训练使用A的200帧，测试使用B的200帧。<br><span class="step-why">先把整个场景划给一侧，再展开回合和帧。核对两边场景编号没有交集，才能检验跨场景表现。</span>
+3. 按帧随机各取200帧虽然数量相同，却不再测量未见场景泛化。<br><span class="step-why">若两边都含场景 A 的相邻帧，模型可能仅凭熟悉的背景就表现很好。帧数相等无法消除这种关联。</span>
+
+</div>
 
 </section>
 
@@ -131,11 +135,21 @@ episode、泛化
 
 <p class="field-code">PAPER　/　2022</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Leakage and the Reproducibility Crisis in ML-based Science ↗](https://arxiv.org/abs/2207.07048)
 
 **原文看哪里**　查找文中的泄漏分类，分别追踪样本相关性和预处理统计量如何让测试信息进入训练。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　先写下模型未来要面对什么新数据。若目标是泛化到未见对象，同一对象的重复观测分布在训练和测试两侧，就可能让分数过于乐观。
+2. **表示与假设**　追踪每条数据属于哪个对象、时间段或来源，再追踪预处理统计量使用了哪些样本。两条路径都可能把留出数据的信息带回训练。
+3. **方法如何运作**　按目标泛化单位先划分数据，再仅用训练部分拟合标准化和特征选择。验证集用于选择模型，最终测试集留到选择结束再评估。
+4. **动手验证**　练习 · 对机器人录像分别做随机逐帧划分和整段轨迹划分。固定模型，检查两边是否出现邻帧，并报告两种划分各自衡量的泛化能力。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>给场景 A、B 各分配两个回合编号。分别按帧和按场景切分，数一数有多少回合同时出现在两侧。</p></div>
 
@@ -145,6 +159,16 @@ episode、泛化
 <summary>English reading guide</summary>
 
 **Read**　Use the leakage taxonomy to trace two routes from test to training data, dependence among examples and shared preprocessing statistics.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Define what will be new at prediction time. If the goal is generalization to unseen entities, repeated observations of one entity across training and test can inflate scores.
+2. **Representation**　Trace each record to its entity, time period or source. Also trace which samples determine preprocessing statistics. Either path can leak information from held-out data.
+3. **Method**　Split by the intended generalization unit first. Fit scaling and feature selection on training data, select models on validation data and reserve the test set for final evaluation.
+4. **Check it**　Exercise · Compare a random frame split with a whole-trajectory split on robot video. Hold the model fixed, audit neighboring frames across splits and state which kind of generalization each test measures.
+
+</details>
 
 **Try**　Assign two episode IDs to each of scenes A and B. Split by frame and by scene, then count episode IDs on both sides.
 

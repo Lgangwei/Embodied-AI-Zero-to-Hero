@@ -21,9 +21,10 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 if __package__:
-    from . import reading_guide as reader
+    from . import reading_guide as reader, teaching_steps
 else:
     import reading_guide as reader
+    import teaching_steps
 
 ROOT = Path(__file__).resolve().parents[1]
 AUTHOR_DIR = ROOT / "curriculum/knowledge/atlas"
@@ -754,7 +755,7 @@ def complete_lesson(node: dict, atoms: list[dict], nodes: dict) -> str:
             "### 原理拆开看",
             "\n".join(f"{i + 1}. {step}" for i, step in enumerate(atom["mechanism"])),
             "### 手算或追踪一个例子",
-            "\n".join(f"{i + 1}. {step}" for i, step in enumerate(atom["worked_example"])),
+            teaching_steps.example(atom),
             "### 用图理解",
             picture(atom, page),
             "\n".join(f"- {step}" for step in atom["reading"]),
@@ -820,7 +821,7 @@ def atom_lesson(node: dict, atom: dict, siblings: list[dict], nodes: dict) -> st
         f"# {atom['title']}",
         f'<div class="study-lesson" data-study-id="{atom["id"]}" data-study-title="{html.escape(atom["title"], quote=True)}" data-study-chapter="{node["id"]}" data-study-position="{position + 1}" data-study-total="{len(siblings)}"></div>',
         f'<div class="study-lead" markdown="1">\n**{atom["english"]}**\n\n{atom["intuition"]}\n</div>',
-        f'[范式论文 · {reader.reference(atom)[0]["year"]} ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-{atom["id"]})',
+        f'[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-{atom["id"]})',
         '<a id="lesson-prerequisites"></a>',
         '<details class="study-prerequisites" markdown="1">\n<summary>先确认：这些前置知识我懂了吗？</summary>\n\n'
         + "、".join(atom["prerequisites"])
@@ -838,7 +839,7 @@ def atom_lesson(node: dict, atom: dict, siblings: list[dict], nodes: dict) -> st
         '<a id="lesson-example"></a>',
         section(
             "2 · 跟着例子算一遍",
-            "\n".join(f"{i + 1}. {s}" for i, s in enumerate(atom["worked_example"])),
+            teaching_steps.example(atom),
         ),
         '<a id="lesson-diagram"></a>',
         section(
@@ -921,6 +922,8 @@ def outputs(graph, atoms, counts) -> dict[Path, str]:
     nodes = {n["id"]: n for n in graph["nodes"]}
     if all(count >= 4 for count in counts.values()):
         reader.verify_coverage(graph, atoms)
+        teaching_steps.validate(atoms, {p["url"] for ch in reader.readings().values() for p in ch["papers"]}
+                               | {p["url"] for p in reader.applied().values()})
     grouped = {identifier: [a for a in atoms if a["node_id"] == identifier] for identifier in nodes}
     for identifier, group in grouped.items():
         if group:
@@ -938,7 +941,7 @@ def outputs(graph, atoms, counts) -> dict[Path, str]:
         "---\nhide:\n  - toc\n---",
         "# 选择现在要学的知识点",
         f"<!-- {GENERATED_MARKER} -->",
-        "[原知识体系](../knowledge-system/README_CN.md) · [基础课程](../foundations/00-roadmap.md) · [交互实验室](../learning-lab-cn.md) · [范式论文导读](../paper-guide.md)",
+        "[原知识体系](../knowledge-system/README_CN.md) · [基础课程](../foundations/00-roadmap.md) · [交互实验室](../learning-lab-cn.md) · [九个方向的动画课](../step-lab.md) · [课后论文导读](../paper-guide.md)",
         f"{len(nodes)} 章 · {len(atoms)} 个独立小节。每次只学一个概念：原理 → 算例 → 图 → 自测 → 读论文。也可以打开章节的完整讲义连续阅读。",
         "[第一次学？从 Python 开始](computing-python-numpy/index.md){ .md-button .md-button--primary } [先确定学习路线](../start-here-cn.md){ .md-button }",
         '<div class="study-filter" hidden><label for="study-find">搜索章节或关键词</label><input id="study-find" type="search" placeholder="例如：坐标、Transformer、摩擦" autocomplete="off"><p class="study-filter-status" role="status" aria-live="polite"></p></div>',

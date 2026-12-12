@@ -22,7 +22,7 @@ hide:
 自由空间里几毫米位置误差不起眼，碰到硬表面后却可能变成明显接触力。
 </div>
 
-[范式论文 · 2024 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-manipulation-compliance)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-manipulation-compliance)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学例：刚度k=1000 N/m，表面位置误差导致压缩δ=0.003 m。
-2. 接触力为1000×0.003=3 N；若刚度提高到5000 N/m，则为15 N。
-3. 位置误差相同，接触力放大5倍，说明接触任务不能只优化位置跟踪误差。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学例：刚度k=1000 N/m，表面位置误差导致压缩δ=0.003 m。<br><span class="step-why">把表面简化成线性弹簧。刚度按每米给出，所以要先把 3 mm 换成 0.003 m。</span>
+2. 接触力为1000×0.003=3 N；若刚度提高到5000 N/m，则为15 N。<br><span class="step-why">用 F=kδ 求力的大小。k 的单位 N/m 与位移的 m 相乘，长度单位约掉，剩下 N。</span>
+3. 位置误差相同，接触力放大5倍，说明接触任务不能只优化位置跟踪误差。<br><span class="step-why">把两次力相除，公共的 δ 约掉，得到 5000/1000=5。只有压缩量相同，这个比例才成立。</span>
+
+</div>
 
 </section>
 
@@ -137,11 +141,21 @@ hide:
 
 <p class="field-code">PAPER　/　2024</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Integrating and Evaluating Visuo-tactile Sensing with Haptic Feedback for Teleoperated Robot Manipulation ↗](https://arxiv.org/abs/2404.19585)
 
 **原文看哪里**　沿触觉传感器到操作者的反馈链，分清法向力、剪切力和滑移各描述哪种接触变化。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　遥操作夹爪夹起软物时，操作者仅看视频很难判断有没有压得太紧。装在指端的 GelSight 用相机记录软胶表面在接触时发生的形变。
+2. **表示与假设**　一种方法跟踪胶面标记点的移动，把位移强度汇总为力的近似指标。另一种用神经网络从触觉图像估计力向量，再取向量长度。
+3. **方法如何运作**　把力信号映射成手套振动强度，操作者据此调整夹持。单独的测试装置可控制沿表面的拉力，检查卸载后物体是否移位，帮助评估滑移。
+4. **动手验证**　练习 · 画出垂直压紧和沿面拉动两支箭头。若拉力已经增大但物体仍未滑动，解释为何剪切力、实际滑移和手套振动强度要分开记录。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>保持同一压入位移，将线性接触刚度加倍。预测法向力如何变化，再说明还需要什么观测才能识别滑移。</p></div>
 
@@ -151,6 +165,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Trace feedback from tactile sensing to the operator. Separate normal force, shear and slip in the evaluation.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　When remotely grasping a soft object, an operator may struggle to judge pressure from video alone. A fingertip GelSight camera records deformation of the contact gel.
+2. **Representation**　One approach tracks marker motion on the gel and aggregates displacement magnitudes as a proxy for force. Another estimates a force vector from tactile images with a network and takes its magnitude.
+3. **Method**　Map the force signal to glove vibration so the operator can adjust the grasp. A separate test rig applies tangential loading and checks for displacement after release to assess slip.
+4. **Check it**　Exercise. Draw arrows for normal compression and tangential pull. If the pull increases while the object remains still, explain why shear force, slip and vibration intensity need separate records.
+
+</details>
 
 **Try**　Double linear contact stiffness at the same indentation. Predict the normal force change and name the extra observation needed to detect slip.
 

@@ -22,7 +22,7 @@ hide:
 齿轮能让小电机输出更大关节力矩，却不能凭空创造更多机械功率。
 </div>
 
-[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-actuation-gear-power)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-actuation-gear-power)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学 N=10、η=0.8，电机 τm=0.2 N·m、ωm=100 rad/s。
-2. 得到 τj=1.6 N·m、ωj=10 rad/s。
-3. 输入功率 20 W，输出 16 W，损耗 4 W；力矩变大并不意味着输出功率变大。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学 N=10、η=0.8，电机 τm=0.2 N·m、ωm=100 rad/s。<br><span class="step-why">N 表示电机转十圈关节转一圈。η 表示正向传动中，有八成输入机械功率可传到关节。</span>
+2. 得到 τj=1.6 N·m、ωj=10 rad/s。<br><span class="step-why">先算理想关节力矩 10×0.2 = 2 N·m，再乘效率得 1.6。角速度则除以减速比，即 100/10。</span>
+3. 输入功率 20 W，输出 16 W，损耗 4 W；力矩变大并不意味着输出功率变大。<br><span class="step-why">分别把同一侧的力矩与角速度相乘，0.2×100 与 1.6×10 相差 4 W，输出与输入之比恰为 0.8。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　2017</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Proprioceptive Actuator Design in the MIT Cheetah: Impact Mitigation and High-Bandwidth Physical Interaction for Dynamic Legged Robots ↗](https://doi.org/10.1109/TRO.2016.2640183)
 
 **原文看哪里**　读低减速比设计的取舍，比较传动比对输出力矩、反射惯量、发热和反驱能力的影响。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　腿部触地时既要迅速调节力，又要减小冲击。设计者要在电机自身力矩、传动减速比和足端感受到的惯性之间取舍。
+2. **表示与假设**　设减速比 N 为电机速度除以关节速度。理想传动下，关节力矩是电机力矩的 N 倍。把电机动能改写到关节侧，转子惯量则乘上 N²。
+3. **方法如何运作**　用高力矩密度电机配较低减速比，减少反射惯量带来的阻碍。利用电流估计电机力矩，经传动和腿部几何关系分析足端力，仍需考虑摩擦与动态误差。
+4. **动手验证**　练习　同一转子把减速比从 10 降到 5，反射惯量降至原来的四分之一。若仍要相同理想关节力矩，电机力矩需翻倍，再检查这一变化对发热的影响。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>取效率 0.8、减速比 10，分别算输出力矩和转速，再乘回机械功率。若减速比加倍且效率不变，功率会变吗？</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Study the low-ratio design trade-off. Relate transmission ratio to output torque, reflected inertia, heating and backdrivability.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　At touchdown, a leg should regulate force quickly while limiting impact. The design trades motor torque, gear reduction and inertia felt at the foot.
+2. **Representation**　Define reduction N as motor speed divided by joint speed. An ideal transmission multiplies torque by N. Expressing rotor kinetic energy at the joint instead multiplies rotor inertia by N².
+3. **Method**　Pair a high-torque-density motor with modest reduction to limit reflected inertia. Estimate motor torque from current and relate it to foot force through transmission and leg geometry, accounting for friction and dynamic errors.
+4. **Check it**　Exercise. Reducing the ratio from 10 to 5 with the same rotor quarters reflected inertia. Maintaining ideal joint torque doubles required motor torque. Examine how that affects heating.
+
+</details>
 
 **Try**　With efficiency 0.8 and ratio 10, compute output torque and speed, then multiply them. Does power change if the ratio doubles at fixed efficiency?
 

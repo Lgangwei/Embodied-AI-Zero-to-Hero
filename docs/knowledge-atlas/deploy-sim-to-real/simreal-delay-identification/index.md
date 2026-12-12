@@ -22,7 +22,7 @@ hide:
 命令方向是对的，但到达时已经过时，也会使控制失效。
 </div>
 
-[范式论文 · 2018 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-simreal-delay-identification)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-simreal-delay-identification)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学离线采样周期10 ms，命令在样本3改变，响应从样本5开始变化。
-2. 两者相差2个采样间隔，名义延迟20 ms。
-3. 若时间戳存在±5 ms对齐误差，就不能把20 ms当无误差真值，更不能细分成未测量的网络与电机段。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学离线采样周期10 ms，命令在样本3改变，响应从样本5开始变化。<br><span class="step-why">在同一时间基准上给命令边沿、响应开始各画一条竖线。样本编号差表示间隔数。</span>
+2. 两者相差2个采样间隔，名义延迟20 ms。<br><span class="step-why">从 3 到 4、4 到 5 是两段，不能把三个端点当三个周期。2×10 ms 得到 20 ms。</span>
+3. 若时间戳存在±5 ms对齐误差，就不能把20 ms当无误差真值，更不能细分成未测量的网络与电机段。<br><span class="step-why">若 ±5 ms 指两路之间的相对对齐不确定度，仅此一项就会把延迟估计扩展到 15 至 25 ms。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　2018</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Sim-to-Real: Learning Agile Locomotion For Quadruped Robots ↗](https://arxiv.org/abs/1804.10332)
 
 **原文看哪里**　把系统辨识、执行器建模和时延模拟放在一边，把随机化、扰动训练放在另一边。分别找出它们试图缩小的误差。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　仿真学会的步态为何上机失效？把同一命令在仿真和真实记录中的关节响应按时间对齐。
+2. **表示与假设**　先辨识可测的物理参数，在模拟器中表示执行器响应和通信延迟，使标称模型接近记录。
+3. **方法如何运作**　对仍不确定的物理条件做随机化，并在扰动下训练策略。这样策略会遇到多个响应模型，减少对单一参数的依赖。
+4. **动手验证**　练习在未参与辨识的记录上比较两种模拟器的相位差。另用留出扰动评估策略，分别回答建模和控制是否改善。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>把指令与实测响应放在同一时间轴。若两者错开 3 个 10 ms 样本，先估计延迟，再检查幅值差。</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Separate system identification, actuator modeling and latency simulation from randomization and perturbation training. Match each to an error source.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Why might a gait fail in transfer? Align simulated and recorded joint responses to the same command in time.
+2. **Representation**　Identify measurable physical parameters and model actuator response and communication latency to better match recorded behaviour.
+3. **Method**　Randomize uncertain physical conditions and train under disturbances so that the policy experiences multiple response models.
+4. **Check it**　Exercise. Compare phase lag on held-out logs for two simulators. Evaluate policies under unseen disturbances separately to distinguish model fit from control performance.
+
+</details>
 
 **Try**　Align command and response. For an offset of three 10 ms samples, estimate delay before comparing amplitudes.
 

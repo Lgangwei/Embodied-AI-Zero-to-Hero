@@ -63,7 +63,7 @@
     "vectors": 7
   },
   "responsive_svg_files": 406,
-  "source_sha256": "be352d8754223c2ca375bd4af911f7878da98c16579953b7fa6389753d03e942",
+  "source_sha256": "46be1c1c1f6453ee1f26d38cbb340c8f1c4ef62914c8d40214e53ab7ad9ca8b9",
   "lessons": {
     "computing-python-numpy": "docs/knowledge-atlas/computing-python-numpy/index.md",
     "computing-software-contracts": "docs/knowledge-atlas/computing-software-contracts/index.md",

@@ -22,7 +22,7 @@ hide:
 测试集均值看似只是一个数，也会把未来分布信息提前透露给训练流程。
 </div>
 
-[范式论文 · 2022 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-data-train-only-normalization)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-data-train-only-normalization)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学训练位置为0和2 m，采用总体标准差得到μ=1 m、σ=1 m。
-2. 训练值映射成−1和1；测试位置4 m映射成3。
-3. 测试值超出训练归一化范围不是应重算μ的理由，而是分布差异信号。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学训练位置为0和2 m，采用总体标准差得到μ=1 m、σ=1 m。<br><span class="step-why">两项偏离均值分别为 −1 和 1。平方后平均得到 1，再开方得总体标准差，分母用样本总数 2。</span>
+2. 训练值映射成−1和1；测试位置4 m映射成3。<br><span class="step-why">每项都先减去训练均值，再除以训练标准差。测试位置 4 米比训练均值高出三个标准差。</span>
+3. 测试值超出训练归一化范围不是应重算μ的理由，而是分布差异信号。<br><span class="step-why">把测试值也纳入均值计算会改变训练样本的坐标，等于提前用测试分布调整了处理规则。</span>
+
+</div>
 
 </section>
 
@@ -133,11 +137,21 @@ x=zσ+μ=1.5 m，必须使用同一套μ和σ。
 
 <p class="field-code">PAPER　/　2022</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Leakage and the Reproducibility Crisis in ML-based Science ↗](https://arxiv.org/abs/2207.07048)
 
 **原文看哪里**　查找文中的泄漏分类，分别追踪样本相关性和预处理统计量如何让测试信息进入训练。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　先写下模型未来要面对什么新数据。若目标是泛化到未见对象，同一对象的重复观测分布在训练和测试两侧，就可能让分数过于乐观。
+2. **表示与假设**　追踪每条数据属于哪个对象、时间段或来源，再追踪预处理统计量使用了哪些样本。两条路径都可能把留出数据的信息带回训练。
+3. **方法如何运作**　按目标泛化单位先划分数据，再仅用训练部分拟合标准化和特征选择。验证集用于选择模型，最终测试集留到选择结束再评估。
+4. **动手验证**　练习 · 对机器人录像分别做随机逐帧划分和整段轨迹划分。固定模型，检查两边是否出现邻帧，并报告两种划分各自衡量的泛化能力。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>先用训练值 0、2 m 算均值和标准差，再混入一个极端测试值。比较同一训练样本在两种归一化下的位置。</p></div>
 
@@ -147,6 +161,16 @@ x=zσ+μ=1.5 m，必须使用同一套μ和σ。
 <summary>English reading guide</summary>
 
 **Read**　Use the leakage taxonomy to trace two routes from test to training data, dependence among examples and shared preprocessing statistics.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Define what will be new at prediction time. If the goal is generalization to unseen entities, repeated observations of one entity across training and test can inflate scores.
+2. **Representation**　Trace each record to its entity, time period or source. Also trace which samples determine preprocessing statistics. Either path can leak information from held-out data.
+3. **Method**　Split by the intended generalization unit first. Fit scaling and feature selection on training data, select models on validation data and reserve the test set for final evaluation.
+4. **Check it**　Exercise · Compare a random frame split with a whole-trajectory split on robot video. Hold the model fixed, audit neighboring frames across splits and state which kind of generalization each test measures.
+
+</details>
 
 **Try**　Fit scaling on 0 and 2 m, then include an extreme test value. Compare the normalized value of the same training sample.
 

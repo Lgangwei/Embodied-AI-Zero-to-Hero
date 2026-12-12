@@ -22,7 +22,7 @@ hide:
 用两个邻近位置估计 Jacobian 很方便，但点太远不够局部，太近又会相减丢精度。
 </div>
 
-[范式论文 · 1991 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-numerical-finite-difference-step)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-numerical-finite-difference-step)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学输入 x=1，真实导数为 2，分别取 h=0.1、0.01、0.001。
-2. 对应差分为 2.1、2.01、2.001。
-3. 误差依次为 0.1、0.01、0.001；这是忽略舍入时的趋势，不保证任意小 h 都更准。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学输入 x=1，真实导数为 2，分别取 h=0.1、0.01、0.001。<br><span class="step-why">先用解析导数 2x 在 x = 1 处得到 2，作为参照。再逐次缩小两个采样点间的距离 h。</span>
+2. 对应差分为 2.1、2.01、2.001。<br><span class="step-why">展开 (1+h)²−1 = 2h+h²，再除以 h 得 2+h。分别加上三个步长即可复算这些数。</span>
+3. 误差依次为 0.1、0.01、0.001；这是忽略舍入时的趋势，不保证任意小 h 都更准。<br><span class="step-why">用近似值减去 2，刚好剩 h。若 h 小到使 1+h 被舍入成 1，差分的分子反而会变为零。</span>
+
+</div>
 
 </section>
 
@@ -134,11 +138,21 @@ hide:
 
 <p class="field-code">PAPER　/　1991</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [What Every Computer Scientist Should Know About Floating-Point Arithmetic ↗](https://docs.oracle.com/cd/E19059-01/stud.10/819-0499/ncg_goldberg.html)
 
 **原文看哪里**　先读舍入误差，再看相消的例子，区分相减之前已丢失的有效位和相减后暴露出来的误差。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　两次测距十分接近，想通过相减求微小位移。浮点数只能存有限位有效数字，输入在相减前就可能已被舍入。
+2. **表示与假设**　看清有效数字与数量级的分工。同样的有效位数下，大数附近两个可表示数的间距，通常比小数附近更大。
+3. **方法如何运作**　相减抵消了前面相同的数字。原来相对大读数很小的舍入误差，此时可能占位移的大部分，即使相减本身精确也会如此。
+4. **动手验证**　练习　模拟十进制四位有效数字。1.2344 与 1.2341 都舍入到 1.234，差变为 0，原差为 0.0003。改用五位后重算。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>用前向差分估计 x² 在 1 处的导数。令 h 从 10⁻¹ 逐次缩小到 10⁻¹⁶，绘制绝对误差，解释最小步长为何可能偏离真值 2。</p></div>
 
@@ -148,6 +162,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Read the discussion of rounding, then the cancellation examples. Separate information lost before a subtraction from error exposed by that subtraction.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Subtract two close distance readings to obtain a small displacement. Floating-point storage has finite precision, so values may already be rounded before subtraction.
+2. **Representation**　Separate significant digits from the exponent. At fixed precision, adjacent representable values are generally farther apart at larger magnitudes.
+3. **Method**　Subtraction cancels common leading digits. Rounding errors tiny relative to the original readings can dominate the displacement, even when the subtraction itself is exact.
+4. **Check it**　Exercise. Simulate four significant decimal digits. Both 1.2344 and 1.2341 round to 1.234, producing zero instead of 0.0003. Repeat with five digits.
+
+</details>
 
 **Try**　Estimate the derivative of x² at 1 by forward differences. Sweep h from 10⁻¹ to 10⁻¹⁶ and plot absolute error. Why can the smallest step miss the true value 2?
 

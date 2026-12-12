@@ -22,7 +22,7 @@ hide:
 更多重复样本不一定补上关键失败状态，需要查看任务条件的覆盖。
 </div>
 
-[范式论文 · 2024 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-data-coverage-versus-count)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-data-coverage-versus-count)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学四类场景回合数为明亮正放90、明亮侧放8、暗光正放2、暗光侧放0。
-2. 总数100回合，但暗光侧放完全未覆盖。
-3. 再添加100个明亮正放回合会把总数翻倍，却仍保留同一个零覆盖单元。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学四类场景回合数为明亮正放90、明亮侧放8、暗光正放2、暗光侧放0。<br><span class="step-why">把亮度作为行、物体朝向作为列，形成四个格子。这样能检查两个条件的组合是否都曾出现。</span>
+2. 总数100回合，但暗光侧放完全未覆盖。<br><span class="step-why">暗光和侧放分别出现过，但它们的交叉格为空，单独统计任一条件都会掩盖这个缺口。</span>
+3. 再添加100个明亮正放回合会把总数翻倍，却仍保留同一个零覆盖单元。<br><span class="step-why">新增样本只把第一格从 90 改成 190，仍只有三个非空格。若要补齐组合，应优先采集暗光侧放。</span>
+
+</div>
 
 </section>
 
@@ -131,11 +135,21 @@ hide:
 
 <p class="field-code">PAPER　/　2024</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset ↗](https://arxiv.org/abs/2403.12945)
 
-**原文看哪里**　先读表 I 对场景的定义，再找固定 7,000 条轨迹、改变场景多样性的对照。比较采集量与覆盖面的作用。
+**原文看哪里**　先读表 I 对场景的定义，再找固定 7,362 条轨迹、改变场景多样性的对照。比较采集量与覆盖面的作用。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　额外示范如果提高了策略在陌生场景的表现，原因是数量增加，还是见过的场景更多？先固定附加轨迹总数，再改变采样方式。
+2. **表示与假设**　一组取示范最多的 20 个场景，共 7,362 条轨迹。另一组从更广的成功示范池中均匀随机抽取 7,362 条，得到更多场景。
+3. **方法如何运作**　两组都把各自的 DROID 子集与具体任务数据按一比一混合训练，在相同的分布外测试条件下评估。这样数据量与混合比例都保持一致。
+4. **动手验证**　对照图 10，场景更丰富的组平均表现更好。练习 · 检查物体种类和视角是否也随场景改变，解释为什么仍难把差异全部归因于场景数量。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>仿照等量数据对照，固定 100 回合预算。分别列出重复常见光照和补齐暗光侧放两种采样表，检查空单元格。</p></div>
 
@@ -144,7 +158,17 @@ hide:
 <details class="paper-english" markdown="block">
 <summary>English reading guide</summary>
 
-**Read**　Read the definition of a scene in Table I, then find the comparison that holds trajectory count at 7,000 while varying scene diversity.
+**Read**　Read the definition of a scene in Table I, then find the comparison that holds trajectory count at 7,362 while varying scene diversity.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　If extra demonstrations help in unfamiliar scenes, does the gain come from data volume or scene coverage? Hold the number of extra trajectories fixed and vary sampling.
+2. **Representation**　One subset contains 7,362 trajectories from the 20 most demonstrated scenes. The other uniformly samples 7,362 successful demonstrations from a broader pool, covering more scenes.
+3. **Method**　Co-train each DROID subset with task-specific data in a 50/50 mixture and evaluate under the same out-of-distribution conditions. Both dataset size and mixing ratio stay fixed.
+4. **Check it**　Fig. 10 reports better average performance with wider scene coverage. Exercise · Check whether objects and viewpoints also vary with scene selection and discuss the remaining confounds.
+
+</details>
 
 **Try**　Hold the budget at 100 episodes. Compare repeating common lighting with covering dim side poses. Count empty cells in both tables.
 

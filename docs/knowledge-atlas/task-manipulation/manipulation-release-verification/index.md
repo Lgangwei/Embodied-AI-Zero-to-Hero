@@ -22,7 +22,7 @@ hide:
 手移动到盒子上方但仍夹着物体，不叫完成放置。
 </div>
 
-[范式论文 · 2021 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-manipulation-release-verification)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-manipulation-release-verification)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学例：目标x区间[0.4,0.6] m，物体在x=0.5，但夹爪仍持有。
-2. 区域条件为1，释放条件为0；两者逻辑与为0，不能宣布成功。
-3. 释放后物体停在0.52 m且按协议保持1 s，才满足本例的放置检查。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学例：目标x区间[0.4,0.6] m，物体在x=0.5，但夹爪仍持有。<br><span class="step-why">把任务拆成两个可观测条件。物体进入区域后再检查它是否脱离夹爪，避免把经过目标算成放置。</span>
+2. 区域条件为1，释放条件为0；两者逻辑与为0，不能宣布成功。<br><span class="step-why">把满足写成 1，未满足写成 0。逻辑与要求所有条件都成立，这里等价于 1×0。</span>
+3. 释放后物体停在0.52 m且按协议保持1 s，才满足本例的放置检查。<br><span class="step-why">从释放时开始计时，连续检查位置是否在区间内。只在第 1 秒拍一张照片无法证明期间始终满足。</span>
+
+</div>
 
 </section>
 
@@ -131,11 +135,21 @@ hide:
 
 <p class="field-code">PAPER　/　2021</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [What Matters in Learning from Offline Human Demonstrations for Robot Manipulation ↗](https://arxiv.org/abs/2108.03298)
 
 **原文看哪里**　从多阶段操作任务中挑一次放置，区分示范质量、训练目标与整回合成功条件。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　机器人能照着离线录像学会抓物体吗？先把一次完整示范按时间排好，每一步都有机器人看到的观测和操作者给出的动作。
+2. **表示与假设**　用行为克隆作例子。把当前图像和机器人状态交给策略，示范动作是训练标签。若一张图看不出手在靠近还是撤回，可以让循环网络保留前几步的信息。
+3. **方法如何运作**　保存训练中不同时间的模型。先在留出的示范上算动作预测损失，再让各模型闭环执行，观察小偏差累积后能否完成任务。
+4. **动手验证**　练习 · 甲的验证损失为 0.02，抓取成功 6/10。乙为 0.03，成功 8/10。按两种标准各选一次模型，再用独立回合复测选中的模型，避免把选模成绩当成最终成绩。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>将任务拆成到达、释放、物体静止。构造末端已到位但物体滚走的轨迹，给出该回合的判定。</p></div>
 
@@ -145,6 +159,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Choose a placement in a multistage task. Separate demonstration quality, training objective and episode success.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Can a robot learn to grasp from recorded demonstrations? In each episode, pair what the robot sensed at each step with the action the operator took.
+2. **Representation**　Take behavior cloning. The policy receives images and robot state, with demonstrated actions as labels. A recurrent network can keep recent history to distinguish approaching an object from withdrawing.
+3. **Method**　Save policies at several training checkpoints. Measure action loss on held-out demonstrations, then roll out each policy to see whether it finishes the task as its own errors accumulate.
+4. **Check it**　Exercise. A has loss 0.02 and 6 successes in 10 attempts. B has 0.03 and 8 in 10. Select by each criterion, then estimate performance on fresh episodes to keep selection separate from testing.
+
+</details>
 
 **Try**　Split placement into arrival, release and settling. Score an episode where the gripper arrives but the object rolls away.
 

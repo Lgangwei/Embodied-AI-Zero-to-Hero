@@ -22,7 +22,7 @@ hide:
 传感器没看见墙，不等于已证明那里没有墙。
 </div>
 
-[范式论文 · 2019 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-navigation-occupancy-unknown)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-navigation-occupancy-unknown)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学3×3地图用0表示空闲、1表示障碍、−1表示未知，中央格为1，右列未知。
-2. 起点在左下；沿上方到右上会进入未知格，而不是一条已确认无障碍路线。
-3. 若协议不允许未知，则该路线暂不可采用；需重新观测或选择已知区域。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学3×3地图用0表示空闲、1表示障碍、−1表示未知，中央格为1，右列未知。<br><span class="step-why">把地图逐格标成已知空闲、已知占据和未知。−1 是状态编码，不能用数值大小推断它最容易通过。</span>
+2. 起点在左下；沿上方到右上会进入未知格，而不是一条已确认无障碍路线。<br><span class="step-why">从左下往上，再沿顶行向右。即使绕开中央障碍，终点所在的右列仍没有可通行证据。</span>
+3. 若协议不允许未知，则该路线暂不可采用；需重新观测或选择已知区域。<br><span class="step-why">在禁止经过未知格的规则下，搜索只能扩展到值为 0 的格。新增观测把未知更新为空闲后才能重算路径。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　2019</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Efficient Dense Frontier Detection for 2D Graph SLAM Based on Occupancy Grid Submaps ↗](https://arxiv.org/abs/1902.11061)
 
 **原文看哪里**　看已观测区域与未知区域之间如何形成探索边界。对照回环优化前后，判断子图位姿改变时哪些边界仍有效。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　移动机器人要知道哪里值得继续探索。地图由多张各自带位姿的占据栅格子图组成，探索边界位于已知可通行区域与未知区域的交界处。
+2. **表示与假设**　在仍接收新观测的子图中寻找局部候选，把位置保存在子图坐标系中。已经完成的子图可复用局部检测结果，减少整幅地图反复扫描。
+3. **方法如何运作**　用子图位姿把候选投到其他重叠子图。若另一张子图已观测到该位置，就从全局边界中排除。回环优化会移动子图，因此要按更新后的相对位置重新检查。
+4. **动手验证**　练习 · 在两张透明方格纸上各画一片已知区域。移动第二张纸盖住第一张的两个候选点，数一数全局还剩哪些边界，再解释为何第一张纸的局部记录可以不变。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>画一张三色小栅格。只标出与未知区相邻的已知空闲格，再解释把未知格填为空闲格后边界为何消失。</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Inspect the frontier between explored and unknown cells. Compare submap poses and frontier validity before and after loop closure.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A mobile robot needs to know where exploration could reveal new space. Its map consists of occupancy submaps with their own poses. Frontiers mark the boundary of known free and unknown space.
+2. **Representation**　Find local candidates in submaps receiving new observations and keep positions in submap coordinates. Reuse local results for finished submaps to avoid rescanning the entire map.
+3. **Method**　Transform candidates into overlapping submaps. Exclude a candidate from the global frontier if another submap already observes that location. Loop closure moves submaps, so repeat the checks with the new relative poses.
+4. **Check it**　Exercise. Draw known regions on two transparent grids. Slide the second over two candidates from the first. Count the remaining global frontiers and explain why the first grid’s local records can stay unchanged.
+
+</details>
 
 **Try**　Draw a three-state grid. Mark known free cells adjacent to unknown space. Explain why relabeling unknown cells as free erases frontiers.
 

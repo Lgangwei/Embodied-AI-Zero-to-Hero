@@ -22,7 +22,7 @@ hide:
 相似名称不代表相同能力：预测未来的模块未必会输出机器人动作。
 </div>
 
-[范式论文 · 2023 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-world-wam-contract)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-world-wam-contract)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学接口例：模型A输入状态和候选动作[0.1,0.1] m，输出两个预测位置。
-2. 模型B输入观测与指令，输出2帧未来图像及2个7维动作，共14个动作标量。
-3. A不能仅凭未来图像直接发命令；B虽然有14个数，仍需解码与执行门禁。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学接口例：模型A输入状态和候选动作[0.1,0.1] m，输出两个预测位置。<br><span class="step-why">先画输入箭头。动作序列已由外部给定，模型 A 回答的是沿着这组动作走，位置会怎样变化。</span>
+2. 模型B输入观测与指令，输出2帧未来图像及2个7维动作，共14个动作标量。<br><span class="step-why">B 把动作也放在输出端。两个时间步各有七个动作分量，所以只算动作就占 2×7 个数，图像另计。</span>
+3. A 输出预测位置，仍需由规划器或策略选出动作。B 虽然给出 14 个数，仍要解码并检查执行条件。<br><span class="step-why">A 需要外部模块比较候选并选动作。B 还要逐维核对单位、坐标系和时序，才能知道这些数表示什么。</span>
+
+</div>
 
 </section>
 
@@ -121,11 +125,21 @@ hide:
 
 <p class="field-code">PAPER　/　2023</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Unleashing Large-Scale Video Generative Pre-training for Visual Robot Manipulation ↗](https://arxiv.org/abs/2312.13139)
 
 **原文看哪里**　对照 GR-1 的语言、历史图像与机器人状态输入，分别找到未来图像和动作两个预测输出。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　带说明的人类视频能展示物体怎样变化，却没有机器人的关节指令。GR-1 先利用视频学预测，再用机器人示范把视觉变化与动作联系起来。
+2. **表示与假设**　预训练把文字和历史图像编码为向量，由 Transformer 根据过去预测未来画面。将预测图块拼回图像，与真实未来帧逐像素比较，得到训练信号。
+3. **方法如何运作**　微调时加入机器人状态，保留图像预测并增加动作输出。连续的机械臂动作按数值偏差训练，夹爪开合按二分类训练。执行时可以直接读动作，无需事先获得真实未来帧。
+4. **动手验证**　练习 · 在一段合爪视频的接触前暂停，写出当下可见的画面和机器人状态。把下一帧与记录的合爪命令分别对到两个输出，检查是否误把未来帧当输入。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>为 GR-1 和接收候选动作的预测模型各画一张输入输出图，标出动作在哪一端出现，谁能直接给出下一条命令。</p></div>
 
@@ -135,6 +149,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Match the language, image history and robot-state inputs of GR-1 to its future-image and action predictions.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Captioned human videos show how objects change but lack robot commands. GR-1 first learns to predict video, then uses robot demonstrations to connect those changes to actions.
+2. **Representation**　During pretraining, encode text and earlier images into vectors. A Transformer predicts a future view from the past. Reassemble the predicted patches and compare pixels with the recorded future frame for supervision.
+3. **Method**　Fine-tuning adds robot state and action prediction alongside video prediction. Train continuous arm commands with a regression loss and gripper closure with binary classification. Execution reads actions without access to real future frames.
+4. **Check it**　Exercise. Pause a grasp video just before contact and list the visible history and robot state. Match the next frame and logged closure command to their respective outputs. Check for accidental use of future frames as input.
+
+</details>
 
 **Try**　Diagram GR-1 and a predictor conditioned on candidate actions. Mark whether actions enter or leave each model and which can issue the next command.
 

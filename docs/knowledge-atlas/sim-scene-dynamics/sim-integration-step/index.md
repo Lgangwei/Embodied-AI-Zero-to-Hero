@@ -22,7 +22,7 @@ hide:
 仿真不是每帧重新猜位置，而是用当前状态和动力学推进；推进方法会产生数值误差。
 </div>
 
-[范式论文 · 2015 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-sim-integration-step)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-sim-integration-step)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学输入x=0、v=0、a=2 m/s²、Δt=0.1 s。
-2. 显式Euler得到x=0、v=0.2；半隐式Euler得到x=0.02 m、v=0.2。
-3. 连续解析位置是0.5×2×0.1²=0.01 m；两种离散方法分别落在两侧。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学输入x=0、v=0、a=2 m/s²、Δt=0.1 s。<br><span class="step-why">先标出这是第一个时间步开始时的位置和速度。两种方法使用相同的加速度与步长，便于对照。</span>
+2. 显式Euler得到x=0、v=0.2；半隐式Euler得到x=0.02 m、v=0.2。<br><span class="step-why">速度都增加 2 × 0.1。更新位置时显式法用旧速度 0，半隐式法用新速度 0.2。</span>
+3. 连续解析位置是0.5×2×0.1²=0.01 m；两种离散方法分别落在两侧。<br><span class="step-why">匀加速这段时间的平均速度为 (0 + 0.2) ÷ 2。乘步长后得到解析位移，正好位于两个近似值中间。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　2015</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Simulation tools for model-based robotics: Comparison of Bullet, Havok, MuJoCo, ODE and PhysX ↗](https://doi.org/10.1109/ICRA.2015.7139807)
 
 **原文看哪里**　对照不同步长下的速度与一致性曲线，比较自由运动和抓取接触在误差来源上的差异。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　比较多个物理引擎时，步长不同会同时改变计算开销和误差。先固定任务、模型和初态，再把每个引擎的步长作为可调变量。
+2. **表示与假设**　每个引擎先以很小步长产生自己的参考轨迹。从这条轨迹上选多个起点，用相同状态启动更大步长的短时仿真。
+3. **方法如何运作**　对齐同一物理时刻，计算短段末状态对参考值的偏差并汇总。短段重启减少早期误差不断放大的影响，再把一致性误差和运行速度画在一起。
+4. **动手验证**　练习 · 固定相同的误差预算，分别在自由运动和抓取曲线上读出可达到的速度。判断排名是否改变，并说明为何还需要实测轨迹验证真实性。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>以恒加速度 2 m/s² 从静止出发，在同一 0.1 s 内比较一次大步与两次半步的显式欧拉位置，再对照解析解 0.01 m。</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Compare speed and consistency across time steps. Contrast error sources in free motion with those in grasping contact.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Changing a physics engine’s time step affects both cost and error. Fix a task, model and initial state, then vary the step size for each engine.
+2. **Representation**　Each engine first produces its own fine-step reference trajectory. Select several states along it and launch short, coarser simulations from those same states.
+3. **Method**　Compare each short segment’s final state with the reference at the same physical time and average the discrepancies. Restarts limit error propagation. Plot consistency error against speed.
+4. **Check it**　Exercise · At a fixed error budget, read off speeds on the free-motion and grasping curves. Check whether rankings change and explain why physical fidelity still needs measurements.
+
+</details>
 
 **Try**　Start at rest with constant acceleration 2 m/s². Compare one explicit Euler step and two half steps over 0.1 s against the exact displacement of 0.01 m.
 

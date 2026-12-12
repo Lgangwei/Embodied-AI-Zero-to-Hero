@@ -22,7 +22,7 @@ hide:
 正对相机放一个不透明方块。深度图告诉你每个像素沿视线最先碰到哪里。把这些位置放回三维空间，就得到可见表面的点云。
 </div>
 
-[范式论文 · 2016 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-sensor-point-cloud)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-sensor-point-cloud)
 
 <a id="lesson-prerequisites"></a>
 
@@ -56,10 +56,14 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 方块边长 0.10 m，近面 Z=0.50 m，远面 Z=0.60 m，X、Y 都从 −0.05 到 +0.05 m。设 fx=fy=500 px，主点为 (320,240) px。
-2. 在近面取三列 u=270、320、370 和三行 v=190、240、290。每个交点都取 Z=0.50 m，共得到 3×3=9 个采样点。
-3. 左上角 (270,190) 的 X=(270−320)×0.50/500=−0.05 m，Y=(190−240)×0.50/500=−0.05 m。中心点是 (0,0,0.50) m。
-4. 相邻两列相差 50 px，横向间距是 50×0.50/500=0.05 m。跨两格正好是方块的边长 0.10 m。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 方块边长 0.10 m，近面 Z=0.50 m，远面 Z=0.60 m，X、Y 都从 −0.05 到 +0.05 m。设 fx=fy=500 px，主点为 (320,240) px。<br><span class="step-why">从近面中心向两边各走半条边就是两个边界。深度用米，焦距和像素偏移则要统一用像素。</span>
+2. 在近面取三列 u=270、320、370 和三行 v=190、240、290。每个交点都取 Z=0.50 m，共得到 3×3=9 个采样点。<br><span class="step-why">由 500 × 0.05 ÷ 0.50 得每侧偏移 50 像素，主点加减这个偏移正好给出三行三列。</span>
+3. 左上角 (270,190) 的 X=(270−320)×0.50/500=−0.05 m，Y=(190−240)×0.50/500=−0.05 m。中心点是 (0,0,0.50) m。<br><span class="step-why">左上角相对主点向左、向上各偏 50 像素。由于相机轴朝右、朝下，这两个偏移都带负号。</span>
+4. 相邻两列相差 50 px，横向间距是 50×0.50/500=0.05 m。跨两格正好是方块的边长 0.10 m。<br><span class="step-why">三列样本只有两个间隔。用最右与最左的 X 坐标相减，可以独立核对反投影的尺度。</span>
+
+</div>
 
 </section>
 
@@ -153,11 +157,21 @@ hide:
 
 <p class="field-code">PAPER　/　2016</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [PointNet: Deep Learning on Point Sets for 3D Classification and Segmentation ↗](https://arxiv.org/abs/1612.00593)
 
 **原文看哪里**　沿图 2 的分类分支，先看每个点如何经过共享网络，再看每个特征通道如何跨点取最大值。找出行序信息在哪一步消失。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　同一批三维点换个存储顺序，物体类别应该保持不变。把 N 个点写成 N 行，每行只有一个点的 X、Y、Z 坐标。
+2. **表示与假设**　沿分类分支，每个点都经过同一组网络权重，得到一行特征。调换输入行，特征行也跟着调换。
+3. **方法如何运作**　每列单独跨所有点取最大值，得到定长的全局向量，再把它送入分类器。哪个点提供最大值可以因列而异。
+4. **动手验证**　算例 · 两行特征分别为 (2,5) 和 (4,1)，汇总得到 (4,5)。交换两行再算一次，随后删掉第二个原始点，比较两种改动。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>用 X 和 Y 两列代替学习特征，分别对九个点取最大值。打乱行序后重算，再删掉最右一列的三个点重算。哪次操作改变了结果？</p></div>
 
@@ -167,6 +181,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Follow the classification branch in Figure 2. Trace the shared network applied to each point and the maximum taken across points per channel. Where does row order disappear?
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Reordering a point cloud should preserve its object class. Start with N rows, each containing one point’s X, Y and Z coordinates.
+2. **Representation**　On the classification branch the same learned weights map each point to a feature row. Permuting points permutes these rows.
+3. **Method**　Take the maximum over points in each column. The classifier reads the resulting fixed-length vector. Different points can supply different maxima.
+4. **Check it**　Example · Rows (2,5) and (4,1) pool to (4,5). Recompute after swapping rows, then after removing the original second point. Compare the two changes.
+
+</details>
 
 **Try**　Use X and Y as two toy feature channels. Take the maximum of each over all nine points. Repeat after shuffling the rows, then after removing the three rightmost points. Which operation changes the result?
 

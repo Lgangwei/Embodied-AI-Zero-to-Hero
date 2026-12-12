@@ -22,7 +22,7 @@ hide:
 有时不是机械臂规划得不够聪明，而是必须先搬开挡路物体。
 </div>
 
-[范式论文 · 2020 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-tamp-blocker-reordering)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-tamp-blocker-reordering)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学例：目标A在盒内，物体B挡住唯一开口；直接抓A的可行标志为0。
-2. 选择空位C，将B放到C后重新检查，抓A可行标志变成1。
-3. 计划由抓A变成搬B到C→抓A；是否真的可行仍由两段轨迹验证。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学例：目标A在盒内，物体B挡住唯一开口；直接抓A的可行标志为0。<br><span class="step-why">先找直接抓取所缺的条件。唯一入口被占住，继续微调抓 A 的手型无法让入口自动腾空。</span>
+2. 选择空位C，将B放到C后重新检查，抓A可行标志变成1。<br><span class="step-why">选 C 时既要让 B 能放得下，又要避免它再次挡住入口。移动后用新场景重新检查通路。</span>
+3. 计划由抓A变成搬B到C→抓A；是否真的可行仍由两段轨迹验证。<br><span class="step-why">前一段改变了场景和机械臂位置。第二段路径应从搬完 B 的状态出发，不能沿用原始场景。</span>
+
+</div>
 
 </section>
 
@@ -121,11 +125,21 @@ hide:
 
 <p class="field-code">PAPER　/　2020</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [PDDLStream: Integrating Symbolic Planners and Blackbox Samplers via Optimistic Adaptive Planning ↗](https://ojs.aaai.org/index.php/ICAPS/article/view/6739)
 
 **原文看哪里**　从抓取任务找一条符号动作，再找到为它提供具体姿态或轨迹的采样器。看规划器怎样利用采样得到的事实。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　“拿起杯子再放到托盘”能写成离散步骤，但每次抓取还需要连续的手腕姿态和可行路径。PDDLStream 要把这两类决策连起来。
+2. **表示与假设**　把生成抓姿、求逆运动学、查路径等过程包装成采样器。给定物体或姿态后，每个采样器可返回具体结果，并声明这些结果满足哪些条件。
+3. **方法如何运作**　乐观规划先用占位结果构造候选方案，再优先调用这条方案需要的采样器。成功就把真实结果和事实加入规划，失败则继续采样或寻找其他方案。
+4. **动手验证**　练习 · 候选抓姿甲可握住杯柄，但手腕到不了。划掉依赖该逆解的方案，换一个抓姿后重查手腕可达性、接近路径和放置路径，记录哪个条件仍缺证据。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>设杯子被盒子挡住。对比直接抓杯与先移盒两条计划，标出是哪一次几何检查迫使顺序变化。</p></div>
 
@@ -135,6 +149,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Pair a symbolic pick action with a sampler that supplies a pose or trajectory. Trace how the planner uses a certified fact.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　“Pick up the cup and place it on the tray” is a discrete plan, yet each grasp requires a continuous wrist pose and a feasible path. PDDLStream connects the two decisions.
+2. **Representation**　Wrap grasp generation, inverse kinematics and path queries as streams. Given objects or poses, a stream can return concrete outputs together with facts certifying what they satisfy.
+3. **Method**　Optimistic planning first uses hypothetical outputs to construct a candidate plan. It then prioritizes the streams needed by that plan. Successful evaluations add concrete results and facts. Failures prompt more sampling or a different plan.
+4. **Check it**　Exercise. Grasp A fits the handle, but the wrist cannot reach it. Discard that candidate solution. Try another grasp and check reachability, approach and placement paths. Identify any conditions still lacking evidence.
+
+</details>
 
 **Try**　A box blocks the cup. Compare a direct pick with moving the box first and mark the geometric check that changes the order.
 

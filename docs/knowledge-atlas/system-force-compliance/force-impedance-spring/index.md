@@ -22,7 +22,7 @@ hide:
 接触时不应只追求位置绝对不动；阻抗规定被推开后以怎样的力响应。
 </div>
 
-[范式论文 · 1985 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-force-impedance-spring)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-force-impedance-spring)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学输入K=100 N/m，B=0，偏离0.01、0.02、0.03 m。
-2. 代入得到恢复力−1、−2、−3 N。
-3. 相同0.02 m偏离若K减半，恢复力为−1 N；这说明柔顺程度改变而非定位精度得到保证。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学输入K=100 N/m，B=0，偏离0.01、0.02、0.03 m。<br><span class="step-why">刚度表示每偏离一米产生多少牛顿的弹簧力，阻尼设为零可以单独观察偏移对力的影响。</span>
+2. 代入得到恢复力−1、−2、−3 N。<br><span class="step-why">以 0.02 米为例，100 × 0.02 得 2 牛顿。恢复力把手往平衡点拉，所以取负号。</span>
+3. 相同0.02 m偏离若K减半，恢复力为−1 N；这说明柔顺程度改变而非定位精度得到保证。<br><span class="step-why">保持偏移量不变才能单独比较刚度。新刚度 50 乘 0.02 得 1 牛顿，回拉作用减弱。</span>
+
+</div>
 
 </section>
 
@@ -137,11 +141,21 @@ e=0而v=0.1 m/s、B=10 N·s/m时，恢复力一定为零吗？
 
 <p class="field-code">PAPER　/　1985</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Impedance Control: An Approach to Manipulation: Part I—Theory ↗](https://doi.org/10.1115/1.3140702)
 
 **原文看哪里**　把手和物体看成两个耦合系统，沿力与运动两种输入输出关系区分阻抗和导纳。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　机器人推门时，手和门在接触处相互施力。门铰链的阻力一变，手的运动也会变，因此要描述两者相连后的动态关系。
+2. **表示与假设**　固定正方向后，阻抗描述运动引起的力响应，导纳描述施加力引起的运动响应。画信号箭头时把输入与输出分清。
+3. **方法如何运作**　用一维虚拟弹簧、阻尼器和质量块说明目标关系。外力等于质量乘偏移加速度、阻尼乘偏移速度和刚度乘位置偏移三项之和。
+4. **动手验证**　算例 · 静止平衡时前两项为零，刚度 200 N/m、外力 2 N 对应偏移 0.01 m。把刚度减半，保持外力不变，重新算出偏移。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>把刚度从 100 提高到 200 N/m，保持位置偏差 0.02 m 且速度为零。算出两次恢复力的大小，并画箭头说明方向。</p></div>
 
@@ -151,6 +165,16 @@ e=0而v=0.1 m/s、B=10 N·s/m时，恢复力一定为零吗？
 <summary>English reading guide</summary>
 
 **Read**　Draw hand and object as coupled systems. Distinguish impedance from admittance by tracing the force and motion input-output directions.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A robot hand and a door exchange forces at contact. Changing hinge resistance changes hand motion, so their coupled dynamics matter.
+2. **Representation**　Choose a positive direction. Impedance maps imposed motion to force response, while admittance maps applied force to motion response. Label the input and output arrows.
+3. **Method**　Illustrate a target relation with a virtual mass, damper and spring. External force equals mass times deviation acceleration plus damping times deviation velocity plus stiffness times displacement from equilibrium.
+4. **Check it**　Example · At rest the first two terms vanish. With stiffness 200 N/m and force 2 N, displacement is 0.01 m. Halve stiffness at fixed force and recompute.
+
+</details>
 
 **Try**　Raise stiffness from 100 to 200 N/m at a fixed 0.02 m displacement and zero speed. Compute the restoring force magnitudes and draw their directions.
 

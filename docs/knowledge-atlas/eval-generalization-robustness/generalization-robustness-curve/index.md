@@ -22,7 +22,7 @@ hide:
 只说“加噪声也成功”缺少噪声大小、失败阈值和基线。
 </div>
 
-[范式论文 · 2024 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-generalization-robustness-curve)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-generalization-robustness-curve)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学每档10回合，延迟0、50、100 ms时成功分别9、8、4次。
-2. 成功率为90%、80%、40%，最大下降出现在50到100 ms之间，下降40个百分点。
-3. 这提示应调查该区间，但每档10回合仍有较大统计不确定性，不能宣称精确临界值。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学每档10回合，延迟0、50、100 ms时成功分别9、8、4次。<br><span class="step-why">横轴是人为设置的延迟，纵轴是相同任务定义下的成功率。各档都要把失败保留在分母里。</span>
+2. 成功率为90%、80%、40%，最大下降出现在50到100 ms之间，下降40个百分点。<br><span class="step-why">计算相邻点的差，前一段是 90−80=10，后一段是 80−40=40。这里比较的是百分点。</span>
+3. 这提示应调查该区间，但每档10回合仍有较大统计不确定性，不能宣称精确临界值。<br><span class="step-why">最陡的一段只把问题定位到一个区间。可在 75 ms 加测并增加独立回合，检查下降是否稳定。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　2024</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [THE COLOSSEUM: A Benchmark for Evaluating Generalization for Robotic Manipulation ↗](https://arxiv.org/abs/2402.08191)
 
 **原文看哪里**　从环境扰动轴中选一个，跟踪标准场景和扰动场景如何配对，再读不同任务的性能变化。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　抓取策略换了背景就失败，问题出在物体、照明还是相机？先固定任务定义与成功判据。
+2. **表示与假设**　把环境变化拆成可控扰动轴，保留基准场景。单轴测试一次只改变一个因素，便于定位敏感条件。
+3. **方法如何运作**　在基准、单项扰动和组合变化下评估同一策略。按任务保留成功次数与总尝试数，再比较性能降幅。
+4. **动手验证**　练习中基准 18/20、换光照 12/20，下降 30 个百分点。加上颜色变化再测，检查单因素结果能否解释组合失败。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>挑一个连续扰动量，固定任务和起点，按四档强度画出成功率与每档回合数。哪里开始明显下降？</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Choose a variation axis. Trace how standard and perturbed scenes are compared and inspect the differences across tasks.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　If grasping fails after a scene change, is the object, light or camera responsible? Fix the task and success rule.
+2. **Representation**　Define a reference scene and controllable perturbation axes. Change one axis at a time to isolate sensitivity.
+3. **Method**　Run the same policy under reference, single and combined variations. Keep successes and trial counts per task before comparing drops.
+4. **Check it**　Exercise. A drop from 18/20 to 12/20 under new lighting is 30 percentage points. Add a colour shift to test whether individual effects explain combined failures.
+
+</details>
 
 **Try**　Pick one continuous variation and fix tasks and initial states. Plot successes and denominators over four levels. Where does performance drop?
 

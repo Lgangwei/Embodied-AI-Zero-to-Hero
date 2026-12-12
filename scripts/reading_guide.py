@@ -8,6 +8,11 @@ from html import escape
 from pathlib import Path
 from urllib.parse import quote, urlsplit
 
+if __package__:
+    from .teaching_steps import method
+else:
+    from teaching_steps import method
+
 ROOT = Path(__file__).resolve().parents[1]
 KNOWLEDGE = ROOT / "curriculum/knowledge"
 YEAR_NOTE = (
@@ -84,13 +89,15 @@ def card(atom, *, compact=False):
         '<a id="lesson-paper"></a>',
         '<section class="field-paper" markdown="block">',
         f'<p class="field-code">PAPER　/　{p["year"]}</p>',
-        "## 6 · 带着问题读论文",
+        "## 6 · 课后延伸，原理在论文里怎样用",
         primary(p),
         f'**原文看哪里**　{escape(p["focus"][0])}',
+        method(p, 0),
         f'<div class="field-task"><b>迁移练习</b><p>{escape(task[0])}</p></div>',
         f'**结论边界**　{escape(p["boundary"][0])}',
         '<details class="paper-english" markdown="block">\n<summary>English reading guide</summary>',
         f'**Read**　{escape(p["focus"][1])}',
+        method(p, 1),
         f'**Try**　{escape(task[1])}',
         f'**Scope**　{escape(p["boundary"][1])}',
         "</details>",
@@ -138,7 +145,7 @@ def localize(p, lang):
                 focus=p["focus"][lang], boundary=p["boundary"][lang])
 
 
-def map_data(branches, zh):
+def map_data(branches, zh, atoms=None):
     """Enrich only the matching nodes. No client requests for individual lesson pages."""
     lang, chapters = int(not zh), readings()
     catalog = {}
@@ -152,6 +159,8 @@ def map_data(branches, zh):
             entry = catalog[key] = dict(
                 name=node["title"], papers=[localize(p, lang) for p in chapter["papers"]], topics=[]
             )
+            if atoms and zh:
+                entry["introductions"] = {key: atoms[key]["intuition"] for key in chapter["links"]}
             for child in node["children"]:
                 atom = child["path"].split("/")[2]
                 index, *task = chapter["links"][atom]
@@ -196,6 +205,8 @@ def guide(branches, zh):
         t(f"覆盖 {len(chapters)} 章、{total} 个知识点与 {len(applied())} 个实战专题。按题名去重共 {count} 篇。先选问题，再看原文如何设计方法、检验结果。",
           f"{count} papers by distinct title across {len(chapters)} chapters, {total} concepts and {len(applied())} practical topics. Start with a question and follow the method and its evidence."),
         YEAR_NOTE[lang],
+        t("[检索更多论文 ↗](https://github.com/Lgangwei/Embodied-AI-Paper-Analysis/blob/main/README.zh-CN.md)",
+          "[Explore the paper library ↗](https://github.com/Lgangwei/Embodied-AI-Paper-Analysis)"),
         f'<div class="paper-search" hidden data-locale="{t("zh","en")}">'
         f'<input type="search" aria-label="{t("筛选论文","Filter papers")}" placeholder="{t("搜知识点或论文，如 SPIDER、接触、OpenVLA","Find a concept or paper, e.g. SPIDER or OpenVLA")}">'
         f'<button type="button">{t("清空","Clear")}</button><span role="status"></span></div>',
@@ -208,6 +219,7 @@ def guide(branches, zh):
             '<div class="paper-entry" markdown="block">',
             f'**{p["year"]}** · {primary(p)}',
             escape(p["focus"][lang]),
+            method(p, lang),
             f'**{t("结论边界","Scope")}**　{escape(p["boundary"][lang])}',
             '<details class="paper-prompts" markdown="block">\n<summary>'
             + t(f"按知识点练习 · {len(exercises)}", f"Concept exercises · {len(exercises)}") + "</summary>",

@@ -22,7 +22,7 @@ hide:
 论文中的成功发生在特定数据和机器人上，换相机或夹爪之后需要新的证据。
 </div>
 
-[范式论文 · 2024 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-vla-adaptation-evaluation)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-vla-adaptation-evaluation)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 纯教学表假设适配前后各在两个固定条件上测试10回合，成功数分别为(6,2)与(8,3)。
-2. 已见条件从6/10到8/10，未见条件从2/10到3/10；两列都保留分母。
-3. 样本很少且差异有不确定性，不能仅由这张示例表宣布广泛泛化或统计显著。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 纯教学表假设适配前后各在两个固定条件上测试10回合，成功数分别为(6,2)与(8,3)。<br><span class="step-why">先按条件分列，再按适配前后分行。每个格子都有十次尝试，可以在同一列里比较。</span>
+2. 已见条件从6/10到8/10，未见条件从2/10到3/10；两列都保留分母。<br><span class="step-why">把成功数除以各自的 10，已见条件从 60% 到 80%，未见条件从 20% 到 30%。</span>
+3. 样本很少且差异有不确定性，不能仅由这张示例表宣布广泛泛化或统计显著。<br><span class="step-why">每格多成功一次就会改变十个百分点。需要增加独立试验并给出不确定范围，才能判断差异是否稳定。</span>
+
+</div>
 
 </section>
 
@@ -131,11 +135,21 @@ hide:
 
 <p class="field-code">PAPER　/　2024</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [OpenVLA: An Open-Source Vision-Language-Action Model ↗](https://arxiv.org/abs/2406.09246)
 
 **原文看哪里**　先看训练数据如何决定动作量化范围，再读微调对照，记录改变了哪些参数、训练数据与评测条件。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　机器人要按图像与指令移动，语言模型却逐个输出词元。OpenVLA 让动作的每个数值分量也能用词元表示。
+2. **表示与假设**　对每一维，取训练数据的第 1 到第 99 百分位之间的区间，等分为 256 档。极端样本对分辨率的影响因此减小。把每档映射到词表中一个很少使用的位置。
+3. **方法如何运作**　训练时把图像特征和指令交给模型，对动作词元计算下一词元预测损失。部署时逐个生成动作词元，查回对应数值，再按目标机器人的统计量还原尺度。
+4. **动手验证**　练习 · 假设某一维的训练区间从 −128 到 128 毫米，档宽为 256÷256＝1 毫米。把同一档号放到宽度减半的区间，检查还原值为何改变。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>按原文适配对照设计同任务、同初态的两组评测，分别报告常见和稀有条件的成功数与分母。</p></div>
 
@@ -145,6 +159,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Trace how training data determines action bins. Then compare fine-tuning settings, trainable parameters, data and evaluation conditions.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A robot must move from an image and an instruction, while a language model emits tokens. OpenVLA represents each numerical component of a robot action with a token.
+2. **Representation**　For each dimension, divide the training range between its 1st and 99th percentiles into 256 bins. This limits the influence of outliers on resolution. Assign each bin a rarely used vocabulary entry.
+3. **Method**　Train on image features and instructions using next-token loss on the action tokens. At deployment generate those tokens in sequence, look up their numerical values and restore the target robot’s scale.
+4. **Check it**　Exercise. Suppose the range is −128 to 128 mm. Its bin width is 256/256 = 1 mm. Halve the range and decode the same bin index to see why the physical value changes.
+
+</details>
 
 **Try**　Design matched pre- and post-adaptation trials with identical tasks and initial states. Report successes and denominators for common and rare conditions separately.
 

@@ -22,7 +22,7 @@ hide:
 反复调到某一段日志完全吻合，可能只是记住了那段运动。
 </div>
 
-[范式论文 · 2018 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-simreal-residual-validation)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-simreal-residual-validation)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学留出位置残差为[0.01,−0.01,0.02] m。
-2. RMSE=√((0.0001+0.0001+0.0004)/3)=√0.0002≈0.01414 m。
-3. 平均有符号误差仅0.00667 m，正负抵消不能说明每时刻都准确；应同时保留残差轨迹。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学留出位置残差为[0.01,−0.01,0.02] m。<br><span class="step-why">先把预测与实测按时间对应，并固定相减顺序。有符号残差能区分模型高估和低估的位置。</span>
+2. RMSE=√((0.0001+0.0001+0.0004)/3)=√0.0002≈0.01414 m。<br><span class="step-why">先平方消除正负号，再平均得到单位 m² 的均方误差，最后开方把单位变回 m。</span>
+3. 平均有符号误差仅0.00667 m，正负抵消不能说明每时刻都准确；应同时保留残差轨迹。<br><span class="step-why">有符号和是 0.02 m，除以 3 是平均偏差。它与 RMSE 回答不同问题，前者看方向，后者看典型误差大小。</span>
+
+</div>
 
 </section>
 
@@ -134,11 +138,21 @@ hide:
 
 <p class="field-code">PAPER　/　2018</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Sim-to-Real: Learning Agile Locomotion For Quadruped Robots ↗](https://arxiv.org/abs/1804.10332)
 
 **原文看哪里**　把系统辨识、执行器建模和时延模拟放在一边，把随机化、扰动训练放在另一边。分别找出它们试图缩小的误差。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　仿真学会的步态为何上机失效？把同一命令在仿真和真实记录中的关节响应按时间对齐。
+2. **表示与假设**　先辨识可测的物理参数，在模拟器中表示执行器响应和通信延迟，使标称模型接近记录。
+3. **方法如何运作**　对仍不确定的物理条件做随机化，并在扰动下训练策略。这样策略会遇到多个响应模型，减少对单一参数的依赖。
+4. **动手验证**　练习在未参与辨识的记录上比较两种模拟器的相位差。另用留出扰动评估策略，分别回答建模和控制是否改善。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>在一条轨迹上拟合时延，用未参与拟合的另一条轨迹比较校正前后的相位和幅值残差。</p></div>
 
@@ -148,6 +162,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Separate system identification, actuator modeling and latency simulation from randomization and perturbation training. Match each to an error source.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Why might a gait fail in transfer? Align simulated and recorded joint responses to the same command in time.
+2. **Representation**　Identify measurable physical parameters and model actuator response and communication latency to better match recorded behaviour.
+3. **Method**　Randomize uncertain physical conditions and train under disturbances so that the policy experiences multiple response models.
+4. **Check it**　Exercise. Compare phase lag on held-out logs for two simulators. Evaluate policies under unseen disturbances separately to distinguish model fit from control performance.
+
+</details>
 
 **Try**　Fit latency on one trace. Compare phase and magnitude residuals before and after correction on a separate trace.
 

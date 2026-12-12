@@ -22,7 +22,7 @@ hide:
 同一个成功过程录得更长，不应该使算法的成功次数增加。
 </div>
 
-[范式论文 · 1927 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-statistics-denominator-unit)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-statistics-denominator-unit)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学记录10个回合，每回合100帧，其中8回合成功。
-2. 正确回合成功率8/10=80%；1000帧不提供1000次独立任务尝试。
-3. 把成功回合每帧都标成功虽仍得800/1000=80%，却把样本量虚增100倍并夸大确定性。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学记录10个回合，每回合100帧，其中8回合成功。<br><span class="step-why">先定评价单位。一次任务只有一个最终成败，连续拍 100 帧只是多次观测同一次尝试。</span>
+2. 正确回合成功率8/10=80%；1000帧不提供1000次独立任务尝试。<br><span class="step-why">分子计成功回合数，分母计尝试回合数。相邻帧共享同一初始情况和大部分轨迹，不能视为独立重复。</span>
+3. 把成功回合每帧都标成功虽仍得800/1000=80%，却把样本量虚增100倍并夸大确定性。<br><span class="step-why">此处每回合恰好等长，比值看起来没变。若失败回合更短，逐帧计数还会把成功率本身推高。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　1927</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Probable Inference, the Law of Succession, and Statistical Inference ↗](https://doi.org/10.1080/01621459.1927.10502953)
 
 **原文看哪里**　从二项成功次数和独立试验数出发，比较样本比例和反演得分检验得到的区间，尤其注意接近全胜的样本。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　机器人抓取 10 次成功 10 次，能否断言长期成功率为 100%？先假设各次独立且成功概率 p 固定，用成功次数除以试验次数 n 得样本比例。
+2. **表示与假设**　先猜一个候选 p，再问观测比例离它有多远。候选 p 下比例的标准差为 √(p(1−p)/n)，波动大小随候选值而变。
+3. **方法如何运作**　用常见的双侧 95% 近似，保留距离不超过 1.96 倍该标准差的候选值。把不等式平方、整理成关于 p 的二次式，两端的根给出 Wilson 区间。
+4. **动手验证**　练习　全部成功时，下限简化为 n/(n+1.96²)。10 次全成约为 0.72，100 次全成约为 0.96。两组观测比例相同，区间宽度不同。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>10 次独立抓取各录 100 帧，8 次成功。解释为什么纳入 Wilson 区间的分母是 10。</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Start from successes and independent trials. Compare the sample proportion with the inverted score interval, especially near perfect success.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A robot succeeds in 10 of 10 grasps. Does that establish perfect long-run success? Assume independent trials with common probability p and compute the observed fraction from n trials.
+2. **Representation**　Propose a candidate p and measure its distance from the observed proportion. The standard deviation under that candidate is √(p(1−p)/n), which varies with p.
+3. **Method**　For the usual two-sided 95% approximation, retain p if its distance from the observed fraction is at most 1.96 × √(p(1−p)/n). Squaring gives a quadratic in p whose roots are the Wilson limits.
+4. **Check it**　Exercise. With all successes the lower limit is n/(n+1.96²). It is about 0.72 for 10 trials and 0.96 for 100. The observed proportions match but interval widths differ.
+
+</details>
 
 **Try**　Ten independent grasps each produce 100 frames and eight grasps succeed. Explain the denominator in the Wilson interval.
 

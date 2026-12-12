@@ -22,7 +22,7 @@ hide:
 把所有参数乱改一遍，可能训练出适应虚构世界却不适应目标硬件的策略。
 </div>
 
-[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-simreal-domain-randomization)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-simreal-domain-randomization)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学质量随机化为每回合均匀采样[1,2] kg，目标系统估计质量1.5 kg。
-2. 该估计位于训练范围；若目标后来加负载变成2.4 kg，则超出上界0.4 kg。
-3. 过去的随机化覆盖不能证明新负载可用，需要重新辨识、评测与准入。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学质量随机化为每回合均匀采样[1,2] kg，目标系统估计质量1.5 kg。<br><span class="step-why">每次重置时取一个质量，并在该回合保持不变。这样模拟的是换负载，避免每一步质量突然跳变。</span>
+2. 该估计位于训练范围；若目标后来加负载变成2.4 kg，则超出上界0.4 kg。<br><span class="step-why">先用上下界判断是否覆盖。1.5 位于区间内，2.4−2=0.4 表明新增负载越过了训练上限。</span>
+3. 过去的随机化覆盖不能证明新负载可用，需要重新辨识、评测与准入。<br><span class="step-why">扩展随机化范围后还要留出独立测试条件。即使数值已覆盖，也要检查控制效果随负载怎样变化。</span>
+
+</div>
 
 </section>
 
@@ -133,11 +137,21 @@ hide:
 
 <p class="field-code">PAPER　/　2017</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Sim-to-Real Transfer of Robotic Control with Dynamics Randomization ↗](https://arxiv.org/abs/1710.06537)
 
 **原文看哪里**　跟踪训练时如何改变仿真动力学，再看同一策略在现实任务上的表现。列出策略能够直接观测的变量。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　同样的推杆动作，圆盘可能因摩擦不同停在不同位置。训练时给出圆盘当前状态和目标位置，环境的真实动力学参数在部署时未必可见。
+2. **表示与假设**　在仿真中随机改变机械臂和圆盘的动力学参数以及控制环条件。相同动作因此产生不同后果，让策略接触多种可能的环境。
+3. **方法如何运作**　循环网络把近期状态与动作压缩进内部记忆。训练时根据到达目标的回报更新策略，推断时可利用上一次推动后的位移来调整下一步。
+4. **动手验证**　练习 · 让两种摩擦条件下的仿真从同一状态出发。记录第一次相同推力后的滑行距离，再比较保留或清空记忆时第二次动作的差别。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>选择一个动力学参数，分别写出标称值、训练范围和留出的测试范围。解释上下界来自哪一份观测。</p></div>
 
@@ -147,6 +161,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Trace changes in simulated dynamics during training and the policy evaluation on a real task. List variables directly visible to the policy.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　The same push can leave a puck in different places depending on friction. The policy observes state and goal, while the real dynamics parameters may be hidden at deployment.
+2. **Representation**　Randomize arm and puck dynamics and control-loop conditions in simulation. Similar actions now lead to different outcomes, exposing the policy to a family of environments.
+3. **Method**　A recurrent network compresses past states and actions into memory. Goal-reaching returns guide policy training. At inference, previous displacement can inform the next push.
+4. **Check it**　Exercise · Start two simulations with different friction from the same state. Measure sliding distance after an identical push, then compare the next action with memory retained or reset.
+
+</details>
 
 **Try**　Choose a dynamics parameter. Specify its nominal value, training range and held-out test range. Identify observations supporting the bounds.
 

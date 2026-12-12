@@ -22,7 +22,7 @@ hide:
 模型在已见变化范围内表现好，并不能推出范围外也可靠。
 </div>
 
-[范式论文 · 2024 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-generalization-interpolation-ood)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-generalization-interpolation-ood)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学训练质量范围[0.8,1.2] kg，其他条件固定。
-2. 测试1.0 kg属于该质量范围内；1.5 kg在范围外，超出上界0.3 kg。
-3. 应分别报告两组结果，而不是混成一个平均分后声称全面泛化。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学训练质量范围[0.8,1.2] kg，其他条件固定。<br><span class="step-why">先只改变质量，保持外观、控制器和评分规则一致，才能单独讨论质量这一轴的分布变化。</span>
+2. 测试1.0 kg属于该质量范围内；1.5 kg在范围外，超出上界0.3 kg。<br><span class="step-why">检查 0.8≤m≤1.2。第二个质量减去最近边界得到 1.5−1.2=0.3 kg，说明偏离训练范围的程度。</span>
+3. 应分别报告两组结果，而不是混成一个平均分后声称全面泛化。<br><span class="step-why">给区间内外各列成功次数和样本量。若区间内样本很多，合并均值可能掩盖区间外的失败。</span>
+
+</div>
 
 </section>
 
@@ -133,11 +137,21 @@ hide:
 
 <p class="field-code">PAPER　/　2024</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [THE COLOSSEUM: A Benchmark for Evaluating Generalization for Robotic Manipulation ↗](https://arxiv.org/abs/2402.08191)
 
 **原文看哪里**　从环境扰动轴中选一个，跟踪标准场景和扰动场景如何配对，再读不同任务的性能变化。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　抓取策略换了背景就失败，问题出在物体、照明还是相机？先固定任务定义与成功判据。
+2. **表示与假设**　把环境变化拆成可控扰动轴，保留基准场景。单轴测试一次只改变一个因素，便于定位敏感条件。
+3. **方法如何运作**　在基准、单项扰动和组合变化下评估同一策略。按任务保留成功次数与总尝试数，再比较性能降幅。
+4. **动手验证**　练习中基准 18/20、换光照 12/20，下降 30 个百分点。加上颜色变化再测，检查单因素结果能否解释组合失败。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>将训练位置范围标在一条轴上，分别放置范围内的新位置和范围外的位置，给两组结果分栏。</p></div>
 
@@ -147,6 +161,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Choose a variation axis. Trace how standard and perturbed scenes are compared and inspect the differences across tasks.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　If grasping fails after a scene change, is the object, light or camera responsible? Fix the task and success rule.
+2. **Representation**　Define a reference scene and controllable perturbation axes. Change one axis at a time to isolate sensitivity.
+3. **Method**　Run the same policy under reference, single and combined variations. Keep successes and trial counts per task before comparing drops.
+4. **Check it**　Exercise. A drop from 18/20 to 12/20 under new lighting is 30 percentage points. Add a colour shift to test whether individual effects explain combined failures.
+
+</details>
 
 **Try**　Draw the position range used for training. Place a new point inside and outside that range and report the groups separately.
 

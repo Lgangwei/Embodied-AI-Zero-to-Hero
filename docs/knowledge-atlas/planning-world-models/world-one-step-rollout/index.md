@@ -22,7 +22,7 @@ hide:
 每次预测都偏一点，反复把预测当输入会把偏差带进未来。
 </div>
 
-[范式论文 · 2018 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-world-one-step-rollout)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-world-one-step-rollout)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,15 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学例：真实系统每步x增加1，模型每步增加1.1，初始x=0。
-2. 真实三步为1、2、3，模型为1.1、2.2、3.3。
-3. 单步局部偏差0.1，第三步累计偏差0.3；本例线性累计并非所有系统的上界。
+<div class="worked-path" data-scene="world-one-step-rollout" markdown="block">
+
+![一步误差很小，也可能多步漂移 · 分步示意](../../../assets/step-scenes/world-one-step-rollout.gif)
+
+1. 教学例：真实系统每步x增加1，模型每步增加1.1，初始x=0。<br><span class="step-why">两套系统从同一位置出发，每步增量固定相差 0.1，方便隔离模型偏差在时间上的传播。</span>
+2. 真实三步为1、2、3，模型为1.1、2.2、3.3。<br><span class="step-why">第二步用模型自己的 1.1 再加 1.1 得 2.2。若改用真实位置 1 起步，就成了单步检验。</span>
+3. 单步局部偏差0.1，第三步累计偏差0.3；本例线性累计并非所有系统的上界。<br><span class="step-why">从第三步预测减去真值得到 3.3−3＝0.3。这里每次偏差都同号同幅，其他动力学可能放大或抵消误差。</span>
+
+</div>
 
 </section>
 
@@ -136,11 +142,21 @@ hide:
 
 <p class="field-code">PAPER　/　2018</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Learning Latent Dynamics for Planning from Pixels ↗](https://arxiv.org/abs/1811.04551)
 
 **原文看哪里**　沿 PlaNet 的观测更新与隐空间预测两条路径追踪状态。阅读规划伪代码，找出候选动作序列如何评分，以及实际返回哪一步。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　给定图像、过去动作和训练时记录的奖励，PlaNet 要学会在内部预测“这样动会怎样”，从而在没有已知动力学方程时也能选动作。
+2. **表示与假设**　模型用递归记忆保留历史，用随机隐变量表示仍不确定的部分。训练时根据真实图像修正状态，并学习只靠前一状态和动作做预测，让预测能解释后来的画面与奖励。
+3. **方法如何运作**　执行时用最新图像更新隐状态，再在隐空间试跑多组动作序列。沿途累加预测奖励，用得分靠前的序列更新采样均值和方差，重复筛选。
+4. **动手验证**　练习 · 若两条入选序列的首个标量动作为 0.2 和 0.4，更新后的首步均值为 0.3。执行这个首步后重新观测和规划，余下动作仍可改变。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>用每步多走 0.1 m 的模型分别预测 1、5、10 步，比较每步补入真实状态和连续使用模型输出的误差。</p></div>
 
@@ -150,6 +166,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Trace observation updates and latent predictions in PlaNet. Find how the planner scores candidate sequences and which action it returns.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　PlaNet learns from images, past actions and recorded rewards. It must predict what an action would do so it can plan without supplied equations of motion.
+2. **Representation**　A recurrent memory carries history and a stochastic latent variable represents uncertainty. During training, images correct the state estimate. A separate prediction from prior state and action learns to account for later images and rewards.
+3. **Method**　At execution, update the latent state with the latest image. Simulate candidate action sequences in latent space, sum predicted rewards and use high-scoring sequences to refine the sampling mean and variance over several rounds.
+4. **Check it**　Exercise. If the first scalar actions of two elite sequences are 0.2 and 0.4, the updated first-step mean is 0.3. Execute that first step, observe again and replan. Later actions remain open to revision.
+
+</details>
 
 **Try**　Roll out a model overshooting by 0.1 m per step for 1, 5 and 10 steps. Compare state resets at every step with recursive predictions.
 

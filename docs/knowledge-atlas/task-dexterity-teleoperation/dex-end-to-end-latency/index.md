@@ -22,7 +22,7 @@ hide:
 一次重定向只算4 ms，不代表机器人在4 ms内响应人手。
 </div>
 
-[范式论文 · 2023 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-dex-end-to-end-latency)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-dex-end-to-end-latency)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学串行例：采集8 ms、重定向4 ms、传输6 ms、执行响应12 ms。
-2. 端到端为8+4+6+12=30 ms；重定向只占4/30≈13.3%。
-3. 把4 ms写成总延迟会漏掉26 ms，错误夸大系统及时性。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学串行例：采集8 ms、重定向4 ms、传输6 ms、执行响应12 ms。<br><span class="step-why">给同一帧数据标出从曝光到响应的时间戳。题设各段按顺序发生，没有并行重叠，才能直接相加。</span>
+2. 端到端为8+4+6+12=30 ms；重定向只占4/30≈13.3%。<br><span class="step-why">画一条时间轴，四个终点依次落在 8、12、18、30 ms。重定向占的是 8 到 12 ms 之间的一小段。</span>
+3. 把4 ms写成总延迟会漏掉26 ms，错误夸大系统及时性。<br><span class="step-why">用总时长减去求解时长，得到即使求解瞬间完成也仍要等待的部分。流水线还需要单独区分吞吐率和单帧延迟。</span>
+
+</div>
 
 </section>
 
@@ -133,11 +137,21 @@ hide:
 
 <p class="field-code">PAPER　/　2023</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [AnyTeleop: A General Vision-Based Dexterous Robot Arm-Hand Teleoperation System ↗](https://arxiv.org/abs/2307.04577)
 
 **原文看哪里**　从相机输入沿手部估计、机械手重定向和机械臂运动追到执行。圈出换手型后必须改变的映射和仍可共享的输入。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　要用摄像头遥控机械臂和多指手，必须同时回答手腕要移动到哪里、手指要摆成什么形状。AnyTeleop 把这两个目标分开求解。
+2. **表示与假设**　从图像估计相机坐标系中的手腕位置与朝向，以及手腕坐标系中的手指关键点。后者跟着手腕一起移动，所以平移整只手时仍可保留同一手型。
+3. **方法如何运作**　把人手关键点间的向量按比例映射到机械手，用正运动学算出候选关节角对应的向量。调节关节角以减小两者偏差和相邻帧跳变，同时满足关节限位。机械臂另行规划到达手腕目标的路径。
+4. **动手验证**　练习 · 在录像里保持捏合手型，整只手向右移。画出腕部轨迹和拇指到食指的相对向量，检查哪一项应明显变化，再换一只机械手重查对应点。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>在曝光、姿态估计完成、重定向完成、执行器响应四处打时间戳。算出只报告求解时间漏掉了多少。</p></div>
 
@@ -147,6 +161,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Trace camera input through hand estimation, retargeting and arm motion to execution. Identify what can be shared when the hand changes.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Camera-based teleoperation must determine both where the wrist goes and how the fingers bend. AnyTeleop separates these two objectives.
+2. **Representation**　Estimate the wrist pose in camera coordinates and finger keypoints in the wrist frame. Because the local frame moves with the wrist, translating the whole hand can preserve the same finger configuration.
+3. **Method**　Scale human keypoint vectors and compare them with robot vectors from forward kinematics. Optimize finger joints within limits to reduce vector errors and sudden changes. The arm planner separately tracks the wrist target.
+4. **Check it**　Exercise. In a recorded clip, move a pinched hand to the right. Plot the wrist path and thumb-to-index vector. Decide which should change substantially, then check the point correspondences for a different robot hand.
+
+</details>
 
 **Try**　Timestamp exposure, pose completion, retargeting completion and actuator response. How much delay does solver time omit?
 

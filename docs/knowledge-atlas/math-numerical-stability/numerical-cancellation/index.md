@@ -22,7 +22,7 @@ hide:
 把很小的修正加到很大的坐标上，修正可能小到无法被该精度表示。
 </div>
 
-[范式论文 · 1991 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-numerical-cancellation)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-numerical-cancellation)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学比较 float64 的 (10¹⁶+1)-10¹⁶ 与 (10¹⁶-10¹⁶)+1。
-2. 第一种先把 10¹⁶+1 舍入为 10¹⁶，最后结果为 0。
-3. 第二种先相减得到 0，再加 1 得到 1；实数运算下二者本应相等。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学比较 float64 的 (10¹⁶+1)-10¹⁶ 与 (10¹⁶-10¹⁶)+1。<br><span class="step-why">先按实数规则算出两个式子都等于 1，再逐个括号追踪浮点运算在哪一步偏离这个基准。</span>
+2. 第一种先把 10¹⁶+1 舍入为 10¹⁶，最后结果为 0。<br><span class="step-why">相邻可表示数是 10¹⁶ 和 10¹⁶+2。加 1 落在正中，默认舍入到尾数最低位为偶数的前者。</span>
+3. 第二种先相减得到 0，再加 1 得到 1；实数运算下二者本应相等。<br><span class="step-why">把两个相同的大数先抵消，剩下的 1 可精确存储。改变的是中间数的大小和舍入机会。</span>
+
+</div>
 
 </section>
 
@@ -131,11 +135,21 @@ hide:
 
 <p class="field-code">PAPER　/　1991</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [What Every Computer Scientist Should Know About Floating-Point Arithmetic ↗](https://docs.oracle.com/cd/E19059-01/stud.10/819-0499/ncg_goldberg.html)
 
 **原文看哪里**　先读舍入误差，再看相消的例子，区分相减之前已丢失的有效位和相减后暴露出来的误差。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　两次测距十分接近，想通过相减求微小位移。浮点数只能存有限位有效数字，输入在相减前就可能已被舍入。
+2. **表示与假设**　看清有效数字与数量级的分工。同样的有效位数下，大数附近两个可表示数的间距，通常比小数附近更大。
+3. **方法如何运作**　相减抵消了前面相同的数字。原来相对大读数很小的舍入误差，此时可能占位移的大部分，即使相减本身精确也会如此。
+4. **动手验证**　练习　模拟十进制四位有效数字。1.2344 与 1.2341 都舍入到 1.234，差变为 0，原差为 0.0003。改用五位后重算。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>按 float64 的精度估计 10¹⁶ 附近相邻可表示数的间隔。在 (10¹⁶ + 1) − 10¹⁶ 中，标出 1 首次丢失的位置，再改变括号验证。</p></div>
 
@@ -145,6 +159,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Read the discussion of rounding, then the cancellation examples. Separate information lost before a subtraction from error exposed by that subtraction.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Subtract two close distance readings to obtain a small displacement. Floating-point storage has finite precision, so values may already be rounded before subtraction.
+2. **Representation**　Separate significant digits from the exponent. At fixed precision, adjacent representable values are generally farther apart at larger magnitudes.
+3. **Method**　Subtraction cancels common leading digits. Rounding errors tiny relative to the original readings can dominate the displacement, even when the subtraction itself is exact.
+4. **Check it**　Exercise. Simulate four significant decimal digits. Both 1.2344 and 1.2341 round to 1.234, producing zero instead of 0.0003. Repeat with five digits.
+
+</details>
 
 **Try**　Estimate the float64 spacing near 10¹⁶. Mark where the 1 is first lost in (10¹⁶ + 1) − 10¹⁶, then regroup the expression to test your explanation.
 

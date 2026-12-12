@@ -22,7 +22,7 @@ hide:
 先确认每个数命令的是位置、位移还是速度，再讨论机器人之间迁移。
 </div>
 
-[范式论文 · 2023 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-cross-action-semantics)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-cross-action-semantics)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学例：机器人A输出x速度0.2 m/s，周期0.1 s；机器人B接收每周期x位移，单位mm。
-2. 一次周期位移为0.2×0.1=0.02 m=20 mm。
-3. 若直接发送数值0.2，B只移动0.2 mm，动作缩小100倍；正确适配输出20。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学例：机器人A输出x速度0.2 m/s，周期0.1 s；机器人B接收每周期x位移，单位mm。<br><span class="step-why">先写清接收端需要的是每周期走多远。源端给的是每秒走多远，还缺执行时长和单位换算。</span>
+2. 一次周期位移为0.2×0.1=0.02 m=20 mm。<br><span class="step-why">米每秒乘秒后只剩米，再用 1 米等于 1000 毫米，把 0.02 乘 1000。</span>
+3. 若直接发送数值0.2，B只移动0.2 mm，动作缩小100倍；正确适配输出20。<br><span class="step-why">把正确位移与误发位移统一到毫米再相除，20÷0.2＝100。换算还默认两台机器人的正方向一致。</span>
+
+</div>
 
 </section>
 
@@ -121,11 +125,21 @@ hide:
 
 <p class="field-code">PAPER　/　2023</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Open X-Embodiment: Robotic Learning Datasets and RT-X Models ↗](https://arxiv.org/abs/2310.08864)
 
 **原文看哪里**　从两个机器人的演示各取一步，跟踪数据如何变成可共同训练的观测与动作。比较跨本体训练与单一机器人训练的评估设置。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　不同机器人可能用不同的相机和控制方式。Open X-Embodiment 汇集多种本体的示范，RT-X 实验检验这些数据能否帮助另一台机器人完成任务。
+2. **表示与假设**　在 RT-X 的数据处理中，选取相机视图并统一图像尺寸，把末端平移、旋转与夹爪整理为七个动作分量。按各数据集的尺度归一化后离散编码，另有终止信号。
+3. **方法如何运作**　混合多台机器人的样本，训练策略从视觉与任务指令预测动作词元。部署时用目标本体的约定解码，同一向量在不同坐标系或绝对与增量控制下会产生不同运动。
+4. **动手验证**　练习 · 当前位置为 0.30 米，某一维解码为 0.02 米。若它是绝对目标，终点为 0.02 米。若它是位置增量，目标为 0.32 米。先确认接口再比较迁移成功率。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>为两台机器人的第一个动作分量标注物理量、参考系和单位。三项中哪一项缺失时无法直接合并？</p></div>
 
@@ -135,6 +149,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Trace one transition from each of two robots into the training format. Compare the evaluation setups for cross-robot and single-robot training.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Robots vary in cameras and control conventions. Open X-Embodiment brings together demonstrations across embodiments. RT-X tests whether one robot’s data can help another perform a task.
+2. **Representation**　For RT-X, select a camera view and resize images. Organize translation, rotation and gripper control into seven action components. Normalize by dataset and discretize them, with a separate termination signal.
+3. **Method**　Mix examples across robots and train the policy to predict action tokens from vision and task instructions. Decode with the target embodiment’s conventions. The same vector can produce different motion under different frames or absolute versus incremental control.
+4. **Check it**　Exercise. At position 0.30 m, decode a component as 0.02 m. An absolute target is 0.02 m, while a displacement gives a target of 0.32 m. Check the interface before comparing transfer success.
+
+</details>
 
 **Try**　Label the quantity, frame and unit of the first action component on two robots. Which missing convention would prevent pooling them?
 

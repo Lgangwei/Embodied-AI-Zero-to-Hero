@@ -22,7 +22,7 @@ hide:
 看懂矩阵不必背每个格子：先看它如何变换 x、y 两根单位轴。
 </div>
 
-[范式论文 · 1987 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-linear-map-basis)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-linear-map-basis)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学 A=[[2,0],[0,1]] 无量纲，输入 v=(1,1) m。
-2. 第一基方向放大 2 倍，第二基方向保持不变。
-3. Av=(2,1) m；输入长度 √2 m，输出长度 √5 m，因此 A 不是旋转。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学 A=[[2,0],[0,1]] 无量纲，输入 v=(1,1) m。<br><span class="step-why">把输入拆成 (1,0) 与 (0,1) 两个分量，先看变换怎样作用在两个基础方向上。</span>
+2. 第一基方向放大 2 倍，第二基方向保持不变。<br><span class="step-why">矩阵的第一列就是 (1,0) 的像，第二列就是 (0,1) 的像。对角外为零，两个方向不会混合。</span>
+3. Av=(2,1) m；输入长度 √2 m，输出长度 √5 m，因此 A 不是旋转。<br><span class="step-why">把两列相加得到输出。刚体旋转必须保持任意向量的长度，找到这一组长度变化就足以排除旋转。</span>
+
+</div>
 
 </section>
 
@@ -131,11 +135,21 @@ A(0,3) 是什么？
 
 <p class="field-code">PAPER　/　1987</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [A Unified Approach for Motion and Force Control of Robot Manipulators: The Operational Space Formulation ↗](https://khatib.stanford.edu/publications/pdfs/Khatib_1987_RA.pdf)
 
 **原文看哪里**　找出关节速度到末端速度、末端力到关节力矩的两条映射。用瞬时功率相等解释为什么第二条映射出现转置。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　想让末端沿指定方向运动，并在接触方向施力。任务用末端坐标描述，电机却接受各关节力矩，因此需要双向联系两套量。
+2. **表示与假设**　在当前姿态，雅可比矩阵 J 把关节速度 q̇ 映为末端速度 v，即 v = Jq̇。给定同一坐标系中的末端广义力 F，瞬时功率为 Fᵀv。
+3. **方法如何运作**　代入速度关系，FᵀJq̇ = (JᵀF)ᵀq̇，因此实现该广义力的关节力矩项为 JᵀF。完整控制还要根据末端等效惯性和动力学补偿确定 F。
+4. **动手验证**　练习　单关节垂直力臂 0.2 m，转速 1 rad/s，末端沿切向施力 5 N。末端功率 5×0.2 = 1 W，关节功率也是 1 N·m × 1 rad/s = 1 W。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>固定机械臂姿态，依次只让一个关节以单位角速度转动。把每次末端速度并排写下，解释为何这正好给出雅可比的各列。</p></div>
 
@@ -145,6 +159,16 @@ A(0,3) 是什么？
 <summary>English reading guide</summary>
 
 **Read**　Find the velocity map from joints to end effector and the force map back to the joints. Explain the transpose by equating instantaneous power.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A tool should move along one direction and exert force along a contact direction. The task uses tool coordinates while actuators receive joint torques, so both descriptions must be connected.
+2. **Representation**　At the current posture, the Jacobian J maps joint rates q̇ to tool velocity v = Jq̇. For a compatible task wrench F in the same frame, instantaneous power is Fᵀv.
+3. **Method**　Substitution gives FᵀJq̇ = (JᵀF)ᵀq̇, so the joint torque contribution is JᵀF. The full controller also uses task-space inertia and dynamics compensation to determine F.
+4. **Check it**　Exercise. With a 0.2 m moment arm, 1 rad/s joint speed and 5 N tangential force, tool power is 5 × 0.2 = 1 W. Joint power is also 1 N·m × 1 rad/s = 1 W.
+
+</details>
 
 **Try**　Hold the arm configuration fixed and give one joint at a time unit angular speed. Place the tip velocities side by side and explain why they form the Jacobian columns.
 

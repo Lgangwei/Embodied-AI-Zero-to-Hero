@@ -22,7 +22,7 @@ hide:
 连接设备、模型加载完成和允许机器人运动不是同一个状态，需要显式区分。
 </div>
 
-[范式论文 · 2014 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-realtime-state-machine)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-realtime-state-machine)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学事件序列是加载配置、校验通过、显式启动、观测过期。
-2. 状态依次为DISABLED、READY、RUNNING、FAULT。
-3. 后续收到一张新图像仍停留FAULT，等待协议规定的确认与复位。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学事件序列是加载配置、校验通过、显式启动、观测过期。<br><span class="step-why">把事件按发生顺序排列，每次查当前状态允许哪些转移，避免把加载配置直接当作启动指令。</span>
+2. 状态依次为DISABLED、READY、RUNNING、FAULT。<br><span class="step-why">校验通过只表示准备好，显式启动后才进入运行。观测过期打断运行，转入故障状态。</span>
+3. 后续收到一张新图像仍停留FAULT，等待协议规定的确认与复位。<br><span class="step-why">新图像只能说明此刻又有数据到达。它没有完成故障确认和复位，所以不能自行重新运行。</span>
+
+</div>
 
 </section>
 
@@ -121,11 +125,21 @@ hide:
 
 <p class="field-code">PAPER　/　2014</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Real-Time Reachability for Verified Simplex Design ↗](https://doi.org/10.1109/RTSS.2014.21)
 
 **原文看哪里**　画出高性能控制器、监督逻辑与后备控制器，追踪可达性分析如何参与切换决策。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　若让高性能控制器再接管一个周期，之后切回后备控制器还来得及吗？从一个后备控制器可以接管的状态开始分析。
+2. **表示与假设**　离线找出后备控制器能维持约束的状态区域。在线从当前状态出发，按模型把接下来一段时间所有可能到达的状态包进一个集合。
+3. **方法如何运作**　检查候选控制周期内是否可能越界，再从周期末的状态集合检查后备控制能否维持约束并回到已验证区域。若无法证实，就提前交回后备控制器。
+4. **动手验证**　练习 · 画两条位置相同、速度不同的仿真轨迹。逐时刻比较可达集合与约束边界，解释为什么只检查当前位置会漏掉速度的影响。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>把配置加载、校验、启动和观测过期画成事件序列。只在仿真中插入一次校验失败，标明哪些状态迁移必须被拒绝。</p></div>
 
@@ -135,6 +149,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Draw the high-performance controller, supervisor and fallback controller. Trace how reachability analysis informs switching.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Can an advanced controller run for one more period while leaving a valid fallback? Start in a state from which the verified controller can recover.
+2. **Representation**　Offline, establish a region in which the fallback maintains the constraints. Online, enclose the states reachable from the current condition over the next time interval.
+3. **Method**　Check for possible violations during the proposed interval. From its endpoint set, check that fallback can stay within limits and reach the verified region. If the check is inconclusive, hand over earlier.
+4. **Check it**　Exercise · Draw two simulated trajectories at the same position with different velocities. Compare their reachable sets with the constraint boundary over time to see what a position-only test misses.
+
+</details>
 
 **Try**　Map configuration, validation, start and stale observations to events. Inject one failed validation in simulation and mark which transitions must be denied.
 

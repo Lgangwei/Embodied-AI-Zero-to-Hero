@@ -22,7 +22,7 @@ hide:
 训练时只见一种质量或光照，策略可能依赖偶然细节；随机化让它接触多种设定。
 </div>
 
-[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-task-domain-randomization)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-task-domain-randomization)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学质量采样0.8、1、1.2 kg，保持同一净力1 N。
-2. 由a=F/m得到加速度1.25、1、0.833 m/s²。
-3. 如果策略只适配1 kg响应，其他质量会改变同一动作的结果。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学质量采样0.8、1、1.2 kg，保持同一净力1 N。<br><span class="step-why">让质量成为唯一变化量，并且固定物体实际受到的净力，才能单独看出质量对运动响应的影响。</span>
+2. 由a=F/m得到加速度1.25、1、0.833 m/s²。<br><span class="step-why">把 1 牛顿分别除以三种质量。较重的物体同样受力时速度增加得较慢，最后一项取三位小数。</span>
+3. 如果策略只适配1 kg响应，其他质量会改变同一动作的结果。<br><span class="step-why">若都从静止受力一秒，末速度的数值与上一步加速度相同，比较它们就能看出动作迁移误差。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　2017</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Sim-to-Real Transfer of Robotic Control with Dynamics Randomization ↗](https://arxiv.org/abs/1710.06537)
 
 **原文看哪里**　在推圆盘实验中找出随机化参数表，分开标注机器人连杆、被推物体和控制环里变化的量。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　同样的推杆动作，圆盘可能因摩擦不同停在不同位置。训练时给出圆盘当前状态和目标位置，环境的真实动力学参数在部署时未必可见。
+2. **表示与假设**　在仿真中随机改变机械臂和圆盘的动力学参数以及控制环条件。相同动作因此产生不同后果，让策略接触多种可能的环境。
+3. **方法如何运作**　循环网络把近期状态与动作压缩进内部记忆。训练时根据到达目标的回报更新策略，推断时可利用上一次推动后的位移来调整下一步。
+4. **动手验证**　练习 · 让两种摩擦条件下的仿真从同一状态出发。记录第一次相同推力后的滑行距离，再比较保留或清空记忆时第二次动作的差别。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>选原文中的物体质量，只改变质量，计算同一净力下三种加速度。再列出同时随机化摩擦会混入的影响。</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　In the puck-pushing study, sort the randomized parameters into robot links, object properties and control-loop settings.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　The same push can leave a puck in different places depending on friction. The policy observes state and goal, while the real dynamics parameters may be hidden at deployment.
+2. **Representation**　Randomize arm and puck dynamics and control-loop conditions in simulation. Similar actions now lead to different outcomes, exposing the policy to a family of environments.
+3. **Method**　A recurrent network compresses past states and actions into memory. Goal-reaching returns guide policy training. At inference, previous displacement can inform the next push.
+4. **Check it**　Exercise · Start two simulations with different friction from the same state. Measure sliding distance after an identical push, then compare the next action with memory retained or reset.
+
+</details>
 
 **Try**　Vary only object mass and compute three accelerations under a fixed net force. What would also change if friction were randomized?
 

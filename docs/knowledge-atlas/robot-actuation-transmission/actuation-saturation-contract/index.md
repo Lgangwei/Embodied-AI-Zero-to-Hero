@@ -22,7 +22,7 @@ hide:
 策略请求 3 N·m，电机只允许 2 N·m；后续轨迹按 3 N·m 预测就会系统性偏离。
 </div>
 
-[范式论文 · 2013 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-actuation-saturation-contract)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-actuation-saturation-contract)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学请求依次为 [-3,-1,0,1,3] N·m。
-2. 限幅后得到 [-2,-1,0,1,2] N·m，中间范围不改变。
-3. 若惯量为 1 kg·m²且无其他力矩，最后请求对应实际加速度 2 rad/s²，而不是 3 rad/s²。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学请求依次为 [-3,-1,0,1,3] N·m。<br><span class="step-why">把五个请求画在数轴上，同时标出 −2 和 +2 两条边界。先区分哪些请求位于可执行范围以外。</span>
+2. 限幅后得到 [-2,-1,0,1,2] N·m，中间范围不改变。<br><span class="step-why">小于 −2 的取 −2，大于 2 的取 2。其余三项已经可执行，保留原符号和原大小。</span>
+3. 若惯量为 1 kg·m²且无其他力矩，最后请求对应实际加速度 2 rad/s²，而不是 3 rad/s²。<br><span class="step-why">计算加速度时用真正施加的力矩除以惯量。最后一步实际为 2/1，请求与实际差了 1 N·m。</span>
+
+</div>
 
 </section>
 
@@ -136,11 +140,21 @@ hide:
 
 <p class="field-code">PAPER　/　2013</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Decoupled torque control of tendon-driven fingers with tension management ↗](https://doi.org/10.1177/0278364912468302)
 
 **原文看哪里**　对比 Robonaut 2 的腱空间与关节空间控制，沿张力分配步骤找出各条腱的上下界。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　一根手指由多条腱牵引。腱能拉却不能推，同一个关节力矩可能由多组张力实现。目标是跟踪力矩，同时避免某条腱松弛或超限。
+2. **表示与假设**　用带正负号的力臂表示每条腱对关节的作用方向和大小。把各腱张力分别乘力臂再相加，就得到对应关节的合力矩。
+3. **方法如何运作**　先由目标力矩求张力分配，再在不改变合力矩的冗余方向调节预紧，使张力满足可行上下界。反馈调节各执行器，检查关节间的耦合和张力跟踪。
+4. **动手验证**　练习　一对拮抗腱的力臂分别为 +0.01 m 和 −0.01 m，目标为 0.04 N·m。张力 (4,0) N 与 (6,2) N 都满足力矩要求，若每条至少 2 N，只有后一组达标。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>先把目标关节力矩换成所需张力，再逐条裁剪到张力上限并反算关节力矩。比较裁剪前后的力矩方向。</p></div>
 
@@ -150,6 +164,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Compare tendon-space and joint-space control on Robonaut 2. Locate each tendon’s limits in the tension allocation step.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Several tendons drive a finger. They pull in only one direction, and multiple tension patterns may produce the same joint torque. Track torque while preventing slack or excessive tension.
+2. **Representation**　Signed moment arms encode the direction and leverage of each tendon. Multiply each tension by its arm and sum these contributions to obtain net torque at the joint.
+3. **Method**　Allocate tensions for the target torque, then adjust preload in a redundant direction that preserves net torque to satisfy feasible tension bounds. Actuator feedback allows checks of coupling and tension tracking.
+4. **Check it**　Exercise. Opposing moment arms are +0.01 m and −0.01 m, and target torque is 0.04 N·m. Both (4,0) N and (6,2) N work mechanically. Only the second meets a 2 N minimum on each tendon.
+
+</details>
 
 **Try**　Map target torques to tendon tensions. Clip each tension to its upper limit and map back to torques. Compare the torque-vector directions before and after clipping.
 

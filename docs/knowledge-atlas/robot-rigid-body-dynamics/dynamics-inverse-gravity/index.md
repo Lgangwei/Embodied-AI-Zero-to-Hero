@@ -22,7 +22,7 @@ hide:
 向上加速的命令需要同时克服重力；只按质量乘目标加速度，会漏掉持续向下的载荷。
 </div>
 
-[范式论文 · 1980 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-dynamics-inverse-gravity)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-dynamics-inverse-gravity)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学 m=2 kg、g=9.81 m/s²，希望向上加速度 1 m/s²。
-2. 重力为 19.62 N，额外加速净力为 2 N。
-3. 需要向上执行力 21.62 N；若只提供 19.62 N，加速度为 0，但已有速度不一定为 0。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学 m=2 kg、g=9.81 m/s²，希望向上加速度 1 m/s²。<br><span class="step-why">把向上规定为正，写出执行力减重力等于质量乘加速度。这样可以明确重力项移到哪一侧。</span>
+2. 重力为 19.62 N，额外加速净力为 2 N。<br><span class="step-why">先算 2×9.81，这是抵消下拉所需的力。再算 2×1，这是实现指定加速度还要多出的力。</span>
+3. 需要向上执行力 21.62 N；若只提供 19.62 N，加速度为 0，但已有速度不一定为 0。<br><span class="step-why">向上提供 19.62+2 才有目标净力。若两力正好抵消，速度保持原值，物体仍可能在运动。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　1980</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [On-Line Computational Scheme for Mechanical Manipulators ↗](https://doi.org/10.1115/1.3149599)
 
 **原文看哪里**　沿牛顿–欧拉递推画两组箭头，先从基座向外传速度和加速度，再从末端向内传力和力矩。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　已知一条运动轨迹在当前时刻的关节角、速度和加速度，想求实现它所需的关节力矩。还需给出连杆惯性参数、重力和外载。
+2. **表示与假设**　从基座沿连杆向外传播角速度与加速度，再利用质心相对于关节的位置求各质心的线加速度。每段都沿用前一段已经算出的结果。
+3. **方法如何运作**　用牛顿和欧拉方程求各段所需的力与力矩。再从末端向内，换到相同坐标系和参考点后合并远端负载，对转动关节取沿关节轴的力矩分量。
+4. **动手验证**　练习　静止的水平杆末端悬挂 2 kg，力臂 0.3 m，忽略杆重，取重力加速度 9.8 m/s²。支撑力矩大小应为 2×9.8×0.3 = 5.88 N·m。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>把 2 kg 负载从匀速上升改成向上加速 1 m/s²，分开计算重力项与惯性项。若执行器上限为 20 N，实际能达到多大加速度？</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Draw both Newton–Euler passes. Propagate motion from base to tip, then forces and moments back to the base.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A trajectory gives joint angles, rates and accelerations at one instant. To find the required torques, also supply link inertia parameters, gravity and external loads.
+2. **Representation**　Propagate angular velocities and accelerations outward from the base. Use each center-of-mass offset to obtain its linear acceleration. Each link reuses the previous link’s results.
+3. **Method**　Use Newton and Euler equations for each link’s required force and moment. Sweep inward, expressing distal loads in a common frame and about a common point. For a revolute joint, project moment onto its axis.
+4. **Check it**　Exercise. Hang 2 kg at a 0.3 m moment arm on a stationary horizontal massless link. With gravitational acceleration 9.8 m/s², the supporting torque magnitude is 2×9.8×0.3 = 5.88 N·m.
+
+</details>
 
 **Try**　Switch a 2 kg load from steady ascent to 1 m/s² upward acceleration. Separate gravity from inertia. What acceleration is attainable with a 20 N force limit?
 

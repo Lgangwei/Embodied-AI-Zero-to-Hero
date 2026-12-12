@@ -22,7 +22,7 @@ hide:
 只想加速一个关节，另一个电机也可能需要出力，因为连杆的运动是耦合的。
 </div>
 
-[范式论文 · 1983 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-dynamics-mass-matrix-coupling)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-dynamics-mass-matrix-coupling)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学 M=[[2,1],[1,2]] kg·m²，希望 q̈=(1,0) rad/s²。
-2. 矩阵相乘得到 τ=(2,1) N·m，第二关节虽不加速也需要力矩。
-3. 若只给 τ=(2,0) N·m，解出 q̈=(4/3,-2/3) rad/s²，第二关节反而会加速。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学 M=[[2,1],[1,2]] kg·m²，希望 q̈=(1,0) rad/s²。<br><span class="step-why">先把目标拆成第一关节加速度为 1、第二关节为 0。质量矩阵的非对角项表明两者互相影响。</span>
+2. 矩阵相乘得到 τ=(2,1) N·m，第二关节虽不加速也需要力矩。<br><span class="step-why">第一行给 2×1+1×0，第二行给 1×1+2×0。第二个力矩用于维持该关节的零加速度。</span>
+3. 若只给 τ=(2,0) N·m，解出 q̈=(4/3,-2/3) rad/s²，第二关节反而会加速。<br><span class="step-why">记两加速度为 a、b。第二行给 a+2b = 0，代入第一行 2a+b = 2，得 −3b = 2。</span>
+
+</div>
 
 </section>
 
@@ -131,11 +135,21 @@ hide:
 
 <p class="field-code">PAPER　/　1983</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [The Calculation of Robot Dynamics Using Articulated-Body Inertias ↗](https://doi.org/10.1177/027836498300200102)
 
 **原文看哪里**　跟踪给定驱动力后如何递推求加速度，留意远端连杆的惯性怎样传回近端关节。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　给定开链机械臂的当前位置、速度、各关节驱动力及连杆质量分布，目标是预测各关节此刻会产生多大加速度。
+2. **表示与假设**　从基座向外计算各连杆的运动和由速度带来的已知项。对每个关节，远端连杆彼此还能运动，因此要计算关节约束下整段机构呈现的等效惯性。
+3. **方法如何运作**　从末端向内递推，逐个消去远端关节的未知加速度，把等效惯性和力传回父连杆。再从基座向外，利用已知的父连杆加速度逐个解出关节加速度。
+4. **动手验证**　练习　先退化为单个转动关节，忽略其他力矩。惯量 0.5 kg·m²，力矩 1 N·m，加速度应为 2 rad/s²。再加远端质量观察结果变化。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>忽略重力和速度项，给两关节施加力矩 (2, 0) N·m。分别用原质量矩阵和去掉非对角项的矩阵求加速度，检查第二关节的符号。</p></div>
 
@@ -145,6 +159,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Trace how actuator forces yield accelerations recursively and how distal inertia enters the calculation at a proximal joint.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Given an open chain’s configuration, velocities, joint efforts and link mass properties, predict the instantaneous joint accelerations.
+2. **Representation**　Sweep outward from the base for link motion and known velocity-dependent terms. Because distal links can move relative to each other, each joint sees an effective inertia shaped by downstream constraints.
+3. **Method**　Sweep inward, eliminating distal joint accelerations and passing effective inertia and force terms to each parent. Then sweep outward and recover each acceleration using its parent’s known acceleration.
+4. **Check it**　Exercise. Start with one revolute joint and no other torques. Inertia 0.5 kg·m² and torque 1 N·m give 2 rad/s². Add distal mass and inspect the change.
+
+</details>
 
 **Try**　Ignore gravity and velocity terms. Apply (2, 0) N·m and solve with the full mass matrix and its diagonal approximation. Check the sign at joint two.
 

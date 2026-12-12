@@ -22,7 +22,7 @@ hide:
 每次测量都很接近，却总比尺子长 0.1 m，说明重复性好不等于测量准确。
 </div>
 
-[范式论文 · 2012 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-sensor-bias-noise)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-sensor-bias-noise)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学参考距离 x=1 m，三次读数为 [1.08,1.10,1.12] m。
-2. 均值为 1.10 m，相对参考偏差估计为 +0.10 m。
-3. 中心化残差为 [-0.02,0,0.02] m，样本标准差为 0.02 m；散布比偏差小，但二者含义不同。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学参考距离 x=1 m，三次读数为 [1.08,1.10,1.12] m。<br><span class="step-why">先用独立参考量固定真实距离，再重复测量，才有办法分辨读数集中和读数准确。</span>
+2. 均值为 1.10 m，相对参考偏差估计为 +0.10 m。<br><span class="step-why">三次读数之和是 3.30 米，除以 3 再减参考值。差为正说明这批读数整体偏大。</span>
+3. 中心化残差为 [-0.02,0,0.02] m，样本标准差为 0.02 m；散布比偏差小，但二者含义不同。<br><span class="step-why">残差平方和为 0.0008。样本均值已由这三次估计，样本方差除以 3 − 1，再开方。</span>
+
+</div>
 
 </section>
 
@@ -136,11 +140,21 @@ hide:
 
 <p class="field-code">PAPER　/　2012</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Accuracy and Resolution of Kinect Depth Data for Indoor Mapping Applications ↗](https://doi.org/10.3390/s120201437)
 
 **原文看哪里**　先读视差到深度的几何模型，再对照图 10 的平面拟合残差、理论随机误差和深度分辨率。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　同一面平墙，离初代 Kinect 越远，点云为什么越厚？相机拍下投影器打出的红外斑点，先测斑点相对参考图案的位移。
+2. **表示与假设**　把位移记为视差 d，把沿相机光轴的深度记为 Z。经标定后，深度的倒数满足 1/Z = a·d + b，其中 a 和 b 由设备几何与标定决定。
+3. **方法如何运作**　对上式求导，深度对视差的敏感度大小为 |a|Z²。因此同样小的视差波动，在远处会转成更大的深度波动。
+4. **动手验证**　算例 · 若距离翻倍且视差噪声不变，预计深度标准差约为原来的 4 倍。对照图 10，分别找平面残差的散布和相邻深度档位的间距。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>把本节三次测距都减去 0.10 m。记录均值与标准差各自如何变化，再判断图 10 中的标准差能否单独揭示恒定偏差。</p></div>
 
@@ -150,6 +164,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Read the disparity-to-depth geometry, then compare plane-fit residuals, predicted random error and depth resolution in Figure 10.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Why does a flat wall look thicker in a distant point cloud? The original Kinect measures how far projected infrared speckles shift from a reference pattern.
+2. **Representation**　Call the shift disparity d and the axial depth Z. Calibration supplies the constants a and b in the relation 1/Z = a·d + b.
+3. **Method**　Differentiating gives a sensitivity magnitude of |a|Z². The same small disparity fluctuation creates a larger depth fluctuation farther away.
+4. **Check it**　Example · Doubling depth at fixed disparity noise predicts roughly four times the depth standard deviation. In Fig. 10 distinguish the spread of plane residuals from the spacing of depth levels.
+
+</details>
 
 **Try**　Subtract 0.10 m from each of the three readings. Track the mean and standard deviation. Can the dispersion plotted in Figure 10 reveal a constant bias on its own?
 

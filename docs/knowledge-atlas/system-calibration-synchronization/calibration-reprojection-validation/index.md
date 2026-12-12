@@ -22,7 +22,7 @@ hide:
 模型把标定角点投回图像很准，不代表机器人坐标里的毫米尺度也一定正确。
 </div>
 
-[范式论文 · 2000 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-calibration-reprojection-validation)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-calibration-reprojection-validation)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学三个观测点为 (100,100)、(200,100)、(100,200) px；预测为 (101,100)、(200,102)、(98,200) px。
-2. 每点欧氏残差分别为 1、2、2 px，平方和为 9 px²。
-3. 以点数 3 为分母，RMS=√(9/3)=√3≈1.732 px；若改按 6 个坐标分量平均会得到约 1.225 px，定义不同。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学三个观测点为 (100,100)、(200,100)、(100,200) px；预测为 (101,100)、(200,102)、(98,200) px。<br><span class="step-why">按同一角点逐对做预测减观测，得到 (1,0)、(0,2)、(−2,0)，保留方向有助于排查系统偏差。</span>
+2. 每点欧氏残差分别为 1、2、2 px，平方和为 9 px²。<br><span class="step-why">每对横纵残差先平方再相加，三项为 1、4、4，左右相反的偏差就不会互相抵消。</span>
+3. 以点数 3 为分母，RMS=√(9/3)=√3≈1.732 px；若改按 6 个坐标分量平均会得到约 1.225 px，定义不同。<br><span class="step-why">按点平均得到每个二维误差向量的均方长度，按坐标平均则多除以 2，开方后相差 √2 倍。</span>
+
+</div>
 
 </section>
 
@@ -133,11 +137,21 @@ hide:
 
 <p class="field-code">PAPER　/　2000</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [A Flexible New Technique for Camera Calibration ↗](https://doi.org/10.1109/34.888718)
 
 **原文看哪里**　沿平面标定板的多视角单应矩阵追踪内参初值，再看非线性优化用哪些图像残差修正参数。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　只有一块平面棋盘格，怎样求相机焦距和主点？给出角点在板上的已知坐标，拍摄多个不同倾斜角度的图像。
+2. **表示与假设**　逐张匹配板上角点与图像像素，拟合平面到图像的单应矩阵 H。去掉相机内参的作用后，H 的前两列对应板上两个轴的方向，尺度相同且互相垂直。
+3. **方法如何运作**　汇总多张图的等长与正交约束，解出共享内参初值和各自的板姿态。再加入径向畸变，联合调整参数，使投影角点接近实测像素。
+4. **动手验证**　练习 · 留一张倾斜照片，用已求内参估计这张图的板姿态。比较中心与边缘角点的投影残差，看边缘是否仍有同向偏移。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>让标定板格长和各帧平移同时扩大一倍，检查归一化投影是否改变。设计一次用独立量尺与新视角发现尺度错误的验证。</p></div>
 
@@ -147,6 +161,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Trace how homographies of a planar target initialize intrinsics, then identify the image residuals used in nonlinear refinement.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　How can a flat checkerboard reveal focal lengths and the principal point? Use known corner coordinates on the board and take images at different tilts.
+2. **Representation**　Match corners to pixels and fit a planar mapping H for each image. After undoing camera intrinsics, the first two columns represent board axes with equal scale and perpendicular directions.
+3. **Method**　Combine equal-length and orthogonality constraints to initialize shared intrinsics and per-view poses. Include radial distortion and jointly refine the parameters against observed pixels.
+4. **Check it**　Exercise · Hold out a tilted image, fix the calibrated intrinsics and estimate its board pose. Compare central and peripheral pixel residuals for a systematic edge pattern.
+
+</details>
 
 **Try**　Double the target square size and every view’s translation. Check whether normalized projections change. Design a held-out measurement using a ruler and a new view.
 

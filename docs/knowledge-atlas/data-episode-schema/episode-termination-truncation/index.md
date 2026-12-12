@@ -22,7 +22,7 @@ hide:
 任务已经结束与只是评估预算耗尽不同，后续是否还有价值会影响学习目标。
 </div>
 
-[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-episode-termination-truncation)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-episode-termination-truncation)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ episode、价值估计
 
 ## 2 · 跟着例子算一遍
 
-1. 教学r=1、折扣γ=0.9、下一状态估值V=5，奖励按无量纲教学分数。
-2. 非终止或外部时间截断目标为1+0.9×5=5.5。
-3. 真正终止的目标为1；把两个结束标记合并会错误地丢失4.5的bootstrap项。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学r=1、折扣γ=0.9、下一状态估值V=5，奖励按无量纲教学分数。<br><span class="step-why">把当前一步已经得到的分数 r 和之后可能得到的估值 V 分开。折扣只作用在未来部分。</span>
+2. 非终止或外部时间截断目标为1+0.9×5=5.5。<br><span class="step-why">采样被打断时，原任务仍可继续。用重置前最后状态的估值乘折扣，得到 4.5，再加当前奖励。</span>
+3. 真正终止的目标为1；把两个结束标记合并会错误地丢失4.5的bootstrap项。<br><span class="step-why">任务真正结束后未来部分为零。若把采样截止也当成终止，目标就会从 5.5 错降到 1。</span>
+
+</div>
 
 </section>
 
@@ -131,11 +135,21 @@ episode、价值估计
 
 <p class="field-code">PAPER　/　2017</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Time Limits in Reinforcement Learning ↗](https://arxiv.org/abs/1712.00378)
 
 **原文看哪里**　区分带倒计时的有限时域任务和为便于采样而强制复位的持续任务。追踪两者在最后一条转移上如何计算后续价值。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　两段轨迹都在第 100 步结束。一段任务本来就只有 100 步，另一段只是采集器每 100 步重置一次。相同的结束位置对应不同的未来。
+2. **表示与假设**　在有限时域任务里，剩余时间改变最优决策，把它纳入状态。持续任务中的采集截止只形成截断，保留重置前的最后观测。
+3. **方法如何运作**　若任务真正终止，最后一步的价值目标只有即时奖励。若只是截断，则加上折扣因子 γ 乘末次观测的估计价值，保留未采集到的未来。
+4. **动手验证**　算例 · 奖励为 1，γ = 0.9，末次观测的估计价值为 5。终止目标为 1，截断目标为 1 + 0.9 × 5 = 5.5。切勿用下一回合的初始观测代替。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>对奖励 1、折扣 0.9、后继价值 5 的记录，分别填入自然终止和采样截断的目标值，解释差出的 4.5 分。</p></div>
 
@@ -145,6 +159,16 @@ episode、价值估计
 <summary>English reading guide</summary>
 
 **Read**　Compare a finite-horizon task with a continuing task reset for sampling. Trace the continuation value on each final transition.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Two traces stop at step 100. One task lasts exactly 100 steps, while the other collector simply resets every 100 steps. Their final positions can have different futures.
+2. **Representation**　In a finite-horizon task, remaining time can change the best decision, so include it in state. For a continuing task, preserve the final observation before an artificial reset.
+3. **Method**　At actual termination the last target is the immediate reward. At truncation add the discount factor γ times the estimated value of the final observation, accounting for the unseen future.
+4. **Check it**　Example · With reward 1, γ = 0.9 and estimated final value 5, the terminal target is 1 and the truncated target is 1 + 0.9 × 5 = 5.5. Keep the reset observation out of this calculation.
+
+</details>
 
 **Try**　For reward 1, discount 0.9 and next value 5, compute both the terminal and cutoff targets. Account for the 4.5-point difference.
 

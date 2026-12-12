@@ -22,7 +22,7 @@ hide:
 同一批轨迹反复优化可能让新策略偏离采集策略太多，PPO用保守代理目标抑制部分过大变化的收益。
 </div>
 
-[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-rl-ppo-clipping)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-rl-ppo-clipping)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学采样动作旧概率0.5、新概率0.7，优势A=2分。
-2. ρ=1.4，未裁剪项2.8，裁剪后项1.2×2=2.4。
-3. 代理项取2.4，继续增大该概率不再提高这个正优势样本的裁剪分支收益。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学采样动作旧概率0.5、新概率0.7，优势A=2分。<br><span class="step-why">比较同一状态下同一动作的概率。正优势表示这次表现好于基准，训练倾向于增加它的概率。</span>
+2. ρ=1.4，未裁剪项2.8，裁剪后项1.2×2=2.4。<br><span class="step-why">用 0.7 除以 0.5 得 1.4，高于上限 1.2。把原比值和截到上限的比值分别乘以优势。</span>
+3. 代理项取2.4，继续增大该概率不再提高这个正优势样本的裁剪分支收益。<br><span class="step-why">取两项中较小者。若新概率再升到 0.8，原项升到 3.2，较小项仍为 2.4，可见限制的是收益。</span>
+
+</div>
 
 </section>
 
@@ -135,11 +139,21 @@ hide:
 
 <p class="field-code">PAPER　/　2017</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Proximal Policy Optimization Algorithms ↗](https://arxiv.org/abs/1707.06347)
 
 **原文看哪里**　在裁剪替代目标中先固定优势符号，分别画出新旧策略概率比与两项取小值后的目标。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　用一批旧策略采到的数据多次更新，策略可能变化过快。PPO 的裁剪版本先记录采样动作的旧概率，再估计优势 A，表示该动作相对基准好多少。
+2. **表示与假设**　用新策略对同一状态和动作重新打分，新概率除以旧概率得到比值 r。连续动作使用概率密度。r 大于 1，表示新策略更倾向于这个动作。
+3. **方法如何运作**　分别计算 r×A 和裁剪后比值乘 A，取较小者再对样本求平均并最大化。正优势限制继续抬高概率的收益，负优势限制继续压低概率的收益。
+4. **动手验证**　练习 · 设裁剪区间为 0.8 到 1.2，r＝1.5。A＝2 时取 3 和 2.4 中的 2.4。A＝−2 时取 −3 和 −2.4 中的 −3，所以裁剪没有硬性锁住 r。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>用概率比 1.4、裁剪半宽 0.2，分别代入优势 2 和 −2，逐项计算取小值后哪一侧仍有梯度。</p></div>
 
@@ -149,6 +163,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Fix the sign of the advantage and plot the clipped surrogate against the new-to-old policy probability ratio.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Repeatedly updating on one batch can change a policy too quickly. Clipped PPO records the old probability of the sampled action and estimates its advantage A relative to a baseline.
+2. **Representation**　Score the same action in the same state under the new policy. The ratio r is the new probability divided by the old one, using densities for continuous actions. A ratio above 1 means increased preference.
+3. **Method**　Compare r×A with the clipped ratio times A. Maximize the batch average of the smaller term. Positive advantages limit the incentive to raise probability further. Negative advantages limit the incentive to lower it further.
+4. **Check it**　Exercise. With a clip range of 0.8 to 1.2 and r = 1.5, A = 2 gives the smaller of 3 and 2.4, or 2.4. With A = −2 the smaller value is −3. Clipping does not impose a hard bound on r.
+
+</details>
 
 **Try**　For ratio 1.4 and clip width 0.2, substitute advantages 2 and −2. Compute both terms and identify which case retains a gradient after taking the minimum.
 

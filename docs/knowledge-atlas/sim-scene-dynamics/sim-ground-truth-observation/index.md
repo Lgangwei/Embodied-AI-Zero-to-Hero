@@ -22,7 +22,7 @@ hide:
 仿真器知道物体精确位置，真实相机通常不知道；把真值喂给策略会改变任务难度。
 </div>
 
-[范式论文 · 2020 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-sim-ground-truth-observation)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-sim-ground-truth-observation)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学真实位置为1 m，相机估计偏差−0.02 m，通信延迟0.1 s。
-2. 若物体以0.2 m/s移动，旧状态相对当前少0.02 m；加入测量偏差得到观测0.96 m。
-3. 直接使用1 m真值会隐藏0.04 m的观测链路差异。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学真实位置为1 m，相机估计偏差−0.02 m，通信延迟0.1 s。<br><span class="step-why">以现在的真实位置作基准，分别追踪相机拍摄时刻的旧位置和相机本身额外引入的偏差。</span>
+2. 若物体以0.2 m/s移动，旧状态相对当前少0.02 m；加入测量偏差得到观测0.96 m。<br><span class="step-why">物体向正方向移动，先回推 0.2 × 0.1 米得到旧位置 0.98 米，再减去测量偏差的幅值。</span>
+3. 直接使用1 m真值会隐藏0.04 m的观测链路差异。<br><span class="step-why">同一方向的两项误差在此例累加。用真值喂给策略会跳过这两步，使仿真输入比实际观测更理想。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　2020</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [robosuite: A Modular Simulation Framework and Benchmark for Robot Learning ↗](https://arxiv.org/abs/2009.12293)
 
 **原文看哪里**　从仿真环境、控制器与传感器模块追踪一次策略决策，分别列出动作写入和观测返回的时刻。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　策略发出“向右移动一点”，仿真器怎样让夹爪真的移动？先选定机械臂、夹爪、工作台和任务，再确定策略的动作接口。
+2. **表示与假设**　以末端位姿控制为例，策略根据相机或机器人状态输出目标位姿变化。控制器把这个变化与当前位姿组合为目标，再根据跟踪误差生成关节控制量。
+3. **方法如何运作**　一条策略动作可以跨越多个物理步。仿真器更新机器人和物体状态，环境按传感器配置提供新观测，并根据任务定义计算奖励。
+4. **动手验证**　算例 · 若策略每 50 ms 更新一次，物理步长为 2 ms，一条动作跨 25 个物理步。记录一次动作前后的夹爪高度，检查命令方向与位移符号。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>在同一时间轴上画出真实位置、带偏差的相机读数与延迟到达的观测。把真值字段从策略输入中删除后，哪些量只能用于评估？</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Trace a policy decision through the environment, controller and sensor modules. Mark when the action is written and the observation is returned.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　How does a request to move right become simulated gripper motion? Choose an arm, gripper, workspace and task, then specify the policy’s action interface.
+2. **Representation**　For an end-effector pose controller, the policy predicts a pose change from images or robot state. The controller builds a target from that change and the current pose, then translates tracking error into joint commands.
+3. **Method**　One policy action can span several physics steps. Simulation advances robot and object states. The environment returns sensor observations and computes the task reward.
+4. **Check it**　Example · A 50 ms policy period spans 25 physics steps at 2 ms each. Log gripper height before and after an upward command to check the displacement sign.
+
+</details>
 
 **Try**　Plot true position, biased camera reading and delayed observation on one timeline. After removing ground truth from the policy inputs, which quantities remain evaluation-only?
 

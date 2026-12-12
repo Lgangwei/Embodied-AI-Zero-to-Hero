@@ -44,9 +44,15 @@ Objectives, constraints, and optimization · 本页拆成 **4 个小知识点**�
 
 ### 手算或追踪一个例子
 
-1. 教学 x0=0，α=0.5，初始梯度 -3。
-2. 第一次更新为 0-0.5×(-3)=1.5，第二次为 2.25。
-3. 第三次为 2.625；误差每次减半，不是每次减少固定距离。
+<div class="worked-path" data-scene="optimization-gradient-step" markdown="block">
+
+![梯度给方向，步长决定走多远 · 分步示意](../../../assets/step-scenes/optimization-gradient-step.gif)
+
+1. 教学 x0=0，α=0.5，初始梯度 -3。<br><span class="step-why">把 x₀ = 0 代入斜率公式 x−3。负号表示往右增大 x 可使附近的损失下降。</span>
+2. 第一次更新为 0-0.5×(-3)=1.5，第二次为 2.25。<br><span class="step-why">更新一次后应重新算斜率，1.5−3 = −1.5。再算 1.5−0.5×(−1.5) = 2.25。</span>
+3. 第三次为 2.625；误差每次减半，不是每次减少固定距离。<br><span class="step-why">剩余距离为 3−2.25 = 0.75。这次只补一半，即 0.375，加回 2.25 才得到 2.625。</span>
+
+</div>
 
 ### 用图理解
 
@@ -124,9 +130,13 @@ Objectives, constraints, and optimization · 本页拆成 **4 个小知识点**�
 
 ### 手算或追踪一个例子
 
-1. 教学目标 2 rad，允许区间 [-1,1] rad。
-2. q=0 时损失 4 rad²；q=1 时损失 1 rad²。
-3. 可行最优为 1 rad，但仍有 1 rad 跟踪残差；不能把优化结束写成到达目标。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学目标 2 rad，允许区间 [-1,1] rad。<br><span class="step-why">先在数轴上标出允许区间和目标。目标比上界多 1 rad，因此不存在误差为零的可行解。</span>
+2. q=0 时损失 4 rad²；q=1 时损失 1 rad²。<br><span class="step-why">将两个候选值分别代入 (q−2)²，得到 (−2)² 和 (−1)²，这里的损失单位也要平方。</span>
+3. 可行最优为 1 rad，但仍有 1 rad 跟踪残差；不能把优化结束写成到达目标。<br><span class="step-why">区间内任意 q 都不超过 1，所以距离 2 至少为 1。到达上界已是最优，却仍与目标有距离。</span>
+
+</div>
 
 ### 用图理解
 
@@ -190,9 +200,13 @@ Objectives, constraints, and optimization · 本页拆成 **4 个小知识点**�
 
 ### 手算或追踪一个例子
 
-1. 教学无正则 λ=0 时 x=10，可精确得到 y=1。
-2. λ=0.01 时 x=5，输出 y=0.5；λ=0.09 时 x=1，输出 y=0.1。
-3. 输入缩小的同时拟合偏差扩大，必须按任务需求选择权衡。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学无正则 λ=0 时 x=10，可精确得到 y=1。<br><span class="step-why">没有惩罚时，只要 0.1x = 1 即可把损失降到零。两边同除以 0.1，得到 x = 10。</span>
+2. λ=0.01 时 x=5，输出 y=0.5；λ=0.09 时 x=1，输出 y=0.1。<br><span class="step-why">将两种 λ 依次代入，分母为 0.02 和 0.10。用 0.1 分别除以它们，再把所得输入乘回 0.1。</span>
+3. 输入缩小的同时拟合偏差扩大，必须按任务需求选择权衡。<br><span class="step-why">把三组结果并排写，输入从 10 降至 5、1，输出与目标的差依次为 0、0.5、0.9。</span>
+
+</div>
 
 ### 用图理解
 
@@ -267,9 +281,13 @@ Objectives, constraints, and optimization · 本页拆成 **4 个小知识点**�
 
 ### 手算或追踪一个例子
 
-1. 教学从 x=0 出发，此时梯度为 0，损失为 1。
-2. 若只检查梯度阈值，算法可能立即停止。
-3. 检查 x=±1 得到损失 0，说明 x=0 不是最小解；小步长或小梯度不足以证明全局最优。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学从 x=0 出发，此时梯度为 0，损失为 1。<br><span class="step-why">代入 4x(x²−1)，因 x 为零，整个乘积为零。再代入原损失 (0²−1)²，却得到 1。</span>
+2. 若只检查梯度阈值，算法可能立即停止。<br><span class="step-why">梯度只测当前位置附近的一阶变化。山顶和谷底都可能有水平切线，单看斜率分不清两者。</span>
+3. 检查 x=±1 得到损失 0，说明 x=0 不是最小解；小步长或小梯度不足以证明全局最优。<br><span class="step-why">代入 ±1 时括号内变为零。由于平方项不会小于零，这两个候选点还给出了全局最低损失。</span>
+
+</div>
 
 ### 用图理解
 

@@ -22,7 +22,7 @@ hide:
 策略输出只是候选命令，不应直接等同允许硬件执行的命令。
 </div>
 
-[范式论文 · 2021 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-hardware-command-admission)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-hardware-command-admission)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学纯离线夹具：允许角度[−1,1] rad，命令A=0.6 rad，B=1.2 rad，C=NaN。
-2. A通过该范围检查，B超上界0.2 rad被拒绝，C在有限性检查阶段被拒绝。
-3. A仍未通过其他准入项目，不能凭这个单项测试触发真实运动。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学纯离线夹具：允许角度[−1,1] rad，命令A=0.6 rad，B=1.2 rad，C=NaN。<br><span class="step-why">先确认三条离线测试数据的单位与字段类型。NaN 表示无有效数值，需要单独处理。</span>
+2. A通过该范围检查，B超上界0.2 rad被拒绝，C在有限性检查阶段被拒绝。<br><span class="step-why">先查有限性，再比较上下界。B 与上限之差是 1.2−1.0=0.2 rad，C 没有可比较的正常数值。</span>
+3. A仍未通过其他准入项目，不能凭这个单项测试触发真实运动。<br><span class="step-why">把结果写成“单项范围测试通过”。维度、时序和其他接口条件在这组三条数据中都没有得到验证。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　2021</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [safe-control-gym: a Unified Benchmark Suite for Safe Learning-based Control and Reinforcement Learning in Robotics ↗](https://arxiv.org/abs/2109.06325)
 
 **原文看哪里**　把任务目标、显式约束和扰动分列。跟踪控制器得到高回报时仍可能在哪一项约束上出现违例。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　两种控制器都能跟踪目标，谁更常越界？先在同一仿真任务中写明目标、初值和状态或动作约束。
+2. **表示与假设**　用统一的环境接口提供观测与动作，并声明控制器能用的模型、约束和扰动信息。
+3. **方法如何运作**　逐步记录状态、控制量和约束函数，分别累计跟踪代价与违规次数或幅度，保留扰动条件。
+4. **动手验证**　练习给仿真位置设上限 1，轨迹是 0.8、1.1、0.9。只有第二步越界，超出 0.1。平均位置会掩盖这一事件。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>在离线日志中找一条回报较高但越过约束的动作。分别记录策略输出、约束检查结果和实际采用值。</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　List objectives, constraints and disturbances separately. Check how a high-return controller might still violate a constraint.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Two controllers track a target. Which violates constraints more often? Specify objective, initial conditions and state or action constraints in the same simulation.
+2. **Representation**　Use the same environment interface and declare what model, constraints and disturbance information each controller receives.
+3. **Method**　Log state, control and constraint values step by step. Compute tracking cost separately from violation counts or magnitudes under each disturbance.
+4. **Check it**　Exercise. A simulated trace of 0.8, 1.1, 0.9 exceeds a limit of 1 only at step two by 0.1. Its average hides that event.
+
+</details>
 
 **Try**　Find a high-return action violating a constraint in an offline log. Record policy output, constraint result and applied value separately.
 

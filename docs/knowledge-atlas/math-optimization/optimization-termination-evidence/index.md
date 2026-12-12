@@ -22,7 +22,7 @@ hide:
 梯度很小可能因为在谷底，也可能站在山顶；返回 success 必须结合问题定义阅读。
 </div>
 
-[范式论文 · 2020 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-optimization-termination-evidence)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-optimization-termination-evidence)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学从 x=0 出发，此时梯度为 0，损失为 1。
-2. 若只检查梯度阈值，算法可能立即停止。
-3. 检查 x=±1 得到损失 0，说明 x=0 不是最小解；小步长或小梯度不足以证明全局最优。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学从 x=0 出发，此时梯度为 0，损失为 1。<br><span class="step-why">代入 4x(x²−1)，因 x 为零，整个乘积为零。再代入原损失 (0²−1)²，却得到 1。</span>
+2. 若只检查梯度阈值，算法可能立即停止。<br><span class="step-why">梯度只测当前位置附近的一阶变化。山顶和谷底都可能有水平切线，单看斜率分不清两者。</span>
+3. 检查 x=±1 得到损失 0，说明 x=0 不是最小解；小步长或小梯度不足以证明全局最优。<br><span class="step-why">代入 ±1 时括号内变为零。由于平方项不会小于零，这两个候选点还给出了全局最低损失。</span>
+
+</div>
 
 </section>
 
@@ -136,11 +140,21 @@ hide:
 
 <p class="field-code">PAPER　/　2020</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [OSQP: An Operator Splitting Solver for Quadratic Programs ↗](https://web.stanford.edu/~boyd/papers/osqp.html)
 
 **原文看哪里**　从凸二次目标和线性约束读起，找到原始与对偶残差的停止判据，以及判别不可行的条件。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　想让优化变量 x 尽量接近期望值，又要求线性组合 Ax 落在给定上下界之间。目标是凸二次函数，约束可能互相冲突。
+2. **表示与假设**　引入辅助量 z 表示 Ax，把复杂问题拆成满足 z = Ax 的联系和逐项检查 z 上下界两部分。两份量暂时可以不一致。
+3. **方法如何运作**　交替方向乘子法反复解线性系统、把更新后的辅助候选值投影回允许区间，再按不一致量更新乘子。检查原始残差和对偶残差，分别核对可行性与最优性条件。
+4. **动手验证**　练习　最小化 (x−3)²，限定 0 ≤ x ≤ 2。解为 2。再尝试同时要求 x ≤ 2 且 x ≥ 3，区分不可行证书与仅仅达到迭代上限。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>给一个关节同时设置至少 2 rad 和至多 1 rad 两条约束。找出论文如何报告不可行，再将它与达到迭代上限、抓取失败分成三类记录。</p></div>
 
@@ -150,6 +164,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Start with the convex quadratic objective and linear constraints. Find the primal and dual stopping tests and the infeasibility checks.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Choose variables x close to a target while keeping linear combinations Ax between lower and upper bounds. The objective is convex quadratic, and the constraints may conflict.
+2. **Representation**　Introduce an auxiliary z for Ax. Separate the relation z = Ax from the componentwise bounds on z. The two quantities may disagree during iteration.
+3. **Method**　ADMM repeatedly solves a linear system, projects an auxiliary candidate onto its bounds and updates multipliers from disagreement. Primal and dual residuals check feasibility and stationarity respectively.
+4. **Check it**　Exercise. Minimize (x−3)² on [0,2] to obtain 2. Then impose x ≤ 2 and x ≥ 3 simultaneously and distinguish a certificate of infeasibility from hitting an iteration limit.
+
+</details>
 
 **Try**　Constrain one joint to be at least 2 rad and at most 1 rad. Find how the paper detects infeasibility, then log it separately from an iteration limit and a failed grasp.
 

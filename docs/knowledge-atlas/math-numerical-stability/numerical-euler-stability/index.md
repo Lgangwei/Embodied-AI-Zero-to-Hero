@@ -22,7 +22,7 @@ hide:
 现实模型会平稳回到零，仿真却越摆越大，可能是时间步不适合，而不是物理模型必然失稳。
 </div>
 
-[范式论文 · 1998 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-numerical-euler-stability)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-numerical-euler-stability)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学 x0=1 m；h=0.1 s 时每步乘 0.6，前三步为 0.6、0.36、0.216 m。
-2. h=0.6 s 时每步乘 -1.4，前三步为 -1.4、1.96、-2.744 m。
-3. 第二组符号交替且绝对值增长，属于离散数值发散，不是连续方程的真实衰减。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学 x0=1 m；h=0.1 s 时每步乘 0.6，前三步为 0.6、0.36、0.216 m。<br><span class="step-why">一步更新为旧值加上当前斜率乘步长。代入 h = 0.1，倍率 1−4×0.1 = 0.6，后续反复乘它。</span>
+2. h=0.6 s 时每步乘 -1.4，前三步为 -1.4、1.96、-2.744 m。<br><span class="step-why">换成 0.6 s，倍率变为 1−2.4 = −1.4。第二步负负得正，第三步再乘负数便翻回负值。</span>
+3. 第二组符号交替且绝对值增长，属于离散数值发散，不是连续方程的真实衰减。<br><span class="step-why">负号让方向交替，倍率绝对值 1.4 让幅度增大。连续解 exp(−4t) 始终为正并趋近零。</span>
+
+</div>
 
 </section>
 
@@ -137,11 +141,21 @@ h=0.5 s 是否渐近稳定？
 
 <p class="field-code">PAPER　/　1998</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Large Steps in Cloth Simulation ↗](https://www.cs.cmu.edu/~baraff/papers/sig98.pdf)
 
 **原文看哪里**　看布料中的高刚度为什么限制时间步长，再追踪隐式积分如何把下一步状态的求解转为线性系统。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　布料拉伸时回复力很强，显式方法若跨步过大容易振荡。给定布料各顶点的位置、速度、质量和受力模型，怎样推进更长的一步？
+2. **表示与假设**　把整块布的顶点位置和速度分别堆成向量。隐式更新按下一时刻的状态计算力，因此未知速度增量也出现在力的表达式里。
+3. **方法如何运作**　在当前状态附近，用力对位置、速度的导数近似力的变化。把下一步位置写成速度的函数，整理为稀疏线性系统，再在约束下求出速度增量。
+4. **动手验证**　练习　固定布的一角，比较两种时间步长在同一模拟时刻的顶点位置和振幅。大步长即使没有发散，也可能让摆动衰减得更快。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>对 dx/dt = −4x 和步长 0.6 s，分别算出显式与隐式 Euler 的单步倍率。先预测振荡和衰减，再迭代五步验证。</p></div>
 
@@ -151,6 +165,16 @@ h=0.5 s 是否渐近稳定？
 <summary>English reading guide</summary>
 
 **Read**　Study how stiffness limits time steps in cloth simulation, then trace how implicit integration leads to a linear system for the next state.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Strong stretching forces can make large explicit steps unstable. Given cloth vertex positions, velocities, masses and a force model, how can we advance a longer step?
+2. **Representation**　Stack vertex positions and velocities into vectors. An implicit update evaluates forces at the next state, so the unknown velocity change also enters the force calculation.
+3. **Method**　Approximate force changes using position and velocity derivatives at the current state. Express the next position through velocity, collect a sparse linear system and solve for constrained velocity increments.
+4. **Check it**　Exercise. Pin one corner and compare vertex positions and amplitudes at the same simulated time for two step sizes. A stable large step may still damp motion more strongly.
+
+</details>
 
 **Try**　For dx/dt = −4x and a 0.6 s step, derive the amplification factors for explicit and implicit Euler. Predict oscillation and decay, then test five steps.
 

@@ -17,7 +17,7 @@
 
 **[打开在线横向学习树 →](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/index_cn/)**
 
-[范式论文导读 · 108 篇](docs/paper-guide.md)
+[九个方向的分步动画课](docs/step-lab.md) · [在线逐步播放](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/step-lab/) · [范式论文导读 · 108 篇](docs/paper-guide.md)
 
 ![同一个方块，先看深度采样，再看全表面点云，最后移除一个三角面。](docs/assets/point-cloud-mesh.gif)
 

@@ -22,7 +22,7 @@ hide:
 视频里轮子似乎倒转，或传感器看不到振动，可能是采样造成的假象。
 </div>
 
-[范式论文 · 1949 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-sensor-sampling-aliasing)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-sensor-sampling-aliasing)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学 x(t)=sin(2π×10t)，幅度无量纲、频率 10 Hz。
-2. 以 10 Hz 在 t=0、0.1、0.2 s 采样，三个值全部为 0。
-3. 以 40 Hz 在 0、0.025、0.05、0.075、0.1 s 采样，依次为 0、1、0、-1、0，能看到振荡。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学 x(t)=sin(2π×10t)，幅度无量纲、频率 10 Hz。<br><span class="step-why">每秒完成 10 次振荡，每个周期就是 1 ÷ 10 = 0.1 秒。把它与采样间隔比较。</span>
+2. 以 10 Hz 在 t=0、0.1、0.2 s 采样，三个值全部为 0。<br><span class="step-why">每隔一个完整周期才读一次，代入的相位恰好是 0、2π、4π，每次都在同一个过零点。</span>
+3. 以 40 Hz 在 0、0.025、0.05、0.075、0.1 s 采样，依次为 0、1、0、-1、0，能看到振荡。<br><span class="step-why">一个周期内有四个不同相位，间隔 π/2。第五次读数已是下一周期的起点。</span>
+
+</div>
 
 </section>
 
@@ -141,11 +145,21 @@ hide:
 
 <p class="field-code">PAPER　/　1949</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Communication in the Presence of Noise ↗](https://doi.org/10.1109/JRPROC.1949.232969)
 
 **原文看哪里**　读带限信号的采样定理，把信号最高频率与相邻样本之间的时间间隔对应起来。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　传感器每隔 T 秒只读一次，能否恢复读数之间的波形？先假设连续信号不含高于 B 赫兹的成分。
+2. **表示与假设**　采样率为 1/T。等间隔采样会让频谱以这个间隔重复，每份频谱从中心向两侧各延伸 B 赫兹。
+3. **方法如何运作**　令采样率大于 2B，频谱副本便分开了。理想低通滤波可以取回中央那一份。副本若重叠，采样后很难再拆开。
+4. **动手验证**　算例 · 每秒取 10 点，在 t = n/10 代入 4 Hz 和 6 Hz 的零相位余弦。两列数完全相同，这就是混叠。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>对初相位为零的 10 Hz 正弦信号，分别按 10、20、40 Hz 从零时刻开始采样。写出前四个样本，解释为何临界采样也可能全为零。</p></div>
 
@@ -155,6 +169,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Read the sampling theorem for band-limited signals. Match the highest frequency to the spacing between samples.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A sensor reports once every T seconds. Can we recover the waveform between samples? Assume the continuous signal has no frequency components above B hertz.
+2. **Representation**　The sampling rate is 1/T. Uniform sampling repeats the spectrum at that spacing, and each copy extends B hertz on either side of its center.
+3. **Method**　Choosing a rate above 2B separates the copies. An ideal low-pass filter can recover the central copy. Overlapping components become ambiguous after sampling.
+4. **Check it**　Example · Sample zero-phase 4 Hz and 6 Hz cosines at t = n/10 seconds. Identical values at every integer n demonstrate aliasing.
+
+</details>
 
 **Try**　Sample a zero-phase 10 Hz sine from time zero at 10, 20 and 40 Hz. List the first four samples and explain why the boundary rate can also yield all zeros.
 

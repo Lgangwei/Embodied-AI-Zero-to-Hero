@@ -22,7 +22,7 @@ hide:
 几乎相同的浮点输出可能不逐位相同；但任意放大容差又会掩盖真实错误。
 </div>
 
-[范式论文 · 2020 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-workflow-numerical-tolerance)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-workflow-numerical-tolerance)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学参考位置 b=1.000 m，复现 a=1.001 m；设 atol=0.0005 m，rtol=0.001。
-2. 允许误差为 0.0005+0.001×1=0.0015 m，实际误差 0.001 m，故通过。
-3. 若 b=0 m、a=0.001 m，相同设置只允许 0.0005 m，故拒绝。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学参考位置 b=1.000 m，复现 a=1.001 m；设 atol=0.0005 m，rtol=0.001。<br><span class="step-why">把绝对容差换成 0.5 mm，便于理解允许的固定误差。相对容差 0.001 表示参考量的千分之一。</span>
+2. 允许误差为 0.0005+0.001×1=0.0015 m，实际误差 0.001 m，故通过。<br><span class="step-why">相对项是 1 mm，加上固定的 0.5 mm，共允许 1.5 mm。两位置只差 1 mm，仍在范围内。</span>
+3. 若 b=0 m、a=0.001 m，相同设置只允许 0.0005 m，故拒绝。<br><span class="step-why">参考值归零时，相对项也归零。误差仍是 1 mm，却只剩 0.5 mm 的固定额度。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　2020</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Improving Reproducibility in Machine Learning Research (A Report from the NeurIPS 2019 Reproducibility Program) ↗](https://arxiv.org/abs/2003.12206)
 
 **原文看哪里**　查找论文中的可复现性清单，分别标出复用代码、确认数据和解释实验结果所需的信息。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　读到一张模型排名表，另一个团队能否按相同条件得到可比较的结果？先明确要核查的是哪一行、哪个指标。
+2. **表示与假设**　从该指标往回追，列出数据来源和划分、预处理、模型配置、训练预算及评估方式。每项都应能定位到论文、代码或运行记录。
+3. **方法如何运作**　这项计划把论文清单、代码提交政策和独立复现挑战结合起来。清单提示缺失信息，代码展示实现，独立复跑暴露文字与实现之间的差异。
+4. **动手验证**　练习　让同伴只看你给的记录复算验证集准确率。如果两人分母不同，先核查过滤规则和样本清单，再比较训练方法。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>为参考位置 1.000 m 和复现位置 1.001 m 写下绝对误差与允许误差。只改变显示单位为毫米时，哪项容差必须同步换算？</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Read the reproducibility checklist and separate the information needed to rerun code, identify data and interpret results.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Could a second team reproduce a comparable result from a model ranking? First identify the row and metric supporting the claim.
+2. **Representation**　Trace the metric back to the dataset and split, preprocessing, configuration, training budget and evaluation protocol. Link each choice to the paper, code or logs.
+3. **Method**　The program combined a reproducibility checklist, a code submission policy and an independent replication challenge. The checklist flags omissions, code exposes implementation choices, and reruns reveal mismatches.
+4. **Check it**　Exercise. Give a peer only the records needed to recompute validation accuracy. If denominators differ, inspect filtering and sample IDs before comparing training methods.
+
+</details>
 
 **Try**　Record the absolute error and allowed error for 1.000 m versus 1.001 m. Which tolerance must change if both positions are expressed in millimetres?
 

@@ -22,7 +22,7 @@ hide:
 控制器能算出任意大的力，电机和驱动器却有有限能力；忽略这一步会错误解释失败。
 </div>
 
-[范式论文 · 1989 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-control-actuator-saturation)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-control-actuator-saturation)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学请求依次为−4、−1、0、1、4 N。
-2. 逐项裁剪得到−2、−1、0、1、2 N。
-3. 请求从2升到4 N并未增加实际力；仅记录请求日志会误判执行器输出。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学请求依次为−4、−1、0、1、4 N。<br><span class="step-why">五个请求分别覆盖低于下限、区间内部和高于上限三种情况，便于看清限幅前后的对应。</span>
+2. 逐项裁剪得到−2、−1、0、1、2 N。<br><span class="step-why">小于 −2 的替换成 −2，大于 2 的替换成 2，中间三个值可被执行器原样接受。</span>
+3. 请求从2升到4 N并未增加实际力；仅记录请求日志会误判执行器输出。<br><span class="step-why">把请求与限幅后的命令同时画出，上限外的曲线变平。若要确认真实输出，还需测量反馈。</span>
+
+</div>
 
 </section>
 
@@ -134,11 +138,21 @@ hide:
 
 <p class="field-code">PAPER　/　1989</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Integrator Windup and How to Avoid It ↗](https://doi.org/10.23919/ACC.1989.4790464)
 
 **原文看哪里**　将控制输出和积分项的时间曲线对齐，找出执行器已经饱和但内部积分仍在增长的时段。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　执行器有输出上限，控制器却能请求更大的值。若目标长期达不到，积分器会把持续偏差存起来，等到该减速时仍在要求加速。
+2. **表示与假设**　画出限幅前请求 v、限幅后输出 u 和积分项 I。未限幅时 u − v 为零，超过上限时这个差值为负。
+3. **方法如何运作**　反算抗饱和把 (u − v)/T 加进 I 的变化率。T 是跟踪时间常数，差值提供与超限方向相反的修正，减少多余积累。
+4. **动手验证**　算例 · 离线设 v = 12、u = 8、T = 2 秒，修正项为每秒 −2。若原积分增长率为每秒 3，修正后仍会以每秒 1 增长。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>为五个请求各写一行，记录请求力、限幅后的力及两者之差。若再加入积分器，哪些时刻需要关注持续累积？</p></div>
 
@@ -148,6 +162,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Align controller output and integral-state traces. Identify periods when the actuator saturates while the integral state continues growing.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　An actuator can deliver less than the controller requests. Persistent tracking error builds up in the integrator and can keep requesting acceleration when deceleration is needed.
+2. **Representation**　Plot the requested signal v, the limited output u and the integral term I. The difference u − v is zero without clipping and negative above the upper limit.
+3. **Method**　Back-calculation adds (u − v)/T to the rate of I. The tracking time constant T scales a correction opposing the excess demand, reducing unwanted accumulation.
+4. **Check it**　Example · With v = 12, u = 8 and T = 2 s, the correction is −2 units/s. An original integral rate of 3 units/s still leaves 1 unit/s of growth.
+
+</details>
 
 **Try**　Tabulate requested and clipped force and their difference for all five commands. With an integrator added, when would continued accumulation deserve scrutiny?
 

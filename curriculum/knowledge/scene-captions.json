@@ -1,0 +1,77 @@
+{
+  "numpy-axis-semantics": [
+    ["沿一列从上往下看。蓝绿色的 0、1、2 是同一个关节在三个时刻的读数。", "Follow one column. The teal values 0, 1 and 2 belong to the same joint at three times."],
+    ["把每列相加后除以 3，两个关节分别得到 1 rad 和 2 rad。", "Sum each column and divide by three. The two joint means are 1 rad and 2 rad."],
+    ["时间轴被消去，所以只剩两个数。若得到三个数，算的是每个时刻两个关节的平均值。", "Reducing the time axis leaves two values. Three outputs would mean averaging over joints instead."]
+  ],
+  "optimization-gradient-step": [
+    ["目标在 x=3。起点 x=0，斜率是 −3，沿负梯度要向右走。", "The minimum is at x=3. The slope at zero is −3, so a negative-gradient step moves right."],
+    ["学习率为 0.5。先走 1.5，再用新位置算出下一步只走 0.75。", "With learning rate 0.5 the first move is 1.5. Recompute the slope there and move only 0.75."],
+    ["到达 2.625 后还差 0.375。每次都消除剩余误差的一半，步长就会越来越小。", "At 2.625 the gap is 0.375. Each move halves the remaining gap, so steps shrink."]
+  ],
+  "kinematics-planar-fk": [
+    ["蓝杆长 1 m，朝右。青杆长 0.7 m，相对蓝杆转了 90°。", "The blue link is 1 m long and points right. The 0.7 m teal link turns 90° relative to it."],
+    ["先沿蓝杆走到 (1,0)，再向上走 0.7，末端就到了 (1,0.7) m。", "Move along the blue link to (1,0), then up 0.7 m. The tip is at (1,0.7) m."],
+    ["肩再转 90°，青杆的全局方向变成 180°。所以从肘部向左走 0.7 m，得到 (−0.7,1) m。", "Turning the shoulder 90° points the second link at 180°. Move 0.7 m left from the elbow to (−0.7,1) m."]
+  ],
+  "estimate-kalman-gain": [
+    ["预测为 1 m，测量为 1.3 m。测量方差只有预测方差的四分之一，方向上应更靠近测量。", "The prior is 1 m and the measurement 1.3 m. Measurement variance is a quarter of prior variance."],
+    ["两者差 0.3 m。增益 0.8 表示只把这段差距的 80% 加到预测值上。", "Gain 0.8 takes 80% of the 0.3 m gap as a correction to the prior."],
+    ["绿色位置是 1+0.24=1.24 m。更新后的方差为 (1−0.8)×0.04=0.008 m²。", "The estimate moves to 1.24 m. The new variance is (1−0.8)×0.04=0.008 m²."]
+  ],
+  "episode-causal-alignment": [
+    ["圆点是采集，方框是到达。A 拍得晚，却也传得更慢。", "Dots indicate capture and squares indicate arrival. A is newer but slower to arrive."],
+    ["在 100 ms 的竖线处暂停。B 已在 95 ms 到达，A 要到 105 ms 才能使用。", "Pause at 100 ms. B arrived at 95 ms, but A is unavailable until 105 ms."],
+    ["这次决策只能用 B。离线训练如果选 A，模型就会依赖部署时还没有的信息。", "Choose B. Using A during training leaks information unavailable at decision time."]
+  ],
+  "nn-chain-rule": [
+    ["权重从 1 开始。先乘 3 加 1 得到 z=4，再平方得到损失 16。", "Start with weight one. Multiply by three and add one to get z=4, then square to get loss 16."],
+    ["逆着箭头走。损失对 z 的导数是 8，z 对权重的导数是 3，乘起来是 24。", "Follow the arrows backward. The local derivatives are 8 and 3, giving a product of 24."],
+    ["权重增加 0.001，线性近似预测损失增加 0.024。精确结果多出 0.000009，来自平方项。", "For a 0.001 increase in weight the linear prediction is 0.024. The square term adds 0.000009."]
+  ],
+  "transformer-scaled-softmax": [
+    ["两个原始分数是 2 和 0。键向量有 4 维，先都除以 √4，得到 1 和 0。", "Divide raw scores 2 and 0 by the square root of key dimension 4 to get 1 and 0."],
+    ["分别取指数，再除以指数之和。两个权重约为 0.7311 和 0.2689，加起来等于 1。", "Exponentiate both scores and normalize. The resulting weights 0.7311 and 0.2689 sum to one."],
+    ["每个权重只乘自己的值，再相加。第二个值是 0，所以结果约为 7.311。", "Weight each value and add the products. The second value is zero, giving about 7.311."]
+  ],
+  "rl-bellman-bootstrap": [
+    ["当前估值为 3。拿到 1 分后进入新状态，模型估计从那里还能得 5 分。", "The current estimate is 3. Receive 1 and enter a state whose estimated future return is 5."],
+    ["未来回报要折扣。用 1+0.9×5 得到学习目标 5.5，比当前估值高 2.5。", "Discount future return. The target 1+0.9×5=5.5 exceeds the estimate by 2.5."],
+    ["学习率只取 0.2，这次补回 0.5 分，更新后的估值为 3.5。", "A learning rate of 0.2 applies a correction of 0.5, moving the estimate to 3.5."]
+  ],
+  "action-chunk-horizon": [
+    ["模型一次预测 8 步，执行器只取前 2 步。先把预测长度和执行长度分开。", "The model predicts eight steps and the controller takes two. Keep these horizons separate."],
+    ["同步执行时，先等待 100 ms，再走两个 50 ms 的控制周期，共 200 ms。", "Synchronous execution waits 100 ms and takes two 50 ms actions, totalling 200 ms."],
+    ["第二步开始时，观测已经过去 150 ms。只增加预测长度，保持计算耗时和执行步数不变，不会缩短周期。", "The observation is 150 ms old at the second action. More predictions alone do not shorten this cycle."]
+  ],
+  "vla-action-decoding-contract": [
+    ["0.5 是归一化输出。先找到训练时这个动作维度对应的物理尺度。", "The normalized value is 0.5. Retrieve the physical scale for this action channel."],
+    ["在对称线性范围 ±0.05 m 下，取正向量程的一半，得到 0.025 m。", "With a symmetric linear range of ±0.05 m, half the positive extent is 0.025 m."],
+    ["错用 ±0.5 m 后，同一输出变成 0.25 m。网络权重没变，位移已经放大十倍。", "Using ±0.5 m gives 0.25 m. The same network output now commands ten times the displacement."]
+  ],
+  "world-one-step-rollout": [
+    ["从 0 出发，真实系统每次前进 1 个单位，模型每次预测前进 1.1 个单位。", "Both start at zero. The system advances by 1 per step, the model by 1.1."],
+    ["模型每次接着自己的预测继续算。经过三步，真实位置为 3，预测位置为 3.3。", "The model starts each step from its own prediction. After three steps the positions are 3 and 3.3."],
+    ["本例每步都多估 0.1，三步共多估 0.3。换成非线性系统，误差不一定线性增长。", "Three overestimates of 0.1 yield an error of 0.3. Nonlinear systems need not grow errors linearly."]
+  ],
+  "world-mpc": [
+    ["目标是 2。A 每步走 1，B 每步走 0.5，先在模型里各推演两步。", "The goal is 2. Roll out two actions of 1 for A and two of 0.5 for B."],
+    ["加上动作代价后，A 的总代价是 0.2，B 是 1.05。选代价较低的 A。", "Including action cost, A costs 0.2 and B costs 1.05. Select the cheaper plan A."],
+    ["只执行第一步，实测位置却是 0.8。下一轮从 0.8 重算，模型先前的预测 1 不再充当起点。", "Execute only the first action. The measurement is 0.8, so replan from 0.8 instead of the predicted 1."]
+  ],
+  "dex-filter-lag": [
+    ["灰色是目标 1 rad，青色是当前角度。每次只向目标补回剩余差距的 20%。", "Grey marks the 1 rad target. Teal tracks the angle as it closes 20% of each remaining gap."],
+    ["从 0 依次到 0.2、0.36、0.488 rad。因为差距在变小，每一步补的量也在变小。", "The angle reaches 0.2, 0.36 and 0.488 rad. Each increment shrinks with the gap."],
+    ["橙色段还剩 0.512 rad。输入一直稳定，仍然出现落后，说明滤波本身也会造成跟随滞后。", "The orange gap is still 0.512 rad. Even a steady input exhibits filter lag."]
+  ],
+  "locomotion-capture-point": [
+    ["当前质心投影在 0.05 m，脚的右边界在 0.1 m。只看位置，投影还在支撑范围里。", "The mass projects to 0.05 m, inside the right boundary of 0.1 m."],
+    ["把向前速度 0.3 m/s 除以 3 /s，得到额外的 0.1 m。加到当前位置，捕获点为 0.15 m。", "Divide 0.3 m/s by 3 per second. Add this 0.1 m offset to get a capture point of 0.15 m."],
+    ["捕获点超出右边界 0.05 m。在这个简化模型下，恢复平衡可能需要改变支撑位置。", "The capture point lies 0.05 m outside the boundary. Recovery may require a new support position in this model."]
+  ],
+  "metric-success-efficiency": [
+    ["两条路线都成功，最短距离都是 2 m。只看成功率，无法区分绕路多少。", "Both routes succeed with an optimal distance of 2 m. Success alone misses detours."],
+    ["A 走 2 m，得 2/2=1。B 走 4 m，得 2/4=0.5。", "A travels 2 m and scores 1. B travels 4 m and scores 0.5."],
+    ["先给回合计分，再求平均，SPL=(1+0.5)/2=0.75。用总距离之比会改变每个回合的权重。", "Average the two episode scores to obtain SPL=0.75. Taking the ratio of totals would reweight the episodes."]
+  ]
+}

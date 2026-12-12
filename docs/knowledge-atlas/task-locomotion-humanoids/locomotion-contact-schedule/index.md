@@ -22,7 +22,7 @@ hide:
 脚在空中和脚踩地时，能施加的力与运动规律不同。
 </div>
 
-[范式论文 · 2019 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-locomotion-contact-schedule)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-locomotion-contact-schedule)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学周期1 s：左脚0–0.6 s支撑，右脚0.4–1 s支撑。
-2. 0.4–0.6 s两脚都支撑，重叠0.2 s；0–0.4 s只有左脚支撑。
-3. 若右脚实际0.7 s才接触，而左脚仍0.6 s离地，会出现0.1 s无支撑间隙。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学周期1 s：左脚0–0.6 s支撑，右脚0.4–1 s支撑。<br><span class="step-why">在同一条秒刻度上画两条色带，涂色表示对应脚处于支撑状态，空白表示摆动。</span>
+2. 0.4–0.6 s两脚都支撑，重叠0.2 s；0–0.4 s只有左脚支撑。<br><span class="step-why">重叠从两个起点中较晚的 0.4 开始，到终点中较早的 0.6 结束。相减就是双支撑时长。</span>
+3. 若右脚实际0.7 s才接触，而左脚仍0.6 s离地，会出现0.1 s无支撑间隙。<br><span class="step-why">把右脚色带起点后移到 0.7。两条色带间留下 0.7−0.6 秒空白，这段不能继续套用有脚支撑的模型。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　2019</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Learning agile and dynamic motor skills for legged robots ↗](https://arxiv.org/abs/1901.08652)
 
 **原文看哪里**　看 ANYmal 的执行器模型如何连接仿真训练与真机执行。对照策略给出的目标和真实关节响应。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　策略在仿真里能跑，换到真机会怎样？先把期望机身速度、关节状态与电机实际输出分开。
+2. **表示与假设**　真实执行器对命令有滞后。用关节误差与速度的历史去拟合力矩响应，让模拟器保留这段动态。
+3. **方法如何运作**　在带执行器模型的仿真中反复试动作，按速度跟踪和代价更新策略。部署时策略给出关节目标，实际驱动器产生力矩。
+4. **动手验证**　练习对同一速度指令画出两条仿真曲线，一条用理想执行器，一条用拟合模型。先比上升时间，再比稳态偏差。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>画一个步态周期，为每只足标记接触和摆动区间。删掉摆动足错误承担的支撑力，再检查合力。</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Follow the ANYmal actuator model from simulation training to real execution. Compare policy targets with joint responses.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Can a simulated running policy transfer? Separate commanded body velocity, measured joint state and actual actuator output.
+2. **Representation**　Actuators respond with a lag. Fit torque response from histories of joint errors and velocities to capture that dynamic in simulation.
+3. **Method**　Train the policy in simulation with the actuator model using tracking rewards and costs. At deployment the policy supplies joint targets and the physical actuators produce torque.
+4. **Check it**　Exercise. Plot simulated responses to one command with ideal and learned actuators. Compare rise time first, then steady-state tracking error.
+
+</details>
 
 **Try**　Mark stance and swing for each foot over a gait cycle. Remove any fictitious support from swing feet and recompute net force.
 

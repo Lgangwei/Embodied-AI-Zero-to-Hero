@@ -22,7 +22,7 @@ hide:
 腕部力传感器会随机器人旋转；相同世界外力会在传感器不同轴上出现。
 </div>
 
-[范式论文 · 1981 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-force-frame-and-bias)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-force-frame-and-bias)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学输入Fs=(2,0) N，偏置b=(0.5,0) N，传感器x轴相对世界逆时针90°。
-2. 减偏置得(1.5,0) N，旋转后得到世界力(0,1.5) N。
-3. 不减偏置会报告2 N；不旋转会把正确大小放在错误方向。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学输入Fs=(2,0) N，偏置b=(0.5,0) N，传感器x轴相对世界逆时针90°。<br><span class="step-why">先在传感器自身坐标系里标出力与零点偏移，再画出传感器正 X 轴在世界坐标系中的指向。</span>
+2. 减偏置得(1.5,0) N，旋转后得到世界力(0,1.5) N。<br><span class="step-why">同一轴上先减 2 − 0.5。逆时针转 90° 会将 (x,y) 变为 (−y,x)，力的大小不变。</span>
+3. 不减偏置会报告2 N；不旋转会把正确大小放在错误方向。<br><span class="step-why">对照两种遗漏，前者造成大小多报 0.5 牛顿，后者会把世界正 Y 方向错当成正 X。</span>
+
+</div>
 
 </section>
 
@@ -131,11 +135,21 @@ hide:
 
 <p class="field-code">PAPER　/　1981</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Hybrid Position/Force Control of Manipulators ↗](https://doi.org/10.1115/1.3139652)
 
 **原文看哪里**　沿约束坐标系划分受力方向与自由运动方向，比较腕部力反馈与关节位置反馈各走哪条路径。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　用笔沿平面划线，沿平面要跟踪轨迹，垂直平面要维持压力。若要求笔尖严格穿过刚性表面，就会产生冲突。
+2. **表示与假设**　把坐标轴对准接触面，用选择矩阵标记哪些轴跟踪位置。互补的选择矩阵留下需要跟踪接触力的方向。
+3. **方法如何运作**　由关节读数算笔尖位置，由腕部传感器得到接触力。两路反馈先统一到任务坐标系，再分别选取位置误差与力误差，经各自的控制器合成关节命令。
+4. **动手验证**　练习 · 只看平移，令 X、Y 沿桌面，Z 沿法向。把桌面倾斜后，画出新的法向并指出为什么沿世界 Z 轴施力会带来切向分量。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>令世界 y 轴沿接触法向。先在传感器系减去 (0.5, 0) N 的偏置，再把净力旋转 90°。若只旋转读数而遗漏偏置的旋转，法向力会差多少？</p></div>
 
@@ -145,6 +159,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Use the constraint frame to separate constrained and free directions. Trace wrist-force feedback and joint-position feedback through their respective loops.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A pen should follow a line along a plane while maintaining normal contact force. A rigid position target beneath the surface would conflict with contact.
+2. **Representation**　Align the task frame with the contact surface. A selection matrix marks position-controlled axes, and its complement selects force-controlled directions.
+3. **Method**　Compute tip position from joint readings and contact force from the wrist sensor. Express both in the task frame, select the relevant errors and combine the two controllers’ contributions into joint commands.
+4. **Check it**　Exercise · Take X and Y tangent to a table and Z normal to it. Tilt the table, draw the new normal and explain the tangential component of a force along world Z.
+
+</details>
 
 **Try**　Subtract a (0.5, 0) N bias in sensor coordinates, then rotate by 90°. If you rotate the reading but subtract the unrotated bias, how much does the world-y normal force change?
 

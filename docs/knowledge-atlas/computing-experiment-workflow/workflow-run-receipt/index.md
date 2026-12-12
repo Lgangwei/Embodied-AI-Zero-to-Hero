@@ -22,7 +22,7 @@ hide:
 一张成功率截图没有告诉别人该用哪份数据、哪份代码和哪一个模型重新运行。
 </div>
 
-[范式论文 · 2020 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-workflow-run-receipt)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-workflow-run-receipt)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学运行 A 用数据 D1、配置 dt=0.02 s、模型 M1，记录 8/10 次成功。
-2. 另一运行 B 只把数据改为 D2，得到 9/10；两者需使用不同 run_id。
-3. 差异只能表明两个条件不同的结果，不能单凭 80% 与 90% 宣布算法改进。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学运行 A 用数据 D1、配置 dt=0.02 s、模型 M1，记录 8/10 次成功。<br><span class="step-why">把数据版本、时间步长、模型和成功次数放在同一条记录里，才能从结果倒查实验条件。</span>
+2. 另一运行 B 只把数据改为 D2，得到 9/10；两者需使用不同 run_id。<br><span class="step-why">新数据可能改变样本难度。给 B 单独的编号，就能保留 A 的原始条件，不会覆盖已有记录。</span>
+3. 差异只能表明两个条件不同的结果，不能单凭 80% 与 90% 宣布算法改进。<br><span class="step-why">9−8 只多成功一次，且数据已经改变。要比较算法，应先让两种算法运行在同一组测试任务上。</span>
+
+</div>
 
 </section>
 
@@ -121,11 +125,21 @@ hide:
 
 <p class="field-code">PAPER　/　2020</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Improving Reproducibility in Machine Learning Research (A Report from the NeurIPS 2019 Reproducibility Program) ↗](https://arxiv.org/abs/2003.12206)
 
 **原文看哪里**　查找论文中的可复现性清单，分别标出复用代码、确认数据和解释实验结果所需的信息。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　读到一张模型排名表，另一个团队能否按相同条件得到可比较的结果？先明确要核查的是哪一行、哪个指标。
+2. **表示与假设**　从该指标往回追，列出数据来源和划分、预处理、模型配置、训练预算及评估方式。每项都应能定位到论文、代码或运行记录。
+3. **方法如何运作**　这项计划把论文清单、代码提交政策和独立复现挑战结合起来。清单提示缺失信息，代码展示实现，独立复跑暴露文字与实现之间的差异。
+4. **动手验证**　练习　让同伴只看你给的记录复算验证集准确率。如果两人分母不同，先核查过滤规则和样本清单，再比较训练方法。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>用清单追问一次 8/10 的抓取报告。若只保留模型 M1，缺少数据 D1 与控制周期，另一位同学能复现哪些条件？补写运行记录。</p></div>
 
@@ -135,6 +149,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Read the reproducibility checklist and separate the information needed to rerun code, identify data and interpret results.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Could a second team reproduce a comparable result from a model ranking? First identify the row and metric supporting the claim.
+2. **Representation**　Trace the metric back to the dataset and split, preprocessing, configuration, training budget and evaluation protocol. Link each choice to the paper, code or logs.
+3. **Method**　The program combined a reproducibility checklist, a code submission policy and an independent replication challenge. The checklist flags omissions, code exposes implementation choices, and reruns reveal mismatches.
+4. **Check it**　Exercise. Give a peer only the records needed to recompute validation accuracy. If denominators differ, inspect filtering and sample IDs before comparing training methods.
+
+</details>
 
 **Try**　Audit an 8/10 grasp report using the checklist. With only model M1 and no dataset D1 or control period, which conditions can a peer reproduce? Complete the run record.
 

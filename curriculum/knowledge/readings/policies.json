@@ -149,8 +149,8 @@
         "year": 2024,
         "url": "https://arxiv.org/abs/2403.12945",
         "focus": [
-          "先读表 I 对场景的定义，再找固定 7,000 条轨迹、改变场景多样性的对照。比较采集量与覆盖面的作用。",
-          "Read the definition of a scene in Table I, then find the comparison that holds trajectory count at 7,000 while varying scene diversity."
+          "先读表 I 对场景的定义，再找固定 7,362 条轨迹、改变场景多样性的对照。比较采集量与覆盖面的作用。",
+          "Read the definition of a scene in Table I, then find the comparison that holds trajectory count at 7,362 while varying scene diversity."
         ],
         "boundary": [
           "场景多样性只是覆盖的一维。相机标定、动作单位和标签错误仍需另行检查。",

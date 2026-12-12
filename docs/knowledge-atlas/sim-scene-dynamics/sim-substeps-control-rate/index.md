@@ -22,7 +22,7 @@ hide:
 仿真器可能每毫秒推进，策略却每几十毫秒才输出动作；两种频率不能混为一谈。
 </div>
 
-[范式论文 · 2020 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-sim-substeps-control-rate)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-sim-substeps-control-rate)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学输入物理步长0.002 s，每条动作保持10步。
-2. 策略周期为0.02 s，即50 Hz；物理推进频率为500 Hz。
-3. 一段1 s运动包含500物理步但仅50策略动作。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学输入物理步长0.002 s，每条动作保持10步。<br><span class="step-why">画一格表示一个物理步，连续十格都写同一条动作。只有跨到下一组，策略才重新决策。</span>
+2. 策略周期为0.02 s，即50 Hz；物理推进频率为500 Hz。<br><span class="step-why">每组时长为 0.002 × 10 秒。分别对整组时长和单格时长取倒数，就得到两种频率。</span>
+3. 一段1 s运动包含500物理步但仅50策略动作。<br><span class="step-why">一秒除以 0.002 得 500 格，十格共用一个动作，再除以 10 即为策略更新次数。</span>
+
+</div>
 
 </section>
 
@@ -133,11 +137,21 @@ hide:
 
 <p class="field-code">PAPER　/　2020</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [robosuite: A Modular Simulation Framework and Benchmark for Robot Learning ↗](https://arxiv.org/abs/2009.12293)
 
 **原文看哪里**　从仿真环境、控制器与传感器模块追踪一次策略决策，分别列出动作写入和观测返回的时刻。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　策略发出“向右移动一点”，仿真器怎样让夹爪真的移动？先选定机械臂、夹爪、工作台和任务，再确定策略的动作接口。
+2. **表示与假设**　以末端位姿控制为例，策略根据相机或机器人状态输出目标位姿变化。控制器把这个变化与当前位姿组合为目标，再根据跟踪误差生成关节控制量。
+3. **方法如何运作**　一条策略动作可以跨越多个物理步。仿真器更新机器人和物体状态，环境按传感器配置提供新观测，并根据任务定义计算奖励。
+4. **动手验证**　算例 · 若策略每 50 ms 更新一次，物理步长为 2 ms，一条动作跨 25 个物理步。记录一次动作前后的夹爪高度，检查命令方向与位移符号。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>原设置每 2 ms 积分一次，每条动作保持 10 步。把物理步长改成 1 ms，算出保持策略频率不变需要多少个子步。</p></div>
 
@@ -147,6 +161,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Trace a policy decision through the environment, controller and sensor modules. Mark when the action is written and the observation is returned.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　How does a request to move right become simulated gripper motion? Choose an arm, gripper, workspace and task, then specify the policy’s action interface.
+2. **Representation**　For an end-effector pose controller, the policy predicts a pose change from images or robot state. The controller builds a target from that change and the current pose, then translates tracking error into joint commands.
+3. **Method**　One policy action can span several physics steps. Simulation advances robot and object states. The environment returns sensor observations and computes the task reward.
+4. **Check it**　Example · A 50 ms policy period spans 25 physics steps at 2 ms each. Log gripper height before and after an upward command to check the displacement sign.
+
+</details>
 
 **Try**　The original simulator integrates every 2 ms and holds each action for 10 steps. With a 1 ms step, how many substeps preserve the policy rate?
 

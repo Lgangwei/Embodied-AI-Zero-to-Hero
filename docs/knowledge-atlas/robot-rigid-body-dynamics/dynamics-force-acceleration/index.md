@@ -22,7 +22,7 @@ hide:
 给物体同样的力，重物加速更慢；已经有速度的物体，即使净力为零也不会自动停下。
 </div>
 
-[范式论文 · 1983 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-dynamics-force-acceleration)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-dynamics-force-acceleration)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学质量 m=2 kg，沿 x 正向力 6 N、反向恒力 2 N，初始 x=v=0。
-2. 净力 4 N，所以 a=2 m/s²。
-3. 0.1 s 后 v=0.2 m/s、x=0.01 m；0.3 s 后 v=0.6 m/s、x=0.09 m。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学质量 m=2 kg，沿 x 正向力 6 N、反向恒力 2 N，初始 x=v=0。<br><span class="step-why">先选正 x 为正方向，把两股力分别记作 +6 N 与 −2 N。初始位置和初速度都为零，便于后续积分。</span>
+2. 净力 4 N，所以 a=2 m/s²。<br><span class="step-why">按方向相加得 6+(−2) = 4 N。由合力等于质量乘加速度，两边除以 2 kg 后得 2 m/s²。</span>
+3. 0.1 s 后 v=0.2 m/s、x=0.01 m；0.3 s 后 v=0.6 m/s、x=0.09 m。<br><span class="step-why">匀加速下 v = 2t，x = ½×2t²。从 0.1 s 到 0.3 s，时间变三倍，位移变九倍。</span>
+
+</div>
 
 </section>
 
@@ -133,11 +137,21 @@ hide:
 
 <p class="field-code">PAPER　/　1983</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [The Calculation of Robot Dynamics Using Articulated-Body Inertias ↗](https://doi.org/10.1177/027836498300200102)
 
 **原文看哪里**　跟踪给定驱动力后如何递推求加速度，留意远端连杆的惯性怎样传回近端关节。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　给定开链机械臂的当前位置、速度、各关节驱动力及连杆质量分布，目标是预测各关节此刻会产生多大加速度。
+2. **表示与假设**　从基座向外计算各连杆的运动和由速度带来的已知项。对每个关节，远端连杆彼此还能运动，因此要计算关节约束下整段机构呈现的等效惯性。
+3. **方法如何运作**　从末端向内递推，逐个消去远端关节的未知加速度，把等效惯性和力传回父连杆。再从基座向外，利用已知的父连杆加速度逐个解出关节加速度。
+4. **动手验证**　练习　先退化为单个转动关节，忽略其他力矩。惯量 0.5 kg·m²，力矩 1 N·m，加速度应为 2 rad/s²。再加远端质量观察结果变化。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>把单轴滑块当作最小运动链。先从 6 N 和反向 2 N 算净力，再将 2 kg 改为 4 kg，检查哪一个输出减半。</p></div>
 
@@ -147,6 +161,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Trace how actuator forces yield accelerations recursively and how distal inertia enters the calculation at a proximal joint.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Given an open chain’s configuration, velocities, joint efforts and link mass properties, predict the instantaneous joint accelerations.
+2. **Representation**　Sweep outward from the base for link motion and known velocity-dependent terms. Because distal links can move relative to each other, each joint sees an effective inertia shaped by downstream constraints.
+3. **Method**　Sweep inward, eliminating distal joint accelerations and passing effective inertia and force terms to each parent. Then sweep outward and recover each acceleration using its parent’s known acceleration.
+4. **Check it**　Exercise. Start with one revolute joint and no other torques. Inertia 0.5 kg·m² and torque 1 N·m give 2 rad/s². Add distal mass and inspect the change.
+
+</details>
 
 **Try**　Treat a slider as a one-joint chain. Combine opposing forces of 6 N and 2 N, then change the mass from 2 to 4 kg. Which output halves?
 

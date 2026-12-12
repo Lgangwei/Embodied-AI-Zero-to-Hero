@@ -56,6 +56,7 @@ extra_css:
   - stylesheets/geometry-lab.css
   - stylesheets/figure-player.css
   - stylesheets/paper-map.css
+  - stylesheets/teaching-steps.css
   - stylesheets/learning-shell.css
 
 extra_javascript:
@@ -71,6 +72,8 @@ extra_javascript:
   - javascripts/figure-player.js
   - javascripts/paper-map.js
   - javascripts/study-map.js
+  - javascripts/step-scenes.js
+  - javascripts/teaching-steps.js
   - javascripts/learning-shell.js
 
 hooks:
@@ -108,6 +111,8 @@ nav:
   - "学习中心":
       - "学习首页": "index_cn.md"
       - "English home": "index.md"
+      - "九个方向的动画课": "step-lab.md"
+      - "Animated lessons": "step-lab-en.md"
       - "范式论文导读": "paper-guide.md"
       - "Papers by concept": "paper-guide-en.md"
       - "从这里开始": "start-here-cn.md"

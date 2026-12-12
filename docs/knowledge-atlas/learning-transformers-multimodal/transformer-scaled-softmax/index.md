@@ -22,7 +22,7 @@ hide:
 原始点积随特征维数可能变大，缩放有助于控制softmax的数值尺度。
 </div>
 
-[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-transformer-scaled-softmax)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-transformer-scaled-softmax)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,15 @@ QKV、指数与归一化
 
 ## 2 · 跟着例子算一遍
 
-1. 教学d_k=4，两原始分数为2和0，除以2后得到1和0。
-2. softmax权重为exp(1)/(exp(1)+1)≈0.7311和0.2689。
-3. 若标量value为10和0，输出约7.311；全部特征仅为无量纲教学数。
+<div class="worked-path" data-scene="transformer-scaled-softmax" markdown="block">
+
+![缩放点积：从分数到加权输出 · 分步示意](../../../assets/step-scenes/transformer-scaled-softmax.gif)
+
+1. 教学d_k=4，两原始分数为2和0，除以2后得到1和0。<br><span class="step-why">键有四个分量，缩放因子是 4 的平方根。两条分数同除以 2，顺序不变，差距缩小。</span>
+2. softmax权重为exp(1)/(exp(1)+1)≈0.7311和0.2689。<br><span class="step-why">把分数取指数得到约 2.718 和 1，再各除以总和 3.718，所得权重恰好相加为 1。</span>
+3. 若标量value为10和0，输出约7.311；全部特征仅为无量纲教学数。<br><span class="step-why">第二个值虽为零，对应键仍参与权重归一化。因此第一个值只保留约 73.11%。</span>
+
+</div>
 
 </section>
 
@@ -131,11 +137,21 @@ QKV、指数与归一化
 
 <p class="field-code">PAPER　/　2017</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Attention Is All You Need ↗](https://arxiv.org/abs/1706.03762)
 
 **原文看哪里**　结合图 2 和公式 1 跟踪查询与键如何生成权重，再看权重在哪个轴上混合值向量。回到图 1 区分三类注意力。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　一句话里，当前词需要哪些上下文？给每个词元一个向量，加上表示位置的信号，使顺序能影响结果。
+2. **表示与假设**　同一组输入分别乘三组可学习的矩阵，得到查询 Q、键 K 和值 V。查询表示要找什么，键用来对照，值携带要传递的内容。
+3. **方法如何运作**　把一条查询和每个键做点积，再除以键维度的平方根，减轻高维点积过大带来的影响。沿键所在的轴做 softmax 让权重和为 1，按权重相加各个值。
+4. **动手验证**　练习 · 两个标量值为 2、10，权重为 0.75、0.25，输出为 0.75×2＋0.25×10＝4。若第二个位置被因果掩码遮住，剩余权重归一化为 1，输出变成 2。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>对分数 2 和 0 分别计算缩放前后的 softmax，记录第一项的权重如何随键维度变化。</p></div>
 
@@ -145,6 +161,16 @@ QKV、指数与归一化
 <summary>English reading guide</summary>
 
 **Read**　Trace how queries and keys produce weights in Figure 2 and Equation 1. Identify the axis mixing values and locate the three attention roles in Figure 1.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Which context matters for a token? Give each token an embedding and add a position signal so word order can affect the result.
+2. **Representation**　In self-attention, project inputs through three learned matrices. A query Q specifies what to look for, a key K is matched against it, and a value V carries the information to pass on.
+3. **Method**　Dot one query with each key. Divide by the square root of the key dimension to limit the scale of large dot products. Softmax across keys makes the weights sum to one. Use them to average the values.
+4. **Check it**　Exercise. With values 2 and 10 and weights 0.75 and 0.25, the result is 0.75×2 + 0.25×10 = 4. If a causal mask hides the second position, the first gets weight 1 and the result becomes 2.
+
+</details>
 
 **Try**　Compute softmax on scores 2 and 0 before and after scaling. Track how the first weight depends on key dimension.
 

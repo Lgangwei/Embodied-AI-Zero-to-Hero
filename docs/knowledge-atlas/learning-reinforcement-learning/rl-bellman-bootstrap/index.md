@@ -22,7 +22,7 @@ hide:
 不必等所有未来都发生才学习，可以把当前奖励和下一状态估值组合起来更新。
 </div>
 
-[范式论文 · 2013 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-rl-bellman-bootstrap)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-rl-bellman-bootstrap)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,15 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学当前V(s)=3分，奖励r=1分，γ=0.9，下一状态估值5分且未终止。
-2. 目标y=1+0.9×5=5.5分，TD误差2.5分。
-3. 若更新步长α=0.2，则新估值3+0.2×2.5=3.5分，而不是直接改成5.5。
+<div class="worked-path" data-scene="rl-bellman-bootstrap" markdown="block">
+
+![Bellman目标：一步经验如何连接长期价值 · 分步示意](../../../assets/step-scenes/rl-bellman-bootstrap.gif)
+
+1. 教学当前V(s)=3分，奖励r=1分，γ=0.9，下一状态估值5分且未终止。<br><span class="step-why">把当前状态的旧估值 3 与下一状态的估值 5 分开标记，前者要被修正，后者参与构造目标。</span>
+2. 目标y=1+0.9×5=5.5分，TD误差2.5分。<br><span class="step-why">下一状态的 5 分要先乘 0.9 折回当前。用目标 5.5 减旧值 3，正差表示旧估值偏低。</span>
+3. 若更新步长α=0.2，则新估值3+0.2×2.5=3.5分，而不是直接改成5.5。<br><span class="step-why">步长 0.2 表示只补上差距的五分之一，即 0.5 分，更新后仍距目标 2 分。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +138,21 @@ hide:
 
 <p class="field-code">PAPER　/　2013</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Playing Atari with Deep Reinforcement Learning ↗](https://arxiv.org/abs/1312.5602)
 
 **原文看哪里**　从经验回放中的一条转移读到 Q 学习目标，找出即时奖励、下一状态的最大动作价值和终止分支。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　只看一帧游戏画面，很难判断球的运动方向。把最近几帧叠起来当状态 s，目标是给每个可选动作 a 估计从现在起的折扣总奖励 Q(s,a)。
+2. **表示与假设**　卷积网络一次输出各动作的价值。采集时偶尔随机探索，把当前状态、动作、即时奖励、下一状态和是否终止存入回放池，之后随机抽取样本以削弱相邻帧的相关性。
+3. **方法如何运作**　若回合继续，训练目标等于即时奖励加折扣系数乘下一状态的最大预测价值。若已终止，目标只有即时奖励。缩小所选动作的预测与该目标的平方误差。
+4. **动手验证**　练习 · 即时奖励为 1，折扣系数为 0.9，下一状态的最大价值为 4。普通转移的目标是 1＋0.9×4＝4.6，若同一步已终止，目标变为 1。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>先用状态价值 5 算一步目标并减去当前估计 3，再写出换成 DQN 时要从下一状态读取的动作价值集合。</p></div>
 
@@ -146,6 +162,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Follow a replay transition into the Q-learning target. Identify immediate reward, the maximum next-state action value and the terminal case.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A single game frame hides the ball’s direction. Stack recent frames into state s. For each available action a, estimate Q(s,a), the expected discounted return from taking that action.
+2. **Representation**　A convolutional network outputs one value per action. Occasionally explore at random. Store state, action, reward, next state and termination in replay memory, then sample randomly to reduce correlation between consecutive frames.
+3. **Method**　For a continuing episode, add the immediate reward to the discounted maximum predicted value at the next state. At termination keep only the reward. Reduce the squared error for the action actually taken.
+4. **Check it**　Exercise. With reward 1, discount 0.9 and maximum next value 4, the continuing target is 1 + 0.9×4 = 4.6. If that step ends the episode, the target is 1.
+
+</details>
 
 **Try**　Use next-state value 5 to compute a one-step target and subtract 3. Identify the action values DQN would instead read at the next state.
 

@@ -22,7 +22,7 @@ hide:
 两个关节会动，不代表你能独立指定它们的力矩；同一根腱绳把它们耦合起来。
 </div>
 
-[范式论文 · 2013 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-actuation-tendon-moment-arm)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-actuation-tendon-moment-arm)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学 r1=0.01 m、r2=0.02 m，腱绳拉力 F=20 N。
-2. 得到 τ1=0.2 N·m、τ2=0.4 N·m。
-3. 要求 τ1=0.2 而 τ2=0，不能仅靠改变这一个 F 实现；需要其他驱动或约束作用。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学 r1=0.01 m、r2=0.02 m，腱绳拉力 F=20 N。<br><span class="step-why">同一根腱绳在本例两关节处张力相同，先把两个力臂换成 1 cm 和 2 cm，便于看出长度之比。</span>
+2. 得到 τ1=0.2 N·m、τ2=0.4 N·m。<br><span class="step-why">分别用米作单位算 0.01×20 和 0.02×20。相同拉力下，第二个力臂长一倍，力矩也是两倍。</span>
+3. 要求 τ1=0.2 而 τ2=0，不能仅靠改变这一个 F 实现；需要其他驱动或约束作用。<br><span class="step-why">要让第二项为零，因其力臂非零，只能令拉力为零。这样第一项也为零，与所需 0.2 N·m 冲突。</span>
+
+</div>
 
 </section>
 
@@ -131,11 +135,21 @@ F 翻倍到 40 N 时，能否只让 τ1 翻倍？
 
 <p class="field-code">PAPER　/　2013</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Decoupled torque control of tendon-driven fingers with tension management ↗](https://doi.org/10.1177/0278364912468302)
 
 **原文看哪里**　对比 Robonaut 2 的腱空间与关节空间控制，沿张力分配步骤找出各条腱的上下界。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　一根手指由多条腱牵引。腱能拉却不能推，同一个关节力矩可能由多组张力实现。目标是跟踪力矩，同时避免某条腱松弛或超限。
+2. **表示与假设**　用带正负号的力臂表示每条腱对关节的作用方向和大小。把各腱张力分别乘力臂再相加，就得到对应关节的合力矩。
+3. **方法如何运作**　先由目标力矩求张力分配，再在不改变合力矩的冗余方向调节预紧，使张力满足可行上下界。反馈调节各执行器，检查关节间的耦合和张力跟踪。
+4. **动手验证**　练习　一对拮抗腱的力臂分别为 +0.01 m 和 −0.01 m，目标为 0.04 N·m。张力 (4,0) N 与 (6,2) N 都满足力矩要求，若每条至少 2 N，只有后一组达标。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>用 20 N 张力和 1、2 cm 力臂画出两关节的力矩对。若只想改变第一个关节的力矩，单独调整这一条腱够吗？</p></div>
 
@@ -145,6 +159,16 @@ F 翻倍到 40 N 时，能否只让 τ1 翻倍？
 <summary>English reading guide</summary>
 
 **Read**　Compare tendon-space and joint-space control on Robonaut 2. Locate each tendon’s limits in the tension allocation step.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Several tendons drive a finger. They pull in only one direction, and multiple tension patterns may produce the same joint torque. Track torque while preventing slack or excessive tension.
+2. **Representation**　Signed moment arms encode the direction and leverage of each tendon. Multiply each tension by its arm and sum these contributions to obtain net torque at the joint.
+3. **Method**　Allocate tensions for the target torque, then adjust preload in a redundant direction that preserves net torque to satisfy feasible tension bounds. Actuator feedback allows checks of coupling and tension tracking.
+4. **Check it**　Exercise. Opposing moment arms are +0.01 m and −0.01 m, and target torque is 0.04 N·m. Both (4,0) N and (6,2) N work mechanically. Only the second meets a 2 N minimum on each tendon.
+
+</details>
 
 **Try**　Plot the torque pair for 20 N tension and moment arms of 1 and 2 cm. Can this tendon alone change only the first joint torque?
 

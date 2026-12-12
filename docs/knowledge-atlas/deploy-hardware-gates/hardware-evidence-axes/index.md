@@ -22,7 +22,7 @@ hide:
 在仿真里看到机器人动，与在真实机器人上完成受控评测，不是同一类证据。
 </div>
 
-[范式论文 · 2024 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-hardware-evidence-axes)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-hardware-evidence-axes)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学记录A：100次仿真回合80成功且协议固定；B：实机接口导入成功，但未发送动作。
-2. A可报告该仿真协议下80/100；B只能报告接口可用，实机任务成功率仍未评测。
-3. 不能因B包含真实硬件一词，就把它写成比A更强的策略性能证据。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学记录A：100次仿真回合80成功且协议固定；B：实机接口导入成功，但未发送动作。<br><span class="step-why">给记录分别标明运行环境、实际执行的步骤和可观察结果。接口导入与任务完成属于两类事件。</span>
+2. A可报告该仿真协议下80/100；B只能报告接口可用，实机任务成功率仍未评测。<br><span class="step-why">只有 A 提供完整尝试次数。B 没有任务回合，分母为零，成功率未定义，不能写成 0%。</span>
+3. 不能因B包含真实硬件一词，就把它写成比A更强的策略性能证据。<br><span class="step-why">比较证据时先问它回答了哪个问题。需要真实任务成绩时，保留“未评测”可以避免把接口结果误填成任务指标。</span>
+
+</div>
 
 </section>
 
@@ -121,11 +125,21 @@ hide:
 
 <p class="field-code">PAPER　/　2024</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Evaluating Real-World Robot Manipulation Policies in Simulation ↗](https://arxiv.org/abs/2405.05941)
 
 **原文看哪里**　看 SIMPLER 怎样为策略配对仿真评测和真机评测，比较方法排名与绝对成功率这两个问题。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　怎样知道模拟器适合筛选操作策略？先选同一任务中有真机评测结果的多种策略，统一成功定义。
+2. **表示与假设**　尽量匹配相机视角、物体布局和机器人控制。再构建场景变体，观察结论对外观差异是否敏感。
+3. **方法如何运作**　对每种策略形成一对仿真和真机成功率。分别检查排序是否颠倒、差值有多大，并查看各任务的偏差。
+4. **动手验证**　练习两策略仿真为 90%、70%，真机为 60%、40%。排序一致，两项都高估了 30 个百分点。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>给一份仿真回放和一份真机执行记录分别标注环境、控制方式和成功条件。哪几列决定两行能否直接比较？</p></div>
 
@@ -135,6 +149,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Follow SIMPLER&#x27;s paired simulated and real evaluations. Distinguish agreement in policy ranking from agreement in absolute success rates.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Can simulation help shortlist manipulation policies? Select policies with real evaluations of the same task and align success criteria.
+2. **Representation**　Match viewpoint, object layout and robot control as closely as possible. Create scene variants to measure sensitivity to appearance.
+3. **Method**　Pair simulated and real success rates per policy. Examine ranking reversals, absolute gaps and task-specific discrepancies.
+4. **Check it**　Exercise. Two policies score 90% and 70% in simulation versus 60% and 40% in reality. Ranking agrees while both overestimate by 30 points.
+
+</details>
 
 **Try**　Label a simulated replay and a hardware run by environment, control mode and success criterion. Which fields determine comparability?
 

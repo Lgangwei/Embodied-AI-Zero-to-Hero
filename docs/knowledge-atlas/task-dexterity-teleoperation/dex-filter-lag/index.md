@@ -22,7 +22,7 @@ hide:
 画面更平滑不一定更及时，遥操作要同时看噪声与延迟。
 </div>
 
-[范式论文 · 2023 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-dex-filter-lag)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-dex-filter-lag)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,15 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学例：初始y=0，输入突然变为1 rad并保持，α=0.2。
-2. 第一步y=0.2，第二步0.2+0.8×0.2=0.36，第三步0.488 rad。
-3. 三步后仍差0.512 rad；曲线平滑但尚未跟上目标。
+<div class="worked-path" data-scene="dex-filter-lag" markdown="block">
+
+![滤波降低抖动，同时引入跟随滞后 · 分步示意](../../../assets/step-scenes/dex-filter-lag.gif)
+
+1. 教学例：初始y=0，输入突然变为1 rad并保持，α=0.2。<br><span class="step-why">把 α 看成每次补回剩余差距的比例。α=0.2 表示每次只走当前差距的五分之一。</span>
+2. 第一步y=0.2，第二步0.2+0.8×0.2=0.36，第三步0.488 rad。<br><span class="step-why">用 y新=y旧+0.2×(1−y旧)。第二步加 0.16，第三步加 0.128，越接近目标，单步变化越小。</span>
+3. 三步后仍差0.512 rad；曲线平滑但尚未跟上目标。<br><span class="step-why">每次保留上一步误差的 80%，所以三次后还剩 1×0.8³。即使输入没有噪声，平滑仍会引入滞后。</span>
+
+</div>
 
 </section>
 
@@ -139,11 +145,21 @@ hide:
 
 <p class="field-code">PAPER　/　2023</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [AnyTeleop: A General Vision-Based Dexterous Robot Arm-Hand Teleoperation System ↗](https://arxiv.org/abs/2307.04577)
 
 **原文看哪里**　从相机输入沿手部估计、机械手重定向和机械臂运动追到执行。圈出换手型后必须改变的映射和仍可共享的输入。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　要用摄像头遥控机械臂和多指手，必须同时回答手腕要移动到哪里、手指要摆成什么形状。AnyTeleop 把这两个目标分开求解。
+2. **表示与假设**　从图像估计相机坐标系中的手腕位置与朝向，以及手腕坐标系中的手指关键点。后者跟着手腕一起移动，所以平移整只手时仍可保留同一手型。
+3. **方法如何运作**　把人手关键点间的向量按比例映射到机械手，用正运动学算出候选关节角对应的向量。调节关节角以减小两者偏差和相邻帧跳变，同时满足关节限位。机械臂另行规划到达手腕目标的路径。
+4. **动手验证**　练习 · 在录像里保持捏合手型，整只手向右移。画出腕部轨迹和拇指到食指的相对向量，检查哪一项应明显变化，再换一只机械手重查对应点。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>对同一段捏合信号改变平滑系数，记录静止抖动和指尖首次闭合的时刻。两项指标会同时改善吗？</p></div>
 
@@ -153,6 +169,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Trace camera input through hand estimation, retargeting and arm motion to execution. Identify what can be shared when the hand changes.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Camera-based teleoperation must determine both where the wrist goes and how the fingers bend. AnyTeleop separates these two objectives.
+2. **Representation**　Estimate the wrist pose in camera coordinates and finger keypoints in the wrist frame. Because the local frame moves with the wrist, translating the whole hand can preserve the same finger configuration.
+3. **Method**　Scale human keypoint vectors and compare them with robot vectors from forward kinematics. Optimize finger joints within limits to reduce vector errors and sudden changes. The arm planner separately tracks the wrist target.
+4. **Check it**　Exercise. In a recorded clip, move a pinched hand to the right. Plot the wrist path and thumb-to-index vector. Decide which should change substantially, then check the point correspondences for a different robot hand.
+
+</details>
 
 **Try**　Smooth the same pinch with two coefficients. Measure stationary jitter and first closure time. Do both improve?
 

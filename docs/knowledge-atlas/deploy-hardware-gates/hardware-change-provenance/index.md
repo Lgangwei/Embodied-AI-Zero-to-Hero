@@ -22,7 +22,7 @@ hide:
 昨天的合格测试对应的是昨天那套模型、标定与硬件配置。
 </div>
 
-[范式论文 · 2024 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-hardware-change-provenance)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-hardware-change-provenance)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学记录：报告R对应模型哈希a1、标定c1；今天模型仍a1但相机标定变成c2。
-2. 即使权重没有变化，像素到机器人坐标的映射已经改变，原定位与避障验证可能失效。
-3. 应保留R并创建新验证记录，明确c2的检查结果，而不是覆盖R日期假装连续有效。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学记录：报告R对应模型哈希a1、标定c1；今天模型仍a1但相机标定变成c2。<br><span class="step-why">把模型、标定和运行协议拼成记录的唯一标识。任何一项变更都要明确它影响哪些下游计算。</span>
+2. 即使权重没有变化，像素到机器人坐标的映射已经改变，原定位与避障验证可能失效。<br><span class="step-why">同一个像素在 c1 和 c2 下可能映射到不同三维位置。即使网络输出相同，传给后续模块的量仍会变化。</span>
+3. 应保留R并创建新验证记录，明确c2的检查结果，而不是覆盖R日期假装连续有效。<br><span class="step-why">新报告引用旧报告作为对照，分别记录复测结果和未测项。保留两版才能回查差异究竟从哪里开始。</span>
+
+</div>
 
 </section>
 
@@ -121,11 +125,21 @@ hide:
 
 <p class="field-code">PAPER　/　2024</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Evaluating Real-World Robot Manipulation Policies in Simulation ↗](https://arxiv.org/abs/2405.05941)
 
 **原文看哪里**　看 SIMPLER 怎样为策略配对仿真评测和真机评测，比较方法排名与绝对成功率这两个问题。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　怎样知道模拟器适合筛选操作策略？先选同一任务中有真机评测结果的多种策略，统一成功定义。
+2. **表示与假设**　尽量匹配相机视角、物体布局和机器人控制。再构建场景变体，观察结论对外观差异是否敏感。
+3. **方法如何运作**　对每种策略形成一对仿真和真机成功率。分别检查排序是否颠倒、差值有多大，并查看各任务的偏差。
+4. **动手验证**　练习两策略仿真为 90%、70%，真机为 60%、40%。排序一致，两项都高估了 30 个百分点。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>在一组配对评测中替换相机标定。标出依赖旧投影关系的记录，列出恢复可比性所需的复测。</p></div>
 
@@ -135,6 +149,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Follow SIMPLER&#x27;s paired simulated and real evaluations. Distinguish agreement in policy ranking from agreement in absolute success rates.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Can simulation help shortlist manipulation policies? Select policies with real evaluations of the same task and align success criteria.
+2. **Representation**　Match viewpoint, object layout and robot control as closely as possible. Create scene variants to measure sensitivity to appearance.
+3. **Method**　Pair simulated and real success rates per policy. Examine ranking reversals, absolute gaps and task-specific discrepancies.
+4. **Check it**　Exercise. Two policies score 90% and 70% in simulation versus 60% and 40% in reality. Ranking agrees while both overestimate by 30 points.
+
+</details>
 
 **Try**　Change the camera calibration in a paired evaluation. Identify records tied to the old projection and list comparisons that need repeating.
 

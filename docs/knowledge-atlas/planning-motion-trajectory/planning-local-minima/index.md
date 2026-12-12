@@ -22,7 +22,7 @@ hide:
 沿局部坡度改进，可能找不到需要先绕远的通道。
 </div>
 
-[范式论文 · 2014 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-planning-local-minima)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-planning-local-minima)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学例：起点S到终点G，中间有障碍；候选上绕初值代价6，下绕代价4。
-2. 上绕局部优化收敛到5.5，下绕收敛到3.8；两个结果各自在本通道附近停止。
-3. 只运行上绕不能宣称全局最优；比较两个可行解会选择3.8，但仍未排除其他通道。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学例：起点S到终点G，中间有障碍；候选上绕初值代价6，下绕代价4。<br><span class="step-why">先画出障碍上方和下方两个通道。切换通道可能需要大幅改变路径，局部小步调整未必做得到。</span>
+2. 上绕局部优化收敛到5.5，下绕收敛到3.8；两个结果各自在本通道附近停止。<br><span class="step-why">比较各自的起点和终值，上绕改善 0.5，下绕改善 0.2。改善更多的方案，最终代价也可能更高。</span>
+3. 只运行上绕不能宣称全局最优；比较两个可行解会选择3.8，但仍未排除其他通道。<br><span class="step-why">把各个初值求出的可行结果放在一起比较，得到的是已搜索范围内的最好结果，搜索范围决定了结论边界。</span>
+
+</div>
 
 </section>
 
@@ -133,11 +137,21 @@ hide:
 
 <p class="field-code">PAPER　/　2014</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Motion planning with sequential convex optimization and convex collision checking ↗](https://doi.org/10.1177/0278364914528132)
 
 **原文看哪里**　对照 TrajOpt 的顺序凸优化、逐步提高的碰撞罚项和连续时间碰撞检查，追踪一次局部轨迹修正。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　机械臂的起点和终点都可行，中间却可能穿过障碍物。TrajOpt 从一条初始轨迹出发，调整沿途的一系列关节姿态。
+2. **表示与假设**　用有符号距离描述间隙，距离低于要求时才产生碰撞罚项。围绕当前轨迹近似距离怎样随关节变化，限制每轮改动范围，让局部近似有意义。
+3. **方法如何运作**　反复求解局部凸问题，用实际改善检验候选，必要时提高约束违反的代价。还要检查相邻姿态间扫过的区域，避免只测离散端点而漏掉碰撞。
+4. **动手验证**　练习 · 在纸上画一条连接两个无碰撞端点的直线，把小障碍放在中点。增加一个绕行点，再检查两段路径的最小间隙。换初始路径比较局部解。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>分别以上绕和下绕路径初始化同一局部求解器，比较最终代价与最小间距。哪种差异需要更换初值来解释？</p></div>
 
@@ -147,6 +161,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Trace a local TrajOpt update through sequential convex optimization, growing collision penalties and continuous-time collision checking.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A robot arm can start and finish in free space while passing through an obstacle in between. TrajOpt starts with an initial path and adjusts its sequence of joint configurations.
+2. **Representation**　Use signed distance for clearance and penalize shortfalls below a margin. Approximate how distance varies with joint changes near the current trajectory. Restrict each update so this approximation stays useful.
+3. **Method**　Repeatedly solve local convex problems, check actual improvement and increase the cost of constraint violations when needed. Check swept motion between poses to catch collisions missed by endpoint tests.
+4. **Check it**　Exercise. Draw a segment between two clear endpoints with an obstacle at its midpoint. Add a detour waypoint and check the minimum clearance along both segments. Compare solutions from different initial paths.
+
+</details>
 
 **Try**　Initialize one local solver with paths above and below the obstacle. Compare cost and clearance and identify sensitivity to initialization.
 

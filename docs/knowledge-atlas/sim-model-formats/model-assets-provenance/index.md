@@ -22,7 +22,7 @@ hide:
 只复制一个XML可能丢失网格、材质或缩放参数；模型需要完整资源与来源才能被复现。
 </div>
 
-[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-model-assets-provenance)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-model-assets-provenance)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学模型A声明网格尺寸100 mm，目标环境要求m。
-2. 导入时施加0.001缩放得到0.1 m，并记录原始文件哈希与转换参数。
-3. 若漏掉缩放会得到100 m几何；文件仍可能合法，但场景尺度已经错了1000倍。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学模型A声明网格尺寸100 mm，目标环境要求m。<br><span class="step-why">读网格文件时先确认数值单位。相同的坐标值 100，用毫米或米解释会对应截然不同的物理尺寸。</span>
+2. 导入时施加0.001缩放得到0.1 m，并记录原始文件哈希与转换参数。<br><span class="step-why">一米有一千毫米，因此所有长度坐标都除以一千。保留哈希便于确认后续使用的是同一份原文件。</span>
+3. 若漏掉缩放会得到100 m几何；文件仍可能合法，但场景尺度已经错了1000倍。<br><span class="step-why">导入后量一次模型包围盒，用读出的 100 米除以预期 0.1 米，即可直接发现缩放倍数错误。</span>
+
+</div>
 
 </section>
 
@@ -121,11 +125,21 @@ hide:
 
 <p class="field-code">PAPER　/　2017</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Yale-CMU-Berkeley dataset for robotic manipulation research ↗](https://doi.org/10.1177/0278364917700714)
 
 **原文看哪里**　选择一个 YCB 物体，沿实物、图像、三维模型和 URDF 生成工具追踪每一步保留的几何信息。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　两个实验室都写了“抓杯子”，杯口大小和杯柄形状却可能不同。YCB 为实物指定统一身份，把同一物体的照片、深度和模型对应起来。
+2. **表示与假设**　选定一个物体编号，在多个视角中找同一个表面。深度配合相机参数给出可见点的三维位置，把不同视角变换到共同坐标系就能合并这些点。
+3. **方法如何运作**　由多视角数据重建三角网格并附加纹理。导入仿真时，用机器人描述文件关联视觉和碰撞几何，检查两者的单位与局部原点。
+4. **动手验证**　练习 · 选择 YCB 杯子，在同一视角叠加网格轮廓与照片。若杯柄孔洞在碰撞模型里被填平，指出哪种穿柄抓法会被误判为碰撞。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>为同一个物体记录模型版本、网格散列、长度单位与缩放。若 100 mm 被直接当成 100 m，包围盒边长和体积各错多少倍？</p></div>
 
@@ -135,6 +149,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Choose a YCB object. Trace the geometry retained from physical object through images, 3D model and URDF generation tools.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Two labs can both report grasping a mug while using different handles and rim sizes. YCB identifies physical objects and links their images, depth observations and models.
+2. **Representation**　Choose an object ID and follow one surface across views. Depth and calibration yield visible 3D points. Express the views in a common frame to combine them.
+3. **Method**　Reconstruct a triangle mesh from multiple views and add texture. On simulator import, reference visual and collision geometries in a robot description file and check units and local origins.
+4. **Check it**　Exercise · Overlay the YCB mug mesh outline on a matching photo. If the collision model fills the handle opening, identify a through-handle grasp that would falsely register a collision.
+
+</details>
 
 **Try**　Log the version, mesh hash, length unit and scale of one object. If 100 mm is read as 100 m, by what factors are bounding-box length and volume wrong?
 

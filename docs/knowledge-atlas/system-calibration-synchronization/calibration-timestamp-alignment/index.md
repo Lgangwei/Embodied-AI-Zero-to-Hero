@@ -22,7 +22,7 @@ hide:
 相机传输慢、编码器传输快，把最新消息直接拼在一起，可能拼出从未存在过的机器人状态。
 </div>
 
-[范式论文 · 2013 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-calibration-timestamp-alignment)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-calibration-timestamp-alignment)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学相机在共同时间 100 ms 采集、160 ms 到达；编码器在 120 ms 采集、130 ms 到达。
-2. 编码器虽然先到，实际采集却比图像晚 20 ms。
-3. 若目标速度为 0.5 m/s，20 ms 对应 0.01 m 位移错配；不能把消息到达顺序当成场景顺序。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学相机在共同时间 100 ms 采集、160 ms 到达；编码器在 120 ms 采集、130 ms 到达。<br><span class="step-why">为每条消息画一条从采集到到达的线段，长度分别是 60 和 10 毫秒，说明两路传输延迟不同。</span>
+2. 编码器虽然先到，实际采集却比图像晚 20 ms。<br><span class="step-why">按采集时间做差是 120 − 100 = 20 毫秒。相机消息在路上多花的 50 毫秒改变了到达顺序。</span>
+3. 若目标速度为 0.5 m/s，20 ms 对应 0.01 m 位移错配；不能把消息到达顺序当成场景顺序。<br><span class="step-why">先把毫秒除以 1000 换为秒，再用速度乘这段时间。假设匀速时，错配相当于整整 1 厘米。</span>
+
+</div>
 
 </section>
 
@@ -131,11 +135,21 @@ hide:
 
 <p class="field-code">PAPER　/　2013</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Unified temporal and spatial calibration for multi-sensor systems ↗](https://doi.org/10.1109/IROS.2013.6696514)
 
 **原文看哪里**　对比先估时间差再求外参与联合估计，观察连续时间轨迹怎样把不同时间戳的测量放进同一问题。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　两台传感器固定在同一平台，却可能有时钟偏差。平台转动时，两路观测对不齐，原因可能同时包含安装角度和采样时刻。
+2. **表示与假设**　用连续时间样条表示平台姿态随时间的变化。选一路作时间基准，另一路时间戳 t 对应的姿态在 t + Δt 处查询，Δt 是待估偏移。
+3. **方法如何运作**　将该时刻的平台姿态与固定外参组合，预测各路读数。联合调整轨迹、外参和时间差，让各传感器预测值与测量值的残差一起减小。
+4. **动手验证**　算例 · 匀速转动 90°/s 时，晚 10 ms 相当于多转 0.9°。再把速度翻倍，时间偏差引起的角差也翻倍，固定安装角则不变。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>按到达时刻与采集时刻分别排列相机和编码器数据，写出两种排序下的时间差与符号。哪一组时间应进入轨迹插值？</p></div>
 
@@ -145,6 +159,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Compare sequential and joint estimation of time offsets and extrinsics. Trace how a continuous-time trajectory connects measurements stamped at different times.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Two sensors share a rigid mount but may have different clock offsets. During a turn, both mounting angle and sample time can cause disagreement.
+2. **Representation**　Represent the platform pose as a continuous-time spline. Fix one clock as the reference and evaluate the other stream at t + Δt, where Δt is the unknown offset.
+3. **Method**　Compose the platform pose with the rigid sensor transform to predict measurements. Fit the trajectory, extrinsics and clock offset jointly against the sensor residuals.
+4. **Check it**　Example · At 90°/s a 10 ms delay adds 0.9°. Double the turning rate. The timing effect doubles while a fixed mounting angle stays constant.
+
+</details>
 
 **Try**　Order camera and encoder readings by arrival and then capture time. Compute both signed offsets. Which timestamps belong in trajectory interpolation?
 

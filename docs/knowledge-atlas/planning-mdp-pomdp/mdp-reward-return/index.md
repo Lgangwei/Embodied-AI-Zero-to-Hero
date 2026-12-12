@@ -22,7 +22,7 @@ hide:
 为了眼前少走一步而抓坏物体，可能让整个任务失败。
 </div>
 
-[范式论文 · 1998 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-mdp-reward-return)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-mdp-reward-return)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学例：两步任务，γ=0.9；方案A奖励[3,−5]，方案B奖励[0,4]。
-2. A回报3+0.9×(−5)=−1.5；B回报0+0.9×4=3.6。
-3. 虽然A第一步分数更高，按给定长期目标应选B。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学例：两步任务，γ=0.9；方案A奖励[3,−5]，方案B奖励[0,4]。<br><span class="step-why">把即时奖励和下一步奖励分成两列，首列完整计入，第二列要乘折扣，损失也遵循同一规则。</span>
+2. A回报3+0.9×(−5)=−1.5；B回报0+0.9×4=3.6。<br><span class="step-why">A 的第二笔折回后为 −4.5，已超过首步赚到的 3。B 首步为零，后续贡献了 3.6。</span>
+3. 虽然A第一步分数更高，按给定长期目标应选B。<br><span class="step-why">计算长期回报差 3.6−(−1.5)＝5.1 分，可以量化只按第一步决策会损失多少。</span>
+
+</div>
 
 </section>
 
@@ -133,11 +137,21 @@ hide:
 
 <p class="field-code">PAPER　/　1998</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Planning and acting in partially observable stochastic domains ↗](https://doi.org/10.1016/S0004-3702%2898%2900023-X)
 
 **原文看哪里**　找出状态转移、观测模型与信念更新。先根据动作预测隐状态分布，再用新观测的似然修正并归一化。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　机器人看不到完整状态，传感器又会出错。部分可观测决策模型用信念 b 保存各个可能状态的概率，连同动作、转移、观测和奖励模型一起做决策。
+2. **表示与假设**　先预测。执行一个动作后，逐个考虑先前可能的状态，把各自的概率乘上转移到某个新状态的概率，再将通往同一新状态的贡献相加。
+3. **方法如何运作**　再校正。每个预测概率乘以该状态下出现当前读数的可能性，除以所有乘积之和。更新后的信念交给策略，便可权衡立即行动和再看一眼的价值。
+4. **动手验证**　练习 · 物体在左、右的预测概率各为 0.5。当前读数在两种情况下出现的概率为 0.8、0.2。左侧更新为 0.4÷(0.4＋0.1)＝0.8，右侧仍有 0.2。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>比较两条两步路径在只看第一步和折扣 0.9 时的排序，求出两条路径回报相等时的折扣。</p></div>
 
@@ -147,6 +161,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Locate the transition, observation and belief-update models. Predict hidden states after an action, then weight by observation likelihood and normalize.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A robot has incomplete and noisy observations. A partially observable decision model uses a belief b, a probability distribution over possible states, together with actions, transitions, observations and rewards.
+2. **Representation**　Predict first. For each possible previous state, multiply its probability by the probability of transitioning to a given new state under the action. Sum all contributions to that new state.
+3. **Method**　Then correct. Multiply each prediction by the likelihood of the current reading in that state and divide by the sum of these products. The policy uses this updated belief to weigh acting now against gathering information.
+4. **Check it**　Exercise. Left and right each have prior probability 0.5. The reading has likelihood 0.8 on the left and 0.2 on the right. The updated left probability is 0.4/(0.4 + 0.1) = 0.8, leaving 0.2 on the right.
+
+</details>
 
 **Try**　Rank both two-step paths by immediate reward and by return at discount 0.9. Solve for the discount at which they tie.
 

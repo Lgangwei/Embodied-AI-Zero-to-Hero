@@ -47,9 +47,13 @@ Transformers and multimodal representations · 本页拆成 **7 个小知识点*
 
 ### 手算或追踪一个例子
 
-1. 教学自定义词表将“拿”编号4、“杯”编号9，设D=2。
-2. Embedding表第4行为(1,0)，第9行为(0,1)，得到2×2特征矩阵。
-3. 交换token顺序会交换矩阵行；编号差9−4=5没有“语义相隔5单位”的含义。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学自定义词表将“拿”编号4、“杯”编号9，设D=2。<br><span class="step-why">先区分查表地址与向量宽度。4 和 9 决定查哪一行，D 决定每行取几个数。</span>
+2. Embedding表第4行为(1,0)，第9行为(0,1)，得到2×2特征矩阵。<br><span class="step-why">按“拿、杯”的顺序逐行抄出向量，序列有两个词元，每行两列，故形状是 2×2。</span>
+3. 交换token顺序会交换矩阵行；编号差9−4=5没有“语义相隔5单位”的含义。<br><span class="step-why">即使交换两个编号并同步交换表中两行，查到的向量也不变，可见编号大小不衡量相似度。</span>
+
+</div>
 
 ### 用图理解
 
@@ -123,9 +127,13 @@ Transformers and multimodal representations · 本页拆成 **7 个小知识点*
 
 ### 手算或追踪一个例子
 
-1. 教学输入B=2、N=3、D=4，一共24个特征标量；下图只展示一个batch的3×4矩阵。
-2. 设单头d=2，则Q和K各有2×3×2个标量，分数有2×3×3=18个。
-3. 若V特征维也是2，输出形状2×3×2，保留3个query位置。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学输入B=2、N=3、D=4，一共24个特征标量；下图只展示一个batch的3×4矩阵。<br><span class="step-why">先看一个样本，它有 3 个位置，每个位置 4 个特征。再乘批量大小 2 得到整批的数据量。</span>
+2. 设单头d=2，则Q和K各有2×3×2个标量，分数有2×3×3=18个。<br><span class="step-why">每条查询都要与同一样本内的三个键分别点乘，得到九个分数。批中两个样本各算各的。</span>
+3. 若V特征维也是2，输出形状2×3×2，保留3个query位置。<br><span class="step-why">每行的三个权重作用于三个二维值向量，得到一个二维结果，因此最后一维取决于值向量。</span>
+
+</div>
 
 ### 用图理解
 
@@ -200,9 +208,13 @@ Transformers and multimodal representations · 本页拆成 **7 个小知识点*
 
 ### 手算或追踪一个例子
 
-1. 教学query q=(1,0)，两个key为(1,0)、(0,1)，两个value为(10,0)、(0,20)。
-2. 点积得分为1与0，第一key与query在本表示下更匹配。
-3. 归一化权重若为0.75和0.25，则取回value加权和(7.5,5)；这里权重人为指定，下一小点再计算softmax。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学query q=(1,0)，两个key为(1,0)、(0,1)，两个value为(10,0)、(0,20)。<br><span class="step-why">把键和值按位置配好对。键决定查询看重哪个位置，值决定那个位置能传回什么内容。</span>
+2. 点积得分为1与0，第一key与query在本表示下更匹配。<br><span class="step-why">点积分别是 1×1＋0×0 和 1×0＋0×1。第二个键只在查询为零的维度上有值。</span>
+3. 归一化权重若为0.75和0.25，则取回value加权和(7.5,5)；这里权重人为指定，下一小点再计算softmax。<br><span class="step-why">先把两个值向量缩放为 (7.5,0) 与 (0,5)，再逐坐标相加。这里直接给定权重。</span>
+
+</div>
 
 ### 用图理解
 
@@ -275,9 +287,15 @@ Transformers and multimodal representations · 本页拆成 **7 个小知识点*
 
 ### 手算或追踪一个例子
 
-1. 教学d_k=4，两原始分数为2和0，除以2后得到1和0。
-2. softmax权重为exp(1)/(exp(1)+1)≈0.7311和0.2689。
-3. 若标量value为10和0，输出约7.311；全部特征仅为无量纲教学数。
+<div class="worked-path" data-scene="transformer-scaled-softmax" markdown="block">
+
+![缩放点积：从分数到加权输出 · 分步示意](../../../assets/step-scenes/transformer-scaled-softmax.gif)
+
+1. 教学d_k=4，两原始分数为2和0，除以2后得到1和0。<br><span class="step-why">键有四个分量，缩放因子是 4 的平方根。两条分数同除以 2，顺序不变，差距缩小。</span>
+2. softmax权重为exp(1)/(exp(1)+1)≈0.7311和0.2689。<br><span class="step-why">把分数取指数得到约 2.718 和 1，再各除以总和 3.718，所得权重恰好相加为 1。</span>
+3. 若标量value为10和0，输出约7.311；全部特征仅为无量纲教学数。<br><span class="step-why">第二个值虽为零，对应键仍参与权重归一化。因此第一个值只保留约 73.11%。</span>
+
+</div>
 
 ### 用图理解
 
@@ -351,9 +369,13 @@ Transformers and multimodal representations · 本页拆成 **7 个小知识点*
 
 ### 手算或追踪一个例子
 
-1. 教学序列有3个token，value为1、2、3，所有允许位置的分数相同。
-2. 第1行只能读1，输出1；第2行读1和2，平均为1.5。
-3. 第3行可读全部，平均为2；若未屏蔽未来，第1行也会错误得到2。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学序列有3个token，value为1、2、3，所有允许位置的分数相同。<br><span class="step-why">先画三行三列，行是要做预测的位置，列是可供读取的位置，把右上角的未来项遮住。</span>
+2. 第1行只能读1，输出1；第2行读1和2，平均为1.5。<br><span class="step-why">第一行只剩一项，权重为 1。第二行有两项且同分，各占一半，所以算 (1＋2)÷2。</span>
+3. 第3行可读全部，平均为2；若未屏蔽未来，第1行也会错误得到2。<br><span class="step-why">第三行已经看得到所有位置。若第一行也得到同样的结果，说明读取范围超出了当前前缀。</span>
+
+</div>
 
 ### 用图理解
 
@@ -428,9 +450,13 @@ Transformers and multimodal representations · 本页拆成 **7 个小知识点*
 
 ### 手算或追踪一个例子
 
-1. 教学相同内容向量为(1,0)，比较p=0和p=1。
-2. 位置向量分别是(0,1)与约(0.8415,0.5403)。
-3. 相加后表示分别为(1,1)与(1.8415,0.5403)，相同内容在不同位置不再完全相同。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学相同内容向量为(1,0)，比较p=0和p=1。<br><span class="step-why">故意让内容向量相同，只改变位置编号，这样结果的差异就能归因于位置编码。</span>
+2. 位置向量分别是(0,1)与约(0.8415,0.5403)。<br><span class="step-why">将位置编号当作弧度，先算正弦再算余弦。位置为零时，sin(0)＝0，cos(0)＝1。</span>
+3. 相加后表示分别为(1,1)与(1.8415,0.5403)，相同内容在不同位置不再完全相同。<br><span class="step-why">逐分量相加，第一维分别算 1＋0 和 1＋0.8415，第二维直接保留余弦值。</span>
+
+</div>
 
 ### 用图理解
 
@@ -504,9 +530,13 @@ Transformers and multimodal representations · 本页拆成 **7 个小知识点*
 
 ### 手算或追踪一个例子
 
-1. 教学视觉有2个3维token，文本有3个4维token，共同隐藏维定为4。
-2. 视觉投影矩阵形状3×4，得到2×4；文本已有3×4。
-3. 简单拼接得到5×4序列，共20个特征标量，不代表自动获得正确的图文定位。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学视觉有2个3维token，文本有3个4维token，共同隐藏维定为4。<br><span class="step-why">视觉行宽为 3，文本行宽为 4，先解决每行列数不同的问题，才能按行接在一起。</span>
+2. 视觉投影矩阵形状3×4，得到2×4；文本已有3×4。<br><span class="step-why">让每个三维视觉向量乘同一张 3×4 的表，输入的三个分量被组合成四个输出，行数不变。</span>
+3. 简单拼接得到5×4序列，共20个特征标量，不代表自动获得正确的图文定位。<br><span class="step-why">沿词元方向把两行和三行接起来，列数保持 4。模型还要学习哪些词与图像区域对应。</span>
+
+</div>
 
 ### 用图理解
 

@@ -22,7 +22,7 @@ hide:
 同一个 0.1 如果被当作米、米每秒或每步位移，会让机器人走出完全不同的路。
 </div>
 
-[范式论文 · 2024 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-contract-action-rate)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-contract-action-rate)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学输入起点 x=0，速度 0.1 m/s，执行 5 步，每步 0.02 s。
-2. 总时长 0.1 s；正确位置为 0.1×0.1=0.01 m。
-3. 若每步把 0.1 当作位置增量，5 步会得到 0.5 m，偏大 50 倍。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学输入起点 x=0，速度 0.1 m/s，执行 5 步，每步 0.02 s。<br><span class="step-why">速度表示一秒走多远。先把每一步的持续时间写在速度旁边，防止把每秒的量直接当成每步的量。</span>
+2. 总时长 0.1 s；正确位置为 0.1×0.1=0.01 m。<br><span class="step-why">每步位移是 0.1 m/s × 0.02 s = 0.002 m。五步相加与用总时长相乘应当一致。</span>
+3. 若每步把 0.1 当作位置增量，5 步会得到 0.5 m，偏大 50 倍。<br><span class="step-why">错误结果与正确结果的比值为 0.5/0.01。每秒有 50 步，正好解释了这次放大的倍数。</span>
+
+</div>
 
 </section>
 
@@ -137,11 +141,21 @@ hide:
 
 <p class="field-code">PAPER　/　2024</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Gymnasium: A Standard Interface for Reinforcement Learning Environments ↗](https://arxiv.org/abs/2407.17032)
 
 **原文看哪里**　从环境接口示例追踪 reset、step、观测空间和动作空间。先标出每个调用的输入，再标出返回结果。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　一套策略要在多种仿真环境中反复试验。它需要知道观测是什么、能发哪些动作，以及何时开始下一回合。
+2. **表示与假设**　先用观测空间和动作空间说明形状、类型与取值范围。调用 reset 得到初始观测和附加信息，再把观测交给策略。
+3. **方法如何运作**　策略返回动作，step 推进环境，返回新观测、奖励、任务终止标志、外部截断标志和附加信息。任一标志成立就结束这次采集，保留两者供学习时区分。
+4. **动手验证**　练习　一次到达目标，一次因外部步数上限提前停止。两次都要重新开始，但后一种情况可能仍需用最后观测估计未来回报。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>为两个环境声明相同的动作区间，让 0.1 分别表示每步 0.1 m 和 0.1 m/s。每步 20 ms，连续调用五次 step，算出两种位移。</p></div>
 
@@ -151,6 +165,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Trace reset, step, observation space and action space in the environment API example. Mark what goes in and what comes back.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A policy must run in several simulators. It needs to know what it observes, what commands are valid and when to start a new episode.
+2. **Representation**　Observation and action spaces describe shape, type and allowed values. Call reset for the initial observation and extra information, then pass the observation to the policy.
+3. **Method**　The policy proposes an action. A step advances the environment and returns the new observation, reward, termination, truncation and extra information. End the rollout on either flag and keep both for learning.
+4. **Check it**　Exercise. Compare reaching a goal with being cut off by an external step limit. Both require a reset, but the latter may still need a future value estimate from the final observation.
+
+</details>
 
 **Try**　Give two environments identical action bounds. Interpret 0.1 as 0.1 m per step in one and 0.1 m/s in the other. Compute both displacements after five 20 ms steps.
 

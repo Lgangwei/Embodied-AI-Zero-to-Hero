@@ -22,7 +22,7 @@ hide:
 动作分布有多种合理解时，模型可以从噪声开始，在观测条件下逐步生成一条候选序列。
 </div>
 
-[范式论文 · 2023 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-action-diffusion-denoising)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-action-diffusion-denoising)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学仅展示一次简化去噪算术：当前无量纲向量(0.8,−0.2)，预测噪声(0.6,−0.1)。
-2. 若示意更新规则为a新=a旧−0.5×噪声，得到(0.5,−0.15)。
-3. 此规则不是完整DDPM/DDIM采样方程；真实更新还取决于训练参数化和噪声日程。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学仅展示一次简化去噪算术：当前无量纲向量(0.8,−0.2)，预测噪声(0.6,−0.1)。<br><span class="step-why">先把两组数按分量一一对应。当前向量表示待修正的候选，网络提供同形状的噪声估计。</span>
+2. 若示意更新规则为a新=a旧−0.5×噪声，得到(0.5,−0.15)。<br><span class="step-why">噪声乘 0.5 后是 (0.3,−0.05)。第二项要算 −0.2−(−0.05)，减去负数会往零靠近。</span>
+3. 此规则不是完整DDPM/DDIM采样方程；真实更新还取决于训练参数化和噪声日程。<br><span class="step-why">复现时先查网络预测的是噪声还是干净动作，再查这个采样步的系数，不能固定减去一半。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　2023</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Diffusion Policy: Visuomotor Policy Learning via Action Diffusion ↗](https://arxiv.org/abs/2303.04137)
 
 **原文看哪里**　沿条件去噪过程标出观测、带噪动作序列和网络预测的噪声。对照滚动时域控制，找到生成后实际执行的前缀。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　机械臂可以从杯子左边或右边绕过，平均两条轨迹却可能撞杯。Diffusion Policy 要根据最近的观测生成一整段协调的动作。
+2. **表示与假设**　训练时取一段干净的示范动作，随机抽一个扩散步，按该步的系数混入已知高斯噪声。网络看到带噪动作、步号和观测，学习预测混入的噪声。
+3. **方法如何运作**　执行时从新噪声开始，采样器反复用网络的预测更新动作序列。去噪结束后执行其中靠前的一段，再获取新观测重新生成，去噪中间值只留在计算机里。
+4. **动手验证**　练习 · 固定同一幅绕杯画面，换五个随机种子，把最终轨迹分别画出来。逐条检查是否绕开杯子，再看平均轨迹是否也可行。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>在两步去噪草图旁单独画一条执行时间线。标出网络何时读入图像、何时更新整段动作、何时才发出首条命令。</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Trace observations, noisy action sequences and predicted noise through conditional denoising. Locate the executed prefix in receding-horizon control.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　An arm can pass either side of a cup, while the average path may hit it. Diffusion Policy conditions a coherent action sequence on recent observations.
+2. **Representation**　During training, draw a diffusion step and mix known Gaussian noise into a demonstrated action sequence using that step’s coefficients. Learn to predict the noise from the noisy sequence, step index and observations.
+3. **Method**　At inference, start from fresh noise. A sampler repeatedly uses network predictions to refine the sequence. Execute a prefix of the finished plan, observe again and replan. Intermediate noisy values stay inside the computer.
+4. **Check it**　Exercise. Hold the cup scene fixed and use five noise seeds. Plot the final paths, check each for clearance, then check whether their average path is feasible too.
+
+</details>
 
 **Try**　Sketch two denoising iterations beside an execution timeline. Mark image conditioning, whole-sequence updates and the first command actually issued.
 

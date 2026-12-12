@@ -22,7 +22,7 @@ hide:
 一行数组若没说明时间关系，很容易把上一条动作当成下一条动作的标签。
 </div>
 
-[范式论文 · 2021 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-episode-transition-schema)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-episode-transition-schema)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学一维记录位置x_t=0.2 m，动作是位移+0.03 m。
-2. 执行后理想位置x_t+1=0.23 m；将这两个位置与同一action_t组成转移。
-3. 如果把下一时刻另一个+0.01 m动作写入本行，监督标签与状态转移就不一致。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学一维记录位置x_t=0.2 m，动作是位移+0.03 m。<br><span class="step-why">先看动作字段的语义。这里记录从当前位置再走多远，所以正号表示沿坐标轴正向增加。</span>
+2. 执行后理想位置x_t+1=0.23 m；将这两个位置与同一action_t组成转移。<br><span class="step-why">用起点加本次位移预测终点，再把起点、动作和终点作为同一条记录，保留动作发生的先后关系。</span>
+3. 如果把下一时刻另一个+0.01 m动作写入本行，监督标签与状态转移就不一致。<br><span class="step-why">从终点减起点可反推本次位移是 0.03 米，与误填的 0.01 米差 0.02 米，提示标签错位。</span>
+
+</div>
 
 </section>
 
@@ -121,11 +125,21 @@ hide:
 
 <p class="field-code">PAPER　/　2021</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [RLDS: an Ecosystem to Generate, Share and Use Datasets in Reinforcement Learning ↗](https://arxiv.org/abs/2111.02767)
 
 **原文看哪里**　看 Step 的字段说明。沿相邻两条记录找出当前观测、动作、奖励和下一观测，再对照 is_last 与 is_terminal。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　把一次完整交互记作一回合。若最后一次动作之后的观测没有单独保存，训练时就拿不到最后一条转移的终点。
+2. **表示与假设**　按 RLDS 的存储约定，第 t 行包含当前观测、从该观测执行的动作以及由它产生的奖励和折扣字段。动作执行后的观测放在第 t + 1 行。
+3. **方法如何运作**　在同一回合内配对相邻两行。is_last 标识记录边界，最后一行只取观测和相关标记。is_terminal 表示环境是否真的到达终止状态。
+4. **动手验证**　算例 · 三个连续观测 A、B、C 只能组成 A 到 B、B 到 C 两条转移。若 C 因采集超时标为最后一行，检查它的终止标记，再决定是否估计后续价值。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>画出位置从 0.20 m 到 0.23 m 的两条记录，把位移标签放到正确的行，再遮住最后一行不存在的动作。</p></div>
 
@@ -135,6 +149,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Read the Step schema. Trace the observation, action, reward and next observation across adjacent records, then compare is_last and is_terminal.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Treat an interaction as an episode. If the observation after the final action is lost, the last transition lacks its destination.
+2. **Representation**　In the RLDS storage convention, row t holds the current observation, the action taken there, its resulting reward and the discount field. Row t + 1 carries the next observation.
+3. **Method**　Pair adjacent rows within an episode. The is_last flag marks the recording boundary, where only the observation and related metadata are defined. The is_terminal flag identifies environmental termination.
+4. **Check it**　Example · Three observations A, B and C give only A to B and B to C. If C ends a recording due to timeout, inspect its terminal flag before estimating continuing value.
+
+</details>
 
 **Try**　Draw the records for 0.20 m and 0.23 m, place the displacement on the correct row and mask the undefined final action.
 

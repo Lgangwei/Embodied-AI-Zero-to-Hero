@@ -22,7 +22,7 @@ hide:
 方法A碰到容易场景、B碰到困难场景，直接比较平均值会混入任务难度。
 </div>
 
-[范式论文 · 2021 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-statistics-paired-seeds)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-statistics-paired-seeds)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学三组匹配任务得分：A=[0.2,0.5,0.8]，B=[0.3,0.6,0.9]。
-2. 逐对B−A=[0.1,0.1,0.1]，平均改进0.1。
-3. 三个点支持这三组的同向差异，但样本太少，不能据此宣布所有任务都提高0.1。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学三组匹配任务得分：A=[0.2,0.5,0.8]，B=[0.3,0.6,0.9]。<br><span class="step-why">每一列必须对应相同的任务条件或同一配对种子。先核对配对标识，不能按各自得分排序后凑对。</span>
+2. 逐对B−A=[0.1,0.1,0.1]，平均改进0.1。<br><span class="step-why">固定用 B 减 A，正数表示 B 更高。第一对是 0.3−0.2=0.1，三对差值之和 0.3 再除以 3。</span>
+3. 三个点支持这三组的同向差异，但样本太少，不能据此宣布所有任务都提高0.1。<br><span class="step-why">相同差值说明已观察的三对很一致。增加新任务和新种子，才能检验这个模式是否延续。</span>
+
+</div>
 
 </section>
 
@@ -135,11 +139,21 @@ hide:
 
 <p class="field-code">PAPER　/　2021</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Deep Reinforcement Learning at the Edge of the Statistical Precipice ↗](https://arxiv.org/abs/2108.13264)
 
 **原文看哪里**　先找每项任务运行了几次，再看分层自助法的区间、性能剖面和四分位均值如何补充单个平均分。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　强化学习的随机种子很少，平均分差多少才可信？保留每个任务每次独立运行的原始分数。
+2. **表示与假设**　先把任务分数转到可比较的尺度。计算四分位均值时，去掉最低与最高各四分之一，再平均中间的一半。
+3. **方法如何运作**　分层自助法在各任务内部有放回地重采样运行，反复重算汇总量，用这一分布估计区间。另画超过不同阈值的比例。
+4. **动手验证**　练习把四个分数 1、2、3、100 的均值 26.5 与四分位均值 2.5 对照。再改变极端值，检查哪种统计量受影响。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>让两种方法共享初始化场景。先按场景计算差值，说明重采样时为什么要保留配对。</p></div>
 
@@ -149,6 +163,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Count runs per task. Inspect interval estimates from stratified bootstrapping, performance profiles and the interquartile mean alongside point scores.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　With few RL seeds, how reliable is a mean difference? Keep a score for each independent run on each task.
+2. **Representation**　Put tasks on comparable score scales. For the interquartile mean, trim the bottom and top quarters and average the middle half.
+3. **Method**　In a stratified bootstrap, resample runs within each task with replacement, recompute the aggregate and use its distribution for intervals. Also plot fractions exceeding score thresholds.
+4. **Check it**　Exercise. For 1, 2, 3, 100, compare the mean of 26.5 with the interquartile mean of 2.5. Change the outlier and see which statistic moves.
+
+</details>
 
 **Try**　Evaluate two methods on matched initial scenes. Compute within-scene differences and explain why resampling should preserve pairs.
 

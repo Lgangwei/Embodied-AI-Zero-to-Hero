@@ -22,7 +22,7 @@ hide:
 “先开门再走”和“先走再开门”包含相同词，但顺序会改变行动含义。
 </div>
 
-[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-transformer-position-information)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-transformer-position-information)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ token向量、正弦与余弦
 
 ## 2 · 跟着例子算一遍
 
-1. 教学相同内容向量为(1,0)，比较p=0和p=1。
-2. 位置向量分别是(0,1)与约(0.8415,0.5403)。
-3. 相加后表示分别为(1,1)与(1.8415,0.5403)，相同内容在不同位置不再完全相同。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学相同内容向量为(1,0)，比较p=0和p=1。<br><span class="step-why">故意让内容向量相同，只改变位置编号，这样结果的差异就能归因于位置编码。</span>
+2. 位置向量分别是(0,1)与约(0.8415,0.5403)。<br><span class="step-why">将位置编号当作弧度，先算正弦再算余弦。位置为零时，sin(0)＝0，cos(0)＝1。</span>
+3. 相加后表示分别为(1,1)与(1.8415,0.5403)，相同内容在不同位置不再完全相同。<br><span class="step-why">逐分量相加，第一维分别算 1＋0 和 1＋0.8415，第二维直接保留余弦值。</span>
+
+</div>
 
 </section>
 
@@ -131,11 +135,21 @@ token向量、正弦与余弦
 
 <p class="field-code">PAPER　/　2017</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Attention Is All You Need ↗](https://arxiv.org/abs/1706.03762)
 
 **原文看哪里**　结合图 2 和公式 1 跟踪查询与键如何生成权重，再看权重在哪个轴上混合值向量。回到图 1 区分三类注意力。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　一句话里，当前词需要哪些上下文？给每个词元一个向量，加上表示位置的信号，使顺序能影响结果。
+2. **表示与假设**　同一组输入分别乘三组可学习的矩阵，得到查询 Q、键 K 和值 V。查询表示要找什么，键用来对照，值携带要传递的内容。
+3. **方法如何运作**　把一条查询和每个键做点积，再除以键维度的平方根，减轻高维点积过大带来的影响。沿键所在的轴做 softmax 让权重和为 1，按权重相加各个值。
+4. **动手验证**　练习 · 两个标量值为 2、10，权重为 0.75、0.25，输出为 0.75×2＋0.25×10＝4。若第二个位置被因果掩码遮住，剩余权重归一化为 1，输出变成 2。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>把同一内容向量放在第 0 和第 1 位，分别加上对应正弦位置编码。圈出由位置引入的差值。</p></div>
 
@@ -145,6 +159,16 @@ token向量、正弦与余弦
 <summary>English reading guide</summary>
 
 **Read**　Trace how queries and keys produce weights in Figure 2 and Equation 1. Identify the axis mixing values and locate the three attention roles in Figure 1.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Which context matters for a token? Give each token an embedding and add a position signal so word order can affect the result.
+2. **Representation**　In self-attention, project inputs through three learned matrices. A query Q specifies what to look for, a key K is matched against it, and a value V carries the information to pass on.
+3. **Method**　Dot one query with each key. Divide by the square root of the key dimension to limit the scale of large dot products. Softmax across keys makes the weights sum to one. Use them to average the values.
+4. **Check it**　Exercise. With values 2 and 10 and weights 0.75 and 0.25, the result is 0.75×2 + 0.25×10 = 4. If a causal mask hides the second position, the first gets weight 1 and the result becomes 2.
+
+</details>
 
 **Try**　Place identical content at positions 0 and 1. Add sinusoidal encodings and identify differences due to position alone.
 

@@ -22,7 +22,7 @@ hide:
 只会续播常见视频的模型，未必能回答“如果我改成向左推会怎样”。
 </div>
 
-[范式论文 · 2018 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-world-action-conditioning)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-world-action-conditioning)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学例：一维滑块x=0，理想转移x下一步=x+a，a单位m。
-2. 候选a为−0.1、0、+0.1，对应预测位置−0.1、0、+0.1 m。
-3. 若模型三次都输出+0.1，它可能忽略动作条件，不能据此做候选动作筛选。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学例：一维滑块x=0，理想转移x下一步=x+a，a单位m。<br><span class="step-why">先把起点固定在零，分别试向左、不动、向右三个方案，检验动作改变能否引起不同预测。</span>
+2. 候选a为−0.1、0、+0.1，对应预测位置−0.1、0、+0.1 m。<br><span class="step-why">三个动作要从同一个起点分别计算，每次都用零加该动作，不能把三次试验首尾相接。</span>
+3. 若模型三次都输出+0.1，它可能忽略动作条件，不能据此做候选动作筛选。<br><span class="step-why">若三个预测完全重合，规划器无法靠它比较动作效果。可先确认预处理后动作输入是否仍能区分。</span>
+
+</div>
 
 </section>
 
@@ -135,11 +139,21 @@ hide:
 
 <p class="field-code">PAPER　/　2018</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Learning Latent Dynamics for Planning from Pixels ↗](https://arxiv.org/abs/1811.04551)
 
 **原文看哪里**　沿 PlaNet 的观测更新与隐空间预测两条路径追踪状态。阅读规划伪代码，找出候选动作序列如何评分，以及实际返回哪一步。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　给定图像、过去动作和训练时记录的奖励，PlaNet 要学会在内部预测“这样动会怎样”，从而在没有已知动力学方程时也能选动作。
+2. **表示与假设**　模型用递归记忆保留历史，用随机隐变量表示仍不确定的部分。训练时根据真实图像修正状态，并学习只靠前一状态和动作做预测，让预测能解释后来的画面与奖励。
+3. **方法如何运作**　执行时用最新图像更新隐状态，再在隐空间试跑多组动作序列。沿途累加预测奖励，用得分靠前的序列更新采样均值和方差，重复筛选。
+4. **动手验证**　练习 · 若两条入选序列的首个标量动作为 0.2 和 0.4，更新后的首步均值为 0.3。执行这个首步后重新观测和规划，余下动作仍可改变。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>固定滑块的初始隐状态，分别输入相反位移。若预测完全相同，列出检查动作输入是否接入的对照实验。</p></div>
 
@@ -149,6 +163,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Trace observation updates and latent predictions in PlaNet. Find how the planner scores candidate sequences and which action it returns.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　PlaNet learns from images, past actions and recorded rewards. It must predict what an action would do so it can plan without supplied equations of motion.
+2. **Representation**　A recurrent memory carries history and a stochastic latent variable represents uncertainty. During training, images correct the state estimate. A separate prediction from prior state and action learns to account for later images and rewards.
+3. **Method**　At execution, update the latent state with the latest image. Simulate candidate action sequences in latent space, sum predicted rewards and use high-scoring sequences to refine the sampling mean and variance over several rounds.
+4. **Check it**　Exercise. If the first scalar actions of two elite sequences are 0.2 and 0.4, the updated first-step mean is 0.3. Execute that first step, observe again and replan. Later actions remain open to revision.
+
+</details>
 
 **Try**　Fix the slider’s initial latent state and supply opposite displacements. If predictions coincide, design a control to test the action input.
 

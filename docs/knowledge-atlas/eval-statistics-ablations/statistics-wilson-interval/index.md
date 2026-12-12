@@ -22,7 +22,7 @@ hide:
 8/10和80/100都是80%，但能排除的真实成功概率范围不同。
 </div>
 
-[范式论文 · 1927 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-statistics-wilson-interval)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-statistics-wilson-interval)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学例：k=8，n=10，p=0.8，z²=3.8416；分母D=1+3.8416/10=1.38416。
-2. 中心=(0.8+3.8416/20)/D≈0.71674；半宽=1.96×√(0.8×0.2/10+3.8416/400)/D≈0.22658。
-3. 区间约[0.490,0.943]；同法80/100约[0.711,0.867]，点估计相同但区间更窄。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学例：k=8，n=10，p=0.8，z²=3.8416；分母D=1+3.8416/10=1.38416。<br><span class="step-why">先用成功数除以总数得到样本比例。双侧 95% Wilson 区间用 z=1.96，所以 z 的平方是 3.8416。</span>
+2. 中心=(0.8+3.8416/20)/D≈0.71674；半宽=1.96×√(0.8×0.2/10+3.8416/400)/D≈0.22658。<br><span class="step-why">中心分子是 0.99208。根号内两项分别是 0.016 与 0.009604，相加后先开方，再乘 1.96 并除以 D。</span>
+3. 区间约[0.490,0.943]；同法80/100约[0.711,0.867]，点估计相同但区间更窄。<br><span class="step-why">下界用中心减半宽，上界用中心加半宽。扩大样本量时比例不变，根号内两项分别按 1/n 和 1/n² 缩小，所以 n 增大时区间收窄。</span>
+
+</div>
 
 </section>
 
@@ -133,11 +137,21 @@ hide:
 
 <p class="field-code">PAPER　/　1927</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Probable Inference, the Law of Succession, and Statistical Inference ↗](https://doi.org/10.1080/01621459.1927.10502953)
 
 **原文看哪里**　从二项成功次数和独立试验数出发，比较样本比例和反演得分检验得到的区间，尤其注意接近全胜的样本。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　机器人抓取 10 次成功 10 次，能否断言长期成功率为 100%？先假设各次独立且成功概率 p 固定，用成功次数除以试验次数 n 得样本比例。
+2. **表示与假设**　先猜一个候选 p，再问观测比例离它有多远。候选 p 下比例的标准差为 √(p(1−p)/n)，波动大小随候选值而变。
+3. **方法如何运作**　用常见的双侧 95% 近似，保留距离不超过 1.96 倍该标准差的候选值。把不等式平方、整理成关于 p 的二次式，两端的根给出 Wilson 区间。
+4. **动手验证**　练习　全部成功时，下限简化为 n/(n+1.96²)。10 次全成约为 0.72，100 次全成约为 0.96。两组观测比例相同，区间宽度不同。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>在实验中比较 8/10 和 80/100 的 95% 区间，再把前者改成 10/10，观察下界是否等于 1。</p></div>
 
@@ -147,6 +161,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Start from successes and independent trials. Compare the sample proportion with the inverted score interval, especially near perfect success.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A robot succeeds in 10 of 10 grasps. Does that establish perfect long-run success? Assume independent trials with common probability p and compute the observed fraction from n trials.
+2. **Representation**　Propose a candidate p and measure its distance from the observed proportion. The standard deviation under that candidate is √(p(1−p)/n), which varies with p.
+3. **Method**　For the usual two-sided 95% approximation, retain p if its distance from the observed fraction is at most 1.96 × √(p(1−p)/n). Squaring gives a quadratic in p whose roots are the Wilson limits.
+4. **Check it**　Exercise. With all successes the lower limit is n/(n+1.96²). It is about 0.72 for 10 trials and 0.96 for 100. The observed proportions match but interval widths differ.
+
+</details>
 
 **Try**　Compare 95% intervals for 8/10 and 80/100. Change the first to 10/10 and inspect whether its lower bound reaches one.
 

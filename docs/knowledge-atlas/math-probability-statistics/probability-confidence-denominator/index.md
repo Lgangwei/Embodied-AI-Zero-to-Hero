@@ -22,7 +22,7 @@ hide:
 8/10 和 80/100 都写成 80%，却提供不同强度的抽样证据。
 </div>
 
-[范式论文 · 1927 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-probability-confidence-denominator)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-probability-confidence-denominator)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学比较 k=8,n=10 与 k=80,n=100，两者 p̂=0.8。
-2. 使用 z=1.96 的双侧 Wilson 计算，区间约为 [0.490,0.943] 与 [0.711,0.867]。
-3. 第二个区间更窄；它并不说明跨场景性能更好，因为输入只包含成功数与试验数。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学比较 k=8,n=10 与 k=80,n=100，两者 p̂=0.8。<br><span class="step-why">固定总次数 n，把一次失败改成成功，比例会增加 1/n。两组分别增加 0.1 和 0.01。</span>
+2. 使用 z=1.96 的双侧 Wilson 计算，区间约为 [0.490,0.943] 与 [0.711,0.867]。<br><span class="step-why">取 n = 10、100，分别解 n(0.8−p)² ≤ 1.96²p(1−p)，求成功率 p 的范围。</span>
+3. 第二个区间更窄；它并不说明跨场景性能更好，因为输入只包含成功数与试验数。<br><span class="step-why">用未舍入端点相减，区间宽度从约 0.4532 降到 0.1555。这个变化只说明样本比例的统计不确定性减小。</span>
+
+</div>
 
 </section>
 
@@ -135,11 +139,21 @@ hide:
 
 <p class="field-code">PAPER　/　1927</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Probable Inference, the Law of Succession, and Statistical Inference ↗](https://doi.org/10.1080/01621459.1927.10502953)
 
 **原文看哪里**　阅读对二项比例不确定性的处理，考察哪些候选成功概率与观测次数相容，再看区间的上下限。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　机器人抓取 10 次成功 10 次，能否断言长期成功率为 100%？先假设各次独立且成功概率 p 固定，用成功次数除以试验次数 n 得样本比例。
+2. **表示与假设**　先猜一个候选 p，再问观测比例离它有多远。候选 p 下比例的标准差为 √(p(1−p)/n)，波动大小随候选值而变。
+3. **方法如何运作**　用常见的双侧 95% 近似，保留距离不超过 1.96 倍该标准差的候选值。把不等式平方、整理成关于 p 的二次式，两端的根给出 Wilson 区间。
+4. **动手验证**　练习　全部成功时，下限简化为 n/(n+1.96²)。10 次全成约为 0.72，100 次全成约为 0.96。两组观测比例相同，区间宽度不同。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>画出 8/10 和 80/100 两组结果的 95% Wilson 区间，把共同点估计标在图上。若十次抓取都来自同一物体，还缺哪方面的泛化证据？</p></div>
 
@@ -149,6 +163,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Examine how the paper treats uncertainty in a binomial proportion. Ask which candidate probabilities are compatible with the counts and locate the interval endpoints.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A robot succeeds in 10 of 10 grasps. Does that establish perfect long-run success? Assume independent trials with common probability p and compute the observed fraction from n trials.
+2. **Representation**　Propose a candidate p and measure its distance from the observed proportion. The standard deviation under that candidate is √(p(1−p)/n), which varies with p.
+3. **Method**　For the usual two-sided 95% approximation, retain p if its distance from the observed fraction is at most 1.96 × √(p(1−p)/n). Squaring gives a quadratic in p whose roots are the Wilson limits.
+4. **Check it**　Exercise. With all successes the lower limit is n/(n+1.96²). It is about 0.72 for 10 trials and 0.96 for 100. The observed proportions match but interval widths differ.
+
+</details>
 
 **Try**　Plot the 95% Wilson intervals for 8/10 and 80/100 and mark their shared point estimate. If all ten grasps use one object, what generalization evidence is still missing?
 

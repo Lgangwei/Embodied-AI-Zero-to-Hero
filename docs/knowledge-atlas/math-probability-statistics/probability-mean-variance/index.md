@@ -22,7 +22,7 @@ hide:
 两个传感器的平均读数相同，并不代表它们一样稳定。
 </div>
 
-[范式论文 · 1960 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-probability-mean-variance)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-probability-mean-variance)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学传感器 A 等概率返回 0 或 2 m；B 总返回 1 m。
-2. 两者均值都为 1 m；A 方差为 0.5×1²+0.5×1²=1 m²。
-3. B 方差为 0；相同均值不意味着相同噪声，也不意味着两者都接近真实目标。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学传感器 A 等概率返回 0 或 2 m；B 总返回 1 m。<br><span class="step-why">把 A 的两个可能结果各填进半张频率表，B 的全部概率都落在 1 m，这样便能逐项加权。</span>
+2. 两者均值都为 1 m；A 方差为 0.5×1²+0.5×1²=1 m²。<br><span class="step-why">A 的均值是 0×0.5+2×0.5 = 1。两种结果减均值分别为 −1 和 1，平方后再按概率相加。</span>
+3. B 方差为 0；相同均值不意味着相同噪声，也不意味着两者都接近真实目标。<br><span class="step-why">B 每次结果都等于自身均值，所以偏差平方为零。判断准确度还需要独立的真实距离。</span>
+
+</div>
 
 </section>
 
@@ -131,11 +135,21 @@ hide:
 
 <p class="field-code">PAPER　/　1960</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [A New Approach to Linear Filtering and Prediction Problems ↗](https://doi.org/10.1115/1.3662552)
 
 **原文看哪里**　关注估计误差协方差的递推，以及它怎样参与决定滤波系数。区分状态估计值与对误差大小的描述。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　机器人里程计预测的位置与新测量不一致。在线性模型下，已知过程和测量噪声的协方差，怎样根据可靠程度融合两者？
+2. **表示与假设**　用运动模型推进上一次的状态估计，同时传播误差协方差并加入过程噪声。得到预测位置与它的不确定性，两者分别记录。
+3. **方法如何运作**　简化为直接测位置、预测误差与测量噪声独立的标量例子。若预测方差为 P、测量噪声方差为 R，增益 K = P/(P+R)，用 K 乘测量与预测之差修正位置。
+4. **动手验证**　练习　预测 2 m，测量 3 m，P = 4 m²、R = 1 m²，融合得 2.8 m，更新方差为 (1−K)P = 0.8 m²。交换 P 与 R，再看结果靠近谁。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>假设真实距离为 1 m。传感器 A 等概率报 0 或 2 m，B 总报 1 m。分别计算误差均值和方差，再判断只传均值会丢掉什么。</p></div>
 
@@ -145,6 +159,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Follow the recursion for estimation-error covariance and its role in determining filter coefficients. Separate the state estimate from the uncertainty attached to it.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　An odometry prediction disagrees with a new position measurement. Given a linear model and process and measurement noise covariances, how should reliability affect fusion?
+2. **Representation**　Propagate the previous estimate through the motion model. Propagate its error covariance too and add process noise, keeping the prediction and its uncertainty separate.
+3. **Method**　For a direct scalar measurement with independent prediction error and measurement noise, let P and R be their variances. The gain K = P/(P+R) scales the measured-minus-predicted difference added to the prediction.
+4. **Check it**　Exercise. Predict 2 m, measure 3 m and use P = 4 m² and R = 1 m². Fusion gives 2.8 m with variance (1−K)P = 0.8 m². Swap the variances and see which estimate dominates.
+
+</details>
 
 **Try**　Assume a true distance of 1 m. A reports 0 or 2 m with equal probability and B always reports 1 m. Compute both error means and variances. What is lost if only the means are reported?
 

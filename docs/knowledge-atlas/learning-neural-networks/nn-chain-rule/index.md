@@ -22,7 +22,7 @@ hide:
 参数通常隔着多层才影响输出，链式法则把长路径拆成每一步的局部影响。
 </div>
 
-[范式论文 · 1986 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-nn-chain-rule)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-nn-chain-rule)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,15 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学输入w=1，前向得到z=4、L=16。
-2. 在此点dL/dz=8，乘dz/dw=3得到梯度24。
-3. 若w增加0.001，损失一阶近似增加0.024；实际增量0.024009，多出的量来自二阶项。
+<div class="worked-path" data-scene="nn-chain-rule" markdown="block">
+
+![链式法则：参数怎样影响最终损失 · 分步示意](../../../assets/step-scenes/nn-chain-rule.gif)
+
+1. 教学输入w=1，前向得到z=4、L=16。<br><span class="step-why">先算中间量 z＝3×1＋1，再把整个 z 平方，避免把加一放到平方之后。</span>
+2. 在此点dL/dz=8，乘dz/dw=3得到梯度24。<br><span class="step-why">外层平方对 z 求导得 2z，内层每增加一单位 w 会增加三单位 z，所以两项相乘。</span>
+3. 若w增加0.001，损失一阶近似增加0.024；实际增量0.024009，多出的量来自二阶项。<br><span class="step-why">将新旧损失相减得到 4.003²−4²，展开后多出的 0.003² 正是一阶近似漏掉的量。</span>
+
+</div>
 
 </section>
 
@@ -121,11 +127,21 @@ hide:
 
 <p class="field-code">PAPER　/　1986</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Learning representations by back-propagating errors ↗](https://doi.org/10.1038/323533a0)
 
 **原文看哪里**　沿前向加权求和、输出误差、隐层误差信号、权重变化四步读反向传播，区分神经元的输出与参数的梯度。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　网络只知道最终预测和目标相差多少，怎样决定隐藏层的每条连接该怎么改？先为一个训练样本保存各层的输入与输出。
+2. **表示与假设**　前向计算时，把上一层各输出乘各自的连接权重并求和，再经激活函数得到当前输出。用预测与目标之差计算平方误差损失。
+3. **方法如何运作**　从输出层往回，把下游误差信号按连接权重加总，再乘本层激活函数的局部导数。所得信号乘该连接的输入，就是损失对这条权重的梯度。
+4. **动手验证**　算例 · 若连接输入为 2，加权和处的损失导数为 0.3，则权重梯度为 0.6。用学习率 0.1 做一次普通梯度下降，权重从 1 变为 0.94。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>给计算图每条边标上局部导数，从损失沿路径乘回权重，再用微小扰动核对梯度符号。</p></div>
 
@@ -135,6 +151,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Follow weighted sums, output error, hidden error signals and weight changes. Separate neuron outputs from parameter gradients.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Given only the final prediction error, how should each hidden connection change? Save the inputs and outputs of every layer for one training example.
+2. **Representation**　Multiply each incoming activation by its connection weight, sum the products and apply the activation function. Compute a squared-error loss from prediction and target.
+3. **Method**　Work backward by summing downstream error signals weighted by their connections, then multiplying by the local activation derivative. Multiply this signal by the connection input to obtain the loss gradient for that weight.
+4. **Check it**　Example · With input 2 and a loss derivative of 0.3 at the weighted sum, the weight gradient is 0.6. Plain gradient descent with learning rate 0.1 moves a weight from 1 to 0.94.
+
+</details>
 
 **Try**　Label each edge with its local derivative, multiply back to the weight and check the sign with a small perturbation.
 

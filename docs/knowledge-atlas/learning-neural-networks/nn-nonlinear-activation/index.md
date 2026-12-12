@@ -22,7 +22,7 @@ hide:
 多层纯线性变换仍可以合并成一层；非线性让网络能够表达弯折和条件变化。
 </div>
 
-[范式论文 · 1986 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-nn-nonlinear-activation)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-nn-nonlinear-activation)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学预激活z=(−2,0,3)，均为无量纲特征。
-2. 逐元素ReLU输出(0,0,3)。
-3. 当z从−1变到−0.5时输出不变；从1变到1.5时输出增加0.5，显示不同区域的响应。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学预激活z=(−2,0,3)，均为无量纲特征。<br><span class="step-why">这里的 z 是上一层算出的三个数，先标出每个数在零点左边、右边还是正好为零。</span>
+2. 逐元素ReLU输出(0,0,3)。<br><span class="step-why">逐个比较 z 和 0，只留下较大者，三个位置互不影响。</span>
+3. 当z从−1变到−0.5时输出不变；从1变到1.5时输出增加0.5，显示不同区域的响应。<br><span class="step-why">两次输入都增加 0.5，负半轴输出被压在零，正半轴则原样传递增量。</span>
+
+</div>
 
 </section>
 
@@ -134,11 +138,21 @@ hide:
 
 <p class="field-code">PAPER　/　1986</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Learning representations by back-propagating errors ↗](https://doi.org/10.1038/323533a0)
 
 **原文看哪里**　沿前向加权求和、输出误差、隐层误差信号、权重变化四步读反向传播，区分神经元的输出与参数的梯度。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　网络只知道最终预测和目标相差多少，怎样决定隐藏层的每条连接该怎么改？先为一个训练样本保存各层的输入与输出。
+2. **表示与假设**　前向计算时，把上一层各输出乘各自的连接权重并求和，再经激活函数得到当前输出。用预测与目标之差计算平方误差损失。
+3. **方法如何运作**　从输出层往回，把下游误差信号按连接权重加总，再乘本层激活函数的局部导数。所得信号乘该连接的输入，就是损失对这条权重的梯度。
+4. **动手验证**　算例 · 若连接输入为 2，加权和处的损失导数为 0.3，则权重梯度为 0.6。用学习率 0.1 做一次普通梯度下降，权重从 1 变为 0.94。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>对 −2、0、3 分别计算 sigmoid 与 ReLU 的输出，标出负输入处两种激活的梯度差异。</p></div>
 
@@ -148,6 +162,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Follow weighted sums, output error, hidden error signals and weight changes. Separate neuron outputs from parameter gradients.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Given only the final prediction error, how should each hidden connection change? Save the inputs and outputs of every layer for one training example.
+2. **Representation**　Multiply each incoming activation by its connection weight, sum the products and apply the activation function. Compute a squared-error loss from prediction and target.
+3. **Method**　Work backward by summing downstream error signals weighted by their connections, then multiplying by the local activation derivative. Multiply this signal by the connection input to obtain the loss gradient for that weight.
+4. **Check it**　Example · With input 2 and a loss derivative of 0.3 at the weighted sum, the weight gradient is 0.6. Plain gradient descent with learning rate 0.1 moves a weight from 1 to 0.94.
+
+</details>
 
 **Try**　Evaluate sigmoid and ReLU at −2, 0 and 3. Compare their gradients at the negative input.
 

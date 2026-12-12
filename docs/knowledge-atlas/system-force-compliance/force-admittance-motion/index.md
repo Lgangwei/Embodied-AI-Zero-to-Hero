@@ -22,7 +22,7 @@ hide:
 一些系统只能接收位置或速度命令；导纳先根据测得的外力生成应该让开的运动。
 </div>
 
-[范式论文 · 1985 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-force-admittance-motion)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-force-admittance-motion)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学输入M=2 kg、B=4 N·s/m、v=0，恒力F=2 N。
-2. 初始加速度=(2−4×0)/2=1 m/s²；若持续恒力，稳态速度F/B=0.5 m/s。
-3. 解析速度v(t)=0.5(1−exp(−2t))；t=0.5 s约0.316 m/s，t=1 s约0.432 m/s。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学输入M=2 kg、B=4 N·s/m、v=0，恒力F=2 N。<br><span class="step-why">把外力推动的对象想成一个带阻力的虚拟质量块。它从静止出发，最初的阻力为零。</span>
+2. 初始加速度=(2−4×0)/2=1 m/s²；若持续恒力，稳态速度F/B=0.5 m/s。<br><span class="step-why">加速后阻力 Bv 逐渐增大。稳态加速度为零，外力与阻力平衡，解 4v = 2 得到最终速度。</span>
+3. 解析速度v(t)=0.5(1−exp(−2t))；t=0.5 s约0.316 m/s，t=1 s约0.432 m/s。<br><span class="step-why">时间常数 M/B 为 0.5 秒。两个时刻分别对应稳态速度的 1 − e⁻¹ 和 1 − e⁻²。</span>
+
+</div>
 
 </section>
 
@@ -133,11 +137,21 @@ hide:
 
 <p class="field-code">PAPER　/　1985</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Impedance Control: An Approach to Manipulation: Part I—Theory ↗](https://doi.org/10.1115/1.3140702)
 
 **原文看哪里**　把手和物体看成两个耦合系统，沿力与运动两种输入输出关系区分阻抗和导纳。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　机器人推门时，手和门在接触处相互施力。门铰链的阻力一变，手的运动也会变，因此要描述两者相连后的动态关系。
+2. **表示与假设**　固定正方向后，阻抗描述运动引起的力响应，导纳描述施加力引起的运动响应。画信号箭头时把输入与输出分清。
+3. **方法如何运作**　用一维虚拟弹簧、阻尼器和质量块说明目标关系。外力等于质量乘偏移加速度、阻尼乘偏移速度和刚度乘位置偏移三项之和。
+4. **动手验证**　算例 · 静止平衡时前两项为零，刚度 200 N/m、外力 2 N 对应偏移 0.01 m。把刚度减半，保持外力不变，重新算出偏移。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>给虚拟质量施加 2 N 恒力，先算静止瞬间的加速度，再算阻尼抵消外力时的稳态速度。只把质量加倍，哪个结果改变？</p></div>
 
@@ -147,6 +161,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Draw hand and object as coupled systems. Distinguish impedance from admittance by tracing the force and motion input-output directions.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A robot hand and a door exchange forces at contact. Changing hinge resistance changes hand motion, so their coupled dynamics matter.
+2. **Representation**　Choose a positive direction. Impedance maps imposed motion to force response, while admittance maps applied force to motion response. Label the input and output arrows.
+3. **Method**　Illustrate a target relation with a virtual mass, damper and spring. External force equals mass times deviation acceleration plus damping times deviation velocity plus stiffness times displacement from equilibrium.
+4. **Check it**　Example · At rest the first two terms vanish. With stiffness 200 N/m and force 2 N, displacement is 0.01 m. Halve stiffness at fixed force and recompute.
+
+</details>
 
 **Try**　Apply a constant 2 N to the virtual mass. Find acceleration from rest and the steady speed at which damping balances force. Which changes if only mass doubles?
 

@@ -22,7 +22,7 @@ hide:
 两指已经碰到物体，仍可能因为向上的摩擦能力不足而滑落。
 </div>
 
-[范式论文 · 2014 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-contact-pinch-force-balance)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-contact-pinch-force-balance)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学物体质量 0.2 kg，重量为 0.2×9.81=1.962 N。
-2. 两指均分重量时，每指所需摩擦为 0.981 N，小于 1.5 N。
-3. 理想总力余量为 3-1.962=1.038 N；若质量增至 0.4 kg，重量 3.924 N 则超出上限。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学物体质量 0.2 kg，重量为 0.2×9.81=1.962 N。<br><span class="step-why">先把质量换成竖直向下的力。两指施加的水平法向力互相抵消，向上的支撑任务落在摩擦力上。</span>
+2. 两指均分重量时，每指所需摩擦为 0.981 N，小于 1.5 N。<br><span class="step-why">把 1.962 除以 2 得到每指承担的重量。每指可用摩擦上限为 0.5×3，所以还剩 0.519 N。</span>
+3. 理想总力余量为 3-1.962=1.038 N；若质量增至 0.4 kg，重量 3.924 N 则超出上限。<br><span class="step-why">两指余量相加为 2×0.519。重量翻倍后，摩擦容量若保持不变，竖直方向将短缺 0.924 N。</span>
+
+</div>
 
 </section>
 
@@ -133,11 +137,21 @@ hide:
 
 <p class="field-code">PAPER　/　2014</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [A direct method for trajectory optimization of rigid bodies through contact ↗](https://doi.org/10.1177/0278364913506757)
 
 **原文看哪里**　对照平面接触的互补约束，逐一标出间隙、法向接触力与切向摩擦分量，观察求解器如何选择接触状态。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　规划推物体的轨迹时，何时接触、何时分离往往未知。给定物体几何、初始状态和目标，让优化过程同时选择动作和接触状态。
+2. **表示与假设**　将时间离散，在各步记录状态、控制量及候选接触力。令 g 表示表面间隙，f 表示压缩方向的法向力，两者都不能为负。
+3. **方法如何运作**　用互补关系 gf = 0 排除隔空施力，再把摩擦条件和离散动力学一起交给非线性优化器。两表面贴合时，法向力仍需由运动和受力决定。
+4. **动手验证**　练习　若 g = 2 mm 且 f = 3 N，则违反互补约束。若 g = 0 且 f = 0，两者可以刚好接触却未承力。分别检查间隙、力和乘积。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>给两指各画一个局部摩擦锥。保持总重量不变，把质心从中点右移 20 mm，联立力矩平衡后判断哪根手指先超限。</p></div>
 
@@ -147,6 +161,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Trace the planar complementarity constraints. Identify gap, normal load and tangential friction components, then follow how the solver selects contact modes.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A pushing trajectory may have unknown contact and release times. Given geometry, initial state and a goal, allow the optimizer to choose actions and contact states together.
+2. **Representation**　Discretize time and assign states, controls and candidate contact forces at each step. Let g denote surface separation and f compressive normal force. Both must be nonnegative.
+3. **Method**　Enforce complementarity gf = 0 to rule out force across a gap. Include friction conditions and discrete dynamics in the nonlinear optimization. At zero separation, motion and force balance still determine the load.
+4. **Check it**　Exercise. A 2 mm gap with 3 N normal force violates complementarity. Zero gap and zero force allow unloaded touching. Check the gap, force and product separately.
+
+</details>
 
 **Try**　Draw a friction cone at each fingertip. Shift the center of mass 20 mm right at fixed weight and use moment balance to identify the first overloaded finger.
 

@@ -22,7 +22,7 @@ hide:
 人手与机器人手长度、关节数不同，复制角度未必复制抓取关系。
 </div>
 
-[范式论文 · 2025 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-dex-retarget-objective)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-dex-retarget-objective)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学标量代理：目标关节角1.2 rad，上一角0.4 rad，代价2(q−1.2)²+(q−0.4)²。
-2. 求导令4(q−1.2)+2(q−0.4)=0，得q=5.6/6≈0.933 rad。
-3. 解没有完全追到1.2，因为平滑正则牺牲部分目标精度；真实手需用FK而非该标量代理。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学标量代理：目标关节角1.2 rad，上一角0.4 rad，代价2(q−1.2)²+(q−0.4)²。<br><span class="step-why">q 是待求角度。第一项把它拉向人手目标，第二项把它拉向上帧。平方让正负偏差都产生代价。</span>
+2. 求导令4(q−1.2)+2(q−0.4)=0，得q=5.6/6≈0.933 rad。<br><span class="step-why">平方项求导时指数 2 乘到前面，展开得到 4q−4.8+2q−0.8=0。合并成 6q=5.6，二阶导数为 6，故为最小值。</span>
+3. 解没有完全追到1.2，因为平滑正则牺牲部分目标精度；真实手需用FK而非该标量代理。<br><span class="step-why">把解重写为 (2×1.2+1×0.4)/3，就能看出它更靠近权重大的一侧。真实指尖位置还取决于各关节如何联动。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　2025</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [DexMachina: Functional Retargeting for Bimanual Dexterous Manipulation ↗](https://arxiv.org/abs/2505.24853)
 
 **原文看哪里**　从双手操作铰接物体的目标状态倒推。训练初期虚拟物体控制器提供帮助，帮助逐渐减弱，策略需要接管物体运动。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　双手打开铰接物体时，不同手型可能用不同指法达到同一开合角。DexMachina 把示范中的物体位姿和关节变化作为机器人要跟踪的任务目标。
+2. **表示与假设**　先用运动学映射得到机器人关节和关键点参考，再按人手与物体表面的距离近似接触时刻与位置。这样策略既有运动线索，也知道哪些部位应当接触。
+3. **方法如何运作**　训练初期由虚拟控制器带动物体靠近目标，强化学习策略练习跟随和接触。学习稳定后逐步降低辅助增益，使双手逐渐承担驱动物体的任务。
+4. **动手验证**　练习 · 在仿真中关闭辅助并运行学到的策略。对照铰链目标角与实际角，若手指轨迹相似但铰链没转，指出任务在哪一步失败。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>为双手开盒列出指尖误差和盒盖角度误差。构造指尖轨迹接近示范、盒盖却没有转动的反例。</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Start with the target articulated-object state. Track the curriculum as virtual object controllers weaken and the policy takes over.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Different hand shapes can open an articulated object to the same angle using different finger motions. DexMachina treats demonstrated object poses and joint motion as task references.
+2. **Representation**　Kinematic retargeting gives reference robot joints and keypoints. Proximity between human hand links and the object surface approximates contact times and locations, supplying both motion and contact cues.
+3. **Method**　Early in training, virtual controllers help move the object toward its target while a reinforcement learning policy practices following and making contact. As learning stabilizes, reduce assistance so the hands take over.
+4. **Check it**　Exercise. Run the learned policy in simulation without assistance. Compare target and actual hinge angles. If the fingers follow the demonstration but the hinge stays still, identify which part of the task failed.
+
+</details>
 
 **Try**　For opening a box, list fingertip and lid-angle errors. Construct a case where fingertips follow the demonstration but the lid stays shut.
 

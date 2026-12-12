@@ -22,7 +22,7 @@ hide:
 梯度告诉局部上升方向，优化器还需决定怎样、以多大步子修改参数。
 </div>
 
-[范式论文 · 2014 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-nn-optimizer-learning-rate)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-nn-optimizer-learning-rate)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学输入w0=2、η=0.25，初始损失2。
-2. 第一步w1=2−0.25×2=1.5，损失1.125。
-3. 第二步w2=1.125，损失0.6328125；在此简单函数中逐步靠近最小点0。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学输入w0=2、η=0.25，初始损失2。<br><span class="step-why">先用损失函数 0.5×2² 得到起点高度，再由导数 g＝w 确定要减去的方向。</span>
+2. 第一步w1=2−0.25×2=1.5，损失1.125。<br><span class="step-why">步长由学习率乘当前梯度得到，即 0.25×2＝0.5。损失要用新位置 1.5 重新计算。</span>
+3. 第二步w2=1.125，损失0.6328125；在此简单函数中逐步靠近最小点0。<br><span class="step-why">第二次梯度已变成 1.5，故本次只减 0.375。每步剩下原参数的四分之三。</span>
+
+</div>
 
 </section>
 
@@ -133,11 +137,21 @@ w1=−4，损失8，比初始2更大；更新方向正确也可能因步长过�
 
 <p class="field-code">PAPER　/　2014</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Adam: A Method for Stochastic Optimization ↗](https://arxiv.org/abs/1412.6980)
 
 **原文看哪里**　对照算法 1 追踪梯度的一阶矩和二阶原点矩，再看偏差校正如何影响第一步更新。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　小批量梯度会抖动，不同参数的梯度尺度也不同。Adam 为每个参数保存两份历史统计量，以调整这一步的更新幅度。
+2. **表示与假设**　用梯度的指数移动平均 m 记录方向趋势，用梯度平方的指数移动平均 v 记录幅度。衰减系数 β₁、β₂ 分别决定两份历史保留多少。
+3. **方法如何运作**　两者从零开始，第 t 步分别除以 1−β₁ᵗ 和 1−β₂ᵗ 得到修正值 M、V。设学习率为 α，ε 是防止除零的小常数，从参数中减去 αM/(√V+ε)。
+4. **动手验证**　练习　第一步梯度为 2，取 β₁ = 0.9、β₂ = 0.999，则 m = 0.2、v = 0.004，修正后为 2 和 4。忽略很小的稳定项，参数减少约一个学习率。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>令初始梯度为 2，在同一学习率下手算普通梯度下降与 Adam 第一步，说明偏差校正后分母有何作用。</p></div>
 
@@ -147,6 +161,16 @@ w1=−4，损失8，比初始2更大；更新方向正确也可能因步长过�
 <summary>English reading guide</summary>
 
 **Read**　Follow the first and second raw gradient moments in Algorithm 1. Check how bias correction changes the first update.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Mini-batch gradients fluctuate and differ in scale across parameters. Adam keeps two running statistics per parameter to adapt the size of each update.
+2. **Representation**　The exponential moving average m of gradients tracks direction. The moving average v of squared gradients tracks magnitude. Decays β₁ and β₂ determine how much history each retains.
+3. **Method**　Both start at zero. Divide by 1−β₁ᵗ and 1−β₂ᵗ at step t for corrected values M and V. Subtract αM/(√V+ε) from the parameter, where α is the learning rate and ε guards against division by zero.
+4. **Check it**　Exercise. For first gradient 2 and decays 0.9 and 0.999, m = 0.2 and v = 0.004. Correcting gives 2 and 4. With negligible stabilizer the parameter decreases by approximately one learning rate.
+
+</details>
 
 **Try**　With initial gradient 2 and equal learning rates, compare the first gradient-descent and Adam updates. Explain the corrected denominator.
 

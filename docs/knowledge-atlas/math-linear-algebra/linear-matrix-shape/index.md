@@ -22,7 +22,7 @@ hide:
 矩阵乘法不是相邻格子相乘，而是每一行对一个输入做加权组合。
 </div>
 
-[范式论文 · 1987 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-linear-matrix-shape)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-linear-matrix-shape)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学 A=[[1,0,2],[0,1,3]]，B=[[1,2],[3,4],[5,6]] m。
-2. 第一行结果为 [1×1+0×3+2×5, 1×2+0×4+2×6]=[11,14] m。
-3. 第二行为 [18,22] m，输出 shape=(2,2)；逐元素乘法无法表达这项求和。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学 A=[[1,0,2],[0,1,3]]，B=[[1,2],[3,4],[5,6]] m。<br><span class="step-why">A 为 2 行 3 列，B 为 3 行 2 列。内侧的两个 3 相等，意味着每个输出项都能配出三对乘积。</span>
+2. 第一行结果为 [1×1+0×3+2×5, 1×2+0×4+2×6]=[11,14] m。<br><span class="step-why">固定 A 的第一行。B 的第一列为 (1,3,5)，第二列为 (2,4,6)，分别与该行点乘。</span>
+3. 第二行为 [18,22] m，输出 shape=(2,2)；逐元素乘法无法表达这项求和。<br><span class="step-why">换到 A 的第二行，结果是 0+3+15 = 18 和 0+4+18 = 22。两行各有两项，形状也对上了。</span>
+
+</div>
 
 </section>
 
@@ -131,11 +135,21 @@ A 为 2×3，输入向量为长度 2，能否直接计算 Ax？
 
 <p class="field-code">PAPER　/　1987</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [A Unified Approach for Motion and Force Control of Robot Manipulators: The Operational Space Formulation ↗](https://khatib.stanford.edu/publications/pdfs/Khatib_1987_RA.pdf)
 
 **原文看哪里**　找出关节速度到末端速度、末端力到关节力矩的两条映射。用瞬时功率相等解释为什么第二条映射出现转置。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　想让末端沿指定方向运动，并在接触方向施力。任务用末端坐标描述，电机却接受各关节力矩，因此需要双向联系两套量。
+2. **表示与假设**　在当前姿态，雅可比矩阵 J 把关节速度 q̇ 映为末端速度 v，即 v = Jq̇。给定同一坐标系中的末端广义力 F，瞬时功率为 Fᵀv。
+3. **方法如何运作**　代入速度关系，FᵀJq̇ = (JᵀF)ᵀq̇，因此实现该广义力的关节力矩项为 JᵀF。完整控制还要根据末端等效惯性和动力学补偿确定 F。
+4. **动手验证**　练习　单关节垂直力臂 0.2 m，转速 1 rad/s，末端沿切向施力 5 N。末端功率 5×0.2 = 1 W，关节功率也是 1 N·m × 1 rad/s = 1 W。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>设二维任务有三个关节，把雅可比画成 2 × 3 的格子。分别给关节速度、末端速度、末端力和关节力矩标维度，检查两个乘法的内维。</p></div>
 
@@ -145,6 +159,16 @@ A 为 2×3，输入向量为长度 2，能否直接计算 Ax？
 <summary>English reading guide</summary>
 
 **Read**　Find the velocity map from joints to end effector and the force map back to the joints. Explain the transpose by equating instantaneous power.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A tool should move along one direction and exert force along a contact direction. The task uses tool coordinates while actuators receive joint torques, so both descriptions must be connected.
+2. **Representation**　At the current posture, the Jacobian J maps joint rates q̇ to tool velocity v = Jq̇. For a compatible task wrench F in the same frame, instantaneous power is Fᵀv.
+3. **Method**　Substitution gives FᵀJq̇ = (JᵀF)ᵀq̇, so the joint torque contribution is JᵀF. The full controller also uses task-space inertia and dynamics compensation to determine F.
+4. **Check it**　Exercise. With a 0.2 m moment arm, 1 rad/s joint speed and 5 N tangential force, tool power is 5 × 0.2 = 1 W. Joint power is also 1 N·m × 1 rad/s = 1 W.
+
+</details>
 
 **Try**　For a planar task with three joints, draw a 2 × 3 Jacobian. Label the dimensions of joint rates, tip velocity, tip force and joint torques, then check each multiplication.
 

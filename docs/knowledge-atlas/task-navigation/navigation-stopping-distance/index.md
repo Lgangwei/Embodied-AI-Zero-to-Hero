@@ -22,7 +22,7 @@ hide:
 收到停止命令之前，机器人已经继续往前走了一段。
 </div>
 
-[范式论文 · 1997 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-navigation-stopping-distance)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-navigation-stopping-distance)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学例：v=0.5 m/s，τ=0.2 s，a=1 m/s²。
-2. 反应距离0.1 m，制动距离0.25/2=0.125 m，总计0.225 m。
-3. 若障碍仅剩0.2 m，按这个理想模型也停不住，不能指望规划器更新更漂亮来弥补。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学例：v=0.5 m/s，τ=0.2 s，a=1 m/s²。<br><span class="step-why">把停车拆成尚未开始减速和匀减速至静止两段。τ 只属于第一段，a 取第二段减速度的正值。</span>
+2. 反应距离0.1 m，制动距离0.25/2=0.125 m，总计0.225 m。<br><span class="step-why">第一段用 vτ=0.5×0.2。第二段由末速平方 0=v²−2as 解出 s=v²/(2a)，再将两段相加。</span>
+3. 若障碍仅剩0.2 m，按这个理想模型也停不住，不能指望规划器更新更漂亮来弥补。<br><span class="step-why">可用距离减所需距离得到 −0.025 m。这只是理想算例的缺口，尚未考虑打滑、额外延迟和测距误差。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　1997</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [The Dynamic Window Approach to Collision Avoidance ↗](https://publications.ri.cmu.edu/the-dynamic-window-approach-to-collision-avoidance)
 
 **原文看哪里**　在速度空间区分短时间可达的候选和能在障碍前停下的候选，再看目标方向与通行空间怎样参与评分。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　移动机器人本周期能转多快、走多快，取决于当前速度和加速度限制。动态窗口法直接搜索前进速度 v 和转向角速度 ω 的组合。
+2. **表示与假设**　从速度上限允许的范围中，取一个控制周期内能够到达的部分。短时间保持一组速度时，机器人沿圆弧前进，角速度为零时走直线。
+3. **方法如何运作**　沿每条候选路径估计到障碍的可用距离，筛去无法在障碍前停下的候选。再按朝向目标的程度、障碍间距和前进速度给剩余候选打分。
+4. **动手验证**　练习 · 在纸面直线模型中忽略反应延迟，速度为每秒 1 米，恒定减速度为 1 米每二次方秒，制动距离为 1²÷(2×1)＝0.5 米。若可用距离仅 0.4 米，就应剔除这个候选。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>在课程算例中给理想制动距离加上 0.1 秒感知延迟对应的行程。比较两次筛选保留的候选。</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Separate velocities reachable in a short interval from those admitting a stop before an obstacle. Trace heading and clearance into scoring.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　What speed and turn rate can a mobile robot reach this cycle? The dynamic window approach searches pairs of forward speed v and angular speed ω given current motion and acceleration limits.
+2. **Representation**　Intersect hardware velocity limits with speeds reachable within one control period. Holding a speed pair briefly traces an arc, or a straight line when angular speed is zero.
+3. **Method**　Estimate available distance to obstacles along each path and remove candidates that cannot stop in time under the model. Score the remaining candidates using heading, clearance and forward speed.
+4. **Check it**　Exercise. In a simple straight-line model without delay, speed 1 m/s and constant deceleration 1 m/s² give stopping distance 1²/(2×1) = 0.5 m. With only 0.4 m available, reject that candidate.
+
+</details>
 
 **Try**　In the worked example, add travel during a 0.1 s sensing delay to ideal braking distance. Compare the surviving candidates.
 

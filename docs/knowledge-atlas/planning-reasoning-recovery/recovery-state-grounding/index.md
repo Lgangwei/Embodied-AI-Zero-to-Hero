@@ -22,7 +22,7 @@ hide:
 一分钟前看见杯子在桌角，不足以决定现在往那里伸手。
 </div>
 
-[范式论文 · 2022 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-recovery-state-grounding)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-recovery-state-grounding)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学例：当前时钟10 s，杯子位置来自7 s图像，题设允许年龄0.5 s。
-2. 信息年龄10−7=3 s，超过阈值2.5 s。
-3. 本轮先重新观察；旧坐标可作为搜索提示，但不能直接充当新动作的可靠目标。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学例：当前时钟10 s，杯子位置来自7 s图像，题设允许年龄0.5 s。<br><span class="step-why">先确认时钟与图像时间戳使用同一时间基准。这里关心的是采集至今经过多久，而非图像处理耗时。</span>
+2. 信息年龄为 10−7=3 s，比 0.5 s 的上限多 2.5 s。<br><span class="step-why">先做当前时刻减采集时刻得到 3 秒，再减允许的 0.5 秒，才是超出的时长。</span>
+3. 本轮先重新观察；旧坐标可作为搜索提示，但不能直接充当新动作的可靠目标。<br><span class="step-why">旧位置可以缩小重新搜索的区域，但在这三秒里杯子可能移动，需要新观测来确认位置。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　2022</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Inner Monologue: Embodied Reasoning through Planning with Language Models ↗](https://arxiv.org/abs/2207.05608)
 
 **原文看哪里**　顺着一次失败案例，区分任务指令、场景描述和成功反馈。检查环境反馈如何改变下一次规划。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　一次抓取失败后，如果规划器只记得自己发出过抓取指令，就可能继续安排放置。Inner Monologue 要把动作执行后的真实变化送回语言规划器。
+2. **表示与假设**　用成功检测、物体识别或场景描述等模块产生语言反馈。将“刚尝试抓取”和“夹爪仍为空”分开记录，分别代表意图和观测。
+3. **方法如何运作**　把任务、已尝试的步骤和新反馈一起放进上下文，让语言模型重新选择下一项技能。控制器执行后再观察，形成闭环。
+4. **动手验证**　练习 · 把相同的抓取历史分别接上“杯子在手里”和“杯子还在桌上”。比较模型下一步选择，再故意交换两条反馈，分析错误检测怎样影响计划。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>用同一张旧图和一张抓取后的新图各写一句反馈，标出哪条证据足以支持“杯子已拿起”。</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Follow a failure example. Separate the instruction, scene description and success feedback, then see how feedback changes the next plan.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　After a failed grasp, a planner that remembers only its command may still request placement. Inner Monologue feeds observed consequences back into language planning.
+2. **Representation**　Translate success detection, object recognition or scene descriptions into language feedback. Record “tried to grasp” separately from “gripper is empty” to distinguish intention from observation.
+3. **Method**　Provide the goal, attempted steps and fresh feedback together as context. The language model chooses the next skill again. Execute it with a controller and observe the outcome to close the loop.
+4. **Check it**　Exercise. Keep the same grasp history and append either “cup in hand” or “cup still on table.” Compare next steps, then swap the feedback deliberately to examine the effect of a faulty detector.
+
+</details>
 
 **Try**　Write feedback from an old frame and a post-grasp frame. Which observation supports the claim that the cup was lifted?
 

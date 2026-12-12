@@ -22,7 +22,7 @@ hide:
 两个模块一起有效，不能把全部提升都归给其中一个。
 </div>
 
-[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-statistics-factorial-ablation)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-statistics-factorial-ablation)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学例：四个配置各评估100个独立回合，都关、只A、只B、全开分别成功50、60、55、80次，成功率为50%、60%、55%、80%。
-2. A在B关闭时增益10个百分点，在B打开时增益25个百分点。
-3. 差中之差80−60−55+50=15个百分点，提示本例正交互，而不是简单10+5相加。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学例：四个配置各评估100个独立回合，都关、只A、只B、全开分别成功50、60、55、80次，成功率为50%、60%、55%、80%。<br><span class="step-why">用两行表示 B 的开关、两列表示 A 的开关。先把四种配置放在正确的格子里，防止跨条件比较。</span>
+2. A在B关闭时增益10个百分点，在B打开时增益25个百分点。<br><span class="step-why">沿 B 关闭这行算 60−50，再沿 B 打开这行算 80−55。每次只有 A 发生变化。</span>
+3. 差中之差80−60−55+50=15个百分点，提示本例正交互，而不是简单10+5相加。<br><span class="step-why">把第二行的增益减第一行的增益得到 25−10=15。仅有主效应时会预期 50+10+5=65%，本例假设的数值比它高 15 个百分点。</span>
+
+</div>
 
 </section>
 
@@ -131,11 +135,21 @@ hide:
 
 <p class="field-code">PAPER　/　2017</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Deep Reinforcement Learning that Matters ↗](https://arxiv.org/abs/1709.06560)
 
 **原文看哪里**　对照种子、超参数和实现差异引起的性能变化。先记下比较预算，再判断分数差距能否归因于算法。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　两条强化学习曲线一高一低，差距可能来自算法、初始化或调参。比较前先固定环境版本、交互预算和回报定义。
+2. **表示与假设**　把一次独立训练视为一个样本，记录它的随机种子和超参数。一次训练产生的相邻检查点彼此相关，不能代替多次独立训练。
+3. **方法如何运作**　对每种配置重复训练，按相同交互步数对齐评估。先看同一算法各次运行的分散程度，再把这种波动与算法间差距比较。
+4. **动手验证**　练习　两组回报分别为 (10,10,10) 与 (1,1,28)。两组均值都是 10，若只展示最好的一次，结论会怎样改变？
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>将数据增强和残差修正各设开关，写出四组实验。比较增强开启与关闭时残差带来的增益。</p></div>
 
@@ -145,6 +159,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Inspect variation due to seeds, hyperparameters and implementations. Compare budgets before attributing score gaps to algorithms.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Two reinforcement learning curves differ. The cause might be the algorithm, initialization or tuning. Fix the environment version, interaction budget and return definition first.
+2. **Representation**　Treat each independent training run as one sample and record its seed and hyperparameters. Adjacent checkpoints of one run are correlated and cannot replace independent runs.
+3. **Method**　Repeat training per configuration and align evaluations by environment steps. Inspect within-algorithm spread before comparing it with the difference between algorithms.
+4. **Check it**　Exercise. Returns (10,10,10) and (1,1,28) both average 10. How would a comparison based solely on the best run change the conclusion?
+
+</details>
 
 **Try**　Cross data augmentation with residual correction in four runs. Compare the residual gain with and without augmentation.
 

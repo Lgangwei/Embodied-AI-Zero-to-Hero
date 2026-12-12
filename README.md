@@ -17,7 +17,7 @@ A curriculum for learning, building, and evaluating robot systems, from mathemat
 
 **[Open the interactive learning map →](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/)**
 
-[Reading guide · 108 papers](docs/paper-guide-en.md)
+[Animated lessons in nine domains](docs/step-lab-en.md) · [Play step by step](https://lgangwei.github.io/Embodied-AI-Zero-to-Hero/step-lab-en/) · [Reading guide · 108 papers](docs/paper-guide-en.md)
 
 ![One cube, from depth samples to a surface point cloud and a mesh with a missing face.](docs/assets/point-cloud-mesh.gif)
 

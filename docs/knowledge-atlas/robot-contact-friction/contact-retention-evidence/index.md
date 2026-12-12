@@ -22,7 +22,7 @@ hide:
 一帧物体离地的截图，无法说明它在下一秒没有滑落。
 </div>
 
-[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-contact-retention-evidence)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-contact-retention-evidence)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学假想轨迹在 t=0 高度 0，t=0.5 s 达到 0.10 m。
-2. 之后 t=1.0 s 降到 0.08 m，t=1.5 s 降到 0.04 m。
-3. 它完成了抬升，却在保持窗口内低于 0.09 m，不能判为保持成功。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学假想轨迹在 t=0 高度 0，t=0.5 s 达到 0.10 m。<br><span class="step-why">先找达到目标高度的时刻。0.5 s 时读数在允许区间内，可以从这里开始检查是否持续保持。</span>
+2. 之后 t=1.0 s 降到 0.08 m，t=1.5 s 降到 0.04 m。<br><span class="step-why">把后两个读数分别与下限比较。0.08 m 已低了 0.01 m，0.04 m 则低了 0.05 m。</span>
+3. 它完成了抬升，却在保持窗口内低于 0.09 m，不能判为保持成功。<br><span class="step-why">持续满足要求必须覆盖整个时间窗。只要找到一个越界时刻，就可以否决保持成功，无须等到末帧。</span>
+
+</div>
 
 </section>
 
@@ -135,11 +139,21 @@ hide:
 
 <p class="field-code">PAPER　/　2017</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics ↗](https://arxiv.org/abs/1703.09312)
 
 **原文看哪里**　把合成抓取质量标签与图 5 的实机试验协议并排读。抬升、搬运和摇动后，物体是否仍在夹爪内？
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　从一幅深度图中挑出适合平行夹爪的抓取姿态。真实抓取试错成本高，先用已知三维物体模型合成训练样本。
+2. **表示与假设**　对物体姿态、相机和抓取候选进行采样，渲染带噪声的深度图。利用接触几何与不确定性下的解析抓取指标，为候选生成训练标签。
+3. **方法如何运作**　按候选中心和角度对齐局部深度图，连同抓取深度送进抓取质量网络。训练时按标签修正预测，部署时用实测深度为多个候选打分并选择可行抓取。
+4. **动手验证**　练习　固定物体，改变一个候选的角度，记录图像裁剪、预测分数及仿真抓取结果。分别统计高分失败和低分成功，判断标签与执行之间的差异。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>把一条抬高后滑落的轨迹分别按接触、抬升、搬运后保持评分。只看最高点会把哪类失败计为成功？</p></div>
 
@@ -149,6 +163,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Compare synthetic grasp-quality labels with Figure 5. Does the physical gripper retain the object after lifting, transport and shaking?
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Choose a parallel-jaw grasp from a depth image. Physical trial collection is expensive, so generate training examples from known 3D object models.
+2. **Representation**　Sample object poses, camera views and candidate grasps, then render noisy depth images. Analytic grasp metrics based on contact geometry under uncertainty provide training labels.
+3. **Method**　Align a local depth crop with each candidate’s center and orientation. Feed it and grasp depth to a grasp-quality network. Train against the labels, then score feasible candidates using measured depth at deployment.
+4. **Check it**　Exercise. Fix the object and rotate a candidate. Record the aligned crop, score and simulated outcome. Count high-score failures and low-score successes separately to probe the gap between labels and execution.
+
+</details>
 
 **Try**　Score a lift followed by a drop at contact, lift and post-transport retention. Which failure is hidden by a maximum-height metric?
 

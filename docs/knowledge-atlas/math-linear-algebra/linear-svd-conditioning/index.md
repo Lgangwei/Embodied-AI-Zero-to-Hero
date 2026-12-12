@@ -22,7 +22,7 @@ hide:
 一个输出方向被矩阵压得很小，反向求输入时就必须大幅放大该方向，也会放大测量误差。
 </div>
 
-[范式论文 · 1970 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-linear-svd-conditioning)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-linear-svd-conditioning)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学 A=diag(1,0.01)，b=(1,0.01)，量均无量纲，解 x=(1,1)。
-2. 只把 b2 改成 0.011，解变成 x=(1,1.1)：0.001 的输出扰动造成 0.1 的输入变化。
-3. 奇异值为 1 与 0.01，条件数为 100；A 可逆但病态。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学 A=diag(1,0.01)，b=(1,0.01)，量均无量纲，解 x=(1,1)。<br><span class="step-why">展开对角方程得 x₁ = 1 和 0.01x₂ = 0.01。第二个方向传递到输出时缩小了 100 倍。</span>
+2. 只把 b2 改成 0.011，解变成 x=(1,1.1)：0.001 的输出扰动造成 0.1 的输入变化。<br><span class="step-why">第二项更新为 0.011/0.01 = 1.1。反求时要除以小系数，所以原本很小的读数变化会被放大。</span>
+3. 奇异值为 1 与 0.01，条件数为 100；A 可逆但病态。<br><span class="step-why">最大奇异值除以最小奇异值得 1/0.01 = 100。可逆只保证唯一解，不能保证解对误差不敏感。</span>
+
+</div>
 
 </section>
 
@@ -131,11 +135,21 @@ hide:
 
 <p class="field-code">PAPER　/　1970</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Singular Value Decomposition and Least Squares Solutions ↗](https://people.duke.edu/~hpgavin/SystemID/References/Golub%2BReinsch-NM-1970.pdf)
 
 **原文看哪里**　先看奇异值分解，再读最小二乘解的构造。跟踪观测在各个奇异方向上的分量如何进入解。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　多次测量组成方程 Ax ≈ b。A 描述未知量 x 怎样产生读数 b，测量有误差时，目标是让预测与实测的平方差之和最小。
+2. **表示与假设**　先用正交反射把 A 化为双对角形式，再用 QR 迭代求出奇异值。最终 A = UΣVᵀ，U、V 分别给出输出与输入方向，Σ 记录各方向的增益。
+3. **方法如何运作**　把 b 投影到 U 的各方向，沿非零奇异值方向除以对应增益，再用 V 变回原坐标。零增益方向对读数没有影响，取零可得最小范数解。
+4. **动手验证**　练习　若两个方向的增益为 2 和 0.01，读数为 (4,0.03)，解是 (2,3)。第二个读数加 0.01，解的第二项就从 3 变到 4。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>在对角元为 1 和 0.01 的系统中，分别给观测第一项和第二项加 0.001。记录解的改变量，解释放大倍数与奇异值的关系。</p></div>
 
@@ -145,6 +159,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Start with the SVD and follow the construction of the least-squares solution. Trace how each singular direction contributes to the answer.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Measurements give Ax ≈ b. Matrix A maps unknowns x to readings b. With measurement errors, the objective is to minimize the sum of squared prediction errors.
+2. **Representation**　Orthogonal reflections first reduce A to bidiagonal form. QR iterations recover the singular values. In A = UΣVᵀ, U and V give output and input directions, and Σ gives their gains.
+3. **Method**　Project b onto the columns of U, divide by each nonzero gain and transform back with V. Set unobservable zero-gain components to zero for the minimum-norm solution.
+4. **Check it**　Exercise. Gains 2 and 0.01 with readings (4,0.03) give (2,3). Adding 0.01 to the second reading changes the second solution component from 3 to 4.
+
+</details>
 
 **Try**　For diagonal entries 1 and 0.01, add 0.001 to one observation at a time. Record the solution changes and relate the amplification factors to the singular values.
 

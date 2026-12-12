@@ -22,7 +22,7 @@ hide:
 两端都是合法姿态，把矩阵每格取平均，途中也可能把物体压小，而不是旋转。
 </div>
 
-[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-rotation-slerp-path)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-rotation-slerp-path)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学起点绕 z 为 0°、终点为 90°，时间从 0 到 1 s。
-2. 中点 t=0.5 s 的旋转角为 45°，单位长测试向量变为 (0.707107,0.707107) m。
-3. 若对两端矩阵直接平均，同一向量变成 (0.5,0.5) m，长度约 0.707107 m，不是纯旋转。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学起点绕 z 为 0°、终点为 90°，时间从 0 到 1 s。<br><span class="step-why">先算已走时间占总时间的比例。用同一根固定转轴和最短弧，才可直接用进度乘这段转角。</span>
+2. 中点 t=0.5 s 的旋转角为 45°，单位长测试向量变为 (0.707107,0.707107) m。<br><span class="step-why">已经走完一半时间，故转过 90°×0.5。初始正 x 向量的两个新分量正好是 cos45° 和 sin45°。</span>
+3. 若对两端矩阵直接平均，同一向量变成 (0.5,0.5) m，长度约 0.707107 m，不是纯旋转。<br><span class="step-why">把端点 (1,0) 和 (0,1) 逐项取均值得到弦的中点。它在圆内部，离圆心只有 √0.5 m。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　2017</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Quaternion kinematics for the error-state Kalman filter ↗](https://arxiv.org/abs/1711.02508)
 
 **原文看哪里**　读第 2.3 节的旋转矩阵、第 2.4.6 节的双覆盖和第 2.7 节的球面插值。对照同一姿态的矩阵与四元数表示。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　连续两帧姿态由单位四元数给出。即使物体没有转动，四个分量也可能同时变号，直接计算分量差会制造虚假的大跳变。
+2. **表示与假设**　采用标量在前的约定，绕单位轴 u 转 θ 时写作 (cos(θ/2), u sin(θ/2))。把角度再加一整圈会让四个分量一起反号，空间姿态却相同。
+3. **方法如何运作**　若想沿最短弧插值，先算两四元数的点积。点积为负就把第二个取反，随后沿单位球面插值。若对齐后两者相同，直接保持姿态。
+4. **动手验证**　练习　从 (1,0,0,0) 到 (−1,0,0,0)，点积为 −1。对齐后两端相同，而直接取分量均值会得到不能表示旋转的零向量。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>沿第 2.7 节的短弧，从 0° 插值到绕 z 轴 90°。在四分之一时刻比较 SLERP 与归一化线性插值的转角，再说明只检查中点为何容易漏掉差异。</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Read §2.3 on rotation matrices, §2.4.6 on double coverage and §2.7 on spherical interpolation. Compare matrix and quaternion representations of the same orientation.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Two successive orientations are unit quaternions. Even with no motion all four components can change sign, producing a spurious jump in component differences.
+2. **Representation**　Using scalar-first notation, a rotation θ about unit axis u is (cos(θ/2), u sin(θ/2)). Adding a full turn flips all components while leaving the spatial orientation unchanged.
+3. **Method**　For shortest-arc interpolation, compute the quaternion dot product. Negate the second quaternion if the dot product is negative, then interpolate on the unit sphere. Keep the pose fixed if aligned endpoints coincide.
+4. **Check it**　Exercise. Endpoints (1,0,0,0) and (−1,0,0,0) have dot product −1. Sign alignment makes them identical. Their unadjusted component average is zero and cannot represent a rotation.
+
+</details>
 
 **Try**　Follow the short arc in §2.7 from 0° to 90° about z. Compare SLERP with normalized linear interpolation at one quarter of the duration. Why would a midpoint-only check miss their difference?
 

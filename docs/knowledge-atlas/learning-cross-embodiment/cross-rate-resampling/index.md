@@ -22,7 +22,7 @@ hide:
 不同控制频率会让同样长度的动作块覆盖不同真实时间。
 </div>
 
-[范式论文 · 2023 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-cross-rate-resampling)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-cross-rate-resampling)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学例：A以10 Hz输出4步速度动作，覆盖4×0.1=0.4 s。
-2. B以20 Hz执行同一恒定速度0.1 m/s，需8步覆盖0.4 s。
-3. 两者总位移都是0.04 m；只复制成4步会让B只走0.02 m。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学例：A以10 Hz输出4步速度动作，覆盖4×0.1=0.4 s。<br><span class="step-why">先用频率求单步时长，10 赫兹表示一秒十次，每步占 0.1 秒。要迁移的是总持续时间。</span>
+2. B以20 Hz执行同一恒定速度0.1 m/s，需8步覆盖0.4 s。<br><span class="step-why">目标机器人每步只有 1÷20＝0.05 秒，用原来的 0.4 秒除以它，就得到八步。</span>
+3. 两者总位移都是0.04 m；只复制成4步会让B只走0.02 m。<br><span class="step-why">同样的速度乘 0.4 秒得到 0.04 米。若只走四步，持续时间减半，位移也随之减半。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ A的夹爪关闭事件可用线性插值成半关闭事件吗？
 
 <p class="field-code">PAPER　/　2023</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Open X-Embodiment: Robotic Learning Datasets and RT-X Models ↗](https://arxiv.org/abs/2310.08864)
 
 **原文看哪里**　从两个机器人的演示各取一步，跟踪数据如何变成可共同训练的观测与动作。比较跨本体训练与单一机器人训练的评估设置。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　不同机器人可能用不同的相机和控制方式。Open X-Embodiment 汇集多种本体的示范，RT-X 实验检验这些数据能否帮助另一台机器人完成任务。
+2. **表示与假设**　在 RT-X 的数据处理中，选取相机视图并统一图像尺寸，把末端平移、旋转与夹爪整理为七个动作分量。按各数据集的尺度归一化后离散编码，另有终止信号。
+3. **方法如何运作**　混合多台机器人的样本，训练策略从视觉与任务指令预测动作词元。部署时用目标本体的约定解码，同一向量在不同坐标系或绝对与增量控制下会产生不同运动。
+4. **动手验证**　练习 · 当前位置为 0.30 米，某一维解码为 0.02 米。若它是绝对目标，终点为 0.02 米。若它是位置增量，目标为 0.32 米。先确认接口再比较迁移成功率。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>同一个 0.2 秒片段分别以 5 Hz 和 20 Hz 控制。计算动作区间数，再说明复制增量会怎样改变总位移。</p></div>
 
@@ -146,6 +160,16 @@ A的夹爪关闭事件可用线性插值成半关闭事件吗？
 <summary>English reading guide</summary>
 
 **Read**　Trace one transition from each of two robots into the training format. Compare the evaluation setups for cross-robot and single-robot training.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Robots vary in cameras and control conventions. Open X-Embodiment brings together demonstrations across embodiments. RT-X tests whether one robot’s data can help another perform a task.
+2. **Representation**　For RT-X, select a camera view and resize images. Organize translation, rotation and gripper control into seven action components. Normalize by dataset and discretize them, with a separate termination signal.
+3. **Method**　Mix examples across robots and train the policy to predict action tokens from vision and task instructions. Decode with the target embodiment’s conventions. The same vector can produce different motion under different frames or absolute versus incremental control.
+4. **Check it**　Exercise. At position 0.30 m, decode a component as 0.02 m. An absolute target is 0.02 m, while a displacement gives a target of 0.32 m. Check the interface before comparing transfer success.
+
+</details>
 
 **Try**　Compare 0.2 s at 5 and 20 Hz. Count action intervals and explain how repeating a displacement increment changes total travel.
 

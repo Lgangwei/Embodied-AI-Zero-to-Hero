@@ -22,7 +22,7 @@ hide:
 多数动作响应很快，偶尔迟到一次也可能破坏整个闭环。
 </div>
 
-[范式论文 · 2013 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-metric-tail-latency)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-metric-tail-latency)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学5次端到端延迟[10,10,10,10,60] ms，截止时间20 ms。
-2. 平均(40+60)/5=20 ms，但有1/5=20%命令超期。
-3. 采用nearest-rank定义的p95取ceil(0.95×5)=5位，即60 ms；只有5个样本不能稳定估计真实尾部。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学5次端到端延迟[10,10,10,10,60] ms，截止时间20 ms。<br><span class="step-why">将一次完整命令视为一个样本，按从小到大排序。先标出哪些样本严格超过 20 ms。</span>
+2. 平均(40+60)/5=20 ms，但有1/5=20%命令超期。<br><span class="step-why">前四次各比截止时间早 10 ms，最后一次晚 40 ms。提前和延后在平均值中抵消，却不能抵消单次超时。</span>
+3. 采用nearest-rank定义的p95取ceil(0.95×5)=5位，即60 ms；只有5个样本不能稳定估计真实尾部。<br><span class="step-why">0.95×5=4.75，向上取整取第 5 个。此时 p95 恰好等于最大值，多测几次就可能显著改变它。</span>
+
+</div>
 
 </section>
 
@@ -134,11 +138,21 @@ hide:
 
 <p class="field-code">PAPER　/　2013</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [The Tail at Scale ↗](https://research.google/pubs/the-tail-at-scale/)
 
 **原文看哪里**　读尾延迟如何影响多个组件共同完成的请求，再把一条机器人观测到执行的链路分段计时。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　一次请求要等许多并行子任务都返回，为什么单个服务偶尔变慢会拖累整条链？先记录每个分支的完成时刻。
+2. **表示与假设**　并发分支同时开始且都要完成，耗时由最大值决定。若按顺序依赖，则要沿依赖路径累加耗时。
+3. **方法如何运作**　读备用请求机制。主请求超过等待阈值后再给另一个副本发请求，采用先回来的结果，并考虑额外负载。
+4. **动手验证**　练习假定各分支独立，单支按时概率 0.99。十支全部按时的概率是 0.99¹⁰≈0.904。若它们共享故障，独立假设就需要重查。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>造 100 帧日志，98 帧为 10 ms，两帧为 200 ms。按最近秩比较均值和 P99，再数超出 50 ms 的帧数。</p></div>
 
@@ -148,6 +162,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Study how slow responses affect a request involving many components. Time the segments of a robot observation-to-action path.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Why can an occasionally slow service delay a whole request? Record completion times of all required parallel branches.
+2. **Representation**　For simultaneous mandatory branches the last finish determines latency. Sequential dependencies instead accumulate time along their path.
+3. **Method**　Trace hedging. After a delay, send a second request to another replica, take the first result and account for the extra load.
+4. **Check it**　Exercise. Ten independent branches that each finish on time with probability 0.99 all succeed with probability 0.99¹⁰≈0.904. Revisit independence under shared failures.
+
+</details>
 
 **Try**　Create 98 frames at 10 ms and two at 200 ms. Compare the mean with nearest-rank P99 and count frames over 50 ms.
 

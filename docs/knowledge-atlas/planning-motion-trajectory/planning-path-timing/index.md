@@ -22,7 +22,7 @@ hide:
 几何上可以绕过去，不代表电机能按要求时间赶过去。
 </div>
 
-[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-planning-path-timing)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-planning-path-timing)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学例：单关节路径从0到1 rad，用恒速段执行，忽略起停过渡。
-2. 用1 s走完平均速度1 rad/s；用0.25 s走完则为4 rad/s。
-3. 若速度上限2 rad/s，第一种通过恒速检查，第二种不通过；两者几何路径完全相同。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学例：单关节路径从0到1 rad，用恒速段执行，忽略起停过渡。<br><span class="step-why">两次都从同一角度出发，经过同样的 1 弧度角位移。只改变完成时间，就能单独考察速度。</span>
+2. 用1 s走完平均速度1 rad/s；用0.25 s走完则为4 rad/s。<br><span class="step-why">平均角速度等于角位移除以时长。让时间缩短为四分之一，所需角速度随之变成四倍。</span>
+3. 若速度上限2 rad/s，第一种通过恒速检查，第二种不通过；两者几何路径完全相同。<br><span class="step-why">按 2 弧度每秒的上限，理想恒速段至少需要 1÷2＝0.5 秒，实际起停还可能需要更多时间。</span>
+
+</div>
 
 </section>
 
@@ -133,11 +137,21 @@ hide:
 
 <p class="field-code">PAPER　/　2017</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [A New Approach to Time-Optimal Path Parameterization based on Reachability Analysis ↗](https://arxiv.org/abs/1707.07239)
 
 **原文看哪里**　沿固定路径的离散点阅读可达性分析。追踪允许的路径速度如何受后续制动需求限制，再看前向选速。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　机械臂要沿一条已定的几何路径尽快运动，同时满足关节约束和终点速度要求。TOPP-RA 选择路径各处的速度，几何路线保持不变。
+2. **表示与假设**　令 s 表示沿路径的进度，x 表示进度速度的平方，u 表示进度加速度。若一小段内 u 恒定，下一点的 x 等于当前 x 加上 2u 乘进度增量。
+3. **方法如何运作**　先从终点倒推，找出各点还能到达要求终速的可控速度平方区间。再从起点正向走，每步在约束内选尽量大的加速度，同时让下一点仍落在该区间。
+4. **动手验证**　练习 · 令 s 为米，最后 0.5 米可用的最大减速度为 1 米每二次方秒，终速为零。代入得到入口速度平方至多为 2×1×0.5＝1，入口速度至多为 1 米每秒。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>把同一条 1 rad 路径的执行时长减半，计算恒速段速度如何变化，再列出补上起停段后需要检查的约束。</p></div>
 
@@ -147,6 +161,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Trace reachability along a fixed discretized path. See how downstream braking limits allowable speeds before the forward speed pass.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A robot must follow a fixed geometric path quickly while respecting joint constraints and terminal speed. TOPP-RA chooses how fast to traverse each part of that path.
+2. **Representation**　Let s denote path progress, x the squared path speed and u the path acceleration. For constant u across a segment, the next x equals the current x plus 2u times the progress increment.
+3. **Method**　Work backward from the required terminal speed to compute controllable intervals of squared speed. Then advance from the start, taking the largest feasible acceleration that keeps the next state in its interval.
+4. **Check it**　Exercise. Let s be distance in meters. With 0.5 m left, maximum deceleration 1 m/s² and final speed zero, the entry speed squared is at most 2×1×0.5 = 1. Entry speed is at most 1 m/s.
+
+</details>
 
 **Try**　Halve the duration of a 1 rad path. Compute the cruise speed change and list constraints that enter when acceleration and braking are restored.
 

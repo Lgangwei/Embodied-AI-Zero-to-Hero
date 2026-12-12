@@ -22,7 +22,7 @@ hide:
 同样站在脚中心，身体向前冲得越快，可能越需要把脚迈向前方。
 </div>
 
-[范式论文 · 2006 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-locomotion-capture-point)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-locomotion-capture-point)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,15 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学例：g=9.81 m/s²，h=1.09 m，所以ω=3 s⁻¹；x=0.05 m，v=0.3 m/s。
-2. ξ=0.05+0.3/3=0.15 m，而当前支撑右界0.1 m。
-3. 虽然x仍在脚内，捕获点已在脚外0.05 m，提示仅靠当前支撑可能不足以捕获该运动。
+<div class="worked-path" data-scene="locomotion-capture-point" markdown="block">
+
+![捕获点把重心速度也纳入平衡判断 · 分步示意](../../../assets/step-scenes/locomotion-capture-point.gif)
+
+1. 教学例：g=9.81 m/s²，h=1.09 m，所以ω=3 s⁻¹；x=0.05 m，v=0.3 m/s。<br><span class="step-why">等高倒立摆的自然频率是 √(g/h)。9.81÷1.09=9，开方得 3，单位是每秒。</span>
+2. ξ=0.05+0.3/3=0.15 m，而当前支撑右界0.1 m。<br><span class="step-why">速度除以频率的单位为米，0.3÷3=0.10 m。把这个由运动引起的偏移加到当前位置，得到捕获点。</span>
+3. 虽然x仍在脚内，捕获点已在脚外0.05 m，提示仅靠当前支撑可能不足以捕获该运动。<br><span class="step-why">将捕获点与右边界相减得到 0.05 m。把速度改为零，捕获点就退回 0.05 m 的当前位置。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +138,21 @@ hide:
 
 <p class="field-code">PAPER　/　2006</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Capture Point: A Step toward Humanoid Push Recovery ↗](https://doi.org/10.1109/ICHR.2006.321385)
 
 **原文看哪里**　比较质心位置相同、速度不同的两种状态。从简化倒立摆出发，追踪为什么恢复平衡可能需要跨出一步。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　人被推后，脚应落在哪儿才能停住？先记录质心的水平位置 x、速度 v 和高度 h。
+2. **表示与假设**　先看等高、无角动量变化的倒立摆。重力加速度 g 与高度给出频率 ω=√(g/h)，所以 v/ω 是一段距离。
+3. **方法如何运作**　在这个特例里，落脚点取 x+v/ω 可消去发散分量。原文再引入飞轮模拟躯体角动量，研究可捕获区域。
+4. **动手验证**　练习取 ω=3 /s、v=0.3 m/s，落脚点在质心前方 0.1 m。固定位置让速度反向，检查落点如何改变。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>固定质心高度和位置，分别代入正、负水平速度。画出两次捕获点相对支撑脚的方向。</p></div>
 
@@ -146,6 +162,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Compare states with equal center-of-mass positions but different velocities. Trace why the simplified pendulum may need a recovery step.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　After a push, where could one step arrest the motion? Measure horizontal centre-of-mass position x, velocity v and height h.
+2. **Representation**　Start with a constant-height inverted pendulum and no change in angular momentum. With gravity g, the frequency ω=√(g/h) converts velocity v into distance v/ω.
+3. **Method**　In this special case, supporting at x+v/ω cancels the divergent component. The paper then adds a flywheel to model body angular momentum and studies a capture region.
+4. **Check it**　Exercise. At ω=3 /s and v=0.3 m/s the point lies 0.1 m ahead. Reverse velocity at fixed position and check which way the point moves.
+
+</details>
 
 **Try**　Hold height and position fixed and reverse horizontal velocity. Draw both capture points relative to the support foot.
 

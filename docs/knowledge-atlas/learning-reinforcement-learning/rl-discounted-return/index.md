@@ -22,7 +22,7 @@ hide:
 短期看似没收益的动作可能为后续成功创造条件，因此需要评价整个未来序列。
 </div>
 
-[范式论文 · 2013 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-rl-discounted-return)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-rl-discounted-return)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学三步奖励为0、0、10分，随后终止，γ=0.9。
-2. 回报为0+0.9×0+0.9²×10=8.1分。
-3. 若同样10分在下一步就获得，回报是10分；延迟收益的折扣权重较小。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学三步奖励为0、0、10分，随后终止，γ=0.9。<br><span class="step-why">把三个奖励按先后写在时间轴上。第一笔立即收到，第二笔要多等一步，第三笔多等两步。</span>
+2. 回报为0+0.9×0+0.9²×10=8.1分。<br><span class="step-why">等待一步就乘一次折扣，第三笔的权重是 0.9×0.9＝0.81，所以 10 分只计入 8.1 分。</span>
+3. 若同样10分在下一步就获得，回报是10分；延迟收益的折扣权重较小。<br><span class="step-why">若首个动作后立即得到 10 分，折扣指数为零，权重为 1。两步延迟让当前回报减少了 1.9 分。</span>
+
+</div>
 
 </section>
 
@@ -133,11 +137,21 @@ hide:
 
 <p class="field-code">PAPER　/　2013</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Playing Atari with Deep Reinforcement Learning ↗](https://arxiv.org/abs/1312.5602)
 
 **原文看哪里**　从经验回放中的一条转移读到 Q 学习目标，找出即时奖励、下一状态的最大动作价值和终止分支。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　只看一帧游戏画面，很难判断球的运动方向。把最近几帧叠起来当状态 s，目标是给每个可选动作 a 估计从现在起的折扣总奖励 Q(s,a)。
+2. **表示与假设**　卷积网络一次输出各动作的价值。采集时偶尔随机探索，把当前状态、动作、即时奖励、下一状态和是否终止存入回放池，之后随机抽取样本以削弱相邻帧的相关性。
+3. **方法如何运作**　若回合继续，训练目标等于即时奖励加折扣系数乘下一状态的最大预测价值。若已终止，目标只有即时奖励。缩小所选动作的预测与该目标的平方误差。
+4. **动手验证**　练习 · 即时奖励为 1，折扣系数为 0.9，下一状态的最大价值为 4。普通转移的目标是 1＋0.9×4＝4.6，若同一步已终止，目标变为 1。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>将末步奖励 10 沿三步序列向前折算，比较折扣 0.9 与 1 时起点的回报。</p></div>
 
@@ -147,6 +161,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Follow a replay transition into the Q-learning target. Identify immediate reward, the maximum next-state action value and the terminal case.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A single game frame hides the ball’s direction. Stack recent frames into state s. For each available action a, estimate Q(s,a), the expected discounted return from taking that action.
+2. **Representation**　A convolutional network outputs one value per action. Occasionally explore at random. Store state, action, reward, next state and termination in replay memory, then sample randomly to reduce correlation between consecutive frames.
+3. **Method**　For a continuing episode, add the immediate reward to the discounted maximum predicted value at the next state. At termination keep only the reward. Reduce the squared error for the action actually taken.
+4. **Check it**　Exercise. With reward 1, discount 0.9 and maximum next value 4, the continuing target is 1 + 0.9×4 = 4.6. If that step ends the episode, the target is 1.
+
+</details>
 
 **Try**　Discount the final reward of 10 back along the three-step sequence. Compare returns at the start for discounts 0.9 and 1.
 

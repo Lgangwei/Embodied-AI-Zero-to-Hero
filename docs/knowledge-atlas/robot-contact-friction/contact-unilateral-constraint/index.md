@@ -22,7 +22,7 @@ hide:
 物体离地时地面不能隔空支撑；贴着地面时也不需要由地面把它向下拉。
 </div>
 
-[范式论文 · 2014 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-contact-unilateral-constraint)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-contact-unilateral-constraint)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学物体质量 0.2 kg，地面水平，重力 9.81 m/s²。
-2. 底部离地 g=0.01 m 时，Fn=0，物体在无其他力时会向下加速。
-3. 落地后若处于静止支撑状态，g=0 且 Fn=1.962 N；这两个状态满足同一互补规则。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学物体质量 0.2 kg，地面水平，重力加速度 9.81 m/s²。<br><span class="step-why">先算重量 0.2×9.81 = 1.962 N。下文用 g 记间隙，单位为米，注意和重力加速度区分。</span>
+2. 底部离地 g=0.01 m 时，Fn=0，物体在无其他力时会向下加速。<br><span class="step-why">间隙为正，按互补关系 g×Fn = 0，法向力只能为零。未接触时地面无法给出支撑。</span>
+3. 落地后若处于静止支撑状态，g=0 且 Fn=1.962 N；这两个状态满足同一互补规则。<br><span class="step-why">静止要求竖直合力为零，故支撑力等于重量。这里由静力平衡求出力值，单靠间隙为零还不够。</span>
+
+</div>
 
 </section>
 
@@ -121,11 +125,21 @@ hide:
 
 <p class="field-code">PAPER　/　2014</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [A direct method for trajectory optimization of rigid bodies through contact ↗](https://doi.org/10.1177/0278364913506757)
 
 **原文看哪里**　对照平面接触的互补约束，逐一标出间隙、法向接触力与切向摩擦分量，观察求解器如何选择接触状态。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　规划推物体的轨迹时，何时接触、何时分离往往未知。给定物体几何、初始状态和目标，让优化过程同时选择动作和接触状态。
+2. **表示与假设**　将时间离散，在各步记录状态、控制量及候选接触力。令 g 表示表面间隙，f 表示压缩方向的法向力，两者都不能为负。
+3. **方法如何运作**　用互补关系 gf = 0 排除隔空施力，再把摩擦条件和离散动力学一起交给非线性优化器。两表面贴合时，法向力仍需由运动和受力决定。
+4. **动手验证**　练习　若 g = 2 mm 且 f = 3 N，则违反互补约束。若 g = 0 且 f = 0，两者可以刚好接触却未承力。分别检查间隙、力和乘积。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>画出物体悬空、刚好接触但未受压、压在桌上三种状态。为每种状态填入间隙和法向力，检查哪两种都允许零间隙。</p></div>
 
@@ -135,6 +149,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Trace the planar complementarity constraints. Identify gap, normal load and tangential friction components, then follow how the solver selects contact modes.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A pushing trajectory may have unknown contact and release times. Given geometry, initial state and a goal, allow the optimizer to choose actions and contact states together.
+2. **Representation**　Discretize time and assign states, controls and candidate contact forces at each step. Let g denote surface separation and f compressive normal force. Both must be nonnegative.
+3. **Method**　Enforce complementarity gf = 0 to rule out force across a gap. Include friction conditions and discrete dynamics in the nonlinear optimization. At zero separation, motion and force balance still determine the load.
+4. **Check it**　Exercise. A 2 mm gap with 3 N normal force violates complementarity. Zero gap and zero force allow unloaded touching. Check the gap, force and product separately.
+
+</details>
 
 **Try**　Sketch separation, unloaded touching and loaded contact. Fill in the gap and normal force for each. Which two allow zero gap?
 

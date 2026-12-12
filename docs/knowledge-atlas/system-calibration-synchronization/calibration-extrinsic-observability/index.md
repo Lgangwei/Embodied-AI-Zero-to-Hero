@@ -22,7 +22,7 @@ hide:
 只对齐一个点，很多旋转和平移组合都能让这个点重合；低残差不一定表示外参被唯一确定。
 </div>
 
-[范式论文 · 2013 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-calibration-extrinsic-observability)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-calibration-extrinsic-observability)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学相机点为 (0,0)、(1,0)、(0,1) m；对应基座点为 (0.5,0.2)、(1.5,0.2)、(0.5,1.2) m。
-2. 每对差都是 (0.5,0.2) m，均值也是该值。
-3. 得到平移 t_BC=(0.5,0.2) m、残差为零；零残差只针对这个无噪声、已知旋转算例。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学相机点为 (0,0)、(1,0)、(0,1) m；对应基座点为 (0.5,0.2)、(1.5,0.2)、(0.5,1.2) m。<br><span class="step-why">先按同一实物点配对。这里两组坐标轴方向相同，位置差就能直接反映原点平移。</span>
+2. 每对差都是 (0.5,0.2) m，均值也是该值。<br><span class="step-why">依次做基座坐标减相机坐标，例如第二对算出 (1.5 − 1, 0.2 − 0)，再分轴求平均。</span>
+3. 得到平移 t_BC=(0.5,0.2) m、残差为零；零残差只针对这个无噪声、已知旋转算例。<br><span class="step-why">把平移加回第三个相机点，得到 (0.5,1.2)。与对应基座点相减，两轴残差都是零。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　2013</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Unified temporal and spatial calibration for multi-sensor systems ↗](https://doi.org/10.1109/IROS.2013.6696514)
 
 **原文看哪里**　对比先估时间差再求外参与联合估计，观察连续时间轨迹怎样把不同时间戳的测量放进同一问题。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　两台传感器固定在同一平台，却可能有时钟偏差。平台转动时，两路观测对不齐，原因可能同时包含安装角度和采样时刻。
+2. **表示与假设**　用连续时间样条表示平台姿态随时间的变化。选一路作时间基准，另一路时间戳 t 对应的姿态在 t + Δt 处查询，Δt 是待估偏移。
+3. **方法如何运作**　将该时刻的平台姿态与固定外参组合，预测各路读数。联合调整轨迹、外参和时间差，让各传感器预测值与测量值的残差一起减小。
+4. **动手验证**　算例 · 匀速转动 90°/s 时，晚 10 ms 相当于多转 0.9°。再把速度翻倍，时间偏差引起的角差也翻倍，固定安装角则不变。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>先仅保留二维算例中的一对对应点，尝试两种旋转并调整平移使点重合。加回第二个不同位置的点后，哪一种自由度被约束了？</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Compare sequential and joint estimation of time offsets and extrinsics. Trace how a continuous-time trajectory connects measurements stamped at different times.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Two sensors share a rigid mount but may have different clock offsets. During a turn, both mounting angle and sample time can cause disagreement.
+2. **Representation**　Represent the platform pose as a continuous-time spline. Fix one clock as the reference and evaluate the other stream at t + Δt, where Δt is the unknown offset.
+3. **Method**　Compose the platform pose with the rigid sensor transform to predict measurements. Fit the trajectory, extrinsics and clock offset jointly against the sensor residuals.
+4. **Check it**　Example · At 90°/s a 10 ms delay adds 0.9°. Double the turning rate. The timing effect doubles while a fixed mounting angle stays constant.
+
+</details>
 
 **Try**　Keep one 2D point correspondence and fit a translation for each of two rotations. Add a second distinct correspondence. Which freedom disappears?
 

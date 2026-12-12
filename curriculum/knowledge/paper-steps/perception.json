@@ -1,0 +1,488 @@
+{
+  "https://doi.org/10.3390/s120201437": [
+    [
+      "同一面平墙，离初代 Kinect 越远，点云为什么越厚？相机拍下投影器打出的红外斑点，先测斑点相对参考图案的位移。",
+      "Why does a flat wall look thicker in a distant point cloud? The original Kinect measures how far projected infrared speckles shift from a reference pattern."
+    ],
+    [
+      "把位移记为视差 d，把沿相机光轴的深度记为 Z。经标定后，深度的倒数满足 1/Z = a·d + b，其中 a 和 b 由设备几何与标定决定。",
+      "Call the shift disparity d and the axial depth Z. Calibration supplies the constants a and b in the relation 1/Z = a·d + b."
+    ],
+    [
+      "对上式求导，深度对视差的敏感度大小为 |a|Z²。因此同样小的视差波动，在远处会转成更大的深度波动。",
+      "Differentiating gives a sensitivity magnitude of |a|Z². The same small disparity fluctuation creates a larger depth fluctuation farther away."
+    ],
+    [
+      "算例 · 若距离翻倍且视差噪声不变，预计深度标准差约为原来的 4 倍。对照图 10，分别找平面残差的散布和相邻深度档位的间距。",
+      "Example · Doubling depth at fixed disparity noise predicts roughly four times the depth standard deviation. In Fig. 10 distinguish the spread of plane residuals from the spacing of depth levels."
+    ]
+  ],
+  "https://doi.org/10.1109/JRPROC.1949.232969": [
+    [
+      "传感器每隔 T 秒只读一次，能否恢复读数之间的波形？先假设连续信号不含高于 B 赫兹的成分。",
+      "A sensor reports once every T seconds. Can we recover the waveform between samples? Assume the continuous signal has no frequency components above B hertz."
+    ],
+    [
+      "采样率为 1/T。等间隔采样会让频谱以这个间隔重复，每份频谱从中心向两侧各延伸 B 赫兹。",
+      "The sampling rate is 1/T. Uniform sampling repeats the spectrum at that spacing, and each copy extends B hertz on either side of its center."
+    ],
+    [
+      "令采样率大于 2B，频谱副本便分开了。理想低通滤波可以取回中央那一份。副本若重叠，采样后很难再拆开。",
+      "Choosing a rate above 2B separates the copies. An ideal low-pass filter can recover the central copy. Overlapping components become ambiguous after sampling."
+    ],
+    [
+      "算例 · 每秒取 10 点，在 t = n/10 代入 4 Hz 和 6 Hz 的零相位余弦。两列数完全相同，这就是混叠。",
+      "Example · Sample zero-phase 4 Hz and 6 Hz cosines at t = n/10 seconds. Identical values at every integer n demonstrate aliasing."
+    ]
+  ],
+  "https://arxiv.org/abs/1612.00593": [
+    [
+      "同一批三维点换个存储顺序，物体类别应该保持不变。把 N 个点写成 N 行，每行只有一个点的 X、Y、Z 坐标。",
+      "Reordering a point cloud should preserve its object class. Start with N rows, each containing one point’s X, Y and Z coordinates."
+    ],
+    [
+      "沿分类分支，每个点都经过同一组网络权重，得到一行特征。调换输入行，特征行也跟着调换。",
+      "On the classification branch the same learned weights map each point to a feature row. Permuting points permutes these rows."
+    ],
+    [
+      "每列单独跨所有点取最大值，得到定长的全局向量，再把它送入分类器。哪个点提供最大值可以因列而异。",
+      "Take the maximum over points in each column. The classifier reads the resulting fixed-length vector. Different points can supply different maxima."
+    ],
+    [
+      "算例 · 两行特征分别为 (2,5) 和 (4,1)，汇总得到 (4,5)。交换两行再算一次，随后删掉第二个原始点，比较两种改动。",
+      "Example · Rows (2,5) and (4,1) pool to (4,5). Recompute after swapping rows, then after removing the original second point. Compare the two changes."
+    ]
+  ],
+  "https://arxiv.org/abs/1809.05910": [
+    [
+      "三角网格除了坐标还记录哪些顶点连成面。MeshCNN 选一条内部边作计算中心，两个相邻三角形各提供另外两条边。",
+      "A triangle mesh stores which vertices form faces. MeshCNN centers its calculation on an interior edge. Its two incident triangles supply two other edges each."
+    ],
+    [
+      "用二面角、两个对角和两个边长与相应高的比值描述中心边。把四条邻边按绕行顺序排好，仍有两个可能的起点。",
+      "Describe the center edge by its dihedral angle, two opposite angles and two edge-length-to-height ratios. The four ordered neighbors still admit two starting choices."
+    ],
+    [
+      "将顺序中相隔两位的邻边特征配对，取和与差的绝对值后参与卷积。池化时按学习到的特征大小选择可折叠的边，更新相邻关系。",
+      "Pair neighbors two positions apart. Their sums and absolute differences enter the convolution. Pooling uses learned feature magnitudes to select valid edge collapses and updates connectivity."
+    ],
+    [
+      "算例 · 给四条邻边的一个通道依次填 1、2、4、8。把起点向后移两位，检查两组和仍是 5、10，两组绝对差仍是 3、6。",
+      "Example · Assign one channel the values 1, 2, 4 and 8. Start two positions later and verify that the sums remain 5 and 10 and the absolute differences remain 3 and 6."
+    ]
+  ],
+  "https://doi.org/10.1109/34.888718": [
+    [
+      "只有一块平面棋盘格，怎样求相机焦距和主点？给出角点在板上的已知坐标，拍摄多个不同倾斜角度的图像。",
+      "How can a flat checkerboard reveal focal lengths and the principal point? Use known corner coordinates on the board and take images at different tilts."
+    ],
+    [
+      "逐张匹配板上角点与图像像素，拟合平面到图像的单应矩阵 H。去掉相机内参的作用后，H 的前两列对应板上两个轴的方向，尺度相同且互相垂直。",
+      "Match corners to pixels and fit a planar mapping H for each image. After undoing camera intrinsics, the first two columns represent board axes with equal scale and perpendicular directions."
+    ],
+    [
+      "汇总多张图的等长与正交约束，解出共享内参初值和各自的板姿态。再加入径向畸变，联合调整参数，使投影角点接近实测像素。",
+      "Combine equal-length and orthogonality constraints to initialize shared intrinsics and per-view poses. Include radial distortion and jointly refine the parameters against observed pixels."
+    ],
+    [
+      "练习 · 留一张倾斜照片，用已求内参估计这张图的板姿态。比较中心与边缘角点的投影残差，看边缘是否仍有同向偏移。",
+      "Exercise · Hold out a tilted image, fix the calibrated intrinsics and estimate its board pose. Compare central and peripheral pixel residuals for a systematic edge pattern."
+    ]
+  ],
+  "https://doi.org/10.1109/IROS.2013.6696514": [
+    [
+      "两台传感器固定在同一平台，却可能有时钟偏差。平台转动时，两路观测对不齐，原因可能同时包含安装角度和采样时刻。",
+      "Two sensors share a rigid mount but may have different clock offsets. During a turn, both mounting angle and sample time can cause disagreement."
+    ],
+    [
+      "用连续时间样条表示平台姿态随时间的变化。选一路作时间基准，另一路时间戳 t 对应的姿态在 t + Δt 处查询，Δt 是待估偏移。",
+      "Represent the platform pose as a continuous-time spline. Fix one clock as the reference and evaluate the other stream at t + Δt, where Δt is the unknown offset."
+    ],
+    [
+      "将该时刻的平台姿态与固定外参组合，预测各路读数。联合调整轨迹、外参和时间差，让各传感器预测值与测量值的残差一起减小。",
+      "Compose the platform pose with the rigid sensor transform to predict measurements. Fit the trajectory, extrinsics and clock offset jointly against the sensor residuals."
+    ],
+    [
+      "算例 · 匀速转动 90°/s 时，晚 10 ms 相当于多转 0.9°。再把速度翻倍，时间偏差引起的角差也翻倍，固定安装角则不变。",
+      "Example · At 90°/s a 10 ms delay adds 0.9°. Double the turning rate. The timing effect doubles while a fixed mounting angle stays constant."
+    ]
+  ],
+  "https://doi.org/10.1109/TME.1964.4323124": [
+    [
+      "电机输入已知，编码器只测角度，怎样估计转速？先确定角度随时间的变化是否足以区分不同初始转速。",
+      "A motor receives a known input, but the encoder measures only angle. Can the angle history distinguish two different starting speeds?"
+    ],
+    [
+      "把角度和转速合成状态 x。用矩阵 A 描述状态自身的变化，用 B 表示输入 u 的作用，C 从状态里选出可测输出 y。",
+      "Collect angle and speed into a state x. Matrix A describes its evolution, B maps input u into that evolution, and C selects the measured output y."
+    ],
+    [
+      "以全阶观测器为例，先按模型预测，再把实测角度与预测角度之差乘增益 L，加入状态变化率。选 L 使误差系统 A − LC 稳定，初始估错的影响就会衰减。",
+      "In a full-order illustration, predict with the model and add L times the measured-minus-predicted angle to the state derivative. Choose L so that A − LC is stable and initial errors decay."
+    ],
+    [
+      "练习 · 在同一段无噪声角度记录上分别从零速和非零速启动观测器。画出两条转速估计之差，检查它是否逐渐趋近零。",
+      "Exercise · Run the observer on one noiseless angle trace from zero and nonzero initial speeds. Plot the gap between the two speed estimates and check whether it decays."
+    ]
+  ],
+  "https://doi.org/10.1016/S0967-0661(01)00062-4": [
+    [
+      "把小车目标位置记为 r，传感器读数记为 y。若只根据当前偏差 e = r − y 纠偏，恒定扰动下可能需要一直留着偏差才能提供补偿。",
+      "Let r be a cart’s target position and y its measured position. With only proportional feedback on e = r − y, a constant disturbance can require a persistent error to counteract it."
+    ],
+    [
+      "比例项按当前偏差出力，积分项按偏差累积量出力，微分项响应变化速度。先分别画出这三条信号，再看它们相加得到的控制请求。",
+      "Proportional action uses current error, integral action accumulates it, and derivative action responds to a rate of change. Plot the three signals separately before adding them."
+    ],
+    [
+      "以微分只作用于测量的结构为例，把测量变化率取负后乘微分增益，再加到前两项。这样目标突然跳变时，微分项不会直接收到目标的尖峰。",
+      "In a derivative-on-measurement design, multiply the negative rate of y by the derivative gain and add it to the other terms. A setpoint step then produces no direct derivative kick."
+    ],
+    [
+      "算例 · 令目标从 0 跳到 1，测量暂时保持 0。按相邻采样差计算，误差变化量是 1，测量变化量是 0，比较两种微分输入。",
+      "Example · Step the target from 0 to 1 while the measurement stays at 0. The sampled error changes by 1 and the measurement changes by 0. Compare the two derivative inputs."
+    ]
+  ],
+  "https://doi.org/10.23919/ACC.1989.4790464": [
+    [
+      "执行器有输出上限，控制器却能请求更大的值。若目标长期达不到，积分器会把持续偏差存起来，等到该减速时仍在要求加速。",
+      "An actuator can deliver less than the controller requests. Persistent tracking error builds up in the integrator and can keep requesting acceleration when deceleration is needed."
+    ],
+    [
+      "画出限幅前请求 v、限幅后输出 u 和积分项 I。未限幅时 u − v 为零，超过上限时这个差值为负。",
+      "Plot the requested signal v, the limited output u and the integral term I. The difference u − v is zero without clipping and negative above the upper limit."
+    ],
+    [
+      "反算抗饱和把 (u − v)/T 加进 I 的变化率。T 是跟踪时间常数，差值提供与超限方向相反的修正，减少多余积累。",
+      "Back-calculation adds (u − v)/T to the rate of I. The tracking time constant T scales a correction opposing the excess demand, reducing unwanted accumulation."
+    ],
+    [
+      "算例 · 离线设 v = 12、u = 8、T = 2 秒，修正项为每秒 −2。若原积分增长率为每秒 3，修正后仍会以每秒 1 增长。",
+      "Example · With v = 12, u = 8 and T = 2 s, the correction is −2 units/s. An original integral rate of 3 units/s still leaves 1 unit/s of growth."
+    ]
+  ],
+  "https://doi.org/10.1177/027836498500400301": [
+    [
+      "机械臂沿指定曲线行进，起止速度和各关节力矩范围已知。问题是沿曲线每一处该跑多快，才能按约束尽早到达终点。",
+      "A manipulator must follow a fixed curve with given endpoint speeds and joint torque limits. How fast should it travel at each point to finish as early as the constraints allow?"
+    ],
+    [
+      "用标量 s 表示沿路径的进度，关节角写成 q(s)。对时间求导后，关节速度等于路径切向量乘进度速度，关节加速度还含路径弯曲带来的项。",
+      "Write the joint angles as q(s), with scalar s marking path progress. Differentiating gives joint velocity as the path tangent times progress speed. Acceleration includes a curvature term."
+    ],
+    [
+      "在给定进度和速度处，把关节动力学代入力矩限制，求所有关节都允许的进度加速度区间。由起点向前推最大加速曲线，由终点反推可制动曲线，检查交点与速度边界。",
+      "At each progress and speed, insert the dynamics into the torque bounds and intersect the allowable accelerations. Integrate maximum acceleration forward and braking backward. Check intersections and velocity boundaries."
+    ],
+    [
+      "算例 · 用一维简化模型走 1 米，起止静止，加速与减速能力均为 1 m/s²。前半程加速、后半程减速，在 0.5 米处以 1 m/s 切换。",
+      "Example · For a simplified 1 m path, start and finish at rest with acceleration and braking magnitudes of 1 m/s². The two curves meet halfway at 1 m/s."
+    ]
+  ],
+  "https://doi.org/10.1115/1.3140702": [
+    [
+      "机器人推门时，手和门在接触处相互施力。门铰链的阻力一变，手的运动也会变，因此要描述两者相连后的动态关系。",
+      "A robot hand and a door exchange forces at contact. Changing hinge resistance changes hand motion, so their coupled dynamics matter."
+    ],
+    [
+      "固定正方向后，阻抗描述运动引起的力响应，导纳描述施加力引起的运动响应。画信号箭头时把输入与输出分清。",
+      "Choose a positive direction. Impedance maps imposed motion to force response, while admittance maps applied force to motion response. Label the input and output arrows."
+    ],
+    [
+      "用一维虚拟弹簧、阻尼器和质量块说明目标关系。外力等于质量乘偏移加速度、阻尼乘偏移速度和刚度乘位置偏移三项之和。",
+      "Illustrate a target relation with a virtual mass, damper and spring. External force equals mass times deviation acceleration plus damping times deviation velocity plus stiffness times displacement from equilibrium."
+    ],
+    [
+      "算例 · 静止平衡时前两项为零，刚度 200 N/m、外力 2 N 对应偏移 0.01 m。把刚度减半，保持外力不变，重新算出偏移。",
+      "Example · At rest the first two terms vanish. With stiffness 200 N/m and force 2 N, displacement is 0.01 m. Halve stiffness at fixed force and recompute."
+    ]
+  ],
+  "https://doi.org/10.1115/1.3139652": [
+    [
+      "用笔沿平面划线，沿平面要跟踪轨迹，垂直平面要维持压力。若要求笔尖严格穿过刚性表面，就会产生冲突。",
+      "A pen should follow a line along a plane while maintaining normal contact force. A rigid position target beneath the surface would conflict with contact."
+    ],
+    [
+      "把坐标轴对准接触面，用选择矩阵标记哪些轴跟踪位置。互补的选择矩阵留下需要跟踪接触力的方向。",
+      "Align the task frame with the contact surface. A selection matrix marks position-controlled axes, and its complement selects force-controlled directions."
+    ],
+    [
+      "由关节读数算笔尖位置，由腕部传感器得到接触力。两路反馈先统一到任务坐标系，再分别选取位置误差与力误差，经各自的控制器合成关节命令。",
+      "Compute tip position from joint readings and contact force from the wrist sensor. Express both in the task frame, select the relevant errors and combine the two controllers’ contributions into joint commands."
+    ],
+    [
+      "练习 · 只看平移，令 X、Y 沿桌面，Z 沿法向。把桌面倾斜后，画出新的法向并指出为什么沿世界 Z 轴施力会带来切向分量。",
+      "Exercise · Take X and Y tangent to a table and Z normal to it. Tilt the table, draw the new normal and explain the tangential component of a force along world Z."
+    ]
+  ],
+  "https://doi.org/10.4230/LIPIcs.ECRTS.2019.6": [
+    [
+      "传感器消息依次触发感知、规划和控制回调。即使每个回调只运行几毫秒，整条链也会因排队和等待处理器时间而延迟。",
+      "A sensor message triggers perception, planning and control callbacks. Even short callbacks can produce a slow chain when they queue or wait for processor time."
+    ],
+    [
+      "列出每个回调的执行需求、到达规律和所属处理器预留。预留规定一定周期内可获得的计算预算，耗完后就可能要等。",
+      "List each callback’s execution demand, arrival pattern and processor reservation. A reservation provides a computation budget per period, and exhausting it can introduce waiting."
+    ],
+    [
+      "把同一预留下的连续回调组成子链，结合调度干扰和可用预算求响应时间上界。上一段的完成时间会改变下一段的到达抖动，因此要迭代更新再合并。",
+      "Group consecutive callbacks sharing a reservation into subchains. Bound responses using available service and scheduling interference. Iterate because upstream completion affects downstream arrival jitter, then combine the bounds."
+    ],
+    [
+      "算例 · 一条记录在 0 ms 触发，第一段在 2 ms 完成，第二段在 7 ms 启动、10 ms 结束。两段共运行 5 ms，整链耗时 10 ms，这只是一次观测。",
+      "Example · Trigger at 0 ms, finish the first stage at 2 ms, then run the second from 7 to 10 ms. The two stages use 5 ms of execution in 10 ms elapsed. This is one observation."
+    ]
+  ],
+  "https://doi.org/10.1109/RTSS.2014.21": [
+    [
+      "若让高性能控制器再接管一个周期，之后切回后备控制器还来得及吗？从一个后备控制器可以接管的状态开始分析。",
+      "Can an advanced controller run for one more period while leaving a valid fallback? Start in a state from which the verified controller can recover."
+    ],
+    [
+      "离线找出后备控制器能维持约束的状态区域。在线从当前状态出发，按模型把接下来一段时间所有可能到达的状态包进一个集合。",
+      "Offline, establish a region in which the fallback maintains the constraints. Online, enclose the states reachable from the current condition over the next time interval."
+    ],
+    [
+      "检查候选控制周期内是否可能越界，再从周期末的状态集合检查后备控制能否维持约束并回到已验证区域。若无法证实，就提前交回后备控制器。",
+      "Check for possible violations during the proposed interval. From its endpoint set, check that fallback can stay within limits and reach the verified region. If the check is inconclusive, hand over earlier."
+    ],
+    [
+      "练习 · 画两条位置相同、速度不同的仿真轨迹。逐时刻比较可达集合与约束边界，解释为什么只检查当前位置会漏掉速度的影响。",
+      "Exercise · Draw two simulated trajectories at the same position with different velocities. Compare their reachable sets with the constraint boundary over time to see what a position-only test misses."
+    ]
+  ],
+  "https://doi.org/10.1016/j.rcim.2016.08.001": [
+    [
+      "人在靠近运动中的机器人时，从感知到完全停下会经过一段时间。论文把这个期间双方可能缩短的距离拆开计算。",
+      "When a person approaches a moving robot, time elapses between sensing and a complete stop. The paper separates the contributions to closing distance during that interval."
+    ],
+    [
+      "在时间轴上标出检测、开始制动和停止三个时刻。人员可能在整个时段移动，机器人在制动前与制动中具有不同的速度变化。",
+      "Mark detection, braking onset and standstill on a timeline. The person may move throughout, while the robot follows different speed profiles before and during braking."
+    ],
+    [
+      "分别累计人员接近距离、机器人响应阶段行程和制动距离，再考虑侵入余量与双方定位的不确定性。速度和负载变化时，实际制动数据也会改变。",
+      "Accumulate human approach, robot travel during response and robot braking distance. Include intrusion allowance and both position uncertainties. Stopping behavior can vary with speed and payload."
+    ],
+    [
+      "练习 · 只在离线记录中把制动起点向后平移，标出哪些距离项随之增加。此图用于理解组成，不能用它设定现场防护间距。",
+      "Exercise · Move braking onset later on an offline trace and mark which distance terms grow. This illustration cannot establish a protective distance for a real workcell."
+    ]
+  ],
+  "https://doi.org/10.1109/IROS.2012.6386109": [
+    [
+      "给定机械臂各关节的位置、速度和执行器输入，怎样算下一瞬间机械臂会在哪里？先写明哪根连杆连接哪根连杆，以及关节允许的运动。",
+      "Given joint positions, velocities and actuator inputs, where will the arm be next? Start with the link hierarchy and the motion allowed at each joint."
+    ],
+    [
+      "模型编译器把刚体树、关节、惯性参数和几何体整理为计算所需的数组。广义坐标用关节等独立运动变量来描述构型。",
+      "The compiler turns bodies, joints, inertia parameters and geometry into arrays. Generalized coordinates encode the configuration through motion variables such as joint angles."
+    ],
+    [
+      "从根向末端递推各连杆位姿，结合惯性与外力求解动力学，接触时还要考虑约束作用。积分器据此更新速度和构型。",
+      "Propagate link poses from the root to the tip. Solve the dynamics using inertia and applied forces, accounting for constraints during contact. Integrate to update velocity and configuration."
+    ],
+    [
+      "练习 · 建立两节连杆，先固定第二个关节角，只改变第一个。检查末端坐标是否跟着变化，再区分固定的模型参数和随时间变化的状态。",
+      "Exercise · Hold the second angle of a two-link arm fixed and vary the first. Check the tip coordinates, then separate fixed model parameters from changing state variables."
+    ]
+  ],
+  "https://doi.org/10.1177/0278364917700714": [
+    [
+      "两个实验室都写了“抓杯子”，杯口大小和杯柄形状却可能不同。YCB 为实物指定统一身份，把同一物体的照片、深度和模型对应起来。",
+      "Two labs can both report grasping a mug while using different handles and rim sizes. YCB identifies physical objects and links their images, depth observations and models."
+    ],
+    [
+      "选定一个物体编号，在多个视角中找同一个表面。深度配合相机参数给出可见点的三维位置，把不同视角变换到共同坐标系就能合并这些点。",
+      "Choose an object ID and follow one surface across views. Depth and calibration yield visible 3D points. Express the views in a common frame to combine them."
+    ],
+    [
+      "由多视角数据重建三角网格并附加纹理。导入仿真时，用机器人描述文件关联视觉和碰撞几何，检查两者的单位与局部原点。",
+      "Reconstruct a triangle mesh from multiple views and add texture. On simulator import, reference visual and collision geometries in a robot description file and check units and local origins."
+    ],
+    [
+      "练习 · 选择 YCB 杯子，在同一视角叠加网格轮廓与照片。若杯柄孔洞在碰撞模型里被填平，指出哪种穿柄抓法会被误判为碰撞。",
+      "Exercise · Overlay the YCB mug mesh outline on a matching photo. If the collision model fills the handle opening, identify a through-handle grasp that would falsely register a collision."
+    ]
+  ],
+  "https://doi.org/10.1109/ICRA.2015.7139807": [
+    [
+      "比较多个物理引擎时，步长不同会同时改变计算开销和误差。先固定任务、模型和初态，再把每个引擎的步长作为可调变量。",
+      "Changing a physics engine’s time step affects both cost and error. Fix a task, model and initial state, then vary the step size for each engine."
+    ],
+    [
+      "每个引擎先以很小步长产生自己的参考轨迹。从这条轨迹上选多个起点，用相同状态启动更大步长的短时仿真。",
+      "Each engine first produces its own fine-step reference trajectory. Select several states along it and launch short, coarser simulations from those same states."
+    ],
+    [
+      "对齐同一物理时刻，计算短段末状态对参考值的偏差并汇总。短段重启减少早期误差不断放大的影响，再把一致性误差和运行速度画在一起。",
+      "Compare each short segment’s final state with the reference at the same physical time and average the discrepancies. Restarts limit error propagation. Plot consistency error against speed."
+    ],
+    [
+      "练习 · 固定相同的误差预算，分别在自由运动和抓取曲线上读出可达到的速度。判断排名是否改变，并说明为何还需要实测轨迹验证真实性。",
+      "Exercise · At a fixed error budget, read off speeds on the free-motion and grasping curves. Check whether rankings change and explain why physical fidelity still needs measurements."
+    ]
+  ],
+  "https://arxiv.org/abs/2009.12293": [
+    [
+      "策略发出“向右移动一点”，仿真器怎样让夹爪真的移动？先选定机械臂、夹爪、工作台和任务，再确定策略的动作接口。",
+      "How does a request to move right become simulated gripper motion? Choose an arm, gripper, workspace and task, then specify the policy’s action interface."
+    ],
+    [
+      "以末端位姿控制为例，策略根据相机或机器人状态输出目标位姿变化。控制器把这个变化与当前位姿组合为目标，再根据跟踪误差生成关节控制量。",
+      "For an end-effector pose controller, the policy predicts a pose change from images or robot state. The controller builds a target from that change and the current pose, then translates tracking error into joint commands."
+    ],
+    [
+      "一条策略动作可以跨越多个物理步。仿真器更新机器人和物体状态，环境按传感器配置提供新观测，并根据任务定义计算奖励。",
+      "One policy action can span several physics steps. Simulation advances robot and object states. The environment returns sensor observations and computes the task reward."
+    ],
+    [
+      "算例 · 若策略每 50 ms 更新一次，物理步长为 2 ms，一条动作跨 25 个物理步。记录一次动作前后的夹爪高度，检查命令方向与位移符号。",
+      "Example · A 50 ms policy period spans 25 physics steps at 2 ms each. Log gripper height before and after an upward command to check the displacement sign."
+    ]
+  ],
+  "https://arxiv.org/abs/2302.04659": [
+    [
+      "PickCube 和 StackCube 都需要抓起方块。前者直接给定三维目标位置，后者要求从另一个方块的位置推断放置目标。",
+      "Both PickCube and StackCube require picking up a cube. PickCube supplies a 3D goal. StackCube requires inferring the placement goal from another cube."
+    ],
+    [
+      "先把被抓方块与目标放进同一坐标系。对于竖直摆放的等大方块，要让上方块中心比下方块中心高一个边长，水平方向对齐。",
+      "Express the moving cube and target in one frame. For two equal axis-aligned cubes stacked upright, align their horizontal centers and offset their vertical centers by one side length."
+    ],
+    [
+      "按接近、抓取、搬运、释放拆解动作。搬运时追踪方块到目标的相对位置，释放后再检查堆叠关系，避免把夹爪托住的瞬间当成稳定堆叠。",
+      "Decompose the task into approach, grasp, transport and release. Track the object relative to the goal and check support after release to distinguish a stable stack from a gripper-held pose."
+    ],
+    [
+      "算例 · 底块中心高 2 cm，两个方块边长均为 4 cm，算出上块目标中心高 6 cm。将底块横移 3 cm，比较两项任务中目标是否跟着变。",
+      "Example · With a base center at 2 cm and two 4 cm cubes, the upper center belongs at 6 cm. Shift the base sideways by 3 cm and compare which task’s goal moves."
+    ]
+  ],
+  "https://arxiv.org/abs/1710.06537": [
+    [
+      "同样的推杆动作，圆盘可能因摩擦不同停在不同位置。训练时给出圆盘当前状态和目标位置，环境的真实动力学参数在部署时未必可见。",
+      "The same push can leave a puck in different places depending on friction. The policy observes state and goal, while the real dynamics parameters may be hidden at deployment."
+    ],
+    [
+      "在仿真中随机改变机械臂和圆盘的动力学参数以及控制环条件。相同动作因此产生不同后果，让策略接触多种可能的环境。",
+      "Randomize arm and puck dynamics and control-loop conditions in simulation. Similar actions now lead to different outcomes, exposing the policy to a family of environments."
+    ],
+    [
+      "循环网络把近期状态与动作压缩进内部记忆。训练时根据到达目标的回报更新策略，推断时可利用上一次推动后的位移来调整下一步。",
+      "A recurrent network compresses past states and actions into memory. Goal-reaching returns guide policy training. At inference, previous displacement can inform the next push."
+    ],
+    [
+      "练习 · 让两种摩擦条件下的仿真从同一状态出发。记录第一次相同推力后的滑行距离，再比较保留或清空记忆时第二次动作的差别。",
+      "Exercise · Start two simulations with different friction from the same state. Measure sliding distance after an identical push, then compare the next action with memory retained or reset."
+    ]
+  ],
+  "https://arxiv.org/abs/2111.02767": [
+    [
+      "把一次完整交互记作一回合。若最后一次动作之后的观测没有单独保存，训练时就拿不到最后一条转移的终点。",
+      "Treat an interaction as an episode. If the observation after the final action is lost, the last transition lacks its destination."
+    ],
+    [
+      "按 RLDS 的存储约定，第 t 行包含当前观测、从该观测执行的动作以及由它产生的奖励和折扣字段。动作执行后的观测放在第 t + 1 行。",
+      "In the RLDS storage convention, row t holds the current observation, the action taken there, its resulting reward and the discount field. Row t + 1 carries the next observation."
+    ],
+    [
+      "在同一回合内配对相邻两行。is_last 标识记录边界，最后一行只取观测和相关标记。is_terminal 表示环境是否真的到达终止状态。",
+      "Pair adjacent rows within an episode. The is_last flag marks the recording boundary, where only the observation and related metadata are defined. The is_terminal flag identifies environmental termination."
+    ],
+    [
+      "算例 · 三个连续观测 A、B、C 只能组成 A 到 B、B 到 C 两条转移。若 C 因采集超时标为最后一行，检查它的终止标记，再决定是否估计后续价值。",
+      "Example · Three observations A, B and C give only A to B and B to C. If C ends a recording due to timeout, inspect its terminal flag before estimating continuing value."
+    ]
+  ],
+  "https://arxiv.org/abs/2402.10329": [
+    [
+      "手持夹爪示范里，画面和动作按采集时间配对。部署时相机、机械臂和夹爪各有延迟，最新收到的几条读数可能来自不同物理时刻。",
+      "A handheld gripper demonstration pairs images with actions in time. At deployment, camera, arm and gripper delays mean the latest arrivals can describe different physical moments."
+    ],
+    [
+      "测量各观测通道的延迟，用图像对应的观测时刻作基准。在相邻的机械臂和夹爪状态读数之间插值，得到同一时刻的输入。",
+      "Measure observation delays and use the image capture time as a reference. Interpolate neighboring arm and gripper state samples to reconstruct inputs for that instant."
+    ],
+    [
+      "策略预测带目标时刻的一段动作。根据各执行器的延迟提前发送对应指令，跳过已经来不及执行的动作，保留后面仍可按时到达的部分。",
+      "Predict an action sequence with target times. Send commands early according to each actuator’s delay, skipping targets that can no longer be reached on time."
+    ],
+    [
+      "算例 · 动作目标时刻为 100、150、200 ms，推理在 130 ms 完成，执行延迟 30 ms。最早能在 160 ms 生效，因此第一项可用目标是 200 ms。",
+      "Example · Targets are due at 100, 150 and 200 ms. Inference ends at 130 ms and execution adds 30 ms. The earliest effect is at 160 ms, leaving 200 ms as the first usable target."
+    ]
+  ],
+  "https://arxiv.org/abs/1712.00378": [
+    [
+      "两段轨迹都在第 100 步结束。一段任务本来就只有 100 步，另一段只是采集器每 100 步重置一次。相同的结束位置对应不同的未来。",
+      "Two traces stop at step 100. One task lasts exactly 100 steps, while the other collector simply resets every 100 steps. Their final positions can have different futures."
+    ],
+    [
+      "在有限时域任务里，剩余时间改变最优决策，把它纳入状态。持续任务中的采集截止只形成截断，保留重置前的最后观测。",
+      "In a finite-horizon task, remaining time can change the best decision, so include it in state. For a continuing task, preserve the final observation before an artificial reset."
+    ],
+    [
+      "若任务真正终止，最后一步的价值目标只有即时奖励。若只是截断，则加上折扣因子 γ 乘末次观测的估计价值，保留未采集到的未来。",
+      "At actual termination the last target is the immediate reward. At truncation add the discount factor γ times the estimated value of the final observation, accounting for the unseen future."
+    ],
+    [
+      "算例 · 奖励为 1，γ = 0.9，末次观测的估计价值为 5。终止目标为 1，截断目标为 1 + 0.9 × 5 = 5.5。切勿用下一回合的初始观测代替。",
+      "Example · With reward 1, γ = 0.9 and estimated final value 5, the terminal target is 1 and the truncated target is 1 + 0.9 × 5 = 5.5. Keep the reset observation out of this calculation."
+    ]
+  ],
+  "https://arxiv.org/abs/2207.07048": [
+    [
+      "先写下模型未来要面对什么新数据。若目标是泛化到未见对象，同一对象的重复观测分布在训练和测试两侧，就可能让分数过于乐观。",
+      "Define what will be new at prediction time. If the goal is generalization to unseen entities, repeated observations of one entity across training and test can inflate scores."
+    ],
+    [
+      "追踪每条数据属于哪个对象、时间段或来源，再追踪预处理统计量使用了哪些样本。两条路径都可能把留出数据的信息带回训练。",
+      "Trace each record to its entity, time period or source. Also trace which samples determine preprocessing statistics. Either path can leak information from held-out data."
+    ],
+    [
+      "按目标泛化单位先划分数据，再仅用训练部分拟合标准化和特征选择。验证集用于选择模型，最终测试集留到选择结束再评估。",
+      "Split by the intended generalization unit first. Fit scaling and feature selection on training data, select models on validation data and reserve the test set for final evaluation."
+    ],
+    [
+      "练习 · 对机器人录像分别做随机逐帧划分和整段轨迹划分。固定模型，检查两边是否出现邻帧，并报告两种划分各自衡量的泛化能力。",
+      "Exercise · Compare a random frame split with a whole-trajectory split on robot video. Hold the model fixed, audit neighboring frames across splits and state which kind of generalization each test measures."
+    ]
+  ],
+  "https://arxiv.org/abs/2403.12945": [
+    [
+      "额外示范如果提高了策略在陌生场景的表现，原因是数量增加，还是见过的场景更多？先固定附加轨迹总数，再改变采样方式。",
+      "If extra demonstrations help in unfamiliar scenes, does the gain come from data volume or scene coverage? Hold the number of extra trajectories fixed and vary sampling."
+    ],
+    [
+      "一组取示范最多的 20 个场景，共 7,362 条轨迹。另一组从更广的成功示范池中均匀随机抽取 7,362 条，得到更多场景。",
+      "One subset contains 7,362 trajectories from the 20 most demonstrated scenes. The other uniformly samples 7,362 successful demonstrations from a broader pool, covering more scenes."
+    ],
+    [
+      "两组都把各自的 DROID 子集与具体任务数据按一比一混合训练，在相同的分布外测试条件下评估。这样数据量与混合比例都保持一致。",
+      "Co-train each DROID subset with task-specific data in a 50/50 mixture and evaluate under the same out-of-distribution conditions. Both dataset size and mixing ratio stay fixed."
+    ],
+    [
+      "对照图 10，场景更丰富的组平均表现更好。练习 · 检查物体种类和视角是否也随场景改变，解释为什么仍难把差异全部归因于场景数量。",
+      "Fig. 10 reports better average performance with wider scene coverage. Exercise · Check whether objects and viewpoints also vary with scene selection and discuss the remaining confounds."
+    ]
+  ],
+  "https://doi.org/10.1038/323533a0": [
+    [
+      "网络只知道最终预测和目标相差多少，怎样决定隐藏层的每条连接该怎么改？先为一个训练样本保存各层的输入与输出。",
+      "Given only the final prediction error, how should each hidden connection change? Save the inputs and outputs of every layer for one training example."
+    ],
+    [
+      "前向计算时，把上一层各输出乘各自的连接权重并求和，再经激活函数得到当前输出。用预测与目标之差计算平方误差损失。",
+      "Multiply each incoming activation by its connection weight, sum the products and apply the activation function. Compute a squared-error loss from prediction and target."
+    ],
+    [
+      "从输出层往回，把下游误差信号按连接权重加总，再乘本层激活函数的局部导数。所得信号乘该连接的输入，就是损失对这条权重的梯度。",
+      "Work backward by summing downstream error signals weighted by their connections, then multiplying by the local activation derivative. Multiply this signal by the connection input to obtain the loss gradient for that weight."
+    ],
+    [
+      "算例 · 若连接输入为 2，加权和处的损失导数为 0.3，则权重梯度为 0.6。用学习率 0.1 做一次普通梯度下降，权重从 1 变为 0.94。",
+      "Example · With input 2 and a loss derivative of 0.3 at the weighted sum, the weight gradient is 0.6. Plain gradient descent with learning rate 0.1 moves a weight from 1 to 0.94."
+    ]
+  ]
+}

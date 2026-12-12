@@ -22,7 +22,7 @@ hide:
 机械臂完全伸直时，末端还能弯回来，但不能在那个瞬间产生任意方向的一阶速度。
 </div>
 
-[范式论文 · 1985 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-kinematics-singularity-local)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-kinematics-singularity-local)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ Jacobian、秩与零空间
 
 ## 2 · 跟着例子算一遍
 
-1. 教学 l1=1 m、l2=0.7 m，q1=q2=0，J=[[0,0],[1.7,0.7]] m/rad。
-2. 任意有限 q̇ 经过 J，都只能得到 x 速度为 0 的瞬时末端速度。
-3. 取 q̇=(0.1,0.2) rad/s，得到 (0,0.31) m/s；而一般弯曲位形可有二维速度。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学 l1=1 m、l2=0.7 m，q1=q2=0，J=[[0,0],[1.7,0.7]] m/rad。<br><span class="step-why">两杆同时指向正 x。绕肩和肘旋转时，末端切向都竖直，对应半径分别为 1+0.7 和 0.7 m。</span>
+2. 任意有限 q̇ 经过 J，都只能得到 x 速度为 0 的瞬时末端速度。<br><span class="step-why">雅可比矩阵第一行是两个零，所以无论角速度怎样组合，瞬时水平分量总是 0×q̇₁+0×q̇₂。</span>
+3. 取 q̇=(0.1,0.2) rad/s，得到 (0,0.31) m/s；而一般弯曲位形可有二维速度。<br><span class="step-why">用第二行得到 1.7×0.1+0.7×0.2 = 0.31。这里限制的是当下速度，弯曲后的矩阵会改变。</span>
+
+</div>
 
 </section>
 
@@ -131,11 +135,21 @@ Jacobian、秩与零空间
 
 <p class="field-code">PAPER　/　1985</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Manipulability of Robotic Mechanisms ↗](https://doi.org/10.1177/027836498500400201)
 
 **原文看哪里**　从关节速度的单位球出发，观察雅可比映射如何把它变成末端速度椭球。最短轴指向最难运动的方向。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　同一机械臂在不同姿态下，末端朝各方向运动的难易程度不同。固定一个姿态，并约定关节速度向量的长度最多为 1。
+2. **表示与假设**　允许的关节速度组成单位球。把每个速度向量乘当前姿态的雅可比矩阵 J，所得末端速度集合形成椭球，也可能退化成低维集合。
+3. **方法如何运作**　椭球的半轴长度来自 J 的奇异值，最短轴对应最受限的方向。任务维数不超过关节数时，半轴长度之积等于 √det(JJᵀ)，是体积的比例因子。
+4. **动手验证**　练习　二维半轴为 2 和 0.5 时，乘积为 1，与两轴都为 1 时相同。比较最短轴，就能看出两种姿态的方向差异。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>从弯肘改为完全伸直，画出速度椭圆如何退化成线段。标出消失的瞬时速度方向，再解释为什么弯肘后又能沿该方向移动。</p></div>
 
@@ -145,6 +159,16 @@ Jacobian、秩与零空间
 <summary>English reading guide</summary>
 
 **Read**　Trace how the Jacobian maps a unit ball of joint velocities into an end-effector velocity ellipsoid. Inspect its shortest axis.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Tool motion is easier in some directions than others, depending on posture. Fix a posture and bound the joint-rate vector’s norm by one.
+2. **Representation**　Allowed joint rates fill a unit ball. Applying the posture-dependent Jacobian J to each rate maps it to a tool velocity ellipsoid that can collapse to a lower-dimensional set.
+3. **Method**　The singular values of J give semiaxis lengths, and the shortest axis is the most restricted direction. With no more task dimensions than joints, their product √det(JJᵀ) scales the volume.
+4. **Check it**　Exercise. Semiaxes 2 and 0.5 have product 1, the same as two unit semiaxes. Compare shortest axes to reveal the directional difference hidden by this scalar.
+
+</details>
 
 **Try**　Straighten the elbow and sketch the velocity ellipse collapsing to a line. Identify the missing instantaneous direction and explain how bending the elbow restores it.
 

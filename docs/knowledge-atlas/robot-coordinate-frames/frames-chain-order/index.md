@@ -22,7 +22,7 @@ hide:
 手眼标定常把相机、夹爪、机械臂基座串起来；乘法顺序错误会改变平移的方向。
 </div>
 
-[范式论文 · 2018 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-frames-chain-order)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-frames-chain-order)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学 T_AB 为逆时针 90°加平移 (1,0) m；T_BC 为零旋转加平移 (0,2) m。
-2. 对 p_C=(1,0) m，先得到 p_B=(1,2) m。
-3. 再转到 A 得到 R_AB(1,2)+(1,0)=(-1,1) m；复合平移本身为 (-1,0) m。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学 T_AB 为逆时针 90°加平移 (1,0) m；T_BC 为零旋转加平移 (0,2) m。<br><span class="step-why">用下标读路径，T_BC 把 C 变到 B，T_AB 再把 B 变到 A。相邻的 B 表示两步能衔接。</span>
+2. 对 p_C=(1,0) m，先得到 p_B=(1,2) m。<br><span class="step-why">C 到 B 没有旋转，直接按分量相加，(1+0, 0+2) 得到点相对 B 原点的位置。</span>
+3. 再转到 A 得到 R_AB(1,2)+(1,0)=(-1,1) m；复合平移本身为 (-1,0) m。<br><span class="step-why">先把点 (1,2) 转成 (−2,1)。只求复合平移时，将 (0,2) 转成 (−2,0) 再加 (1,0)。</span>
+
+</div>
 
 </section>
 
@@ -121,11 +125,21 @@ hide:
 
 <p class="field-code">PAPER　/　2018</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [A micro Lie theory for state estimation in robotics ↗](https://arxiv.org/abs/1812.01537)
 
 **原文看哪里**　从附录 D 的 SE(3) 刚体运动入手，依次写出位姿、逆、复合和对点的作用。再把同一过程画成坐标系之间的箭头。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　相机看到一个抓取点，控制器需要它在机器人基座中的坐标。已知相机相对手腕、手腕相对基座的位姿，先写清每段的方向。
+2. **表示与假设**　把刚体位姿记为 T = (R,t)。R 把坐标轴方向对齐，t 是源坐标系原点在目标系中的位置，点 p 的新坐标为 Rp+t。
+3. **方法如何运作**　先用相机到手腕的变换，再用手腕到基座的变换。展开两次代入后，内层的平移也要被外层旋转，这就是位姿复合时不能直接加两段平移的原因。
+4. **动手验证**　练习　点在手腕系为 (1,0,0) m，手腕到基座绕 z 轴正转 90° 后平移 (2,0,0) m，得 (2,1,0) m。减去平移再反向旋转，核对能否恢复原来的点。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>将相机、腕部和基座分别记为 C、B、A。按附录 D 复合 T_AB 与 T_BC，取相机原点为测试点，标出第二段平移在哪个坐标系里旋转。</p></div>
 
@@ -135,6 +149,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Start with SE(3) in Appendix D. Write a pose, its inverse, a composition and the action on a point, then draw the corresponding arrows between frames.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A camera sees a grasp point, but the controller needs base coordinates. Given camera-to-wrist and wrist-to-base poses, first record the direction of each transform.
+2. **Representation**　Write a rigid pose as T = (R,t). Rotation R aligns axes and translation t locates the source origin in the destination frame. Point p becomes Rp+t.
+3. **Method**　Apply camera-to-wrist first and wrist-to-base second. Expanding the nested expressions shows that the outer rotation acts on the inner translation too. Translations generally cannot simply be added.
+4. **Check it**　Exercise. Rotate wrist point (1,0,0) m by +90° about z and translate by (2,0,0) m to obtain (2,1,0) m. Subtract the translation and undo the rotation to recover the original point.
+
+</details>
 
 **Try**　Let C, B and A denote camera, wrist and base. Compose T_AB and T_BC as in Appendix D. Use the camera origin as a test point and identify how the B-frame translation is rotated into A.
 

@@ -22,7 +22,7 @@ hide:
 “放置失败”可能是抓取时就没拿住，不能只修最后一个动作。
 </div>
 
-[范式论文 · 2022 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-recovery-causal-diagnosis)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-recovery-causal-diagnosis)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学例：五阶段标志为[1,1,0,0,0]，分别表示定位、接近、持有、搬运、放置通过与否。
-2. 首次必要条件失效是持有阶段，后两项失败不能单独归因于搬运或放置控制。
-3. 下一轮应检查抓取接触与持有检测，而不是首先扩大放置目标容差。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学例：五阶段标志为[1,1,0,0,0]，分别表示定位、接近、持有、搬运、放置通过与否。<br><span class="step-why">把每一位依次对到任务阶段。数字 1 表示该阶段已通过，0 只表示没有通过，尚不能说明原因。</span>
+2. 首次必要条件失效是持有阶段，后两项失败不能单独归因于搬运或放置控制。<br><span class="step-why">先找从 1 变为 0 的位置。若抓取时物体就掉了，后两项缺少必要输入，也可能根本没有机会执行。</span>
+3. 下一轮应检查抓取接触与持有检测，而不是首先扩大放置目标容差。<br><span class="step-why">同步查看接触、物体高度和检测输出。若物体确实抬起却报未持有，就要优先检查检测器。</span>
+
+</div>
 
 </section>
 
@@ -134,11 +138,21 @@ hide:
 
 <p class="field-code">PAPER　/　2022</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Inner Monologue: Embodied Reasoning through Planning with Language Models ↗](https://arxiv.org/abs/2207.05608)
 
 **原文看哪里**　顺着一次失败案例，区分任务指令、场景描述和成功反馈。检查环境反馈如何改变下一次规划。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　一次抓取失败后，如果规划器只记得自己发出过抓取指令，就可能继续安排放置。Inner Monologue 要把动作执行后的真实变化送回语言规划器。
+2. **表示与假设**　用成功检测、物体识别或场景描述等模块产生语言反馈。将“刚尝试抓取”和“夹爪仍为空”分开记录，分别代表意图和观测。
+3. **方法如何运作**　把任务、已尝试的步骤和新反馈一起放进上下文，让语言模型重新选择下一项技能。控制器执行后再观察，形成闭环。
+4. **动手验证**　练习 · 把相同的抓取历史分别接上“杯子在手里”和“杯子还在桌上”。比较模型下一步选择，再故意交换两条反馈，分析错误检测怎样影响计划。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>让场景识别、技能选择、抓取执行各错一次。写出最早能区分三种故障的反馈信号。</p></div>
 
@@ -148,6 +162,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Follow a failure example. Separate the instruction, scene description and success feedback, then see how feedback changes the next plan.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　After a failed grasp, a planner that remembers only its command may still request placement. Inner Monologue feeds observed consequences back into language planning.
+2. **Representation**　Translate success detection, object recognition or scene descriptions into language feedback. Record “tried to grasp” separately from “gripper is empty” to distinguish intention from observation.
+3. **Method**　Provide the goal, attempted steps and fresh feedback together as context. The language model chooses the next skill again. Execute it with a controller and observe the outcome to close the loop.
+4. **Check it**　Exercise. Keep the same grasp history and append either “cup in hand” or “cup still on table.” Compare next steps, then swap the feedback deliberately to examine the effect of a faulty detector.
+
+</details>
 
 **Try**　Inject one error each in perception, skill selection and execution. Identify the earliest signal that distinguishes them.
 

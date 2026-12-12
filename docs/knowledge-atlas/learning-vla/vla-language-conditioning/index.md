@@ -22,7 +22,7 @@ hide:
 画面里有多个可操作对象，语言告诉策略当前要完成哪个任务，而不是只描述画面。
 </div>
 
-[范式论文 · 2023 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-vla-language-conditioning)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-vla-language-conditioning)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学场景左边是红杯，右边是蓝杯；相机与物体保持不变。
-2. 分别给“拿红杯”和“拿蓝杯”，按任务定义正确目标应从左切换到右。
-3. 若两次始终选左侧，需要检查语言是否被模型使用、目标歧义和数据偏差，不能只看动作格式合法。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学场景左边是红杯，右边是蓝杯；相机与物体保持不变。<br><span class="step-why">固定画面能排除物体移动和视角变化的影响，留下指令中的颜色作为主要变化因素。</span>
+2. 分别给“拿红杯”和“拿蓝杯”，按任务定义正确目标应从左切换到右。<br><span class="step-why">先把颜色与杯子对应，再根据杯子位置判断运动方向，这样能分别检查识别与动作选择。</span>
+3. 若两次始终选左侧，需要检查语言是否被模型使用、目标歧义和数据偏差，不能只看动作格式合法。<br><span class="step-why">再把两只杯子的位置互换。若模型仍偏左，可进一步检查训练记录中左侧目标是否占多数。</span>
+
+</div>
 
 </section>
 
@@ -121,11 +125,21 @@ hide:
 
 <p class="field-code">PAPER　/　2023</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [RT-2: Vision-Language-Action Models Transfer Web Knowledge to Robotic Control ↗](https://arxiv.org/abs/2307.15818)
 
 **原文看哪里**　沿图像和语言指令追到动作词元。对照网页视觉语言数据与机器人轨迹在联合微调时分别提供的监督。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　机器人示范能告诉模型怎样移动，网页图文能提供更广的语义知识。RT-2 要把两类经验用于同一条指令，比如根据物体用途选择抓取目标。
+2. **表示与假设**　把示范中的末端移动、旋转和夹爪等动作分量离散化，连同停止标志编码为一串符号。这样机器人动作和普通文字都能通过模型的词元输出接口表达。
+3. **方法如何运作**　联合微调时，网页样本提供文本目标，机器人样本提供动作目标。控制时输入当前图像和指令，限制输出为合法动作符号，再解码给控制器。
+4. **动手验证**　练习 · 同一场景放海绵和杯子，分别提示“拿海绵”和“拿能擦水的东西”。先记录选中的物体，再记录是否抓稳，区分语义选择与控制表现。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>固定红杯和蓝杯图像，只交换指令中的颜色。分别记录选中对象与最终抓取结果，区分指令理解和操作失败。</p></div>
 
@@ -135,6 +149,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Follow image and instruction inputs to action tokens. Contrast the supervision from web vision-language data and robot trajectories during co-fine-tuning.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Robot demonstrations show how to move. Web image–text examples provide broader semantics. RT-2 brings both to tasks such as selecting an object by its use.
+2. **Representation**　Discretize demonstrated motion, rotation and gripper commands and encode them with a termination flag. The model can now express robot actions and ordinary text through its token output interface.
+3. **Method**　During co-fine-tuning, web examples supply text targets and robot examples supply action targets. During control, use the current image and instruction, constrain generation to action symbols and decode them for the controller.
+4. **Check it**　Exercise. Put a sponge and a cup in the scene. Compare “pick up the sponge” with “pick up something to wipe up water.” Score the chosen object separately from grasp stability.
+
+</details>
 
 **Try**　Keep the red and blue cups fixed and swap only the colour word. Score target choice and grasp outcome separately.
 

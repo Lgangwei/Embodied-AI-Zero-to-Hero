@@ -22,7 +22,7 @@ hide:
 相机30 Hz、关节传感器100 Hz时，第10帧和第10条关节记录不是同一时刻。
 </div>
 
-[范式论文 · 2024 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-episode-timestamp-alignment)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-episode-timestamp-alignment)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学关节样本在0 ms为0 rad、10 ms为0.1 rad；图像采集于6 ms。
-2. 线性插值权重为6/10=0.6，得到对应角度0.06 rad。
-3. 若图像20 ms才到达，仍应保留6 ms采集时刻，不能拿20 ms状态冒充同时观测。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学关节样本在0 ms为0 rad、10 ms为0.1 rad；图像采集于6 ms。<br><span class="step-why">先找采集时刻左右各一条关节读数。6 毫秒落在这两条之间，因此可以在局部匀速假设下插值。</span>
+2. 线性插值权重为6/10=0.6，得到对应角度0.06 rad。<br><span class="step-why">权重是已经过的时间除以总间隔，再用起始角度加权重乘角度增量，即 0 + 0.6 × 0.1。</span>
+3. 若图像20 ms才到达，仍应保留6 ms采集时刻，不能拿20 ms状态冒充同时观测。<br><span class="step-why">到达与采集之间隔了 14 毫秒。保留两种时间才能分别判断画面对应哪个状态、策略何时可用。</span>
+
+</div>
 
 </section>
 
@@ -133,11 +137,21 @@ hide:
 
 <p class="field-code">PAPER　/　2024</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots ↗](https://arxiv.org/abs/2402.10329)
 
 **原文看哪里**　对照 PD1.1、PD1.2 与图 5。先看各路传感器如何对齐到共同的观测时刻，再看执行延迟如何影响动作序列的使用。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　手持夹爪示范里，画面和动作按采集时间配对。部署时相机、机械臂和夹爪各有延迟，最新收到的几条读数可能来自不同物理时刻。
+2. **表示与假设**　测量各观测通道的延迟，用图像对应的观测时刻作基准。在相邻的机械臂和夹爪状态读数之间插值，得到同一时刻的输入。
+3. **方法如何运作**　策略预测带目标时刻的一段动作。根据各执行器的延迟提前发送对应指令，跳过已经来不及执行的动作，保留后面仍可按时到达的部分。
+4. **动手验证**　算例 · 动作目标时刻为 100、150、200 ms，推理在 130 ms 完成，执行延迟 30 ms。最早能在 160 ms 生效，因此第一项可用目标是 200 ms。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>按图 5 的时间轴标记 6 ms 图像及 0、10 ms 关节读数，用线性插值计算曝光时的关节角。</p></div>
 
@@ -147,6 +161,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Compare PD1.1, PD1.2 and Figure 5. Trace how streams are aligned to a common observation time and how actuation delay affects the action sequence.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A handheld gripper demonstration pairs images with actions in time. At deployment, camera, arm and gripper delays mean the latest arrivals can describe different physical moments.
+2. **Representation**　Measure observation delays and use the image capture time as a reference. Interpolate neighboring arm and gripper state samples to reconstruct inputs for that instant.
+3. **Method**　Predict an action sequence with target times. Send commands early according to each actuator’s delay, skipping targets that can no longer be reached on time.
+4. **Check it**　Example · Targets are due at 100, 150 and 200 ms. Inference ends at 130 ms and execution adds 30 ms. The earliest effect is at 160 ms, leaving 200 ms as the first usable target.
+
+</details>
 
 **Try**　On a Figure 5 style timeline, mark an image at 6 ms and joint readings at 0 and 10 ms. Interpolate the angle at exposure.
 

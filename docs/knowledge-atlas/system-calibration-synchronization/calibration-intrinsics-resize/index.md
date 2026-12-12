@@ -22,7 +22,7 @@ hide:
 把 640×480 图像缩成一半，却沿用原内参，投影点会落到错误像素。
 </div>
 
-[范式论文 · 2000 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-calibration-intrinsics-resize)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-calibration-intrinsics-resize)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学 K 的 fx=fy=500 px、cx=320 px、cy=240 px，图像坐标缩放 s=0.5。
-2. 新内参为 fx=fy=250 px、cx=160 px、cy=120 px。
-3. 归一化横坐标 X/Z=0.1 的点，从 u=370 px 变成 185 px，与图像横坐标缩半一致。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学 K 的 fx=fy=500 px、cx=320 px、cy=240 px，图像坐标缩放 s=0.5。<br><span class="step-why">这里按同一原点把图像横纵坐标都缩半，物体和相机没有移动，空间方向应保持不变。</span>
+2. 新内参为 fx=fy=250 px、cx=160 px、cy=120 px。<br><span class="step-why">将 u = fx·X/Z + cx 两边同时乘 0.5，可见焦距项和主点项都要乘 0.5。</span>
+3. 归一化横坐标 X/Z=0.1 的点，从 u=370 px 变成 185 px，与图像横坐标缩半一致。<br><span class="step-why">用新参数直接算 250 × 0.1 + 160，再与 370 ÷ 2 对照，检验缩放前后是否一致。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　2000</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [A Flexible New Technique for Camera Calibration ↗](https://doi.org/10.1109/34.888718)
 
 **原文看哪里**　沿平面标定板的多视角单应矩阵追踪内参初值，再看非线性优化用哪些图像残差修正参数。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　只有一块平面棋盘格，怎样求相机焦距和主点？给出角点在板上的已知坐标，拍摄多个不同倾斜角度的图像。
+2. **表示与假设**　逐张匹配板上角点与图像像素，拟合平面到图像的单应矩阵 H。去掉相机内参的作用后，H 的前两列对应板上两个轴的方向，尺度相同且互相垂直。
+3. **方法如何运作**　汇总多张图的等长与正交约束，解出共享内参初值和各自的板姿态。再加入径向畸变，联合调整参数，使投影角点接近实测像素。
+4. **动手验证**　练习 · 留一张倾斜照片，用已求内参估计这张图的板姿态。比较中心与边缘角点的投影残差，看边缘是否仍有同向偏移。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>按像素坐标直接乘 0.5 的约定缩图，分别缩放焦距与主点。用同一空间点核对新投影是否等于原像素坐标的一半。</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Trace how homographies of a planar target initialize intrinsics, then identify the image residuals used in nonlinear refinement.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　How can a flat checkerboard reveal focal lengths and the principal point? Use known corner coordinates on the board and take images at different tilts.
+2. **Representation**　Match corners to pixels and fit a planar mapping H for each image. After undoing camera intrinsics, the first two columns represent board axes with equal scale and perpendicular directions.
+3. **Method**　Combine equal-length and orthogonality constraints to initialize shared intrinsics and per-view poses. Include radial distortion and jointly refine the parameters against observed pixels.
+4. **Check it**　Exercise · Hold out a tilted image, fix the calibrated intrinsics and estimate its board pose. Compare central and peripheral pixel residuals for a systematic edge pattern.
+
+</details>
 
 **Try**　Use a direct 0.5 pixel-coordinate scaling convention. Scale focal lengths and the principal point, then verify that one 3D point projects to half its original coordinates.
 

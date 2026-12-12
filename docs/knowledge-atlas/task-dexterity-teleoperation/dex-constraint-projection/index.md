@@ -22,7 +22,7 @@ hide:
 模仿得像但两根机器人手指互相穿过，不是有效控制目标。
 </div>
 
-[范式论文 · 2025 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-dex-constraint-projection)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-dex-constraint-projection)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学例：目标角为[1.4,−0.2] rad，两关节范围均[0,1] rad。
-2. 逐项截断得[1,0]，平方角误差为0.4²+0.2²=0.20 rad²。
-3. 即使两角都合法，仍必须运行几何检查；区间内也可能手指相撞。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学例：目标角为[1.4,−0.2] rad，两关节范围均[0,1] rad。<br><span class="step-why">在纸上画出第一象限的单位正方形，横纵坐标分别为两关节角。目标点在右下方，超出两条边。</span>
+2. 逐项截断得[1,0]，平方角误差为0.4²+0.2²=0.20 rad²。<br><span class="step-why">分别选择最近边界。第一维从 1.4 减少 0.4，第二维从 −0.2 增加 0.2。平方相加就消除了方向符号。</span>
+3. 即使两角都合法，仍必须运行几何检查；区间内也可能手指相撞。<br><span class="step-why">方框只表达独立角度限制。若两个关节的组合会使指节相交，可行区域还要从方框里扣掉这些点。</span>
+
+</div>
 
 </section>
 
@@ -131,11 +135,21 @@ hide:
 
 <p class="field-code">PAPER　/　2025</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [SPIDER: Scalable Physics-Informed Dexterous Retargeting ↗](https://arxiv.org/abs/2511.09484)
 
 **原文看哪里**　在流程图中分开人类运动给出的任务参考和采样求解器产生的机器人轨迹。找出物理约束在哪一步影响候选。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　人手示范记录了手和物体怎样运动，通常缺少机器人该施加的控制量。SPIDER 保留示范的物体运动目标与接触意图，求出适合目标机器人的控制序列。
+2. **表示与假设**　先用运动学重定向得到初值，再围绕当前控制序列采样多组扰动。在物理仿真里逐条推进，检查候选会让机器人和物体实际走到哪里。
+3. **方法如何运作**　根据仿真轨迹与参考的偏差更新候选，逐步缩小搜索范围。早期可用虚拟约束维持预期的相对接触关系，随求解推进逐渐放松，让真实接触动力学接管。
+4. **动手验证**　练习 · 撤去虚拟引导，在仿真里回放求得的控制序列。逐帧比较物体高度与指尖滑移，找出首次失去支撑的时刻。若要在扰动后主动纠偏，还要另测反馈策略。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>给两条几何误差相近的轨迹增加接触与物体跟踪检查。找出第一帧穿透、滑移或丢失接触的位置。</p></div>
 
@@ -145,6 +159,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Separate the task reference from human motion and the robot trajectory produced by sampling. Locate where physics changes the candidates.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Human demonstrations record hand and object motion but often lack robot commands. SPIDER retains the object motion and intended contacts as references and searches for a control sequence for the target robot.
+2. **Representation**　Start with a kinematic retargeting estimate and sample perturbations around the current control sequence. Roll out each candidate in a physics simulator to see where the robot and object actually move.
+3. **Method**　Use tracking costs from the rollouts to refine the controls and narrow the sampling range. Virtual constraints can initially guide relative contacts. Relax them during optimization so simulated contact dynamics take over.
+4. **Check it**　Exercise. Replay the optimized controls in simulation without virtual guidance. Compare object height and fingertip slip frame by frame to locate the first loss of support. Test a feedback policy separately for recovery from disturbances.
+
+</details>
 
 **Try**　Check contact and object tracking on two trajectories with similar geometric error. Identify the first penetration, slip or lost contact.
 

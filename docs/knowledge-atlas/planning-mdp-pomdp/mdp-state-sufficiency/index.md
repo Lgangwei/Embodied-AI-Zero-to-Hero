@@ -22,7 +22,7 @@ hide:
 一张位置照片无法区分正在向左还是向右运动的物体。
 </div>
 
-[范式论文 · 1998 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-mdp-state-sufficiency)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-mdp-state-sufficiency)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学例：两物体当前都在x=1 m，速度分别+0.5和−0.5 m/s，采样间隔1 s。
-2. 按x下一步=x+vΔt，下一步位置分别为1.5和0.5 m。
-3. 相同x却有两个不同下一步，说明仅用位置不是这个模型的充分状态。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学例：两物体当前都在x=1 m，速度分别+0.5和−0.5 m/s，采样间隔1 s。<br><span class="step-why">把两次观测的位置设成相同，速度方向相反，检验单看位置是否漏掉了预测所需的信息。</span>
+2. 按x下一步=x+vΔt，下一步位置分别为1.5和0.5 m。<br><span class="step-why">一秒内位移分别是正、负 0.5 米。用同一个起点加上带符号的位移，就会得到两个终点。</span>
+3. 相同x却有两个不同下一步，说明仅用位置不是这个模型的充分状态。<br><span class="step-why">如果知道前一帧，就能从位置变化推断方向。过去仍能改善预测，说明应把速度补进当前状态。</span>
+
+</div>
 
 </section>
 
@@ -135,11 +139,21 @@ hide:
 
 <p class="field-code">PAPER　/　1998</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Planning and acting in partially observable stochastic domains ↗](https://doi.org/10.1016/S0004-3702%2898%2900023-X)
 
 **原文看哪里**　找出状态转移、观测模型与信念更新。先根据动作预测隐状态分布，再用新观测的似然修正并归一化。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　机器人看不到完整状态，传感器又会出错。部分可观测决策模型用信念 b 保存各个可能状态的概率，连同动作、转移、观测和奖励模型一起做决策。
+2. **表示与假设**　先预测。执行一个动作后，逐个考虑先前可能的状态，把各自的概率乘上转移到某个新状态的概率，再将通往同一新状态的贡献相加。
+3. **方法如何运作**　再校正。每个预测概率乘以该状态下出现当前读数的可能性，除以所有乘积之和。更新后的信念交给策略，便可权衡立即行动和再看一眼的价值。
+4. **动手验证**　练习 · 物体在左、右的预测概率各为 0.5。当前读数在两种情况下出现的概率为 0.8、0.2。左侧更新为 0.4÷(0.4＋0.1)＝0.8，右侧仍有 0.2。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>给同位置、反向速度的两个物体施加相同动作。若一步后的预测不同，说明状态里还缺哪个变量。</p></div>
 
@@ -149,6 +163,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Locate the transition, observation and belief-update models. Predict hidden states after an action, then weight by observation likelihood and normalize.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A robot has incomplete and noisy observations. A partially observable decision model uses a belief b, a probability distribution over possible states, together with actions, transitions, observations and rewards.
+2. **Representation**　Predict first. For each possible previous state, multiply its probability by the probability of transitioning to a given new state under the action. Sum all contributions to that new state.
+3. **Method**　Then correct. Multiply each prediction by the likelihood of the current reading in that state and divide by the sum of these products. The policy uses this updated belief to weigh acting now against gathering information.
+4. **Check it**　Exercise. Left and right each have prior probability 0.5. The reading has likelihood 0.8 on the left and 0.2 on the right. The updated left probability is 0.4/(0.4 + 0.1) = 0.8, leaving 0.2 on the right.
+
+</details>
 
 **Try**　Apply an identical action to objects at the same position with opposite velocities. Which missing state variable explains different predictions?
 

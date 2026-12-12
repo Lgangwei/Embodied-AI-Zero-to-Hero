@@ -22,7 +22,7 @@ hide:
 夹爪合上不等于物体受到足以抗重力的摩擦力。
 </div>
 
-[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-manipulation-friction-grasp)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-manipulation-friction-grasp)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学例：m=0.5 kg，g=9.81 m/s²，μ=0.5，两侧法向力相同。
-2. 重量为4.905 N；每指N=4 N时，总摩擦上界2×0.5×4=4 N，不足。
-3. 理想临界值N=4.905 N/指；等号无裕量，不代表可安全抓持。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学例：m=0.5 kg，g=9.81 m/s²，μ=0.5，两侧法向力相同。<br><span class="step-why">先画物体受力图。左右指法向力互相抵消，真正托住重力的是两侧向上的静摩擦力。</span>
+2. 重量为4.905 N；每指N=4 N时，总摩擦上界2×0.5×4=4 N，不足。<br><span class="step-why">每指最多提供 μN=0.5×4=2 N，合计比重量少 0.905 N。这里算的是上界，静摩擦会按需求变化。</span>
+3. 理想临界值N=4.905 N/指；等号无裕量，不代表可安全抓持。<br><span class="step-why">从 2μN≥mg 两边同除以 2μ，得每指至少 mg/(2μ)。本例 2μ 恰好等于 1，所以数值与重量相同。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　2017</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics ↗](https://arxiv.org/abs/1703.09312)
 
 **原文看哪里**　追踪合成深度观测、候选平行夹爪抓取和解析质量标签，区分训练时如何生成标签与推理时如何给候选打分。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　从一幅深度图中挑出适合平行夹爪的抓取姿态。真实抓取试错成本高，先用已知三维物体模型合成训练样本。
+2. **表示与假设**　对物体姿态、相机和抓取候选进行采样，渲染带噪声的深度图。利用接触几何与不确定性下的解析抓取指标，为候选生成训练标签。
+3. **方法如何运作**　按候选中心和角度对齐局部深度图，连同抓取深度送进抓取质量网络。训练时按标签修正预测，部署时用实测深度为多个候选打分并选择可行抓取。
+4. **动手验证**　练习　固定物体，改变一个候选的角度，记录图像裁剪、预测分数及仿真抓取结果。分别统计高分失败和低分成功，判断标签与执行之间的差异。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>固定夹力，把教学模型的摩擦系数从 0.5 降到 0.3，比较可支撑的最大切向载荷与抓取外观。</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Trace synthetic depth observations, parallel-jaw grasps and analytic labels. Distinguish label generation from candidate scoring at inference.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Choose a parallel-jaw grasp from a depth image. Physical trial collection is expensive, so generate training examples from known 3D object models.
+2. **Representation**　Sample object poses, camera views and candidate grasps, then render noisy depth images. Analytic grasp metrics based on contact geometry under uncertainty provide training labels.
+3. **Method**　Align a local depth crop with each candidate’s center and orientation. Feed it and grasp depth to a grasp-quality network. Train against the labels, then score feasible candidates using measured depth at deployment.
+4. **Check it**　Exercise. Fix the object and rotate a candidate. Record the aligned crop, score and simulated outcome. Count high-score failures and low-score successes separately to probe the gap between labels and execution.
+
+</details>
 
 **Try**　Hold grip force fixed and lower friction from 0.5 to 0.3 in the lesson model. Compare the tangential load limit with the unchanged pose.
 

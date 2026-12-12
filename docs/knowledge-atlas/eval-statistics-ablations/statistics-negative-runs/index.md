@@ -22,7 +22,7 @@ hide:
 只展示跑完的训练，会隐藏方法经常崩溃或预算超限的事实。
 </div>
 
-[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-statistics-negative-runs)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-statistics-negative-runs)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学安排5次训练，4次完成，合法得分[0.80,0.82,0.78,0.81]，另1次崩溃且分数null。
-2. 已完成运行均分3.21/4=0.8025；运行完成率4/5=80%。
-3. 应同时报告80.25%的条件均分与1次崩溃，不能声称5次平均80.25%，也不能把null改成0。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学安排5次训练，4次完成，合法得分[0.80,0.82,0.78,0.81]，另1次崩溃且分数null。<br><span class="step-why">给每次运行保留完成标志和得分两列。崩溃意味着未产生有效分数，零分则表示完成后得到了零。</span>
+2. 已完成运行均分3.21/4=0.8025；运行完成率4/5=80%。<br><span class="step-why">两个问题对应不同分母。平均得分只使用有定义的 4 次，完成率使用原计划的 5 次。</span>
+3. 应同时报告80.25%的条件均分与1次崩溃，不能声称5次平均80.25%，也不能把null改成0。<br><span class="step-why">若事前协议规定崩溃计惩罚分，可另按该规则报告。事后补零会改变原本要估计的量。</span>
+
+</div>
 
 </section>
 
@@ -134,11 +138,21 @@ hide:
 
 <p class="field-code">PAPER　/　2017</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Deep Reinforcement Learning that Matters ↗](https://arxiv.org/abs/1709.06560)
 
 **原文看哪里**　对照种子、超参数和实现差异引起的性能变化。先记下比较预算，再判断分数差距能否归因于算法。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　两条强化学习曲线一高一低，差距可能来自算法、初始化或调参。比较前先固定环境版本、交互预算和回报定义。
+2. **表示与假设**　把一次独立训练视为一个样本，记录它的随机种子和超参数。一次训练产生的相邻检查点彼此相关，不能代替多次独立训练。
+3. **方法如何运作**　对每种配置重复训练，按相同交互步数对齐评估。先看同一算法各次运行的分散程度，再把这种波动与算法间差距比较。
+4. **动手验证**　练习　两组回报分别为 (10,10,10) 与 (1,1,28)。两组均值都是 10，若只展示最好的一次，结论会怎样改变？
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>列出每次训练的预算、种子、退出原因和得分。比较只报最佳运行与报告所有运行能回答的问题。</p></div>
 
@@ -148,6 +162,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Inspect variation due to seeds, hyperparameters and implementations. Compare budgets before attributing score gaps to algorithms.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Two reinforcement learning curves differ. The cause might be the algorithm, initialization or tuning. Fix the environment version, interaction budget and return definition first.
+2. **Representation**　Treat each independent training run as one sample and record its seed and hyperparameters. Adjacent checkpoints of one run are correlated and cannot replace independent runs.
+3. **Method**　Repeat training per configuration and align evaluations by environment steps. Inspect within-algorithm spread before comparing it with the difference between algorithms.
+4. **Check it**　Exercise. Returns (10,10,10) and (1,1,28) both average 10. How would a comparison based solely on the best run change the conclusion?
+
+</details>
 
 **Try**　Record budget, seed, exit reason and score per run. Contrast what the best run and the full set allow you to conclude.
 

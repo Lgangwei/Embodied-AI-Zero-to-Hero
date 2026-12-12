@@ -22,7 +22,7 @@ hide:
 只重复最初演示不一定教会恢复；应询问专家在学习者偏离后的状态会如何处理。
 </div>
 
-[范式论文 · 2011 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-bc-dagger-corrections)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-bc-dagger-corrections)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学原数据100个状态动作对，学习者访问20个新的偏移状态。
-2. 专家对这20个状态给出纠正标签，聚合成120个训练对。
-3. 重新训练后在独立初态测试恢复；不能仅因数据增至120就宣布提升。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学原数据100个状态动作对，学习者访问20个新的偏移状态。<br><span class="step-why">先让学习者自己跑，才会采到专家平时很少经过、但模型容易偏到的位置。</span>
+2. 专家对这20个状态给出纠正标签，聚合成120个训练对。<br><span class="step-why">新增样本的输入来自学习者访问的状态，标签来自专家。旧的 100 对仍保留在训练集中。</span>
+3. 重新训练后在独立初态测试恢复；不能仅因数据增至120就宣布提升。<br><span class="step-why">从未用于标注的初始偏移出发，记录回正比例和耗时，可以检查模型是否学会纠错。</span>
+
+</div>
 
 </section>
 
@@ -121,11 +125,21 @@ hide:
 
 <p class="field-code">PAPER　/　2011</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [A Reduction of Imitation Learning and Structured Prediction to No-Regret Online Learning ↗](https://proceedings.mlr.press/v15/ross11a.html)
 
 **原文看哪里**　对照独立示范上的监督学习和 DAgger 的伪代码，标记谁访问状态、谁提供标签、下一轮使用哪些样本。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　只在专家走过的位置学转向，机器人稍微偏离路线就可能遇到没见过的状态。DAgger 要为学习者自己会遇到的状态补上正确动作。
+2. **表示与假设**　每轮先用当前策略采集轨迹，早期可按概率让专家接管。记下访问的状态，逐一询问专家在该处会做什么。
+3. **方法如何运作**　把这些状态与专家给的动作配成样本，合入历轮数据再训练。若当时是学习者向左打错方向，监督标签仍应是专家给出的纠正动作。
+4. **动手验证**　练习 · 在仿真中让车从偏右的位置出发，撤去专家帮助。比较首轮和聚合多轮后的策略需要几步回到中心线，同时记录未能回正的次数。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>将 20 个偏移状态交给专家补标，与原有 100 对样本合并。说明下一轮还要重新运行学习者的原因。</p></div>
 
@@ -135,6 +149,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Compare supervised learning on fixed demonstrations with DAgger pseudocode. Mark who visits states, who labels them and what trains the next policy.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A steering policy fitted only on expert paths may encounter unfamiliar states as soon as it drifts. DAgger seeks expert actions for states the learner actually visits.
+2. **Representation**　Collect trajectories with the current policy, optionally mixing in expert control early on. For each visited state, ask the expert which action it would take there.
+3. **Method**　Pair the states with the expert’s actions and retrain on the union of all rounds. If the learner mistakenly steered left, use the expert’s corrective action as the label.
+4. **Check it**　Exercise. Start the simulated vehicle right of center with no expert help. Compare the initial and aggregated policies on steps to recover and how often recovery fails.
+
+</details>
 
 **Try**　Label 20 drifted states with expert actions and merge them with 100 original pairs. Why must the learner roll out again?
 

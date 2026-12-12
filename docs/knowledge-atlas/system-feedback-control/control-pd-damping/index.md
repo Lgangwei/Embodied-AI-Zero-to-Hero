@@ -22,7 +22,7 @@ hide:
 只往目标拉容易冲过头；速度反馈让接近目标时也能产生制动作用。
 </div>
 
-[范式论文 · 2001 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-control-pd-damping)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-control-pd-damping)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学输入误差0.1 m、速度0.2 m/s，Kp=4 N/m、Kd=4 N·s/m。
-2. P项0.4 N，D项−0.8 N，合力−0.4 N。
-3. 物体尚未到目标却已获得制动力；该理想模型ζ=1，不代表实际系统必无超调。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学输入误差0.1 m、速度0.2 m/s，Kp=4 N/m、Kd=4 N·s/m。<br><span class="step-why">目标静止时，物体向正向运动使正误差变小，因此阻尼项取与速度相反的方向。</span>
+2. P项0.4 N，D项−0.8 N，合力−0.4 N。<br><span class="step-why">位置项是 4 × 0.1，速度项是 −4 × 0.2。后者绝对值更大，相加后合力向负向。</span>
+3. 物体尚未到目标却已获得制动力；该理想模型ζ=1，不代表实际系统必无超调。<br><span class="step-why">代入质量 1 千克，阻尼比为 4 ÷ (2 × √4) = 1，临界阻尼来自这组模型假设。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ D项变为+0.8 N，总力1.2 N；它反对离开目标的运动方向。
 
 <p class="field-code">PAPER　/　2001</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [The future of PID control ↗](https://doi.org/10.1016/S0967-0661%2801%2900062-4)
 
 **原文看哪里**　借这篇综述区分比例、积分和微分作用。画出参考输入与测量反馈两条通路，标出微分作用在哪个信号上。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　把小车目标位置记为 r，传感器读数记为 y。若只根据当前偏差 e = r − y 纠偏，恒定扰动下可能需要一直留着偏差才能提供补偿。
+2. **表示与假设**　比例项按当前偏差出力，积分项按偏差累积量出力，微分项响应变化速度。先分别画出这三条信号，再看它们相加得到的控制请求。
+3. **方法如何运作**　以微分只作用于测量的结构为例，把测量变化率取负后乘微分增益，再加到前两项。这样目标突然跳变时，微分项不会直接收到目标的尖峰。
+4. **动手验证**　算例 · 令目标从 0 跳到 1，测量暂时保持 0。按相邻采样差计算，误差变化量是 1，测量变化量是 0，比较两种微分输入。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>固定目标与当前位置，将运动速度从 0.2 改为 −0.2 m/s。分别写出比例力和阻尼力，检查哪项随运动方向反转。</p></div>
 
@@ -146,6 +160,16 @@ D项变为+0.8 N，总力1.2 N；它反对离开目标的运动方向。
 <summary>English reading guide</summary>
 
 **Read**　Use this review to separate proportional, integral and derivative action. Draw reference and feedback paths and mark which signal is differentiated.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Let r be a cart’s target position and y its measured position. With only proportional feedback on e = r − y, a constant disturbance can require a persistent error to counteract it.
+2. **Representation**　Proportional action uses current error, integral action accumulates it, and derivative action responds to a rate of change. Plot the three signals separately before adding them.
+3. **Method**　In a derivative-on-measurement design, multiply the negative rate of y by the derivative gain and add it to the other terms. A setpoint step then produces no direct derivative kick.
+4. **Check it**　Example · Step the target from 0 to 1 while the measurement stays at 0. The sampled error changes by 1 and the measurement changes by 0. Compare the two derivative inputs.
+
+</details>
 
 **Try**　Fix the target and position. Reverse velocity from 0.2 to −0.2 m/s. Compute the proportional and damping forces separately. Which one reverses sign?
 

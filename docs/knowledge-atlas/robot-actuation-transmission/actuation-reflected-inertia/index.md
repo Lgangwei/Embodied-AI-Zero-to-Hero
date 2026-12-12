@@ -22,7 +22,7 @@ hide:
 输出力矩更大，不代表关节更容易被外界推动；电机转子惯量会通过传动反映到关节。
 </div>
 
-[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-actuation-reflected-inertia)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-actuation-reflected-inertia)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学电机转子惯量 Im=0.001 kg·m²。
-2. N=10 时反射惯量为 100×0.001=0.1 kg·m²。
-3. N=20 时变成 400×0.001=0.4 kg·m²，是前者 4 倍；还未加连杆自身惯量。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学电机转子惯量 Im=0.001 kg·m²。<br><span class="step-why">要比较两种传动，先固定电机本身的惯量。接下来变化的是从关节这一侧看见的等效惯量。</span>
+2. N=10 时反射惯量为 100×0.001=0.1 kg·m²。<br><span class="step-why">转子角速度是关节角速度的 10 倍。动能中速度要平方，改写到关节侧后，惯量系数就乘 10²。</span>
+3. N=20 时变成 400×0.001=0.4 kg·m²，是前者 4 倍；还未加连杆自身惯量。<br><span class="step-why">减速比之比为 20/10 = 2，等效惯量之比是 2²。这里仅比较转子贡献，不能把总惯量一并乘四。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ N 从 10 改成 5，反射惯量是多少？
 
 <p class="field-code">PAPER　/　2017</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Proprioceptive Actuator Design in the MIT Cheetah: Impact Mitigation and High-Bandwidth Physical Interaction for Dynamic Legged Robots ↗](https://doi.org/10.1109/TRO.2016.2640183)
 
 **原文看哪里**　读低减速比设计的取舍，比较传动比对输出力矩、反射惯量、发热和反驱能力的影响。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　腿部触地时既要迅速调节力，又要减小冲击。设计者要在电机自身力矩、传动减速比和足端感受到的惯性之间取舍。
+2. **表示与假设**　设减速比 N 为电机速度除以关节速度。理想传动下，关节力矩是电机力矩的 N 倍。把电机动能改写到关节侧，转子惯量则乘上 N²。
+3. **方法如何运作**　用高力矩密度电机配较低减速比，减少反射惯量带来的阻碍。利用电流估计电机力矩，经传动和腿部几何关系分析足端力，仍需考虑摩擦与动态误差。
+4. **动手验证**　练习　同一转子把减速比从 10 降到 5，反射惯量降至原来的四分之一。若仍要相同理想关节力矩，电机力矩需翻倍，再检查这一变化对发热的影响。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>用相同输出角速度写两次转子动能。减速比从 5 提到 10 时，折算到关节端的转子惯量增加几倍？</p></div>
 
@@ -146,6 +160,16 @@ N 从 10 改成 5，反射惯量是多少？
 <summary>English reading guide</summary>
 
 **Read**　Study the low-ratio design trade-off. Relate transmission ratio to output torque, reflected inertia, heating and backdrivability.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　At touchdown, a leg should regulate force quickly while limiting impact. The design trades motor torque, gear reduction and inertia felt at the foot.
+2. **Representation**　Define reduction N as motor speed divided by joint speed. An ideal transmission multiplies torque by N. Expressing rotor kinetic energy at the joint instead multiplies rotor inertia by N².
+3. **Method**　Pair a high-torque-density motor with modest reduction to limit reflected inertia. Estimate motor torque from current and relate it to foot force through transmission and leg geometry, accounting for friction and dynamic errors.
+4. **Check it**　Exercise. Reducing the ratio from 10 to 5 with the same rotor quarters reflected inertia. Maintaining ideal joint torque doubles required motor torque. Examine how that affects heating.
+
+</details>
 
 **Try**　Write rotor kinetic energy at a fixed output speed for ratios 5 and 10. By what factor does joint-side reflected rotor inertia grow?
 

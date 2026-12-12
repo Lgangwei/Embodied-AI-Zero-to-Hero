@@ -22,7 +22,7 @@ hide:
 你想让末端向左一点，需要知道每个关节转一点会让末端朝哪边移动。
 </div>
 
-[范式论文 · 1985 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-kinematics-jacobian-columns)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-kinematics-jacobian-columns)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学 l1=1 m、l2=0.7 m，q1=0°、q2=90°，J=[[-0.7,-0.7],[1,0]] m/rad。
-2. 输入 q̇=(0.1,0.2) rad/s，x 速度为 -0.7×0.1-0.7×0.2=-0.21 m/s。
-3. y 速度为 1×0.1+0×0.2=0.1 m/s，因此末端瞬时向左上方移动。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学 l1=1 m、l2=0.7 m，q1=0°、q2=90°，J=[[-0.7,-0.7],[1,0]] m/rad。<br><span class="step-why">末端相对两转轴的位置为 (1,0.7) 和 (0,0.7)。各自逆时针转 90°，得到雅可比矩阵的两列。</span>
+2. 输入 q̇=(0.1,0.2) rad/s，x 速度为 -0.7×0.1-0.7×0.2=-0.21 m/s。<br><span class="step-why">取矩阵第一行，分别乘两关节角速度。两个关节都使末端向左，贡献 −0.07 与 −0.14 m/s。</span>
+3. y 速度为 1×0.1+0×0.2=0.1 m/s，因此末端瞬时向左上方移动。<br><span class="step-why">取第二行重复点乘。第二关节此刻只影响水平速度，因此竖直速度只由第一关节贡献。</span>
+
+</div>
 
 </section>
 
@@ -131,11 +135,21 @@ hide:
 
 <p class="field-code">PAPER　/　1985</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Manipulability of Robotic Mechanisms ↗](https://doi.org/10.1177/027836498500400201)
 
 **原文看哪里**　从关节速度的单位球出发，观察雅可比映射如何把它变成末端速度椭球。最短轴指向最难运动的方向。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　同一机械臂在不同姿态下，末端朝各方向运动的难易程度不同。固定一个姿态，并约定关节速度向量的长度最多为 1。
+2. **表示与假设**　允许的关节速度组成单位球。把每个速度向量乘当前姿态的雅可比矩阵 J，所得末端速度集合形成椭球，也可能退化成低维集合。
+3. **方法如何运作**　椭球的半轴长度来自 J 的奇异值，最短轴对应最受限的方向。任务维数不超过关节数时，半轴长度之积等于 √det(JJᵀ)，是体积的比例因子。
+4. **动手验证**　练习　二维半轴为 2 和 0.5 时，乘积为 1，与两轴都为 1 时相同。比较最短轴，就能看出两种姿态的方向差异。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>在直角构型中，每次只让一个关节以 1 rad/s 转动。画出两个末端速度向量，再与雅可比的两列逐一核对。</p></div>
 
@@ -145,6 +159,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Trace how the Jacobian maps a unit ball of joint velocities into an end-effector velocity ellipsoid. Inspect its shortest axis.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Tool motion is easier in some directions than others, depending on posture. Fix a posture and bound the joint-rate vector’s norm by one.
+2. **Representation**　Allowed joint rates fill a unit ball. Applying the posture-dependent Jacobian J to each rate maps it to a tool velocity ellipsoid that can collapse to a lower-dimensional set.
+3. **Method**　The singular values of J give semiaxis lengths, and the shortest axis is the most restricted direction. With no more task dimensions than joints, their product √det(JJᵀ) scales the volume.
+4. **Check it**　Exercise. Semiaxes 2 and 0.5 have product 1, the same as two unit semiaxes. Compare shortest axes to reveal the directional difference hidden by this scalar.
+
+</details>
 
 **Try**　At the right-angle pose, turn one joint at a time at 1 rad/s. Sketch the tip velocities and match them to the two Jacobian columns.
 

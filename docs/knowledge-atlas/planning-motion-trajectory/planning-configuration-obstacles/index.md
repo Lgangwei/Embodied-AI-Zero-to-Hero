@@ -22,7 +22,7 @@ hide:
 只让机器人中心不碰墙，车身仍可能刮过去。
 </div>
 
-[范式论文 · 2014 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-planning-configuration-obstacles)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-planning-configuration-obstacles)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学例：机器人半径0.3 m，圆障碍半径0.2 m，中心间距0.45 m。
-2. 最小无接触中心间距为0.3+0.2=0.5 m。
-3. 0.45<0.5，尽管两个中心不重合，仍发生几何重叠0.05 m。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学例：机器人半径0.3 m，圆障碍半径0.2 m，中心间距0.45 m。<br><span class="step-why">把两个圆心连起来。沿这条线看，机器人边缘和障碍边缘各占掉一段半径，剩余长度才是间隙。</span>
+2. 两圆恰好外切的临界中心间距为 0.3+0.2=0.5 m。完全不接触时，中心间距要严格大于 0.5 m。<br><span class="step-why">当两圆刚好相切时，两段半径的和等于中心距离。若完全不能接触，中心距离还要更大。</span>
+3. 0.45<0.5，尽管两个中心不重合，仍发生几何重叠0.05 m。<br><span class="step-why">先算带符号间隙 0.45−0.5＝−0.05 米。负号表示发生了穿透，绝对值给出沿中心线的重叠深度。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　2014</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Motion planning with sequential convex optimization and convex collision checking ↗](https://doi.org/10.1177/0278364914528132)
 
 **原文看哪里**　对照 TrajOpt 的顺序凸优化、逐步提高的碰撞罚项和连续时间碰撞检查，追踪一次局部轨迹修正。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　机械臂的起点和终点都可行，中间却可能穿过障碍物。TrajOpt 从一条初始轨迹出发，调整沿途的一系列关节姿态。
+2. **表示与假设**　用有符号距离描述间隙，距离低于要求时才产生碰撞罚项。围绕当前轨迹近似距离怎样随关节变化，限制每轮改动范围，让局部近似有意义。
+3. **方法如何运作**　反复求解局部凸问题，用实际改善检验候选，必要时提高约束违反的代价。还要检查相邻姿态间扫过的区域，避免只测离散端点而漏掉碰撞。
+4. **动手验证**　练习 · 在纸上画一条连接两个无碰撞端点的直线，把小障碍放在中点。增加一个绕行点，再检查两段路径的最小间隙。换初始路径比较局部解。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>用两圆半径之和构造禁入区。中心距为 0.45 m 时计算有符号间距，再解释只检查机器人中心会漏掉什么。</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Trace a local TrajOpt update through sequential convex optimization, growing collision penalties and continuous-time collision checking.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A robot arm can start and finish in free space while passing through an obstacle in between. TrajOpt starts with an initial path and adjusts its sequence of joint configurations.
+2. **Representation**　Use signed distance for clearance and penalize shortfalls below a margin. Approximate how distance varies with joint changes near the current trajectory. Restrict each update so this approximation stays useful.
+3. **Method**　Repeatedly solve local convex problems, check actual improvement and increase the cost of constraint violations when needed. Check swept motion between poses to catch collisions missed by endpoint tests.
+4. **Check it**　Exercise. Draw a segment between two clear endpoints with an obstacle at its midpoint. Add a detour waypoint and check the minimum clearance along both segments. Compare solutions from different initial paths.
+
+</details>
 
 **Try**　Construct the forbidden region from the sum of two radii. Compute signed clearance at 0.45 m separation and explain what a centre-only check misses.
 

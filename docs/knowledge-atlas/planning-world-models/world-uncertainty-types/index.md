@@ -22,7 +22,7 @@ hide:
 有些不确定性来自掷硬币般的环境，有些来自模型没见过这种情况。
 </div>
 
-[范式论文 · 2018 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-world-uncertainty-types)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-world-uncertainty-types)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学例：三个预测器给下一位置[0.9,1.0,1.1] m，均值1 m。
-2. 按本例总体方差定义，方差=(0.01+0+0.01)/3≈0.00667 m²，标准差≈0.0816 m。
-3. 若另一状态三者都给1 m，它们可能一致正确，也可能共享同一偏差；零分歧不等于零风险。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学例：三个预测器给下一位置[0.9,1.0,1.1] m，均值1 m。<br><span class="step-why">把三个预测器视为同等权重，求和得 3，再除以模型数 3。这个中心值用于度量各模型偏离多少。</span>
+2. 按本例总体方差定义，方差=(0.01+0+0.01)/3≈0.00667 m²，标准差≈0.0816 m。<br><span class="step-why">先将各预测减去均值得到 −0.1、0、0.1，再平方平均。对方差开平方，结果单位回到米。</span>
+3. 若另一状态三者都给1 m，它们可能一致正确，也可能共享同一偏差；零分歧不等于零风险。<br><span class="step-why">若真实位置为 1.2 米，三者都预测 1 米仍会一起偏低 0.2 米，因此还要拿真实观测校验。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　2018</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Deep Reinforcement Learning in a Handful of Trials using Probabilistic Dynamics Models ↗](https://arxiv.org/abs/1805.12114)
 
 **原文看哪里**　在 PETS 中区分单个概率模型输出的分布与多个模型之间的分歧，追踪采样轨迹如何进入规划。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　试几次推块后，模型既可能不清楚摩擦规律，也可能遇到同样动作产生不同位移。PETS 从状态、动作和下一状态的记录中学习这两类不确定性。
+2. **表示与假设**　从已有记录中有放回地抽样，训练多个动力学网络。每个网络输出状态变化的均值和方差，单个分布的宽度反映模型估计的随机波动，网络间的分歧反映知识不足。
+3. **方法如何运作**　把同一候选动作序列交给多条模拟轨迹，抽取模型和状态变化来推演。用各条轨迹累计奖励的平均值评价候选，优化动作序列后只执行首步。
+4. **动手验证**　练习 · 方案甲三条模拟轨迹的回报为 9、0、0，乙为 4、4、4。平均回报分别为 3、4，按这个标准选乙。再看单条最高分会选谁。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>由三个模型均值估计模型间分歧，再给每个模型补上输出方差。指出哪一部分信息从均值列表中无法恢复。</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Separate within-model predictive distributions from disagreement across PETS ensemble members. Follow sampled trajectories into planning.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　After a few pushes, a model may know little about friction, and identical pushes may also give different displacements. PETS learns from state, action and next-state records while tracking both kinds of uncertainty.
+2. **Representation**　Train several dynamics networks on resampled datasets drawn with replacement. Each predicts a mean and variance for state changes. The spread within a prediction models randomness. Disagreement across networks reflects uncertainty in the learned dynamics.
+3. **Method**　Simulate each candidate sequence using several particles, sampling dynamics models and state changes. Score the candidate by the average return across particles, optimize the sequence and execute the first action.
+4. **Check it**　Exercise. Candidate A yields returns of 9, 0 and 0, while B gives 4, 4 and 4. Their means are 3 and 4, so B wins. Check how choosing the best individual particle would change the decision.
+
+</details>
 
 **Try**　Estimate disagreement from three model means, then add each model’s predictive variance. Which part cannot be recovered from means alone?
 

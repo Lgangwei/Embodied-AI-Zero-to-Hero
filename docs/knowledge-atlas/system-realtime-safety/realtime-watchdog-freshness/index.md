@@ -22,7 +22,7 @@ hide:
 进程没崩溃不代表策略还在更新；看门狗需要判断最近有效信息是否已经过期。
 </div>
 
-[范式论文 · 2014 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-realtime-watchdog-freshness)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-realtime-watchdog-freshness)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学有效命令在0和20 ms到达，设示例过期预算30 ms。
-2. 40 ms检查时年龄20 ms，仍在预算内。
-3. 55 ms检查时年龄35 ms，判为过期；这证明有失联迹象，不证明机器人已经停止。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学有效命令在0和20 ms到达，设示例过期预算30 ms。<br><span class="step-why">最近一次有效到达决定时间基准。这里第二条有效命令已把基准从 0 推进到 20 毫秒。</span>
+2. 40 ms检查时年龄20 ms，仍在预算内。<br><span class="step-why">检查时刻减去最后有效时刻，即 40 − 20。与 30 毫秒预算相比，还有 10 毫秒余量。</span>
+3. 55 ms检查时年龄35 ms，判为过期；这证明有失联迹象，不证明机器人已经停止。<br><span class="step-why">无新命令时基准不动，55 − 20 已超过预算 5 毫秒。命令过期与实际停止需要不同证据。</span>
+
+</div>
 
 </section>
 
@@ -133,11 +137,21 @@ hide:
 
 <p class="field-code">PAPER　/　2014</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Real-Time Reachability for Verified Simplex Design ↗](https://doi.org/10.1109/RTSS.2014.21)
 
 **原文看哪里**　画出高性能控制器、监督逻辑与后备控制器，追踪可达性分析如何参与切换决策。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　若让高性能控制器再接管一个周期，之后切回后备控制器还来得及吗？从一个后备控制器可以接管的状态开始分析。
+2. **表示与假设**　离线找出后备控制器能维持约束的状态区域。在线从当前状态出发，按模型把接下来一段时间所有可能到达的状态包进一个集合。
+3. **方法如何运作**　检查候选控制周期内是否可能越界，再从周期末的状态集合检查后备控制能否维持约束并回到已验证区域。若无法证实，就提前交回后备控制器。
+4. **动手验证**　练习 · 画两条位置相同、速度不同的仿真轨迹。逐时刻比较可达集合与约束边界，解释为什么只检查当前位置会漏掉速度的影响。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>最后一次有效命令在 20 ms 到达。用 30 ms 的教学预算分别标出 49、50、51 ms 的命令年龄，写明边界时刻采用的判断规则。</p></div>
 
@@ -147,6 +161,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Draw the high-performance controller, supervisor and fallback controller. Trace how reachability analysis informs switching.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Can an advanced controller run for one more period while leaving a valid fallback? Start in a state from which the verified controller can recover.
+2. **Representation**　Offline, establish a region in which the fallback maintains the constraints. Online, enclose the states reachable from the current condition over the next time interval.
+3. **Method**　Check for possible violations during the proposed interval. From its endpoint set, check that fallback can stay within limits and reach the verified region. If the check is inconclusive, hand over earlier.
+4. **Check it**　Exercise · Draw two simulated trajectories at the same position with different velocities. Compare their reachable sets with the constraint boundary over time to see what a position-only test misses.
+
+</details>
 
 **Try**　The last valid command arrived at 20 ms. With the example 30 ms budget, tabulate its age at 49, 50 and 51 ms. State your rule at the exact boundary.
 

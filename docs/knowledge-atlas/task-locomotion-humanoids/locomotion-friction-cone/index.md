@@ -22,7 +22,7 @@ hide:
 想要更大的水平加速度，地面未必能提供足够摩擦。
 </div>
 
-[范式论文 · 2019 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-locomotion-friction-cone)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-locomotion-friction-cone)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学例：μ=0.5，Fn=100 N，最大允许切向力50 N。
-2. 候选Ft=40 N的比值0.4低于μ；候选Ft=60 N比值0.6高于μ。
-3. 第二个候选不满足题设无滑动约束，即使电机有能力施加该力。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学例：μ=0.5，Fn=100 N，最大允许切向力50 N。<br><span class="step-why">把地面对脚的作用力分成垂直地面的法向分量和沿地面的切向分量。静摩擦上界是两者之间的约束。</span>
+2. 候选Ft=40 N的比值0.4低于μ；候选Ft=60 N比值0.6高于μ。<br><span class="step-why">保持法向力不变，把每个候选的切向力大小除以 100 N。比值没有单位，因此能和摩擦系数直接比较。</span>
+3. 第二个候选不满足题设无滑动约束，即使电机有能力施加该力。<br><span class="step-why">第二个候选比上界多 10 N。驱动能力回答能否产生力矩，摩擦约束回答接触面能否传递所需的力。</span>
+
+</div>
 
 </section>
 
@@ -134,11 +138,21 @@ Fn降低到60 N时，Ft=40 N仍可保持题设静摩擦吗？
 
 <p class="field-code">PAPER　/　2019</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Learning agile and dynamic motor skills for legged robots ↗](https://arxiv.org/abs/1901.08652)
 
 **原文看哪里**　看 ANYmal 的执行器模型如何连接仿真训练与真机执行。对照策略给出的目标和真实关节响应。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　策略在仿真里能跑，换到真机会怎样？先把期望机身速度、关节状态与电机实际输出分开。
+2. **表示与假设**　真实执行器对命令有滞后。用关节误差与速度的历史去拟合力矩响应，让模拟器保留这段动态。
+3. **方法如何运作**　在带执行器模型的仿真中反复试动作，按速度跟踪和代价更新策略。部署时策略给出关节目标，实际驱动器产生力矩。
+4. **动手验证**　练习对同一速度指令画出两条仿真曲线，一条用理想执行器，一条用拟合模型。先比上升时间，再比稳态偏差。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>从支撑期挑一个接触力向量，分出法向和切向分量。地面变滑时先检查哪个不等式？</p></div>
 
@@ -148,6 +162,16 @@ Fn降低到60 N时，Ft=40 N仍可保持题设静摩擦吗？
 <summary>English reading guide</summary>
 
 **Read**　Follow the ANYmal actuator model from simulation training to real execution. Compare policy targets with joint responses.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Can a simulated running policy transfer? Separate commanded body velocity, measured joint state and actual actuator output.
+2. **Representation**　Actuators respond with a lag. Fit torque response from histories of joint errors and velocities to capture that dynamic in simulation.
+3. **Method**　Train the policy in simulation with the actuator model using tracking rewards and costs. At deployment the policy supplies joint targets and the physical actuators produce torque.
+4. **Check it**　Exercise. Plot simulated responses to one command with ideal and learned actuators. Compare rise time first, then steady-state tracking error.
+
+</details>
 
 **Try**　Resolve a stance contact force into normal and tangential parts. Which inequality should be checked after reducing friction?
 

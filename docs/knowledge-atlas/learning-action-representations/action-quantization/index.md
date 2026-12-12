@@ -22,7 +22,7 @@ hide:
 语言模型可输出离散token，但机器人要连续动作；需要清楚的编码与反解码规则。
 </div>
 
-[范式论文 · 2024 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-action-quantization)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-action-quantization)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学bin中心为−0.075、−0.025、0.025、0.075 m；左闭右开，最右端点包含。
-2. 动作0.04 m落入索引2的[0,0.05)区间。
-3. 解码为0.025 m，误差−0.015 m；区间内最大中心量化误差为0.025 m。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学bin中心为−0.075、−0.025、0.025、0.075 m；左闭右开，最右端点包含。<br><span class="step-why">相邻中心差 0.05 米，分隔线在两中心的中点。先标出 −0.05、0 和 0.05 三条内部分界。</span>
+2. 动作0.04 m落入索引2的[0,0.05)区间。<br><span class="step-why">从索引 0 开始数，0.04 落在第三档。若恰好等于 0.05，按约定进入下一档。</span>
+3. 解码为0.025 m，误差−0.015 m；区间内最大中心量化误差为0.025 m。<br><span class="step-why">同档动作都还原到中心，误差按还原值减原值计算。离中心最远的档边只相距半个档宽。</span>
+
+</div>
 
 </section>
 
@@ -133,11 +137,21 @@ bin宽0.025 m，最大误差0.0125 m；只减少量化误差，不保证策略�
 
 <p class="field-code">PAPER　/　2024</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [OpenVLA: An Open-Source Vision-Language-Action Model ↗](https://arxiv.org/abs/2406.09246)
 
 **原文看哪里**　找到动作离散化段落。每个动作维度使用训练数据第 1 至第 99 百分位的区间，均匀划成 256 档，再映射到词元。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　机器人要按图像与指令移动，语言模型却逐个输出词元。OpenVLA 让动作的每个数值分量也能用词元表示。
+2. **表示与假设**　对每一维，取训练数据的第 1 到第 99 百分位之间的区间，等分为 256 档。极端样本对分辨率的影响因此减小。把每档映射到词表中一个很少使用的位置。
+3. **方法如何运作**　训练时把图像特征和指令交给模型，对动作词元计算下一词元预测损失。部署时逐个生成动作词元，查回对应数值，再按目标机器人的统计量还原尺度。
+4. **动手验证**　练习 · 假设某一维的训练区间从 −128 到 128 毫米，档宽为 256÷256＝1 毫米。把同一档号放到宽度减半的区间，检查还原值为何改变。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>用四档中心编码再解码一个 0.04 m 位移。保持区间不变改成 256 档，比较两种档宽与最大区间内舍入误差。</p></div>
 
@@ -147,6 +161,16 @@ bin宽0.025 m，最大误差0.0125 m；只减少量化误差，不保证策略�
 <summary>English reading guide</summary>
 
 **Read**　Find action discretization. Each action dimension uses 256 uniform bins across the first to 99th training percentiles, mapped to tokens.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A robot must move from an image and an instruction, while a language model emits tokens. OpenVLA represents each numerical component of a robot action with a token.
+2. **Representation**　For each dimension, divide the training range between its 1st and 99th percentiles into 256 bins. This limits the influence of outliers on resolution. Assign each bin a rarely used vocabulary entry.
+3. **Method**　Train on image features and instructions using next-token loss on the action tokens. At deployment generate those tokens in sequence, look up their numerical values and restore the target robot’s scale.
+4. **Check it**　Exercise. Suppose the range is −128 to 128 mm. Its bin width is 256/256 = 1 mm. Halve the range and decode the same bin index to see why the physical value changes.
+
+</details>
 
 **Try**　Encode and decode 0.04 m with four bin centres. Switch to 256 bins at fixed range and compare bin width and worst in-range rounding error.
 

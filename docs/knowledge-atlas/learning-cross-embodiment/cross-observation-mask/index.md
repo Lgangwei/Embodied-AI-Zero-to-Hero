@@ -22,7 +22,7 @@ hide:
 没有腕部相机不是“看见一张全黑图片”，缺失信息要单独告诉模型。
 </div>
 
-[范式论文 · 2024 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-cross-observation-mask)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-cross-observation-mask)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学例：两台机器人各有两个距离槽位，A读数[0.4,0.0] m且mask=[1,1]。
-2. B只有第一个传感器，填充[0.4,0.0] m但mask=[1,0]。
-3. 相同数值数组对应不同信息：A第二路报告零距离，B第二路没有测量。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学例：两台机器人各有两个距离槽位，A读数[0.4,0.0] m且mask=[1,1]。<br><span class="step-why">掩码与读数逐个位置对应。第二格即使读数为零，只要掩码为 1，就说明该路确实有数据。</span>
+2. B只有第一个传感器，填充[0.4,0.0] m但mask=[1,0]。<br><span class="step-why">填充值只是为了让两台机器人的数组等长，第二位掩码为 0 提醒模型忽略这项。</span>
+3. 相同数值数组对应不同信息：A第二路报告零距离，B第二路没有测量。<br><span class="step-why">若求有效距离均值，A 算 (0.4＋0)÷2＝0.2，B 只算 0.4÷1，直接平均会丢失这个区别。</span>
+
+</div>
 
 </section>
 
@@ -131,11 +135,21 @@ hide:
 
 <p class="field-code">PAPER　/　2024</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Octo: An Open-Source Generalist Robot Policy ↗](https://arxiv.org/abs/2405.12213)
 
 **原文看哪里**　在架构图中找到观测分词器、共享 Transformer 和动作读出。看换相机或换控制接口时哪些组件需要适配。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　一台机器人有腕部相机，另一台只有外部相机。Octo 要保留共享的动作决策能力，同时允许新观测类型和动作接口接入。
+2. **表示与假设**　将任务描述或目标图像、各时刻的观测分别转成词元。共享 Transformer 汇集这些信息，在动作读出位置产生用于决策的特征向量。
+3. **方法如何运作**　预训练的扩散动作头把读出特征作为条件，学习从加噪动作恢复示范动作。执行时从随机噪声逐步生成动作块。换本体时可接入新的输入编码器或输出头并微调。
+4. **动手验证**　练习 · 给同一机器人增加腕部相机，标出新增图像词元进入的位置。再假设夹爪换成多指手，写出新增动作维度，检查原动作头的输出形状还能否满足要求。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>画出腕部相机缺失和相机拍到全黑画面两种输入。指出应在哪一步保留传感器可用标志。</p></div>
 
@@ -145,6 +159,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Locate observation tokenizers, the shared Transformer and action readouts. Track which components need adaptation for a different camera or controller.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　One robot has a wrist camera and another only an external camera. Octo aims to reuse shared decision-making while accommodating different observation and action interfaces.
+2. **Representation**　Convert a task description or goal image and observations at each step into tokens. A shared Transformer integrates them and produces a decision feature at the action readout.
+3. **Method**　The pretrained diffusion head learns to denoise demonstrated actions conditioned on the readout. At execution it generates a chunk from noise. Adapt to a new robot by adding input encoders or output heads as needed and fine-tuning.
+4. **Check it**　Exercise. Add a wrist camera and trace where its tokens enter. Then replace the gripper with a multi-finger hand, list the extra controls and check whether the old action head still has the required output shape.
+
+</details>
 
 **Try**　Sketch a missing wrist camera and a valid black frame. Mark where a sensor-availability flag should be preserved.
 

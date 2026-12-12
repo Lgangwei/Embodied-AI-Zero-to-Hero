@@ -22,7 +22,7 @@ hide:
 一句“从左边拿杯子”还缺少机器人能到达的具体位置和姿态。
 </div>
 
-[范式论文 · 2020 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-tamp-geometric-binding)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-tamp-geometric-binding)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学例：同一抓取步骤生成三个候选g1、g2、g3。
-2. g1无IK解；g2有IK但碰撞；g3有IK且碰撞检查通过。
-3. 只有g3可进入下一层时序与控制验证；三个文本描述同为抓取，几何结论却不同。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学例：同一抓取步骤生成三个候选g1、g2、g3。<br><span class="step-why">把“抓起”细化成不同的手腕朝向与接近位置。即使任务相同，每个候选也对应一套几何条件。</span>
+2. g1无IK解；g2有IK但碰撞；g3有IK且碰撞检查通过。<br><span class="step-why">先求能达到指定姿态的关节配置，再检查该配置下连杆是否碰到环境，两个问题要逐项排查。</span>
+3. 只有g3可进入下一层时序与控制验证；三个文本描述同为抓取，几何结论却不同。<br><span class="step-why">几何检查通过仍需设置时间和跟踪方式，再看速度是否超限、手指是否在预定位置接触。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ g3只在起止姿态无碰撞，足够吗？
 
 <p class="field-code">PAPER　/　2020</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [PDDLStream: Integrating Symbolic Planners and Blackbox Samplers via Optimistic Adaptive Planning ↗](https://ojs.aaai.org/index.php/ICAPS/article/view/6739)
 
 **原文看哪里**　从抓取任务找一条符号动作，再找到为它提供具体姿态或轨迹的采样器。看规划器怎样利用采样得到的事实。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　“拿起杯子再放到托盘”能写成离散步骤，但每次抓取还需要连续的手腕姿态和可行路径。PDDLStream 要把这两类决策连起来。
+2. **表示与假设**　把生成抓姿、求逆运动学、查路径等过程包装成采样器。给定物体或姿态后，每个采样器可返回具体结果，并声明这些结果满足哪些条件。
+3. **方法如何运作**　乐观规划先用占位结果构造候选方案，再优先调用这条方案需要的采样器。成功就把真实结果和事实加入规划，失败则继续采样或寻找其他方案。
+4. **动手验证**　练习 · 候选抓姿甲可握住杯柄，但手腕到不了。划掉依赖该逆解的方案，换一个抓姿后重查手腕可达性、接近路径和放置路径，记录哪个条件仍缺证据。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>将“可抓取”拆成抓取姿态、逆解和无碰路径。为每一项写出采样器要返回的量。</p></div>
 
@@ -146,6 +160,16 @@ g3只在起止姿态无碰撞，足够吗？
 <summary>English reading guide</summary>
 
 **Read**　Pair a symbolic pick action with a sampler that supplies a pose or trajectory. Trace how the planner uses a certified fact.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　“Pick up the cup and place it on the tray” is a discrete plan, yet each grasp requires a continuous wrist pose and a feasible path. PDDLStream connects the two decisions.
+2. **Representation**　Wrap grasp generation, inverse kinematics and path queries as streams. Given objects or poses, a stream can return concrete outputs together with facts certifying what they satisfy.
+3. **Method**　Optimistic planning first uses hypothetical outputs to construct a candidate plan. It then prioritizes the streams needed by that plan. Successful evaluations add concrete results and facts. Failures prompt more sampling or a different plan.
+4. **Check it**　Exercise. Grasp A fits the handle, but the wrist cannot reach it. Discard that candidate solution. Try another grasp and check reachability, approach and placement paths. Identify any conditions still lacking evidence.
+
+</details>
 
 **Try**　Decompose a feasible pick into grasp pose, IK and collision-free motion. Specify what each sampler returns.
 

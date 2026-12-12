@@ -22,7 +22,7 @@ hide:
 相机特征和文字特征来自不同编码器，能拼成同一矩阵只是融合的第一步。
 </div>
 
-[范式论文 · 2023 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-transformer-multimodal-projection)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-transformer-multimodal-projection)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学视觉有2个3维token，文本有3个4维token，共同隐藏维定为4。
-2. 视觉投影矩阵形状3×4，得到2×4；文本已有3×4。
-3. 简单拼接得到5×4序列，共20个特征标量，不代表自动获得正确的图文定位。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学视觉有2个3维token，文本有3个4维token，共同隐藏维定为4。<br><span class="step-why">视觉行宽为 3，文本行宽为 4，先解决每行列数不同的问题，才能按行接在一起。</span>
+2. 视觉投影矩阵形状3×4，得到2×4；文本已有3×4。<br><span class="step-why">让每个三维视觉向量乘同一张 3×4 的表，输入的三个分量被组合成四个输出，行数不变。</span>
+3. 简单拼接得到5×4序列，共20个特征标量，不代表自动获得正确的图文定位。<br><span class="step-why">沿词元方向把两行和三行接起来，列数保持 4。模型还要学习哪些词与图像区域对应。</span>
+
+</div>
 
 </section>
 
@@ -121,11 +125,21 @@ hide:
 
 <p class="field-code">PAPER　/　2023</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [PaLM-E: An Embodied Multimodal Language Model ↗](https://arxiv.org/abs/2303.03378)
 
 **原文看哪里**　查找 Token embedding space，沿传感器输入、连续向量、与词嵌入交错的序列追踪数据流。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　要让语言模型根据房间里的实际情况安排下一步，需要同时输入指令和传感器观测。相机图像或连续状态估计无法直接当作普通词编号。
+2. **表示与假设**　PaLM-E 用对应的编码器把每种观测变成一串与词嵌入同宽的向量，插到文本向量之间。这样模型读指令时也能关注现场信息。
+3. **方法如何运作**　训练时让模型逐词预测目标文本。用它做机器人规划时，预测的文字可指定下一项技能，由低层控制器执行，再将新观测送回模型。
+4. **动手验证**　练习 · 保持“取出零食”不变，分别提供抽屉开着、关着的画面。检查第一项技能会不会随画面改变，再单独检查控制器是否成功执行。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>将两个视觉词元投到四维，与三个文本词元拼接。打乱图文配对后再查形状，解释为何语义可能已错位。</p></div>
 
@@ -135,6 +149,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Find Token embedding space. Trace sensor observations into continuous vectors interleaved with word embeddings.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　To plan in the current room, the language model needs both instructions and sensor readings. Images and continuous state estimates do not arrive as word IDs.
+2. **Representation**　PaLM-E encodes each observation as vectors with the width of word embeddings. Interleaving them with text embeddings lets the model attend to the scene while reading the request.
+3. **Method**　Training predicts target text one token at a time. In a robot planning setup, the text can name the next skill. A low-level controller executes it, and fresh observations inform the next prompt.
+4. **Check it**　Exercise. Keep “get the snack” fixed and show the drawer open or closed. Check whether the first skill changes with the image, then separately check whether the controller executes it successfully.
+
+</details>
 
 **Try**　Project two visual tokens to four dimensions and join three text tokens. Shuffle image–text pairings and explain why shapes still match.
 

@@ -22,7 +22,7 @@ hide:
 仿真动作曲线跟得漂亮，可能只是因为用了真实电机做不到的扭矩。
 </div>
 
-[范式论文 · 2019 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-locomotion-actuator-limits)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-locomotion-actuator-limits)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学例：请求扭矩[10,30,40,15] N·m，简化上限25 N·m，各样本等时长。
-2. 实际输出[10,25,25,15]，第2和第3样本限幅，比例2/4=50%。
-3. 跟踪变差可能来自执行边界，不应先断言策略缺少训练数据。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学例：请求扭矩[10,30,40,15] N·m，简化上限25 N·m，各样本等时长。<br><span class="step-why">区分策略请求和经过执行器限制后的输出。每个采样持续同样时间，才能用样本比例代表时间比例。</span>
+2. 实际输出[10,25,25,15]，第2和第3样本限幅，比例2/4=50%。<br><span class="step-why">逐项取请求值与 25 中较小的值。被截去的扭矩依次为 0、5、15、0 N·m，第三次偏差最大。</span>
+3. 跟踪变差可能来自执行边界，不应先断言策略缺少训练数据。<br><span class="step-why">先在时间轴上对齐限幅和跟踪误差。若两者同一时段出现，再改变仿真限幅做对照以检验原因。</span>
+
+</div>
 
 </section>
 
@@ -137,11 +141,21 @@ hide:
 
 <p class="field-code">PAPER　/　2019</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Learning agile and dynamic motor skills for legged robots ↗](https://arxiv.org/abs/1901.08652)
 
 **原文看哪里**　看 ANYmal 的执行器模型如何连接仿真训练与真机执行。对照策略给出的目标和真实关节响应。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　策略在仿真里能跑，换到真机会怎样？先把期望机身速度、关节状态与电机实际输出分开。
+2. **表示与假设**　真实执行器对命令有滞后。用关节误差与速度的历史去拟合力矩响应，让模拟器保留这段动态。
+3. **方法如何运作**　在带执行器模型的仿真中反复试动作，按速度跟踪和代价更新策略。部署时策略给出关节目标，实际驱动器产生力矩。
+4. **动手验证**　练习对同一速度指令画出两条仿真曲线，一条用理想执行器，一条用拟合模型。先比上升时间，再比稳态偏差。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>把同一关节的目标轨迹与实测轨迹对齐。区分响应滞后和力矩饱和各需要哪一列额外日志。</p></div>
 
@@ -151,6 +165,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Follow the ANYmal actuator model from simulation training to real execution. Compare policy targets with joint responses.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Can a simulated running policy transfer? Separate commanded body velocity, measured joint state and actual actuator output.
+2. **Representation**　Actuators respond with a lag. Fit torque response from histories of joint errors and velocities to capture that dynamic in simulation.
+3. **Method**　Train the policy in simulation with the actuator model using tracking rewards and costs. At deployment the policy supplies joint targets and the physical actuators produce torque.
+4. **Check it**　Exercise. Plot simulated responses to one command with ideal and learned actuators. Compare rise time first, then steady-state tracking error.
+
+</details>
 
 **Try**　Align target and measured joint traces. What additional log would distinguish lag from torque saturation?
 

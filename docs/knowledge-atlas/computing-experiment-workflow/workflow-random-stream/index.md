@@ -22,7 +22,7 @@ hide:
 相同 seed 后多调用一次随机数，后续场景就可能全部移位；seed 不是一张结果保证书。
 </div>
 
-[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-workflow-random-stream)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-workflow-random-stream)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学序列假定为 [0.2,0.8,0.4]，不是任何具体 seed 的实测输出。
-2. 程序 A 直接取前两项作目标，得到 [0.2,0.8]；程序 B 先取一项作日志示例。
-3. B 的目标变成 [0.8,0.4]；相同初始状态不能抵消调用次数变化。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学序列假定为 [0.2,0.8,0.4]，不是任何具体 seed 的实测输出。<br><span class="step-why">把随机数想成一串依次领取的号码，先标出读取指针在第一项，便于追踪每次调用。</span>
+2. 程序 A 直接取前两项作目标，得到 [0.2,0.8]；程序 B 先取一项作日志示例。<br><span class="step-why">A 把 0.2 留作第一个目标，B 却把它用于日志。两者分歧就发生在第一次领取之后。</span>
+3. B 的目标变成 [0.8,0.4]；相同初始状态不能抵消调用次数变化。<br><span class="step-why">日志已让指针移至第二项，所以 B 从 0.8 开始。把日志与任务分用独立随机流可避免这种干扰。</span>
+
+</div>
 
 </section>
 
@@ -121,11 +125,21 @@ hide:
 
 <p class="field-code">PAPER　/　2017</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Deep Reinforcement Learning that Matters ↗](https://arxiv.org/abs/1709.06560)
 
 **原文看哪里**　比较文中不同随机种子和超参数下的强化学习结果，区分训练波动和算法差异。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　两条强化学习曲线一高一低，差距可能来自算法、初始化或调参。比较前先固定环境版本、交互预算和回报定义。
+2. **表示与假设**　把一次独立训练视为一个样本，记录它的随机种子和超参数。一次训练产生的相邻检查点彼此相关，不能代替多次独立训练。
+3. **方法如何运作**　对每种配置重复训练，按相同交互步数对齐评估。先看同一算法各次运行的分散程度，再把这种波动与算法间差距比较。
+4. **动手验证**　练习　两组回报分别为 (10,10,10) 与 (1,1,28)。两组均值都是 10，若只展示最好的一次，结论会怎样改变？
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>先画出环境复位与策略采样共用一条随机序列的顺序。插入一次额外采样，标出哪次复位先受影响，再设计分开的随机流。</p></div>
 
@@ -135,6 +149,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Compare reinforcement learning results across random seeds and hyperparameters to distinguish run variation from algorithm differences.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Two reinforcement learning curves differ. The cause might be the algorithm, initialization or tuning. Fix the environment version, interaction budget and return definition first.
+2. **Representation**　Treat each independent training run as one sample and record its seed and hyperparameters. Adjacent checkpoints of one run are correlated and cannot replace independent runs.
+3. **Method**　Repeat training per configuration and align evaluations by environment steps. Inspect within-algorithm spread before comparing it with the difference between algorithms.
+4. **Check it**　Exercise. Returns (10,10,10) and (1,1,28) both average 10. How would a comparison based solely on the best run change the conclusion?
+
+</details>
 
 **Try**　Sketch a shared random stream for resets and policy sampling. Insert an extra draw, mark the first affected reset, then design separate streams.
 

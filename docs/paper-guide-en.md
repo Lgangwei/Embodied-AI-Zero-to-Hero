@@ -14,6 +14,8 @@ hide:
 
 Years refer to publication or first arXiv submission. A preprint date does not indicate acceptance. Exercises are course examples.
 
+[Explore the paper library ↗](https://github.com/Lgangwei/Embodied-AI-Paper-Analysis)
+
 <div class="paper-search" hidden data-locale="en"><input type="search" aria-label="Filter papers" placeholder="Find a concept or paper, e.g. SPIDER or OpenVLA"><button type="button">Clear</button><span role="status"></span></div>
 
 [L0 Orientation and tools](#papers-stage-0)　[L1 Mathematical models](#papers-stage-1)　[L2 Robot closed loop](#papers-stage-2)　[L3 Data and learning](#papers-stage-3)　[L4 Task intelligence](#papers-stage-4)　[L5 Evidence and deployment](#papers-stage-5)　[Practice and research](#papers-practice)
@@ -35,6 +37,16 @@ Years refer to publication or first arXiv submission. A preprint date does not i
 **2020** · [Array Programming with NumPy ↗](https://arxiv.org/abs/2006.10256)
 
 Follow Fig. 1a, b, e and f from array metadata through slicing, broadcasting and reduction.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A joint log has one row per instant and one column per joint. How can we remove each joint’s offset without losing time order?
+2. **Representation**　Shape records the length of each axis. Strides give the byte jump per index step, so a basic slice can reuse the data with different metadata.
+3. **Method**　Align the offset vector with the last axis. Broadcasting subtracts it from each row. Averaging over axis 0 then collapses time to one number per joint.
+4. **Check it**　Exercise. Subtract (1,2) from rows (2,5) and (4,9). The corrected rows are (1,3) and (3,7) and their column means are (2,5). What changes if you average each row instead?
+
+</details>
 
 **Scope**　The paper explains array operations. Joint order, time axes and depth units come from the dataset interface.
 
@@ -67,6 +79,16 @@ Follow Fig. 1a, b, e and f from array metadata through slicing, broadcasting and
 
 Trace reset, step, observation space and action space in the environment API example. Mark what goes in and what comes back.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A policy must run in several simulators. It needs to know what it observes, what commands are valid and when to start a new episode.
+2. **Representation**　Observation and action spaces describe shape, type and allowed values. Call reset for the initial observation and extra information, then pass the observation to the policy.
+3. **Method**　The policy proposes an action. A step advances the environment and returns the new observation, reward, termination, truncation and extra information. End the rollout on either flag and keep both for learning.
+4. **Check it**　Exercise. Compare reaching a goal with being cut off by an external step limit. Both require a reset, but the latter may still need a future value estimate from the final observation.
+
+</details>
+
 **Scope**　Spaces describe admissible data. Units, sampling period and actuator semantics depend on the environment.
 
 <details class="paper-prompts" markdown="block">
@@ -85,6 +107,16 @@ Trace reset, step, observation space and action space in the environment API exa
 **2022** · [Robot Operating System 2: Design, Architecture, and Uses In The Wild ↗](https://arxiv.org/abs/2211.07752)
 
 Trace a perception-to-decision message through the modular ROS 2 architecture and identify its producer and consumer.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A camera streams images to both a detector and a recorder. How can the components run independently and still interpret the same data?
+2. **Representation**　Represent components as nodes. Agree on a topic name and message type. The camera publishes images on the topic and each consumer subscribes, so the camera need not call them individually.
+3. **Method**　The commonly used DDS middleware discovers endpoints and checks quality-of-service compatibility. Once matched, received images trigger subscriber work whose callbacks still require scheduling.
+4. **Check it**　Exercise. Number simulated images and slow the recorder. Log the sequence and processing time at both subscribers. Gaps in received IDs and a growing processing backlog reveal different problems.
+
+</details>
 
 **Scope**　The field checks and configuration precedence are classroom choices. Check the actual node interface when deploying.
 
@@ -113,6 +145,16 @@ Trace a perception-to-decision message through the modular ROS 2 architecture an
 
 Read the reproducibility checklist and separate the information needed to rerun code, identify data and interpret results.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Could a second team reproduce a comparable result from a model ranking? First identify the row and metric supporting the claim.
+2. **Representation**　Trace the metric back to the dataset and split, preprocessing, configuration, training budget and evaluation protocol. Link each choice to the paper, code or logs.
+3. **Method**　The program combined a reproducibility checklist, a code submission policy and an independent replication challenge. The checklist flags omissions, code exposes implementation choices, and reruns reveal mismatches.
+4. **Check it**　Exercise. Give a peer only the records needed to recompute validation accuracy. If denominators differ, inspect filtering and sample IDs before comparing training methods.
+
+</details>
+
 **Scope**　The checklist supports disclosure. Hashes, record formats and numerical tolerances are implementation choices in this lesson.
 
 <details class="paper-prompts" markdown="block">
@@ -133,6 +175,16 @@ Read the reproducibility checklist and separate the information needed to rerun 
 **2017** · [Deep Reinforcement Learning that Matters ↗](https://arxiv.org/abs/1709.06560)
 
 Compare reinforcement learning results across random seeds and hyperparameters to distinguish run variation from algorithm differences.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Two reinforcement learning curves differ. The cause might be the algorithm, initialization or tuning. Fix the environment version, interaction budget and return definition first.
+2. **Representation**　Treat each independent training run as one sample and record its seed and hyperparameters. Adjacent checkpoints of one run are correlated and cannot replace independent runs.
+3. **Method**　Repeat training per configuration and align evaluations by environment steps. Inspect within-algorithm spread before comparing it with the difference between algorithms.
+4. **Check it**　Exercise. Returns (10,10,10) and (1,1,28) both average 10. How would a comparison based solely on the best run change the conclusion?
+
+</details>
 
 **Scope**　Variance on these tasks does not determine how many runs a different robot task requires.
 
@@ -167,6 +219,16 @@ Compare reinforcement learning results across random seeds and hyperparameters t
 
 Find the velocity map from joints to end effector and the force map back to the joints. Explain the transpose by equating instantaneous power.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A tool should move along one direction and exert force along a contact direction. The task uses tool coordinates while actuators receive joint torques, so both descriptions must be connected.
+2. **Representation**　At the current posture, the Jacobian J maps joint rates q̇ to tool velocity v = Jq̇. For a compatible task wrench F in the same frame, instantaneous power is Fᵀv.
+3. **Method**　Substitution gives FᵀJq̇ = (JᵀF)ᵀq̇, so the joint torque contribution is JᵀF. The full controller also uses task-space inertia and dynamics compensation to determine F.
+4. **Check it**　Exercise. With a 0.2 m moment arm, 1 rad/s joint speed and 5 N tangential force, tool power is 5 × 0.2 = 1 W. Joint power is also 1 N·m × 1 rad/s = 1 W.
+
+</details>
+
 **Scope**　The planar exercises isolate individual geometric relations. Full operational-space control also accounts for inertia and constraints.
 
 <details class="paper-prompts" markdown="block">
@@ -191,6 +253,16 @@ Find the velocity map from joints to end effector and the force map back to the 
 **1970** · [Singular Value Decomposition and Least Squares Solutions ↗](https://people.duke.edu/~hpgavin/SystemID/References/Golub%2BReinsch-NM-1970.pdf)
 
 Start with the SVD and follow the construction of the least-squares solution. Trace how each singular direction contributes to the answer.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Measurements give Ax ≈ b. Matrix A maps unknowns x to readings b. With measurement errors, the objective is to minimize the sum of squared prediction errors.
+2. **Representation**　Orthogonal reflections first reduce A to bidiagonal form. QR iterations recover the singular values. In A = UΣVᵀ, U and V give output and input directions, and Σ gives their gains.
+3. **Method**　Project b onto the columns of U, divide by each nonzero gain and transform back with V. Set unobservable zero-gain components to zero for the minimum-norm solution.
+4. **Check it**　Exercise. Gains 2 and 0.01 with readings (4,0.03) give (2,3). Adding 0.01 to the second reading changes the second solution component from 3 to 4.
+
+</details>
 
 **Scope**　Connecting linear residuals to task error requires a model. Numerical rank depends on scaling and tolerance.
 
@@ -221,6 +293,16 @@ Start with the SVD and follow the construction of the least-squares solution. Tr
 
 Follow the recursion for estimation-error covariance and its role in determining filter coefficients. Separate the state estimate from the uncertainty attached to it.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　An odometry prediction disagrees with a new position measurement. Given a linear model and process and measurement noise covariances, how should reliability affect fusion?
+2. **Representation**　Propagate the previous estimate through the motion model. Propagate its error covariance too and add process noise, keeping the prediction and its uncertainty separate.
+3. **Method**　For a direct scalar measurement with independent prediction error and measurement noise, let P and R be their variances. The gain K = P/(P+R) scales the measured-minus-predicted difference added to the prediction.
+4. **Check it**　Exercise. Predict 2 m, measure 3 m and use P = 4 m² and R = 1 m². Fusion gives 2.8 m with variance (1−K)P = 0.8 m². Swap the variances and see which estimate dominates.
+
+</details>
+
 **Scope**　The filtering derivation relies on system and noise models. Sample mean and variance alone cannot qualify a physical sensor.
 
 <details class="paper-prompts" markdown="block">
@@ -240,6 +322,16 @@ Follow the recursion for estimation-error covariance and its role in determining
 
 Track how range evidence updates one cell’s occupancy probability. Separate measurement likelihood from posterior occupancy.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A range sensor reports distance to an obstacle, while planning needs likely occupied locations. Given the sensor pose, divide the map into cells.
+2. **Representation**　Store an occupancy probability per cell. A sensor model generally favors free space before a hit, occupancy near the hit and little new information behind the occluding surface.
+3. **Method**　For one cell, compare how likely the reading is under occupied and free hypotheses. Multiply both priors by their respective likelihoods and normalize by the sum to obtain the posterior.
+4. **Check it**　Exercise. With equal priors and likelihoods 0.8 and 0.2 for occupied and free, occupancy becomes 0.4/(0.4+0.1) = 0.8. Keep unobserved cells at their prior values.
+
+</details>
+
 **Scope**　The fault-alarm example is a binary Bayesian exercise with its own sensor parameters.
 
 <details class="paper-prompts" markdown="block">
@@ -256,6 +348,16 @@ Track how range evidence updates one cell’s occupancy probability. Separate me
 **1927** · [Probable Inference, the Law of Succession, and Statistical Inference ↗](https://doi.org/10.1080/01621459.1927.10502953)
 
 Examine how the paper treats uncertainty in a binomial proportion. Ask which candidate probabilities are compatible with the counts and locate the interval endpoints.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A robot succeeds in 10 of 10 grasps. Does that establish perfect long-run success? Assume independent trials with common probability p and compute the observed fraction from n trials.
+2. **Representation**　Propose a candidate p and measure its distance from the observed proportion. The standard deviation under that candidate is √(p(1−p)/n), which varies with p.
+3. **Method**　For the usual two-sided 95% approximation, retain p if its distance from the observed fraction is at most 1.96 × √(p(1−p)/n). Squaring gives a quadratic in p whose roots are the Wilson limits.
+4. **Check it**　Exercise. With all successes the lower limit is n/(n+1.96²). It is about 0.72 for 10 trials and 0.96 for 100. The observed proportions match but interval widths differ.
+
+</details>
 
 **Scope**　Each independent episode contributes one binary outcome here. Consecutive video frames cannot substitute for independent trials.
 
@@ -282,6 +384,16 @@ Examine how the paper treats uncertainty in a binomial proportion. Ask which can
 
 Follow Algorithm 1 from gradients through first and second raw moments and bias correction to the parameter update. Locate the learning-rate multiplier.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Mini-batch gradients fluctuate and differ in scale across parameters. Adam keeps two running statistics per parameter to adapt the size of each update.
+2. **Representation**　The exponential moving average m of gradients tracks direction. The moving average v of squared gradients tracks magnitude. Decays β₁ and β₂ determine how much history each retains.
+3. **Method**　Both start at zero. Divide by 1−β₁ᵗ and 1−β₂ᵗ at step t for corrected values M and V. Subtract αM/(√V+ε) from the parameter, where α is the learning rate and ε guards against division by zero.
+4. **Check it**　Exercise. For first gradient 2 and decays 0.9 and 0.999, m = 0.2 and v = 0.004. Correcting gives 2 and 4. With negligible stabilizer the parameter decreases by approximately one learning rate.
+
+</details>
+
 **Scope**　Fixed-step gradient descent is the classroom baseline. Adam also uses gradient history to adapt updates per coordinate.
 
 <details class="paper-prompts" markdown="block">
@@ -298,6 +410,16 @@ Follow Algorithm 1 from gradients through first and second raw moments and bias 
 **2020** · [OSQP: An Operator Splitting Solver for Quadratic Programs ↗](https://web.stanford.edu/~boyd/papers/osqp.html)
 
 Start with the convex quadratic objective and linear constraints. Find the primal and dual stopping tests and the infeasibility checks.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Choose variables x close to a target while keeping linear combinations Ax between lower and upper bounds. The objective is convex quadratic, and the constraints may conflict.
+2. **Representation**　Introduce an auxiliary z for Ax. Separate the relation z = Ax from the componentwise bounds on z. The two quantities may disagree during iteration.
+3. **Method**　ADMM repeatedly solves a linear system, projects an auxiliary candidate onto its bounds and updates multipliers from disagreement. Primal and dual residuals check feasibility and stationarity respectively.
+4. **Check it**　Exercise. Minimize (x−3)² on [0,2] to obtain 2. Then impose x ≤ 2 and x ≥ 3 simultaneously and distinguish a certificate of infeasibility from hitting an iteration limit.
+
+</details>
 
 **Scope**　Solver status concerns the stated objective and constraints. Unmodelled requirements such as contact stability require separate checks.
 
@@ -317,6 +439,16 @@ Start with the convex quadratic objective and linear constraints. Find the prima
 **1970** · [Ridge Regression: Biased Estimation for Nonorthogonal Problems ↗](https://www.stat.cmu.edu/technometrics/70-79/VOL-12-01/v1201055.pdf)
 
 Inspect the positive diagonal shift in the normal equations and follow the ridge trace to see how sensitive the coefficients are to that shift.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Two sensors vary almost together, making their individual regression coefficients hard to identify. We want predictions that remain stable under small changes in the data.
+2. **Representation**　Collect centered, comparably scaled features in X and targets in y. If two columns nearly coincide, increasing one coefficient and decreasing the other barely changes predictions.
+3. **Method**　Ridge adds k times the squared coefficient norm to squared error, with k positive. This adds k to the diagonal of XᵀX in the normal equations. It stabilizes weak directions at the cost of bias.
+4. **Check it**　Exercise. A direction with eigenvalue 0.01 and projected right-hand side 0.02 gives coefficient 2. With k = 0.09 it becomes 0.2. Check held-out error for excessive shrinkage.
+
+</details>
 
 **Scope**　Shrinkage introduces bias. A scalar example illustrates the trade-off but cannot choose the best penalty for a new dataset.
 
@@ -343,6 +475,16 @@ Inspect the positive diagonal shift in the normal equations and follow the ridge
 
 Read the discussion of rounding, then the cancellation examples. Separate information lost before a subtraction from error exposed by that subtraction.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Subtract two close distance readings to obtain a small displacement. Floating-point storage has finite precision, so values may already be rounded before subtraction.
+2. **Representation**　Separate significant digits from the exponent. At fixed precision, adjacent representable values are generally farther apart at larger magnitudes.
+3. **Method**　Subtraction cancels common leading digits. Rounding errors tiny relative to the original readings can dominate the displacement, even when the subtraction itself is exact.
+4. **Check it**　Exercise. Simulate four significant decimal digits. Both 1.2344 and 1.2341 round to 1.234, producing zero instead of 0.0003. Repeat with five digits.
+
+</details>
+
 **Scope**　This is an authorized edited reprint. Actual rounding depends on precision, rounding mode and evaluation order.
 
 <details class="paper-prompts" markdown="block">
@@ -362,6 +504,16 @@ Read the discussion of rounding, then the cancellation examples. Separate inform
 
 Study how stiffness limits time steps in cloth simulation, then trace how implicit integration leads to a linear system for the next state.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Strong stretching forces can make large explicit steps unstable. Given cloth vertex positions, velocities, masses and a force model, how can we advance a longer step?
+2. **Representation**　Stack vertex positions and velocities into vectors. An implicit update evaluates forces at the next state, so the unknown velocity change also enters the force calculation.
+3. **Method**　Approximate force changes using position and velocity derivatives at the current state. Express the next position through velocity, collect a sparse linear system and solve for constrained velocity increments.
+4. **Check it**　Exercise. Pin one corner and compare vertex positions and amplitudes at the same simulated time for two step sizes. A stable large step may still damp motion more strongly.
+
+</details>
+
 **Scope**　The paper simulates cloth. This lesson uses scalar decay to compare integrators, with bounds specific to the chosen equation and scheme.
 
 <details class="paper-prompts" markdown="block">
@@ -378,6 +530,16 @@ Study how stiffness limits time steps in cloth simulation, then trace how implic
 **1986** · [Manipulator Inverse Kinematic Solutions Based on Vector Formulations and Damped Least-Squares Methods ↗](https://doi.org/10.1109/TSMC.1986.289285)
 
 Identify the trade-off between tracking error and joint solution magnitude. Follow the effect of damping along a direction with a small singular value.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Near full extension, a tiny tool correction can demand large joint changes. Given tool error e, first consider one small step around the current posture.
+2. **Representation**　Jacobian J locally maps a joint increment Δq to tool displacement. The difference between JΔq and e measures remaining error. Measure the size of Δq separately.
+3. **Method**　Minimize squared error plus λ² times the squared joint increment. On a singular direction of gain σ, the inverse factor becomes σ/(σ²+λ²) instead of 1/σ, limiting amplification.
+4. **Check it**　Exercise. With σ = 0.01, λ = 0.1 and directional error 0.02, inversion gives 2 while damping gives about 0.0198. Substitute into J to inspect the residual.
+
+</details>
 
 **Scope**　Damping reduces amplification near a singularity. Joint-rate limits and collision constraints still require explicit modelling.
 
@@ -403,6 +565,16 @@ Identify the trade-off between tracking error and joint solution magnitude. Foll
 **2018** · [A micro Lie theory for state estimation in robotics ↗](https://arxiv.org/abs/1812.01537)
 
 Start with SE(3) in Appendix D. Write a pose, its inverse, a composition and the action on a point, then draw the corresponding arrows between frames.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A camera sees a grasp point, but the controller needs base coordinates. Given camera-to-wrist and wrist-to-base poses, first record the direction of each transform.
+2. **Representation**　Write a rigid pose as T = (R,t). Rotation R aligns axes and translation t locates the source origin in the destination frame. Point p becomes Rp+t.
+3. **Method**　Apply camera-to-wrist first and wrist-to-base second. Expanding the nested expressions shows that the outer rotation acts on the inner translation too. Translations generally cannot simply be added.
+4. **Check it**　Exercise. Rotate wrist point (1,0,0) m by +90° about z and translate by (2,0,0) m to obtain (2,1,0) m. Subtract the translation and undo the rotation to recover the original point.
+
+</details>
 
 **Scope**　This course uses column vectors and reads T_AB as B to A. The planar example preserves the order of rotation and translation with fewer degrees of freedom.
 
@@ -434,6 +606,16 @@ Start with SE(3) in Appendix D. Write a pose, its inverse, a composition and the
 **2017** · [Quaternion kinematics for the error-state Kalman filter ↗](https://arxiv.org/abs/1711.02508)
 
 Read §2.3 on rotation matrices, §2.4.6 on double coverage and §2.7 on spherical interpolation. Compare matrix and quaternion representations of the same orientation.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Two successive orientations are unit quaternions. Even with no motion all four components can change sign, producing a spurious jump in component differences.
+2. **Representation**　Using scalar-first notation, a rotation θ about unit axis u is (cos(θ/2), u sin(θ/2)). Adding a full turn flips all components while leaving the spatial orientation unchanged.
+3. **Method**　For shortest-arc interpolation, compute the quaternion dot product. Negate the second quaternion if the dot product is negative, then interpolate on the unit sphere. Keep the pose fixed if aligned endpoints coincide.
+4. **Check it**　Exercise. Endpoints (1,0,0,0) and (−1,0,0,0) have dot product −1. Sign alignment makes them identical. Their unadjusted component average is zero and cannot represent a rotation.
+
+</details>
 
 **Scope**　Align component order, rotation direction and multiplication conventions first. Orientation interpolation describes geometry. Execution also requires angular-rate and torque checks.
 
@@ -476,6 +658,16 @@ Read §2.3 on rotation matrices, §2.4.6 on double coverage and §2.7 on spheric
 
 Follow the product of adjacent frame transforms. Locate where a revolute joint variable enters the end pose.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　How do joint angles determine tool position and orientation? Attach a local frame to each link and identify the base and tool ends of the chain.
+2. **Representation**　Under the classic DH convention, describe adjacent frames using joint angle θ, axial offset d, common-normal distance a and twist α. Revolute joints vary θ and prismatic joints vary d.
+3. **Method**　For each link, combine rotation about z, translation along z, translation along x and rotation about x in a homogeneous matrix. List matrices from base to tool. The rightmost acts first on a tool-frame column vector.
+4. **Check it**　Exercise. For two 1 m planar links with joint angles 90° and −90°, the first points up and the second has global angle 0°. The tip reaches (1,1) m.
+
+</details>
+
 **Scope**　Different frame assignments give different parameter tables. Align base and tool frames before comparing them.
 
 <details class="paper-prompts" markdown="block">
@@ -494,6 +686,16 @@ Follow the product of adjacent frame transforms. Locate where a revolute joint v
 **1985** · [Manipulability of Robotic Mechanisms ↗](https://doi.org/10.1177/027836498500400201)
 
 Trace how the Jacobian maps a unit ball of joint velocities into an end-effector velocity ellipsoid. Inspect its shortest axis.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Tool motion is easier in some directions than others, depending on posture. Fix a posture and bound the joint-rate vector’s norm by one.
+2. **Representation**　Allowed joint rates fill a unit ball. Applying the posture-dependent Jacobian J to each rate maps it to a tool velocity ellipsoid that can collapse to a lower-dimensional set.
+3. **Method**　The singular values of J give semiaxis lengths, and the shortest axis is the most restricted direction. With no more task dimensions than joints, their product √det(JJᵀ) scales the volume.
+4. **Check it**　Exercise. Semiaxes 2 and 0.5 have product 1, the same as two unit semiaxes. Compare shortest axes to reveal the directional difference hidden by this scalar.
+
+</details>
 
 **Scope**　Manipulability is local to a posture. Global reachability also depends on the chain and joint limits.
 
@@ -522,6 +724,16 @@ Trace how the Jacobian maps a unit ball of joint velocities into an end-effector
 
 Trace how actuator forces yield accelerations recursively and how distal inertia enters the calculation at a proximal joint.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Given an open chain’s configuration, velocities, joint efforts and link mass properties, predict the instantaneous joint accelerations.
+2. **Representation**　Sweep outward from the base for link motion and known velocity-dependent terms. Because distal links can move relative to each other, each joint sees an effective inertia shaped by downstream constraints.
+3. **Method**　Sweep inward, eliminating distal joint accelerations and passing effective inertia and force terms to each parent. Then sweep outward and recover each acceleration using its parent’s known acceleration.
+4. **Check it**　Exercise. Start with one revolute joint and no other torques. Inertia 0.5 kg·m² and torque 1 N·m give 2 rad/s². Add distal mass and inspect the change.
+
+</details>
+
 **Scope**　Computing accelerations and integrating them are separate tasks. Accurate accelerations still require a step-size check.
 
 <details class="paper-prompts" markdown="block">
@@ -541,6 +753,16 @@ Trace how actuator forces yield accelerations recursively and how distal inertia
 
 Read the discussions of reversibility and symplectic structure. Trace why energy error can remain bounded over long runs.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　For an undamped spring, ask whether the trajectory drifts over many periods. Start with unit mass and stiffness. Position q produces restoring force −q, and p denotes momentum.
+2. **Representation**　Split one step of length h into three substeps. Apply the force at the old position for half a step to obtain intermediate momentum pₕ = p − hq/2. Position is unchanged.
+3. **Method**　Drift for the full step to q′ = q + hpₕ. Apply the new force for the remaining half step, p′ = pₕ − hq′/2. The symmetric order allows a reversed step to undo the updates.
+4. **Check it**　Exercise. Start at q = 1, p = 0 with h = 0.1. The three results are −0.05, 0.995 and −0.09975. Step back with −0.1, then plot energy (q²+p²)/2 over many periods to distinguish oscillation from drift.
+
+</details>
+
 **Scope**　Long-run behavior depends on the system and step size. Friction, impacts and external controls change the energy balance.
 
 <details class="paper-prompts" markdown="block">
@@ -557,6 +779,16 @@ Read the discussions of reversibility and symplectic structure. Trace why energy
 **1980** · [On-Line Computational Scheme for Mechanical Manipulators ↗](https://doi.org/10.1115/1.3149599)
 
 Draw both Newton–Euler passes. Propagate motion from base to tip, then forces and moments back to the base.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A trajectory gives joint angles, rates and accelerations at one instant. To find the required torques, also supply link inertia parameters, gravity and external loads.
+2. **Representation**　Propagate angular velocities and accelerations outward from the base. Use each center-of-mass offset to obtain its linear acceleration. Each link reuses the previous link’s results.
+3. **Method**　Use Newton and Euler equations for each link’s required force and moment. Sweep inward, expressing distal loads in a common frame and about a common point. For a revolute joint, project moment onto its axis.
+4. **Check it**　Exercise. Hang 2 kg at a 0.3 m moment arm on a stationary horizontal massless link. With gravitational acceleration 9.8 m/s², the supporting torque magnitude is 2×9.8×0.3 = 5.88 N·m.
+
+</details>
 
 **Scope**　The calculated joint torque is a model requirement. Sustained output at the current motor speed needs independent verification.
 
@@ -583,6 +815,16 @@ Draw both Newton–Euler passes. Propagate motion from base to tip, then forces 
 
 Trace the planar complementarity constraints. Identify gap, normal load and tangential friction components, then follow how the solver selects contact modes.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A pushing trajectory may have unknown contact and release times. Given geometry, initial state and a goal, allow the optimizer to choose actions and contact states together.
+2. **Representation**　Discretize time and assign states, controls and candidate contact forces at each step. Let g denote surface separation and f compressive normal force. Both must be nonnegative.
+3. **Method**　Enforce complementarity gf = 0 to rule out force across a gap. Include friction conditions and discrete dynamics in the nonlinear optimization. At zero separation, motion and force balance still determine the load.
+4. **Check it**　Exercise. A 2 mm gap with 3 N normal force violates complementarity. Zero gap and zero force allow unloaded touching. Check the gap, force and product separately.
+
+</details>
+
 **Scope**　The rigid-contact assumptions leave soft-pad deformation, patch area and torsional friction to separate models.
 
 <details class="paper-prompts" markdown="block">
@@ -603,6 +845,16 @@ Trace the planar complementarity constraints. Identify gap, normal load and tang
 **2017** · [Dex-Net 2.0: Deep Learning to Plan Robust Grasps with Synthetic Point Clouds and Analytic Grasp Metrics ↗](https://arxiv.org/abs/1703.09312)
 
 Compare synthetic grasp-quality labels with Figure 5. Does the physical gripper retain the object after lifting, transport and shaking?
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Choose a parallel-jaw grasp from a depth image. Physical trial collection is expensive, so generate training examples from known 3D object models.
+2. **Representation**　Sample object poses, camera views and candidate grasps, then render noisy depth images. Analytic grasp metrics based on contact geometry under uncertainty provide training labels.
+3. **Method**　Align a local depth crop with each candidate’s center and orientation. Feed it and grasp depth to a grasp-quality network. Train against the labels, then score feasible candidates using measured depth at deployment.
+4. **Check it**　Exercise. Fix the object and rotate a candidate. Record the aligned crop, score and simulated outcome. Count high-score failures and low-score successes separately to probe the gap between labels and execution.
+
+</details>
 
 **Scope**　The study uses a parallel-jaw gripper. A multifinger hand also needs checks on contact locations, load sharing and joint limits.
 
@@ -629,6 +881,16 @@ Compare synthetic grasp-quality labels with Figure 5. Does the physical gripper 
 
 Study the low-ratio design trade-off. Relate transmission ratio to output torque, reflected inertia, heating and backdrivability.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　At touchdown, a leg should regulate force quickly while limiting impact. The design trades motor torque, gear reduction and inertia felt at the foot.
+2. **Representation**　Define reduction N as motor speed divided by joint speed. An ideal transmission multiplies torque by N. Expressing rotor kinetic energy at the joint instead multiplies rotor inertia by N².
+3. **Method**　Pair a high-torque-density motor with modest reduction to limit reflected inertia. Estimate motor torque from current and relate it to foot force through transmission and leg geometry, accounting for friction and dynamic errors.
+4. **Check it**　Exercise. Reducing the ratio from 10 to 5 with the same rotor quarters reflected inertia. Maintaining ideal joint torque doubles required motor torque. Examine how that affects heating.
+
+</details>
+
 **Scope**　A leg has a particular speed and load envelope. Finger actuators also face packaging, friction and duty-cycle constraints.
 
 <details class="paper-prompts" markdown="block">
@@ -647,6 +909,16 @@ Study the low-ratio design trade-off. Relate transmission ratio to output torque
 **2013** · [Decoupled torque control of tendon-driven fingers with tension management ↗](https://doi.org/10.1177/0278364912468302)
 
 Compare tendon-space and joint-space control on Robonaut 2. Locate each tendon’s limits in the tension allocation step.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Several tendons drive a finger. They pull in only one direction, and multiple tension patterns may produce the same joint torque. Track torque while preventing slack or excessive tension.
+2. **Representation**　Signed moment arms encode the direction and leverage of each tendon. Multiply each tension by its arm and sum these contributions to obtain net torque at the joint.
+3. **Method**　Allocate tensions for the target torque, then adjust preload in a redundant direction that preserves net torque to satisfy feasible tension bounds. Actuator feedback allows checks of coupling and tension tracking.
+4. **Check it**　Exercise. Opposing moment arms are +0.01 m and −0.01 m, and target torque is 0.04 N·m. Both (4,0) N and (6,2) N work mechanically. Only the second meets a 2 N minimum on each tendon.
+
+</details>
 
 **Scope**　The paper studies multiple tendons. A single-tendon exercise shows coupling but lacks the allocation freedom of a redundant drive.
 
@@ -675,6 +947,16 @@ Compare tendon-space and joint-space control on Robonaut 2. Locate each tendon�
 
 Read the disparity-to-depth geometry, then compare plane-fit residuals, predicted random error and depth resolution in Figure 10.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Why does a flat wall look thicker in a distant point cloud? The original Kinect measures how far projected infrared speckles shift from a reference pattern.
+2. **Representation**　Call the shift disparity d and the axial depth Z. Calibration supplies the constants a and b in the relation 1/Z = a·d + b.
+3. **Method**　Differentiating gives a sensitivity magnitude of |a|Z². The same small disparity fluctuation creates a larger depth fluctuation farther away.
+4. **Check it**　Example · Doubling depth at fixed disparity noise predicts roughly four times the depth standard deviation. In Fig. 10 distinguish the spread of plane residuals from the spacing of depth levels.
+
+</details>
+
 **Scope**　The measurements concern a particular Kinect. Recheck the error-versus-distance curve for a different depth camera.
 
 <details class="paper-prompts" markdown="block">
@@ -696,6 +978,16 @@ Read the disparity-to-depth geometry, then compare plane-fit residuals, predicte
 
 Read the sampling theorem for band-limited signals. Match the highest frequency to the spacing between samples.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A sensor reports once every T seconds. Can we recover the waveform between samples? Assume the continuous signal has no frequency components above B hertz.
+2. **Representation**　The sampling rate is 1/T. Uniform sampling repeats the spectrum at that spacing, and each copy extends B hertz on either side of its center.
+3. **Method**　Choosing a rate above 2B separates the copies. An ideal low-pass filter can recover the central copy. Overlapping components become ambiguous after sampling.
+4. **Check it**　Example · Sample zero-phase 4 Hz and 6 Hz cosines at t = n/10 seconds. Identical values at every integer n demonstrate aliasing.
+
+</details>
+
 **Scope**　Band limitation and uniform sampling matter. Real sensors also introduce exposure effects, timing jitter and filtering delay.
 
 <details class="paper-prompts" markdown="block">
@@ -713,6 +1005,16 @@ Read the sampling theorem for band-limited signals. Match the highest frequency 
 
 Follow the classification branch in Figure 2. Trace the shared network applied to each point and the maximum taken across points per channel. Where does row order disappear?
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Reordering a point cloud should preserve its object class. Start with N rows, each containing one point’s X, Y and Z coordinates.
+2. **Representation**　On the classification branch the same learned weights map each point to a feature row. Permuting points permutes these rows.
+3. **Method**　Take the maximum over points in each column. The classifier reads the resulting fixed-length vector. Different points can supply different maxima.
+4. **Check it**　Example · Rows (2,5) and (4,1) pool to (4,5). Recompute after swapping rows, then after removing the original second point. Compare the two changes.
+
+</details>
+
 **Scope**　Shuffling preserves all sampled positions. Removing points changes the available evidence. Permutation invariance alone gives no guarantee of recovering hidden surfaces.
 
 <details class="paper-prompts" markdown="block">
@@ -729,6 +1031,16 @@ Follow the classification branch in Figure 2. Trace the shared network applied t
 **2018** · [MeshCNN: A Network with an Edge ↗](https://arxiv.org/abs/1809.05910)
 
 Start at one interior edge. Find its two incident triangles and their four other edges. Trace how convolution uses that neighborhood and how edge-collapse pooling changes connectivity.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A triangle mesh stores which vertices form faces. MeshCNN centers its calculation on an interior edge. Its two incident triangles supply two other edges each.
+2. **Representation**　Describe the center edge by its dihedral angle, two opposite angles and two edge-length-to-height ratios. The four ordered neighbors still admit two starting choices.
+3. **Method**　Pair neighbors two positions apart. Their sums and absolute differences enter the convolution. Pooling uses learned feature magnitudes to select valid edge collapses and updates connectivity.
+4. **Check it**　Example · Assign one channel the values 1, 2, 4 and 8. Start two positions later and verify that the sums remain 5 and 10 and the absolute differences remain 3 and 6.
+
+</details>
 
 **Scope**　MeshCNN learns features from an existing triangle mesh. Inferring hidden surfaces from one depth frame, filling holes and choosing connectivity belong to reconstruction.
 
@@ -755,6 +1067,16 @@ Start at one interior edge. Find its two incident triangles and their four other
 
 Trace how homographies of a planar target initialize intrinsics, then identify the image residuals used in nonlinear refinement.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　How can a flat checkerboard reveal focal lengths and the principal point? Use known corner coordinates on the board and take images at different tilts.
+2. **Representation**　Match corners to pixels and fit a planar mapping H for each image. After undoing camera intrinsics, the first two columns represent board axes with equal scale and perpendicular directions.
+3. **Method**　Combine equal-length and orthogonality constraints to initialize shared intrinsics and per-view poses. Include radial distortion and jointly refine the parameters against observed pixels.
+4. **Check it**　Exercise · Hold out a tilted image, fix the calibrated intrinsics and estimate its board pose. Compare central and peripheral pixel residuals for a systematic edge pattern.
+
+</details>
+
 **Scope**　Reprojection error depends on target geometry and sampled views. Check metric scale against a separate known length.
 
 <details class="paper-prompts" markdown="block">
@@ -773,6 +1095,16 @@ Trace how homographies of a planar target initialize intrinsics, then identify t
 **2013** · [Unified temporal and spatial calibration for multi-sensor systems ↗](https://doi.org/10.1109/IROS.2013.6696514)
 
 Compare sequential and joint estimation of time offsets and extrinsics. Trace how a continuous-time trajectory connects measurements stamped at different times.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Two sensors share a rigid mount but may have different clock offsets. During a turn, both mounting angle and sample time can cause disagreement.
+2. **Representation**　Represent the platform pose as a continuous-time spline. Fix one clock as the reference and evaluate the other stream at t + Δt, where Δt is the unknown offset.
+3. **Method**　Compose the platform pose with the rigid sensor transform to predict measurements. Fit the trajectory, extrinsics and clock offset jointly against the sensor residuals.
+4. **Check it**　Example · At 90°/s a 10 ms delay adds 0.9°. Double the turning rate. The timing effect doubles while a fixed mounting angle stays constant.
+
+</details>
 
 **Scope**　Joint estimation still requires informative motion. At rest, changing the time offset may leave predictions identical.
 
@@ -801,6 +1133,16 @@ Compare sequential and joint estimation of time offsets and extrinsics. Trace ho
 
 Follow state transition into the error-covariance recursion, then trace how covariance sets the filter coefficients in a scalar update.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　An odometry prediction disagrees with a new position measurement. Given a linear model and process and measurement noise covariances, how should reliability affect fusion?
+2. **Representation**　Propagate the previous estimate through the motion model. Propagate its error covariance too and add process noise, keeping the prediction and its uncertainty separate.
+3. **Method**　For a direct scalar measurement with independent prediction error and measurement noise, let P and R be their variances. The gain K = P/(P+R) scales the measured-minus-predicted difference added to the prediction.
+4. **Check it**　Exercise. Predict 2 m, measure 3 m and use P = 4 m² and R = 1 m². Fusion gives 2.8 m with variance (1−K)P = 0.8 m². Swap the variances and see which estimate dominates.
+
+</details>
+
 **Scope**　Optimality relies on the linear model and noise assumptions. Calibration bias and unmodeled correlations affect the interpretation of weights.
 
 <details class="paper-prompts" markdown="block">
@@ -821,6 +1163,16 @@ Follow state transition into the error-covariance recursion, then trace how cova
 **1964** · [Observing the State of a Linear System ↗](https://doi.org/10.1109/TME.1964.4323124)
 
 Follow how the observer combines known inputs with measured outputs to reconstruct remaining states. Separate measured from inferred variables.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A motor receives a known input, but the encoder measures only angle. Can the angle history distinguish two different starting speeds?
+2. **Representation**　Collect angle and speed into a state x. Matrix A describes its evolution, B maps input u into that evolution, and C selects the measured output y.
+3. **Method**　In a full-order illustration, predict with the model and add L times the measured-minus-predicted angle to the state derivative. Choose L so that A − LC is stable and initial errors decay.
+4. **Check it**　Exercise · Run the observer on one noiseless angle trace from zero and nonzero initial speeds. Plot the gap between the two speed estimates and check whether it decays.
+
+</details>
 
 **Scope**　Recoverability depends on the dynamics and measurement equation. Repeating a measurement at the same instant adds no motion information.
 
@@ -847,6 +1199,16 @@ Follow how the observer combines known inputs with measured outputs to reconstru
 
 Use this review to separate proportional, integral and derivative action. Draw reference and feedback paths and mark which signal is differentiated.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Let r be a cart’s target position and y its measured position. With only proportional feedback on e = r − y, a constant disturbance can require a persistent error to counteract it.
+2. **Representation**　Proportional action uses current error, integral action accumulates it, and derivative action responds to a rate of change. Plot the three signals separately before adding them.
+3. **Method**　In a derivative-on-measurement design, multiply the negative rate of y by the derivative gain and add it to the other terms. A setpoint step then produces no direct derivative kick.
+4. **Check it**　Example · Step the target from 0 to 1 while the measurement stays at 0. The sampled error changes by 1 and the measurement changes by 0. Compare the two derivative inputs.
+
+</details>
+
 **Scope**　The lesson uses a scalar discrete model. The plant, sampling interval and delay affect oscillation and stability limits.
 
 <details class="paper-prompts" markdown="block">
@@ -866,6 +1228,16 @@ Use this review to separate proportional, integral and derivative action. Draw r
 
 Align controller output and integral-state traces. Identify periods when the actuator saturates while the integral state continues growing.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　An actuator can deliver less than the controller requests. Persistent tracking error builds up in the integrator and can keep requesting acceleration when deceleration is needed.
+2. **Representation**　Plot the requested signal v, the limited output u and the integral term I. The difference u − v is zero without clipping and negative above the upper limit.
+3. **Method**　Back-calculation adds (u − v)/T to the rate of I. The tracking time constant T scales a correction opposing the excess demand, reducing unwanted accumulation.
+4. **Check it**　Example · With v = 12, u = 8 and T = 2 s, the correction is −2 units/s. An original integral rate of 3 units/s still leaves 1 unit/s of growth.
+
+</details>
+
 **Scope**　A PD controller can saturate without the delayed recovery caused by integral accumulation.
 
 <details class="paper-prompts" markdown="block">
@@ -882,6 +1254,16 @@ Align controller output and integral-state traces. Identify periods when the act
 **1985** · [Time-Optimal Control of Robotic Manipulators Along Specified Paths ↗](https://doi.org/10.1177/027836498500400301)
 
 Fix the geometric path and inspect how actuator torque limits constrain switching between acceleration and deceleration.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A manipulator must follow a fixed curve with given endpoint speeds and joint torque limits. How fast should it travel at each point to finish as early as the constraints allow?
+2. **Representation**　Write the joint angles as q(s), with scalar s marking path progress. Differentiating gives joint velocity as the path tangent times progress speed. Acceleration includes a curvature term.
+3. **Method**　At each progress and speed, insert the dynamics into the torque bounds and intersect the allowable accelerations. Integrate maximum acceleration forward and braking backward. Check intersections and velocity boundaries.
+4. **Check it**　Example · For a simplified 1 m path, start and finish at rest with acceleration and braking magnitudes of 1 m/s². The two curves meet halfway at 1 m/s.
+
+</details>
 
 **Scope**　The time-scaling exercise compares durations. A time-optimality claim requires dynamics, constraints and boundary conditions.
 
@@ -908,6 +1290,16 @@ Fix the geometric path and inspect how actuator torque limits constrain switchin
 
 Draw hand and object as coupled systems. Distinguish impedance from admittance by tracing the force and motion input-output directions.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A robot hand and a door exchange forces at contact. Changing hinge resistance changes hand motion, so their coupled dynamics matter.
+2. **Representation**　Choose a positive direction. Impedance maps imposed motion to force response, while admittance maps applied force to motion response. Label the input and output arrows.
+3. **Method**　Illustrate a target relation with a virtual mass, damper and spring. External force equals mass times deviation acceleration plus damping times deviation velocity plus stiffness times displacement from equilibrium.
+4. **Check it**　Example · At rest the first two terms vanish. With stiffness 200 N/m and force 2 N, displacement is 0.01 m. Halve stiffness at fixed force and recompute.
+
+</details>
+
 **Scope**　A linear spring and damper capture a local relation. Contact transitions, latency and force saturation change the closed loop.
 
 <details class="paper-prompts" markdown="block">
@@ -926,6 +1318,16 @@ Draw hand and object as coupled systems. Distinguish impedance from admittance b
 **1981** · [Hybrid Position/Force Control of Manipulators ↗](https://doi.org/10.1115/1.3139652)
 
 Use the constraint frame to separate constrained and free directions. Trace wrist-force feedback and joint-position feedback through their respective loops.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A pen should follow a line along a plane while maintaining normal contact force. A rigid position target beneath the surface would conflict with contact.
+2. **Representation**　Align the task frame with the contact surface. A selection matrix marks position-controlled axes, and its complement selects force-controlled directions.
+3. **Method**　Compute tip position from joint readings and contact force from the wrist sensor. Express both in the task frame, select the relevant errors and combine the two controllers’ contributions into joint commands.
+4. **Check it**　Exercise · Take X and Y tangent to a table and Z normal to it. Tilt the table, draw the new normal and explain the tangential component of a force along world Z.
+
+</details>
 
 **Scope**　The split depends on contact geometry. A rotated surface changes the frame and the projections.
 
@@ -954,6 +1356,16 @@ Use the constraint frame to separate constrained and free directions. Trace wris
 
 Trace a sensor-to-control callback chain. Mark execution, waiting and scheduling budgets to separate a single callback’s runtime from chain response time.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A sensor message triggers perception, planning and control callbacks. Even short callbacks can produce a slow chain when they queue or wait for processor time.
+2. **Representation**　List each callback’s execution demand, arrival pattern and processor reservation. A reservation provides a computation budget per period, and exhausting it can introduce waiting.
+3. **Method**　Group consecutive callbacks sharing a reservation into subchains. Bound responses using available service and scheduling interference. Iterate because upstream completion affects downstream arrival jitter, then combine the bounds.
+4. **Check it**　Example · Trigger at 0 ms, finish the first stage at 2 ms, then run the second from 7 to 10 ms. The two stages use 5 ms of execution in 10 ms elapsed. This is one observation.
+
+</details>
+
 **Scope**　The analysis assumes a particular ROS 2 release and scheduling model. Other executors and schedulers require fresh assumptions.
 
 <details class="paper-prompts" markdown="block">
@@ -970,6 +1382,16 @@ Trace a sensor-to-control callback chain. Mark execution, waiting and scheduling
 **2014** · [Real-Time Reachability for Verified Simplex Design ↗](https://doi.org/10.1109/RTSS.2014.21)
 
 Draw the high-performance controller, supervisor and fallback controller. Trace how reachability analysis informs switching.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Can an advanced controller run for one more period while leaving a valid fallback? Start in a state from which the verified controller can recover.
+2. **Representation**　Offline, establish a region in which the fallback maintains the constraints. Online, enclose the states reachable from the current condition over the next time interval.
+3. **Method**　Check for possible violations during the proposed interval. From its endpoint set, check that fallback can stay within limits and reach the verified region. If the check is inconclusive, hand over earlier.
+4. **Check it**　Exercise · Draw two simulated trajectories at the same position with different velocities. Compare their reachable sets with the constraint boundary over time to see what a position-only test misses.
+
+</details>
 
 **Scope**　A timeout checks freshness. The classroom state diagram has no reachability verification of the kind used in this paper.
 
@@ -989,6 +1411,16 @@ Draw the high-performance controller, supervisor and fallback controller. Trace 
 **2017** · [Implementing speed and separation monitoring in collaborative robot workcells ↗](https://doi.org/10.1016/j.rcim.2016.08.001)
 
 Separate reaction and braking contributions to protective separation. Identify the terms for human motion and measurement uncertainty.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　When a person approaches a moving robot, time elapses between sensing and a complete stop. The paper separates the contributions to closing distance during that interval.
+2. **Representation**　Mark detection, braking onset and standstill on a timeline. The person may move throughout, while the robot follows different speed profiles before and during braking.
+3. **Method**　Accumulate human approach, robot travel during response and robot braking distance. Include intrusion allowance and both position uncertainties. Stopping behavior can vary with speed and payload.
+4. **Check it**　Exercise · Move braking onset later on an offline trace and mark which distance terms grow. This illustration cannot establish a protective distance for a real workcell.
+
+</details>
 
 **Scope**　The scalar constant-deceleration exercise describes only robot displacement. It cannot set hardware safety distances or establish compliance.
 
@@ -1015,6 +1447,16 @@ Separate reaction and braking contributions to protective separation. Identify t
 
 Trace model compilation and recursive multijoint dynamics. Label the body hierarchy, generalized coordinates and dynamic parameters on one diagram.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Given joint positions, velocities and actuator inputs, where will the arm be next? Start with the link hierarchy and the motion allowed at each joint.
+2. **Representation**　The compiler turns bodies, joints, inertia parameters and geometry into arrays. Generalized coordinates encode the configuration through motion variables such as joint angles.
+3. **Method**　Propagate link poses from the root to the tip. Solve the dynamics using inertia and applied forces, accounting for constraints during contact. Integrate to update velocity and configuration.
+4. **Check it**　Exercise · Hold the second angle of a two-link arm fixed and vary the first. Check the tip coordinates, then separate fixed model parameters from changing state variables.
+
+</details>
+
 **Scope**　The paper describes the engine design. URDF and MJCF fields and defaults depend on the software version.
 
 <details class="paper-prompts" markdown="block">
@@ -1033,6 +1475,16 @@ Trace model compilation and recursive multijoint dynamics. Label the body hierar
 **2017** · [Yale-CMU-Berkeley dataset for robotic manipulation research ↗](https://doi.org/10.1177/0278364917700714)
 
 Choose a YCB object. Trace the geometry retained from physical object through images, 3D model and URDF generation tools.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Two labs can both report grasping a mug while using different handles and rim sizes. YCB identifies physical objects and links their images, depth observations and models.
+2. **Representation**　Choose an object ID and follow one surface across views. Depth and calibration yield visible 3D points. Express the views in a common frame to combine them.
+3. **Method**　Reconstruct a triangle mesh from multiple views and add texture. On simulator import, reference visual and collision geometries in a robot description file and check units and local origins.
+4. **Check it**　Exercise · Overlay the YCB mug mesh outline on a matching photo. If the collision model fills the handle opening, identify a through-handle grasp that would falsely register a collision.
+
+</details>
 
 **Scope**　An appearance model supports recognition. Contact simulation also needs checks on collision geometry, units and inertia.
 
@@ -1061,6 +1513,16 @@ Choose a YCB object. Trace the geometry retained from physical object through im
 
 Compare speed and consistency across time steps. Contrast error sources in free motion with those in grasping contact.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Changing a physics engine’s time step affects both cost and error. Fix a task, model and initial state, then vary the step size for each engine.
+2. **Representation**　Each engine first produces its own fine-step reference trajectory. Select several states along it and launch short, coarser simulations from those same states.
+3. **Method**　Compare each short segment’s final state with the reference at the same physical time and average the discrepancies. Restarts limit error propagation. Plot consistency error against speed.
+4. **Check it**　Exercise · At a fixed error budget, read off speeds on the free-motion and grasping curves. Check whether rankings change and explain why physical fidelity still needs measurements.
+
+</details>
+
 **Scope**　Agreement as the time step shrinks addresses numerical convergence. Physical accuracy needs independent measurements.
 
 <details class="paper-prompts" markdown="block">
@@ -1079,6 +1541,16 @@ Compare speed and consistency across time steps. Contrast error sources in free 
 **2020** · [robosuite: A Modular Simulation Framework and Benchmark for Robot Learning ↗](https://arxiv.org/abs/2009.12293)
 
 Trace a policy decision through the environment, controller and sensor modules. Mark when the action is written and the observation is returned.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　How does a request to move right become simulated gripper motion? Choose an arm, gripper, workspace and task, then specify the policy’s action interface.
+2. **Representation**　For an end-effector pose controller, the policy predicts a pose change from images or robot state. The controller builds a target from that change and the current pose, then translates tracking error into joint commands.
+3. **Method**　One policy action can span several physics steps. Simulation advances robot and object states. The environment returns sensor observations and computes the task reward.
+4. **Check it**　Example · A 50 ms policy period spans 25 physics steps at 2 ms each. Log gripper height before and after an upward command to check the displacement sign.
+
+</details>
 
 **Scope**　The preprint first appeared in 2020. Record the revision, observation settings, control rate and physics step for replication.
 
@@ -1115,6 +1587,16 @@ Trace a policy decision through the environment, controller and sensor modules. 
 
 Compare the PickCube and StackCube definitions. One gives a target position and the other asks for stacking. List the observations needed to judge each task.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Both PickCube and StackCube require picking up a cube. PickCube supplies a 3D goal. StackCube requires inferring the placement goal from another cube.
+2. **Representation**　Express the moving cube and target in one frame. For two equal axis-aligned cubes stacked upright, align their horizontal centers and offset their vertical centers by one side length.
+3. **Method**　Decompose the task into approach, grasp, transport and release. Track the object relative to the goal and check support after release to distinguish a stable stack from a gripper-held pose.
+4. **Check it**　Example · With a base center at 2 cm and two 4 cm cubes, the upper center belongs at 6 cm. Shift the base sideways by 3 cm and compare which task’s goal moves.
+
+</details>
+
 **Scope**　Define pose error, speed limits and hold time separately. The consecutive-step rule belongs to the exercise.
 
 <details class="paper-prompts" markdown="block">
@@ -1134,6 +1616,16 @@ Compare the PickCube and StackCube definitions. One gives a target position and 
 
 In the puck-pushing study, sort the randomized parameters into robot links, object properties and control-loop settings.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　The same push can leave a puck in different places depending on friction. The policy observes state and goal, while the real dynamics parameters may be hidden at deployment.
+2. **Representation**　Randomize arm and puck dynamics and control-loop conditions in simulation. Similar actions now lead to different outcomes, exposing the policy to a family of environments.
+3. **Method**　A recurrent network compresses past states and actions into memory. Goal-reaching returns guide policy training. At inference, previous displacement can inform the next push.
+4. **Check it**　Exercise · Start two simulations with different friction from the same state. Measure sliding distance after an identical push, then compare the next action with memory retained or reset.
+
+</details>
+
 **Scope**　The transfer experiment concerns a specific pushing setup. A dexterous hand needs its own measured ranges.
 
 <details class="paper-prompts" markdown="block">
@@ -1150,6 +1642,16 @@ In the puck-pushing study, sort the randomized parameters into robot links, obje
 **2017** · [Deep Reinforcement Learning that Matters ↗](https://arxiv.org/abs/1709.06560)
 
 Read Random Seeds and Trials. Compare learning curves from different seed groups with identical hyperparameters.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Two reinforcement learning curves differ. The cause might be the algorithm, initialization or tuning. Fix the environment version, interaction budget and return definition first.
+2. **Representation**　Treat each independent training run as one sample and record its seed and hyperparameters. Adjacent checkpoints of one run are correlated and cannot replace independent runs.
+3. **Method**　Repeat training per configuration and align evaluations by environment steps. Inspect within-algorithm spread before comparing it with the difference between algorithms.
+4. **Check it**　Exercise. Returns (10,10,10) and (1,1,28) both average 10. How would a comparison based solely on the best run change the conclusion?
+
+</details>
 
 **Scope**　Seed variation estimates run-to-run spread. A fixed seed alone cannot freeze the full software and hardware stack.
 
@@ -1176,6 +1678,16 @@ Read Random Seeds and Trials. Compare learning curves from different seed groups
 
 Read the Step schema. Trace the observation, action, reward and next observation across adjacent records, then compare is_last and is_terminal.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Treat an interaction as an episode. If the observation after the final action is lost, the last transition lacks its destination.
+2. **Representation**　In the RLDS storage convention, row t holds the current observation, the action taken there, its resulting reward and the discount field. Row t + 1 carries the next observation.
+3. **Method**　Pair adjacent rows within an episode. The is_last flag marks the recording boundary, where only the observation and related metadata are defined. The is_terminal flag identifies environmental termination.
+4. **Check it**　Example · Three observations A, B and C give only A to B and B to C. If C ends a recording due to timeout, inspect its terminal flag before estimating continuing value.
+
+</details>
+
 **Scope**　A final observation can be valid while its action is undefined. Check the exporter’s reward alignment separately.
 
 <details class="paper-prompts" markdown="block">
@@ -1192,6 +1704,16 @@ Read the Step schema. Trace the observation, action, reward and next observation
 **2024** · [Universal Manipulation Interface: In-The-Wild Robot Teaching Without In-The-Wild Robots ↗](https://arxiv.org/abs/2402.10329)
 
 Compare PD1.1, PD1.2 and Figure 5. Trace how streams are aligned to a common observation time and how actuation delay affects the action sequence.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A handheld gripper demonstration pairs images with actions in time. At deployment, camera, arm and gripper delays mean the latest arrivals can describe different physical moments.
+2. **Representation**　Measure observation delays and use the image capture time as a reference. Interpolate neighboring arm and gripper state samples to reconstruct inputs for that instant.
+3. **Method**　Predict an action sequence with target times. Send commands early according to each actuator’s delay, skipping targets that can no longer be reached on time.
+4. **Check it**　Example · Targets are due at 100, 150 and 200 ms. Inference ends at 130 ms and execution adds 30 ms. The earliest effect is at 160 ms, leaving 200 ms as the first usable target.
+
+</details>
 
 **Scope**　Recorded logs allow look-ahead. An online decision can only use measurements already received.
 
@@ -1211,6 +1733,16 @@ Compare PD1.1, PD1.2 and Figure 5. Trace how streams are aligned to a common obs
 **2017** · [Time Limits in Reinforcement Learning ↗](https://arxiv.org/abs/1712.00378)
 
 Compare a finite-horizon task with a continuing task reset for sampling. Trace the continuation value on each final transition.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Two traces stop at step 100. One task lasts exactly 100 steps, while the other collector simply resets every 100 steps. Their final positions can have different futures.
+2. **Representation**　In a finite-horizon task, remaining time can change the best decision, so include it in state. For a continuing task, preserve the final observation before an artificial reset.
+3. **Method**　At actual termination the last target is the immediate reward. At truncation add the discount factor γ times the estimated value of the final observation, accounting for the unseen future.
+4. **Check it**　Example · With reward 1, γ = 0.9 and estimated final value 5, the terminal target is 1 and the truncated target is 1 + 0.9 × 5 = 5.5. Keep the reset observation out of this calculation.
+
+</details>
 
 **Scope**　Continuation depends on task semantics and a valid final state. The observation after reset belongs to the next episode.
 
@@ -1237,6 +1769,16 @@ Compare a finite-horizon task with a continuing task reset for sampling. Trace t
 
 Use the leakage taxonomy to trace two routes from test to training data, dependence among examples and shared preprocessing statistics.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Define what will be new at prediction time. If the goal is generalization to unseen entities, repeated observations of one entity across training and test can inflate scores.
+2. **Representation**　Trace each record to its entity, time period or source. Also trace which samples determine preprocessing statistics. Either path can leak information from held-out data.
+3. **Method**　Split by the intended generalization unit first. Fit scaling and feature selection on training data, select models on validation data and reserve the test set for final evaluation.
+4. **Check it**　Exercise · Compare a random frame split with a whole-trajectory split on robot video. Hold the model fixed, audit neighboring frames across splits and state which kind of generalization each test measures.
+
+</details>
+
 **Scope**　The survey spans scientific domains. Group robot episodes, cameras or scenes according to the specific generalization question.
 
 <details class="paper-prompts" markdown="block">
@@ -1254,7 +1796,17 @@ Use the leakage taxonomy to trace two routes from test to training data, depende
 
 **2024** · [DROID: A Large-Scale In-The-Wild Robot Manipulation Dataset ↗](https://arxiv.org/abs/2403.12945)
 
-Read the definition of a scene in Table I, then find the comparison that holds trajectory count at 7,000 while varying scene diversity.
+Read the definition of a scene in Table I, then find the comparison that holds trajectory count at 7,362 while varying scene diversity.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　If extra demonstrations help in unfamiliar scenes, does the gain come from data volume or scene coverage? Hold the number of extra trajectories fixed and vary sampling.
+2. **Representation**　One subset contains 7,362 trajectories from the 20 most demonstrated scenes. The other uniformly samples 7,362 successful demonstrations from a broader pool, covering more scenes.
+3. **Method**　Co-train each DROID subset with task-specific data in a 50/50 mixture and evaluate under the same out-of-distribution conditions. Both dataset size and mixing ratio stay fixed.
+4. **Check it**　Fig. 10 reports better average performance with wider scene coverage. Exercise · Check whether objects and viewpoints also vary with scene selection and discuss the remaining confounds.
+
+</details>
 
 **Scope**　Scene diversity is one dimension of coverage. Camera calibration, action units and annotation errors require separate checks.
 
@@ -1283,6 +1835,16 @@ Read the definition of a scene in Table I, then find the comparison that holds t
 
 Follow weighted sums, output error, hidden error signals and weight changes. Separate neuron outputs from parameter gradients.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Given only the final prediction error, how should each hidden connection change? Save the inputs and outputs of every layer for one training example.
+2. **Representation**　Multiply each incoming activation by its connection weight, sum the products and apply the activation function. Compute a squared-error loss from prediction and target.
+3. **Method**　Work backward by summing downstream error signals weighted by their connections, then multiplying by the local activation derivative. Multiply this signal by the connection input to obtain the loss gradient for that weight.
+4. **Check it**　Example · With input 2 and a loss derivative of 0.3 at the weighted sum, the weight gradient is 0.6. Plain gradient descent with learning rate 0.1 moves a weight from 1 to 0.94.
+
+</details>
+
 **Scope**　The paper uses differentiable activations. ReLU and the branched loss are extensions in this lesson.
 
 <details class="paper-prompts" markdown="block">
@@ -1308,6 +1870,16 @@ Follow weighted sums, output error, hidden error signals and weight changes. Sep
 
 Follow the first and second raw gradient moments in Algorithm 1. Check how bias correction changes the first update.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Mini-batch gradients fluctuate and differ in scale across parameters. Adam keeps two running statistics per parameter to adapt the size of each update.
+2. **Representation**　The exponential moving average m of gradients tracks direction. The moving average v of squared gradients tracks magnitude. Decays β₁ and β₂ determine how much history each retains.
+3. **Method**　Both start at zero. Divide by 1−β₁ᵗ and 1−β₂ᵗ at step t for corrected values M and V. Subtract αM/(√V+ε) from the parameter, where α is the learning rate and ε guards against division by zero.
+4. **Check it**　Exercise. For first gradient 2 and decays 0.9 and 0.999, m = 0.2 and v = 0.004. Correcting gives 2 and 4. With negligible stabilizer the parameter decreases by approximately one learning rate.
+
+</details>
+
 **Scope**　Adam uses squared gradients for its second raw moment. This quantity differs from the loss Hessian.
 
 <details class="paper-prompts" markdown="block">
@@ -1324,6 +1896,16 @@ Follow the first and second raw gradient moments in Algorithm 1. Check how bias 
 **2021** · [What Matters in Learning from Offline Human Demonstrations for Robot Manipulation ↗](https://arxiv.org/abs/2108.03298)
 
 Compare checkpoints chosen by minimum validation loss, final training epoch and task performance in the model-selection study.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Can a robot learn to grasp from recorded demonstrations? In each episode, pair what the robot sensed at each step with the action the operator took.
+2. **Representation**　Take behavior cloning. The policy receives images and robot state, with demonstrated actions as labels. A recurrent network can keep recent history to distinguish approaching an object from withdrawing.
+3. **Method**　Save policies at several training checkpoints. Measure action loss on held-out demonstrations, then roll out each policy to see whether it finishes the task as its own errors accumulate.
+4. **Check it**　Exercise. A has loss 0.02 and 6 successes in 10 attempts. B has 0.03 and 8 in 10. Select by each criterion, then estimate performance on fresh episodes to keep selection separate from testing.
+
+</details>
 
 **Scope**　Task outcomes can reveal metric mismatch. Selecting on final test episodes compromises independent evaluation.
 
@@ -1349,6 +1931,16 @@ Compare checkpoints chosen by minimum validation loss, final training epoch and 
 **2017** · [Attention Is All You Need ↗](https://arxiv.org/abs/1706.03762)
 
 Trace how queries and keys produce weights in Figure 2 and Equation 1. Identify the axis mixing values and locate the three attention roles in Figure 1.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Which context matters for a token? Give each token an embedding and add a position signal so word order can affect the result.
+2. **Representation**　In self-attention, project inputs through three learned matrices. A query Q specifies what to look for, a key K is matched against it, and a value V carries the information to pass on.
+3. **Method**　Dot one query with each key. Divide by the square root of the key dimension to limit the scale of large dot products. Softmax across keys makes the weights sum to one. Use them to average the values.
+4. **Check it**　Exercise. With values 2 and 10 and weights 0.75 and 0.25, the result is 0.75×2 + 0.25×10 = 4. If a causal mask hides the second position, the first gets weight 1 and the result becomes 2.
+
+</details>
 
 **Scope**　The main experiments concern translation. Robot vision sequences and masks depend on what observations are available.
 
@@ -1377,6 +1969,16 @@ Trace how queries and keys produce weights in Figure 2 and Equation 1. Identify 
 
 Find Token embedding space. Trace sensor observations into continuous vectors interleaved with word embeddings.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　To plan in the current room, the language model needs both instructions and sensor readings. Images and continuous state estimates do not arrive as word IDs.
+2. **Representation**　PaLM-E encodes each observation as vectors with the width of word embeddings. Interleaving them with text embeddings lets the model attend to the scene while reading the request.
+3. **Method**　Training predicts target text one token at a time. In a robot planning setup, the text can name the next skill. A low-level controller executes it, and fresh observations inform the next prompt.
+4. **Check it**　Exercise. Keep “get the snack” fixed and show the drawer open or closed. Check whether the first skill changes with the image, then separately check whether the controller executes it successfully.
+
+</details>
+
 **Scope**　Multimodal inputs support language reasoning and planning. Text output still needs an execution interface.
 
 <details class="paper-prompts" markdown="block">
@@ -1402,6 +2004,16 @@ Find Token embedding space. Trace sensor observations into continuous vectors in
 
 Compare supervised learning on fixed demonstrations with DAgger pseudocode. Mark who visits states, who labels them and what trains the next policy.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A steering policy fitted only on expert paths may encounter unfamiliar states as soon as it drifts. DAgger seeks expert actions for states the learner actually visits.
+2. **Representation**　Collect trajectories with the current policy, optionally mixing in expert control early on. For each visited state, ask the expert which action it would take there.
+3. **Method**　Pair the states with the expert’s actions and retrain on the union of all rounds. If the learner mistakenly steered left, use the expert’s corrective action as the label.
+4. **Check it**　Exercise. Start the simulated vehicle right of center with no expert help. Compare the initial and aggregated policies on steps to recover and how often recovery fails.
+
+</details>
+
 **Scope**　The analysis assumes access to expert labels. Merely collecting off-course trajectories cannot supply missing corrections.
 
 <details class="paper-prompts" markdown="block">
@@ -1422,6 +2034,16 @@ Compare supervised learning on fixed demonstrations with DAgger pseudocode. Mark
 **2023** · [Diffusion Policy: Visuomotor Policy Learning via Action Diffusion ↗](https://arxiv.org/abs/2303.04137)
 
 Read Section 4.1 on multimodal actions. Distinguish plausible alternatives for one observation from their average.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　An arm can pass either side of a cup, while the average path may hit it. Diffusion Policy conditions a coherent action sequence on recent observations.
+2. **Representation**　During training, draw a diffusion step and mix known Gaussian noise into a demonstrated action sequence using that step’s coefficients. Learn to predict the noise from the noisy sequence, step index and observations.
+3. **Method**　At inference, start from fresh noise. A sampler repeatedly uses network predictions to refine the sequence. Execute a prefix of the finished plan, observe again and replan. Intermediate noisy values stay inside the computer.
+4. **Check it**　Exercise. Hold the cup scene fixed and use five noise seeds. Plot the final paths, check each for clearance, then check whether their average path is feasible too.
+
+</details>
 
 **Scope**　A generator can represent several modes. Collision avoidance still needs a task-level check.
 
@@ -1448,6 +2070,16 @@ Read Section 4.1 on multimodal actions. Distinguish plausible alternatives for o
 
 Read ACT Figures 4 and 5 together. Separate the training-only CVAE encoder from the chunk policy, then trace how predictions for one execution instant are blended.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　In bimanual insertion, neighboring motions must fit together. ACT takes images and joint positions and predicts several successive joint targets at once. They form an action chunk.
+2. **Representation**　During training, a conditional variational encoder uses joint positions and the demonstrated chunk to infer a distribution over a style variable z. The policy reconstructs the chunk from a sample of z and the observations.
+3. **Method**　The reconstruction loss measures action error. A KL term keeps the inferred distribution close to its prior. At test time ACT drops the encoder and sets z to the prior mean, zero. Temporal ensembling blends predictions for the same execution time.
+4. **Check it**　Exercise. At step 0 predict steps 0, 1, 2. At step 1 predict steps 1, 2, 3. For execution at step 1, blend the second entry of the first chunk with the first entry of the second chunk.
+
+</details>
+
 **Scope**　One forward pass predicts several steps. Temporal ensembling combines overlapping predictions, so chunk length alone does not determine replanning rate.
 
 <details class="paper-prompts" markdown="block">
@@ -1467,6 +2099,16 @@ Read ACT Figures 4 and 5 together. Separate the training-only CVAE encoder from 
 
 Find action discretization. Each action dimension uses 256 uniform bins across the first to 99th training percentiles, mapped to tokens.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A robot must move from an image and an instruction, while a language model emits tokens. OpenVLA represents each numerical component of a robot action with a token.
+2. **Representation**　For each dimension, divide the training range between its 1st and 99th percentiles into 256 bins. This limits the influence of outliers on resolution. Assign each bin a rarely used vocabulary entry.
+3. **Method**　Train on image features and instructions using next-token loss on the action tokens. At deployment generate those tokens in sequence, look up their numerical values and restore the target robot’s scale.
+4. **Check it**　Exercise. Suppose the range is −128 to 128 mm. Its bin width is 256/256 = 1 mm. Halve the range and decode the same bin index to see why the physical value changes.
+
+</details>
+
 **Scope**　Ranges differ across dimensions. The same bin index can represent different physical quantities for translation and rotation.
 
 <details class="paper-prompts" markdown="block">
@@ -1483,6 +2125,16 @@ Find action discretization. Each action dimension uses 256 uniform bins across t
 **2023** · [Diffusion Policy: Visuomotor Policy Learning via Action Diffusion ↗](https://arxiv.org/abs/2303.04137)
 
 Trace observations, noisy action sequences and predicted noise through conditional denoising. Locate the executed prefix in receding-horizon control.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　An arm can pass either side of a cup, while the average path may hit it. Diffusion Policy conditions a coherent action sequence on recent observations.
+2. **Representation**　During training, draw a diffusion step and mix known Gaussian noise into a demonstrated action sequence using that step’s coefficients. Learn to predict the noise from the noisy sequence, step index and observations.
+3. **Method**　At inference, start from fresh noise. A sampler repeatedly uses network predictions to refine the sequence. Execute a prefix of the finished plan, observe again and replan. Intermediate noisy values stay inside the computer.
+4. **Check it**　Exercise. Hold the cup scene fixed and use five noise seeds. Plot the final paths, check each for clearance, then check whether their average path is feasible too.
+
+</details>
 
 **Scope**　A single subtraction illustrates direction only. Sampling also depends on the noise schedule and update coefficients.
 
@@ -1509,6 +2161,16 @@ Trace observations, noisy action sequences and predicted noise through condition
 
 Follow image and instruction inputs to action tokens. Contrast the supervision from web vision-language data and robot trajectories during co-fine-tuning.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Robot demonstrations show how to move. Web image–text examples provide broader semantics. RT-2 brings both to tasks such as selecting an object by its use.
+2. **Representation**　Discretize demonstrated motion, rotation and gripper commands and encode them with a termination flag. The model can now express robot actions and ordinary text through its token output interface.
+3. **Method**　During co-fine-tuning, web examples supply text targets and robot examples supply action targets. During control, use the current image and instruction, constrain generation to action symbols and decode them for the controller.
+4. **Check it**　Exercise. Put a sponge and a cup in the scene. Compare “pick up the sponge” with “pick up something to wipe up water.” Score the chosen object separately from grasp stability.
+
+</details>
+
 **Scope**　Semantic transfer can aid target selection. Reachability and execution precision require separate tests.
 
 <details class="paper-prompts" markdown="block">
@@ -1527,6 +2189,16 @@ Follow image and instruction inputs to action tokens. Contrast the supervision f
 **2024** · [OpenVLA: An Open-Source Vision-Language-Action Model ↗](https://arxiv.org/abs/2406.09246)
 
 Trace how training data determines action bins. Then compare fine-tuning settings, trainable parameters, data and evaluation conditions.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A robot must move from an image and an instruction, while a language model emits tokens. OpenVLA represents each numerical component of a robot action with a token.
+2. **Representation**　For each dimension, divide the training range between its 1st and 99th percentiles into 256 bins. This limits the influence of outliers on resolution. Assign each bin a rarely used vocabulary entry.
+3. **Method**　Train on image features and instructions using next-token loss on the action tokens. At deployment generate those tokens in sequence, look up their numerical values and restore the target robot’s scale.
+4. **Check it**　Exercise. Suppose the range is −128 to 128 mm. Its bin width is 256/256 = 1 mm. Halve the range and decode the same bin index to see why the physical value changes.
+
+</details>
 
 **Scope**　Pretraining, adaptation and deployment provide different evidence. Success rates do not transfer automatically to another camera and controller.
 
@@ -1555,6 +2227,16 @@ Trace how training data determines action bins. Then compare fine-tuning setting
 
 Follow a replay transition into the Q-learning target. Identify immediate reward, the maximum next-state action value and the terminal case.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A single game frame hides the ball’s direction. Stack recent frames into state s. For each available action a, estimate Q(s,a), the expected discounted return from taking that action.
+2. **Representation**　A convolutional network outputs one value per action. Occasionally explore at random. Store state, action, reward, next state and termination in replay memory, then sample randomly to reduce correlation between consecutive frames.
+3. **Method**　For a continuing episode, add the immediate reward to the discounted maximum predicted value at the next state. At termination keep only the reward. Reduce the squared error for the action actually taken.
+4. **Check it**　Exercise. With reward 1, discount 0.9 and maximum next value 4, the continuing target is 1 + 0.9×4 = 4.6. If that step ends the episode, the target is 1.
+
+</details>
+
 **Scope**　The paper estimates action values Q. The lesson’s state-value example bootstraps V without maximizing over actions.
 
 <details class="paper-prompts" markdown="block">
@@ -1577,6 +2259,16 @@ Follow a replay transition into the Q-learning target. Identify immediate reward
 **2017** · [Proximal Policy Optimization Algorithms ↗](https://arxiv.org/abs/1707.06347)
 
 Fix the sign of the advantage and plot the clipped surrogate against the new-to-old policy probability ratio.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Repeatedly updating on one batch can change a policy too quickly. Clipped PPO records the old probability of the sampled action and estimates its advantage A relative to a baseline.
+2. **Representation**　Score the same action in the same state under the new policy. The ratio r is the new probability divided by the old one, using densities for continuous actions. A ratio above 1 means increased preference.
+3. **Method**　Compare r×A with the clipped ratio times A. Maximize the batch average of the smaller term. Positive advantages limit the incentive to raise probability further. Negative advantages limit the incentive to lower it further.
+4. **Check it**　Exercise. With a clip range of 0.8 to 1.2 and r = 1.5, A = 2 gives the smaller of 3 and 2.4, or 2.4. With A = −2 the smaller value is −3. Clipping does not impose a hard bound on r.
+
+</details>
 
 **Scope**　Clipping alters each sample’s optimization incentive. It imposes no hard bound on the entire policy change.
 
@@ -1605,6 +2297,16 @@ Fix the sign of the advantage and plot the clipped surrogate against the new-to-
 
 Locate the transition, observation and belief-update models. Predict hidden states after an action, then weight by observation likelihood and normalize.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A robot has incomplete and noisy observations. A partially observable decision model uses a belief b, a probability distribution over possible states, together with actions, transitions, observations and rewards.
+2. **Representation**　Predict first. For each possible previous state, multiply its probability by the probability of transitioning to a given new state under the action. Sum all contributions to that new state.
+3. **Method**　Then correct. Multiply each prediction by the likelihood of the current reading in that state and divide by the sum of these products. The policy uses this updated belief to weigh acting now against gathering information.
+4. **Check it**　Exercise. Left and right each have prior probability 0.5. The reading has likelihood 0.8 on the left and 0.2 on the right. The updated left probability is 0.4/(0.4 + 0.1) = 0.8, leaving 0.2 on the right.
+
+</details>
+
 **Scope**　Exact belief updates rely on specified models. Real sensor likelihoods require calibration.
 
 <details class="paper-prompts" markdown="block">
@@ -1625,6 +2327,16 @@ Locate the transition, observation and belief-update models. Predict hidden stat
 **2017** · [Time Limits in Reinforcement Learning ↗](https://arxiv.org/abs/1712.00378)
 
 Compare time remaining in a finite-horizon task with a sampling limit in a continuing task. Trace their effects on state and value updates.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Two traces stop at step 100. One task lasts exactly 100 steps, while the other collector simply resets every 100 steps. Their final positions can have different futures.
+2. **Representation**　In a finite-horizon task, remaining time can change the best decision, so include it in state. For a continuing task, preserve the final observation before an artificial reset.
+3. **Method**　At actual termination the last target is the immediate reward. At truncation add the discount factor γ times the estimated value of the final observation, accounting for the unseen future.
+4. **Check it**　Example · With reward 1, γ = 0.9 and estimated final value 5, the terminal target is 1 and the truncated target is 1 + 0.9 × 5 = 5.5. Keep the reset observation out of this calculation.
+
+</details>
 
 **Scope**　A timeout flag alone cannot determine bootstrapping. Specify the objective horizon first.
 
@@ -1651,6 +2363,16 @@ Compare time remaining in a finite-horizon task with a sampling limit in a conti
 
 Trace reachability along a fixed discretized path. See how downstream braking limits allowable speeds before the forward speed pass.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A robot must follow a fixed geometric path quickly while respecting joint constraints and terminal speed. TOPP-RA chooses how fast to traverse each part of that path.
+2. **Representation**　Let s denote path progress, x the squared path speed and u the path acceleration. For constant u across a segment, the next x equals the current x plus 2u times the progress increment.
+3. **Method**　Work backward from the required terminal speed to compute controllable intervals of squared speed. Then advance from the start, taking the largest feasible acceleration that keeps the next state in its interval.
+4. **Check it**　Exercise. Let s be distance in meters. With 0.5 m left, maximum deceleration 1 m/s² and final speed zero, the entry speed squared is at most 2×1×0.5 = 1. Entry speed is at most 1 m/s.
+
+</details>
+
 **Scope**　The algorithm times a given path. Retiming alone cannot remove an intersection with a fixed obstacle.
 
 <details class="paper-prompts" markdown="block">
@@ -1667,6 +2389,16 @@ Trace reachability along a fixed discretized path. See how downstream braking li
 **2014** · [Motion planning with sequential convex optimization and convex collision checking ↗](https://doi.org/10.1177/0278364914528132)
 
 Trace a local TrajOpt update through sequential convex optimization, growing collision penalties and continuous-time collision checking.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A robot arm can start and finish in free space while passing through an obstacle in between. TrajOpt starts with an initial path and adjusts its sequence of joint configurations.
+2. **Representation**　Use signed distance for clearance and penalize shortfalls below a margin. Approximate how distance varies with joint changes near the current trajectory. Restrict each update so this approximation stays useful.
+3. **Method**　Repeatedly solve local convex problems, check actual improvement and increase the cost of constraint violations when needed. Check swept motion between poses to catch collisions missed by endpoint tests.
+4. **Check it**　Exercise. Draw a segment between two clear endpoints with an obstacle at its midpoint. Add a detour waypoint and check the minimum clearance along both segments. Compare solutions from different initial paths.
+
+</details>
 
 **Scope**　Local optimization can depend on initialization. Verify final constraint residuals separately.
 
@@ -1697,6 +2429,16 @@ Trace a local TrajOpt update through sequential convex optimization, growing col
 
 Trace observation updates and latent predictions in PlaNet. Find how the planner scores candidate sequences and which action it returns.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　PlaNet learns from images, past actions and recorded rewards. It must predict what an action would do so it can plan without supplied equations of motion.
+2. **Representation**　A recurrent memory carries history and a stochastic latent variable represents uncertainty. During training, images correct the state estimate. A separate prediction from prior state and action learns to account for later images and rewards.
+3. **Method**　At execution, update the latent state with the latest image. Simulate candidate action sequences in latent space, sum predicted rewards and use high-scoring sequences to refine the sampling mean and variance over several rounds.
+4. **Check it**　Exercise. If the first scalar actions of two elite sequences are 0.2 and 0.4, the updated first-step mean is 0.3. Execute that first step, observe again and replan. Later actions remain open to revision.
+
+</details>
+
 **Scope**　The planner compares imagined futures. Real execution also depends on correcting the state with fresh observations.
 
 <details class="paper-prompts" markdown="block">
@@ -1722,6 +2464,16 @@ Trace observation updates and latent predictions in PlaNet. Find how the planner
 
 Separate within-model predictive distributions from disagreement across PETS ensemble members. Follow sampled trajectories into planning.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　After a few pushes, a model may know little about friction, and identical pushes may also give different displacements. PETS learns from state, action and next-state records while tracking both kinds of uncertainty.
+2. **Representation**　Train several dynamics networks on resampled datasets drawn with replacement. Each predicts a mean and variance for state changes. The spread within a prediction models randomness. Disagreement across networks reflects uncertainty in the learned dynamics.
+3. **Method**　Simulate each candidate sequence using several particles, sampling dynamics models and state changes. Score the candidate by the average return across particles, optimize the sequence and execute the first action.
+4. **Check it**　Exercise. Candidate A yields returns of 9, 0 and 0, while B gives 4, 4 and 4. Their means are 3 and 4, so B wins. Check how choosing the best individual particle would change the decision.
+
+</details>
+
 **Scope**　Ensemble members can share biases. Agreement cannot certify accuracy outside the training distribution.
 
 <details class="paper-prompts" markdown="block">
@@ -1740,6 +2492,16 @@ Separate within-model predictive distributions from disagreement across PETS ens
 **2023** · [Unleashing Large-Scale Video Generative Pre-training for Visual Robot Manipulation ↗](https://arxiv.org/abs/2312.13139)
 
 Match the language, image history and robot-state inputs of GR-1 to its future-image and action predictions.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Captioned human videos show how objects change but lack robot commands. GR-1 first learns to predict video, then uses robot demonstrations to connect those changes to actions.
+2. **Representation**　During pretraining, encode text and earlier images into vectors. A Transformer predicts a future view from the past. Reassemble the predicted patches and compare pixels with the recorded future frame for supervision.
+3. **Method**　Fine-tuning adds robot state and action prediction alongside video prediction. Train continuous arm commands with a regression loss and gripper closure with binary classification. Execution reads actions without access to real future frames.
+4. **Check it**　Exercise. Pause a grasp video just before contact and list the visible history and robot state. Match the next frame and logged closure command to their respective outputs. Check for accidental use of future frames as input.
+
+</details>
 
 **Scope**　Joint action and image prediction does not automatically provide a planner that scores arbitrary candidate actions.
 
@@ -1774,6 +2536,16 @@ Match the language, image history and robot-state inputs of GR-1 to its future-i
 
 Trace one transition from each of two robots into the training format. Compare the evaluation setups for cross-robot and single-robot training.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Robots vary in cameras and control conventions. Open X-Embodiment brings together demonstrations across embodiments. RT-X tests whether one robot’s data can help another perform a task.
+2. **Representation**　For RT-X, select a camera view and resize images. Organize translation, rotation and gripper control into seven action components. Normalize by dataset and discretize them, with a separate termination signal.
+3. **Method**　Mix examples across robots and train the policy to predict action tokens from vision and task instructions. Decode with the target embodiment’s conventions. The same vector can produce different motion under different frames or absolute versus incremental control.
+4. **Check it**　Exercise. At position 0.30 m, decode a component as 0.02 m. An absolute target is 0.02 m, while a displacement gives a target of 0.32 m. Check the interface before comparing transfer success.
+
+</details>
+
 **Scope**　A shared schema leaves frame conventions, control rates and gripper interfaces to be checked separately.
 
 <details class="paper-prompts" markdown="block">
@@ -1792,6 +2564,16 @@ Trace one transition from each of two robots into the training format. Compare t
 **2024** · [Octo: An Open-Source Generalist Robot Policy ↗](https://arxiv.org/abs/2405.12213)
 
 Locate observation tokenizers, the shared Transformer and action readouts. Track which components need adaptation for a different camera or controller.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　One robot has a wrist camera and another only an external camera. Octo aims to reuse shared decision-making while accommodating different observation and action interfaces.
+2. **Representation**　Convert a task description or goal image and observations at each step into tokens. A shared Transformer integrates them and produces a decision feature at the action readout.
+3. **Method**　The pretrained diffusion head learns to denoise demonstrated actions conditioned on the readout. At execution it generates a chunk from noise. Adapt to a new robot by adding input encoders or output heads as needed and fine-tuning.
+4. **Check it**　Exercise. Add a wrist camera and trace where its tokens enter. Then replace the gripper with a multi-finger hand, list the extra controls and check whether the old action head still has the required output shape.
+
+</details>
 
 **Scope**　Flexible inputs and outputs do not establish tolerance to arbitrary missing sensors at deployment.
 
@@ -1820,6 +2602,16 @@ Locate observation tokenizers, the shared Transformer and action readouts. Track
 
 Pair a symbolic pick action with a sampler that supplies a pose or trajectory. Trace how the planner uses a certified fact.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　“Pick up the cup and place it on the tray” is a discrete plan, yet each grasp requires a continuous wrist pose and a feasible path. PDDLStream connects the two decisions.
+2. **Representation**　Wrap grasp generation, inverse kinematics and path queries as streams. Given objects or poses, a stream can return concrete outputs together with facts certifying what they satisfy.
+3. **Method**　Optimistic planning first uses hypothetical outputs to construct a candidate plan. It then prioritizes the streams needed by that plan. Successful evaluations add concrete results and facts. Failures prompt more sampling or a different plan.
+4. **Check it**　Exercise. Grasp A fits the handle, but the wrist cannot reach it. Discard that candidate solution. Try another grasp and check reachability, approach and placement paths. Identify any conditions still lacking evidence.
+
+</details>
+
 **Scope**　Feasibility depends on the sampler and model. A finite sequence of failed samples cannot rule out a solution.
 
 <details class="paper-prompts" markdown="block">
@@ -1840,6 +2632,16 @@ Pair a symbolic pick action with a sampler that supplies a pose or trajectory. T
 **2022** · [Do As I Can, Not As I Say: Grounding Language in Robotic Affordances ↗](https://arxiv.org/abs/2204.01691)
 
 Follow how SayCan combines language relevance with a value estimate of skill feasibility to select the next skill.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　For “bring me water,” a plausible next step may be infeasible in the current scene. SayCan starts with the instruction, previous steps, current observations and a repertoire of learned skills.
+2. **Representation**　Assign two scores to each candidate skill. The language model evaluates relevance given the instruction and history. A skill value function estimates the chance of success from the current state.
+3. **Method**　Multiply the two scores for each skill and rank the candidates. Execute the selected skill with its low-level policy. Append the step to the history and choose again from the updated state until termination is selected.
+4. **Check it**　Exercise. Grasping scores 0.9 and 0.1. Approaching scores 0.6 and 0.8. The products are 0.09 and 0.48, so approach first. Reassess grasp feasibility after moving.
+
+</details>
 
 **Scope**　The score ranks skills. Completion must still be observed after the selected skill runs.
 
@@ -1865,6 +2667,16 @@ Follow how SayCan combines language relevance with a value estimate of skill fea
 **2022** · [Inner Monologue: Embodied Reasoning through Planning with Language Models ↗](https://arxiv.org/abs/2207.05608)
 
 Follow a failure example. Separate the instruction, scene description and success feedback, then see how feedback changes the next plan.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　After a failed grasp, a planner that remembers only its command may still request placement. Inner Monologue feeds observed consequences back into language planning.
+2. **Representation**　Translate success detection, object recognition or scene descriptions into language feedback. Record “tried to grasp” separately from “gripper is empty” to distinguish intention from observation.
+3. **Method**　Provide the goal, attempted steps and fresh feedback together as context. The language model chooses the next skill again. Execute it with a controller and observe the outcome to close the loop.
+4. **Check it**　Exercise. Keep the same grasp history and append either “cup in hand” or “cup still on table.” Compare next steps, then swap the feedback deliberately to examine the effect of a faulty detector.
+
+</details>
 
 **Scope**　Feedback may change a plan even when a detector is wrong. The timing and retry rules below are design exercises.
 
@@ -1897,6 +2709,16 @@ Follow a failure example. Separate the instruction, scene description and succes
 
 Trace synthetic depth observations, parallel-jaw grasps and analytic labels. Distinguish label generation from candidate scoring at inference.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Choose a parallel-jaw grasp from a depth image. Physical trial collection is expensive, so generate training examples from known 3D object models.
+2. **Representation**　Sample object poses, camera views and candidate grasps, then render noisy depth images. Analytic grasp metrics based on contact geometry under uncertainty provide training labels.
+3. **Method**　Align a local depth crop with each candidate’s center and orientation. Feed it and grasp depth to a grasp-quality network. Train against the labels, then score feasible candidates using measured depth at deployment.
+4. **Check it**　Exercise. Fix the object and rotate a candidate. Record the aligned crop, score and simulated outcome. Count high-score failures and low-score successes separately to probe the gap between labels and execution.
+
+</details>
+
 **Scope**　A grasp score is tied to the gripper and task. Approach, transport and release need separate tests.
 
 <details class="paper-prompts" markdown="block">
@@ -1916,6 +2738,16 @@ Trace synthetic depth observations, parallel-jaw grasps and analytic labels. Dis
 
 Trace feedback from tactile sensing to the operator. Separate normal force, shear and slip in the evaluation.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　When remotely grasping a soft object, an operator may struggle to judge pressure from video alone. A fingertip GelSight camera records deformation of the contact gel.
+2. **Representation**　One approach tracks marker motion on the gel and aggregates displacement magnitudes as a proxy for force. Another estimates a force vector from tactile images with a network and takes its magnitude.
+3. **Method**　Map the force signal to glove vibration so the operator can adjust the grasp. A separate test rig applies tangential loading and checks for displacement after release to assess slip.
+4. **Check it**　Exercise. Draw arrows for normal compression and tangential pull. If the pull increases while the object remains still, explain why shear force, slip and vibration intensity need separate records.
+
+</details>
+
 **Scope**　These haptic feedback experiments do not determine stiffness gains for an autonomous controller.
 
 <details class="paper-prompts" markdown="block">
@@ -1932,6 +2764,16 @@ Trace feedback from tactile sensing to the operator. Separate normal force, shea
 **2021** · [What Matters in Learning from Offline Human Demonstrations for Robot Manipulation ↗](https://arxiv.org/abs/2108.03298)
 
 Choose a placement in a multistage task. Separate demonstration quality, training objective and episode success.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Can a robot learn to grasp from recorded demonstrations? In each episode, pair what the robot sensed at each step with the action the operator took.
+2. **Representation**　Take behavior cloning. The policy receives images and robot state, with demonstrated actions as labels. A recurrent network can keep recent history to distinguish approaching an object from withdrawing.
+3. **Method**　Save policies at several training checkpoints. Measure action loss on held-out demonstrations, then roll out each policy to see whether it finishes the task as its own errors accumulate.
+4. **Check it**　Exercise. A has loss 0.02 and 6 successes in 10 attempts. B has 0.03 and 8 in 10. Select by each criterion, then estimate performance on fresh episodes to keep selection separate from testing.
+
+</details>
 
 **Scope**　One correct stage leaves subsequent steps of the episode untested.
 
@@ -1958,6 +2800,16 @@ Choose a placement in a multistage task. Separate demonstration quality, trainin
 
 Start with the target articulated-object state. Track the curriculum as virtual object controllers weaken and the policy takes over.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Different hand shapes can open an articulated object to the same angle using different finger motions. DexMachina treats demonstrated object poses and joint motion as task references.
+2. **Representation**　Kinematic retargeting gives reference robot joints and keypoints. Proximity between human hand links and the object surface approximates contact times and locations, supplying both motion and contact cues.
+3. **Method**　Early in training, virtual controllers help move the object toward its target while a reinforcement learning policy practices following and making contact. As learning stabilizes, reduce assistance so the hands take over.
+4. **Check it**　Exercise. Run the learned policy in simulation without assistance. Compare target and actual hinge angles. If the fingers follow the demonstration but the hinge stays still, identify which part of the task failed.
+
+</details>
+
 **Scope**　Functional tracking concerns object states. Report any remaining assistance and distinguish simulation from hardware.
 
 <details class="paper-prompts" markdown="block">
@@ -1975,6 +2827,16 @@ Start with the target articulated-object state. Track the curriculum as virtual 
 
 Separate the task reference from human motion and the robot trajectory produced by sampling. Locate where physics changes the candidates.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Human demonstrations record hand and object motion but often lack robot commands. SPIDER retains the object motion and intended contacts as references and searches for a control sequence for the target robot.
+2. **Representation**　Start with a kinematic retargeting estimate and sample perturbations around the current control sequence. Roll out each candidate in a physics simulator to see where the robot and object actually move.
+3. **Method**　Use tracking costs from the rollouts to refine the controls and narrow the sampling range. Virtual constraints can initially guide relative contacts. Relax them during optimization so simulated contact dynamics take over.
+4. **Check it**　Exercise. Replay the optimized controls in simulation without virtual guidance. Compare object height and fingertip slip frame by frame to locate the first loss of support. Test a feedback policy separately for recovery from disturbances.
+
+</details>
+
 **Scope**　A physics-based trajectory and a feedback policy are different outputs. Execution errors need their own evaluation.
 
 <details class="paper-prompts" markdown="block">
@@ -1991,6 +2853,16 @@ Separate the task reference from human motion and the robot trajectory produced 
 **2023** · [AnyTeleop: A General Vision-Based Dexterous Robot Arm-Hand Teleoperation System ↗](https://arxiv.org/abs/2307.04577)
 
 Trace camera input through hand estimation, retargeting and arm motion to execution. Identify what can be shared when the hand changes.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Camera-based teleoperation must determine both where the wrist goes and how the fingers bend. AnyTeleop separates these two objectives.
+2. **Representation**　Estimate the wrist pose in camera coordinates and finger keypoints in the wrist frame. Because the local frame moves with the wrist, translating the whole hand can preserve the same finger configuration.
+3. **Method**　Scale human keypoint vectors and compare them with robot vectors from forward kinematics. Optimize finger joints within limits to reduce vector errors and sudden changes. The arm planner separately tracks the wrist target.
+4. **Check it**　Exercise. In a recorded clip, move a pinched hand to the right. Plot the wrist path and thumb-to-index vector. Decide which should change substantially, then check the point correspondences for a different robot hand.
+
+</details>
 
 **Scope**　Tracking, communication and execution also affect teleoperation. System performance does not isolate a joint solver.
 
@@ -2019,6 +2891,16 @@ Trace camera input through hand estimation, retargeting and arm motion to execut
 
 Inspect the frontier between explored and unknown cells. Compare submap poses and frontier validity before and after loop closure.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A mobile robot needs to know where exploration could reveal new space. Its map consists of occupancy submaps with their own poses. Frontiers mark the boundary of known free and unknown space.
+2. **Representation**　Find local candidates in submaps receiving new observations and keep positions in submap coordinates. Reuse local results for finished submaps to avoid rescanning the entire map.
+3. **Method**　Transform candidates into overlapping submaps. Exclude a candidate from the global frontier if another submap already observes that location. Loop closure moves submaps, so repeat the checks with the new relative poses.
+4. **Check it**　Exercise. Draw known regions on two transparent grids. Slide the second over two candidates from the first. Count the remaining global frontiers and explain why the first grid’s local records can stay unchanged.
+
+</details>
+
 **Scope**　A frontier still needs a feasible route from the robot.
 
 <details class="paper-prompts" markdown="block">
@@ -2037,6 +2919,16 @@ Inspect the frontier between explored and unknown cells. Compare submap poses an
 **1997** · [The Dynamic Window Approach to Collision Avoidance ↗](https://publications.ri.cmu.edu/the-dynamic-window-approach-to-collision-avoidance)
 
 Separate velocities reachable in a short interval from those admitting a stop before an obstacle. Trace heading and clearance into scoring.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　What speed and turn rate can a mobile robot reach this cycle? The dynamic window approach searches pairs of forward speed v and angular speed ω given current motion and acceleration limits.
+2. **Representation**　Intersect hardware velocity limits with speeds reachable within one control period. Holding a speed pair briefly traces an arc, or a straight line when angular speed is zero.
+3. **Method**　Estimate available distance to obstacles along each path and remove candidates that cannot stop in time under the model. Score the remaining candidates using heading, clearance and forward speed.
+4. **Check it**　Exercise. In a simple straight-line model without delay, speed 1 m/s and constant deceleration 1 m/s² give stopping distance 1²/(2×1) = 0.5 m. With only 0.4 m available, reject that candidate.
+
+</details>
 
 **Scope**　Local velocity selection depends on current models and observations. It does not establish global reachability.
 
@@ -2067,6 +2959,16 @@ Separate velocities reachable in a short interval from those admitting a stop be
 
 Compare states with equal center-of-mass positions but different velocities. Trace why the simplified pendulum may need a recovery step.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　After a push, where could one step arrest the motion? Measure horizontal centre-of-mass position x, velocity v and height h.
+2. **Representation**　Start with a constant-height inverted pendulum and no change in angular momentum. With gravity g, the frequency ω=√(g/h) converts velocity v into distance v/ω.
+3. **Method**　In this special case, supporting at x+v/ω cancels the divergent component. The paper then adds a flywheel to model body angular momentum and studies a capture region.
+4. **Check it**　Exercise. At ω=3 /s and v=0.3 m/s the point lies 0.1 m ahead. Reverse velocity at fixed position and check which way the point moves.
+
+</details>
+
 **Scope**　Capture depends on model assumptions. Foot placement also depends on reach, contact and joint limits.
 
 <details class="paper-prompts" markdown="block">
@@ -2085,6 +2987,16 @@ Compare states with equal center-of-mass positions but different velocities. Tra
 **2019** · [Learning agile and dynamic motor skills for legged robots ↗](https://arxiv.org/abs/1901.08652)
 
 Follow the ANYmal actuator model from simulation training to real execution. Compare policy targets with joint responses.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Can a simulated running policy transfer? Separate commanded body velocity, measured joint state and actual actuator output.
+2. **Representation**　Actuators respond with a lag. Fit torque response from histories of joint errors and velocities to capture that dynamic in simulation.
+3. **Method**　Train the policy in simulation with the actuator model using tracking rewards and costs. At deployment the policy supplies joint targets and the physical actuators produce torque.
+4. **Check it**　Exercise. Plot simulated responses to one command with ideal and learned actuators. Compare rise time first, then steady-state tracking error.
+
+</details>
 
 **Scope**　Quadruped results need separate validation for a biped. The contact exercises use the course model.
 
@@ -2123,6 +3035,16 @@ Follow the ANYmal actuator model from simulation training to real execution. Com
 
 Identify the success indicator, shortest path and actual path in SPL. Score success first and then the efficiency of successful paths.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Both agents arrive, but one takes a detour. Fix start, goal, stopping rule and success definition for each episode.
+2. **Representation**　Record binary success S, shortest feasible distance L and travelled length P in the same units. Use positive L.
+3. **Method**　Compute S × L/max(L,P) per episode and average over all episodes to get SPL. Failure contributes zero and the denominator caps each score at one.
+4. **Check it**　Exercise. A successful 5 m route with a 4 m optimum scores 0.8. A failed second run scores 0. SPL is 0.4 while success rate is 0.5.
+
+</details>
+
 **Scope**　Navigation metrics depend on the task. Manipulation needs its own definition of success and cost.
 
 <details class="paper-prompts" markdown="block">
@@ -2143,6 +3065,16 @@ Identify the success indicator, shortest path and actual path in SPL. Score succ
 **2013** · [The Tail at Scale ↗](https://research.google/pubs/the-tail-at-scale/)
 
 Study how slow responses affect a request involving many components. Time the segments of a robot observation-to-action path.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Why can an occasionally slow service delay a whole request? Record completion times of all required parallel branches.
+2. **Representation**　For simultaneous mandatory branches the last finish determines latency. Sequential dependencies instead accumulate time along their path.
+3. **Method**　Trace hedging. After a delay, send a second request to another replica, take the first result and account for the extra load.
+4. **Check it**　Exercise. Ten independent branches that each finish on time with probability 0.99 all succeed with probability 0.99¹⁰≈0.904. Revisit independence under shared failures.
+
+</details>
 
 **Scope**　The paper concerns large services. Estimate robot-cycle percentiles and deadlines from your own logs.
 
@@ -2169,6 +3101,16 @@ Study how slow responses affect a request involving many components. Time the se
 
 Choose a variation axis. Trace how standard and perturbed scenes are compared and inspect the differences across tasks.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　If grasping fails after a scene change, is the object, light or camera responsible? Fix the task and success rule.
+2. **Representation**　Define a reference scene and controllable perturbation axes. Change one axis at a time to isolate sensitivity.
+3. **Method**　Run the same policy under reference, single and combined variations. Keep successes and trial counts per task before comparing drops.
+4. **Check it**　Exercise. A drop from 18/20 to 12/20 under new lighting is 30 percentage points. Add a colour shift to test whether individual effects explain combined failures.
+
+</details>
+
 **Scope**　The simulated variations bound the test. Results depend on the scenes, models and protocol.
 
 <details class="paper-prompts" markdown="block">
@@ -2189,6 +3131,16 @@ Choose a variation axis. Trace how standard and perturbed scenes are compared an
 **2021** · [What Matters in Learning from Offline Human Demonstrations for Robot Manipulation ↗](https://arxiv.org/abs/2108.03298)
 
 Record tasks, demonstrators and data quality before examining closed-loop scores. Separate task difficulty from demonstration quality.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Can a robot learn to grasp from recorded demonstrations? In each episode, pair what the robot sensed at each step with the action the operator took.
+2. **Representation**　Take behavior cloning. The policy receives images and robot state, with demonstrated actions as labels. A recurrent network can keep recent history to distinguish approaching an object from withdrawing.
+3. **Method**　Save policies at several training checkpoints. Measure action loss on held-out demonstrations, then roll out each policy to see whether it finishes the task as its own errors accumulate.
+4. **Check it**　Exercise. A has loss 0.02 and 6 successes in 10 attempts. B has 0.03 and 8 in 10. Select by each criterion, then estimate performance on fresh episodes to keep selection separate from testing.
+
+</details>
 
 **Scope**　Frames within a demonstration are correlated. The episode-level split below is a course audit exercise.
 
@@ -2215,6 +3167,16 @@ Record tasks, demonstrators and data quality before examining closed-loop scores
 
 Start from successes and independent trials. Compare the sample proportion with the inverted score interval, especially near perfect success.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A robot succeeds in 10 of 10 grasps. Does that establish perfect long-run success? Assume independent trials with common probability p and compute the observed fraction from n trials.
+2. **Representation**　Propose a candidate p and measure its distance from the observed proportion. The standard deviation under that candidate is √(p(1−p)/n), which varies with p.
+3. **Method**　For the usual two-sided 95% approximation, retain p if its distance from the observed fraction is at most 1.96 × √(p(1−p)/n). Squaring gives a quadratic in p whose roots are the Wilson limits.
+4. **Check it**　Exercise. With all successes the lower limit is n/(n+1.96²). It is about 0.72 for 10 trials and 0.96 for 100. The observed proportions match but interval widths differ.
+
+</details>
+
 **Scope**　The binomial model assumes independent trials with a common probability. Consecutive video frames share an episode.
 
 <details class="paper-prompts" markdown="block">
@@ -2234,6 +3196,16 @@ Start from successes and independent trials. Compare the sample proportion with 
 
 Count runs per task. Inspect interval estimates from stratified bootstrapping, performance profiles and the interquartile mean alongside point scores.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　With few RL seeds, how reliable is a mean difference? Keep a score for each independent run on each task.
+2. **Representation**　Put tasks on comparable score scales. For the interquartile mean, trim the bottom and top quarters and average the middle half.
+3. **Method**　In a stratified bootstrap, resample runs within each task with replacement, recompute the aggregate and use its distribution for intervals. Also plot fractions exceeding score thresholds.
+4. **Check it**　Exercise. For 1, 2, 3, 100, compare the mean of 26.5 with the interquartile mean of 2.5. Change the outlier and see which statistic moves.
+
+</details>
+
 **Scope**　Aggregate uncertainty across tasks and a binomial interval for one task estimate different quantities.
 
 <details class="paper-prompts" markdown="block">
@@ -2250,6 +3222,16 @@ Count runs per task. Inspect interval estimates from stratified bootstrapping, p
 **2017** · [Deep Reinforcement Learning that Matters ↗](https://arxiv.org/abs/1709.06560)
 
 Inspect variation due to seeds, hyperparameters and implementations. Compare budgets before attributing score gaps to algorithms.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Two reinforcement learning curves differ. The cause might be the algorithm, initialization or tuning. Fix the environment version, interaction budget and return definition first.
+2. **Representation**　Treat each independent training run as one sample and record its seed and hyperparameters. Adjacent checkpoints of one run are correlated and cannot replace independent runs.
+3. **Method**　Repeat training per configuration and align evaluations by environment steps. Inspect within-algorithm spread before comparing it with the difference between algorithms.
+4. **Check it**　Exercise. Returns (10,10,10) and (1,1,28) both average 10. How would a comparison based solely on the best run change the conclusion?
+
+</details>
 
 **Scope**　The two-factor and repeated-selection exercises below use course examples.
 
@@ -2280,6 +3262,16 @@ Inspect variation due to seeds, hyperparameters and implementations. Compare bud
 
 Separate system identification, actuator modeling and latency simulation from randomization and perturbation training. Match each to an error source.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Why might a gait fail in transfer? Align simulated and recorded joint responses to the same command in time.
+2. **Representation**　Identify measurable physical parameters and model actuator response and communication latency to better match recorded behaviour.
+3. **Method**　Randomize uncertain physical conditions and train under disturbances so that the policy experiences multiple response models.
+4. **Check it**　Exercise. Compare phase lag on held-out logs for two simulators. Evaluate policies under unseen disturbances separately to distinguish model fit from control performance.
+
+</details>
+
 **Scope**　The evaluated quadruped and gaits bound the reported results. Other embodiments require new identification and evaluation.
 
 <details class="paper-prompts" markdown="block">
@@ -2300,6 +3292,16 @@ Separate system identification, actuator modeling and latency simulation from ra
 **2017** · [Sim-to-Real Transfer of Robotic Control with Dynamics Randomization ↗](https://arxiv.org/abs/1710.06537)
 
 Trace changes in simulated dynamics during training and the policy evaluation on a real task. List variables directly visible to the policy.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　The same push can leave a puck in different places depending on friction. The policy observes state and goal, while the real dynamics parameters may be hidden at deployment.
+2. **Representation**　Randomize arm and puck dynamics and control-loop conditions in simulation. Similar actions now lead to different outcomes, exposing the policy to a family of environments.
+3. **Method**　A recurrent network compresses past states and actions into memory. Goal-reaching returns guide policy training. At inference, previous displacement can inform the next push.
+4. **Check it**　Exercise · Start two simulations with different friction from the same state. Measure sliding distance after an identical push, then compare the next action with memory retained or reset.
+
+</details>
 
 **Scope**　The distribution covers finite variation. Wider training ranges may also make learning harder.
 
@@ -2326,6 +3328,16 @@ Trace changes in simulated dynamics during training and the policy evaluation on
 
 Follow SIMPLER&#x27;s paired simulated and real evaluations. Distinguish agreement in policy ranking from agreement in absolute success rates.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Can simulation help shortlist manipulation policies? Select policies with real evaluations of the same task and align success criteria.
+2. **Representation**　Match viewpoint, object layout and robot control as closely as possible. Create scene variants to measure sensitivity to appearance.
+3. **Method**　Pair simulated and real success rates per policy. Examine ranking reversals, absolute gaps and task-specific discrepancies.
+4. **Check it**　Exercise. Two policies score 90% and 70% in simulation versus 60% and 40% in reality. Ranking agrees while both overestimate by 30 points.
+
+</details>
+
 **Scope**　Observed correlations apply within the evaluation scope. Camera, robot or task changes call for a new comparison.
 
 <details class="paper-prompts" markdown="block">
@@ -2345,6 +3357,16 @@ Follow SIMPLER&#x27;s paired simulated and real evaluations. Distinguish agreeme
 
 List objectives, constraints and disturbances separately. Check how a high-return controller might still violate a constraint.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Two controllers track a target. Which violates constraints more often? Specify objective, initial conditions and state or action constraints in the same simulation.
+2. **Representation**　Use the same environment interface and declare what model, constraints and disturbance information each controller receives.
+3. **Method**　Log state, control and constraint values step by step. Compute tracking cost separately from violation counts or magnitudes under each disturbance.
+4. **Check it**　Exercise. A simulated trace of 0.8, 1.1, 0.9 exceeds a limit of 1 only at step two by 0.1. Its average hides that event.
+
+</details>
+
 **Scope**　Simulated benchmarks compare constraint behavior. They cannot authorize hardware operation.
 
 <details class="paper-prompts" markdown="block">
@@ -2361,6 +3383,16 @@ List objectives, constraints and disturbances separately. Check how a high-retur
 **2019** · [Challenges of Real-World Reinforcement Learning ↗](https://arxiv.org/abs/1904.12901)
 
 Separate sensing delays, actuation delays and environment changes. Check which metrics expose tail behavior and violations.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　What deployment conditions can an offline score miss? List data, observable state, delays and costs as task constraints.
+2. **Representation**　Distinguish delayed sensing, delayed actuation and partial observability. Delays shift events in time, while missing information can make different states look identical.
+3. **Method**　Use the paper’s challenge categories to design comparisons. Add one restriction at a time and log returns, constraint violations and interaction cost.
+4. **Check it**　Exercise. Delay observations by one frame in one simulation and actions by one frame in another. Compare timestamps to identify which quantity becomes stale.
+
+</details>
 
 **Scope**　The paper frames real-world challenges. The log exercise below is limited to simulated events.
 
@@ -2395,6 +3427,16 @@ Separate sensing delays, actuation delays and environment changes. Check which m
 
 See how WILDS splits data by conditions such as collection site and separates in-domain performance from generalization.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　If a random split looks good, what happens at a new hospital or site? Define domain labels such as hospital, location or time.
+2. **Representation**　Split training, validation and test domains by the actual source of variation in each dataset. Keep correlated samples in their assigned groups.
+3. **Method**　Select a model on the designated validation split and compare in-domain and out-of-domain performance with the task metric. Inspect worst-group results when applicable.
+4. **Check it**　Exercise. Treat cameras as domains. If images from the held-out camera contributed to normalization, recompute the statistics using training data only and evaluate again.
+
+</details>
+
 **Scope**　Splitting robot demonstrations by room adapts the benchmark’s evaluation idea to robotics.
 
 <details class="paper-prompts" markdown="block">
@@ -2419,6 +3461,16 @@ See how WILDS splits data by conditions such as collection site and separates in
 **1986** · [Learning representations by back-propagating errors ↗](https://doi.org/10.1038/323533a0)
 
 Trace output error back one layer and see how downstream weights affect a hidden unit’s gradient.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Given only the final prediction error, how should each hidden connection change? Save the inputs and outputs of every layer for one training example.
+2. **Representation**　Multiply each incoming activation by its connection weight, sum the products and apply the activation function. Compute a squared-error loss from prediction and target.
+3. **Method**　Work backward by summing downstream error signals weighted by their connections, then multiplying by the local activation derivative. Multiply this signal by the connection input to obtain the loss gradient for that weight.
+4. **Check it**　Example · With input 2 and a loss derivative of 0.3 at the weighted sum, the weight gradient is 0.6. Plain gradient descent with learning rate 0.1 moves a weight from 1 to 0.94.
+
+</details>
 
 **Scope**　Finite differences can spot-check backpropagation but are costly for every parameter in a large model.
 
@@ -2445,6 +3497,16 @@ Trace output error back one layer and see how downstream weights affect a hidden
 
 Compare the Adam and AdamW updates and locate whether the decay term passes through adaptive gradient scaling.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　How should large weights shrink when using Adam? Distinguish data gradient g, learning rate η and decay coefficient λ.
+2. **Representation**　Adding λw to the gradient feeds the penalty on weight w into both moment estimates. Its effect then depends on parameter-specific history.
+3. **Method**　AdamW computes the adaptive update from the data gradient and shrinks the old weight separately. A common form starts with (1−ηλ)w and subtracts the adaptive update.
+4. **Check it**　Exercise. With zero adaptive update, w=2, η=0.1 and λ=0.01, the shrinkage factor is 0.999 and the new weight is 1.998.
+
+</details>
+
 **Scope**　Identical regularization coefficients can produce different parameter changes across optimizers.
 
 <details class="paper-prompts" markdown="block">
@@ -2469,6 +3531,16 @@ Compare the Adam and AdamW updates and locate whether the decay term passes thro
 **2021** · [Learning Transferable Visual Models From Natural Language Supervision ↗](https://arxiv.org/abs/2103.00020)
 
 Read CLIP’s batch similarity matrix and trace a matched pair through image-to-text and text-to-image retrieval.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Given images and their captions, how can matching pairs become close in feature space? Retain each pair’s index.
+2. **Representation**　Encode images and text separately, project to a shared dimension and normalize. Pairwise dot products form an image–text similarity matrix.
+3. **Method**　Scale similarities by temperature. Retrieve text along rows and images along columns. Optimize both directions with a symmetric cross-entropy loss.
+4. **Check it**　Exercise. For two images and two captions with diagonal matches, identify the incorrect row if both favour caption one. Then inspect column retrieval.
+
+</details>
 
 **Scope**　Image–text scores capture semantic alignment. Grasp poses require additional spatial information and control signals.
 
@@ -2495,6 +3567,16 @@ Read CLIP’s batch similarity matrix and trace a matched pair through image-to-
 
 Trace how DAgger collects states visited with learner participation, queries expert labels and aggregates them for retraining.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A steering policy fitted only on expert paths may encounter unfamiliar states as soon as it drifts. DAgger seeks expert actions for states the learner actually visits.
+2. **Representation**　Collect trajectories with the current policy, optionally mixing in expert control early on. For each visited state, ask the expert which action it would take there.
+3. **Method**　Pair the states with the expert’s actions and retrain on the union of all rounds. If the learner mistakenly steered left, use the expert’s corrective action as the label.
+4. **Check it**　Exercise. Start the simulated vehicle right of center with no expert help. Compare the initial and aggregated policies on steps to recover and how often recovery fails.
+
+</details>
+
 **Scope**　Recovery labels for states off the demonstration path require a reliable expert.
 
 <details class="paper-prompts" markdown="block">
@@ -2519,6 +3601,16 @@ Trace how DAgger collects states visited with learner participation, queries exp
 **2023** · [Diffusion Policy: Visuomotor Policy Learning via Action Diffusion ↗](https://arxiv.org/abs/2303.04137)
 
 Trace conditional denoising into a full action sequence and locate the next observation in receding-horizon execution.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　An arm can pass either side of a cup, while the average path may hit it. Diffusion Policy conditions a coherent action sequence on recent observations.
+2. **Representation**　During training, draw a diffusion step and mix known Gaussian noise into a demonstrated action sequence using that step’s coefficients. Learn to predict the noise from the noisy sequence, step index and observations.
+3. **Method**　At inference, start from fresh noise. A sampler repeatedly uses network predictions to refine the sequence. Execute a prefix of the finished plan, observe again and replan. Intermediate noisy values stay inside the computer.
+4. **Check it**　Exercise. Hold the cup scene fixed and use five noise seeds. Plot the final paths, check each for clearance, then check whether their average path is feasible too.
+
+</details>
 
 **Scope**　Denoising iterations, predicted actions and executed actions count different processes.
 
@@ -2545,6 +3637,16 @@ Trace conditional denoising into a full action sequence and locate the next obse
 
 Compare a task-defined deadline with a training cutoff and see how they affect value targets.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Two traces stop at step 100. One task lasts exactly 100 steps, while the other collector simply resets every 100 steps. Their final positions can have different futures.
+2. **Representation**　In a finite-horizon task, remaining time can change the best decision, so include it in state. For a continuing task, preserve the final observation before an artificial reset.
+3. **Method**　At actual termination the last target is the immediate reward. At truncation add the discount factor γ times the estimated value of the final observation, accounting for the unseen future.
+4. **Check it**　Example · With reward 1, γ = 0.9 and estimated final value 5, the terminal target is 1 and the truncated target is 1 + 0.9 × 5 = 5.5. Keep the reset observation out of this calculation.
+
+</details>
+
 **Scope**　Whether to bootstrap depends on the task definition. A single end flag can hide the distinction.
 
 <details class="paper-prompts" markdown="block">
@@ -2569,6 +3671,16 @@ Compare a task-defined deadline with a training cutoff and see how they affect v
 **2018** · [Residual Reinforcement Learning for Robot Control ↗](https://arxiv.org/abs/1812.03201)
 
 Trace how a base controller and a learned residual combine into a command during contact-rich manipulation.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A base controller moves near the goal but leaves a contact error. Specify the feedback state and units of its output.
+2. **Representation**　Compute nominal command u with the base controller. Have a policy predict correction r in matching units and coordinates.
+3. **Method**　Interact using u+r. The next state and reward reflect the combined command and provide the training signal for the residual policy.
+4. **Check it**　Exercise. In simulation, 4 mm plus −1 mm gives 3 mm. Repeat the same start with r set to zero and compare endpoint error and contact.
+
+</details>
 
 **Scope**　Using a retargeted human trajectory as the base is a course extension requiring separate contact and stability tests.
 
@@ -2595,6 +3707,16 @@ Trace how a base controller and a learned residual combine into a command during
 
 See how RT-2 tokenizes actions and co-fine-tunes on web vision–language data and robot demonstrations.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Robot demonstrations show how to move. Web image–text examples provide broader semantics. RT-2 brings both to tasks such as selecting an object by its use.
+2. **Representation**　Discretize demonstrated motion, rotation and gripper commands and encode them with a termination flag. The model can now express robot actions and ordinary text through its token output interface.
+3. **Method**　During co-fine-tuning, web examples supply text targets and robot examples supply action targets. During control, use the current image and instruction, constrain generation to action symbols and decode them for the controller.
+4. **Check it**　Exercise. Put a sponge and a cup in the scene. Compare “pick up the sponge” with “pick up something to wipe up water.” Score the chosen object separately from grasp stability.
+
+</details>
+
 **Scope**　Semantic understanding and reliable grasp execution need separate evaluation.
 
 <details class="paper-prompts" markdown="block">
@@ -2619,6 +3741,16 @@ See how RT-2 tokenizes actions and co-fine-tunes on web vision–language data a
 **2018** · [A micro Lie theory for state estimation in robotics ↗](https://arxiv.org/abs/1812.01537)
 
 Read the rigid transform of a point and its inverse. Use the sensor origin to see why the inverse rotates the translation term too.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A camera sees a grasp point, but the controller needs base coordinates. Given camera-to-wrist and wrist-to-base poses, first record the direction of each transform.
+2. **Representation**　Write a rigid pose as T = (R,t). Rotation R aligns axes and translation t locates the source origin in the destination frame. Point p becomes Rp+t.
+3. **Method**　Apply camera-to-wrist first and wrist-to-base second. Expanding the nested expressions shows that the outer rotation acts on the inner translation too. Translations generally cannot simply be added.
+4. **Check it**　Exercise. Rotate wrist point (1,0,0) m by +90° about z and translate by (2,0,0) m to obtain (2,1,0) m. Subtract the translation and undo the rotation to recover the original point.
+
+</details>
 
 **Scope**　With a fixed transform both frames describe one point. Turning the sensor also moves a point attached to it.
 
@@ -2645,6 +3777,16 @@ Read the rigid transform of a point and its inverse. Use the sensor origin to se
 
 Follow the unit ball of joint rates through the Jacobian. Sketch its planar ellipse and distinguish a rotation from a shortening of the minor axis.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Tool motion is easier in some directions than others, depending on posture. Fix a posture and bound the joint-rate vector’s norm by one.
+2. **Representation**　Allowed joint rates fill a unit ball. Applying the posture-dependent Jacobian J to each rate maps it to a tool velocity ellipsoid that can collapse to a lower-dimensional set.
+3. **Method**　The singular values of J give semiaxis lengths, and the shortest axis is the most restricted direction. With no more task dimensions than joints, their product √det(JJᵀ) scales the volume.
+4. **Check it**　Exercise. Semiaxes 2 and 0.5 have product 1, the same as two unit semiaxes. Compare shortest axes to reveal the directional difference hidden by this scalar.
+
+</details>
+
 **Scope**　For this two-by-two position Jacobian the absolute determinant scales area. Its value alone cannot identify the hardest direction of motion.
 
 <details class="paper-prompts" markdown="block">
@@ -2669,6 +3811,16 @@ Follow the unit ball of joint rates through the Jacobian. Sketch its planar elli
 **1989** · [Integrator Windup and How to Avoid It ↗](https://doi.org/10.23919/ACC.1989.4790464)
 
 Trace the anti-windup loop. Locate the difference between controller demand and actuator output and follow its effect on the integral state.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　An actuator can deliver less than the controller requests. Persistent tracking error builds up in the integrator and can keep requesting acceleration when deceleration is needed.
+2. **Representation**　Plot the requested signal v, the limited output u and the integral term I. The difference u − v is zero without clipping and negative above the upper limit.
+3. **Method**　Back-calculation adds (u − v)/T to the rate of I. The tracking time constant T scales a correction opposing the excess demand, reducing unwanted accumulation.
+4. **Check it**　Example · With v = 12, u = 8 and T = 2 s, the correction is −2 units/s. An original integral rate of 3 units/s still leaves 1 unit/s of growth.
+
+</details>
 
 **Scope**　The lab uses PD control with no integral term. It shows force clipping. Integral buildup and anti-windup recovery require an additional state.
 
@@ -2695,6 +3847,16 @@ Trace the anti-windup loop. Locate the difference between controller demand and 
 
 In the receding-horizon diagram, circle the generated sequence and its executed prefix. Mark when the next observation enters planning.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　An arm can pass either side of a cup, while the average path may hit it. Diffusion Policy conditions a coherent action sequence on recent observations.
+2. **Representation**　During training, draw a diffusion step and mix known Gaussian noise into a demonstrated action sequence using that step’s coefficients. Learn to predict the noise from the noisy sequence, step index and observations.
+3. **Method**　At inference, start from fresh noise. A sampler repeatedly uses network predictions to refine the sequence. Execute a prefix of the finished plan, observe again and replan. Intermediate noisy values stay inside the computer.
+4. **Check it**　Exercise. Hold the cup scene fixed and use five noise seeds. Plot the final paths, check each for clearance, then check whether their average path is feasible too.
+
+</details>
+
 **Scope**　The lab schedules inference and execution sequentially with fixed inference latency. Its observation ages apply to that schedule.
 
 <details class="paper-prompts" markdown="block">
@@ -2719,6 +3881,16 @@ In the receding-horizon diagram, circle the generated sequence and its executed 
 **1927** · [Probable Inference, the Law of Succession, and Statistical Inference ↗](https://doi.org/10.1080/01621459.1927.10502953)
 
 Follow Wilson’s inversion from a candidate success probability to a range compatible with the observed counts. Examine why a perfect run still has a lower bound below 100%.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A robot succeeds in 10 of 10 grasps. Does that establish perfect long-run success? Assume independent trials with common probability p and compute the observed fraction from n trials.
+2. **Representation**　Propose a candidate p and measure its distance from the observed proportion. The standard deviation under that candidate is √(p(1−p)/n), which varies with p.
+3. **Method**　For the usual two-sided 95% approximation, retain p if its distance from the observed fraction is at most 1.96 × √(p(1−p)/n). Squaring gives a quadratic in p whose roots are the Wilson limits.
+4. **Check it**　Exercise. With all successes the lower limit is n/(n+1.96²). It is about 0.72 for 10 trials and 0.96 for 100. The observed proportions match but interval widths differ.
+
+</details>
 
 **Scope**　The width captures sampling uncertainty under independent trials with a common success probability. Counting frames from one episode inflates the trial count.
 
@@ -2745,6 +3917,16 @@ Follow Wilson’s inversion from a candidate success probability to a range comp
 
 Read the planar contact constraints and pair each normal load with its tangential friction bound. Predict which finger reaches its bound first under an eccentric load.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A pushing trajectory may have unknown contact and release times. Given geometry, initial state and a goal, allow the optimizer to choose actions and contact states together.
+2. **Representation**　Discretize time and assign states, controls and candidate contact forces at each step. Let g denote surface separation and f compressive normal force. Both must be nonnegative.
+3. **Method**　Enforce complementarity gf = 0 to rule out force across a gap. Include friction conditions and discrete dynamics in the nonlinear optimization. At zero separation, motion and force balance still determine the load.
+4. **Check it**　Exercise. A 2 mm gap with 3 N normal force violates complementarity. Zero gap and zero force allow unloaded touching. Check the gap, force and product separately.
+
+</details>
+
 **Scope**　The lab sets the residual by hand and assumes both contacts exist. Static margins test one grasp pose. The paper also solves for contact modes along a trajectory.
 
 <details class="paper-prompts" markdown="block">
@@ -2769,6 +3951,16 @@ Read the planar contact constraints and pair each normal load with its tangentia
 **2024** · [OpenVLA: An Open-Source Vision-Language-Action Model ↗](https://arxiv.org/abs/2406.09246)
 
 Read how OpenVLA uses per-dimension training quantiles to set action bins. Track a translation channel from a bin index to physical displacement.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A robot must move from an image and an instruction, while a language model emits tokens. OpenVLA represents each numerical component of a robot action with a token.
+2. **Representation**　For each dimension, divide the training range between its 1st and 99th percentiles into 256 bins. This limits the influence of outliers on resolution. Assign each bin a rarely used vocabulary entry.
+3. **Method**　Train on image features and instructions using next-token loss on the action tokens. At deployment generate those tokens in sequence, look up their numerical values and restore the target robot’s scale.
+4. **Check it**　Exercise. Suppose the range is −128 to 128 mm. Its bin width is 256/256 = 1 mm. Halve the range and decode the same bin index to see why the physical value changes.
+
+</details>
 
 **Scope**　The lab rescales a continuous value over symmetric bounds. Decoding a discrete action also requires model bins, dataset statistics and a coordinate frame.
 
@@ -2795,6 +3987,16 @@ Read how OpenVLA uses per-dimension training quantiles to set action bins. Track
 
 Follow scaled dot-product attention in Section 3.2.1 from queries and keys to weights and value vectors.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Which context matters for a token? Give each token an embedding and add a position signal so word order can affect the result.
+2. **Representation**　In self-attention, project inputs through three learned matrices. A query Q specifies what to look for, a key K is matched against it, and a value V carries the information to pass on.
+3. **Method**　Dot one query with each key. Divide by the square root of the key dimension to limit the scale of large dot products. Softmax across keys makes the weights sum to one. Use them to average the values.
+4. **Check it**　Exercise. With values 2 and 10 and weights 0.75 and 0.25, the result is 0.75×2 + 0.25×10 = 4. If a causal mask hides the second position, the first gets weight 1 and the result becomes 2.
+
+</details>
+
 **Scope**　The three-position example isolates one weighted sum. A full model combines several heads across layers.
 
 <details class="paper-prompts" markdown="block">
@@ -2819,6 +4021,16 @@ Follow scaled dot-product attention in Section 3.2.1 from queries and keys to we
 **2023** · [Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware ↗](https://arxiv.org/abs/2304.13705)
 
 See how ACT predicts a chunk from one observation and combines predictions for the same execution time across observations.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　In bimanual insertion, neighboring motions must fit together. ACT takes images and joint positions and predicts several successive joint targets at once. They form an action chunk.
+2. **Representation**　During training, a conditional variational encoder uses joint positions and the demonstrated chunk to infer a distribution over a style variable z. The policy reconstructs the chunk from a sample of z and the observations.
+3. **Method**　The reconstruction loss measures action error. A KL term keeps the inferred distribution close to its prior. At test time ACT drops the encoder and sets z to the prior mean, zero. Temporal ensembling blends predictions for the same execution time.
+4. **Check it**　Exercise. At step 0 predict steps 0, 1, 2. At step 1 predict steps 1, 2, 3. For execution at step 1, blend the second entry of the first chunk with the first entry of the second chunk.
+
+</details>
 
 **Scope**　ACT ensembles overlapping predictions. Diffusion denoising and flow integration take place within their respective generators.
 
@@ -2845,6 +4057,16 @@ See how ACT predicts a chunk from one observation and combines predictions for t
 
 See how RTC generates a new chunk while executing the previous one and constrains inpainting with the committed prefix.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A new observation arrives during the previous action chunk. If generation takes several control ticks, which commands can still change?
+2. **Representation**　Convert latency to control steps. Align chunks by execution timestamp and mark the prefix that the old plan must execute before the new one is ready.
+3. **Method**　Guide action inpainting with the committed prefix so the continuation is compatible with it. Skip actions that have already executed when handing over.
+4. **Check it**　Exercise. At 20 ms per tick and 60 ms latency, three aligned ticks are committed. Draw the timeline and check that none is repeated.
+
+</details>
+
 **Scope**　Timestamps identify stale actions. Smooth handoffs also depend on agreement between the two trajectories.
 
 <details class="paper-prompts" markdown="block">
@@ -2869,6 +4091,16 @@ See how RTC generates a new chunk while executing the previous one and constrain
 **2019** · [RLBench: The Robot Learning Benchmark &amp; Learning Environment ↗](https://arxiv.org/abs/1909.12271)
 
 Trace how the planner connects task waypoints to produce a demonstration with multiple camera views.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　How can demonstrations be generated across manipulation tasks? Specify the scene, task variations, success conditions and ordered waypoints.
+2. **Representation**　Break the task into segments such as approach, manipulation and retreat. Associate poses and gripper events with waypoints.
+3. **Method**　Connect waypoints with a motion planner in simulation, record multiple views and robot states during execution and check the task success signal.
+4. **Check it**　Exercise. Move closure one waypoint earlier. Inspect frame by frame whether a feasible path still grasps the object.
+
+</details>
 
 **Scope**　Multiple views of one demonstration share a single execution and count as one trial.
 
@@ -2895,6 +4127,16 @@ Trace how the planner connects task waypoints to produce a demonstration with mu
 
 Follow the image and instruction to discrete action tokens, then decode each dimension into a continuous command.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A robot must move from an image and an instruction, while a language model emits tokens. OpenVLA represents each numerical component of a robot action with a token.
+2. **Representation**　For each dimension, divide the training range between its 1st and 99th percentiles into 256 bins. This limits the influence of outliers on resolution. Assign each bin a rarely used vocabulary entry.
+3. **Method**　Train on image features and instructions using next-token loss on the action tokens. At deployment generate those tokens in sequence, look up their numerical values and restore the target robot’s scale.
+4. **Check it**　Exercise. Suppose the range is −128 to 128 mm. Its bin width is 256/256 = 1 mm. Halve the range and decode the same bin index to see why the physical value changes.
+
+</details>
+
 **Scope**　The same token can map to different physical commands under different dataset statistics and controllers.
 
 <details class="paper-prompts" markdown="block">
@@ -2919,6 +4161,16 @@ Follow the image and instruction to discrete action tokens, then decode each dim
 **2018** · [Learning Latent Dynamics for Planning from Pixels ↗](https://arxiv.org/abs/1811.04551)
 
 See how PlaNet rolls out candidate action sequences in latent space and refines them with the cross-entropy method.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　PlaNet learns from images, past actions and recorded rewards. It must predict what an action would do so it can plan without supplied equations of motion.
+2. **Representation**　A recurrent memory carries history and a stochastic latent variable represents uncertainty. During training, images correct the state estimate. A separate prediction from prior state and action learns to account for later images and rewards.
+3. **Method**　At execution, update the latent state with the latest image. Simulate candidate action sequences in latent space, sum predicted rewards and use high-scoring sequences to refine the sampling mean and variance over several rounds.
+4. **Check it**　Exercise. If the first scalar actions of two elite sequences are 0.2 and 0.4, the updated first-step mean is 0.3. Execute that first step, observe again and replan. Later actions remain open to revision.
+
+</details>
 
 **Scope**　Predicted returns can drift away from observed returns as the rollout horizon grows.
 
@@ -2945,6 +4197,16 @@ See how PlaNet rolls out candidate action sequences in latent space and refines 
 
 Compare the two terms in the PPO clipped objective and track how the advantage sign changes which side clips.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Repeatedly updating on one batch can change a policy too quickly. Clipped PPO records the old probability of the sampled action and estimates its advantage A relative to a baseline.
+2. **Representation**　Score the same action in the same state under the new policy. The ratio r is the new probability divided by the old one, using densities for continuous actions. A ratio above 1 means increased preference.
+3. **Method**　Compare r×A with the clipped ratio times A. Maximize the batch average of the smaller term. Positive advantages limit the incentive to raise probability further. Negative advantages limit the incentive to lower it further.
+4. **Check it**　Exercise. With a clip range of 0.8 to 1.2 and r = 1.5, A = 2 gives the smaller of 3 and 2.4, or 2.4. With A = −2 the smaller value is −3. Clipping does not impose a hard bound on r.
+
+</details>
+
 **Scope**　Clipping limits the incentive from a sample without guaranteeing a bound on the policy’s KL divergence.
 
 <details class="paper-prompts" markdown="block">
@@ -2969,6 +4231,16 @@ Compare the two terms in the PPO clipped objective and track how the advantage s
 **2023** · [Open X-Embodiment: Robotic Learning Datasets and RT-X Models ↗](https://arxiv.org/abs/2310.08864)
 
 Trace multi-robot data into RT-X training and inspect how different platforms represent end-effector and gripper actions.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Robots vary in cameras and control conventions. Open X-Embodiment brings together demonstrations across embodiments. RT-X tests whether one robot’s data can help another perform a task.
+2. **Representation**　For RT-X, select a camera view and resize images. Organize translation, rotation and gripper control into seven action components. Normalize by dataset and discretize them, with a separate termination signal.
+3. **Method**　Mix examples across robots and train the policy to predict action tokens from vision and task instructions. Decode with the target embodiment’s conventions. The same vector can produce different motion under different frames or absolute versus incremental control.
+4. **Check it**　Exercise. At position 0.30 m, decode a component as 0.02 m. An absolute target is 0.02 m, while a displacement gives a target of 0.32 m. Check the interface before comparing transfer success.
+
+</details>
 
 **Scope**　Equal-length vectors can use different frames, units and gripper conventions.
 
@@ -2995,6 +4267,16 @@ Trace multi-robot data into RT-X training and inspect how different platforms re
 
 See how SayCan scores a step’s relevance with language and estimates its feasibility with a skill value function.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　For “bring me water,” a plausible next step may be infeasible in the current scene. SayCan starts with the instruction, previous steps, current observations and a repertoire of learned skills.
+2. **Representation**　Assign two scores to each candidate skill. The language model evaluates relevance given the instruction and history. A skill value function estimates the chance of success from the current state.
+3. **Method**　Multiply the two scores for each skill and rank the candidates. Execute the selected skill with its low-level policy. Append the step to the history and choose again from the updated state until termination is selected.
+4. **Check it**　Exercise. Grasping scores 0.9 and 0.1. Approaching scores 0.6 and 0.8. The products are 0.09 and 0.48, so approach first. Reassess grasp feasibility after moving.
+
+</details>
+
 **Scope**　Selection is constrained by the available skills and the quality of feasibility estimates.
 
 <details class="paper-prompts" markdown="block">
@@ -3019,6 +4301,16 @@ See how SayCan scores a step’s relevance with language and estimates its feasi
 **2017** · [Domain Randomization for Transferring Deep Neural Networks from Simulation to the Real World ↗](https://arxiv.org/abs/1703.06907)
 
 Inspect the randomized rendering conditions and the object localization errors on real images.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　How can a localizer trained on renders transfer to photographs? Specify the image input and 3D object-location label.
+2. **Representation**　Read ground-truth coordinates from the simulator, vary textures, lighting, camera and distractors, and keep labels in the chosen frame.
+3. **Method**　Train one localizer on many rendered appearances to encourage stable geometric cues. Evaluate position error separately on real images.
+4. **Check it**　Exercise. Hold object and camera fixed and change the tablecloth. If the estimate moves, check for accidental texture–position correlations.
+
+</details>
 
 **Scope**　Visual transfer alone leaves friction and actuator dynamics unverified.
 
@@ -3045,6 +4337,16 @@ Inspect the randomized rendering conditions and the object localization errors o
 
 Trace how SPIDER’s sampling solver exploits task structure to convert human demonstrations into robot trajectories in simulation.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Human demonstrations record hand and object motion but often lack robot commands. SPIDER retains the object motion and intended contacts as references and searches for a control sequence for the target robot.
+2. **Representation**　Start with a kinematic retargeting estimate and sample perturbations around the current control sequence. Roll out each candidate in a physics simulator to see where the robot and object actually move.
+3. **Method**　Use tracking costs from the rollouts to refine the controls and narrow the sampling range. Virtual constraints can initially guide relative contacts. Relax them during optimization so simulated contact dynamics take over.
+4. **Check it**　Exercise. Replay the optimized controls in simulation without virtual guidance. Compare object height and fingertip slip frame by frame to locate the first loss of support. Test a feedback policy separately for recovery from disturbances.
+
+</details>
+
 **Scope**　A feasible trajectory leaves policy performance from new initial states untested.
 
 <details class="paper-prompts" markdown="block">
@@ -3069,6 +4371,16 @@ Trace how SPIDER’s sampling solver exploits task structure to convert human de
 **2017** · [VINS-Mono: A Robust and Versatile Monocular Visual-Inertial State Estimator ↗](https://arxiv.org/abs/1708.03852)
 
 Trace how feature observations and preintegrated IMU measurements jointly constrain poses between keyframes.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A single camera has scale ambiguity and inertial integration drifts. Align visual feature tracks with high-rate inertial measurements.
+2. **Representation**　Preintegrate acceleration and angular velocity between frames into relative motion constraints. Initialize scale, gravity and velocity using both sources.
+3. **Method**　Jointly reduce visual reprojection and inertial residuals in a sliding window to update poses, velocities and biases. Loop closures constrain longer-term drift.
+4. **Check it**　Exercise. Shift inertial timestamps by one frame and compare both residuals around turns. Could misalignment explain both increases?
+
+</details>
 
 **Scope**　Pose accuracy also depends on camera–IMU synchronization and extrinsic calibration.
 
@@ -3095,6 +4407,16 @@ Trace how feature observations and preintegrated IMU measurements jointly constr
 
 Follow map and pose estimates into the global exploration goal, path planner and local action policy.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　The goal is to explore more area within a step budget. Each step provides a local view and noisy odometry.
+2. **Representation**　Map local observations into a global map with a learned mapping and localization module. Estimate position, obstacles and explored regions.
+3. **Method**　A global policy selects a long-range goal. A planner extracts a short-term goal and the local policy uses that goal and current image to act.
+4. **Check it**　Exercise. Keep the distant goal fixed and block a corridor. Trace the path, short-term goal and global decision, and record newly explored area.
+
+</details>
+
 **Scope**　Exploration coverage measures area visited and says little about legged gait stability.
 
 <details class="paper-prompts" markdown="block">
@@ -3119,6 +4441,16 @@ Follow map and pose estimates into the global exploration goal, path planner and
 **2025** · [DexMachina: Functional Retargeting for Bimanual Dexterous Manipulation ↗](https://arxiv.org/abs/2505.24853)
 
 Track how virtual object controller assistance fades during curriculum training for bimanual manipulation of articulated objects.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Different hand shapes can open an articulated object to the same angle using different finger motions. DexMachina treats demonstrated object poses and joint motion as task references.
+2. **Representation**　Kinematic retargeting gives reference robot joints and keypoints. Proximity between human hand links and the object surface approximates contact times and locations, supplying both motion and contact cues.
+3. **Method**　Early in training, virtual controllers help move the object toward its target while a reinforcement learning policy practices following and making contact. As learning stabilizes, reduce assistance so the hands take over.
+4. **Check it**　Exercise. Run the learned policy in simulation without assistance. Compare target and actual hinge angles. If the fingers follow the demonstration but the hinge stays still, identify which part of the task failed.
+
+</details>
 
 **Scope**　Object tracking under assistance does not establish independent manipulation.
 
@@ -3145,6 +4477,16 @@ Track how virtual object controller assistance fades during curriculum training 
 
 Follow co-training across data sources into tests in unseen homes. Separate high-level subtask prediction from continuous action generation.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　“Clean the kitchen” spans many grasps. Inspect the current scene to decide which subtask the next chunk should serve.
+2. **Representation**　Use joint training over robot demonstrations, high-level annotations and vision–language data. Separate textual subtask supervision from continuous-action supervision.
+3. **Method**　At runtime, infer a semantic subtask from the instruction and scene. Condition continuous action generation on it, execute a chunk and update observations as the task progresses.
+4. **Check it**　Exercise. Replace “pick up the cup” with “open the drawer” for one image. Distinguish an incorrect semantic goal from a failed reach by inspecting the two outputs.
+
+</details>
+
 **Scope**　Results in unseen homes depend on the evaluated settings and tasks. Transfer to another robot requires fresh tests.
 
 <details class="paper-prompts" markdown="block">
@@ -3169,6 +4511,16 @@ Follow co-training across data sources into tests in unseen homes. Separate high
 **2022** · [RT-1: Robotics Transformer for Real-World Control at Scale ↗](https://arxiv.org/abs/2212.06817)
 
 Trace how the instruction conditions features from recent images and how the RT-1 Transformer produces discrete actions.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　How can a command become per-step control? Take recent frames with one instruction and specify ranges for each action dimension.
+2. **Representation**　Condition image features on a language embedding. TokenLearner compresses each frame into a small set of informative visual tokens to reduce temporal processing cost.
+3. **Method**　Feed time-ordered tokens to a Transformer. Train with discretized demonstration actions and decode predicted classes into per-axis controls during execution.
+4. **Check it**　Exercise. Change “pick up the red cup” to “pick up the blue cup” over identical frames. Locate instruction conditioning and compare the resulting action distributions.
+
+</details>
 
 **Scope**　RT-1 uses recent images and language. Check each policy’s input specification before adding joint state.
 
@@ -3195,6 +4547,16 @@ Trace how the instruction conditions features from recent images and how the RT-
 
 Trace how images, language and robot state condition the action expert in the π₀ architecture.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Generate a continuous action chunk from images, instruction and proprioception. Separate physical action time from internal generation progress.
+2. **Representation**　During training, interpolate between demonstrated chunk A and equal-shaped noise ε. In a noise-to-action convention, progress t gives (1−t)ε+tA.
+3. **Method**　Condition the action expert on context, progress and intermediate state. The sample velocity target is A−ε. At inference integrate predicted velocities from fresh noise without a demonstration endpoint.
+4. **Check it**　Exercise. For ε=−1 and A=3, the intermediate value at t=0.25 is 0 and target velocity is 4. Its units refer to generation progress rather than physical joint speed.
+
+</details>
+
 **Scope**　π₀ uses flow matching for continuous actions. Other VLAs can use different representations and training objectives.
 
 <details class="paper-prompts" markdown="block">
@@ -3219,6 +4581,16 @@ Trace how images, language and robot state condition the action expert in the π
 **2025** · [FAST: Efficient Action Tokenization for Vision-Language-Action Models ↗](https://arxiv.org/abs/2501.09747)
 
 Follow Fig. 4 from the temporal discrete cosine transform of a normalized action chunk through quantization, ordering and byte-pair encoding.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Adjacent high-frequency actions are often similar. How can encoding take advantage of the correlation across a whole chunk?
+2. **Representation**　Normalize actions and take a discrete cosine transform over time per channel. Low frequencies capture slow trends and higher frequencies describe detail.
+3. **Method**　Quantize and serialize coefficients in a fixed order. Merge recurring sequences with byte-pair encoding. To decode, undo merges, restore coefficients, invert the transform and recover action scales.
+4. **Check it**　Exercise. Compare constant and alternating sequences at the same quantization. Inspect nonzero frequencies, token count and reconstruction error for lost rapid changes.
+
+</details>
 
 **Scope**　Coefficient quantization can lose precision. Byte-pair encoding preserves the resulting integer sequence exactly.
 
@@ -3245,6 +4617,16 @@ Follow Fig. 4 from the temporal discrete cosine transform of a normalized action
 
 Use Appendix B to separate per-step camera streams, robot states and commands from trajectory-level instructions and collection metadata.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　If extra demonstrations help in unfamiliar scenes, does the gain come from data volume or scene coverage? Hold the number of extra trajectories fixed and vary sampling.
+2. **Representation**　One subset contains 7,362 trajectories from the 20 most demonstrated scenes. The other uniformly samples 7,362 successful demonstrations from a broader pool, covering more scenes.
+3. **Method**　Co-train each DROID subset with task-specific data in a 50/50 mixture and evaluate under the same out-of-distribution conditions. Both dataset size and mixing ratio stay fixed.
+4. **Check it**　Fig. 10 reports better average performance with wider scene coverage. Exercise · Check whether objects and viewpoints also vary with scene selection and discuss the remaining confounds.
+
+</details>
+
 **Scope**　A trajectory can have several captions. Paraphrases add language variety while sharing a single execution.
 
 <details class="paper-prompts" markdown="block">
@@ -3269,6 +4651,16 @@ Use Appendix B to separate per-step camera streams, robot states and commands fr
 **2025** · [SmolVLA: A Vision-Language-Action Model for Affordable and Efficient Robotics ↗](https://arxiv.org/abs/2506.01844)
 
 Inspect the simulation setup and identify the frozen vision–language backbone and the trainable action expert.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　How does a compact policy process multiple camera views, language and state on limited compute? Identify the update rate of each source.
+2. **Representation**　Extract context with a compact vision–language model for an action expert. Distinguish features required in the forward pass from parameters updated during training.
+3. **Method**　Train the action expert with flow matching. At inference, integrate from noise into a continuous chunk. Asynchronous execution overlaps inference with existing actions to reduce waiting.
+4. **Check it**　Exercise. Mark frozen modules in the simulation setup. Compare idle time in synchronous and asynchronous replay. Which process is affected by each change?
+
+</details>
 
 **Scope**　The reported parameter count describes a specific setup. Software version, projection settings and optimizer groups determine the actual update scope.
 
@@ -3295,6 +4687,16 @@ Inspect the simulation setup and identify the frozen vision–language backbone 
 
 Use Fig. 2 to trace task and observation tokens into the shared backbone and follow readout tokens to the action head.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　One robot has a wrist camera and another only an external camera. Octo aims to reuse shared decision-making while accommodating different observation and action interfaces.
+2. **Representation**　Convert a task description or goal image and observations at each step into tokens. A shared Transformer integrates them and produces a decision feature at the action readout.
+3. **Method**　The pretrained diffusion head learns to denoise demonstrated actions conditioned on the readout. At execution it generates a chunk from noise. Adapt to a new robot by adding input encoders or output heads as needed and fine-tuning.
+4. **Check it**　Exercise. Add a wrist camera and trace where its tokens enter. Then replace the gripper with a multi-finger hand, list the extra controls and check whether the old action head still has the required output shape.
+
+</details>
+
 **Scope**　Pretraining supplies initial weights. New sensor inputs and action spaces still require adaptation and closed-loop testing.
 
 <details class="paper-prompts" markdown="block">
@@ -3319,6 +4721,16 @@ Use Fig. 2 to trace task and observation tokens into the shared backbone and fol
 **2026** · [VLALagBench: Understanding When and Why VLA Inference Latency Matters ↗](https://arxiv.org/abs/2611.03103)
 
 See how VLALagBench varies target speed and inference latency, then compare task success and inference requests under synchronous and asynchronous execution.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　How much latency harms moving-target performance? Separate image capture, inference completion and execution start.
+2. **Representation**　Group trials by task, target speed, policy and execution mode. Vary inference latency within each group and retain trial-level outcomes.
+3. **Method**　Use success curves to locate sensitive regions and record asynchronous request counts. Fit an empirical model on calibration points and test on held-out conditions.
+4. **Check it**　Exercise. A target at 0.2 m/s moves 2 cm in 0.1 s. Compare this shift with the tolerance and measure task success separately.
+
+</details>
 
 **Scope**　Latency sensitivity varies by task. Asynchronous execution can also change the load on the inference service.
 
@@ -3345,6 +4757,16 @@ See how VLALagBench varies target speed and inference latency, then compare task
 
 Read Section 3.2 to see how gates combine visual features across layers and how a frozen 3D teacher supplies spatial alignment targets.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A model may recognize a cup yet misjudge its relation to the gripper. SLA starts from π₀.₅ and adds spatial supervision to intermediate visual representations.
+2. **Representation**　During training, a frozen 3D teacher derives targets using images and available depth or calibration. Feature-dependent gates combine visual representations from different student layers.
+3. **Method**　Align aggregated features with teacher targets while retaining action learning. Update trainable student-side parameters with the teacher frozen. Remove auxiliary branches for deployment and keep the original action generator.
+4. **Check it**　Exercise. Place teacher output, gate weights, student parameters and action chunks on training and deployment diagrams. Distinguish a depth-probe test from a grasp-success test.
+
+</details>
+
 **Scope**　The teacher and alignment modules provide training supervision only. Deployment retains the original policy’s inference architecture.
 
 <details class="paper-prompts" markdown="block">
@@ -3369,6 +4791,16 @@ Read Section 3.2 to see how gates combine visual features across layers and how 
 **2026** · [World Action Models are Zero-shot Policies ↗](https://arxiv.org/abs/2602.15922)
 
 See how DreamZero uses a pretrained video diffusion backbone to jointly predict future frames and robot actions.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　How can one model represent actions and their visual consequences? Align observations, task conditions, future frames and actions in time.
+2. **Representation**　Start from a pretrained video generator. Future video represents visible changes in the world and action chunks represent robot commands.
+3. **Method**　Jointly learn future visual and action prediction so information can pass between them. Generate from current context, execute actions and refresh the context with new observations.
+4. **Check it**　Exercise. Compare a predicted lifted cup, a gripper-close command and a recorded lift-off. Which evidence is missing if only the first is available?
+
+</details>
 
 **Scope**　Even plausible generated video needs an execution check against actual object motion.
 
@@ -3395,6 +4827,16 @@ See how DreamZero uses a pretrained video diffusion backbone to jointly predict 
 
 Start with the action expert in Fig. 1 of π₀. Trace images, instructions and robot state to a continuous action chunk. Which inputs change at the next prediction?
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Generate a continuous action chunk from images, instruction and proprioception. Separate physical action time from internal generation progress.
+2. **Representation**　During training, interpolate between demonstrated chunk A and equal-shaped noise ε. In a noise-to-action convention, progress t gives (1−t)ε+tA.
+3. **Method**　Condition the action expert on context, progress and intermediate state. The sample velocity target is A−ε. At inference integrate predicted velocities from fresh noise without a demonstration endpoint.
+4. **Check it**　Exercise. For ε=−1 and A=3, the intermediate value at t=0.25 is 0 and target velocity is 4. Its units refer to generation progress rather than physical joint speed.
+
+</details>
+
 **Scope**　Passing shape and unit checks establishes interface compatibility. Testing language use also requires varying the instruction within the same scene.
 
 <details class="paper-prompts" markdown="block">
@@ -3419,6 +4861,16 @@ Start with the action expert in Fig. 1 of π₀. Trace images, instructions and 
 **2021** · [What Matters in Learning from Offline Human Demonstrations for Robot Manipulation ↗](https://arxiv.org/abs/2108.03298)
 
 Compare Can demonstrations from operators of different skill levels. Track approach, grasp and placement to see which pauses and corrections enter the training set.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Can a robot learn to grasp from recorded demonstrations? In each episode, pair what the robot sensed at each step with the action the operator took.
+2. **Representation**　Take behavior cloning. The policy receives images and robot state, with demonstrated actions as labels. A recurrent network can keep recent history to distinguish approaching an object from withdrawing.
+3. **Method**　Save policies at several training checkpoints. Measure action loss on held-out demonstrations, then roll out each policy to see whether it finishes the task as its own errors accumulate.
+4. **Check it**　Exercise. A has loss 0.02 and 6 successes in 10 attempts. B has 0.03 and 8 in 10. Select by each criterion, then estimate performance on fresh episodes to keep selection separate from testing.
+
+</details>
 
 **Scope**　Operator identity can vary with skill. Equal demonstration counts can still yield different trajectory lengths and numbers of training samples.
 
@@ -3445,6 +4897,16 @@ Compare Can demonstrations from operators of different skill levels. Track appro
 
 Compare Fig. 2 and Section 2.3 of SPIDER. Mark the human reference, candidate robot trajectories and virtual contact guidance. Where does guidance affect the search?
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Human demonstrations record hand and object motion but often lack robot commands. SPIDER retains the object motion and intended contacts as references and searches for a control sequence for the target robot.
+2. **Representation**　Start with a kinematic retargeting estimate and sample perturbations around the current control sequence. Roll out each candidate in a physics simulator to see where the robot and object actually move.
+3. **Method**　Use tracking costs from the rollouts to refine the controls and narrow the sampling range. Virtual constraints can initially guide relative contacts. Relax them during optimization so simulated contact dynamics take over.
+4. **Check it**　Exercise. Replay the optimized controls in simulation without virtual guidance. Compare object height and fingertip slip frame by frame to locate the first loss of support. Test a feedback policy separately for recovery from disturbances.
+
+</details>
+
 **Scope**　Virtual contacts can guide trajectory search. Assess retention by removing extra assistance and measuring object motion. A successful simulated hold still leaves hardware transfer untested.
 
 <details class="paper-prompts" markdown="block">
@@ -3469,6 +4931,16 @@ Compare Fig. 2 and Section 2.3 of SPIDER. Mark the human reference, candidate ro
 **2020** · [Learning to Explore using Active Neural SLAM ↗](https://arxiv.org/abs/2004.05155)
 
 Trace the map and pose through Active Neural SLAM to the global policy’s long-term goal, the planner’s short-term goal and the local policy’s action.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　The goal is to explore more area within a step budget. Each step provides a local view and noisy odometry.
+2. **Representation**　Map local observations into a global map with a learned mapping and localization module. Estimate position, obstacles and explored regions.
+3. **Method**　A global policy selects a long-range goal. A planner extracts a short-term goal and the local policy uses that goal and current image to act.
+4. **Check it**　Exercise. Keep the distant goal fixed and block a corridor. Trace the path, short-term goal and global decision, and record newly explored area.
+
+</details>
 
 **Scope**　The paper studies exploration coverage. Reaching a fixed goal after a blockage needs a separate test. A grid isolates planning and recovery while leaving visual mapping untested.
 
@@ -3495,6 +4967,16 @@ Trace the map and pose through Active Neural SLAM to the global policy’s long-
 
 Read the ANYmal velocity tracking and fall recovery experiments separately. Write down each starting posture, desired motion and success criterion to distinguish sustained tracking from recovery.
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Can a simulated running policy transfer? Separate commanded body velocity, measured joint state and actual actuator output.
+2. **Representation**　Actuators respond with a lag. Fit torque response from histories of joint errors and velocities to capture that dynamic in simulation.
+3. **Method**　Train the policy in simulation with the actuator model using tracking rewards and costs. At deployment the policy supplies joint targets and the physical actuators produce torque.
+4. **Check it**　Exercise. Plot simulated responses to one command with ideal and learned actuators. Compare rise time first, then steady-state tracking error.
+
+</details>
+
 **Scope**　Quadrupeds and bipeds have different support conditions. A humanoid study needs its own fall, recovery and termination criteria.
 
 <details class="paper-prompts" markdown="block">
@@ -3520,6 +5002,16 @@ Read the ANYmal velocity tracking and fall recovery experiments separately. Writ
 
 Trace both the randomness of individual predictions and disagreement across ensemble members in PETS. Why can a single action sequence yield many future trajectories?
 
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　After a few pushes, a model may know little about friction, and identical pushes may also give different displacements. PETS learns from state, action and next-state records while tracking both kinds of uncertainty.
+2. **Representation**　Train several dynamics networks on resampled datasets drawn with replacement. Each predicts a mean and variance for state changes. The spread within a prediction models randomness. Disagreement across networks reflects uncertainty in the learned dynamics.
+3. **Method**　Simulate each candidate sequence using several particles, sampling dynamics models and state changes. Score the candidate by the average return across particles, optimize the sequence and execute the first action.
+4. **Check it**　Exercise. Candidate A yields returns of 9, 0 and 0, while B gives 4, 4 and 4. Their means are 3 and 4, so B wins. Check how choosing the best individual particle would change the decision.
+
+</details>
+
 **Scope**　Prediction interval coverage is conditional on the inputs. Camera calibration errors and timestamp offsets can shift the initial state and need separate checks.
 
 <details class="paper-prompts" markdown="block">
@@ -3544,6 +5036,16 @@ Trace both the randomness of individual predictions and disagreement across ense
 **2024** · [Evaluating Real-World Robot Manipulation Policies in Simulation ↗](https://arxiv.org/abs/2405.05941)
 
 Compare Visual Matching and Variant Aggregation in Section VI of SIMPLER. Check the simulation-to-real success gap for each policy and whether the policies keep the same ranking.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Can simulation help shortlist manipulation policies? Select policies with real evaluations of the same task and align success criteria.
+2. **Representation**　Match viewpoint, object layout and robot control as closely as possible. Create scene variants to measure sensitivity to appearance.
+3. **Method**　Pair simulated and real success rates per policy. Examine ranking reversals, absolute gaps and task-specific discrepancies.
+4. **Check it**　Exercise. Two policies score 90% and 70% in simulation versus 60% and 40% in reality. Ranking agrees while both overestimate by 30 points.
+
+</details>
 
 **Scope**　Even with the same ranking, simulation can systematically overestimate success. Tasks without paired real measurements support simulation results alone and have no measured sim-to-real gap.
 

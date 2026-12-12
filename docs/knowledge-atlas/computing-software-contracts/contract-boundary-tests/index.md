@@ -22,7 +22,7 @@ hide:
 测试一个正常角度能通过，不能说明越界、NaN 或错误单位会被拒绝。
 </div>
 
-[范式论文 · 2024 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-contract-boundary-tests)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-contract-boundary-tests)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学输入分别为 -1、0、1、1.01 rad 及 NaN。
-2. 有限性和上下界检查使前三个通过，后两个拒绝。
-3. 预期结果为 [1,1,1,0,0]；若 1 被拒绝，则实现误用了开区间。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学输入分别为 -1、0、1、1.01 rad 及 NaN。<br><span class="step-why">用两端点、一个内部值、一个刚超界的值和一个非数值，分别检查不同的判定分支。</span>
+2. 有限性和上下界检查使前三个通过，后两个拒绝。<br><span class="step-why">先排除 NaN，再检查 −1 ≤ 输入 ≤ 1。端点满足等号，1.01 比上界多 0.01。</span>
+3. 预期结果为 [1,1,1,0,0]；若 1 被拒绝，则实现误用了开区间。<br><span class="step-why">按输入顺序把通过记为 1、拒绝记为 0。第三位专门检验上界处的等号是否保留。</span>
+
+</div>
 
 </section>
 
@@ -134,11 +138,21 @@ hide:
 
 <p class="field-code">PAPER　/　2024</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Gymnasium: A Standard Interface for Reinforcement Learning Environments ↗](https://arxiv.org/abs/2407.17032)
 
 **原文看哪里**　从环境接口示例追踪 reset、step、观测空间和动作空间。先标出每个调用的输入，再标出返回结果。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　一套策略要在多种仿真环境中反复试验。它需要知道观测是什么、能发哪些动作，以及何时开始下一回合。
+2. **表示与假设**　先用观测空间和动作空间说明形状、类型与取值范围。调用 reset 得到初始观测和附加信息，再把观测交给策略。
+3. **方法如何运作**　策略返回动作，step 推进环境，返回新观测、奖励、任务终止标志、外部截断标志和附加信息。任一标志成立就结束这次采集，保留两者供学习时区分。
+4. **动手验证**　练习　一次到达目标，一次因外部步数上限提前停止。两次都要重新开始，但后一种情况可能仍需用最后观测估计未来回报。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>把动作空间定义为闭区间 [−1, 1] rad。用端点、1.01 和 NaN 做接口测试，逐一写出哪项应在 step 调用前被拒绝及理由。</p></div>
 
@@ -148,6 +162,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Trace reset, step, observation space and action space in the environment API example. Mark what goes in and what comes back.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A policy must run in several simulators. It needs to know what it observes, what commands are valid and when to start a new episode.
+2. **Representation**　Observation and action spaces describe shape, type and allowed values. Call reset for the initial observation and extra information, then pass the observation to the policy.
+3. **Method**　The policy proposes an action. A step advances the environment and returns the new observation, reward, termination, truncation and extra information. End the rollout on either flag and keep both for learning.
+4. **Check it**　Exercise. Compare reaching a goal with being cut off by an external step limit. Both require a reset, but the latter may still need a future value estimate from the final observation.
+
+</details>
 
 **Try**　Define the action interval as [−1, 1] rad. Test both endpoints, 1.01 and NaN. Which inputs should a validator reject before step, and why?
 

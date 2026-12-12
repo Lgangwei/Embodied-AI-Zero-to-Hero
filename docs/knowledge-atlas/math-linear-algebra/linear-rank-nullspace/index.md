@@ -22,7 +22,7 @@ hide:
 多个关节可以相互抵消，使末端不动；零空间就是这类输入变化的集合。
 </div>
 
-[范式论文 · 1970 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-linear-rank-nullspace)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-linear-rank-nullspace)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学 A=[[1,1],[2,2]]，输入 x=(3,0)，所有量无量纲。
-2. 两列相同，所以 rank=1；Ax=(3,6)。
-3. z=(-1,1) 满足 Az=0；x+z=(2,1) 仍映射为 (3,6)，但目标 (3,5) 不可精确达到。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学 A=[[1,1],[2,2]]，输入 x=(3,0)，所有量无量纲。<br><span class="step-why">先写出两个输出分别为 x₁+x₂ 和 2(x₁+x₂)，可以看到第二个输出始终被第一个约束。</span>
+2. 两列相同，所以 rank=1；Ax=(3,6)。<br><span class="step-why">两列都等于 (1,2)，只贡献一个独立方向。输入 (3,0) 就是取第一列三倍，再加第二列零倍。</span>
+3. z=(-1,1) 满足 Az=0；x+z=(2,1) 仍映射为 (3,6)，但目标 (3,5) 不可精确达到。<br><span class="step-why">把第一个输入减 1、第二个加 1，和不变。若目标首项是 3，第二项只能为 6，达不到 5。</span>
+
+</div>
 
 </section>
 
@@ -131,11 +135,21 @@ x=(0,3) 会得到不同输出吗？
 
 <p class="field-code">PAPER　/　1970</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Singular Value Decomposition and Least Squares Solutions ↗](https://people.duke.edu/~hpgavin/SystemID/References/Golub%2BReinsch-NM-1970.pdf)
 
 **原文看哪里**　先看奇异值分解，再读最小二乘解的构造。跟踪观测在各个奇异方向上的分量如何进入解。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　多次测量组成方程 Ax ≈ b。A 描述未知量 x 怎样产生读数 b，测量有误差时，目标是让预测与实测的平方差之和最小。
+2. **表示与假设**　先用正交反射把 A 化为双对角形式，再用 QR 迭代求出奇异值。最终 A = UΣVᵀ，U、V 分别给出输出与输入方向，Σ 记录各方向的增益。
+3. **方法如何运作**　把 b 投影到 U 的各方向，沿非零奇异值方向除以对应增益，再用 V 变回原坐标。零增益方向对读数没有影响，取零可得最小范数解。
+4. **动手验证**　练习　若两个方向的增益为 2 和 0.01，读数为 (4,0.03)，解是 (2,3)。第二个读数加 0.01，解的第二项就从 3 变到 4。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>将本课秩为 1 的矩阵作用于 (1, −1)，再把该向量加到任意解上。观测有变化吗？在分解中找出对应的零奇异值。</p></div>
 
@@ -145,6 +159,16 @@ x=(0,3) 会得到不同输出吗？
 <summary>English reading guide</summary>
 
 **Read**　Start with the SVD and follow the construction of the least-squares solution. Trace how each singular direction contributes to the answer.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Measurements give Ax ≈ b. Matrix A maps unknowns x to readings b. With measurement errors, the objective is to minimize the sum of squared prediction errors.
+2. **Representation**　Orthogonal reflections first reduce A to bidiagonal form. QR iterations recover the singular values. In A = UΣVᵀ, U and V give output and input directions, and Σ gives their gains.
+3. **Method**　Project b onto the columns of U, divide by each nonzero gain and transform back with V. Set unobservable zero-gain components to zero for the minimum-norm solution.
+4. **Check it**　Exercise. Gains 2 and 0.01 with readings (4,0.03) give (2,3). Adding 0.01 to the second reading changes the second solution component from 3 to 4.
+
+</details>
 
 **Try**　Apply the lesson’s rank-one matrix to (1, −1), then add that vector to a solution. Does the observation change? Identify the corresponding zero singular value.
 

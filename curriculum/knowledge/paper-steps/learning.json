@@ -1,0 +1,488 @@
+{
+  "https://arxiv.org/abs/2108.03298": [
+    [
+      "机器人能照着离线录像学会抓物体吗？先把一次完整示范按时间排好，每一步都有机器人看到的观测和操作者给出的动作。",
+      "Can a robot learn to grasp from recorded demonstrations? In each episode, pair what the robot sensed at each step with the action the operator took."
+    ],
+    [
+      "用行为克隆作例子。把当前图像和机器人状态交给策略，示范动作是训练标签。若一张图看不出手在靠近还是撤回，可以让循环网络保留前几步的信息。",
+      "Take behavior cloning. The policy receives images and robot state, with demonstrated actions as labels. A recurrent network can keep recent history to distinguish approaching an object from withdrawing."
+    ],
+    [
+      "保存训练中不同时间的模型。先在留出的示范上算动作预测损失，再让各模型闭环执行，观察小偏差累积后能否完成任务。",
+      "Save policies at several training checkpoints. Measure action loss on held-out demonstrations, then roll out each policy to see whether it finishes the task as its own errors accumulate."
+    ],
+    [
+      "练习 · 甲的验证损失为 0.02，抓取成功 6/10。乙为 0.03，成功 8/10。按两种标准各选一次模型，再用独立回合复测选中的模型，避免把选模成绩当成最终成绩。",
+      "Exercise. A has loss 0.02 and 6 successes in 10 attempts. B has 0.03 and 8 in 10. Select by each criterion, then estimate performance on fresh episodes to keep selection separate from testing."
+    ]
+  ],
+  "https://arxiv.org/abs/1706.03762": [
+    [
+      "一句话里，当前词需要哪些上下文？给每个词元一个向量，加上表示位置的信号，使顺序能影响结果。",
+      "Which context matters for a token? Give each token an embedding and add a position signal so word order can affect the result."
+    ],
+    [
+      "同一组输入分别乘三组可学习的矩阵，得到查询 Q、键 K 和值 V。查询表示要找什么，键用来对照，值携带要传递的内容。",
+      "In self-attention, project inputs through three learned matrices. A query Q specifies what to look for, a key K is matched against it, and a value V carries the information to pass on."
+    ],
+    [
+      "把一条查询和每个键做点积，再除以键维度的平方根，减轻高维点积过大带来的影响。沿键所在的轴做 softmax 让权重和为 1，按权重相加各个值。",
+      "Dot one query with each key. Divide by the square root of the key dimension to limit the scale of large dot products. Softmax across keys makes the weights sum to one. Use them to average the values."
+    ],
+    [
+      "练习 · 两个标量值为 2、10，权重为 0.75、0.25，输出为 0.75×2＋0.25×10＝4。若第二个位置被因果掩码遮住，剩余权重归一化为 1，输出变成 2。",
+      "Exercise. With values 2 and 10 and weights 0.75 and 0.25, the result is 0.75×2 + 0.25×10 = 4. If a causal mask hides the second position, the first gets weight 1 and the result becomes 2."
+    ]
+  ],
+  "https://arxiv.org/abs/2303.03378": [
+    [
+      "要让语言模型根据房间里的实际情况安排下一步，需要同时输入指令和传感器观测。相机图像或连续状态估计无法直接当作普通词编号。",
+      "To plan in the current room, the language model needs both instructions and sensor readings. Images and continuous state estimates do not arrive as word IDs."
+    ],
+    [
+      "PaLM-E 用对应的编码器把每种观测变成一串与词嵌入同宽的向量，插到文本向量之间。这样模型读指令时也能关注现场信息。",
+      "PaLM-E encodes each observation as vectors with the width of word embeddings. Interleaving them with text embeddings lets the model attend to the scene while reading the request."
+    ],
+    [
+      "训练时让模型逐词预测目标文本。用它做机器人规划时，预测的文字可指定下一项技能，由低层控制器执行，再将新观测送回模型。",
+      "Training predicts target text one token at a time. In a robot planning setup, the text can name the next skill. A low-level controller executes it, and fresh observations inform the next prompt."
+    ],
+    [
+      "练习 · 保持“取出零食”不变，分别提供抽屉开着、关着的画面。检查第一项技能会不会随画面改变，再单独检查控制器是否成功执行。",
+      "Exercise. Keep “get the snack” fixed and show the drawer open or closed. Check whether the first skill changes with the image, then separately check whether the controller executes it successfully."
+    ]
+  ],
+  "https://proceedings.mlr.press/v15/ross11a.html": [
+    [
+      "只在专家走过的位置学转向，机器人稍微偏离路线就可能遇到没见过的状态。DAgger 要为学习者自己会遇到的状态补上正确动作。",
+      "A steering policy fitted only on expert paths may encounter unfamiliar states as soon as it drifts. DAgger seeks expert actions for states the learner actually visits."
+    ],
+    [
+      "每轮先用当前策略采集轨迹，早期可按概率让专家接管。记下访问的状态，逐一询问专家在该处会做什么。",
+      "Collect trajectories with the current policy, optionally mixing in expert control early on. For each visited state, ask the expert which action it would take there."
+    ],
+    [
+      "把这些状态与专家给的动作配成样本，合入历轮数据再训练。若当时是学习者向左打错方向，监督标签仍应是专家给出的纠正动作。",
+      "Pair the states with the expert’s actions and retrain on the union of all rounds. If the learner mistakenly steered left, use the expert’s corrective action as the label."
+    ],
+    [
+      "练习 · 在仿真中让车从偏右的位置出发，撤去专家帮助。比较首轮和聚合多轮后的策略需要几步回到中心线，同时记录未能回正的次数。",
+      "Exercise. Start the simulated vehicle right of center with no expert help. Compare the initial and aggregated policies on steps to recover and how often recovery fails."
+    ]
+  ],
+  "https://arxiv.org/abs/2303.04137": [
+    [
+      "机械臂可以从杯子左边或右边绕过，平均两条轨迹却可能撞杯。Diffusion Policy 要根据最近的观测生成一整段协调的动作。",
+      "An arm can pass either side of a cup, while the average path may hit it. Diffusion Policy conditions a coherent action sequence on recent observations."
+    ],
+    [
+      "训练时取一段干净的示范动作，随机抽一个扩散步，按该步的系数混入已知高斯噪声。网络看到带噪动作、步号和观测，学习预测混入的噪声。",
+      "During training, draw a diffusion step and mix known Gaussian noise into a demonstrated action sequence using that step’s coefficients. Learn to predict the noise from the noisy sequence, step index and observations."
+    ],
+    [
+      "执行时从新噪声开始，采样器反复用网络的预测更新动作序列。去噪结束后执行其中靠前的一段，再获取新观测重新生成，去噪中间值只留在计算机里。",
+      "At inference, start from fresh noise. A sampler repeatedly uses network predictions to refine the sequence. Execute a prefix of the finished plan, observe again and replan. Intermediate noisy values stay inside the computer."
+    ],
+    [
+      "练习 · 固定同一幅绕杯画面，换五个随机种子，把最终轨迹分别画出来。逐条检查是否绕开杯子，再看平均轨迹是否也可行。",
+      "Exercise. Hold the cup scene fixed and use five noise seeds. Plot the final paths, check each for clearance, then check whether their average path is feasible too."
+    ]
+  ],
+  "https://arxiv.org/abs/2304.13705": [
+    [
+      "双臂配合插入零件时，相邻动作必须衔接。ACT 以相机图像和关节位置为条件，一次预测连续多步的关节目标，这一段叫动作块。",
+      "In bimanual insertion, neighboring motions must fit together. ACT takes images and joint positions and predicts several successive joint targets at once. They form an action chunk."
+    ],
+    [
+      "训练时，条件变分自编码器的编码端用当前关节位置和示范动作块推断风格变量 z 的分布。策略接收抽到的 z 与当前观测，重建这段动作。",
+      "During training, a conditional variational encoder uses joint positions and the demonstrated chunk to infer a distribution over a style variable z. The policy reconstructs the chunk from a sample of z and the observations."
+    ],
+    [
+      "重建误差衡量动作是否接近示范，KL 项约束推断分布靠近先验。测试时移除编码端，原版取先验均值 z＝0。连续预测时，把指向同一执行时刻的不同预测加权融合。",
+      "The reconstruction loss measures action error. A KL term keeps the inferred distribution close to its prior. At test time ACT drops the encoder and sets z to the prior mean, zero. Temporal ensembling blends predictions for the same execution time."
+    ],
+    [
+      "练习 · 第 0 步预测第 0、1、2 步，第 1 步预测第 1、2、3 步。要执行第 1 步，就取前一块的第二项和后一块的第一项，再按权重合并。",
+      "Exercise. At step 0 predict steps 0, 1, 2. At step 1 predict steps 1, 2, 3. For execution at step 1, blend the second entry of the first chunk with the first entry of the second chunk."
+    ]
+  ],
+  "https://arxiv.org/abs/2406.09246": [
+    [
+      "机器人要按图像与指令移动，语言模型却逐个输出词元。OpenVLA 让动作的每个数值分量也能用词元表示。",
+      "A robot must move from an image and an instruction, while a language model emits tokens. OpenVLA represents each numerical component of a robot action with a token."
+    ],
+    [
+      "对每一维，取训练数据的第 1 到第 99 百分位之间的区间，等分为 256 档。极端样本对分辨率的影响因此减小。把每档映射到词表中一个很少使用的位置。",
+      "For each dimension, divide the training range between its 1st and 99th percentiles into 256 bins. This limits the influence of outliers on resolution. Assign each bin a rarely used vocabulary entry."
+    ],
+    [
+      "训练时把图像特征和指令交给模型，对动作词元计算下一词元预测损失。部署时逐个生成动作词元，查回对应数值，再按目标机器人的统计量还原尺度。",
+      "Train on image features and instructions using next-token loss on the action tokens. At deployment generate those tokens in sequence, look up their numerical values and restore the target robot’s scale."
+    ],
+    [
+      "练习 · 假设某一维的训练区间从 −128 到 128 毫米，档宽为 256÷256＝1 毫米。把同一档号放到宽度减半的区间，检查还原值为何改变。",
+      "Exercise. Suppose the range is −128 to 128 mm. Its bin width is 256/256 = 1 mm. Halve the range and decode the same bin index to see why the physical value changes."
+    ]
+  ],
+  "https://arxiv.org/abs/2307.15818": [
+    [
+      "机器人示范能告诉模型怎样移动，网页图文能提供更广的语义知识。RT-2 要把两类经验用于同一条指令，比如根据物体用途选择抓取目标。",
+      "Robot demonstrations show how to move. Web image–text examples provide broader semantics. RT-2 brings both to tasks such as selecting an object by its use."
+    ],
+    [
+      "把示范中的末端移动、旋转和夹爪等动作分量离散化，连同停止标志编码为一串符号。这样机器人动作和普通文字都能通过模型的词元输出接口表达。",
+      "Discretize demonstrated motion, rotation and gripper commands and encode them with a termination flag. The model can now express robot actions and ordinary text through its token output interface."
+    ],
+    [
+      "联合微调时，网页样本提供文本目标，机器人样本提供动作目标。控制时输入当前图像和指令，限制输出为合法动作符号，再解码给控制器。",
+      "During co-fine-tuning, web examples supply text targets and robot examples supply action targets. During control, use the current image and instruction, constrain generation to action symbols and decode them for the controller."
+    ],
+    [
+      "练习 · 同一场景放海绵和杯子，分别提示“拿海绵”和“拿能擦水的东西”。先记录选中的物体，再记录是否抓稳，区分语义选择与控制表现。",
+      "Exercise. Put a sponge and a cup in the scene. Compare “pick up the sponge” with “pick up something to wipe up water.” Score the chosen object separately from grasp stability."
+    ]
+  ],
+  "https://arxiv.org/abs/1312.5602": [
+    [
+      "只看一帧游戏画面，很难判断球的运动方向。把最近几帧叠起来当状态 s，目标是给每个可选动作 a 估计从现在起的折扣总奖励 Q(s,a)。",
+      "A single game frame hides the ball’s direction. Stack recent frames into state s. For each available action a, estimate Q(s,a), the expected discounted return from taking that action."
+    ],
+    [
+      "卷积网络一次输出各动作的价值。采集时偶尔随机探索，把当前状态、动作、即时奖励、下一状态和是否终止存入回放池，之后随机抽取样本以削弱相邻帧的相关性。",
+      "A convolutional network outputs one value per action. Occasionally explore at random. Store state, action, reward, next state and termination in replay memory, then sample randomly to reduce correlation between consecutive frames."
+    ],
+    [
+      "若回合继续，训练目标等于即时奖励加折扣系数乘下一状态的最大预测价值。若已终止，目标只有即时奖励。缩小所选动作的预测与该目标的平方误差。",
+      "For a continuing episode, add the immediate reward to the discounted maximum predicted value at the next state. At termination keep only the reward. Reduce the squared error for the action actually taken."
+    ],
+    [
+      "练习 · 即时奖励为 1，折扣系数为 0.9，下一状态的最大价值为 4。普通转移的目标是 1＋0.9×4＝4.6，若同一步已终止，目标变为 1。",
+      "Exercise. With reward 1, discount 0.9 and maximum next value 4, the continuing target is 1 + 0.9×4 = 4.6. If that step ends the episode, the target is 1."
+    ]
+  ],
+  "https://arxiv.org/abs/1707.06347": [
+    [
+      "用一批旧策略采到的数据多次更新，策略可能变化过快。PPO 的裁剪版本先记录采样动作的旧概率，再估计优势 A，表示该动作相对基准好多少。",
+      "Repeatedly updating on one batch can change a policy too quickly. Clipped PPO records the old probability of the sampled action and estimates its advantage A relative to a baseline."
+    ],
+    [
+      "用新策略对同一状态和动作重新打分，新概率除以旧概率得到比值 r。连续动作使用概率密度。r 大于 1，表示新策略更倾向于这个动作。",
+      "Score the same action in the same state under the new policy. The ratio r is the new probability divided by the old one, using densities for continuous actions. A ratio above 1 means increased preference."
+    ],
+    [
+      "分别计算 r×A 和裁剪后比值乘 A，取较小者再对样本求平均并最大化。正优势限制继续抬高概率的收益，负优势限制继续压低概率的收益。",
+      "Compare r×A with the clipped ratio times A. Maximize the batch average of the smaller term. Positive advantages limit the incentive to raise probability further. Negative advantages limit the incentive to lower it further."
+    ],
+    [
+      "练习 · 设裁剪区间为 0.8 到 1.2，r＝1.5。A＝2 时取 3 和 2.4 中的 2.4。A＝−2 时取 −3 和 −2.4 中的 −3，所以裁剪没有硬性锁住 r。",
+      "Exercise. With a clip range of 0.8 to 1.2 and r = 1.5, A = 2 gives the smaller of 3 and 2.4, or 2.4. With A = −2 the smaller value is −3. Clipping does not impose a hard bound on r."
+    ]
+  ],
+  "https://doi.org/10.1016/S0004-3702(98)00023-X": [
+    [
+      "机器人看不到完整状态，传感器又会出错。部分可观测决策模型用信念 b 保存各个可能状态的概率，连同动作、转移、观测和奖励模型一起做决策。",
+      "A robot has incomplete and noisy observations. A partially observable decision model uses a belief b, a probability distribution over possible states, together with actions, transitions, observations and rewards."
+    ],
+    [
+      "先预测。执行一个动作后，逐个考虑先前可能的状态，把各自的概率乘上转移到某个新状态的概率，再将通往同一新状态的贡献相加。",
+      "Predict first. For each possible previous state, multiply its probability by the probability of transitioning to a given new state under the action. Sum all contributions to that new state."
+    ],
+    [
+      "再校正。每个预测概率乘以该状态下出现当前读数的可能性，除以所有乘积之和。更新后的信念交给策略，便可权衡立即行动和再看一眼的价值。",
+      "Then correct. Multiply each prediction by the likelihood of the current reading in that state and divide by the sum of these products. The policy uses this updated belief to weigh acting now against gathering information."
+    ],
+    [
+      "练习 · 物体在左、右的预测概率各为 0.5。当前读数在两种情况下出现的概率为 0.8、0.2。左侧更新为 0.4÷(0.4＋0.1)＝0.8，右侧仍有 0.2。",
+      "Exercise. Left and right each have prior probability 0.5. The reading has likelihood 0.8 on the left and 0.2 on the right. The updated left probability is 0.4/(0.4 + 0.1) = 0.8, leaving 0.2 on the right."
+    ]
+  ],
+  "https://arxiv.org/abs/1707.07239": [
+    [
+      "机械臂要沿一条已定的几何路径尽快运动，同时满足关节约束和终点速度要求。TOPP-RA 选择路径各处的速度，几何路线保持不变。",
+      "A robot must follow a fixed geometric path quickly while respecting joint constraints and terminal speed. TOPP-RA chooses how fast to traverse each part of that path."
+    ],
+    [
+      "令 s 表示沿路径的进度，x 表示进度速度的平方，u 表示进度加速度。若一小段内 u 恒定，下一点的 x 等于当前 x 加上 2u 乘进度增量。",
+      "Let s denote path progress, x the squared path speed and u the path acceleration. For constant u across a segment, the next x equals the current x plus 2u times the progress increment."
+    ],
+    [
+      "先从终点倒推，找出各点还能到达要求终速的可控速度平方区间。再从起点正向走，每步在约束内选尽量大的加速度，同时让下一点仍落在该区间。",
+      "Work backward from the required terminal speed to compute controllable intervals of squared speed. Then advance from the start, taking the largest feasible acceleration that keeps the next state in its interval."
+    ],
+    [
+      "练习 · 令 s 为米，最后 0.5 米可用的最大减速度为 1 米每二次方秒，终速为零。代入得到入口速度平方至多为 2×1×0.5＝1，入口速度至多为 1 米每秒。",
+      "Exercise. Let s be distance in meters. With 0.5 m left, maximum deceleration 1 m/s² and final speed zero, the entry speed squared is at most 2×1×0.5 = 1. Entry speed is at most 1 m/s."
+    ]
+  ],
+  "https://doi.org/10.1177/0278364914528132": [
+    [
+      "机械臂的起点和终点都可行，中间却可能穿过障碍物。TrajOpt 从一条初始轨迹出发，调整沿途的一系列关节姿态。",
+      "A robot arm can start and finish in free space while passing through an obstacle in between. TrajOpt starts with an initial path and adjusts its sequence of joint configurations."
+    ],
+    [
+      "用有符号距离描述间隙，距离低于要求时才产生碰撞罚项。围绕当前轨迹近似距离怎样随关节变化，限制每轮改动范围，让局部近似有意义。",
+      "Use signed distance for clearance and penalize shortfalls below a margin. Approximate how distance varies with joint changes near the current trajectory. Restrict each update so this approximation stays useful."
+    ],
+    [
+      "反复求解局部凸问题，用实际改善检验候选，必要时提高约束违反的代价。还要检查相邻姿态间扫过的区域，避免只测离散端点而漏掉碰撞。",
+      "Repeatedly solve local convex problems, check actual improvement and increase the cost of constraint violations when needed. Check swept motion between poses to catch collisions missed by endpoint tests."
+    ],
+    [
+      "练习 · 在纸上画一条连接两个无碰撞端点的直线，把小障碍放在中点。增加一个绕行点，再检查两段路径的最小间隙。换初始路径比较局部解。",
+      "Exercise. Draw a segment between two clear endpoints with an obstacle at its midpoint. Add a detour waypoint and check the minimum clearance along both segments. Compare solutions from different initial paths."
+    ]
+  ],
+  "https://arxiv.org/abs/1811.04551": [
+    [
+      "给定图像、过去动作和训练时记录的奖励，PlaNet 要学会在内部预测“这样动会怎样”，从而在没有已知动力学方程时也能选动作。",
+      "PlaNet learns from images, past actions and recorded rewards. It must predict what an action would do so it can plan without supplied equations of motion."
+    ],
+    [
+      "模型用递归记忆保留历史，用随机隐变量表示仍不确定的部分。训练时根据真实图像修正状态，并学习只靠前一状态和动作做预测，让预测能解释后来的画面与奖励。",
+      "A recurrent memory carries history and a stochastic latent variable represents uncertainty. During training, images correct the state estimate. A separate prediction from prior state and action learns to account for later images and rewards."
+    ],
+    [
+      "执行时用最新图像更新隐状态，再在隐空间试跑多组动作序列。沿途累加预测奖励，用得分靠前的序列更新采样均值和方差，重复筛选。",
+      "At execution, update the latent state with the latest image. Simulate candidate action sequences in latent space, sum predicted rewards and use high-scoring sequences to refine the sampling mean and variance over several rounds."
+    ],
+    [
+      "练习 · 若两条入选序列的首个标量动作为 0.2 和 0.4，更新后的首步均值为 0.3。执行这个首步后重新观测和规划，余下动作仍可改变。",
+      "Exercise. If the first scalar actions of two elite sequences are 0.2 and 0.4, the updated first-step mean is 0.3. Execute that first step, observe again and replan. Later actions remain open to revision."
+    ]
+  ],
+  "https://arxiv.org/abs/1805.12114": [
+    [
+      "试几次推块后，模型既可能不清楚摩擦规律，也可能遇到同样动作产生不同位移。PETS 从状态、动作和下一状态的记录中学习这两类不确定性。",
+      "After a few pushes, a model may know little about friction, and identical pushes may also give different displacements. PETS learns from state, action and next-state records while tracking both kinds of uncertainty."
+    ],
+    [
+      "从已有记录中有放回地抽样，训练多个动力学网络。每个网络输出状态变化的均值和方差，单个分布的宽度反映模型估计的随机波动，网络间的分歧反映知识不足。",
+      "Train several dynamics networks on resampled datasets drawn with replacement. Each predicts a mean and variance for state changes. The spread within a prediction models randomness. Disagreement across networks reflects uncertainty in the learned dynamics."
+    ],
+    [
+      "把同一候选动作序列交给多条模拟轨迹，抽取模型和状态变化来推演。用各条轨迹累计奖励的平均值评价候选，优化动作序列后只执行首步。",
+      "Simulate each candidate sequence using several particles, sampling dynamics models and state changes. Score the candidate by the average return across particles, optimize the sequence and execute the first action."
+    ],
+    [
+      "练习 · 方案甲三条模拟轨迹的回报为 9、0、0，乙为 4、4、4。平均回报分别为 3、4，按这个标准选乙。再看单条最高分会选谁。",
+      "Exercise. Candidate A yields returns of 9, 0 and 0, while B gives 4, 4 and 4. Their means are 3 and 4, so B wins. Check how choosing the best individual particle would change the decision."
+    ]
+  ],
+  "https://arxiv.org/abs/2312.13139": [
+    [
+      "带说明的人类视频能展示物体怎样变化，却没有机器人的关节指令。GR-1 先利用视频学预测，再用机器人示范把视觉变化与动作联系起来。",
+      "Captioned human videos show how objects change but lack robot commands. GR-1 first learns to predict video, then uses robot demonstrations to connect those changes to actions."
+    ],
+    [
+      "预训练把文字和历史图像编码为向量，由 Transformer 根据过去预测未来画面。将预测图块拼回图像，与真实未来帧逐像素比较，得到训练信号。",
+      "During pretraining, encode text and earlier images into vectors. A Transformer predicts a future view from the past. Reassemble the predicted patches and compare pixels with the recorded future frame for supervision."
+    ],
+    [
+      "微调时加入机器人状态，保留图像预测并增加动作输出。连续的机械臂动作按数值偏差训练，夹爪开合按二分类训练。执行时可以直接读动作，无需事先获得真实未来帧。",
+      "Fine-tuning adds robot state and action prediction alongside video prediction. Train continuous arm commands with a regression loss and gripper closure with binary classification. Execution reads actions without access to real future frames."
+    ],
+    [
+      "练习 · 在一段合爪视频的接触前暂停，写出当下可见的画面和机器人状态。把下一帧与记录的合爪命令分别对到两个输出，检查是否误把未来帧当输入。",
+      "Exercise. Pause a grasp video just before contact and list the visible history and robot state. Match the next frame and logged closure command to their respective outputs. Check for accidental use of future frames as input."
+    ]
+  ],
+  "https://arxiv.org/abs/2310.08864": [
+    [
+      "不同机器人可能用不同的相机和控制方式。Open X-Embodiment 汇集多种本体的示范，RT-X 实验检验这些数据能否帮助另一台机器人完成任务。",
+      "Robots vary in cameras and control conventions. Open X-Embodiment brings together demonstrations across embodiments. RT-X tests whether one robot’s data can help another perform a task."
+    ],
+    [
+      "在 RT-X 的数据处理中，选取相机视图并统一图像尺寸，把末端平移、旋转与夹爪整理为七个动作分量。按各数据集的尺度归一化后离散编码，另有终止信号。",
+      "For RT-X, select a camera view and resize images. Organize translation, rotation and gripper control into seven action components. Normalize by dataset and discretize them, with a separate termination signal."
+    ],
+    [
+      "混合多台机器人的样本，训练策略从视觉与任务指令预测动作词元。部署时用目标本体的约定解码，同一向量在不同坐标系或绝对与增量控制下会产生不同运动。",
+      "Mix examples across robots and train the policy to predict action tokens from vision and task instructions. Decode with the target embodiment’s conventions. The same vector can produce different motion under different frames or absolute versus incremental control."
+    ],
+    [
+      "练习 · 当前位置为 0.30 米，某一维解码为 0.02 米。若它是绝对目标，终点为 0.02 米。若它是位置增量，目标为 0.32 米。先确认接口再比较迁移成功率。",
+      "Exercise. At position 0.30 m, decode a component as 0.02 m. An absolute target is 0.02 m, while a displacement gives a target of 0.32 m. Check the interface before comparing transfer success."
+    ]
+  ],
+  "https://arxiv.org/abs/2405.12213": [
+    [
+      "一台机器人有腕部相机，另一台只有外部相机。Octo 要保留共享的动作决策能力，同时允许新观测类型和动作接口接入。",
+      "One robot has a wrist camera and another only an external camera. Octo aims to reuse shared decision-making while accommodating different observation and action interfaces."
+    ],
+    [
+      "将任务描述或目标图像、各时刻的观测分别转成词元。共享 Transformer 汇集这些信息，在动作读出位置产生用于决策的特征向量。",
+      "Convert a task description or goal image and observations at each step into tokens. A shared Transformer integrates them and produces a decision feature at the action readout."
+    ],
+    [
+      "预训练的扩散动作头把读出特征作为条件，学习从加噪动作恢复示范动作。执行时从随机噪声逐步生成动作块。换本体时可接入新的输入编码器或输出头并微调。",
+      "The pretrained diffusion head learns to denoise demonstrated actions conditioned on the readout. At execution it generates a chunk from noise. Adapt to a new robot by adding input encoders or output heads as needed and fine-tuning."
+    ],
+    [
+      "练习 · 给同一机器人增加腕部相机，标出新增图像词元进入的位置。再假设夹爪换成多指手，写出新增动作维度，检查原动作头的输出形状还能否满足要求。",
+      "Exercise. Add a wrist camera and trace where its tokens enter. Then replace the gripper with a multi-finger hand, list the extra controls and check whether the old action head still has the required output shape."
+    ]
+  ],
+  "https://ojs.aaai.org/index.php/ICAPS/article/view/6739": [
+    [
+      "“拿起杯子再放到托盘”能写成离散步骤，但每次抓取还需要连续的手腕姿态和可行路径。PDDLStream 要把这两类决策连起来。",
+      "“Pick up the cup and place it on the tray” is a discrete plan, yet each grasp requires a continuous wrist pose and a feasible path. PDDLStream connects the two decisions."
+    ],
+    [
+      "把生成抓姿、求逆运动学、查路径等过程包装成采样器。给定物体或姿态后，每个采样器可返回具体结果，并声明这些结果满足哪些条件。",
+      "Wrap grasp generation, inverse kinematics and path queries as streams. Given objects or poses, a stream can return concrete outputs together with facts certifying what they satisfy."
+    ],
+    [
+      "乐观规划先用占位结果构造候选方案，再优先调用这条方案需要的采样器。成功就把真实结果和事实加入规划，失败则继续采样或寻找其他方案。",
+      "Optimistic planning first uses hypothetical outputs to construct a candidate plan. It then prioritizes the streams needed by that plan. Successful evaluations add concrete results and facts. Failures prompt more sampling or a different plan."
+    ],
+    [
+      "练习 · 候选抓姿甲可握住杯柄，但手腕到不了。划掉依赖该逆解的方案，换一个抓姿后重查手腕可达性、接近路径和放置路径，记录哪个条件仍缺证据。",
+      "Exercise. Grasp A fits the handle, but the wrist cannot reach it. Discard that candidate solution. Try another grasp and check reachability, approach and placement paths. Identify any conditions still lacking evidence."
+    ]
+  ],
+  "https://arxiv.org/abs/2204.01691": [
+    [
+      "面对“给我拿水”，语言上合理的下一步未必在当前场景可行。SayCan 给定任务指令、已完成步骤、当前观测和一组机器人已会的技能。",
+      "For “bring me water,” a plausible next step may be infeasible in the current scene. SayCan starts with the instruction, previous steps, current observations and a repertoire of learned skills."
+    ],
+    [
+      "给每个候选技能算两个分数。语言模型根据指令和历史判断这一步有多合适，技能价值函数根据当前状态估计它能否成功。",
+      "Assign two scores to each candidate skill. The language model evaluates relevance given the instruction and history. A skill value function estimates the chance of success from the current state."
+    ],
+    [
+      "将同一技能的两项分数相乘并排序，选择高分技能交给低层策略执行。再把所选步骤加入历史，根据新状态选下一步，直到选择结束。",
+      "Multiply the two scores for each skill and rank the candidates. Execute the selected skill with its low-level policy. Append the step to the history and choose again from the updated state until termination is selected."
+    ],
+    [
+      "练习 · 直接抓瓶子的两项分数为 0.9 和 0.1，先靠近为 0.6 和 0.8。乘积为 0.09 和 0.48，因此先靠近。移动后重新估计抓取可行性。",
+      "Exercise. Grasping scores 0.9 and 0.1. Approaching scores 0.6 and 0.8. The products are 0.09 and 0.48, so approach first. Reassess grasp feasibility after moving."
+    ]
+  ],
+  "https://arxiv.org/abs/2207.05608": [
+    [
+      "一次抓取失败后，如果规划器只记得自己发出过抓取指令，就可能继续安排放置。Inner Monologue 要把动作执行后的真实变化送回语言规划器。",
+      "After a failed grasp, a planner that remembers only its command may still request placement. Inner Monologue feeds observed consequences back into language planning."
+    ],
+    [
+      "用成功检测、物体识别或场景描述等模块产生语言反馈。将“刚尝试抓取”和“夹爪仍为空”分开记录，分别代表意图和观测。",
+      "Translate success detection, object recognition or scene descriptions into language feedback. Record “tried to grasp” separately from “gripper is empty” to distinguish intention from observation."
+    ],
+    [
+      "把任务、已尝试的步骤和新反馈一起放进上下文，让语言模型重新选择下一项技能。控制器执行后再观察，形成闭环。",
+      "Provide the goal, attempted steps and fresh feedback together as context. The language model chooses the next skill again. Execute it with a controller and observe the outcome to close the loop."
+    ],
+    [
+      "练习 · 把相同的抓取历史分别接上“杯子在手里”和“杯子还在桌上”。比较模型下一步选择，再故意交换两条反馈，分析错误检测怎样影响计划。",
+      "Exercise. Keep the same grasp history and append either “cup in hand” or “cup still on table.” Compare next steps, then swap the feedback deliberately to examine the effect of a faulty detector."
+    ]
+  ],
+  "https://arxiv.org/abs/2404.19585": [
+    [
+      "遥操作夹爪夹起软物时，操作者仅看视频很难判断有没有压得太紧。装在指端的 GelSight 用相机记录软胶表面在接触时发生的形变。",
+      "When remotely grasping a soft object, an operator may struggle to judge pressure from video alone. A fingertip GelSight camera records deformation of the contact gel."
+    ],
+    [
+      "一种方法跟踪胶面标记点的移动，把位移强度汇总为力的近似指标。另一种用神经网络从触觉图像估计力向量，再取向量长度。",
+      "One approach tracks marker motion on the gel and aggregates displacement magnitudes as a proxy for force. Another estimates a force vector from tactile images with a network and takes its magnitude."
+    ],
+    [
+      "把力信号映射成手套振动强度，操作者据此调整夹持。单独的测试装置可控制沿表面的拉力，检查卸载后物体是否移位，帮助评估滑移。",
+      "Map the force signal to glove vibration so the operator can adjust the grasp. A separate test rig applies tangential loading and checks for displacement after release to assess slip."
+    ],
+    [
+      "练习 · 画出垂直压紧和沿面拉动两支箭头。若拉力已经增大但物体仍未滑动，解释为何剪切力、实际滑移和手套振动强度要分开记录。",
+      "Exercise. Draw arrows for normal compression and tangential pull. If the pull increases while the object remains still, explain why shear force, slip and vibration intensity need separate records."
+    ]
+  ],
+  "https://arxiv.org/abs/2505.24853": [
+    [
+      "双手打开铰接物体时，不同手型可能用不同指法达到同一开合角。DexMachina 把示范中的物体位姿和关节变化作为机器人要跟踪的任务目标。",
+      "Different hand shapes can open an articulated object to the same angle using different finger motions. DexMachina treats demonstrated object poses and joint motion as task references."
+    ],
+    [
+      "先用运动学映射得到机器人关节和关键点参考，再按人手与物体表面的距离近似接触时刻与位置。这样策略既有运动线索，也知道哪些部位应当接触。",
+      "Kinematic retargeting gives reference robot joints and keypoints. Proximity between human hand links and the object surface approximates contact times and locations, supplying both motion and contact cues."
+    ],
+    [
+      "训练初期由虚拟控制器带动物体靠近目标，强化学习策略练习跟随和接触。学习稳定后逐步降低辅助增益，使双手逐渐承担驱动物体的任务。",
+      "Early in training, virtual controllers help move the object toward its target while a reinforcement learning policy practices following and making contact. As learning stabilizes, reduce assistance so the hands take over."
+    ],
+    [
+      "练习 · 在仿真中关闭辅助并运行学到的策略。对照铰链目标角与实际角，若手指轨迹相似但铰链没转，指出任务在哪一步失败。",
+      "Exercise. Run the learned policy in simulation without assistance. Compare target and actual hinge angles. If the fingers follow the demonstration but the hinge stays still, identify which part of the task failed."
+    ]
+  ],
+  "https://arxiv.org/abs/2511.09484": [
+    [
+      "人手示范记录了手和物体怎样运动，通常缺少机器人该施加的控制量。SPIDER 保留示范的物体运动目标与接触意图，求出适合目标机器人的控制序列。",
+      "Human demonstrations record hand and object motion but often lack robot commands. SPIDER retains the object motion and intended contacts as references and searches for a control sequence for the target robot."
+    ],
+    [
+      "先用运动学重定向得到初值，再围绕当前控制序列采样多组扰动。在物理仿真里逐条推进，检查候选会让机器人和物体实际走到哪里。",
+      "Start with a kinematic retargeting estimate and sample perturbations around the current control sequence. Roll out each candidate in a physics simulator to see where the robot and object actually move."
+    ],
+    [
+      "根据仿真轨迹与参考的偏差更新候选，逐步缩小搜索范围。早期可用虚拟约束维持预期的相对接触关系，随求解推进逐渐放松，让真实接触动力学接管。",
+      "Use tracking costs from the rollouts to refine the controls and narrow the sampling range. Virtual constraints can initially guide relative contacts. Relax them during optimization so simulated contact dynamics take over."
+    ],
+    [
+      "练习 · 撤去虚拟引导，在仿真里回放求得的控制序列。逐帧比较物体高度与指尖滑移，找出首次失去支撑的时刻。若要在扰动后主动纠偏，还要另测反馈策略。",
+      "Exercise. Replay the optimized controls in simulation without virtual guidance. Compare object height and fingertip slip frame by frame to locate the first loss of support. Test a feedback policy separately for recovery from disturbances."
+    ]
+  ],
+  "https://arxiv.org/abs/2307.04577": [
+    [
+      "要用摄像头遥控机械臂和多指手，必须同时回答手腕要移动到哪里、手指要摆成什么形状。AnyTeleop 把这两个目标分开求解。",
+      "Camera-based teleoperation must determine both where the wrist goes and how the fingers bend. AnyTeleop separates these two objectives."
+    ],
+    [
+      "从图像估计相机坐标系中的手腕位置与朝向，以及手腕坐标系中的手指关键点。后者跟着手腕一起移动，所以平移整只手时仍可保留同一手型。",
+      "Estimate the wrist pose in camera coordinates and finger keypoints in the wrist frame. Because the local frame moves with the wrist, translating the whole hand can preserve the same finger configuration."
+    ],
+    [
+      "把人手关键点间的向量按比例映射到机械手，用正运动学算出候选关节角对应的向量。调节关节角以减小两者偏差和相邻帧跳变，同时满足关节限位。机械臂另行规划到达手腕目标的路径。",
+      "Scale human keypoint vectors and compare them with robot vectors from forward kinematics. Optimize finger joints within limits to reduce vector errors and sudden changes. The arm planner separately tracks the wrist target."
+    ],
+    [
+      "练习 · 在录像里保持捏合手型，整只手向右移。画出腕部轨迹和拇指到食指的相对向量，检查哪一项应明显变化，再换一只机械手重查对应点。",
+      "Exercise. In a recorded clip, move a pinched hand to the right. Plot the wrist path and thumb-to-index vector. Decide which should change substantially, then check the point correspondences for a different robot hand."
+    ]
+  ],
+  "https://arxiv.org/abs/1902.11061": [
+    [
+      "移动机器人要知道哪里值得继续探索。地图由多张各自带位姿的占据栅格子图组成，探索边界位于已知可通行区域与未知区域的交界处。",
+      "A mobile robot needs to know where exploration could reveal new space. Its map consists of occupancy submaps with their own poses. Frontiers mark the boundary of known free and unknown space."
+    ],
+    [
+      "在仍接收新观测的子图中寻找局部候选，把位置保存在子图坐标系中。已经完成的子图可复用局部检测结果，减少整幅地图反复扫描。",
+      "Find local candidates in submaps receiving new observations and keep positions in submap coordinates. Reuse local results for finished submaps to avoid rescanning the entire map."
+    ],
+    [
+      "用子图位姿把候选投到其他重叠子图。若另一张子图已观测到该位置，就从全局边界中排除。回环优化会移动子图，因此要按更新后的相对位置重新检查。",
+      "Transform candidates into overlapping submaps. Exclude a candidate from the global frontier if another submap already observes that location. Loop closure moves submaps, so repeat the checks with the new relative poses."
+    ],
+    [
+      "练习 · 在两张透明方格纸上各画一片已知区域。移动第二张纸盖住第一张的两个候选点，数一数全局还剩哪些边界，再解释为何第一张纸的局部记录可以不变。",
+      "Exercise. Draw known regions on two transparent grids. Slide the second over two candidates from the first. Count the remaining global frontiers and explain why the first grid’s local records can stay unchanged."
+    ]
+  ],
+  "https://publications.ri.cmu.edu/the-dynamic-window-approach-to-collision-avoidance": [
+    [
+      "移动机器人本周期能转多快、走多快，取决于当前速度和加速度限制。动态窗口法直接搜索前进速度 v 和转向角速度 ω 的组合。",
+      "What speed and turn rate can a mobile robot reach this cycle? The dynamic window approach searches pairs of forward speed v and angular speed ω given current motion and acceleration limits."
+    ],
+    [
+      "从速度上限允许的范围中，取一个控制周期内能够到达的部分。短时间保持一组速度时，机器人沿圆弧前进，角速度为零时走直线。",
+      "Intersect hardware velocity limits with speeds reachable within one control period. Holding a speed pair briefly traces an arc, or a straight line when angular speed is zero."
+    ],
+    [
+      "沿每条候选路径估计到障碍的可用距离，筛去无法在障碍前停下的候选。再按朝向目标的程度、障碍间距和前进速度给剩余候选打分。",
+      "Estimate available distance to obstacles along each path and remove candidates that cannot stop in time under the model. Score the remaining candidates using heading, clearance and forward speed."
+    ],
+    [
+      "练习 · 在纸面直线模型中忽略反应延迟，速度为每秒 1 米，恒定减速度为 1 米每二次方秒，制动距离为 1²÷(2×1)＝0.5 米。若可用距离仅 0.4 米，就应剔除这个候选。",
+      "Exercise. In a simple straight-line model without delay, speed 1 m/s and constant deceleration 1 m/s² give stopping distance 1²/(2×1) = 0.5 m. With only 0.4 m available, reject that candidate."
+    ]
+  ]
+}

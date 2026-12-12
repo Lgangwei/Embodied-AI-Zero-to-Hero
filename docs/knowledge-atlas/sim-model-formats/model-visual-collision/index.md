@@ -22,7 +22,7 @@ hide:
 渲染图像由视觉形状决定，接触求解由碰撞形状决定；二者不一致会出现看不见的墙或穿透。
 </div>
 
-[范式论文 · 2017 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-model-visual-collision)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-model-visual-collision)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学杯口视觉内径为0.08 m，简化碰撞模型却把杯子做成实心圆柱。
-2. 直径0.03 m的小球在视觉上能进入杯口，但碰撞求解会在顶部阻挡它。
-3. 修正碰撞拓扑后再测试投放任务；更换策略网络并不能修复错误的几何接口。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学杯口视觉内径为0.08 m，简化碰撞模型却把杯子做成实心圆柱。<br><span class="step-why">把渲染画面和碰撞外形分开看。前者有杯腔，后者在杯口处还包含一整块实心顶面。</span>
+2. 直径0.03 m的小球在视觉上能进入杯口，但碰撞求解会在顶部阻挡它。<br><span class="step-why">若球沿中心下落，按视觉内径每侧还剩 (0.08 − 0.03) ÷ 2 米，碰撞顶面却没有通道。</span>
+3. 修正碰撞拓扑后再测试投放任务；更换策略网络并不能修复错误的几何接口。<br><span class="step-why">固定球的初态和投放动作，只换成带开口的碰撞几何。比较首次接触位置即可定位影响来源。</span>
+
+</div>
 
 </section>
 
@@ -121,11 +125,21 @@ hide:
 
 <p class="field-code">PAPER　/　2017</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Yale-CMU-Berkeley dataset for robotic manipulation research ↗](https://doi.org/10.1177/0278364917700714)
 
 **原文看哪里**　选择一个 YCB 物体，沿实物、图像、三维模型和 URDF 生成工具追踪每一步保留的几何信息。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　两个实验室都写了“抓杯子”，杯口大小和杯柄形状却可能不同。YCB 为实物指定统一身份，把同一物体的照片、深度和模型对应起来。
+2. **表示与假设**　选定一个物体编号，在多个视角中找同一个表面。深度配合相机参数给出可见点的三维位置，把不同视角变换到共同坐标系就能合并这些点。
+3. **方法如何运作**　由多视角数据重建三角网格并附加纹理。导入仿真时，用机器人描述文件关联视觉和碰撞几何，检查两者的单位与局部原点。
+4. **动手验证**　练习 · 选择 YCB 杯子，在同一视角叠加网格轮廓与照片。若杯柄孔洞在碰撞模型里被填平，指出哪种穿柄抓法会被误判为碰撞。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>把杯子的渲染轮廓与实心圆柱碰撞代理叠在一起。画出一根从杯口伸入的探针，在两种几何上分别标注首次接触点。</p></div>
 
@@ -135,6 +149,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Choose a YCB object. Trace the geometry retained from physical object through images, 3D model and URDF generation tools.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Two labs can both report grasping a mug while using different handles and rim sizes. YCB identifies physical objects and links their images, depth observations and models.
+2. **Representation**　Choose an object ID and follow one surface across views. Depth and calibration yield visible 3D points. Express the views in a common frame to combine them.
+3. **Method**　Reconstruct a triangle mesh from multiple views and add texture. On simulator import, reference visual and collision geometries in a robot description file and check units and local origins.
+4. **Check it**　Exercise · Overlay the YCB mug mesh outline on a matching photo. If the collision model fills the handle opening, identify a through-handle grasp that would falsely register a collision.
+
+</details>
 
 **Try**　Overlay a cup’s rendered outline and a solid cylindrical collision proxy. Draw a probe entering through the rim and mark first contact for each geometry.
 

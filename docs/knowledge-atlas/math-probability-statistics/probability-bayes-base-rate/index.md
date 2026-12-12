@@ -22,7 +22,7 @@ hide:
 传感器对故障很敏感，不代表每次报警都真的有故障；正常情况也可能贡献大量误报。
 </div>
 
-[范式论文 · 1989 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-probability-bayes-base-rate)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-probability-bayes-base-rate)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学使用 1000 个假想案例，其中 100 故障、900 正常。
-2. 按给定概率期望得到 80 个真报警、180 个误报警，共 260 个报警。
-3. 报警后故障概率约 80/260=30.8%，不是 80%；这些计数为模型期望，不是实测样本。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学使用 1000 个假想案例，其中 100 故障、900 正常。<br><span class="step-why">先按真实状态分组，100/1000 = 10% 是故障的先验概率。报警器会同时面对这两组。</span>
+2. 按给定概率期望得到 80 个真报警、180 个误报警，共 260 个报警。<br><span class="step-why">真报警按 100×0.8 算，误报警按 900×0.2 算。误报率虽低，正常设备的基数却更大。</span>
+3. 报警后故障概率约 80/260=30.8%，不是 80%；这些计数为模型期望，不是实测样本。<br><span class="step-why">知道已经报警后，只在 260 个报警中数故障。80% 则以全部 100 个故障为分母，条件正好反过来。</span>
+
+</div>
 
 </section>
 
@@ -131,11 +135,21 @@ hide:
 
 <p class="field-code">PAPER　/　1989</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Using Occupancy Grids for Mobile Robot Perception and Navigation ↗](https://doi.org/10.1109/2.30720)
 
 **原文看哪里**　跟踪一格地图的占用概率如何随测距证据更新，区分观测的似然与更新后的占用概率。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　测距传感器给出到障碍物的距离，但机器人规划需要知道哪些位置可能被占据。给定传感器位姿，把地图切成小格。
+2. **表示与假设**　每格保留占用概率。根据传感器模型，射线到命中点之前的格通常得到空闲证据，终点附近得到占用证据，后方被遮挡的格缺少新证据。
+3. **方法如何运作**　对一格比较两种假设下出现该读数的可能性。把占用与空闲的先验概率分别乘相应似然，再除以两项之和，得到更新后的概率。
+4. **动手验证**　练习　先验各为 0.5，读数在占用与空闲时的似然分别为 0.8 和 0.2。更新后的占用概率为 0.4/(0.4+0.1) = 0.8，未观测的格仍保留原值。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>把报警类比成栅格被判为占用。固定检出率 90% 和误报率 10%，将占用先验从 10% 降到 1%，分别算出一次阳性观测后的占用概率。</p></div>
 
@@ -145,6 +159,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Track how range evidence updates one cell’s occupancy probability. Separate measurement likelihood from posterior occupancy.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　A range sensor reports distance to an obstacle, while planning needs likely occupied locations. Given the sensor pose, divide the map into cells.
+2. **Representation**　Store an occupancy probability per cell. A sensor model generally favors free space before a hit, occupancy near the hit and little new information behind the occluding surface.
+3. **Method**　For one cell, compare how likely the reading is under occupied and free hypotheses. Multiply both priors by their respective likelihoods and normalize by the sum to obtain the posterior.
+4. **Check it**　Exercise. With equal priors and likelihoods 0.8 and 0.2 for occupied and free, occupancy becomes 0.4/(0.4+0.1) = 0.8. Keep unobserved cells at their prior values.
+
+</details>
 
 **Try**　Treat an alarm as a positive occupancy reading. Keep detection at 90% and false positives at 10%. Compute posterior occupancy for priors of 10% and 1%.
 

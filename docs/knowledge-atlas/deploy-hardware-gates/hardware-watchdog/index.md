@@ -22,7 +22,7 @@ hide:
 最后一条前进命令不能在控制程序断联后无限持续。
 </div>
 
-[范式论文 · 2019 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-hardware-watchdog)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-hardware-watchdog)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学离线状态机：最后合法心跳t=1.00 s，测试阈值0.10 s，当前t=1.15 s。
-2. 心跳年龄0.15 s，超过阈值0.05 s，应进入超时状态而不是保持执行授权。
-3. 测试只验证状态转换；0.10 s不是任何真实机器人的推荐安全参数。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学离线状态机：最后合法心跳t=1.00 s，测试阈值0.10 s，当前t=1.15 s。<br><span class="step-why">只在离线示例里用同一个时钟标注最后合法消息和当前检查时刻。阈值描述容许的最大消息年龄。</span>
+2. 心跳年龄0.15 s，超过阈值0.05 s，应进入超时状态而不是保持执行授权。<br><span class="step-why">用当前时刻减最后合法时刻得 0.15 s，再减阈值得 0.05 s。第一个差是年龄，第二个差是超过的时长。</span>
+3. 测试只验证状态转换；0.10 s不是任何真实机器人的推荐安全参数。<br><span class="step-why">写测试时可再构造早于、等于和晚于阈值的三个输入，核对边界处的比较符号是否符合离线协议。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　2019</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Challenges of Real-World Reinforcement Learning ↗](https://arxiv.org/abs/1904.12901)
 
 **原文看哪里**　区分感知延迟、动作延迟和环境变化，再检查评估指标有没有体现长尾行为和约束违反。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　离线得分很高，部署会遇到哪些新条件？把可用数据、可观察状态、延时和代价列成任务约束。
+2. **表示与假设**　把感知滞后、执行滞后与部分可观测性分开。前两者改变信息或动作生效的时刻，后者会让不同状态看起来相同。
+3. **方法如何运作**　沿论文的问题分类设计对照，先在基准条件测量，再逐项加入限制，同时记录回报分布、约束违反和交互开销。
+4. **动手验证**　练习让模拟器分别晚一帧提供观测和晚一帧应用命令。比较两条时序记录，定位哪一项变旧。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>对照两段模拟日志，一段物体未被抓住，另一段观测或命令已过期。写出区分任务失败和通信失效需要的时间戳。</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Separate sensing delays, actuation delays and environment changes. Check which metrics expose tail behavior and violations.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　What deployment conditions can an offline score miss? List data, observable state, delays and costs as task constraints.
+2. **Representation**　Distinguish delayed sensing, delayed actuation and partial observability. Delays shift events in time, while missing information can make different states look identical.
+3. **Method**　Use the paper’s challenge categories to design comparisons. Add one restriction at a time and log returns, constraint violations and interaction cost.
+4. **Check it**　Exercise. Delay observations by one frame in one simulation and actions by one frame in another. Compare timestamps to identify which quantity becomes stale.
+
+</details>
 
 **Try**　Compare a missed grasp with a stale observation or command in simulated logs. Which timestamps distinguish task failure from a communication fault?
 

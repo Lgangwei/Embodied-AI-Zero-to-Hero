@@ -1,0 +1,488 @@
+{
+  "https://doi.org/10.1109/ICHR.2006.321385": [
+    [
+      "人被推后，脚应落在哪儿才能停住？先记录质心的水平位置 x、速度 v 和高度 h。",
+      "After a push, where could one step arrest the motion? Measure horizontal centre-of-mass position x, velocity v and height h."
+    ],
+    [
+      "先看等高、无角动量变化的倒立摆。重力加速度 g 与高度给出频率 ω=√(g/h)，所以 v/ω 是一段距离。",
+      "Start with a constant-height inverted pendulum and no change in angular momentum. With gravity g, the frequency ω=√(g/h) converts velocity v into distance v/ω."
+    ],
+    [
+      "在这个特例里，落脚点取 x+v/ω 可消去发散分量。原文再引入飞轮模拟躯体角动量，研究可捕获区域。",
+      "In this special case, supporting at x+v/ω cancels the divergent component. The paper then adds a flywheel to model body angular momentum and studies a capture region."
+    ],
+    [
+      "练习取 ω=3 /s、v=0.3 m/s，落脚点在质心前方 0.1 m。固定位置让速度反向，检查落点如何改变。",
+      "Exercise. At ω=3 /s and v=0.3 m/s the point lies 0.1 m ahead. Reverse velocity at fixed position and check which way the point moves."
+    ]
+  ],
+  "https://arxiv.org/abs/1901.08652": [
+    [
+      "策略在仿真里能跑，换到真机会怎样？先把期望机身速度、关节状态与电机实际输出分开。",
+      "Can a simulated running policy transfer? Separate commanded body velocity, measured joint state and actual actuator output."
+    ],
+    [
+      "真实执行器对命令有滞后。用关节误差与速度的历史去拟合力矩响应，让模拟器保留这段动态。",
+      "Actuators respond with a lag. Fit torque response from histories of joint errors and velocities to capture that dynamic in simulation."
+    ],
+    [
+      "在带执行器模型的仿真中反复试动作，按速度跟踪和代价更新策略。部署时策略给出关节目标，实际驱动器产生力矩。",
+      "Train the policy in simulation with the actuator model using tracking rewards and costs. At deployment the policy supplies joint targets and the physical actuators produce torque."
+    ],
+    [
+      "练习对同一速度指令画出两条仿真曲线，一条用理想执行器，一条用拟合模型。先比上升时间，再比稳态偏差。",
+      "Exercise. Plot simulated responses to one command with ideal and learned actuators. Compare rise time first, then steady-state tracking error."
+    ]
+  ],
+  "https://arxiv.org/abs/1807.06757": [
+    [
+      "两台机器人都到达终点，绕路更多的那台应怎样计分？先统一每回合的起点、终点、停止和成功判据。",
+      "Both agents arrive, but one takes a detour. Fix start, goal, stopping rule and success definition for each episode."
+    ],
+    [
+      "记成功指示为 S，最短可行路径长度为 L，实际路程为 P。L 与 P 用相同单位，且 L 为正。",
+      "Record binary success S, shortest feasible distance L and travelled length P in the same units. Use positive L."
+    ],
+    [
+      "逐回合算 S × L/max(L,P)，再对全部回合平均得到 SPL。失败计零，分母取较大值把单次得分限制在 1 以内。",
+      "Compute S × L/max(L,P) per episode and average over all episodes to get SPL. Failure contributes zero and the denominator caps each score at one."
+    ],
+    [
+      "练习中第一回合成功，最短 4 m、实际 5 m，得 0.8。第二回合失败，得 0。两回合 SPL 是 0.4，成功率是 0.5。",
+      "Exercise. A successful 5 m route with a 4 m optimum scores 0.8. A failed second run scores 0. SPL is 0.4 while success rate is 0.5."
+    ]
+  ],
+  "https://research.google/pubs/the-tail-at-scale/": [
+    [
+      "一次请求要等许多并行子任务都返回，为什么单个服务偶尔变慢会拖累整条链？先记录每个分支的完成时刻。",
+      "Why can an occasionally slow service delay a whole request? Record completion times of all required parallel branches."
+    ],
+    [
+      "并发分支同时开始且都要完成，耗时由最大值决定。若按顺序依赖，则要沿依赖路径累加耗时。",
+      "For simultaneous mandatory branches the last finish determines latency. Sequential dependencies instead accumulate time along their path."
+    ],
+    [
+      "读备用请求机制。主请求超过等待阈值后再给另一个副本发请求，采用先回来的结果，并考虑额外负载。",
+      "Trace hedging. After a delay, send a second request to another replica, take the first result and account for the extra load."
+    ],
+    [
+      "练习假定各分支独立，单支按时概率 0.99。十支全部按时的概率是 0.99¹⁰≈0.904。若它们共享故障，独立假设就需要重查。",
+      "Exercise. Ten independent branches that each finish on time with probability 0.99 all succeed with probability 0.99¹⁰≈0.904. Revisit independence under shared failures."
+    ]
+  ],
+  "https://arxiv.org/abs/2402.08191": [
+    [
+      "抓取策略换了背景就失败，问题出在物体、照明还是相机？先固定任务定义与成功判据。",
+      "If grasping fails after a scene change, is the object, light or camera responsible? Fix the task and success rule."
+    ],
+    [
+      "把环境变化拆成可控扰动轴，保留基准场景。单轴测试一次只改变一个因素，便于定位敏感条件。",
+      "Define a reference scene and controllable perturbation axes. Change one axis at a time to isolate sensitivity."
+    ],
+    [
+      "在基准、单项扰动和组合变化下评估同一策略。按任务保留成功次数与总尝试数，再比较性能降幅。",
+      "Run the same policy under reference, single and combined variations. Keep successes and trial counts per task before comparing drops."
+    ],
+    [
+      "练习中基准 18/20、换光照 12/20，下降 30 个百分点。加上颜色变化再测，检查单因素结果能否解释组合失败。",
+      "Exercise. A drop from 18/20 to 12/20 under new lighting is 30 percentage points. Add a colour shift to test whether individual effects explain combined failures."
+    ]
+  ],
+  "https://arxiv.org/abs/2108.13264": [
+    [
+      "强化学习的随机种子很少，平均分差多少才可信？保留每个任务每次独立运行的原始分数。",
+      "With few RL seeds, how reliable is a mean difference? Keep a score for each independent run on each task."
+    ],
+    [
+      "先把任务分数转到可比较的尺度。计算四分位均值时，去掉最低与最高各四分之一，再平均中间的一半。",
+      "Put tasks on comparable score scales. For the interquartile mean, trim the bottom and top quarters and average the middle half."
+    ],
+    [
+      "分层自助法在各任务内部有放回地重采样运行，反复重算汇总量，用这一分布估计区间。另画超过不同阈值的比例。",
+      "In a stratified bootstrap, resample runs within each task with replacement, recompute the aggregate and use its distribution for intervals. Also plot fractions exceeding score thresholds."
+    ],
+    [
+      "练习把四个分数 1、2、3、100 的均值 26.5 与四分位均值 2.5 对照。再改变极端值，检查哪种统计量受影响。",
+      "Exercise. For 1, 2, 3, 100, compare the mean of 26.5 with the interquartile mean of 2.5. Change the outlier and see which statistic moves."
+    ]
+  ],
+  "https://arxiv.org/abs/1804.10332": [
+    [
+      "仿真学会的步态为何上机失效？把同一命令在仿真和真实记录中的关节响应按时间对齐。",
+      "Why might a gait fail in transfer? Align simulated and recorded joint responses to the same command in time."
+    ],
+    [
+      "先辨识可测的物理参数，在模拟器中表示执行器响应和通信延迟，使标称模型接近记录。",
+      "Identify measurable physical parameters and model actuator response and communication latency to better match recorded behaviour."
+    ],
+    [
+      "对仍不确定的物理条件做随机化，并在扰动下训练策略。这样策略会遇到多个响应模型，减少对单一参数的依赖。",
+      "Randomize uncertain physical conditions and train under disturbances so that the policy experiences multiple response models."
+    ],
+    [
+      "练习在未参与辨识的记录上比较两种模拟器的相位差。另用留出扰动评估策略，分别回答建模和控制是否改善。",
+      "Exercise. Compare phase lag on held-out logs for two simulators. Evaluate policies under unseen disturbances separately to distinguish model fit from control performance."
+    ]
+  ],
+  "https://arxiv.org/abs/2405.05941": [
+    [
+      "怎样知道模拟器适合筛选操作策略？先选同一任务中有真机评测结果的多种策略，统一成功定义。",
+      "Can simulation help shortlist manipulation policies? Select policies with real evaluations of the same task and align success criteria."
+    ],
+    [
+      "尽量匹配相机视角、物体布局和机器人控制。再构建场景变体，观察结论对外观差异是否敏感。",
+      "Match viewpoint, object layout and robot control as closely as possible. Create scene variants to measure sensitivity to appearance."
+    ],
+    [
+      "对每种策略形成一对仿真和真机成功率。分别检查排序是否颠倒、差值有多大，并查看各任务的偏差。",
+      "Pair simulated and real success rates per policy. Examine ranking reversals, absolute gaps and task-specific discrepancies."
+    ],
+    [
+      "练习两策略仿真为 90%、70%，真机为 60%、40%。排序一致，两项都高估了 30 个百分点。",
+      "Exercise. Two policies score 90% and 70% in simulation versus 60% and 40% in reality. Ranking agrees while both overestimate by 30 points."
+    ]
+  ],
+  "https://arxiv.org/abs/2109.06325": [
+    [
+      "两种控制器都能跟踪目标，谁更常越界？先在同一仿真任务中写明目标、初值和状态或动作约束。",
+      "Two controllers track a target. Which violates constraints more often? Specify objective, initial conditions and state or action constraints in the same simulation."
+    ],
+    [
+      "用统一的环境接口提供观测与动作，并声明控制器能用的模型、约束和扰动信息。",
+      "Use the same environment interface and declare what model, constraints and disturbance information each controller receives."
+    ],
+    [
+      "逐步记录状态、控制量和约束函数，分别累计跟踪代价与违规次数或幅度，保留扰动条件。",
+      "Log state, control and constraint values step by step. Compute tracking cost separately from violation counts or magnitudes under each disturbance."
+    ],
+    [
+      "练习给仿真位置设上限 1，轨迹是 0.8、1.1、0.9。只有第二步越界，超出 0.1。平均位置会掩盖这一事件。",
+      "Exercise. A simulated trace of 0.8, 1.1, 0.9 exceeds a limit of 1 only at step two by 0.1. Its average hides that event."
+    ]
+  ],
+  "https://arxiv.org/abs/1904.12901": [
+    [
+      "离线得分很高，部署会遇到哪些新条件？把可用数据、可观察状态、延时和代价列成任务约束。",
+      "What deployment conditions can an offline score miss? List data, observable state, delays and costs as task constraints."
+    ],
+    [
+      "把感知滞后、执行滞后与部分可观测性分开。前两者改变信息或动作生效的时刻，后者会让不同状态看起来相同。",
+      "Distinguish delayed sensing, delayed actuation and partial observability. Delays shift events in time, while missing information can make different states look identical."
+    ],
+    [
+      "沿论文的问题分类设计对照，先在基准条件测量，再逐项加入限制，同时记录回报分布、约束违反和交互开销。",
+      "Use the paper’s challenge categories to design comparisons. Add one restriction at a time and log returns, constraint violations and interaction cost."
+    ],
+    [
+      "练习让模拟器分别晚一帧提供观测和晚一帧应用命令。比较两条时序记录，定位哪一项变旧。",
+      "Exercise. Delay observations by one frame in one simulation and actions by one frame in another. Compare timestamps to identify which quantity becomes stale."
+    ]
+  ],
+  "https://arxiv.org/abs/1909.12271": [
+    [
+      "怎样为多种机器人操作任务生成示范？先定义场景、任务变化、成功条件及一组有先后关系的路点。",
+      "How can demonstrations be generated across manipulation tasks? Specify the scene, task variations, success conditions and ordered waypoints."
+    ],
+    [
+      "把任务拆成接近、操作和撤离等路段。为路点设置位姿以及需要发生的夹爪事件。",
+      "Break the task into segments such as approach, manipulation and retreat. Associate poses and gripper events with waypoints."
+    ],
+    [
+      "在仿真中用运动规划器连接路点，执行时同步保存多视角观测与机器人状态，检查任务成功信号。",
+      "Connect waypoints with a motion planner in simulation, record multiple views and robot states during execution and check the task success signal."
+    ],
+    [
+      "练习把夹爪闭合提前一个路点。逐帧检查即使路径依旧可达，物体有没有被夹住。",
+      "Exercise. Move closure one waypoint earlier. Inspect frame by frame whether a feasible path still grasps the object."
+    ]
+  ],
+  "https://arxiv.org/abs/1703.06907": [
+    [
+      "只用仿真图片训练的定位器，怎样应对真实图像？先定义图像输入与物体三维位置标签。",
+      "How can a localizer trained on renders transfer to photographs? Specify the image input and 3D object-location label."
+    ],
+    [
+      "从模拟器读出真实的场景坐标作为标签，改变纹理、光照、相机和干扰物，保持标签与当前坐标系一致。",
+      "Read ground-truth coordinates from the simulator, vary textures, lighting, camera and distractors, and keep labels in the chosen frame."
+    ],
+    [
+      "在多种渲染外观上训练同一定位网络，促使模型利用更稳定的几何线索。用真实图片单独评估定位误差。",
+      "Train one localizer on many rendered appearances to encourage stable geometric cues. Evaluate position error separately on real images."
+    ],
+    [
+      "练习中固定物体和相机只改桌布。若预测随纹理移动，检查训练集中桌布与位置是否偶然绑定。",
+      "Exercise. Hold object and camera fixed and change the tablecloth. If the estimate moves, check for accidental texture–position correlations."
+    ]
+  ],
+  "https://arxiv.org/abs/1708.03852": [
+    [
+      "单目图像难以单独确定尺度，惯性积分又会漂移。先将图像特征轨迹与高频惯性测量按时间对应。",
+      "A single camera has scale ambiguity and inertial integration drifts. Align visual feature tracks with high-rate inertial measurements."
+    ],
+    [
+      "把两帧之间的加速度和角速度读数预积分成相对运动约束，用视觉和惯性信息初始化尺度、重力与速度。",
+      "Preintegrate acceleration and angular velocity between frames into relative motion constraints. Initialize scale, gravity and velocity using both sources."
+    ],
+    [
+      "在滑动窗口内同时减小特征重投影残差和惯性残差，更新位姿、速度与偏置。识别出回环后再约束长期漂移。",
+      "Jointly reduce visual reprojection and inertial residuals in a sliding window to update poses, velocities and biases. Loop closures constrain longer-term drift."
+    ],
+    [
+      "练习把惯性时间戳平移一帧，比较转弯处的两类残差。时间错位能否解释它们同时升高？",
+      "Exercise. Shift inertial timestamps by one frame and compare both residuals around turns. Could misalignment explain both increases?"
+    ]
+  ],
+  "https://arxiv.org/abs/2004.05155": [
+    [
+      "机器人要在有限步数内探索更多区域。每一步只看到局部图像，还能得到带误差的里程计信息。",
+      "The goal is to explore more area within a step budget. Each step provides a local view and noisy odometry."
+    ],
+    [
+      "用学习到的建图与定位模块把局部观测放回全局地图，同时估计当前位置、障碍和已探索区。",
+      "Map local observations into a global map with a learned mapping and localization module. Estimate position, obstacles and explored regions."
+    ],
+    [
+      "全局策略选远目标，路径规划器从地图上取短期目标，局部策略依据当前图像和短期目标产生下一动作。",
+      "A global policy selects a long-range goal. A planner extracts a short-term goal and the local policy uses that goal and current image to act."
+    ],
+    [
+      "练习固定远目标，在通道中加入障碍。检查先改变的是路径、短期目标还是全局探索决策，并记录新增探索面积。",
+      "Exercise. Keep the distant goal fixed and block a corridor. Trace the path, short-term goal and global decision, and record newly explored area."
+    ]
+  ],
+  "https://proceedings.mlr.press/v139/koh21a.html": [
+    [
+      "随机切分时得分很好，换到新医院或新地点会怎样？先明确域标签，例如医院编号、地点或时间。",
+      "If a random split looks good, what happens at a new hospital or site? Define domain labels such as hospital, location or time."
+    ],
+    [
+      "按数据集的真实变化来源划分训练、验证和测试域。将来自同一来源的相关样本保留在指定分组中。",
+      "Split training, validation and test domains by the actual source of variation in each dataset. Keep correlated samples in their assigned groups."
+    ],
+    [
+      "用规定的验证集选择模型，在域内与域外数据上按同一任务的评价规则比较表现，必要时看最弱群组。",
+      "Select a model on the designated validation split and compare in-domain and out-of-domain performance with the task metric. Inspect worst-group results when applicable."
+    ],
+    [
+      "练习把不同相机当作域。若测试相机的图像已用于计算归一化统计量，先移除这些图像再评估。",
+      "Exercise. Treat cameras as domains. If images from the held-out camera contributed to normalization, recompute the statistics using training data only and evaluate again."
+    ]
+  ],
+  "https://arxiv.org/abs/1711.05101": [
+    [
+      "用 Adam 训练时，想让过大的权重逐步缩小。先区分数据损失的梯度 g、学习率 η 和衰减系数 λ。",
+      "How should large weights shrink when using Adam? Distinguish data gradient g, learning rate η and decay coefficient λ."
+    ],
+    [
+      "若把 λw 加入梯度，权重 w 的惩罚也进入梯度的一阶和二阶矩，随后会按参数历史进行缩放。",
+      "Adding λw to the gradient feeds the penalty on weight w into both moment estimates. Its effect then depends on parameter-specific history."
+    ],
+    [
+      "AdamW 用数据梯度计算自适应更新，另对旧权重施加乘法衰减。常用写法把衰减部分记成 (1−ηλ)w，再减去自适应更新量。",
+      "AdamW computes the adaptive update from the data gradient and shrinks the old weight separately. A common form starts with (1−ηλ)w and subtracts the adaptive update."
+    ],
+    [
+      "练习令自适应更新为零，w=2、η=0.1、λ=0.01。衰减系数是 0.999，新权重是 1.998。",
+      "Exercise. With zero adaptive update, w=2, η=0.1 and λ=0.01, the shrinkage factor is 0.999 and the new weight is 1.998."
+    ]
+  ],
+  "https://arxiv.org/abs/2103.00020": [
+    [
+      "给定一批图像和各自的文字描述，怎样让配对内容在向量空间靠近？先保留每张图的配对索引。",
+      "Given images and their captions, how can matching pairs become close in feature space? Retain each pair’s index."
+    ],
+    [
+      "图像和文本分别经过编码器，投影到同一维度并归一化。两两做点积得到图文相似度矩阵。",
+      "Encode images and text separately, project to a shared dimension and normalize. Pairwise dot products form an image–text similarity matrix."
+    ],
+    [
+      "将相似度按温度缩放，分别按行找文字、按列找图片。用两种方向的交叉熵共同更新编码器。",
+      "Scale similarities by temperature. Retrieve text along rows and images along columns. Optimize both directions with a symmetric cross-entropy loss."
+    ],
+    [
+      "练习取两张图和两句话，正确配对在对角线上。若两行都偏好第一句话，圈出哪张图的配对出错，再查列方向。",
+      "Exercise. For two images and two captions with diagonal matches, identify the incorrect row if both favour caption one. Then inspect column retrieval."
+    ]
+  ],
+  "https://arxiv.org/abs/1812.03201": [
+    [
+      "基础控制器能把物体推到附近，接触时仍有偏差。先写清反馈状态以及原控制器输出的动作单位。",
+      "A base controller moves near the goal but leaves a contact error. Specify the feedback state and units of its output."
+    ],
+    [
+      "用基础控制律产生动作 u，再让策略根据状态给出同单位、同坐标系的补偿量 r。",
+      "Compute nominal command u with the base controller. Have a policy predict correction r in matching units and coordinates."
+    ],
+    [
+      "合成动作 u+r 与环境交互。下一状态和任务奖励反映合成动作的后果，强化学习据此更新残差策略。",
+      "Interact using u+r. The next state and reward reflect the combined command and provide the training signal for the residual policy."
+    ],
+    [
+      "练习只在仿真中取 u=4 mm、r=−1 mm，合成为 3 mm。把 r 置零重跑同一初态，对比末端误差与接触结果。",
+      "Exercise. In simulation, 4 mm plus −1 mm gives 3 mm. Repeat the same start with r set to zero and compare endpoint error and contact."
+    ]
+  ],
+  "https://arxiv.org/abs/2410.24164": [
+    [
+      "目标是从图像、语言指令和本体状态生成一段连续动作。先区分机器人将执行的时间序列与生成器内部的求解进度。",
+      "Generate a continuous action chunk from images, instruction and proprioception. Separate physical action time from internal generation progress."
+    ],
+    [
+      "训练时从示范动作 A 和同形噪声 ε 取一个中间状态。按噪声到动作的记号，进度 t 对应 (1−t)ε+tA。",
+      "During training, interpolate between demonstrated chunk A and equal-shaped noise ε. In a noise-to-action convention, progress t gives (1−t)ε+tA."
+    ],
+    [
+      "动作专家结合条件、进度和中间状态拟合速度，直线路径的样本目标是 A−ε。推理时从新噪声出发，用预测速度积分，未提供示范终点。",
+      "Condition the action expert on context, progress and intermediate state. The sample velocity target is A−ε. At inference integrate predicted velocities from fresh noise without a demonstration endpoint."
+    ],
+    [
+      "练习将一个维度设为 ε=−1、A=3，t=0.25 时中间值为 0、目标速度为 4。这个 4 描述生成进度中的变化率，不能当作关节速度。",
+      "Exercise. For ε=−1 and A=3, the intermediate value at t=0.25 is 0 and target velocity is 4. Its units refer to generation progress rather than physical joint speed."
+    ]
+  ],
+  "https://arxiv.org/abs/2506.07339": [
+    [
+      "机械臂执行旧动作块时，新观测已经到达。若生成新块需要若干控制周期，哪些命令仍来得及改变？",
+      "A new observation arrives during the previous action chunk. If generation takes several control ticks, which commands can still change?"
+    ],
+    [
+      "把生成延迟换算成控制步数。对齐两块的绝对执行时刻，标记新块完成前必须由旧块执行的前缀。",
+      "Convert latency to control steps. Align chunks by execution timestamp and mark the prefix that the old plan must execute before the new one is ready."
+    ],
+    [
+      "在生成过程中用已承诺的前缀约束动作补全，让后续段与既定动作相容。交接时跳过已执行部分，继续执行未过期动作。",
+      "Guide action inpainting with the committed prefix so the continuation is compatible with it. Skip actions that have already executed when handing over."
+    ],
+    [
+      "练习控制周期 20 ms、生成耗时 60 ms，整周期对齐时有 3 步已承诺。画出时间轴，检查交接后是否重复执行了这 3 步。",
+      "Exercise. At 20 ms per tick and 60 ms latency, three aligned ticks are committed. Draw the timeline and check that none is repeated."
+    ]
+  ],
+  "https://arxiv.org/abs/2504.16054": [
+    [
+      "指令“整理厨房”远比单次抓取长。先观察现有场景，再判断下一小段动作应该服务于哪个子任务。",
+      "“Clean the kitchen” spans many grasps. Inspect the current scene to decide which subtask the next chunk should serve."
+    ],
+    [
+      "把不同机器人示范、高层语义标注和视觉语言数据放在联合训练框架中，区分预测子任务的文本监督与连续动作监督。",
+      "Use joint training over robot demonstrations, high-level annotations and vision–language data. Separate textual subtask supervision from continuous-action supervision."
+    ],
+    [
+      "运行时根据指令和场景预测语义子任务，再让连续动作生成器以子任务为条件产生动作块。执行后更新观测，随任务进展调整子任务。",
+      "At runtime, infer a semantic subtask from the instruction and scene. Condition continuous action generation on it, execute a chunk and update observations as the task progresses."
+    ],
+    [
+      "练习把“拿起杯子”换成“打开抽屉”，保持图像不变。检查高层选错目标与低层碰不到目标应分别查哪组输出。",
+      "Exercise. Replace “pick up the cup” with “open the drawer” for one image. Distinguish an incorrect semantic goal from a failed reach by inspecting the two outputs."
+    ]
+  ],
+  "https://arxiv.org/abs/2602.15922": [
+    [
+      "如何让模型同时描述动作和动作之后的世界？把观测、任务条件、未来画面与机器人动作按时间对齐。",
+      "How can one model represent actions and their visual consequences? Align observations, task conditions, future frames and actions in time."
+    ],
+    [
+      "从预训练视频生成骨干出发，用未来视频表示外部世界变化，用动作序列表示机器人要输出的控制量。",
+      "Start from a pretrained video generator. Future video represents visible changes in the world and action chunks represent robot commands."
+    ],
+    [
+      "训练时联合学习未来视觉和动作预测，使两种信号可交换信息。部署时从当前条件联合生成，将动作送给执行端，再用真实新观测更新条件。",
+      "Jointly learn future visual and action prediction so information can pass between them. Generate from current context, execute actions and refresh the context with new observations."
+    ],
+    [
+      "练习把预测中的“杯子抬起”、动作中的“夹爪闭合”和真实回放中的“杯子离桌”并列。只看到第一项时还缺什么证据？",
+      "Exercise. Compare a predicted lifted cup, a gripper-close command and a recorded lift-off. Which evidence is missing if only the first is available?"
+    ]
+  ],
+  "https://arxiv.org/abs/2212.06817": [
+    [
+      "如何把口头指令变成每一步的控制命令？先取最近几帧图像与同一条指令，并规定每个动作维度的范围。",
+      "How can a command become per-step control? Take recent frames with one instruction and specify ranges for each action dimension."
+    ],
+    [
+      "语言嵌入调节图像特征，TokenLearner 从每帧选取少量信息丰富的视觉表示，降低跨帧处理成本。",
+      "Condition image features on a language embedding. TokenLearner compresses each frame into a small set of informative visual tokens to reduce temporal processing cost."
+    ],
+    [
+      "按时间排列视觉表示，交给 Transformer 预测离散动作。训练用示范动作分箱作监督，执行时把预测类别映射回各维控制量。",
+      "Feed time-ordered tokens to a Transformer. Train with discretized demonstration actions and decode predicted classes into per-axis controls during execution."
+    ],
+    [
+      "练习把同一幅图的“拿红杯”改成“拿蓝杯”。保持历史不变，检查特征调节的位置以及动作分布会在哪一步变化。",
+      "Exercise. Change “pick up the red cup” to “pick up the blue cup” over identical frames. Locate instruction conditioning and compare the resulting action distributions."
+    ]
+  ],
+  "https://arxiv.org/abs/2501.09747": [
+    [
+      "连续高频动作里相邻时刻常很相似。逐时刻编码会重复表示这些变化很小的数，怎样利用整段的相关性？",
+      "Adjacent high-frequency actions are often similar. How can encoding take advantage of the correlation across a whole chunk?"
+    ],
+    [
+      "先归一化动作，再沿时间轴对每个维度做离散余弦变换。缓慢变化主要集中在低频系数，高频系数描述细节。",
+      "Normalize actions and take a discrete cosine transform over time per channel. Low frequencies capture slow trends and higher frequencies describe detail."
+    ],
+    [
+      "量化系数后按固定顺序展开，再用字节对编码合并常见序列。解码要依次拆分、恢复系数、做逆变换并还原动作尺度。",
+      "Quantize and serialize coefficients in a fixed order. Merge recurring sequences with byte-pair encoding. To decode, undo merges, restore coefficients, invert the transform and recover action scales."
+    ],
+    [
+      "练习对照常数序列与正负交替序列，固定量化精度。比较非零频率成分、令牌数与重建误差，检查压缩是否抹掉快速变化。",
+      "Exercise. Compare constant and alternating sequences at the same quantization. Inspect nonzero frequencies, token count and reconstruction error for lost rapid changes."
+    ]
+  ],
+  "https://arxiv.org/abs/2506.01844": [
+    [
+      "小型策略怎样在有限算力下处理多相机图像、语言和机器人状态？先确认每种输入的更新频率。",
+      "How does a compact policy process multiple camera views, language and state on limited compute? Identify the update rate of each source."
+    ],
+    [
+      "用轻量视觉语言模型提取上下文，动作专家读取这些表示。区分前向计算仍需要的特征与反向更新的参数。",
+      "Extract context with a compact vision–language model for an action expert. Distinguish features required in the forward pass from parameters updated during training."
+    ],
+    [
+      "动作专家用流匹配训练，生成时从噪声逐步得到连续动作块。异步执行让推理与已有动作的执行重叠，减少等待。",
+      "Train the action expert with flow matching. At inference, integrate from noise into a continuous chunk. Asynchronous execution overlaps inference with existing actions to reduce waiting."
+    ],
+    [
+      "练习在仿真实验表中标出冻结模块，再对比同步和异步回放的空闲时长。冻结参数和减少执行等待分别影响哪个过程？",
+      "Exercise. Mark frozen modules in the simulation setup. Compare idle time in synchronous and asynchronous replay. Which process is affected by each change?"
+    ]
+  ],
+  "https://arxiv.org/abs/2611.03103": [
+    [
+      "面对移动目标，延迟多久会明显损害成功率？先区分取图、推理完成、执行起点三个时间。",
+      "How much latency harms moving-target performance? Separate image capture, inference completion and execution start."
+    ],
+    [
+      "按任务、目标速度、策略和执行模式组织条件。在各组中改变推理延迟，并把每回合结果放回对应条件。",
+      "Group trials by task, target speed, policy and execution mode. Vary inference latency within each group and retain trial-level outcomes."
+    ],
+    [
+      "用成功率曲线定位敏感区，同时记录异步模式的推理请求量。再用部分标定点拟合经验模型，留出其他条件检查预测误差。",
+      "Use success curves to locate sensitive regions and record asynchronous request counts. Fit an empirical model on calibration points and test on held-out conditions."
+    ],
+    [
+      "练习让目标以 0.2 m/s 匀速运动，观测滞后 0.1 s 就移动了 2 cm。把位移与容许偏差比较，仍需另测任务成功率。",
+      "Exercise. A target at 0.2 m/s moves 2 cm in 0.1 s. Compare this shift with the tolerance and measure task success separately."
+    ]
+  ],
+  "https://arxiv.org/abs/2611.08373": [
+    [
+      "模型能认出杯子，却可能判断错杯子与夹爪的相对位置。SLA 从已有 π₀.₅ 出发，给中间视觉表示增加空间监督。",
+      "A model may recognize a cup yet misjudge its relation to the gripper. SLA starts from π₀.₅ and adds spatial supervision to intermediate visual representations."
+    ],
+    [
+      "训练时，冻结的三维教师从图像及可用的深度、标定信息提取目标特征。学生的门控模块根据特征为多层视觉表示分配权重并汇聚。",
+      "During training, a frozen 3D teacher derives targets using images and available depth or calibration. Feature-dependent gates combine visual representations from different student layers."
+    ],
+    [
+      "让汇聚后的表示对齐教师特征，同时保留动作学习目标。更新学生侧可训练参数，教师保持冻结。部署时移除辅助分支，仍由原有动作生成部分输出动作。",
+      "Align aggregated features with teacher targets while retaining action learning. Update trainable student-side parameters with the teacher frozen. Remove auxiliary branches for deployment and keep the original action generator."
+    ],
+    [
+      "练习把教师输出、门控权重、学生参数和动作块分别画在训练与部署图中。再区分“探针能从特征读出深度”和“抓取成功”需要的两种实验。",
+      "Exercise. Place teacher output, gate weights, student parameters and action chunks on training and deployment diagrams. Distinguish a depth-probe test from a grasp-success test."
+    ]
+  ]
+}

@@ -22,7 +22,7 @@ hide:
 相机没有新帧时，机器人仍在运动；预测用运动模型填补空档，同时承认模型会出错。
 </div>
 
-[范式论文 · 1960 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-estimate-motion-prediction)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-estimate-motion-prediction)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学输入 x=1 m、v=0.2 m/s、Δt=0.5 s，P=0.01 m²、Q=0.0025 m²。
-2. 计算位移 0.2×0.5=0.1 m，预测位置为 1.1 m。
-3. 预测方差为 0.0125 m²；标准差约 0.112 m，说明等待新观测时不确定性增大。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学输入 x=1 m、v=0.2 m/s、Δt=0.5 s，P=0.01 m²、Q=0.0025 m²。<br><span class="step-why">P 记录上次位置估计的方差，Q 记录这段预测新增的过程噪声方差，两者都用平方米。</span>
+2. 计算位移 0.2×0.5=0.1 m，预测位置为 1.1 m。<br><span class="step-why">匀速模型假设这半秒内速度不变。把新增的 0.1 米加到原位置，得到测量到来前的预测。</span>
+3. 预测方差为 0.0125 m²；标准差约 0.112 m，说明等待新观测时不确定性增大。<br><span class="step-why">假设新增噪声与原误差独立，方差相加为 0.01 + 0.0025，开方后才回到米这一单位。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　1960</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [A New Approach to Linear Filtering and Prediction Problems ↗](https://doi.org/10.1115/1.3662552)
 
 **原文看哪里**　从状态转移追到误差协方差的递推，再看协方差如何确定滤波器系数，最后代回一维更新。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　机器人里程计预测的位置与新测量不一致。在线性模型下，已知过程和测量噪声的协方差，怎样根据可靠程度融合两者？
+2. **表示与假设**　用运动模型推进上一次的状态估计，同时传播误差协方差并加入过程噪声。得到预测位置与它的不确定性，两者分别记录。
+3. **方法如何运作**　简化为直接测位置、预测误差与测量噪声独立的标量例子。若预测方差为 P、测量噪声方差为 R，增益 K = P/(P+R)，用 K 乘测量与预测之差修正位置。
+4. **动手验证**　练习　预测 2 m，测量 3 m，P = 4 m²、R = 1 m²，融合得 2.8 m，更新方差为 (1−K)P = 0.8 m²。交换 P 与 R，再看结果靠近谁。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>在速度已知且恒定的标量模型中跳过一次观测。每步都加入相同的过程噪声方差 Q，写出下一次观测前的位置与方差。</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Follow state transition into the error-covariance recursion, then trace how covariance sets the filter coefficients in a scalar update.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　An odometry prediction disagrees with a new position measurement. Given a linear model and process and measurement noise covariances, how should reliability affect fusion?
+2. **Representation**　Propagate the previous estimate through the motion model. Propagate its error covariance too and add process noise, keeping the prediction and its uncertainty separate.
+3. **Method**　For a direct scalar measurement with independent prediction error and measurement noise, let P and R be their variances. The gain K = P/(P+R) scales the measured-minus-predicted difference added to the prediction.
+4. **Check it**　Exercise. Predict 2 m, measure 3 m and use P = 4 m² and R = 1 m². Fusion gives 2.8 m with variance (1−K)P = 0.8 m². Swap the variances and see which estimate dominates.
+
+</details>
 
 **Try**　Skip one measurement in the scalar model with known constant velocity. Add the same process variance Q per step. Compute position and variance before the next reading.
 

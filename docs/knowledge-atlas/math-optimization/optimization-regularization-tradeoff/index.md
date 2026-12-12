@@ -22,7 +22,7 @@ hide:
 弱观测方向要求很大的输入才能精确拟合，正则项会主动放弃部分拟合，避免过大解。
 </div>
 
-[范式论文 · 1970 ↓](#lesson-paper)　[本节在知识地图中的位置](../../../index_cn.md#read-optimization-regularization-tradeoff)
+[跟着算一遍](#lesson-example)　[看图解](#lesson-diagram)　[独立自测](#lesson-self-check)　[课后论文](#lesson-paper)　[地图定位](../../../index_cn.md#read-optimization-regularization-tradeoff)
 
 <a id="lesson-prerequisites"></a>
 
@@ -55,9 +55,13 @@ hide:
 
 ## 2 · 跟着例子算一遍
 
-1. 教学无正则 λ=0 时 x=10，可精确得到 y=1。
-2. λ=0.01 时 x=5，输出 y=0.5；λ=0.09 时 x=1，输出 y=0.1。
-3. 输入缩小的同时拟合偏差扩大，必须按任务需求选择权衡。
+<div class="worked-path" data-scene="" markdown="block">
+
+1. 教学无正则 λ=0 时 x=10，可精确得到 y=1。<br><span class="step-why">没有惩罚时，只要 0.1x = 1 即可把损失降到零。两边同除以 0.1，得到 x = 10。</span>
+2. λ=0.01 时 x=5，输出 y=0.5；λ=0.09 时 x=1，输出 y=0.1。<br><span class="step-why">将两种 λ 依次代入，分母为 0.02 和 0.10。用 0.1 分别除以它们，再把所得输入乘回 0.1。</span>
+3. 输入缩小的同时拟合偏差扩大，必须按任务需求选择权衡。<br><span class="step-why">把三组结果并排写，输入从 10 降至 5、1，输出与目标的差依次为 0、0.5、0.9。</span>
+
+</div>
 
 </section>
 
@@ -132,11 +136,21 @@ hide:
 
 <p class="field-code">PAPER　/　1970</p>
 
-## 6 · 带着问题读论文
+## 6 · 课后延伸，原理在论文里怎样用
 
 [Ridge Regression: Biased Estimation for Nonorthogonal Problems ↗](https://www.stat.cmu.edu/technometrics/70-79/VOL-12-01/v1201055.pdf)
 
 **原文看哪里**　看正规方程的对角线如何加入正数，再沿岭迹图跟踪回归系数对这一参数的敏感度。
+
+<details class="method-steps" markdown="block">
+<summary>分四步读懂方法</summary>
+
+1. **问题与输入**　两个传感器的读数几乎同步变化，拟合时很难判断各自应分到多大系数。目标是在轻微数据扰动下仍能得到稳定预测。
+2. **表示与假设**　把中心化、尺度可比的特征排成矩阵 X，目标值记为 y。若两列接近相同，一列系数增加、另一列减少，预测几乎不变。
+3. **方法如何运作**　岭回归在残差平方和上加 k 倍的系数平方和，k 为正。正规方程中 XᵀX 的对角线上因此加 k，弱方向不再除以接近零的值，代价是引入偏差。
+4. **动手验证**　练习　一个方向的特征值为 0.01，右侧投影为 0.02。无惩罚时系数为 2，取 k = 0.09 后降至 0.2。用留出误差检查收缩是否过强。
+
+</details>
 
 <div class="field-task"><b>迁移练习</b><p>对损失 (0.1x − 1)² + λx²，分别取 λ 为 0、0.01、0.1。列出最优 x 和数据残差，画出一条单参数岭迹。</p></div>
 
@@ -146,6 +160,16 @@ hide:
 <summary>English reading guide</summary>
 
 **Read**　Inspect the positive diagonal shift in the normal equations and follow the ridge trace to see how sensitive the coefficients are to that shift.
+
+<details class="method-steps" markdown="block">
+<summary>Trace the method in four steps</summary>
+
+1. **Question and input**　Two sensors vary almost together, making their individual regression coefficients hard to identify. We want predictions that remain stable under small changes in the data.
+2. **Representation**　Collect centered, comparably scaled features in X and targets in y. If two columns nearly coincide, increasing one coefficient and decreasing the other barely changes predictions.
+3. **Method**　Ridge adds k times the squared coefficient norm to squared error, with k positive. This adds k to the diagonal of XᵀX in the normal equations. It stabilizes weak directions at the cost of bias.
+4. **Check it**　Exercise. A direction with eigenvalue 0.01 and projected right-hand side 0.02 gives coefficient 2. With k = 0.09 it becomes 0.2. Check held-out error for excessive shrinkage.
+
+</details>
 
 **Try**　Minimize (0.1x − 1)² + λx² for λ equal to 0, 0.01 and 0.1. Tabulate each optimum and data residual, then draw a one-parameter ridge trace.
 
